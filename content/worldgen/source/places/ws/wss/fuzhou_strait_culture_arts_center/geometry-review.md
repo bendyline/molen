@@ -1,16 +1,7 @@
 # Fuzhou Strait Culture and Arts Center geometry review
 
-Reviewed on 2026-12-01 from three exterior angles and at all four runtime detail levels. Five separate ceramic halls carry asymmetric raised roof crests. Open ground and short sheltered links distinguish their public routes from the independent hall envelopes. The center and individual facades remain readable under shared louvre and ceramic finishes.
+Use the five public buildings on ways 1547649659 through 1547649663. The two southern petals face the approach across the canal. Smaller riverside shelters remain separate.
 
-Architects document five white petal buildings inspired by a local jasmine flower. Individual floor massings and geometric heights are reconstructed from built views.
+Trace each main hall separately from ways 1547649659 to 1547649663. Estimate the principal opera roof at one quarter of the mapped long diagonal and the smaller halls at three quarters of that height. Use a shallow central ridge and pale ceramic louvers spaced uniformly. The 10 m scenes confirm the gaps, arrangement and pale roof fields. Glazing color, roof cross sections, and screen spacing are estimates. Omit the smaller shelters, landscaping and footbridges.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 968 | 1000 | 1 |
-| district | 3830 | 4000 | 7 |
-| street | 13634 | 16000 | 7 |
-| closeup | 13634 | 64000 | 7 |
-
-Source generation reproduced the same bytes under `--check`. Asset import, four detail level hashes and scene validation passed. District, street and closeup preserve the source shared-surface bindings. The local geometry views show the model colors. The shared material appearance at the site remains part of live review. Source sha256:18bf36f286baf3e6a91928be100ef0a01440c0c55ae6a0643e336ab31bef6e54. Runtime sha256:061c0ff181cb3823b4c7e0d6ba6dbeb564cba0c36dd951fc0e883039b5f7bfa0. Preview sha256:eebbcc1e9e0d9aa867125afaaca8182cda50331f990aeb5a6e57a3e4b3cf84e7. Geometry review sheet sha256:01f4e2890829ccb9d444fbc94ac2b86850176b0952b97a2756a5605fb1583833.
-
-The mapped arts center names the intended riverside ensemble specifically. The model includes five halls, the terrace connections and open gaps. The 2021 World Heritage Committee meeting was hosted here, while the building is an independent modern venue. Keep the registered placement in draft pending orientation, ground contact, footprint and overlap review in World Explorer. [Map feature](https://mapcarta.com/W1547649656)
+Keep native elevations along the channel. Set the datum at 5 m from the central 4.8 and 5.2 m readings. Carry the five plinths from -1 m to 9.8 m to clear the measured bank heights and leave the intervening water open. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

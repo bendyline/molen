@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Pingtang Bridge follows the mapped S62 alignment with three photo-derived pylons. */
 import { readFileSync } from 'node:fs';
 import {
@@ -629,5 +630,5 @@ export function buildBridgeLevel(out, level) {
 }
 export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
 export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'));
+export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'));

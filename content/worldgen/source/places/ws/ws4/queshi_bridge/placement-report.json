@@ -1,0 +1,469 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.queshi_bridge",
+  "inputHash": "sha256:cb5e2398682babaf0fc117ef4921b96862f68885718a4789637d171c8fc32272",
+  "sourceHash": "sha256:4aedf4a504c8452ad6eafa755850ba6b853fe7ac463aae6d5e04560bec28ed73",
+  "runtimeHash": "sha256:e9e15272af94c9d7690a6910093cfa3ee9d68a891a673635a53431719262769c",
+  "placementHash": "sha256:e3a668f71f0a06928137bc6f2065742570562ea15de8b69fc377369ab31971ff",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shantou.queshi.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "shantou.queshi.bridge",
+    "title": "Queshi Bridge",
+    "asset": "molen.worldgen.structure.queshi_bridge",
+    "anchor": [
+      116.66004492151917,
+      23.34379632632323
+    ],
+    "heading": -1.4740823875932068,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "status": "preview",
+    "minLevel": 14,
+    "bounds": [
+      116.6593867,
+      23.33960866,
+      116.66070834,
+      23.34790886
+    ],
+    "replaceFootprint": false,
+    "source": "https://www.cbridge.com.cn/newsinfo/6071093.html",
+    "note": "The 906 m main unit ends at the mapped G228 junction. The two mapped carriageways set its axis. The outer approach viaducts, nearby park and docks stay mapped.",
+    "mapIdentity": {
+      "names": [
+        "汕头礐石大桥",
+        "礐石大桥",
+        "Queshi Bridge"
+      ]
+    },
+    "replaceRoads": {
+      "length": 906,
+      "width": 31,
+      "outline": [
+        [
+          -453,
+          -15.5
+        ],
+        [
+          453,
+          -15.5
+        ],
+        [
+          453,
+          15.5
+        ],
+        [
+          -453,
+          15.5
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -453,
+          0
+        ],
+        [
+          453,
+          0
+        ]
+      ],
+      "deckHeights": [
+        37.15,
+        37.15
+      ],
+      "deckProfile": [
+        [
+          -453,
+          37.15,
+          0
+        ],
+        [
+          -406,
+          38.094356241685304,
+          0
+        ],
+        [
+          -359,
+          38.93537198660877,
+          0
+        ],
+        [
+          -259,
+          40.380922620352905,
+          0
+        ],
+        [
+          -125,
+          41.58451895384705,
+          0
+        ],
+        [
+          0,
+          41.949999999999996,
+          0
+        ],
+        [
+          125,
+          41.58451895384705,
+          0
+        ],
+        [
+          259,
+          40.380922620352905,
+          0
+        ],
+        [
+          359,
+          38.93537198660877,
+          0
+        ],
+        [
+          406,
+          38.094356241685304,
+          0
+        ],
+        [
+          453,
+          37.15,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184488895664,
+        35184424482306
+      ]
+    }
+  },
+  "method": "Checked OSM alignment and actual road clipping per level 15 tile, transformed the retained lanes and emitted bridge connections into the local ground scene and checked the deck seams at low angle. The sea views include native water polygons at sea level. Foundations are checked against both viewer heights and a second grid with regional elevations. Surrounding buildings and unrelated roads are omitted. Join tuples give feature identifier, absolute elevation, east and south offsets.",
+  "sources": [
+    {
+      "url": "https://www.cbridge.com.cn/newsinfo/6071093.html",
+      "license": "Published facts only",
+      "use": "Placement identity and site basis. The 906 m main unit ends at the mapped G228 junction. The two mapped carriageways set its axis. The outer approach viaducts, nearby park and docks stay mapped."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7b0514a34a11b3e73059b4b649aa23062c982083db951815a7d73a5538129c46",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:4c1850bf24bf999c669a9e0adbac2781d8086730f59cd4e02fd23b8fa944c9b8",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:38b4b1cedb303bfed099e18e5d66eff89d699aef6b8050776c6916c254ec47c9",
+          "camera": {
+            "eye": [
+              0,
+              1050,
+              0
+            ],
+            "look": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:063e0775014c42c68400ef16dfcd931eef9b9722fb6623cbe5c01dcca355f83f",
+          "camera": {
+            "eye": [
+              -54.229341137236915,
+              94,
+              673.3833815589907
+            ],
+            "look": [
+              50.2128844566087,
+              30,
+              517.5699626471259
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:632cea8429e42b5dcdb01e13e8e00e52353f8bbe5e66a59ec7ec5a14cc6af12d",
+          "camera": {
+            "eye": [
+              72.53125241166342,
+              63,
+              -805.7693326403007
+            ],
+            "look": [
+              -52.916655158118395,
+              24,
+              -545.4391144819712
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:ad9a79f5094f672ede8dad2218101045041b1eb532c168127e055f053317f333",
+          "camera": {
+            "eye": [
+              -79.23331529773435,
+              53,
+              -495.66529205395227
+            ],
+            "look": [
+              -43.74314742085335,
+              36,
+              -450.8830636137462
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:623ae3dd0969d1379efa28e5f5330b56a15b303b639d586195777515fb971cba",
+          "camera": {
+            "eye": [
+              24.297212000609072,
+              53,
+              498.98561651514314
+            ],
+            "look": [
+              43.74314742085335,
+              36,
+              450.8830636137462
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:fa23e7d964171eecc55b69acf449659ac8f612140665aa9ff75009637c702703",
+          "camera": {
+            "eye": [
+              -978.9856742093547,
+              169,
+              88.94970316339152
+            ],
+            "look": [
+              0,
+              42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:ef0474e8637511e80f9ee6d2824e9ea91aa0497b02c691203c2ee50f00f9591d",
+          "camera": {
+            "eye": [
+              51.163557118414666,
+              40,
+              465.23358694637545
+            ],
+            "look": [
+              44.537867927623374,
+              39,
+              417.6510245653201
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadGrades": [
+      {
+        "feature": 35184424482306,
+        "hash": "sha256:8652e0e339a9f911b701385d5fc3a89c0fef1999ead11f18c6df3db4401b4c5f"
+      },
+      {
+        "feature": 35184424482306,
+        "hash": "sha256:46eb8fa65099adef8c9cf334e16a6012be5dc084e9529a6fba8e63b740fd74cd"
+      },
+      {
+        "feature": 35184488895664,
+        "hash": "sha256:43db4299a3014c69dcfad8d991f59dfd5c7c6ffefda75bb921dde418a3a49276"
+      },
+      {
+        "feature": 35184488895664,
+        "hash": "sha256:2308ad7406d09a4b32acfe1fed289335b7847cdf5599bc430282bbf7c042034f"
+      },
+      {
+        "feature": 35184488895650,
+        "hash": "sha256:546d2be5b9b74bdc94fd012e2c401bb196a1b94943ac4db915fe3662264c4725"
+      },
+      {
+        "feature": 35184488895650,
+        "hash": "sha256:0ea13cd94955b4c39eecad20cdec102ca3c2a4694c839b94025bda4dcda2978b"
+      },
+      {
+        "feature": 35184488895662,
+        "hash": "sha256:b3c0e39ff3491d52220329b88b514edd102e33efeb6f8fd2ebdf544beeae738a"
+      }
+    ],
+    "deckJoins": [
+      [
+        35184488895664,
+        37.15,
+        -51.146776310527784,
+        -450.16478861939987
+      ],
+      [
+        35184488895664,
+        37.15000000000549,
+        -36.32223798411252,
+        -451.60301510804857
+      ],
+      [
+        35184424482306,
+        37.15,
+        49.57560843893946,
+        450.2874337441757
+      ],
+      [
+        35184424482306,
+        37.15,
+        38.061672542037755,
+        451.3839990676901
+      ]
+    ],
+    "features": [],
+    "bottomRanges": [
+      [
+        -18.50554752176322,
+        -0.646055651417214,
+        -0.27202949190882464
+      ],
+      [
+        -25.49659168728317,
+        -0.6731940577861906,
+        -0.2666806241333006
+      ]
+    ],
+    "controls": [],
+    "headingRadians": -1.4740823875932068,
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "baseVertices": 192,
+    "planetGaps": [
+      -18.50554752176322,
+      -0.646055651417214,
+      -0.27202949190882464
+    ],
+    "regionalGaps": [
+      -25.49659168728317,
+      -0.6731940577861906,
+      -0.2666806241333006
+    ],
+    "waterSamples": [
+      -4.4439319300714715,
+      3.3482140668472766,
+      11.978313326835632
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6750-3549",
+      "hash": "sha256:4e3576e8ea096641dcc0b332cf17702581b120cc3e710515dddf036edbb51093"
+    },
+    {
+      "path": "hd-15-27001-14196",
+      "hash": "sha256:f8b8d62be97bade3062947c10fb0fb4f9dc2a2cddc8be9d2fb7040ed932540e1"
+    },
+    {
+      "path": "hd-15-27001-14197",
+      "hash": "sha256:6c48ccbd2875b3d72d1db937a1728cd13876a7fc2c630cd3026d2a406f2ef1a0"
+    },
+    {
+      "path": "hd-15-27001-14198",
+      "hash": "sha256:1139e5ae9176b7c876d9a2e75e597f76a3f73247d6041f4e99787ee246712fd1"
+    },
+    {
+      "path": "hd-15-27002-14196",
+      "hash": "sha256:5a3118ded12674cc12ae2bfc27d227cf56353f8d061b01c93489a3f7eb76542b"
+    },
+    {
+      "path": "hd-15-27002-14197",
+      "hash": "sha256:4496d443586f364b30426f4795d1b754324756af70a82e3da56b0db91f23fb16"
+    },
+    {
+      "path": "hd-15-27002-14198",
+      "hash": "sha256:b9479746be696649a32b8218b7db41ec01dfa85aff36c06fee5d3288babcb82b"
+    },
+    {
+      "path": "hd-15-27003-14196",
+      "hash": "sha256:766e23957499cee64e58655137026dcfbb5dc9105264f1cd140e532e455656c2"
+    },
+    {
+      "path": "hd-15-27003-14197",
+      "hash": "sha256:37db566f58948fa39b7c0a2eada1fe38f1ddb2cdd361b67de815acb89dec804e"
+    },
+    {
+      "path": "hd-15-27003-14198",
+      "hash": "sha256:35d0f7de1dd1f6247ba010f7e93e75770edc041c610b6371a08086b43cd761e1"
+    },
+    {
+      "path": "14-13500-7098.png",
+      "hash": "sha256:d346bf8dcf565a5f0638905283be0a96522d031c2c9db948b7715725bb2f2fd4"
+    },
+    {
+      "path": "14-13501-7098.png",
+      "hash": "sha256:9139699877a1f83a4885e3ae77244ded21acb9d48d4e4dcae9f78b064ca009d0"
+    },
+    {
+      "path": "14-13500-7099.png",
+      "hash": "sha256:902b7aac50cf5e650c0e25f7cc79745552b4b5e4ac5c0368c85586b788b6da2c"
+    },
+    {
+      "path": "14-13501-7099.png",
+      "hash": "sha256:91e45b897c83955734498e98d6e5515b50e59adcb1e32d9d92933c20f0b100a8"
+    },
+    {
+      "path": "vis-queshi_bridge-terrain.json",
+      "hash": "sha256:065996e8f5d0be9150183c6ee9d23b5015f24de627edf556d82bc0abe0a7fc41"
+    },
+    {
+      "path": "vis-queshi_bridge.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "cn-audit-road.mjs",
+      "hash": "sha256:14f7618ab22cdf4835a232f76be7bfeed2b526103e8808b32064b695123bd64b"
+    }
+  ],
+  "notes": "Both clipped north lanes and both G228 lanes join the 906 m main unit at 37.15 m. The 9.25 m overlap at the south node is removed. Peak sampled slope now stays near 8.5 percent north and 4.6 percent south. The untagged G228 part is still a solid embankment in the map renderer. Sampling the complete control lines at metre spacing found no buried centerline. Existing water and terrain values are unchanged. Both grids cover the bottoms of the red pier caps."
+}

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
@@ -798,7 +799,7 @@ function roundTower(o, t) {
   }
 }
 function fortifications(o) {
-  const p = low(o) ? simplify(map.outline, 6) : map.outline;
+  const p = low(o) ? simplify(map.outline, 12) : map.outline;
   // The western town walls survive at lower, broken heights. No continuous fantasy crenels.
   for (let i = 0; i < p.length; i++) {
     const a = p[i],
@@ -846,7 +847,7 @@ function fortifications(o) {
       baseY: grade.moat.floor,
       topY: grade.moat.floor + map.needle.topY - map.needle.baseY,
     },
-    points = low(o) ? 5 : near(o) ? 18 : 8;
+    points = low(o) ? 4 : near(o) ? 18 : 8;
   loft(
     o,
     'weathered',
@@ -962,19 +963,24 @@ export const buildSalahReviewedMaster = outward(
   (o) => buildSalahRuntime(translated(o), 'closeup'),
   { ground: ['weathered'], grade: -64 },
 );
-export const buildSalahReviewedCloseup = outward(
-  (o) => buildSalahRuntime(translated(o), 'closeup'),
-  { ground: ['weathered'], grade: -64 },
+export const buildSalahReviewedCloseup = layered(
+  outward((o) => buildSalahRuntime(translated(o), 'closeup'), { grade: -64 }),
+  { grade: -64, over: ['weathered', 'limestone', 'carved'] },
 );
-export const buildSalahReviewedStreet = outward((o) => buildSalahRuntime(translated(o), 'street'), {
-  ground: ['weathered'],
-  grade: -64,
-});
-export const buildSalahReviewedDistrict = outward(
-  (o) => buildSalahRuntime(translated(o), 'district'),
-  { ground: ['weathered'], grade: -64, maxTriangles: 4000 },
+export const buildSalahReviewedStreet = layered(
+  outward((o) => buildSalahRuntime(translated(o), 'street'), {
+    grade: -64,
+  }),
+  { grade: -64, over: ['weathered', 'limestone', 'carved'] },
 );
-export const buildSalahReviewedSkyline = outward(
-  (o) => buildSalahRuntime(translated(o, true), 'skyline'),
-  { ground: ['weathered'], grade: -64, maxTriangles: 1000 },
+export const buildSalahReviewedDistrict = layered(
+  outward((o) => buildSalahRuntime(translated(o), 'district'), { grade: -64, maxTriangles: 4000 }),
+  { grade: -64, over: ['weathered', 'limestone', 'carved'] },
+);
+export const buildSalahReviewedSkyline = layered(
+  outward((o) => buildSalahRuntime(translated(o, true), 'skyline'), {
+    grade: -64,
+    maxTriangles: 1000,
+  }),
+  { grade: -64, over: ['weathered', 'limestone', 'carved'] },
 );

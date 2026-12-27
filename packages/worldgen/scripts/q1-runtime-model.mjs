@@ -1,6 +1,7 @@
 /** Individually reviewed Q1: asymmetric apartment shaft, open sail and northern climb. */
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor, normalize, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import {
   face,
@@ -150,7 +151,16 @@ function curtain(out, plan, lo, hi, c, level) {
   for (const { a, b, n, len } of edges(plan)) {
     const at = (t, y, lift = 0) =>
       shift([a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t], n, lift);
-    face(out, 'glass', [at(0, lo), at(1, lo), at(1, hi), at(0, hi)], blue);
+    face(
+      out,
+      'glass',
+      [at(0, lo), at(1, lo), at(1, hi), at(0, hi)],
+      level === 'district'
+        ? [0.409, 0.515, 0.546]
+        : level === 'street'
+          ? [0.312, 0.43, 0.475]
+          : blue,
+    );
     for (let j = 1; j <= c.floors; j++) {
       const y = lo + ((hi - lo) * j) / c.floors,
         h = level === 'district' ? 0.8 : 0.56;
@@ -484,9 +494,11 @@ function build(out, level) {
 export const buildQ1ReviewedMaster = outward(function buildQ1ReviewedMaster(out) {
   build(out, 'source');
 });
-export const buildQ1Closeup = outward(function buildQ1Closeup(out) {
-  build(out, 'closeup');
-});
+export const buildQ1Closeup = layered(
+  outward(function buildQ1Closeup(out) {
+    build(out, 'closeup');
+  }),
+);
 export const buildQ1Street = outward(
   function buildQ1Street(out) {
     build(out, 'street');

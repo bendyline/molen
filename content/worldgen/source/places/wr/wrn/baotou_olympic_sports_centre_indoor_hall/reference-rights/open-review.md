@@ -22,3 +22,9 @@
 ## Searched without result
 
 Wikimedia Commons (names in Chinese and English, categories for Baotou) and Openverse, 2026-12-24. An open daylight photograph of the hall would settle the wall, the roof color and the height.
+
+## 26 December 2026
+
+All three scenes show a bright circular roof around a darker center about three pixels or 30 m wide. The west approach opens onto a plaza. Use a darker central cap one quarter of the mapped roof diameter. This represents the color contrast without assuming a roof opening. A seam on each mapped sector is a generic division of the circular roof.
+
+Contains modified Copernicus Sentinel data 2026. See [scene records and licence](sources.json).

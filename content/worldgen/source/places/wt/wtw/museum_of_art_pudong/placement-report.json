@@ -1,0 +1,472 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museum_of_art_pudong",
+  "inputHash": "sha256:5ee39680f77e22cbcf6662d85670a9d82ce477e55d4522e33da9b1e6b2d0fa5a",
+  "sourceHash": "sha256:984c70a03a3791d684d57d854dbebad34538354fcc6ac92c192ecb7197154e43",
+  "runtimeHash": "sha256:5e1dabe3f05e5d37e1a9369a8d3ffa908211d506d3fad32639657dc63547a5eb",
+  "placementHash": "sha256:6263c0c72ca12d5c73dd23d034ce87931c25540a7ba7ed715139bf8b313fbc04",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "museum.of.art.pudong",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "museum.of.art.pudong",
+    "title": "Museum of Art Pudong",
+    "asset": "molen.worldgen.structure.museum_of_art_pudong",
+    "anchor": [
+      121.49203,
+      31.24024
+    ],
+    "heading": -1.5661037993586104,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/803292747",
+    "note": "The 30 m museum follows the named mapped footprint. The separate terrace grading follows the documented white granite forecourt. The 53 m diagonal footbridge and landing descend to the waterfront path.",
+    "bounds": [
+      121.49098,
+      31.23943,
+      121.4927,
+      31.2409
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -28.056,
+          47.548
+        ],
+        [
+          -52.349,
+          1.738
+        ],
+        [
+          -40.319,
+          -5.099
+        ],
+        [
+          -45.379,
+          -14.823
+        ],
+        [
+          12.73,
+          -48.504
+        ],
+        [
+          35.016,
+          -10.362
+        ],
+        [
+          32.456,
+          -8.842
+        ],
+        [
+          47.9,
+          18.546
+        ],
+        [
+          44.06,
+          20.826
+        ],
+        [
+          52.157,
+          36.181
+        ],
+        [
+          39.106,
+          43.013
+        ],
+        [
+          33.29,
+          30.987
+        ],
+        [
+          29.202,
+          31.734
+        ],
+        [
+          29.165,
+          39.648
+        ],
+        [
+          26.612,
+          39.636
+        ],
+        [
+          26.575,
+          47.549
+        ]
+      ],
+      "minimumCoverage": 0.94,
+      "basis": "Retained Protomaps z15 occupied museum footprint W803292747"
+    },
+    "elevation": 7.15
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/803292747",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. The 30 m museum follows the named mapped footprint. The separate terrace grading follows the documented white granite forecourt. The 53 m diagonal footbridge and landing descend to the waterfront path."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9842f84084855b430fa12b8280a7dadf77082eaff9f1cfd1bf75adcb0e235903",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:748e56af5fab0d1743362fcd0795483202a098670cadec2e3d9f494b4e325dd7",
+          "camera": {
+            "eye": [
+              -153.3377954046818,
+              63.67082283020019,
+              112.81346216578719
+            ],
+            "look": [
+              -20.282682637642683,
+              26.93,
+              8.934527535521626
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:255bd7ea8ecb6c1e98d02093530c3293a43ed59eb257e4a111e88d546451cc90",
+          "camera": {
+            "eye": [
+              0,
+              1057.15,
+              0
+            ],
+            "look": [
+              0,
+              7.15,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:22516143b29d6157682d775b477fa26acbb38fcc68aa5a665e933c151cabea8c",
+          "camera": {
+            "eye": [
+              -153.3377954046818,
+              63.67082283020019,
+              112.81346216578719
+            ],
+            "look": [
+              -20.282682637642683,
+              26.93,
+              8.934527535521626
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:3eb183cfa4c2a8267c3ae270698ca38fa0208d481478ad9759dcf1e7dee1cf6f",
+          "camera": {
+            "eye": [
+              132.06557194822324,
+              65.9905485534668,
+              -90.9047587453686
+            ],
+            "look": [
+              -20.282682637642683,
+              20.95,
+              8.934527535521626
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:7b5176af1eb50418df437c12fc1e7e4d5d73c2624c8361659c8fc27a0d8025ab",
+          "camera": {
+            "eye": [
+              -141.92804894287013,
+              11.15,
+              15.666171302212259
+            ],
+            "look": [
+              -38.99957061441998,
+              18.15,
+              0.18300789838012976
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:1d19c079138bf2e28d61ccc50d29f199264d248f3b9a348d31b24abe17e32246",
+          "camera": {
+            "eye": [
+              150.60885915927864,
+              44.15,
+              -83.70765522185278
+            ],
+            "look": [
+              11.967020309855869,
+              23.15,
+              -7.056233053371832
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:8a4e794fbf9889a01efd88b66a209ba48261d8ee492db7ee68df28aeb60bc06c",
+          "camera": {
+            "eye": [
+              77.4027081172059,
+              127.15,
+              85.63772986320124
+            ],
+            "look": [
+              0.02346255107437561,
+              19.15,
+              4.999944950566665
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:fa84a5baa05228e8f6877c0f8dedaa0c3419261160f653ae3960cdc984511cf3",
+          "camera": {
+            "eye": [
+              -92.56257263055657,
+              18.15,
+              93.43537953052335
+            ],
+            "look": [
+              -61.77407689671263,
+              11.15,
+              48.290407158762235
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185175381579
+    ],
+    "bottomRanges": [
+      [
+        -1.1757558276530062,
+        -0.8952335005050145,
+        -0.5875079956342688
+      ],
+      [
+        -1.1486397983865118,
+        -0.8297745290941521,
+        -0.5751007257059655
+      ]
+    ],
+    "controls": [
+      [
+        28.5,
+        35.7,
+        -0.1,
+        -0.1
+      ],
+      [
+        39.3,
+        50.1,
+        -0.141,
+        -0.145
+      ],
+      [
+        50.7,
+        65.30000000000001,
+        -1,
+        -1
+      ],
+      [
+        60.3,
+        78.10000000000001,
+        -1.803,
+        -1.802
+      ],
+      [
+        62.699999999999996,
+        81.30000000000001,
+        -2.014,
+        -2.014
+      ],
+      [
+        65.69999999999999,
+        85.30000000000001,
+        -2.27,
+        -2.282
+      ],
+      [
+        67.02000000000001,
+        87.06,
+        -2.354,
+        -2.375
+      ]
+    ],
+    "priorControls": [
+      [
+        28.5,
+        35.7,
+        -0.07,
+        1.739
+      ],
+      [
+        39.3,
+        50.1,
+        -0.231,
+        9.442
+      ],
+      [
+        50.7,
+        65.30000000000001,
+        -0.853,
+        6.174
+      ],
+      [
+        60.3,
+        78.10000000000001,
+        -1.812,
+        -1.815
+      ],
+      [
+        62.699999999999996,
+        81.30000000000001,
+        -2.031,
+        -2.084
+      ],
+      [
+        65.69999999999999,
+        85.30000000000001,
+        -2.279,
+        -2.415
+      ],
+      [
+        67.02000000000001,
+        87.06,
+        -2.35,
+        -2.557
+      ]
+    ],
+    "headingRadians": -1.5661037993586104,
+    "base": 7.15,
+    "baseR": 7.15,
+    "structure": 7.1499998569488525,
+    "baseVertices": 1089,
+    "planetGaps": [
+      -1.8738676258476517,
+      -0.7279282451788731,
+      2.2154068468241803
+    ],
+    "regionalGaps": [
+      -1.8711456444665373,
+      -0.6899323738886096,
+      2.2133902108464554
+    ],
+    "waterSamples": [
+      2.3603772101702134,
+      2.9611598785086244,
+      4.669869690102132
+    ],
+    "grades": [
+      {
+        "name": "Museum of Art Pudong forecourt and footprint",
+        "hash": "sha256:d3f69fa9452ae11e8f8a02520a2b966fa8b6db63b42aa034361f1d987c347cae"
+      },
+      {
+        "name": "Museum of Art Pudong wall contact",
+        "hash": "sha256:f7b20667042e4dc0e0479f84d546281d7380757ad6aa18404753014ff9fb0e4a"
+      },
+      {
+        "name": "Museum of Art Pudong footbridge approach",
+        "hash": "sha256:94a1d9b60e0c71ec693628e023f20c9b01d26b6b826e736f727b7f3ed1bc7b65"
+      },
+      {
+        "name": "Oriental Pearl Tower, Huangpu bank to Century Avenue",
+        "hash": "sha256:378a09401cdbca10beb92cc09de4216884c52023ed19e7b6672c9d496aeae30c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6860-3347",
+      "hash": "sha256:1265f1a0f8bd60d031b1bc4a01fef9546c49a1549d6798aaa94b54f98f66d259"
+    },
+    {
+      "path": "world-13-6860-3346",
+      "hash": "sha256:98ac4544cdcf6f04aaa7df34d72870750c5c8fbd751108f769c07cd4c3708444"
+    },
+    {
+      "path": "hd-15-27442-13387",
+      "hash": "sha256:1cc01bdd43fdda70606f76f647c3e4c60cbe53f54b0e416b028d85f0f48809b4"
+    },
+    {
+      "path": "hd-15-27442-13388",
+      "hash": "sha256:33810ae186006115bcfa2442adab5695d4d1287f9c4a7db1ad0b712675459570"
+    },
+    {
+      "path": "14-13721-6693.png",
+      "hash": "sha256:cedb6ce93c165444804385e3d9bb6d65ad04b965472b81df4988c0fc3d87b3c2"
+    },
+    {
+      "path": "14-13721-6694.png",
+      "hash": "sha256:04e97097efd1b755c13ee39a640cdd4a69c36c2551a4e311935eae7ee9c57015"
+    },
+    {
+      "path": "prior-museum_of_art_pudong-terrain.json",
+      "hash": "sha256:4019ae79ab20c610fee7060ccc11f174d2c48c83f9e7d2a6f7a0512ebf9490ee"
+    },
+    {
+      "path": "vis-museum_of_art_pudong-terrain.json",
+      "hash": "sha256:a6f628aefee6bdfeb0daae0cbbe23a77b55f1cf4c751a706d776e7e80f9256e6"
+    },
+    {
+      "path": "vis-museum_of_art_pudong.json",
+      "hash": "sha256:52c64d7ee0f25bbd445a0e97d7543a9809ec21c7d6aa57a3a034dd21bd0c7adc"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The two mirror bands face the Huangpu and the eastern shaft faces inland. One building outline is replaced. The bridge descends toward OSM cycleway 495006340. Its first and last supports remain buried on both grids. At 64.2 m the terrain reads −2.35 and −2.38 m against the estimated final level near −2.4 m. Water samples were unchanged. The nearby waterfront still has uneven DEM ridges beyond the forecourt. Ground near the path adjusts by up to 0.76 m. The nearest other anchor is over 350 m away."
+}

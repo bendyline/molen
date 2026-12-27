@@ -114,6 +114,84 @@ function inset(ring, d) {
 }
 
 /** Plain block over a plan line: base, wall, coping and a roof one meter lower. */
+/** The dome is opaque. For the unsurveyed hall, use shaded gallery windows
+ * above a mostly solid base. Put a glazed door beside the dome on the elevation
+ * facing the southern parking aisle (OSM way 1010859887). */
+function openings(out, detail, i, a, b, away) {
+  if (detail === 0) return;
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (length < 10) return;
+  const ux = (b[0] - a[0]) / length;
+  const uz = (b[1] - a[1]) / length;
+  const sign = uz * away[0] - ux * away[2] > 0 ? 1 : -1;
+  const point = (u, y, depth) => [
+    a[0] + ux * u + uz * sign * depth,
+    y,
+    a[1] + uz * u - ux * sign * depth,
+  ];
+  const panel = (slot, lo, hi, y, top, depth, tint) =>
+    four(
+      out,
+      slot,
+      point(lo, y, depth),
+      point(hi, y, depth),
+      point(hi, top, depth),
+      point(lo, top, depth),
+      away,
+      tint,
+    );
+  const shade = (lo, hi, y, d) => {
+    const top = y + 0.28;
+    for (const h of [y, top]) {
+      four(
+        out,
+        'wall',
+        point(lo, h, 0),
+        point(hi, h, 0),
+        point(hi, h, d),
+        point(lo, h, d),
+        [0, h === top ? 1 : -1, 0],
+        coping,
+      );
+    }
+    panel('wall', lo, hi, y, top, d, base);
+    for (const u of [lo, hi]) {
+      const k = u === lo ? -1 : 1;
+      four(
+        out,
+        'wall',
+        point(u, y, 0),
+        point(u, y, d),
+        point(u, top, d),
+        point(u, top, 0),
+        [ux * k, 0, uz * k],
+        base,
+      );
+    }
+  };
+  const blueGrey = rgb('546c74');
+  const bays = Math.max(1, Math.floor(length / 6));
+  const pitch = length / bays;
+  for (let j = 0; j < bays; j++) {
+    const u = (j + 0.5) * pitch;
+    panel('glass', u - 1.92, u + 1.92, 6.32, 8.1, 0.075, blueGrey);
+    if (detail >= 2) {
+      shade(u - 2.18, u + 2.18, 8.14, 0.53);
+      for (const dx of [-0.65, 0.65])
+        panel('wall', u + dx - 0.06, u + dx + 0.06, 6.31, 8.11, 0.11, coping);
+    }
+  }
+  if (i !== 18) return;
+  const mid = length / 2;
+  panel('glass', mid - 5.55, mid + 5.55, 0.08, 4.04, 0.08, blueGrey);
+  shade(mid - 6.8, mid + 6.8, 4.12, 2.15);
+  if (detail > 1) {
+    for (let k = -3; k <= 3; k++)
+      panel('wall', mid + k * 1.77 - 0.08, mid + k * 1.77 + 0.08, 0.07, 4.08, 0.12, coping);
+    panel('wall', mid - 5.55, mid + 5.55, 3, 3.14, 0.13, coping);
+  }
+}
+
 function block(out, detail, ring, top) {
   const inner = inset(ring, 0.5);
   const up = (p, y) => [p[0], y, p[1]];
@@ -121,6 +199,7 @@ function block(out, detail, ring, top) {
     const k = (i + 1) % ring.length;
     const [b, c, d] = [ring[k], inner[k], inner[i]];
     const away = [(a[0] + b[0] - c[0] - d[0]) / 2, 0, (a[1] + b[1] - c[1] - d[1]) / 2];
+    if (ring === HALL) openings(out, detail, i, a, b, away);
     if (detail >= 1) {
       four(out, 'wall', up(a, FOOT), up(b, FOOT), up(b, 0.9), up(a, 0.9), away, base);
       four(out, 'wall', up(a, 0.9), up(b, 0.9), up(b, top), up(a, top), away, pale);

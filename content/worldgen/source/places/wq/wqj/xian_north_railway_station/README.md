@@ -2,6 +2,8 @@
 
 Very broad station envelope with long glazed skylight wells, repeated entrance bays and south-facing horizontal public facade.
 
-Contemporary opening coverage documents a 550 m north–south by 440 m east–west station-house complex. City operator reports 336,600 m², opened 2011. Exterior, glazing and main roof wells are based on photographs. The neighboring rail sheds and infrastructure are omitted.
+Use the cross-shaped 453 by 530 m footprint with skylights following the east-northeast rail axis. Recess the terminal between the paired access roads, leaving a clear strip on each side under the platform roofs. Estimate the canopy and hall heights from the entrance bays. Use pale stone bands, deep blue-grey glazing within seven broad arches, red lettering and a cool grey low hipped roof with pale projecting eaves. Repeat the platform skylights as light blue-grey strips.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wq/wqj/xian_north_railway_station/models/generate.mjs`

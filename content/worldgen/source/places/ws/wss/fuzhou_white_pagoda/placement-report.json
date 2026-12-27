@@ -1,0 +1,392 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fuzhou_white_pagoda",
+  "inputHash": "sha256:1d31f285e6327243d4d7896696678fd164cb614971ba552cc7da33167740f223",
+  "sourceHash": "sha256:b97d6c14e6869aa9c6ab178efd9c466ade7da6102271561662d6bc578fcb1922",
+  "runtimeHash": "sha256:ec40803208bf63bb77cd837b863e7fc53868fc5c5b73698ba7b7576009c9c99c",
+  "placementHash": "sha256:7d11b5cc6baefa1a699bbafb3e46fc8d29fead34e5f821802ae47672126294bb",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fuzhou.white.pagoda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "fuzhou.white.pagoda",
+    "title": "Fuzhou White Pagoda",
+    "asset": "molen.worldgen.structure.fuzhou_white_pagoda",
+    "anchor": [
+      119.3008574,
+      26.0809712
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Fuzhou White Pagoda",
+        "Dingguang Pagoda",
+        "Bai Ta",
+        "报恩定光多宝塔",
+        "定光塔",
+        "白塔"
+      ],
+      "osmFeature": "way/904683299"
+    },
+    "source": "https://www.openstreetmap.org/way/904683299",
+    "note": "Use the center of the named White Pagoda. Align the polygonal tower with its southern approach.",
+    "elevation": 22,
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.8,
+          -8.8
+        ],
+        [
+          8.8,
+          -8.8
+        ],
+        [
+          8.8,
+          8.8
+        ],
+        [
+          -8.8,
+          8.8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/904683299 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      119.300749383,
+      26.080874182,
+      119.300965417,
+      26.081068218
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/904683299",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the center of the named White Pagoda. Align the polygonal tower with its southern approach."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bb38712a9d2792775d3fb6aca80c63ebdec17d90576b41ccdac5041f8a98914e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:72d9a413591f2e5f67df7b57b94fb4af4224c7020fe7dad2819a8982ea021e51",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:1dfa2ab556636375022ba092a33e34759605b7f9088f18c3daa367ed606a6e9f",
+          "camera": {
+            "eye": [
+              46.125,
+              60.99948118686676,
+              59.655
+            ],
+            "look": [
+              0,
+              39.269481186866756,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2f9f02604d99792c291b580d14673fdd8a2ffae960547aeec1cd7ab6b74dd990",
+          "camera": {
+            "eye": [
+              0,
+              1072,
+              0
+            ],
+            "look": [
+              0,
+              22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ae28472c8b22279f2a237672fbe2fd180c8c254b12a1919efea747a80479d4dd",
+          "camera": {
+            "eye": [
+              46.125,
+              61.36,
+              59.655
+            ],
+            "look": [
+              0,
+              39.629999999999995,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:078a500a3cab20d291d353577ab6f9294512005934adbe751615133839350de6",
+          "camera": {
+            "eye": [
+              -44.28,
+              67.1,
+              -68.265
+            ],
+            "look": [
+              0,
+              34.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:4fa34eba2ed6e3a4529eb266813fbbd4ff5232cca5abf1baf2fed1cb19447a85",
+          "camera": {
+            "eye": [
+              5.3999999999999995,
+              24,
+              36
+            ],
+            "look": [
+              0,
+              32,
+              3.5
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:1b5f8f4fd1407862667a83f96a6aec74e1bf0789c4825a1ca66f8b7f4692b118",
+          "camera": {
+            "eye": [
+              -36,
+              24,
+              -21.599999999999998
+            ],
+            "look": [
+              -3.15,
+              32,
+              -1.75
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:9f4460927d4fad2bec0942d96c83533efcb02dd8fa11b35e09c839ece23fbe11",
+          "camera": {
+            "eye": [
+              9,
+              110,
+              -18
+            ],
+            "look": [
+              0,
+              27,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:8a3ada1cc6c271d078c270c08af5ffddbfe1a5fe5a2161d24c279ca973bdf8de",
+          "camera": {
+            "eye": [
+              36,
+              24,
+              14.4
+            ],
+            "look": [
+              3.5,
+              32,
+              1.75
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185276772131
+    ],
+    "bottomRanges": [
+      [
+        -2.0000147819519043,
+        -1.9966796467950871,
+        -1.9917513323680396
+      ],
+      [
+        -2.0000147819519043,
+        -2.0000147819519043,
+        -2.0000147819519043
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4.55,
+        0,
+        0,
+        0
+      ],
+      [
+        -4.55,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4.55,
+        0,
+        0
+      ],
+      [
+        0,
+        -4.55,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.959
+      ],
+      [
+        4.55,
+        0,
+        0.419,
+        1.224
+      ],
+      [
+        -4.55,
+        0,
+        -0.283,
+        0.738
+      ],
+      [
+        0,
+        4.55,
+        -0.526,
+        0.225
+      ],
+      [
+        0,
+        -4.55,
+        0.648,
+        1.752
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 22,
+    "baseR": 22,
+    "structure": 22,
+    "baseVertices": 24,
+    "planetGaps": [
+      -2.0000147819519043,
+      -1.9966796467950871,
+      -1.9917513323680396
+    ],
+    "regionalGaps": [
+      -2.0000147819519043,
+      -2.0000147819519043,
+      -2.0000147819519043
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Fuzhou White Pagoda entrance grade",
+        "hash": "sha256:d9764078aa9a2d952fd9a6b1b0a582116adf46f1c18e482378aed093331499ed"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6810-3480",
+      "hash": "sha256:8591fbfa9822aaa60370cff70347a0f46307354a27a081caec0297527c939f4d"
+    },
+    {
+      "path": "hd-15-27242-13923",
+      "hash": "sha256:61688b7e6d9e95a1f9f092ecdabfc174719a8db33b5c326852576978815e80a6"
+    },
+    {
+      "path": "hd-15-27243-13923",
+      "hash": "sha256:e3b386ed53debc32c5ee3eac8e2e1db497bef56c6e576f9f1f529dd7a9a7a95a"
+    },
+    {
+      "path": "14-13621-6961.png",
+      "hash": "sha256:539fdbef1d5664863c3cc2b9a585bd1485e7c5da69be179a6c07b66410033c2b"
+    },
+    {
+      "path": "prior-fuzhou_white_pagoda-terrain.json",
+      "hash": "sha256:52792bb778a26bd40040a9f80733666cc8ee07b8826663e996556226b1546734"
+    },
+    {
+      "path": "vis-fuzhou_white_pagoda-terrain.json",
+      "hash": "sha256:39aa0c7c612ba353e204c71ea17c482b6bb0d6a0ebbca344846b0ed1314b3528"
+    },
+    {
+      "path": "vis-fuzhou_white_pagoda.json",
+      "hash": "sha256:e1a934f11a8f1428d7017f575c58e2b32f4241edc7f8b9cc3383d2c338bb3613"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The foot sits at 22 m on the hill on both terrain grids, over way 904683299. The blend reaches a 34% slope beyond the plinth, away from water and the next temple about 370 m away."
+}

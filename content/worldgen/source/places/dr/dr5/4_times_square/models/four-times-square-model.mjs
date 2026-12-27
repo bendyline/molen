@@ -69,9 +69,9 @@ const config = {
   district: { bay: 9, rows: 12, cylinder: 16, mast: 4, bands: true },
   street: { bay: 3.3, rows: 24, cylinder: 24, mast: 8, bands: true, entry: true },
   closeup: {
-    bay: 2.6,
+    bay: 1.85,
     rows: 44,
-    cylinder: 40,
+    cylinder: 48,
     mast: 14,
     bands: true,
     entry: true,

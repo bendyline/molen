@@ -1,0 +1,658 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gwangan_bridge_busan",
+  "inputHash": "sha256:1752becd36003820851afc5607c7e9b0b6af0d4554fd028ec6e9bd7cb0cc9e27",
+  "sourceHash": "sha256:d618bf03562627a8780bad6f5a1a3eb5dde6e908cae590ced8d87cd930185b38",
+  "runtimeHash": "sha256:9bc2b1bc262d3fb28a314406843c789c59064bb5a9753ef7c3ed3edf58ccac46",
+  "placementHash": "sha256:26dacb9a7d44db46654f0b50571fecfb1de40b6a409bc4ddb595cf128fdb3d85",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gwangan.bridge.busan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "gwangan.bridge.busan",
+    "title": "Gwangan Bridge",
+    "asset": "molen.worldgen.structure.gwangan_bridge_busan",
+    "anchor": [
+      129.12838,
+      35.14568
+    ],
+    "heading": 0.90478871,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/382760140",
+    "note": "Use the midpoint of opposite extremes of the bridge outline rounded to five decimals. The long northwest edge fixes the axis toward Haeundae. Each carriageway has its own tagged layer on the main span and the two approaches. Match the upper carriageway to the upper road surface and the lower one to the lower surface. Model zero follows sea level. The visible sea reaches 2.15 m in the staged terrain. Legacy tiles encode both southwest ribbons under one feature. Separate them at local Z -4.92 m between their centerlines and follow the individual way identifiers on the northeast approach.",
+    "elevation": 0,
+    "minLevel": 12,
+    "replaceRoads": {
+      "length": 1620,
+      "width": 26,
+      "outline": [
+        [
+          -810,
+          -13
+        ],
+        [
+          810,
+          -13
+        ],
+        [
+          810,
+          13
+        ],
+        [
+          260,
+          13
+        ],
+        [
+          230,
+          -4.92
+        ],
+        [
+          -810,
+          -4.92
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -810,
+          0
+        ],
+        [
+          810,
+          0
+        ]
+      ],
+      "deckHeights": [
+        49.84,
+        49.84
+      ],
+      "deckProfile": [
+        [
+          -810,
+          49.84,
+          0
+        ],
+        [
+          810,
+          49.84,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184953047891,
+        580959059,
+        35184953047899,
+        580959067,
+        35184754848988,
+        382760156
+      ],
+      "additionalDecks": [
+        {
+          "length": 1620,
+          "width": 26,
+          "outline": [
+            [
+              -810,
+              -4.92
+            ],
+            [
+              230,
+              -4.92
+            ],
+            [
+              260,
+              -13
+            ],
+            [
+              810,
+              -13
+            ],
+            [
+              810,
+              13
+            ],
+            [
+              -810,
+              13
+            ]
+          ],
+          "deckEndpoints": [
+            [
+              -810,
+              0
+            ],
+            [
+              810,
+              0
+            ]
+          ],
+          "deckHeights": [
+            42.04,
+            42.04
+          ],
+          "deckProfile": [
+            [
+              -810,
+              42.04,
+              0
+            ],
+            [
+              810,
+              42.04,
+              0
+            ]
+          ],
+          "bridgeFeatureIds": [
+            35184953047898,
+            580959066,
+            35184953047900,
+            580959068,
+            35184536695720,
+            164606888,
+            35184953047891,
+            35184953047899,
+            35184754848988
+          ]
+        }
+      ]
+    },
+    "bounds": [
+      129.12263388,
+      35.13978303,
+      129.13412612,
+      35.15157697
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -265,
+          -22
+        ],
+        [
+          -243,
+          -22
+        ],
+        [
+          -243,
+          20
+        ],
+        [
+          -265,
+          20
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -265,
+            -22
+          ],
+          [
+            -243,
+            -22
+          ],
+          [
+            -243,
+            20
+          ],
+          [
+            -265,
+            20
+          ]
+        ],
+        [
+          [
+            237,
+            -20
+          ],
+          [
+            260,
+            -20
+          ],
+          [
+            260,
+            20
+          ],
+          [
+            237,
+            20
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.95,
+      "basis": "Two mapped pylon footprints at local X about -255 and 248 m confirm the model supports at +/-250 m. Replace their generic 105 m service blocks only."
+    },
+    "mapIdentity": {
+      "osmFeature": "way/382760140",
+      "featureIds": [
+        "way/1238722288",
+        "way/1238722289"
+      ],
+      "names": [
+        "Gwangan Bridge"
+      ],
+      "maxDistance": 280
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:0affe714cd15863571aafada69078125f4a46500bd25898bfd5f7776cc876013",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:6f037e4e27cb227c3721fc05930c13d1248643bf40b7062eff576f29ae85a24b",
+          "camera": {
+            "eye": [
+              0,
+              3500,
+              0
+            ],
+            "look": [
+              0,
+              94.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6264a97eb3f575f2e042cbab0775d9aed12a4db90c978cbd0faefdbd18be67c1",
+          "camera": {
+            "eye": [
+              2528.0984345713696,
+              1136.1779999999999,
+              695.2635471400681
+            ],
+            "look": [
+              0,
+              94.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:283e3e4055ec89decf2dd2fa7e238b6fb2859552accc2b35cc5b28f836e798e2",
+          "camera": {
+            "eye": [
+              -2528.0984345713696,
+              1136.1779999999999,
+              -695.2635471400681
+            ],
+            "look": [
+              0,
+              94.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a67333fb0d39ffd6517de9e0a9f54c679f353630897f19bafd77f2e4e36893bb",
+          "camera": {
+            "eye": [
+              965.4647950278309,
+              271,
+              567.8712262140675
+            ],
+            "look": [
+              0,
+              55,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f71649f6b17e141f046868488a956da8ba98d864f22db103bd90203084f309fa",
+          "camera": {
+            "eye": [
+              388.7855644702447,
+              95,
+              -190.49877915502037
+            ],
+            "look": [
+              129.2994544490045,
+              62,
+              -162.93143060560726
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:61e2852f473430085a90902162fe1d75df787aeae85d3eabfc711a282ffe2173",
+          "camera": {
+            "eye": [
+              -996.3710480450144,
+              420,
+              -172.46661885037253
+            ],
+            "look": [
+              0,
+              49,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:336b4232687f423e5c67cbdc647bca9e8a173dd4ba056c86dca6d9b7f2e3e0c4",
+          "camera": {
+            "eye": [
+              -496.13493912202057,
+              44,
+              631.3945851703108
+            ],
+            "look": [
+              -358.35400335089906,
+              43.2,
+              456.0508834355919
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:b4d087c7286e7782de47799662be7ab31b5f70b1a42c54d8a2224dcdb3386fc6",
+          "camera": {
+            "eye": [
+              196.02744127986153,
+              51.95,
+              -247.85125027982093
+            ],
+            "look": [
+              142.7237496104443,
+              60,
+              -181.63405874762367
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:0b50cf08740cbbeadca0c2a572154bc40e4bb8b87615a1295c9c0e9d17eeb564",
+          "camera": {
+            "eye": [
+              -103.6367976637173,
+              5,
+              293.7420878423957
+            ],
+            "look": [
+              -154.4629324788358,
+              27,
+              196.57365665327237
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckEnds": [
+      [
+        49.84,
+        0,
+        0
+      ],
+      [
+        49.84,
+        -0.44,
+        -0.55
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184536695720,
+          458.34,
+          604.2,
+          -0.73
+        ],
+        [
+          35184536695720,
+          604.2,
+          754.69,
+          -2.43
+        ],
+        [
+          35184754848988,
+          463.74,
+          761.21,
+          -8.03
+        ],
+        [
+          35184754848988,
+          141.88,
+          463.74,
+          -7.36
+        ],
+        [
+          35184754848988,
+          146.71,
+          458.34,
+          -0.61
+        ],
+        [
+          35184953047891,
+          -810,
+          -643.46,
+          -3.24
+        ],
+        [
+          35184953047891,
+          -643.46,
+          186.51,
+          -2.24
+        ],
+        [
+          35184953047891,
+          -810,
+          181.69,
+          -6.92
+        ],
+        [
+          35184536695720,
+          703.13,
+          801.71,
+          -3.42
+        ],
+        [
+          35184536695720,
+          801.71,
+          810,
+          -4.08
+        ],
+        [
+          35184754848988,
+          710.42,
+          810,
+          -8.67
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184953047891,
+          [
+            49.84,
+            -810,
+            -6.65
+          ],
+          [
+            42.04,
+            -810,
+            -3.06
+          ]
+        ],
+        [
+          35184536695720,
+          [
+            42.04,
+            810,
+            -4.06
+          ]
+        ],
+        [
+          35184754848988,
+          [
+            49.84,
+            810,
+            -8.88
+          ]
+        ]
+      ]
+    },
+    "features": [
+      "way/382760140 v7",
+      "way/580959059 v8",
+      "way/580959066 v8",
+      "way/580959067 v9",
+      "way/580959068 v10",
+      "way/382760156 v14",
+      "way/164606888 v22",
+      "way/1238722288 v2",
+      "way/1238722289 v2"
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -1.323720932006836,
+        "half": -1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 5.011712312698364,
+        "minY": -5
+      },
+      {
+        "maxGap": -1.34008543669529,
+        "half": 1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 5.018811264990859,
+        "minY": -5
+      }
+    ],
+    "planetGaps": [
+      -5.076308846473694,
+      -2.000014901161194,
+      -1.323720932006836
+    ],
+    "regionalGaps": [
+      -5.018811264990859,
+      -1.9970419691945835,
+      -1.34008543669529
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28136-12961",
+      "hash": "sha256:1f4ee26092f40376e31219fa65c17ed231a2dbf7174f35a98e35fbc94e11183d"
+    },
+    {
+      "path": "hd-15-28136-12962",
+      "hash": "sha256:2f8b6719f73ef62e900d36794eefcd23ee536f263562e50ffb24b1378f7091bf"
+    },
+    {
+      "path": "hd-15-28136-12963",
+      "hash": "sha256:1a72cb3f49a13fb604e6890e7e237c3d24e401f7abfcaf9ca2b1749fa68460d2"
+    },
+    {
+      "path": "hd-15-28136-12964",
+      "hash": "sha256:3d78513659dc5c1d4062793d566efa2a4da45c78faee96752eb00a6af4033a25"
+    },
+    {
+      "path": "hd-15-28137-12961",
+      "hash": "sha256:df525cc45546c174b0c9403d018ebad3cd32e627c0c0e9907d9180a93b66d585"
+    },
+    {
+      "path": "hd-15-28137-12962",
+      "hash": "sha256:ac028700a3db3b815d35e6ed9d3b05062c319c0fd930700bf4a8102e3993681f"
+    },
+    {
+      "path": "hd-15-28137-12963",
+      "hash": "sha256:f4b697256c4e1c15cc787609a80e14abedf0abe8bf2aad15c447707f5b853156"
+    },
+    {
+      "path": "hd-15-28137-12964",
+      "hash": "sha256:c31ea36224a6f384455dfa25f2f2e7f4186b6c3ecad38bd7993f40f5474ea4e3"
+    },
+    {
+      "path": "hd-15-28138-12961",
+      "hash": "sha256:bbfc4f7de86cb8d635128754a2115cea25f3f7ae3991b213f7ed517449e7dd43"
+    },
+    {
+      "path": "hd-15-28138-12962",
+      "hash": "sha256:b4a76d7505b92be13e85bccf6272bfd6254dcc944146e303d4d443d96dd265d0"
+    },
+    {
+      "path": "hd-15-28138-12963",
+      "hash": "sha256:19ae8d7fd4776b0c5a85bd89f891d550752612329a471a08814fbddc66468e8e"
+    },
+    {
+      "path": "hd-15-28138-12964",
+      "hash": "sha256:f2c9c7ee185f557fdece30d3cce3a07137d851973f27004decec7a1e296f2c7c"
+    },
+    {
+      "path": "world-13-7034-3240",
+      "hash": "sha256:785d6c0a4e7be5b20591a0c42605da2a2d6ec7b1747bc12b0a7ccd95c83a3cae"
+    },
+    {
+      "path": "world-13-7034-3241",
+      "hash": "sha256:a81b0ef8ac730f67fcb2848fc559afe15ec472bb6c558334ff511e525657da71"
+    },
+    {
+      "path": "terrarium-14-14068-6480",
+      "hash": "sha256:528bfd272beb4ff37db05184087d4f5843527535d8edfa41d639e9c509dfe3b9"
+    },
+    {
+      "path": "terrarium-14-14069-6480",
+      "hash": "sha256:ad5935ee6358294f0c08a52fe7f5512671bb482b9f264d1bf86c6fadb829e598"
+    },
+    {
+      "path": "terrarium-14-14068-6481",
+      "hash": "sha256:52ee9cf2f449396193ddc720766a9ca46f07d8d4d11986629bb2b83607f187c6"
+    },
+    {
+      "path": "terrarium-14-14069-6481",
+      "hash": "sha256:019c102f9399e31fdee2ce14ee667d39d58f77589de472c0f4f7d1dfaaf3c76f"
+    },
+    {
+      "path": "terrarium-14-14068-6482",
+      "hash": "sha256:60611453ac121eb99f0c10ed83ea9a6213c9eaab15f12eab0b9287b578a89638"
+    },
+    {
+      "path": "terrarium-14-14069-6482",
+      "hash": "sha256:586481714cdcbf668750774a14d412918beb0066d67f27368cd073a4c645cd16"
+    },
+    {
+      "path": "gwangan_bridge_busan-sea.json",
+      "hash": "sha256:8c9ecad8c50a247ed679651647f633575f7bbc3752c9872e7f95472a45779656"
+    }
+  ],
+  "notes": "Use the midpoint of opposite extremes of the bridge outline rounded to five decimals. The long northwest edge fixes the axis toward Haeundae. Each carriageway has its own tagged layer on the main span and the two approaches. Match the upper carriageway to the upper road surface and the lower one to the lower surface. Two generic 105 m towers originally closed the carriageways. Both now give way to the pylons. All 56 low probes reach the ground under the water. The decoded road test leaves no overlapping segment out of 11. The two joins at each truss end meet the 49.84 and 42.04 m decks. Colored map lines mark original roads. The graded scene checks water and foundations separately from the headless test of the approaches."
+}

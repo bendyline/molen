@@ -1,5 +1,9 @@
 # Fosun Foundation geometry review
 
+26 December 2026. Three [open views](reference-rights/sources.json) show the warm bronze crown and screens, darker glazed entrance and horizontal metal bands exposed at the balcony. The five lower bands step inward at equal intervals below the balcony. The three curtains now hang from the same rim and move out of phase by 0.075 of the perimeter in this static pose, leaving an opening between paired low points. Each has 225 sleeves. Their diameters and length range use published measurements. Setbacks, rim and roof height are approximate, using four tiers of roughly five meters above a recessed entry and a low roof cap. Current hashes and levels are in the QA reports.
+
+## Earlier review
+
 Inspected the whole exterior, plaza entrance, Bund street corner and roof. Settled World Explorer views show bronze-colored sleeves and their staggered hems against blue-gray glazing. Warm gray granite and the separate lower piers are visible beneath the gallery. The rooftop volumes and fixed curtain phase are approximate.
 
 | Evidence | Result |

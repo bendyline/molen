@@ -1,7 +1,5 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
-import { buildFontisFrontage } from './catacombs-fontis.mjs';
 import { buildCatacombInterior } from './catacombs-interior.mjs';
-import { buildCatacombSurface } from './catacombs-surface.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.88, metallic: 0 },
@@ -65,8 +63,7 @@ const tiers = {
 
 export function buildCatacombs(out, name) {
   const detail = { name, ...tiers[name] };
-  buildCatacombSurface(out, detail);
-  buildFontisFrontage(out, detail);
+  // The two independent portal placements supply the street buildings.
   buildCatacombInterior(out, detail);
 }
 

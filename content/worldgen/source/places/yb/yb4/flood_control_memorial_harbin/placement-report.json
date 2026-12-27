@@ -1,0 +1,260 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.flood_control_memorial_harbin",
+  "inputHash": "sha256:69f767f860570f1ef727177bc3a67a15730fe98e6ca47460ec72427d0ea07823",
+  "sourceHash": "sha256:6930c064c9aa1fea8a883e9ebb05612720f3d6e31f15aeeeb54486baeb778dff",
+  "runtimeHash": "sha256:d4add9bd17dfdd3db59264553f6a028b7e03486cf84e77d5befd819885e13fe4",
+  "placementHash": "sha256:8f9f7ae2415a4c0e0cee6a8edbb4bf564ddad807dacf9d69d7de45664e70d7a5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "flood.control.memorial.harbin",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "flood.control.memorial.harbin",
+    "title": "Harbin Flood Control Victory Memorial Tower",
+    "asset": "molen.worldgen.structure.flood_control_memorial_harbin",
+    "anchor": [
+      126.61132,
+      45.77869
+    ],
+    "heading": 0.177,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "node/3455170924",
+      "featureIds": [
+        "way/338438411"
+      ],
+      "names": [
+        "Harbin Flood Control Victory Memorial Tower",
+        "哈尔滨市人民防洪胜利纪念塔"
+      ],
+      "maxDistance": 105,
+      "wikidata": "Q10922178"
+    },
+    "source": "https://www.openstreetmap.org/node/3455170924",
+    "note": "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "minLevel": 14,
+    "elevation": 120,
+    "buildingCutout": {
+      "outline": [
+        [
+          -43,
+          -45
+        ],
+        [
+          36,
+          -45
+        ],
+        [
+          36,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          -43,
+          8
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations."
+    },
+    "bounds": [
+      126.61064285,
+      45.77820321,
+      126.61199715,
+      45.77917679
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c60c3d0fec25dbb6f5eaffd04492186c718c7130eb81616718053c31e293b9a8",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2b7e94bbad02b957a7b79db6d07e4294c84edcd8d8444528291f8caa01d48061",
+          "camera": {
+            "eye": [
+              0,
+              3620,
+              0
+            ],
+            "look": [
+              0,
+              126.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:14685c08de838990eba24a59624c460660916b9da98ae1b9194bca3416e32dbf",
+          "camera": {
+            "eye": [
+              104.62717714323881,
+              203.41559999999998,
+              161.5820359247813
+            ],
+            "look": [
+              0,
+              126.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4d15059949c3c4cc1d9f3232e09e59903eb4d684c1597715bdd610d96fe992a5",
+          "camera": {
+            "eye": [
+              -104.62717714323881,
+              203.41559999999998,
+              -161.5820359247813
+            ],
+            "look": [
+              0,
+              126.96,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7f414c9d23ef8bc42a9edb542ea8c9c74d3b4512d4f4184fafd631284542cecb",
+          "camera": {
+            "eye": [
+              50.155949885248056,
+              145,
+              70.26649764367428
+            ],
+            "look": [
+              -4.713901471651189,
+              128,
+              -9.315531810667856
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:243ff82324d0a5a31d955f3f868c8da329d01a760a8a2fe2ed012c1960883788",
+          "camera": {
+            "eye": [
+              10.340092203267648,
+              124,
+              12.372651018594341
+            ],
+            "look": [
+              0,
+              126,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2008ba51fed7bca48d36c70ce1b8e01bf218e81b0cdc7f787c0a55985ede34e6",
+          "camera": {
+            "eye": [
+              -64.1132960741229,
+              160,
+              -68.78579262109187
+            ],
+            "look": [
+              -4.713901471651189,
+              127,
+              -9.315531810667856
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "node/3455170924 v8",
+      "way/338438411 v1"
+    ],
+    "base": 120,
+    "baseR": 120,
+    "structure": 120,
+    "contacts": [
+      {
+        "maxGap": -1.4600249528884888,
+        "half": -1,
+        "probes": 66,
+        "below": 66,
+        "maxEmbed": 1.4600249528884888,
+        "minY": 118.5
+      },
+      {
+        "maxGap": -1.4600249528884888,
+        "half": 1,
+        "probes": 60,
+        "below": 60,
+        "maxEmbed": 1.4600249528884888,
+        "minY": 118.5
+      }
+    ],
+    "planetGaps": [
+      -1.4600249528884888,
+      -1.4600249528884888,
+      -1.4600249528884888
+    ],
+    "regionalGaps": [
+      -1.4600249528884888,
+      -1.4600249528884888,
+      -1.4600249528884888
+    ],
+    "grades": [
+      {
+        "name": "Harbin Flood Control Victory Memorial Tower entrance and foundation",
+        "hash": "sha256:e6e0e69661e5ab778e8de14489ade94fc56bb234880b77a3e8c5d52667f57089"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27908-11686",
+      "hash": "sha256:5e74730afc9b359aeb3c24185350cc9b1fe0425cd1fb3a4e8ab79096969a3885"
+    },
+    {
+      "path": "world-13-6977-2921",
+      "hash": "sha256:0b68586a52cfa10ddfa978e5e4ceb99c59a4c6c59a5827aedf66e8351e10b546"
+    },
+    {
+      "path": "terrarium-14-13954-5843",
+      "hash": "sha256:fd1870def12888d95c712c2c6117fab06d5915ab20a481218eb39636630c7a17"
+    }
+  ],
+  "notes": "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations. All 126 lower probes stay embedded across the extended arc. The mapped colonnade and small generated blocks under the shaft are replaced."
+}

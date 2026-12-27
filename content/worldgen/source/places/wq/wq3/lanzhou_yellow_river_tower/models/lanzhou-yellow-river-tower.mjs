@@ -104,14 +104,33 @@ function deck(out, y, Y, w, d, detail) {
     }
   }
 }
-function platform(out, detail) {
-  abox(out, 'base', [-40, 0, -34], [40, 3.7, 34], paving);
+function platform(target, detail) {
+  function scaled(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = [normal[0] / 0.575, normal[1], normal[2] / 0.67],
+        len = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map(([x, y, z]) => [x * 0.575, y, z * 0.67]),
+        n.map((v) => v / len),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: scaled('addQuad'),
+    addTriangle: scaled('addTriangle'),
+    addConvexPolygon: scaled('addConvexPolygon'),
+  };
+  abox(out, 'base', [-40, -1.5, -34], [40, 3.7, 34], paving);
   abox(out, 'wall', [-37.2, 3.7, -31.4], [37.2, 12.1, 30.55], cream[0]);
   abox(out, 'base', [-38.2, 12.1, -32], [38.2, 15.89, 31.2], cream[1]);
   const n = detail === 'master' ? 32 : detail === 'district' ? 19 : 10;
   for (let j = 0; j < n; j++) {
     const z = 58.89 - (j * 27.8) / n;
-    abox(out, 'base', [-16.6, 0, z - 27.8 / n - 0.07], [16.6, ((j + 1) * 15.89) / n, z], paving);
+    abox(out, 'base', [-16.6, -1.5, z - 27.8 / n - 0.07], [16.6, ((j + 1) * 15.89) / n, z], paving);
   }
   for (const side of [-1, 1])
     beam(
@@ -123,10 +142,6 @@ function platform(out, detail) {
       0.64,
       cream[2],
     );
-  for (const x of [-28.6, 28.6]) {
-    abox(out, 'red', [x - 8.53, 15.88, -3.37], [x + 8.53, 20.9, 8.92], wood[0]);
-    abox(out, 'slate', [x - 9.52, 20.9, -4.29], [x + 9.52, 21.39, 9.84], slate[2]);
-  }
   if (detail !== 'skyline') {
     for (const x of [-27, -19, -10, 0, 10, 19, 27]) {
       abox(out, 'detail', [x - 0.15, 12.23, 30.58], [x + 0.15, 15.76, 30.82], cream[3]);

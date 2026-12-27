@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** The east-channel three-span Haicang suspension crossing. */
 import {
   beam,
@@ -35,12 +36,14 @@ const cable = rgb('838f87'),
   road = rgb('636b65'),
   marks = rgb('d3cbb6');
 
-const deck = (z) => 61.1 + 1.8 * (1 - Math.pow(z / 554, 2));
-const central = (z) => 71.4 + 61.15 * Math.pow(z / 324, 2) + (1.05 * z) / 324;
+// Match the exposed asphalt surface at the station heights in replaceRoads.
+const deck = (z) =>
+  Math.abs(z) <= 324 ? 59.8 - (2.4 * Math.abs(z)) / 324 : 57.4 - (4.6 * (Math.abs(z) - 324)) / 230;
+const central = (z) => 72 + 61 * (z / 324) ** 2;
 function sideCable(z) {
   const start = z < 0 ? -324 : 324;
   const frac = (Math.abs(z) - 324) / 230;
-  return 55.5 + (central(start) - 55.5) * (1 - Math.pow(frac, 0.82));
+  return 49 + (central(start) - 49) * (1 - frac) * (1 - 0.17 * frac);
 }
 function deckAssembly(out, detail) {
   const z = detail
@@ -84,22 +87,22 @@ function deckAssembly(out, detail) {
       const posts = [0, 25, 50, 80][detail];
       for (let i = 0; i < posts; i++) {
         const v = -545 + (1090 * i) / (posts - 1);
-        beam(out, 'steel', [x, deck(v), v], [x, deck(v) + 0.91, v], 0.13, 0.12, darker);
+        beam(out, 'steel', [x, deck(v) - 0.12, v], [x, deck(v) + 0.91, v], 0.13, 0.12, darker);
       }
     }
   }
   if (detail > 1) {
     const laneCount = detail === 2 ? 16 : 31;
-    for (const line of [-12.2, -8.6, -3.94, 3.94, 8.6, 12.2]) {
+    for (const line of [-10, -5, 5, 10]) {
       for (let i = 0; i < laneCount; i++) {
         const z = -549 + (1098 * i) / laneCount;
         beam(
           out,
           'road',
-          [line, deck(z) + 0.22, z],
-          [line, deck(z + 14) + 0.22, z + 14],
+          [line, deck(z) + 0.25, z],
+          [line, deck(z + 14) + 0.25, z + 14],
           0.12,
-          0.038,
+          0.08,
           marks,
         );
       }
@@ -110,7 +113,7 @@ function tower(out, z, detail) {
   for (const side of [-1, 1]) {
     const at = (y, x, w, d) => chamferedRectangle(side * x, y, z, w, d, 0.92);
     const rings = [
-      at(-1.45, 18.82, 10.6, 13.9),
+      at(-9, 18.82, 10.6, 13.9),
       at(1.38, 18.79, 10.3, 13.5),
       at(22.75, 18.32, 9.0, 11.7),
       at(63, 17.6, 8.15, 10.1),
@@ -138,8 +141,8 @@ function tower(out, z, detail) {
   }
   for (const [y, width, height, depth] of [
     [31.2, 35.9, 5.3, 6.4],
-    [68.3, 35.56, 8.0, 7.2],
-    [113.2, 34.14, 6.2, 6.45],
+    [76, 35.56, 8.0, 7.2],
+    [126, 34.14, 6.2, 6.45],
   ]) {
     loft(
       out,
@@ -166,18 +169,26 @@ function cableSets(out, detail) {
     tubePath(out, 'cable', sample(segments, -324, 324, central), radius, cable, sides);
     for (const s of [-1, 1])
       tubePath(out, 'cable', sample(sideCount, s * 324, s * 554, sideCable), radius, cable, sides);
-    const division = [8, 23, 37, 47][detail];
+    const division = segments;
     for (let i = 1; i < division; i++) {
       const v = -324 + (648 * i) / division;
-      beam(out, 'cable', [x, deck(v), v], [x, central(v), v], detail ? 0.19 : 0.38, 0.2, cable);
+      beam(
+        out,
+        'cable',
+        [x, deck(v) - 0.13, v],
+        [x, central(v), v],
+        detail ? 0.19 : 0.38,
+        0.2,
+        cable,
+      );
     }
     if (detail) {
-      const n = [0, 8, 13, 17][detail];
+      const n = sideCount;
       for (const s of [-1, 1])
         for (let i = 1; i < n; i++) {
           const v = s * (324 + (230 * i) / n);
           if (sideCable(v) <= deck(v) + 0.12) continue;
-          beam(out, 'cable', [x, deck(v), v], [x, sideCable(v), v], 0.18, 0.17, cable);
+          beam(out, 'cable', [x, deck(v) - 0.13, v], [x, sideCable(v), v], 0.18, 0.17, cable);
         }
     }
   }
@@ -189,25 +200,32 @@ function anchorBlocks(out, detail) {
     loft(
       out,
       'concrete',
-      [
-        rim(-3.12, 50.2, 38.1),
-        rim(16.1, 46.2, 38.1),
-        rim(49.45, 36.7, 15.3),
-        rim(57.75, 33.81, 9.1),
-      ],
+      [rim(-9, 50.2, 38.1), rim(16.1, 46.2, 38.1), rim(45, 36.7, 15.3), rim(49.8, 33.81, 9.1)],
       darker,
     );
-    if (detail) box(out, 'concrete', [-16.31, 51.23, z - 9.63], [16.31, 58.72, z + 9.63], concrete);
+    if (detail) box(out, 'concrete', [-16.31, 47.1, z - 9.63], [16.31, 50.2, z + 9.63], concrete);
   }
 }
-function bridge(out, detail) {
+function bridge(target, detail) {
+  // The section builder sweeps along Z. The viewer clips bridge approaches along local X.
+  const rotate = ([x, y, z]) => [z, y, -x];
+  const turn =
+    (method) =>
+    (slot, ref, points, normal, ...rest) =>
+      target[method](slot, ref, points.map(rotate), rotate(normal), ...rest);
+  const out = {
+    addQuad: turn('addQuad'),
+    addTriangle: turn('addTriangle'),
+    addConvexPolygon: turn('addConvexPolygon'),
+  };
+
   deckAssembly(out, detail);
   tower(out, -324, detail);
   tower(out, 324, detail);
   cableSets(out, detail);
   anchorBlocks(out, detail);
 }
-export const buildSkyline = (out) => bridge(out, 0);
-export const buildDistrict = (out) => bridge(out, 1);
-export const buildStreet = (out) => bridge(out, 2);
-export const buildCloseup = (out) => bridge(out, 3);
+export const buildSkyline = outward((out) => bridge(out, 0));
+export const buildDistrict = outward((out) => bridge(out, 1));
+export const buildStreet = outward((out) => bridge(out, 2));
+export const buildCloseup = outward((out) => bridge(out, 3));

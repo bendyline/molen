@@ -1,16 +1,7 @@
 # Ice Palace geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views including the adjusted frontage framing. The 35 m blue-glazed oval, tall end tower, silver roof, stepped public canopies and low terrace read across detail levels. The façade band count and outline are approximate. The original Pyatiletok arena is independent of SKA Arena. Native seating, exact facade bearing, ground and browser capture remain pending.
+The original project team reports a 35 m high main volume, four public levels and a connected single-storey ancillary terrace. The mapped drum projects about 170 by 105 m along the podium axes. Align the podium with the long southeast edge of OSM way 89289491. Shift the drum about 7 m east and 6 m north in this frame to fit way 20032110. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 500 |
-| District | 2,036 |
-| Street | 3,368 |
-| Closeup | 4,936 |
+Pale horizontal metal sections stand proud of the darker glazing. Long alternating rows of glazing and silver spandrels over the terrace. The upper skirt is broader than the middle bands.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named Ice Palace way W89289491 identifies the Pyatiletok parcel. The nearby metro gives the published visitor approach direction. Native frontage and ground controls need review. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:b10769bbd800143ddc3f132c69628ff2a03b9bff8522c50bb025898e3d9da688`.
+The open plaza around way 89289491 reads 19–21 m, against a steep rise to 54 m over the roof. Use 20 m for the terrace, lower service block and canopy columns. Enclose only the detached arena podium, oval drum and core. Keep other buildings surrounding the plaza.

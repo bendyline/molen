@@ -109,7 +109,7 @@ function tooth(out, p, q, y, h, thickness) {
 function straightCrest(out, a, b, y, detail) {
   const count = Math.max(
     2,
-    Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (detail ? 2.12 : 3.85)),
+    Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (detail ? 2.32 : 4.89)),
   );
   const point = (t) => a.map((v, k) => v + (b[k] - v) * t);
   for (let i = 0; i < count; i++)
@@ -146,7 +146,7 @@ function bastion(out, x, z, r, height, detail) {
     steps,
     [x, z],
   );
-  const points = detail ? 12 : 5;
+  const points = detail ? 12 : 4;
   const p = (a) => [x + r * 0.96 * Math.cos(a), z + r * 0.96 * Math.sin(a)];
   for (let i = 0; i < points; i++) {
     const a = ((i + 0.17) * 2 * Math.PI) / points;
@@ -169,49 +169,54 @@ function bastion(out, x, z, r, height, detail) {
   }
 }
 
+// The OSM footprint gives two rounded front projections, two square rear
+// projections and a larger corner at the northwest. Heights are estimates.
 function museum(out, detail) {
-  box(out, 'stone', [-26, 0, -18], [26, 0.25, 20], stone);
-  box(out, 'plaster', [-21, 0.22, -14.7], [21, 12.1, 12.8], tan);
-  box(out, 'plaster', [-17.4, 11.95, -14.25], [18.4, 17.55, 7.05], lightTan);
-  box(out, 'plaster', [-10.6, 17.42, -12.7], [11.7, 20.35, 1.2], tan);
-  box(out, 'plaster', [-13.6, 0.21, 12.65], [13.6, 6.58, 15.38], shade);
-  box(out, 'stone', [-14.15, 6.53, 12.53], [14.15, 7.14, 15.85], lightTan);
-  if (detail) {
-    box(out, 'lime', [-21.17, 11.25, -14.89], [21.17, 11.61, 12.91], lightTan);
-    box(out, 'lime', [-17.65, 16.75, -14.45], [18.66, 17.08, 7.25], lightTan);
-    box(out, 'stone', [-6.57, 5.6, 15.35], [6.57, 6.17, 15.47], tan);
-  }
-  for (const x of [-8.7, 0, 8.7])
-    portal(out, x, 0.43, x === 0 ? 4.25 : 3.1, x === 0 ? 4.82 : 4.03, 15.38, detail);
-  for (const x of [-13.8, -9.5, -5, 0, 5, 9.5, 13.8]) {
-    portal(out, x, 8.33, 1.36, 2.22, 12.8, detail);
-    if (detail && Math.abs(x) < 13) portal(out, x, 13.36, 1.54, 2.61, 7.06, detail);
-    if (detail) portal(out, x, 8.09, 1.31, 2.39, 14.7, detail, 2);
-  }
-  if (detail)
-    for (const dir of [1, 3])
-      for (const x of [-8.8, -3.7, 1.4, 6.5]) {
-        portal(out, x, 7.42, 1.23, 2.54, 21, detail, dir);
-        portal(out, x, 13.5, 1.17, 2.18, dir === 1 ? 18.4 : 17.4, detail, dir);
-      }
-  for (const x of [-17.8, 17.8]) bastion(out, x, 10.6, 5.3, 17.15, detail);
-  for (const x of [-18.1, 18.1]) bastion(out, x, -11.7, 4.35, x < 0 ? 19.8 : 20.4, detail);
-
-  if (detail) {
-    parapet(out, -20.96, 20.96, -14.66, 12.78, 12.12, detail);
-    parapet(out, -17.32, 18.33, -14.23, 7.03, 17.56, detail);
-    parapet(out, -10.59, 11.68, -12.63, 1.19, 20.36, detail);
-    parapet(out, -13.75, 13.75, 13.0, 15.72, 7.14, detail);
-  } else {
-    straightCrest(out, [-15.5, 12.76], [15.5, 12.76], 12.1, detail);
-    straightCrest(out, [-16.1, 7.05], [16.8, 7.05], 17.54, detail);
-    straightCrest(out, [-10.6, 1.2], [11.7, 1.2], 20.35, detail);
-    straightCrest(out, [-13.6, 15.7], [13.6, 15.7], 7.1, detail);
-  }
+  const wall = (a, b, c, d, h, tint, trim = true) => {
+    box(out, 'stone', [a, 0, b], [c, 4.36, d], stone);
+    box(out, 'plaster', [a + 0.01, 4.31, b + 0.01], [c - 0.01, h, d - 0.01], tint);
+    box(out, 'lime', [a - 0.15, h - 0.58, b - 0.15], [c + 0.15, h + 0.05, d + 0.15], lime);
+    if (trim && detail === 2)
+      parapet(out, a + 0.04, c - 0.04, b + 0.04, d - 0.04, h + 0.01, detail);
+    else straightCrest(out, [a, d], [c, d], h + 0.05, 0);
+  };
+  wall(-35.13, -33.22, 37.65, 33.37, 15.91, tan);
+  box(out, 'plaster', [-29.12, 15.65, -27.21], [30.55, 19.83, 28.73], lightTan);
+  box(out, 'lime', [-29.28, 19.23, -27.37], [30.71, 19.92, 28.92], lime);
+  box(out, 'plaster', [-21.4, 19.71, -21.83], [23.46, 23.57, 21.56], tan);
+  box(out, 'lime', [-21.6, 23.36, -22.03], [23.66, 23.92, 21.76], lime);
+  if (detail === 2) {
+    parapet(out, -29.12, 30.55, -27.21, 28.73, 19.85, 2);
+    parapet(out, -21.4, 23.46, -21.83, 21.56, 23.85, 2);
+  } else if (detail) straightCrest(out, [-21, 21.56], [23, 21.56], 23.92, 0);
+  wall(-18.31, 32.94, 18.79, 36.71, 13.81, shade, false);
+  wall(-5.58, 36.36, 5.66, 37.51, 11.51, tan, false);
+  for (const x of [-8.42, 8.39]) bastion(out, x, 35.53, 3.54, 20.14, detail);
+  wall(-11.92, -38.65, -6.64, -32.97, 17.13, shade, false);
+  wall(4.91, -38.51, 10.4, -32.99, 17.45, shade, false);
+  wall(29.65, -37.61, 39.99, -25.34, 19.14, lightTan, false);
+  portal(out, 0, 4.42, 6.1, 5.76, 37.51, detail);
   for (let j = 0; j < 3; j++)
-    box(out, 'stone', [-12.2, 0.2, 15.25], [12.2, 0.31 + j * 0.11, 17.5 - j * 0.58], stone);
+    box(out, 'stone', [-4.54, 0.11, 37.44], [4.54, 4.17 + j * 0.115, 39.19 - j * 0.48], stone);
+  if (!detail) return;
+  for (const x of [-15, -11.9, 12, 15]) portal(out, x, 4.25, 1.68, 4.23, 36.71, detail);
+  for (const x of [-31, -26, -21, 22, 27, 32])
+    for (const y of [6.82, 11.84]) portal(out, x, y, 1.54, 2.31, 33.37, detail);
+  for (const x of [-24, -19, -14, -9, -4, 1, 6, 11, 16, 21, 26]) {
+    portal(out, x, 16.68, 1.54, 2.01, 28.73, detail);
+    if (detail === 2) {
+      if (Math.abs(x) < 19) portal(out, x, 20.74, 1.48, 2.21, 21.56, detail);
+      for (const y of [7.51, 11.75]) portal(out, x, y, 1.61, 2.19, 33.22, detail, 2);
+    }
+  }
+  for (const dir of [1, 3])
+    for (let x = -27; x <= 27; x += detail === 2 ? 5 : 9) {
+      for (const y of detail === 2 ? [6.91, 11.72] : [9.12])
+        portal(out, x, y, 1.56, 2.43, dir === 1 ? 37.65 : 35.13, detail, dir);
+      if (detail === 2 && Math.abs(x) < 24)
+        portal(out, x, 16.71, 1.42, 2.14, dir === 1 ? 30.55 : 29.12, detail, dir);
+    }
 }
-
 export const buildSkyline = outward((out) => museum(out, 0), { maxTriangles: 1000 });
 export const buildDistrict = outward((out) => museum(out, 1));
 export const buildMaster = outward((out) => museum(out, 2));

@@ -1,14 +1,7 @@
-# Abdul Rahman Mosque geometry review
+# Abdul Rahman Mosque exterior
 
-Inspected the west portal, stepped stone elevations, main dome and slim twin minarets across the four level captures. The roof view confirms the large dome above its drum and the smaller cupolas around the roof edge. The western view reads as a compact high mosque distinct from Id Gah’s long, low arcade. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+Round the perpendicular offsets of OSM way 251882493 to define the connected hall, entrance range and flanking projections. The 2018 west view places the main dome near the southwest end wall. Its estimated diameter is four fifths of the 35 m hall width. The 2010 open obliques suggest towers about two dome diameters tall over the wider crossing. Use the roof width and repeated arched bays as spacing controls for the smaller domes. The repeating patterns are simplified and tower positions are estimates.
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 13,772 triangles. Model extents 75.00 × 52.75 × 70.00 m in X × Y × Z. Deterministic rebuild verified SHA-256 `7f21a0d765dcaded61b2d942ba88ce821b46e6526de7fa33dc807f08128e7240`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `7cdc02f7e4806b70f27da4f86fe12816a2dbbb882dd86199dfb770f3251b7b69`. |
-| Authored skyline and district | 740 and 3,696 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 13,772 triangles at 7 draws. SHA-256 `b1cce21117af3340d126c57171528ef353f27226449caf46bbd37a1968a88d80`. Closeup has 13,772 triangles at 7 draws. SHA-256 `b1cce21117af3340d126c57171528ef353f27226449caf46bbd37a1968a88d80`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `4884485bbeceb8a7afb44b579b8e772cb7441b8c583545b85e6a83077c05c426`. |
+OpenStreetMap way 251882493 v7 gives the stepped shoulders of the prayer hall, larger entrance block and two flanking porches. The long walls align +Z toward the southwest, close to 241 degrees, with the broad dome over the southwest end and a smaller projecting entry at the opposite end. The dome side and twin towers follow the open 2018 and 2010 photographs. Tower positions, entrance details and finished grade are approximate. Use an approximate level between the open 1804.1 m planet and 1803.2 m regional center samples. The prayer hall, attached side wings and entry plinth share this floor datum. End the transition before the separate northeast building.
 
-OpenStreetMap way 251882493 maps the building center. The 2018 western photograph faces about 88 degrees from the photographer looking into the western elevation. +Z faces out toward that west approach. Exact native footprint and z15 terrain tile 22680/13032 are absent. Native footprint edges, finished grade and entrance tie-in need a placement review.
+The masses and stepped plan follow OSM way 251882493. Vertical dimensions come from open oblique views relative to the 35 m prayer hall width. Ornament, galleries and tower lanterns are simplified. The upper roof arrangement, stair height and entrance locations are approximate. Grounds, interiors and detached buildings are outside this model.

@@ -2,7 +2,6 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
   beamPath,
-  chamferedRectangle,
   loft,
   normalFor,
   radialRing,
@@ -29,17 +28,17 @@ export const surfaces = {
   },
   finial: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.62, metallic: 0.25 },
 };
-const sand = [0.73, 0.57, 0.42],
+const sand = [0.89, 0.54, 0.32],
   pale = [0.84, 0.75, 0.59],
   dusky = [0.64, 0.5, 0.37],
   stone = [0.6, 0.53, 0.44],
   dark = [0.31, 0.31, 0.25],
   gold = [0.58, 0.43, 0.22];
 const domeColors = [
-  [0.73, 0.63, 0.46],
-  [0.78, 0.68, 0.5],
-  [0.72, 0.64, 0.48],
-  [0.77, 0.66, 0.49],
+  [0.87, 0.53, 0.32],
+  [0.94, 0.63, 0.38],
+  [0.87, 0.54, 0.35],
+  [0.95, 0.6, 0.41],
 ];
 function face(out, s, p, c) {
   quad(out, s, p, normalFor(...p.slice(0, 3)), c);
@@ -154,109 +153,145 @@ function tower(out, x, z, tier) {
     'roof',
     [
       [46.2, 0.71],
-      [49.42, 0.5],
-      [51.52, 0.13],
+      [49.42, 0.87],
+      [50.46, 1.31],
+      [51.52, 0.48],
     ].map(([y, r]) => ring(x, z, y, r, n)),
     dusky,
   );
   loft(out, 'finial', [ring(x, z, 51.45, 0.15, n), ring(x, z, 52.75, 0.056, n)], gold);
 }
-function skyline(out) {
-  box(out, 'base', [-37, 0, -32], [37, 1.2, 38], stone);
-  box(out, 'wall', [-33, 1.14, -28], [33, 16.6, 28], sand);
-  box(out, 'trim', [-33.4, 9.7, -28.4], [33.4, 10.3, 28.4], pale);
-  box(out, 'wall', [-25, 16.45, -22], [25, 22.45, 22], dusky);
-  box(out, 'wall', [-10.1, 1.19, 27.8], [10.1, 20.2, 30.48], sand);
-  arch(out, 0, 0, 1.55, 30.53, 5.67, 9.58, 4.98, 0, 0.37, 'door');
-  loft(out, 'wall', [ring(0, -2.5, 22.3, 14.45, 12), ring(0, -2.5, 26.9, 14.17, 12)], sand);
-  dome(out, 0, -2.5, 26.75, 16, 14.4, 12, 0, true);
-  tower(out, -27.3, 21.5, 0);
-  tower(out, 27.3, 21.5, 0);
-  for (const x of [-21.4, 21.4])
-    for (const z of [-18.9, 16.9]) {
-      loft(
+// OSM way 251882493 defines a long hall to the southwest and a lower
+// entrance block to the northeast. Keep each shoulder and the side porches.
+function mosque(out, tier) {
+  const detail = tier > 0;
+  const wall = (a, b, c, d, height) => {
+    box(out, 'base', [a - 0.24, 0, b - 0.22], [c + 0.24, 1.03, d + 0.22], stone);
+    box(out, 'wall', [a, 1, b], [c, height, d], sand);
+    if (detail)
+      box(
         out,
-        'roof',
-        [ring(x, z, 16.55, 3.2, 6), ring(x, z, 18.1, 3.3, 6), ring(x, z, 20.6, 0.5, 6)],
+        'trim',
+        [a - 0.16, height - 0.51, b - 0.15],
+        [c + 0.16, height + 0.04, d + 0.15],
         pale,
       );
+  };
+  wall(-15.7, 5.4, 19.1, 37.9, 17.1);
+  wall(-20.9, -35.95, 20.95, 6.1, 12.25);
+  wall(-23.4, -9.4, -20.7, 5.64, 13.26);
+  wall(20.72, -13, 25.88, 6.2, 13.34);
+  wall(-4.8, -40.4, 5.52, -35.8, 14.47);
+  wall(-6.3, 37.5, 9.6, 39.55, 16.95);
+  // A pale band, dark drum apertures and radiating facets separate the dome from the hall.
+  const n = [12, 20, 36][tier];
+  const x = 1.68,
+    z = 21.84;
+  loft(out, 'wall', [ring(x, z, 17.04, 14.45, n), ring(x, z, 20.24, 14.08, n)], dusky);
+  if (detail) {
+    loft(out, 'trim', [ring(x, z, 19.83, 14.45, n), ring(x, z, 20.41, 14.4, n)], pale);
+    for (let i = 0; i < n; i++) {
+      const p = (k, y) => [
+        x + 14.55 * Math.cos((k * 2 * Math.PI) / n),
+        y,
+        z - 14.55 * Math.sin((k * 2 * Math.PI) / n),
+      ];
+      face(
+        out,
+        'glass',
+        [p(i + 0.23, 17.21), p(i + 0.77, 17.21), p(i + 0.77, 19.67), p(i + 0.23, 19.67)],
+        dark,
+      );
     }
-}
-function mosque(out, tier) {
+  }
+  dome(out, x, z, 20.26, 13.56, 14.16, n, tier, true);
   loft(
     out,
-    'base',
-    [chamferedRectangle(0, 0, 3, 75, 70, 3), chamferedRectangle(0, 1.24, 3, 75, 70, 3)],
-    stone,
+    'finial',
+    [ring(x, z, 33.39, 1.13, 8), ring(x, z, 34.3, 1.59, 8), ring(x, z, 35.44, 0.72, 8)],
+    gold,
   );
-  box(out, 'wall', [-33, 1.24, -28], [33, 16.65, 28], sand);
-  box(out, 'wall', [-25.2, 16.54, -22], [25.2, 22.6, 22], dusky);
-  box(out, 'trim', [-33.28, 9.7, -28.28], [33.28, 10.25, 28.25], pale);
-  box(out, 'trim', [-33.4, 16.02, -28.4], [33.4, 16.71, 28.4], pale);
-  box(out, 'trim', [-25.66, 21.9, -22.38], [25.66, 22.69, 22.38], pale);
-  box(out, 'wall', [-11, 1.24, 27.8], [11, 20.4, 30.52], sand);
-  box(out, 'trim', [-11.52, 19.63, 29.45], [11.52, 20.58, 30.74], pale);
-  arch(out, 0, 0, 1.52, 30.55, 7.06, 10.4, 5.86, tier, 0.64, 'glass', [0.47, 0.47, 0.36]);
-  arch(out, 0, 0, 1.52, 30.79, 4.78, 6.44, 4.95, tier, 0.35, 'door');
-  for (const x of [-9.5, 9.5])
-    box(out, 'trim', [x - 0.36, 1.26, 30.45], [x + 0.36, 19.85, 31.08], pale);
-  for (let i = 0; i < 6; i++) {
-    const z = 30.61 + i * 0.63;
-    box(out, 'base', [-11 - i * 0.41, 0, z], [11 + i * 0.41, 1.6 - i * 0.2, z + 0.69], stone);
+  for (const x of [-18.1, 18.3]) {
+    tower(out, x, 2.12, tier);
+    box(out, 'wall', [x - 2.68, 11.48, -0.59], [x + 2.68, 18.42, 4.83], sand);
+    if (detail) box(out, 'trim', [x - 2.87, 17.8, -0.79], [x + 2.87, 18.52, 5.03], pale);
   }
-  const dn = tier === 2 ? 36 : 20;
-  loft(out, 'wall', [ring(0, -2.5, 22.55, 14.79, dn), ring(0, -2.5, 26.96, 14.78, dn)], sand);
-  loft(out, 'trim', [ring(0, -2.5, 26.24, 15.06, dn), ring(0, -2.5, 27.0, 14.93, dn)], pale);
-  dome(out, 0, -2.5, 26.8, 16.0, 14.5, dn, tier, true);
-  tower(out, -27.3, 21.5, tier);
-  tower(out, 27.3, 21.5, tier);
-  const positions = [
-    [-24, -20],
-    [-14, -21],
-    [-4.6, -21],
-    [4.6, -21],
-    [14, -21],
-    [24, -20],
-    [-28, -12],
-    [-28, -3],
-    [-28, 6],
-    [-28, 15],
-    [28, -12],
-    [28, -3],
-    [28, 6],
-    [28, 15],
-    [-23, 22],
-    [-15, 22],
-    [15, 22],
-    [23, 22],
-  ];
-  for (const [i, [x, z]] of positions.entries()) {
-    if (tier === 1 && i % 2 === 1) continue;
-    const atY = 16.63;
-    const big = Math.abs(x) > 21 && Math.abs(z) > 14;
-    const size = big ? 3.05 : 1.93,
-      n = tier === 2 ? 12 : 7;
-    loft(
-      out,
-      'wall',
-      [ring(x, z, atY, size * 0.88, n), ring(x, z, atY + 1.38, size * 0.93, n)],
-      sand,
-    );
-    dome(out, x, z, atY + 1.27, big ? 3.74 : 2.49, size, n, tier);
-  }
-  const panes = tier === 2 ? 9 : 7;
-  for (let side = 0; side < 4; side++)
-    for (let i = 0; i < panes; i++) {
-      const half = side % 2 ? 26.8 : 31.8;
-      const x = half * (((i + 0.5) * 2) / panes - 1);
-      const front = side % 2 ? 33.04 : 28.05;
-      if (side === 0 && Math.abs(x) < 11.6) continue;
-      arch(out, side, x, 2.27, front, 1.73, 4.25, 1.85, tier, tier === 2 ? 0.17 : 0);
-      arch(out, side, x, 10.71, front, 1.47, 2.62, 1.53, tier, 0);
-      if (tier === 2 && i % 2 === 0)
-        arch(out, side, x * 0.69, 17.22, side % 2 ? 25.26 : 22.07, 1.42, 2.12, 1.34, tier, 0);
+  if (!detail) return;
+  // The lower roofline is estimated from the open oblique view.
+  for (const x of [-15.5, 0, 15.5]) {
+    for (const z of [-25.6, -10.2]) {
+      loft(out, 'wall', [ring(x, z, 12.1, 4, 10), ring(x, z, 13, 4, 10)], dusky);
+      dome(out, x, z, 12.94, 3.85, 4.1, tier === 2 ? 14 : 7, tier);
     }
+  }
+  if (tier === 2)
+    for (const x of [-9, -4.5, 0, 4.5, 9]) dome(out, x, -33.5, 12.2, 2.3, 2, 10, tier);
+  for (const [side, faceZ, offset] of [
+    [1, 19.14, -1],
+    [3, 15.74, 1],
+  ]) {
+    for (const u of [10.2, 15.98, 21.76, 27.54, 33.32]) {
+      arch(out, side, offset * u, 2.1, faceZ, 1.48, 6.58, 2.67, tier, tier === 2 ? 0.18 : 0);
+      if (tier === 2) arch(out, side, offset * u, 12.1, faceZ, 1.13, 1.91, 1.63, tier, 0);
+    }
+  }
+  for (const [side, faceZ, offset] of [
+    [1, 21, 1],
+    [3, 20.95, -1],
+  ]) {
+    for (const u of [15.86, 21.57, 27.28, 32.99])
+      arch(out, side, offset * u, 2.08, faceZ, 1.78, 5.31, 2.48, tier, tier === 2 ? 0.18 : 0);
+  }
+  for (const u of [-11, 14.2]) {
+    arch(out, 0, u, 2.1, 37.97, 1.84, 7.03, 2.36, tier, 0.17);
+    if (tier === 2)
+      for (const dx of [-3.25, 3.25])
+        box(out, 'trim', [u + dx - 0.31, 1.09, 37.87], [u + dx + 0.31, 16.9, 38.27], pale);
+  }
+  box(out, 'trim', [-6.53, 13.72, 39.45], [9.83, 15.53, 39.83], dusky);
+  beamPath(
+    out,
+    'trim',
+    [
+      [-5, 1.1, 39.71],
+      [1.65, 6.54, 39.71],
+      [8.3, 1.1, 39.71],
+    ],
+    0.36,
+    0.29,
+    pale,
+  );
+  arch(out, 2, -0.35, 1.14, 40.44, 3.28, 6.8, 3.51, tier, 0.32, 'door');
+  for (const u of [-17, -9.5, 9.5, 17])
+    arch(out, 2, u, 2.1, 36.01, 1.95, 4.6, 2.33, tier, tier === 2 ? 0.21 : 0);
+  for (let i = 0; i < 4; i++)
+    box(
+      out,
+      'base',
+      [-3.82 - i * 0.27, 0, -40.77 - i * 0.39],
+      [4.53 + i * 0.27, 1.05 - i * 0.25, -40.33 - i * 0.39],
+      stone,
+    );
+  for (const [side, faceZ, offset] of [
+    [1, 25.94, 1],
+    [3, 23.46, -1],
+  ]) {
+    for (const j of [-4, 0, 4])
+      arch(
+        out,
+        side,
+        offset * (j + 2.1),
+        1.31,
+        faceZ,
+        1.31,
+        5.1,
+        2.36,
+        tier,
+        tier === 2 ? 0.19 : 0,
+        j === 0 ? 'door' : 'glass',
+      );
+  }
 }
 export const buildModel = (out) => mosque(out, 2);
 export const buildDistrict = (out) => mosque(out, 1);
-export const buildSkyline = skyline;
+export const buildSkyline = (out) => mosque(out, 0);

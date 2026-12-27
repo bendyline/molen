@@ -1,4 +1,6 @@
 /** Elevated Ladozhsky rail concourse and arched light-hall roof ranges. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   loft,
@@ -9,6 +11,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
+  brick: { slot: 'wall', graph: 'brick', roughness: 0.84 },
   stone: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83 },
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.68 },
   frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.61 },
@@ -20,7 +23,7 @@ export const surfaces = {
   },
 };
 const limestone = rgb('bdbfb7'),
-  pale = rgb('cdd1cb'),
+  pale = rgb('455157'),
   silver = rgb('bfc8ca');
 const slate = rgb('98a9ae'),
   seam = rgb('a2aaab'),
@@ -30,13 +33,13 @@ function face(out, slot, points, color) {
   quad(out, slot, points, normalFor(...points), color);
 }
 function vault(out, x, width, depth, top, detail) {
-  const count = [8, 12, 20, 28][detail];
+  const count = [6, 10, 18, 28][detail];
   const start = 14.2,
     rise = top - start;
   const radius = width / 2;
   const at = (angle, z, extra = 0) => [
     x + (radius + extra) * Math.cos(angle),
-    start + (rise + extra) * Math.sin(angle),
+    start + (rise + extra) * Math.sin(angle) * (1 - 0.39 * Math.abs(Math.cos(angle))),
     z,
   ];
   for (let i = 0; i < count; i++) {
@@ -59,8 +62,8 @@ function vault(out, x, width, depth, top, detail) {
       quad(out, 'glazing', order, [0, 0, sign], i % 3 === 0 ? shade : glass);
       if (detail) {
         const zz = z + sign * 0.09;
-        beam(out, 'frame', [u[0], 8.9, zz], [u[0], u[1], zz], 0.15, 0.15, pale);
-        beam(out, 'frame', at(a, z + sign * 0.12), at(b, z + sign * 0.12), 0.32, 0.31, pale);
+        beam(out, 'frame', [u[0], 8.9, zz], [u[0], u[1], zz], 0.18, 0.18, pale);
+        beam(out, 'frame', at(a, z + sign * 0.12), at(b, z + sign * 0.12), 0.5, 0.43, pale);
       }
     }
   }
@@ -88,74 +91,59 @@ function vault(out, x, width, depth, top, detail) {
     }
   }
 }
-function turret(out, x, z, detail) {
-  const segments = [6, 10, 16, 22][detail];
-  const rings = [
-    radialRing(6.5, 3.35, 3.35, segments, [x, z]),
-    radialRing(16.86, 3.06, 3.06, segments, [x, z]),
-    radialRing(23.1, 3.07, 3.07, segments, [x, z]),
-    radialRing(23.68, 2.26, 2.26, segments, [x, z]),
-  ];
-  loft(out, 'glazing', rings, slate);
-  loft(
-    out,
-    'roof',
-    [
-      radialRing(23.22, 3.42, 3.42, segments, [x, z]),
-      radialRing(24.19, 3.07, 3.07, segments, [x, z]),
-      radialRing(24.82, 2.31, 2.31, segments, [x, z]),
-    ],
-    silver,
-  );
-  if (detail)
-    for (const y of [10.83, 15.12, 19.38, 21.32]) {
-      loft(
-        out,
-        'frame',
-        [
-          radialRing(y, 3.13, 3.13, segments, [x, z]),
-          radialRing(y + 0.16, 3.14, 3.14, segments, [x, z]),
-        ],
-        seam,
-      );
-    }
-}
-function concourse(out, detail) {
-  box(out, 'stone', [-82, 6.08, -42.8], [82, 8.88, 41.6], limestone);
-  box(out, 'frame', [-82.45, 8.38, -43.08], [82.45, 8.9, 41.9], pale);
-  for (const cx of [-73.5, -48.1, -24.15, 0, 24.15, 48.1, 73.5]) {
-    for (const z of [-31.5, 19.5]) {
-      box(out, 'stone', [cx - 1.23, -0.29, z - 1.52], [cx + 1.23, 6.38, z + 1.52], limestone);
-      if (detail) box(out, 'stone', [cx - 1.75, 5.49, z - 2.47], [cx + 1.75, 6.24, z + 2.47], pale);
-    }
-  }
-  for (const sign of [-1, 1]) {
-    const x = sign * 71.7;
-    box(out, 'stone', [x - 8.85, -0.26, -9.95], [x + 8.85, 8.88, 29.1], limestone);
-    box(out, 'glazing', [x - 8.38, 0.9, 28.93], [x + 8.38, 7.2, 29.48], shade);
-  }
-  box(out, 'stone', [-38, -0.31, 38.52], [38, 1.34, 54.1], limestone);
-  box(out, 'glazing', [-34.8, 1.31, 39.1], [34.8, 6.7, 53.63], glass);
-  box(out, 'roof', [-37.56, 6.58, 37.88], [37.56, 7.28, 56.64], silver);
+
+function office(out, detail) {
+  const count = [12, 18, 32, 48][detail];
+  const ring = (y, radius) => radialRing(y, radius, radius, count, [45, 1]);
+  const brick = rgb('a07869');
+  loft(out, 'brick', [ring(-0.4, 14.45), ring(23, 14.45)], brick);
+  loft(out, 'roof', [ring(22.84, 14.74), ring(23.57, 14.74)], slate);
   if (detail) {
-    const n = [0, 7, 13, 17][detail];
-    for (let i = 0; i < n; i++) {
-      const x = -36.16 + (72.32 * i) / (n - 1);
-      beam(out, 'frame', [x, 1.24, 54.46], [x, 6.77, 55.53], 0.21, 0.21, pale);
+    const point = (t, y) => [45 + Math.cos(t) * 14.56, y, 1 + Math.sin(t) * 14.56];
+    for (let k = 0; k < count; k++) {
+      const a = ((k + 0.23) * 2 * Math.PI) / count,
+        b = ((k + 0.75) * 2 * Math.PI) / count;
+      for (const y of [1, 5, 10, 13.6, 17.2, 20.6]) {
+        const pane = [point(a, y), point(a, y + 2), point(b, y + 2), point(b, y)];
+        face(out, 'glazing', pane, shade);
+        face(out, 'glazing', [...pane].reverse(), shade);
+        if (detail > 1) beam(out, 'frame', point(a, y), point(b, y), 0.25, 0.14, limestone);
+        if (detail === 3) beam(out, 'frame', point(a, y), point(a, y + 2), 0.1, 0.14, pale);
+      }
     }
   }
 }
 function station(out, detail) {
-  concourse(out, detail);
+  box(out, 'stone', [-29.7, 6.85, -32.6], [31.9, 8.91, 32.6], limestone);
+  for (const z of [-29, -1, 29]) {
+    for (const x of [-27, -18, -9, 0, 9, 18, 27]) {
+      box(out, 'stone', [x - 0.68, -0.35, z - 0.85], [x + 0.68, 6.97, z + 0.85], limestone);
+      if (detail) box(out, 'stone', [x - 1, 6.25, z - 1.12], [x + 1, 6.9, z + 1.12], silver);
+    }
+  }
+  for (const side of [-1, 1]) {
+    const x = side * 28;
+    box(out, 'brick', [x - 1.32, 8.49, -30.38], [x + 1.32, 19, 30.38], rgb('9b7666'));
+    for (const z of [-29, 29]) {
+      const n = [5, 8, 12, 16][detail];
+      loft(
+        out,
+        'frame',
+        [radialRing(18, 1.1, 1.1, n, [x, z]), radialRing(25, 1.1, 1.1, n, [x, z])],
+        slate,
+      );
+    }
+  }
   for (const [cx, width, depth, rise] of [
-    [-52.3, 46.3, 39.4, 24.4],
-    [0, 52.9, 40.9, 26.45],
-    [52.3, 46.3, 39.4, 24.4],
-  ])
+    [-18.75, 16.4, 29, 24.5],
+    [0, 20, 30, 26.45],
+    [18.75, 16.4, 29, 24.5],
+  ]) {
     vault(out, cx, width, depth, rise, detail);
-  for (const x of [-78.82, -27.05, 27.05, 78.82]) turret(out, x, 39.58, detail);
+  }
+  office(out, detail);
 }
-export const buildSkyline = (out) => station(out, 0);
-export const buildDistrict = (out) => station(out, 1);
-export const buildStreet = (out) => station(out, 2);
-export const buildCloseup = (out) => station(out, 3);
+export const buildSkyline = layered(outward((out) => station(out, 0), { maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => station(out, 1), { maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => station(out, 2), { maxTriangles: 16000 }));
+export const buildCloseup = layered(outward((out) => station(out, 3), { maxTriangles: 64000 }));

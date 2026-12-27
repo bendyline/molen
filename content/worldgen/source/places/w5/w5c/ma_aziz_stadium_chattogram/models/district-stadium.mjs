@@ -4,7 +4,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { fieldRing } from './mapped-field-ring.mjs';
+import { fieldRing, outerRing } from './mapped-field-ring.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
@@ -15,18 +15,18 @@ export const surfaces = {
   shade: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.91 },
 };
 const old = rgb('a7a39b'),
-  stairs = rgb('b5b2a6'),
-  upper = rgb('989790');
+  stairs = rgb('b5b2a6');
+
 const roof = rgb('85918d'),
   grass = rgb('759555'),
   pitch = rgb('a59466'),
   dark = rgb('52615e');
-function point(a, outward, y) {
+function radius(a, boundary) {
   const x = Math.cos(a),
     z = Math.sin(a);
-  for (let i = 0; i < fieldRing.length; i++) {
-    const [ex, ez] = fieldRing[i],
-      [nx, nz] = fieldRing[(i + 1) % fieldRing.length];
+  for (let i = 0; i < boundary.length; i++) {
+    const [ex, ez] = boundary[i],
+      [nx, nz] = boundary[(i + 1) % boundary.length];
     const dx = nx - ex,
       dz = nz - ez;
     const scale = x * dz - z * dx;
@@ -34,13 +34,49 @@ function point(a, outward, y) {
     const portion = (ex * z - ez * x) / scale;
     if (portion < -0.000001 || portion > 1.000001) continue;
     const r = (ex * dz - ez * dx) / scale;
-    if (r > 0) return [(r + outward) * x, y, (r + outward) * z];
+    if (r > 0) return r;
   }
   throw new Error('Mapped stadium field must surround the local origin.');
 }
 
+// Interpolate from the pitch edge to the outer wall along each radial cut.
+function point(a, offset, y) {
+  const t = offset / 20,
+    r = (1 - t) * radius(a, fieldRing) + t * radius(a, outerRing);
+  return [r * Math.cos(a), y, r * Math.sin(a)];
+}
 function gallery(out, a, b, rows, depth, height, segments, offset = 0, base = 0) {
   const t = (i) => a + ((b - a) * i) / segments;
+
+  if (base) {
+    // The exposed end cheeks and soffit carry the upper deck back to the lower rake.
+    for (let k = 0; k < segments; k++) {
+      const u = t(k),
+        v = t(k + 1);
+      quad4(
+        out,
+        'stand',
+        point(u, offset, base),
+        point(v, offset, base),
+        point(v, offset + depth, base - 0.12),
+        point(u, offset + depth, base - 0.12),
+        old,
+      );
+    }
+    for (const end of [a, b])
+      for (let j = 0; j < rows; j++) {
+        const r0 = offset + (j * depth) / rows,
+          r1 = offset + ((j + 1) * depth) / rows,
+          y = base + ((j + 1) * height) / rows;
+        const pts = [
+          point(end, r0, base - (0.12 * j) / rows),
+          point(end, r1, base - (0.12 * (j + 1)) / rows),
+          point(end, r1, y),
+          point(end, r0, y),
+        ];
+        quad4(out, 'stand', ...(end === a ? pts : pts.reverse()), old);
+      }
+  }
   for (let j = 0; j < rows; j++) {
     const r0 = offset + (j * depth) / rows,
       r1 = offset + ((j + 1) * depth) / rows;
@@ -65,22 +101,26 @@ function gallery(out, a, b, rows, depth, height, segments, offset = 0, base = 0)
         point(v, r0, y1),
         point(v, r1, y1),
         point(u, r1, y1),
-        j % 2 ? stairs : upper,
+        j % 6 === 0
+          ? stairs
+          : a < Math.PI / 2
+            ? rgb('8fb2a1')
+            : a < Math.PI
+              ? rgb('adbbac')
+              : a < 1.5 * Math.PI
+                ? rgb('d5c296')
+                : rgb('83aebd'),
       );
       if (j === rows - 1)
         quad4(
           out,
           'stand',
-          point(v, r1, base),
-          point(u, r1, base),
+          point(v, r1, base ? base - 0.12 : -8),
+          point(u, r1, base ? base - 0.12 : -8),
           point(u, r1, y1),
           point(v, r1, y1),
           old,
         );
-    }
-    for (const u of [a, b]) {
-      const pts = [point(u, r0, base), point(u, r1, base), point(u, r1, y1), point(u, r0, y1)];
-      quad4(out, 'stand', ...(u === a ? pts : pts.reverse()), old);
     }
   }
 }
@@ -93,7 +133,7 @@ function tower(out, x, z, level, tier) {
         box(
           out,
           'roof',
-          [x + i * s - 0.14, 0, z + j * s - 0.14],
+          [x + i * s - 0.14, -8, z + j * s - 0.14],
           [x + i * s + 0.14, level, z + j * s + 0.14],
           roof,
         );
@@ -106,7 +146,7 @@ function tower(out, x, z, level, tier) {
         roof,
       );
     }
-  } else box(out, 'roof', [x - 0.41, 0, z - 0.41], [x + 0.41, level, z + 0.41], roof);
+  } else box(out, 'roof', [x - 0.41, -8, z - 0.41], [x + 0.41, level, z + 0.41], roof);
   box(out, 'roof', [x - 2.46, level - 0.37, z - 0.53], [x + 2.46, level + 1.34, z + 0.53], roof);
   if (tier)
     for (let i = 0; i < 5; i++) {
@@ -128,56 +168,41 @@ function build(out, tier) {
     tri(out, 'lawn', [0, 0.03, 0], [c, 0.03, d], [a, 0.03, b], grass);
   }
   if (tier) box(out, 'lawn', [-1.65, 0, -10.06], [1.65, 0.055, 10.06], pitch);
-  const sectors = [
-    [0.06, 0.73],
-    [0.8, 1.56],
-    [1.63, 2.32],
-    [2.41, 3.07],
-    [3.15, 3.89],
-    [3.98, 4.72],
-    [4.79, 5.51],
-    [5.6, 6.21],
-  ];
-  for (const [i, [a, b]] of sectors.entries()) {
-    gallery(
-      out,
-      a,
-      b,
-      tier === 2 ? 8 : tier === 1 ? 5 : 2,
-      13.0,
-      i === 4 || i === 3 ? 6.51 : 5.27,
-      tier === 2 ? 7 : tier === 1 ? 4 : 3,
-    );
+
+  const cuts = tier === 2 ? 18 : tier ? 10 : 4;
+  const rows = tier === 2 ? 16 : tier ? 7 : 3;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    gallery(out, a, ((i + 1) * Math.PI) / 4, rows, 20, 8.5, cuts);
   }
   gallery(
     out,
-    2.545,
-    3.73,
-    tier === 2 ? 7 : tier ? 4 : 2,
-    8.1,
-    4.62,
-    tier === 2 ? 12 : tier ? 7 : 4,
-    10.8,
-    6.1,
+    2.67,
+    3.62,
+    tier === 2 ? 12 : tier ? 5 : 3,
+    10,
+    4.3,
+    tier === 2 ? 28 : tier ? 14 : 6,
+    9.75,
+    8.38,
   );
-  box(out, 'stand', [98, 0, -19.5], [112.87, 10.57, 20.2], old);
-  box(out, 'rim', [97.12, 10.25, -20.31], [114.29, 10.92, 21.02], stairs);
-  box(out, 'roof', [100.16, 15.1, -18.9], [113.09, 15.7, 18.96], roof);
-  box(out, 'shade', [102.07, 11.05, -17.5], [111.94, 15.11, 17.19], dark);
-  box(out, 'stand', [-16.3, 0, -126.8], [16.31, 8.67, -114], old);
-  box(out, 'roof', [-17.1, 8.49, -127.3], [17.07, 9.04, -113.19], roof);
+  // Short covered pavilion on the east, a separate box on the north end.
+  box(out, 'stand', [81.02, 4, -17], [86.48, 12.1, 17], old);
+  box(out, 'shade', [80.93, 9.2, -16.86], [86.56, 11.67, 16.86], dark);
+  box(out, 'roof', [77, 12.02, -17.55], [87.35, 12.51, 17.55], rgb('79a6b7'));
+  box(out, 'stand', [-17.22, 6.3, -105.6], [7.2, 12.1, -99.18], old);
+  box(out, 'roof', [-17.62, 12, -106], [7.64, 12.54, -98.72], roof);
   if (tier) {
-    for (let j = 0; j < 7; j++) {
-      const z = (j - 3) * 5.23;
-      box(out, 'rim', [99.79, 10.69, z - 0.18], [100.34, 15.16, z + 0.18], stairs);
-      box(out, 'shade', [97.973, 3.93, z - 1.53], [98.01, 6.7, z + 1.53], dark);
-    }
-    for (const x of [-11, -5.5, 0, 5.5, 11])
-      box(out, 'shade', [x - 1.59, 5.78, -114.02], [x + 1.59, 7.82, -113.94], dark);
+    for (let j = -3; j <= 3; j++)
+      box(out, 'rim', [80.62, 8.64, j * 5 - 0.17], [81.13, 12.1, j * 5 + 0.17], stairs);
+    for (let j = -2; j <= 2; j++)
+      box(out, 'shade', [-6.8 + j * 4.6, 9.7, -99.36], [-3.1 + j * 4.6, 11.42, -99.09], dark);
   }
-  for (const x of [-83.6, 85.6]) for (const z of [-91, 91]) tower(out, x, z, 34.1, tier);
+  for (const a of [0.78, 2.29, 3.95, 5.49]) {
+    const [x, , z] = point(a, 17.4, 0);
+    tower(out, x, z, 34.1, tier);
+  }
 }
-
 export const buildMaster = outward((out) => build(out, 2));
 export const buildDistrict = outward((out) => build(out, 1));
 export const buildSkyline = outward((out) => build(out, 0));

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.potemkin_stairs",
   "inputHash": "sha256:41e6746315f5ed04c695f6800243a6a5c69a067eac83eac9fec2d47275768d8f",
+  "sourceHash": "sha256:9512317ec5b507dbf598c774f216f04526520c5aaebb35f55eb1033de636032f",
+  "runtimeHash": "sha256:97f41f449f570feaeac1e9817c5f8d0beb4d8f1effff88c0c8301efa8140db55",
   "placementHash": "sha256:66884e1d0ddbbbde7840f70af8556d7f3deb84c51ed89241162dc77f5a0fa4ea",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "potemkin.stairs",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "potemkin.stairs",
     "title": "Potemkin Stairs",
@@ -69,5 +77,204 @@
     "source": "https://www.openstreetmap.org/way/715780224",
     "note": "The middle of the stairs stands at the anchor; +Z runs down to the port. Y = 0 is the pavement at the foot (5.7 m); the head is 27 m above it. Ground is graded at the head (32.4 m) and the foot (5.4 m) in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:cf923c3a55597424d782650db6b929ee70ebcd061225745f4550f2fb87f80144",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:687286190cb8a5a5c30393d672044d4752ec76aeedf9e12b886eef85cae7665b",
+          "camera": {
+            "eye": [
+              173.05332410698256,
+              157.66979999999998,
+              -305.03065928421637
+            ],
+            "look": [
+              0,
+              18.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:c50245fe885248f965d27ed75ce80c0e50b8dd158c9da2750a7170189d6e9147",
+          "camera": {
+            "eye": [
+              0,
+              805.7,
+              0
+            ],
+            "look": [
+              0,
+              18.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9e6c69a434b0beea2c5e12628e30e0495ededf33f0523abf3034c840924f47ff",
+          "camera": {
+            "eye": [
+              173.05332410698256,
+              157.66979999999998,
+              -305.03065928421637
+            ],
+            "look": [
+              0,
+              18.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c386d6994c529f71de1c75801ce1a1c50a0c073e78d19c53f0b48933e555c703",
+          "camera": {
+            "eye": [
+              -173.05332410698256,
+              157.66979999999998,
+              305.03065928421637
+            ],
+            "look": [
+              0,
+              18.38,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "osmStairWay": 715780224,
+    "segments": 10,
+    "geometryHash": "sha256:aeb674d2414ba46dcb1cbf6f096ed88efe61aeb625b8f4e4bf24aa4eb84b49d8",
+    "footprintHash": "sha256:cdbd901b0644336f3bb880f232517d9b76815b17342fd518664342a49c082545",
+    "supportBasis": "The last tread extends onto the foot platform at local z 66.8 m, 0.3 m above pavement. All eight corner probes of the lower platform at y −1.4 m and upper platform at y 24 m penetrate both grids.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -1.4,
+        24
+      ],
+      "readingHash": "sha256:3d3c490ccbb0c41e36412c1040a3f7cada6a1ced72bc808acbb3b7fd8d145bf0",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 4,
+          "below": 4,
+          "maxGap": -1.1003628032118513,
+          "maxEmbed": 2.699981451034546
+        },
+        {
+          "half": 1,
+          "probes": 4,
+          "below": 4,
+          "maxGap": -1.0994585296309651,
+          "maxEmbed": 2.699981451034546
+        }
+      ],
+      "reportHash": "sha256:963649af8452c58e97790868e244a9d598ca59b98273fae7eeabe641c882b348"
+    },
+    "base": 5.7,
+    "baseR": 5.7,
+    "structure": 5.7,
+    "contacts": [
+      {
+        "maxGap": 0.30002760887146085,
+        "half": -1,
+        "probes": 34,
+        "below": 29,
+        "maxEmbed": 6.401509889164345,
+        "minY": 2.049999952316284
+      },
+      {
+        "maxGap": 0.30002760887146085,
+        "half": 1,
+        "probes": 35,
+        "below": 30,
+        "maxEmbed": 6.253383526392554,
+        "minY": 2.049999952316284
+      }
+    ],
+    "planetGaps": [
+      -6.401509889164345,
+      -1.564972162246704,
+      0.3202109755221727
+    ],
+    "regionalGaps": [
+      -6.794455997503746,
+      -1.341397293067871,
+      0.320541069825822
+    ],
+    "grades": [
+      {
+        "name": "Potemkin Stairs head",
+        "hash": "sha256:cedc1a5b57d23f034a0270014229b545b0ad2e2cca042fd009f32c9341ac349c"
+      },
+      {
+        "name": "Potemkin Stairs foot",
+        "hash": "sha256:da8136740fcc707cc3667082a37022784219dfbec71c7e2e3fdea5778b327fd2"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19182-11593",
+      "hash": "sha256:2c2a1ea5fd94f798cc9922f75907a54fd4d36bde8d72d98e51fb9e5e77f4a7cf"
+    },
+    {
+      "path": "world-13-4795-2898",
+      "hash": "sha256:85fa2221b4d42c43a0b00ba60a70f1a5e123632f9a9287159bcbf4b7f213c873"
+    },
+    {
+      "path": "terrarium-14-9591-5796",
+      "hash": "sha256:7a0a8089af9b4b250337696214024a391caba2cbf455541415ff748df45f6ae9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Potemkin Stairs. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/715780224",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Ten mapped stair segments from the November 2026 Qualla HD archive.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The stair axis climbs southwest from the port. Matched the ten OSM stair segments on way 715780224 against the model centreline and the ends of each flight to within 0.25 m. The monument sits across the upper landing and both ends engage the existing terrace grades."
 }

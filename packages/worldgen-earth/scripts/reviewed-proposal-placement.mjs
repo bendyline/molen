@@ -1,5 +1,5 @@
 import { matchesEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
-import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
+import { reviewedFramesMatch } from './reviewed-frames.mjs';
 
 /** Verify a selected proposal against its source map, runtime LODs and native site captures. */
 export async function reviewedProposalPlacement({
@@ -62,11 +62,18 @@ export async function reviewedProposalPlacement({
       !capture.inspectedFrames.length
     )
       return false;
-    for (const { path, hash } of capture.inspectedFrames) {
-      if (!/^shots\/proposal\/[a-z0-9.-]+\.png$/.test(path)) return false;
-      const image = await readImage(path);
-      if (!image || hashBytes(image) !== hash) return false;
-    }
+    const frames = capture.inspectedFrames;
+    const inspectedFrames = frames.map((frame) => frame?.path);
+    if (!inspectedFrames.every((path) => /^shots\/proposal\/[a-z0-9.-]+\.png$/.test(path)))
+      return false;
+    const signed =
+      qa.geographicReview.status === 'passed' &&
+      qa.geographicReview.placementHash === placementHash &&
+      !!qa.reviewedOn;
+    if (
+      !(await reviewedFramesMatch({ status: 'passed', inspectedFrames }, frames, readImage, signed))
+    )
+      return false;
   }
   return true;
 }

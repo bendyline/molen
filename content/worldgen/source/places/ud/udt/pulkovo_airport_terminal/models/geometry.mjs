@@ -1,4 +1,5 @@
 /** Grimshaw's new Pulkovo terminal, with folded golden soffits and prismatic skylights. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   loft,
@@ -100,7 +101,9 @@ function foldedEdge(out, detail) {
         const points = [row[t], row[(t + 1) % 4], middle];
         triangle(out, 'gold', sign === 1 ? [...points].reverse() : points, bronze[(i + t) % 5]);
       }
-      triangle(out, 'gold', [a, [x + w * 0.5, 16.7, sign * 81.18], b], bronze[i % 5]);
+      const edge = [a, [x + w * 0.5, 16.7, sign * 81.18], b];
+      triangle(out, 'gold', edge, bronze[i % 5]);
+      triangle(out, 'gold', [...edge].reverse(), bronze[i % 5]);
       if (detail) {
         const fx = x + w / 2;
         loft(
@@ -139,10 +142,10 @@ function foldedEdge(out, detail) {
 }
 function terminal(out, detail) {
   box(out, 'wall', [-128, -0.35, -74.49], [128, 0.34, 76.64], wall);
-  box(out, 'glass', [-127.2, 0.3, -58.6], [127.2, 17.66, 58.6], dark);
+  box(out, 'glass', [-127.2, 0.3, -58.6], [127.2, 18.06, 58.6], dark);
   box(out, 'roof', [-135, 18.34, -81], [135, 20.38, 81], roof);
   box(out, 'gold', [-135, 17.94, -80.98], [135, 18.42, 80.98], bronze[2]);
-  box(out, 'trim', [-135, 19.54, -81.01], [135, 20.47, 81.01], white);
+  box(out, 'gold', [-135.12, 18.19, -81.13], [135.12, 20.18, 81.13], bronze[1]);
   for (const x of [-111.5, 111.5])
     box(out, 'wall', [x - 11.5, 0.28, -56.9], [x + 11.5, 17.8, 57.99], wall);
   if (detail) {
@@ -182,7 +185,7 @@ function terminal(out, detail) {
   foldedEdge(out, detail);
   prisms(out, detail);
 }
-export const buildSkyline = layered((out) => terminal(out, 0));
-export const buildDistrict = layered((out) => terminal(out, 1));
-export const buildStreet = layered((out) => terminal(out, 2));
-export const buildCloseup = layered((out) => terminal(out, 3));
+export const buildSkyline = layered(outward((out) => terminal(out, 0), { maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => terminal(out, 1), { maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => terminal(out, 2), { maxTriangles: 16000 }));
+export const buildCloseup = layered(outward((out) => terminal(out, 3), { maxTriangles: 64000 }));

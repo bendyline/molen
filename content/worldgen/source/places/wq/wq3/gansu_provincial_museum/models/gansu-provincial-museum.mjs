@@ -3,7 +3,6 @@ import {
   abox,
   quad4,
   rgb,
-  tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
@@ -15,7 +14,7 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.24 },
 };
 const stone = ['c3bba9', 'c0b8a7', 'bfb7a7', 'c5bdac'].map(rgb);
-const glass = ['6b7977', '687673', '687875', '647374', '697a76'].map(rgb);
+const glass = ['536675', '546471', '526373', '59697d', '526779'].map(rgb);
 const gray = rgb('a6a59b'),
   metal = rgb('9ca098'),
   trim = rgb('a5a398'),
@@ -37,73 +36,86 @@ function glazing(out, x, X, z, y, Y, index, detail, back) {
     }
   }
 }
-function wing(out, side, detail) {
-  const x = side < 0 ? -72.3 : 24.9,
-    X = side < 0 ? -24.9 : 72.3;
-  const z = -48.4,
-    Z = 19.3;
-  abox(out, 'wall', [x, 1.51, z], [X, 19.3, Z], stone[side < 0 ? 0 : 1]);
-  abox(out, 'detail', [x - 0.27, 17.81, z - 0.29], [X + 0.27, 18.62, Z + 0.28], stone[2]);
-  abox(out, 'roof', [x - 0.13, 19.21, z - 0.11], [X + 0.13, 19.53, Z + 0.12], roof);
-  const n = detail === 'master' ? 12 : detail === 'district' ? 8 : 5;
-  for (let i = 0; i < n; i++) {
-    const A = x + 1.2 + ((i + 0.18) * (X - x - 2.4)) / n,
-      B = A + 1.84;
-    glazing(out, A, B, Z + 0.048, 4.35, 15.3, i, detail, false);
-    glazing(out, A, B, z - 0.051, 4.35, 12.03, i, detail, true);
-    if (detail !== 'skyline') {
-      const p = A - 0.31;
-      abox(
+
+function gallery(out, x, X, z, Z, h, detail, index) {
+  abox(out, 'floor', [x - 0.35, -1.5, z - 0.33], [X + 0.35, 1.52 + index * 0.02, Z + 0.34], gray);
+  abox(out, 'wall', [x, 1.5, z], [X, h, Z], stone[index]);
+  abox(out, 'detail', [x - 0.14, h - 1.16, z - 0.14], [X + 0.14, h - 0.69, Z + 0.14], stone[3]);
+  abox(out, 'roof', [x - 0.15, h - 0.02, z - 0.15], [X + 0.15, h + 0.36, Z + 0.15], roof);
+  for (let face of [-1, 1]) {
+    const n = detail === 'skyline' ? Math.round((X - x) / 8) : Math.round((X - x) / 5.46);
+    for (let j = 0; j < n; j++) {
+      const u = x + ((j + 0.5) * (X - x)) / n;
+      if (
+        (face > 0 && index === 0 && Math.abs(u) < 19) ||
+        (face < 0 && index === 0 && Math.abs(u) < 18) ||
+        (face > 0 && index === 1 && Math.abs(u) < 18) ||
+        index === 2
+      )
+        continue;
+      glazing(
         out,
-        'detail',
-        [p - 0.15, 3.42, Z - 0.017],
-        [p + 0.15, 16.35, Z + 0.17],
-        stone[(i + 1) % 4],
+        u - 1.46,
+        u + 1.46,
+        face > 0 ? Z + 0.053 : z - 0.053,
+        2.2,
+        h - 2.43,
+        j,
+        detail,
+        face < 0,
       );
     }
   }
 }
-function center(out, detail) {
-  abox(out, 'wall', [-26.3, 1.51, -49], [26.3, 25.79, 20.38], stone[0]);
-  abox(out, 'detail', [-27.15, 22.31, 19.1], [27.15, 25.45, 23.48], stone[3]);
-  abox(out, 'detail', [-27.45, 24.67, -49.35], [27.45, 26.01, 23.81], stone[2]);
-  abox(out, 'roof', [-27.55, 25.99, -49.42], [27.55, 26.21, 23.86], roof);
-  abox(out, 'wall', [-21.69, 1.5, 18.18], [21.69, 16.15, 23.39], stone[1]);
-  const n = detail === 'master' ? 14 : detail === 'district' ? 9 : 5;
-  for (let i = 0; i < n; i++) {
-    const x = -21.65 + (i * 43.3) / n,
-      X = x + 43.3 / n;
-    glazing(out, x, X, 23.42, 1.51, 15.75, i, detail, false);
-    if (i % 2 === 0) {
-      abox(out, 'detail', [x - 0.15, 2.4, 23.48], [x + 0.19, 17.02, 23.86], stone[3]);
-      if (detail === 'master') {
-        const y = 18.56,
-          z = 23.58;
-        tri(
+function make(out, detail) {
+  gallery(out, -77, 77, 14, 45, 18.92, detail, 0);
+  gallery(out, -61, 77, -44, -25, 16.18, detail, 1);
+  gallery(out, -17.1, 18.6, -25.3, 14.5, 17.74, detail, 2);
+  abox(out, 'floor', [-16, -1.5, -62], [15, 1.59, -43], gray);
+  abox(out, 'wall', [-15, 1.51, -59], [14, 15.41, -43], stone[1]);
+  abox(out, 'roof', [-15.42, 15.38, -59.4], [14.4, 15.82, -43], roof);
+  abox(out, 'wall', [-19, 1.48, 17], [19, 22.5, 46.01], stone[2]);
+  abox(out, 'wall', [-13.8, 21.85, 17.4], [13.8, 26.2, 45.98], stone[0]);
+  abox(out, 'roof', [-13.97, 26.18, 17.24], [13.97, 26.55, 46.14], roof);
+  for (const side of [-1, 1]) {
+    const x = side * 13.74;
+    abox(out, 'detail', [x - 3.8, 1.49, 45.84], [x + 3.8, 22.53, 48.63], stone[1]);
+  }
+  for (let j = 0; j < 5; j++) {
+    const x = (j - 2) * 3.94;
+    glazing(out, x - 1.31, x + 1.31, 46.08, 8.6, 21.9, j, detail, false);
+    if (detail === 'master')
+      for (let k = 0; k < 10; k++)
+        abox(
           out,
-          'detail',
-          [x - 0.36, y, z],
-          [x + 0.41, y, z],
-          [x + 0.04, y + 0.33, z + 0.11],
+          'trim',
+          [x - 1.31, 9 + 0.99 * k, 46.14],
+          [x + 1.31, 9.18 + 0.99 * k, 46.36],
           trim,
         );
-      }
-    }
   }
-  abox(out, 'detail', [-21.8, 16.04, 23.23], [21.8, 16.56, 24.44], stone[3]);
-  abox(out, 'detail', [-22.6, 20.71, 20.29], [22.6, 21.39, 20.65], trim);
-  beam(out, 'trim', [1.2, 26.2, 17.4], [1.2, 31.02, 17.4], 0.085, 0.085, metal);
-}
-function make(out, detail) {
-  abox(out, 'floor', [-74.2, 0, -50.1], [74.2, 1.51, 27.6], gray);
-  wing(out, -1, detail);
-  wing(out, 1, detail);
-  center(out, detail);
-  const n = detail === 'master' ? 12 : detail === 'district' ? 8 : 5;
-  for (let i = 0; i < n; i++) {
-    const z = 27.43 + i * 0.64;
-    abox(out, 'floor', [-29.4, 0, z], [29.4, 1.48 - (i * 1.41) / n, z + 0.71], gray);
+  for (let j = 0; j < 6; j++) {
+    const x = (j - 2.5) * 3.94;
+    abox(out, 'detail', [x - 0.62, 8.16, 45.95], [x + 0.62, 22.73, 47.24], stone[3]);
   }
+  for (let j = -1; j <= 1; j++) {
+    let x = j * 6.18;
+    abox(out, 'trim', [x - 2.3, 1.47, 46], [x + 2.3, 7.54, 46.25], rgb('684536'));
+    for (const dx of [-1, 1])
+      abox(out, 'glass', [x + dx - 0.83, 2.26, 46.22], [x + dx + 0.83, 6.37, 46.32], glass[1]);
+  }
+  abox(out, 'detail', [-10.49, 7.51, 45.96], [10.49, 8.58, 48.27], stone[0]);
+  abox(out, 'floor', [-18, -1.5, 44.9], [18, 1.54, 49.13], gray);
+  const n = detail === 'skyline' ? 4 : 10;
+  for (let j = 0; j < n; j++)
+    abox(
+      out,
+      'floor',
+      [-14, -0.4, 49 + (j * 5) / n],
+      [14, 1.47 - (j * 1.43) / n, 49.08 + ((j + 1) * 5) / n],
+      gray,
+    );
+  beam(out, 'trim', [0, 26.5, 41], [0, 31.04, 41], 0.13, 0.13, metal);
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

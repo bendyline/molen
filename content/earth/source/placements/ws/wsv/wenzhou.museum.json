@@ -3,14 +3,14 @@
   "title": "Wenzhou Museum",
   "asset": "molen.worldgen.structure.wenzhou_museum",
   "anchor": [
-    120.69407,
-    27.99177
+    120.6940742,
+    27.9917693
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/276856058",
     "names": [
@@ -20,5 +20,42 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/276856058",
-  "note": "Exact mapped museum footprint is the civic museum described by its own visitor office. Exclude unrelated cultural facilities along the square."
+  "note": "Align the curved south wing with the museum footprint. Keep the water to its north outside the entry terrace.",
+  "elevation": 4,
+  "buildingCutout": {
+    "outline": [
+      [
+        -63.8,
+        -57.8
+      ],
+      [
+        -38,
+        -57.8
+      ],
+      [
+        29,
+        -35.8
+      ],
+      [
+        63.8,
+        -34
+      ],
+      [
+        63.8,
+        57.8
+      ],
+      [
+        -63.8,
+        57.8
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Match only the archived building footprint for OSM way/276856058 with a small allowance for tile rounding."
+  },
+  "bounds": [
+    120.693404799,
+    27.991232107,
+    120.694743601,
+    27.992306493
+  ]
 }

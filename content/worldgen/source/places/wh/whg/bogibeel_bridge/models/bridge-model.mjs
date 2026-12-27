@@ -246,7 +246,7 @@ function trusses(out, tier) {
       pad = Math.min(1.2, (b - a) * 0.044);
     const count = tier === 0 ? 1 : tier === 1 ? 7 : 10;
     for (const s of [-1, 1]) {
-      const z = s * w,
+      const z = s * (tier === 0 ? w - 0.09 : w),
         low = (x) => lower(x, z, 0.36),
         high = (x) => upper(x, z, -1.03);
       for (let j = 0; j < count; j++) {

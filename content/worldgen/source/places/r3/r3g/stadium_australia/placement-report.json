@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.stadium_australia",
   "inputHash": "sha256:8c89b00d312b273e82f2d7fb4b95ebb208a726313951f717fab754fc6be4f73b",
+  "sourceHash": "sha256:54fdfcfc0bc11b4487d0e204d9c02a10b81b47f9c5c2a2f97a0a452c03970219",
+  "runtimeHash": "sha256:aa784032fa4ea3cb12165c289d145534e2ce32c9c17054718e8b88ffd9ceb276",
   "placementHash": "sha256:e6f932b88a53bea81d0618482a9c62ec993447d316c3f7c93228590d0430afcf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "stadium.australia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "stadium.australia",
     "title": "Stadium Australia",
@@ -1171,5 +1179,244 @@
     "source": "https://www.openstreetmap.org/relation/1641134",
     "note": "Drawn with the field and the arches along Z (the northern end is turned 10 degrees to the east). Y = 0 is the paving round the stadium, 17 m. A second grade keeps the ground 1 m under the grass. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "stadium.australia",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -10,
+    "siteGrades": [
+      {
+        "name": "stadium-australia-ground",
+        "elevation": 17,
+        "gradeHash": "sha256:3aea2a8cccbe37744ae5fd16806e1a0bb1c67c334f86e6aa9e779133aec8f78e",
+        "basis": "The elevation data hold the bowl and, north and south of it, the tall end stands of the 2000 Games, taken down in 2003 (up to 50 m). The paving round the stadium is levelled at 17 m, near the data on Olympic Boulevard and west of the stadium; from 175 m out the ground follows the data again, without the old stands."
+      },
+      {
+        "name": "stadium-australia-field",
+        "elevation": 16.4,
+        "gradeHash": "sha256:08b674458e4b9ee9704f83dba1c1ed65bc624258efc1b819a0c2615d24c36c96",
+        "basis": "Under the field only, after the roads are graded: the grass stands at 17.3 m. The blend ends under the lower stand."
+      }
+    ],
+    "footprintWays": [
+      "way/119389038",
+      "way/119389039"
+    ],
+    "footprintRelations": [
+      "relation/1641134"
+    ],
+    "mappedControls": [
+      "way/4385777/history/28",
+      "way/119388911/history/1",
+      "way/119388916/history/4",
+      "way/119389038/history/4",
+      "way/119389039/history/5"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 540,
+    "graded": {
+      "supports": {},
+      "base": 17,
+      "baseR": 17,
+      "structure": 17,
+      "modelMin": 15.399999618530273,
+      "modelMax": 71.44165802001953,
+      "planetGaps": [
+        -1.6358908163246042,
+        -1.0000046491622925,
+        -0.000004649162292480469
+      ],
+      "regionalGaps": [
+        -1.6358908163246042,
+        -1.0000046491622925,
+        -0.000004649162292480469
+      ],
+      "baseVertices": 2742,
+      "footings": [
+        -1.6358908163246042,
+        -1.600005030632019,
+        -1.600005030632019
+      ],
+      "highestPoint": [
+        129.80252075195312,
+        99.45086669921875
+      ],
+      "mappedParts": 4,
+      "nearby": 32
+    }
+  },
+  "fixtureHash": "sha256:98602bbca58ffd59768e63d754aeea62ec25540b1ec3fcbdaa4143e294b6a8ed",
+  "sourceTiles": [
+    {
+      "path": "hd-15-30133-19661",
+      "hash": "sha256:793da27e89b22e511a560e6f43f2477355b2c767e42829f0bdc5f55079723135"
+    },
+    {
+      "path": "hd-15-30134-19661",
+      "hash": "sha256:eb37a85d388ed73e32c81bb2d17921d3494b9a9ffba88e93405ccc1bca95d4b3"
+    },
+    {
+      "path": "world-13-7533-4915",
+      "hash": "sha256:bf65158ab46e320b0d816ef9b589a152f02e7ccd1c47cd8cb826787f63e627f0"
+    },
+    {
+      "path": "terrarium-14-15066-9830",
+      "hash": "sha256:e685e65a8e94d6ddef53f2fc8d97084d399d3e768fe7dcf65f488aae778ca2f4"
+    },
+    {
+      "path": "terrarium-14-15067-9830",
+      "hash": "sha256:4253742b9fc9010651c0bbb13da651c3a645dedbbf61ee68c6e8e6d2be6d64eb"
+    },
+    {
+      "path": "stadium_australia-bbox.json",
+      "hash": "sha256:1bc012ef58b4969448e6da5b36a873523e2ce20cb0d7078bea66f0808c2fc6a3"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1c2643ffc85ed1b18efd8e29f73c47e9b6b664a094fd93fb02e135c2b6984f64",
+      "camera": {
+        "eye": [
+          0,
+          1067,
+          0
+        ],
+        "look": [
+          0,
+          17,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1618bbf01900259a538c7fb197fcecdf66c02a1fb37da825fb73bb402f235674",
+      "camera": {
+        "eye": [
+          -330,
+          261,
+          402
+        ],
+        "look": [
+          0,
+          37,
+          -10
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9f43119e9ff10415afee8a9e668083f44598b046ce0d263fbb53612ebcec7bc1",
+      "camera": {
+        "eye": [
+          330,
+          261,
+          -422
+        ],
+        "look": [
+          0,
+          37,
+          -10
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:15f37825aa99ba4c4da24fb403f3b1d6e88e0d139559ed49f350539846ae0a1f",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:d05a95ae65925d77c16170604a219344245ef2d6e2380a1d84c27181dbdf602e",
+          "camera": {
+            "eye": [
+              -330,
+              261,
+              402
+            ],
+            "look": [
+              0,
+              37,
+              -10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:4491ba54f14c712686b2caf874fde43378ad612f45504d67a0e586841d4052f3",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:7104aec54f244b83dc337928695595908a3cf18134b5d17dc1ab725b09d3f609",
+          "camera": {
+            "eye": [
+              -330,
+              261,
+              402
+            ],
+            "look": [
+              0,
+              37,
+              -10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:02b06a66d13af076d9e2c9c2fe45ecbcf3dd736e68522fe7c53f923508143ab4",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:b8b3808dd5f55f999130e832d2d4495ab6c07e04c4c51cb99bb15cdcd23ee518",
+          "camera": {
+            "eye": [
+              -330,
+              261,
+              402
+            ],
+            "look": [
+              0,
+              37,
+              -10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:8e969776640d3d24aa006d4868b2d499e89df28a38151b475ee7475a3f56897d",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1618bbf01900259a538c7fb197fcecdf66c02a1fb37da825fb73bb402f235674",
+          "camera": {
+            "eye": [
+              -330,
+              261,
+              402
+            ],
+            "look": [
+              0,
+              37,
+              -10
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Relation 1641134 v2 and the mapped arch and field ways fix the stadium in Olympic Park. The long axis points ten degrees east of north. The pitch remains clear, with both arches ending on the surrounding paving and the ramp footings seated on both grids in all four variants."
 }

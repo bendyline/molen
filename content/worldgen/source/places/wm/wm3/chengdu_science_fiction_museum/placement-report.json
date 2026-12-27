@@ -1,0 +1,379 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chengdu_science_fiction_museum",
+  "inputHash": "sha256:b930444518fe2f7ce10dfad354cc9867a80a76d826a4d7d768b0f37bc328c3a8",
+  "sourceHash": "sha256:7228cb86d1f698a0a932fbe9def02b078a86c377b0559f126878b94427bc9d07",
+  "runtimeHash": "sha256:7a4fa0bbc1ceadedc17f3d6f9efba29ff50e1226523b4ca4c49fa3b5a6561215",
+  "placementHash": "sha256:520f386422883099eb5ead708bf7bbab9e82822d05af4aea6a83e3f3f7a97412",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chengdu.science.fiction.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "chengdu.science.fiction.museum",
+    "title": "Chengdu Science Fiction Museum",
+    "asset": "molen.worldgen.structure.chengdu_science_fiction_museum",
+    "anchor": [
+      103.84878,
+      30.79239
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1215805937",
+    "note": "Follow the asymmetric silver roof on OSM way 1215805937 and the three-storey portion 1210275616. The longest point faces northwest. Keep the pavilion and its stepped lakefront landing separate from the venue to the south.",
+    "elevation": 563.5,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Chengdu Science Fiction Museum"
+      ],
+      "osmFeature": "way/1215805937"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -125,
+          -146
+        ],
+        [
+          125,
+          -146
+        ],
+        [
+          125,
+          146
+        ],
+        [
+          -125,
+          146
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1215805937 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      103.847451917,
+      30.791060493,
+      103.850108083,
+      30.793719507
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1215805937",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Follow the asymmetric silver roof on OSM way 1215805937 and the three-storey portion 1210275616. The longest point faces northwest. Keep the pavilion and its stepped lakefront landing separate from the venue to the south."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7e267f33bf8835584e0830820f7a6c27a769a813629c81109331a77a35a8d72b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:4607e46306372817e34d23966e9e52ceaebadb7c2ae93d26f49be6edc897f08a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:cc4c314d59f17ca081a470a667fc702ff05c1b3f3e466c57881c7d0682910445",
+          "camera": {
+            "eye": [
+              217.09069061279297,
+              634.530161037445,
+              280.27445922851564
+            ],
+            "look": [
+              0.8297653198242188,
+              574.1775389671326,
+              0.576995849609375
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:b237ac2a6809db18da772f18c1a8eb84429c11dcd40453229bb0485028278947",
+          "camera": {
+            "eye": [
+              0,
+              1613.5,
+              0
+            ],
+            "look": [
+              0,
+              563.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9ca06fc0c1e1d13663fad69910eaf12daa9aba08045d01cdef2b191e2beec22c",
+          "camera": {
+            "eye": [
+              217.09069061279297,
+              637.8276220703125,
+              280.27445922851564
+            ],
+            "look": [
+              0.8297653198242188,
+              577.475,
+              0.576995849609375
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d13f6a0ed66970180c39dde13be35d901476642f77d7e05fe6f3b7e71e09bf89",
+          "camera": {
+            "eye": [
+              -206.78072296142577,
+              628.001748046875,
+              -319.4891735839844
+            ],
+            "look": [
+              0.8297653198242188,
+              573.25,
+              0.576995849609375
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:ded14383f9a755768c17f497b874cf48afdf8e39ab6d2387fadbd4f01e62b211",
+          "camera": {
+            "eye": [
+              32,
+              569.5,
+              181
+            ],
+            "look": [
+              0,
+              575.5,
+              49
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:68b60e6165a6baa35395fc0ad0d27ac6880c6b8a9632bc32ba8d5a6928e50f79",
+          "camera": {
+            "eye": [
+              157,
+              570.5,
+              -83
+            ],
+            "look": [
+              38,
+              577.5,
+              -39
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:b0d1cfffacd110a36e2b543c9a11dfb5819461319a21efd49e0816423314e454",
+          "camera": {
+            "eye": [
+              73,
+              852.5,
+              140
+            ],
+            "look": [
+              0,
+              575.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:d76a96065972d45baaaddb51c6edf1209ac7161a8bb1e8a4b5d01a2e49dcaa0c",
+          "camera": {
+            "eye": [
+              -164,
+              573.5,
+              -135
+            ],
+            "look": [
+              -16,
+              576.5,
+              -42
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185582364448,
+      35185587894769
+    ],
+    "bottomRanges": [
+      [
+        -6.012153661264392,
+        -2.772425413131714,
+        -2.528933720188661
+      ],
+      [
+        -8.533327020704746,
+        -7.855171105825775,
+        -2.358164443910482
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        -3.297,
+        -3.939
+      ],
+      [
+        0,
+        105,
+        -3.228,
+        2.583
+      ],
+      [
+        -47,
+        36,
+        -3.228,
+        -0.459
+      ],
+      [
+        81,
+        -30,
+        -3.228,
+        -2.053
+      ],
+      [
+        -87,
+        -81,
+        -3.228,
+        -0.138
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -0.641
+      ],
+      [
+        0,
+        105,
+        0.07,
+        5.416
+      ],
+      [
+        -47,
+        36,
+        2.353,
+        3.279
+      ],
+      [
+        81,
+        -30,
+        0.07,
+        0.656
+      ],
+      [
+        -87,
+        -81,
+        0.07,
+        1.739
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 563.5,
+    "baseR": 563.5,
+    "structure": 563.5,
+    "baseVertices": 810,
+    "planetGaps": [
+      -6.012153661264392,
+      -2.772425413131714,
+      3.067601442337036
+    ],
+    "regionalGaps": [
+      -8.533327020704746,
+      -8.051543696808949,
+      -2.2353717136529667
+    ],
+    "waterSamples": [
+      558.4271127473717,
+      559.2127429813604,
+      564.3511703627082
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6459-3358",
+      "hash": "sha256:d898bdd5192ef6143f33de0de8de184c88b5cd240621c3f06681a30db6f45aa7"
+    },
+    {
+      "path": "hd-15-25836-13435",
+      "hash": "sha256:a942093d1f57380124f26a81b1bc2bca4d2bb71001d45e5410d2e0f3c5e99a44"
+    },
+    {
+      "path": "14-12918-6717.png",
+      "hash": "sha256:dc0c126f0415897191ea87c358cf5ba53812c065c1f2f6743772b5d64010a214"
+    },
+    {
+      "path": "prior-chengdu_science_fiction_museum-terrain.json",
+      "hash": "sha256:714d914a1462e33dfc265b3bbb848b937bcb0e531095aa743e8eee582a6a8e45"
+    },
+    {
+      "path": "vis-chengdu_science_fiction_museum-terrain.json",
+      "hash": "sha256:714d914a1462e33dfc265b3bbb848b937bcb0e531095aa743e8eee582a6a8e45"
+    },
+    {
+      "path": "vis-chengdu_science_fiction_museum.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Both mapped parts are replaced. The corrected northwest wing follows the outer outline at Jingrong Lake. The long footing penetrates both grids by at least 2.35 m. The regional grid hides more of the southern stair where the two surfaces differ by about 5.8 m. No shore or road elevations changed."
+}

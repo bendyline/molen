@@ -24,6 +24,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs pow
 
 - Royal figures and heraldic relief are original polygonal reconstructions based on the photographed facade rhythm, not reproductions of individual inscriptions or coats of arms.
 - The present permanent exterior is modeled, including the nineteenth-century roof; temporary maintenance scaffolding is omitted.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

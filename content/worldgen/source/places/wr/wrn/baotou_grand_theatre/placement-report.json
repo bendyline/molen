@@ -1,0 +1,445 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.baotou_grand_theatre",
+  "inputHash": "sha256:eb892e699424aa1beffc0edd90b093389d624dd37451db90ed351bd1fbae5d81",
+  "sourceHash": "sha256:143f0ff1a5197dd3ee104340df6bb015e8d0bfcedfcc305917335c84801477c9",
+  "runtimeHash": "sha256:0463a15bcbd528d6a41ab888a8f7b82223e051416da8cd89a335f3da0d405194",
+  "placementHash": "sha256:c20c06ebcf85bad754adc2a5681deb0843f2de627e85cff43ad6a351584fc6b1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "baotou.grand.theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "baotou.grand.theatre",
+    "title": "Baotou Grand Theatre",
+    "asset": "molen.worldgen.structure.baotou_grand_theatre",
+    "anchor": [
+      109.92007970809937,
+      40.62561012813137
+    ],
+    "heading": 2.5302479867811463,
+    "datum": "sea-level",
+    "elevation": 1050,
+    "status": "preview",
+    "orientation": "fixed",
+    "minLevel": 12,
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "osmFeature": "way/1060003839",
+      "names": [
+        "Baotou Grand Theatre",
+        "Baotou Theater",
+        "包头大剧院"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -143.954,
+          -4.812
+        ],
+        [
+          -62.8581,
+          -26.5087
+        ],
+        [
+          -64.0424,
+          -50.308
+        ],
+        [
+          14.8578,
+          -50.264
+        ],
+        [
+          14.3877,
+          -30.0095
+        ],
+        [
+          78.9836,
+          -15.2348
+        ],
+        [
+          108.844,
+          -1.8496
+        ],
+        [
+          85.9999,
+          42.9427
+        ],
+        [
+          13.2339,
+          25.5926
+        ],
+        [
+          -53.7293,
+          25.207
+        ],
+        [
+          -124.0416,
+          42.9427
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Only the retained W1060003839 parent. Independent W1060003838, arena, roads and grounds retain the native map."
+    },
+    "bounds": [
+      109.91885,
+      40.62478,
+      109.92172,
+      40.62645
+    ],
+    "source": "https://www.openstreetmap.org/way/1060003839",
+    "note": "The theatre envelope and north plaza-facing doors follow the distinct venue footprint. The narrow forecourt transition stays within the theatre approach area."
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1060003839",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The theatre envelope and north plaza-facing doors follow the distinct venue footprint. The narrow forecourt transition stays within the theatre approach area."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2c66b3b35f898c3ddd2abfb1ce0dd0a704eed280856060df0cef29b2cbc46e6c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:56f18ddcf4457acd323e0ace9c9082445bab5ed82151100e93528e0accd204cc",
+          "camera": {
+            "eye": [
+              -2.262848981624785,
+              1115.9602435684203,
+              -296.7984901299087
+            ],
+            "look": [
+              12.262301268401547,
+              1062.7237000656128,
+              13.094130062089157
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:fffd21d0de474d99d41792fc2f10d1884597a47a79a96b6340a8c66a53dcdbe1",
+          "camera": {
+            "eye": [
+              0,
+              2100,
+              0
+            ],
+            "look": [
+              0,
+              1050,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:dfa81d0adccdd14db7ed1fcb7d83e3a5aabb92b29ed78a7be372207ae718c5e5",
+          "camera": {
+            "eye": [
+              -2.262848981624785,
+              1115.9602435684203,
+              -296.7984901299087
+            ],
+            "look": [
+              12.262301268401547,
+              1062.7237000656128,
+              13.094130062089157
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:04bbe91a3253d2ebc6c2a96654cfff9c8cca389947e3d35fd22820b3788715a3",
+          "camera": {
+            "eye": [
+              0.24035770146699065,
+              1107.5848957824708,
+              347.63664816301474
+            ],
+            "look": [
+              12.262301268401547,
+              1058.8770000457764,
+              13.094130062089157
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:15c7be8e0b06fc5a95baa93a3674c8bdfd0a3fe9f3663fbc52134187f4b707f8",
+          "camera": {
+            "eye": [
+              65.66807172396885,
+              1053,
+              -96.16099413611487
+            ],
+            "look": [
+              21.66541066631816,
+              1055.6221000289918,
+              -0.3212083456724546
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:5527b25571d96a0aef9735a90a5fb7668ef3df44b3036438725da157337b8c32",
+          "camera": {
+            "eye": [
+              30.74387704577306,
+              1055,
+              185.0959379083593
+            ],
+            "look": [
+              32.698398298327135,
+              1054.734400024414,
+              41.244811649787124
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:895c8b6899fae4882ff6df1ae868ce485ba72122c585d3a79095a11ab4dadba4",
+          "camera": {
+            "eye": [
+              24.11226880177331,
+              1238.9910022735596,
+              -43.485984440785444
+            ],
+            "look": [
+              12.262301268401547,
+              1058.8770000457764,
+              13.094130062089157
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:5a5ca4e7360d407880270177c428cc0a271e9f4afd7a1513c6d7edc05d73c9f6",
+          "camera": {
+            "eye": [
+              -131.91912816179283,
+              1055,
+              -125.04357024787475
+            ],
+            "look": [
+              -58.18235714125497,
+              1057.101600036621,
+              -36.28209954846078
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35185432092671
+    ],
+    "bottomRanges": [
+      [
+        -5.23319673538208,
+        -3.1999332904815674,
+        -2.078223107469057
+      ],
+      [
+        -5.270628655159726,
+        -3.1999332904815674,
+        -2.1522598570586524
+      ]
+    ],
+    "controls": [
+      [
+        -51,
+        35.15,
+        0,
+        0
+      ],
+      [
+        -48,
+        35.15,
+        0,
+        0
+      ],
+      [
+        -33,
+        35.15,
+        0,
+        0
+      ],
+      [
+        -20,
+        35.15,
+        0,
+        0
+      ],
+      [
+        -5,
+        35.15,
+        0,
+        0
+      ],
+      [
+        7,
+        35.15,
+        0,
+        0
+      ],
+      [
+        11,
+        35.15,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -51,
+        35.15,
+        -0.863,
+        -1.083
+      ],
+      [
+        -48,
+        35.15,
+        -0.991,
+        -1.008
+      ],
+      [
+        -33,
+        35.15,
+        -0.861,
+        -0.388
+      ],
+      [
+        -20,
+        35.15,
+        -0.312,
+        -0.011
+      ],
+      [
+        -5,
+        35.15,
+        0.155,
+        0.613
+      ],
+      [
+        7,
+        35.15,
+        0.851,
+        1.887
+      ],
+      [
+        11,
+        35.15,
+        1.236,
+        2.043
+      ]
+    ],
+    "headingRadians": 2.5302479867811463,
+    "base": 1050,
+    "baseR": 1050,
+    "structure": 1050.0000488758087,
+    "baseVertices": 90,
+    "planetGaps": [
+      -5.23319673538208,
+      -3.1997854732626365,
+      0.06495928764343262
+    ],
+    "regionalGaps": [
+      -5.270628655159726,
+      -3.1999332904815674,
+      0.06495928764343262
+    ],
+    "waterSamples": [
+      1048.9386324778302,
+      1049.7963437197477,
+      1050.0530220121877
+    ],
+    "grades": [
+      {
+        "name": "Baotou Olympic Sports Centre Stadium, field and forecourt",
+        "hash": "sha256:19c10b71bec25427280429e8afb16ac844cb26018c7d93ff1854ee20de002704"
+      },
+      {
+        "name": "Baotou Grand Theatre stair landing",
+        "hash": "sha256:ad5af19dfd1a2f4aa40a40d5d6fea39086f704d4c5f60b0d3019f4b265b01449"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6597-3082",
+      "hash": "sha256:dc8503f18e047ddac23cae181079f1b0cabea8c7f8f8ead88c154d742148e9a6"
+    },
+    {
+      "path": "hd-15-26388-12330",
+      "hash": "sha256:5842b82c8b82d37c673f3d0030436f5297f62b15f7929dce95105ace690dfcf6"
+    },
+    {
+      "path": "hd-15-26389-12330",
+      "hash": "sha256:088b9686dabf6dd27f25cc7661d65b3c4c6ea42f1a42e8e4e89b107aa508b11e"
+    },
+    {
+      "path": "14-13194-6165.png",
+      "hash": "sha256:03b0cc2af7bace3b964730863681b9a37e8037c8ae7b59e8c29c1fa647fcda17"
+    },
+    {
+      "path": "prior-baotou_grand_theatre-terrain.json",
+      "hash": "sha256:73cd5dbc99a8a89754ac2aaf415b6a1f57f93fa795539e721bfe34e5263f5ec9"
+    },
+    {
+      "path": "vis-baotou_grand_theatre-terrain.json",
+      "hash": "sha256:86d3899b01229474b729a805a1e8725a82157a47191dc55d01d42da5444cc265"
+    },
+    {
+      "path": "vis-baotou_grand_theatre.json",
+      "hash": "sha256:3eb8c9124ed7d45b79d2305682d121cbf53c6e75fe4df7291b40806a9022a8df"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The mapped bent footprint sits across the road from the separate convention halls. The new entry apron supports all seven checks at local zero on both elevation grids. The first step has a short sill, about 2 cm. Eleven risers carry the visitor to the lobby. The grade stays local and does not change the sampled water edges."
+}

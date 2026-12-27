@@ -99,7 +99,7 @@ function polygon(out, slot, outer, holes, map, c, normal) {
     emit(out, slot, p, scale(c, 0.91 + phase(ids[1], ids[2]) * 0.16), normal);
   }
 }
-const countFor = (d) => [2, 6, 12, 24, 24][d];
+const countFor = (d) => [2, 4, 12, 16, 24][d];
 const sample = (row, i, n) => row[Math.round((i * 24) / n)];
 function wrap(out, s) {
   const point = ([x, y, z]) => [
@@ -141,7 +141,7 @@ const faceZ = (x, y, s) => {
   );
 };
 function archRing({ x, w, h, rise, y = 0, seed = 0 }, d) {
-  const k = d === 0 ? 2 : d <= 2 ? 6 : d === 3 ? 10 : 13,
+  const k = d === 0 ? 2 : d === 1 ? 4 : d === 2 ? 6 : d === 3 ? 9 : 13,
     u = w / 2;
   const arc = Array.from({ length: k + 1 }, (_, i) => {
     const a = (Math.PI * i) / k;
@@ -337,7 +337,7 @@ function cliff(out, s, d, holes) {
 function cave(out, s, shape, ring, d, index) {
   const { x, y = 0, depth } = shape;
   const profile = d === 0 ? [0, 1] : d === 1 ? [0, 0.37, 1] : [0, 0.16, 0.48, 0.78, 1];
-  const edgeSteps = d === 0 ? 1 : d === 1 ? 2 : d === 2 ? 4 : 8;
+  const edgeSteps = d === 0 ? 1 : d === 1 ? 2 : d === 2 ? 4 : d === 3 ? 6 : 8;
   const boundary = ring.flatMap((a, i) =>
     Array.from({ length: edgeSteps }, (_, j) =>
       blend(a, ring[(i + 1) % ring.length], j / edgeSteps),
@@ -629,9 +629,9 @@ function buildLevel(out, level) {
     if (s.modern) terrace(local, s, d);
   }
 }
-export const buildSkyline = outward((out) => buildLevel(out, 'skyline'), { ground: ['rock'], maxTriangles: 1000 });
-export const buildDistrict = outward((out) => buildLevel(out, 'district'), { ground: ['rock'], maxTriangles: 4000 });
-export const buildStreet = outward((out) => buildLevel(out, 'street'), { ground: ['rock'], maxTriangles: 16000 });
-export const buildCloseup = outward((out) => buildLevel(out, 'closeup'), { ground: ['rock'], maxTriangles: 64000 });
+export const buildSkyline = outward((out) => buildLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildLevel(out, 'district'), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildLevel(out, 'street'), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => buildLevel(out, 'closeup'), { maxTriangles: 64000 });
 export const buildMaster = outward((out) => buildLevel(out, 'master'), { ground: ['rock'] });
 export const buildTowerLevel = buildLevel;

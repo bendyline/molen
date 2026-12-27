@@ -86,6 +86,7 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: frame.anchor[0], latitude: frame.anchor[1] },
   visualBrief: meta.visualBrief,
+  mediumFiContext: meta.mediumFiContext,
   size: max.map((n, i) => n - min[i]),
   actualBounds: { min, max },
   nativeAxes: {
@@ -98,7 +99,7 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,

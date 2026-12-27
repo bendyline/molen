@@ -1,0 +1,265 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.busan_diamond_tower",
+  "inputHash": "sha256:03763c7b5acc8ebc19d4e32f9c875a5190bee33d0a8967a083001ffaa65f3a88",
+  "sourceHash": "sha256:e6ba41609f902d285174fa8a5ae624e67f9cdfe51aae618775d3bbd3e9a5ed7b",
+  "runtimeHash": "sha256:ddbdf600fc256c1f7ebfa14a2ae6320771cedc309ea08f329fba80c88594fe13",
+  "placementHash": "sha256:9f33977088a3c127e507d363b62852eb2aa3e21e58d22e34bfbc6a31ab2d4993",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "busan.diamond.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "busan.diamond.tower",
+    "title": "Busan Diamond Tower",
+    "asset": "molen.worldgen.structure.busan_diamond_tower",
+    "anchor": [
+      129.03223,
+      35.10129
+    ],
+    "heading": 0.4145,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/480601129",
+    "note": "Round the center of the 120 m tower way to five decimals. The south wall of the enclosing lobby runs 18 m east and 7 to 8 m north. Face the entrance perpendicular to it. Include the attached low base and keep the separate octagonal pavilion to the east. Use the level 44 m entrance grade, estimated between the center readings from Qualla and Terrarium.",
+    "elevation": 44,
+    "minLevel": 14,
+    "mapIdentity": {
+      "osmFeature": "way/480601129",
+      "featureIds": [
+        "way/480601129",
+        "way/690176797"
+      ],
+      "names": [
+        "Busan Diamond Tower",
+        "부산타워"
+      ],
+      "maxDistance": 20
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12,
+          -12
+        ],
+        [
+          20,
+          -12
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          -12,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Round the center of the 120 m tower way to five decimals. The south wall of the enclosing lobby runs 18 m east and 7 to 8 m north. Face the entrance perpendicular to it. Include the attached low base and keep the separate octagonal pavilion to the east."
+    },
+    "bounds": [
+      129.03196146,
+      35.10110713,
+      129.03249854,
+      35.10147287
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:751b11ec75554ca1fe5b9369fbbaa45c86c3ceb01b804740b033f064d0962feb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:d280696d46cb2c64eaa611463f33e40028260ca9f2ac773c5f590c0244b1ff09",
+          "camera": {
+            "eye": [
+              0,
+              3544,
+              0
+            ],
+            "look": [
+              0,
+              51.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a8909ea3dddd0a70ca9d48967ca81c196359157b7bd92b0aeaa2a4bb1dd5b6ae",
+          "camera": {
+            "eye": [
+              148.53818613764315,
+              132.68900000000002,
+              140.8023216248187
+            ],
+            "look": [
+              0,
+              51.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:515b7e55fdce128ac79f56915e71ea875e76cf994fba2e150dec63445311131e",
+          "camera": {
+            "eye": [
+              -148.53818613764315,
+              132.68900000000002,
+              -140.8023216248187
+            ],
+            "look": [
+              0,
+              51.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b0b7e0a8d2b9fad5db2d90d47398598f4a5afb4e3057e84b5283fc5794211f65",
+          "camera": {
+            "eye": [
+              154.43138292939096,
+              112,
+              82.8187657872044
+            ],
+            "look": [
+              0,
+              106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:cdf821431b4963c5a58fcff1fc6b109e015624eed8f8987006499cd3ec0037f5",
+          "camera": {
+            "eye": [
+              46.42463346624091,
+              143,
+              21.089177497597774
+            ],
+            "look": [
+              0,
+              150,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4cb3dc88b5613163e3dd46fe3bb853f495574eef08fe50d8b872dc88512227a5",
+          "camera": {
+            "eye": [
+              15.450361695143442,
+              46,
+              22.69991901944243
+            ],
+            "look": [
+              3.6612712042475484,
+              48,
+              -1.6109292873828158
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/480601129 v33",
+      "way/690176797 v4",
+      "way/690176796 v4"
+    ],
+    "base": 44,
+    "baseR": 44,
+    "structure": 44,
+    "contacts": [
+      {
+        "maxGap": -0.4100058078765869,
+        "half": -1,
+        "probes": 4,
+        "below": 4,
+        "maxEmbed": 0.4400045871734619,
+        "minY": 43.52000045776367
+      },
+      {
+        "maxGap": -0.4100058078765869,
+        "half": 1,
+        "probes": 4,
+        "below": 4,
+        "maxEmbed": 0.4400045871734619,
+        "minY": 43.52000045776367
+      }
+    ],
+    "planetGaps": [
+      -0.4400045871734619,
+      -0.4100058078765869,
+      -0.4100058078765869
+    ],
+    "regionalGaps": [
+      -0.4400045871734619,
+      -0.4100058078765869,
+      -0.4100058078765869
+    ],
+    "grades": [
+      {
+        "name": "Busan Diamond Tower entrance level",
+        "hash": "sha256:1282d4bd8da2bdeb56ee40c32edc099cdb99fc74d754ff8aa6a1236375da33b3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28128-12967",
+      "hash": "sha256:e617f5d0ba634798051c6559ca8f8e615e77f3392ef6636a362ff0212e3c29de"
+    },
+    {
+      "path": "hd-15-28128-12968",
+      "hash": "sha256:f4acc96133436b06eb19323376534f08bb045031f009ee0698347d9ab6d5d5c6"
+    },
+    {
+      "path": "world-13-7032-3241",
+      "hash": "sha256:150a8393570eaae7eacd83d7a522e5bbfd11001aaa1c831665ac220cfd496102"
+    },
+    {
+      "path": "world-13-7032-3242",
+      "hash": "sha256:b6d9d11d5fa581a45c554de6fd4c67827d37f82435cb4d02552a45412d3ef7c7"
+    },
+    {
+      "path": "terrarium-14-14064-6483",
+      "hash": "sha256:58f35a06f9088164ee2539b567b9f1a59b3e879c47c24e0c0bd7de56d462ed87"
+    },
+    {
+      "path": "terrarium-14-14064-6484",
+      "hash": "sha256:041a1340590b3a412c01d80b7280d1e44e03c383bb9af41ca2dc3525fbe8a074"
+    }
+  ],
+  "notes": "Round the center of the 120 m tower way to five decimals. The south wall of the enclosing lobby runs 18 m east and 7 to 8 m north. Face the entrance perpendicular to it. Include the attached low base and keep the separate octagonal pavilion to the east. All eight foundation samples are seated. The graded approach clears the full door width and the pavilion remains visible beside the lobby."
+}

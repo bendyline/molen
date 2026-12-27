@@ -1,0 +1,445 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guangxi_sports_center_stadium",
+  "inputHash": "sha256:ea995a776fbc86d263a29630e49dad7fb27bbc4bcff312f28e97ea4a65f6ece8",
+  "sourceHash": "sha256:a35ce65a30336f549aaa74da39d00a4cba88a15b1fe62791f2e0ce4be18a7f75",
+  "runtimeHash": "sha256:473e28d1bfaa501898b529008e7dff1c84f2b422a6b27b831d5bbc902d6c0258",
+  "placementHash": "sha256:6f0ddd2eecef3768741b102a9ff6d591247d45d03ff4f2b0b424edb3f1e7b8c6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "guangxi.sports.center.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "guangxi.sports.center.stadium",
+    "title": "Guangxi Sports Center Stadium",
+    "asset": "molen.worldgen.structure.guangxi_sports_center_stadium",
+    "anchor": [
+      108.38953,
+      22.76299
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/632631565",
+      "names": [
+        "Guangxi Sports Center Stadium",
+        "Guangxi Sports Centre Stadium",
+        "广西体育中心体育场"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/632631565",
+    "note": "Center the stadium on OSM way 632631565. Follow the arches on ways 631235848 and 631235849 and the two round end pieces on 631235850 and 631235851. The track runs north to south. Keep the separate halls beyond the stadium.",
+    "elevation": 93.5,
+    "buildingCutout": {
+      "outline": [
+        [
+          -150,
+          -110
+        ],
+        [
+          -110,
+          -190
+        ],
+        [
+          -40,
+          -222
+        ],
+        [
+          45,
+          -222
+        ],
+        [
+          44,
+          -174
+        ],
+        [
+          48,
+          -174
+        ],
+        [
+          58,
+          -222
+        ],
+        [
+          85,
+          -222
+        ],
+        [
+          150,
+          -122
+        ],
+        [
+          150,
+          130
+        ],
+        [
+          89,
+          223
+        ],
+        [
+          -89,
+          223
+        ],
+        [
+          -150,
+          145
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/632631565 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      108.388049228,
+      22.760968791,
+      108.391010772,
+      22.765011209
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/632631565",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Center the stadium on OSM way 632631565. Follow the arches on ways 631235848 and 631235849 and the two round end pieces on 631235850 and 631235851. The track runs north to south. Keep the separate halls beyond the stadium."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:81098f73a8a2c497a468168d97b07877a5316b2f9ebd31ad1f1f5988fc2884cf",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:ee369afaa4079b568a4db4a563dd1a41f97affff69f7bc4e300e26f4f7d07dbf",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d3e4096144e5349221ee177bfc07e2330ebb53e50a80a3b8ccc369953f074fda",
+          "camera": {
+            "eye": [
+              324,
+              216.45499999999998,
+              419.03999999999996
+            ],
+            "look": [
+              0,
+              121.66499999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:8c15d868b0453046cabaffb2b348bd42234ed5832ee2437a8b1e8f2999e97a7a",
+          "camera": {
+            "eye": [
+              0,
+              1143.5,
+              0
+            ],
+            "look": [
+              0,
+              93.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:66c85b8a35da20e17b3863d9cf52e876d8a8b2e5c6eb243c49d53a33bf5ab845",
+          "camera": {
+            "eye": [
+              324,
+              216.45499999999998,
+              419.03999999999996
+            ],
+            "look": [
+              0,
+              121.66499999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:aa2f5b2dc7308eca320b1181a72bfb047c7795b1ed04c9256944981bce052e25",
+          "camera": {
+            "eye": [
+              -311.03999999999996,
+              205.6,
+              -479.52000000000004
+            ],
+            "look": [
+              0,
+              113.15,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:c0613ac754bf5eb7b8f2efcb67bf87700d63e600b0143b3e4679a6527559c352",
+          "camera": {
+            "eye": [
+              131,
+              97.5,
+              171
+            ],
+            "look": [
+              61,
+              112.5,
+              104
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:f919c55c513cb6db886984aca382cac845a01d5dbc5ff89fe70786b0d1cddb96",
+          "camera": {
+            "eye": [
+              0,
+              98.5,
+              -203
+            ],
+            "look": [
+              0,
+              111.5,
+              -93
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:8bb7f6d2aff8cbfd4048088841eadf2470b67ba874919ef95685df8cae31069a",
+          "camera": {
+            "eye": [
+              67,
+              341.5,
+              188
+            ],
+            "look": [
+              1,
+              103.5,
+              1
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:64186da41c7bd8f1a27781e49fdbc5acfb5c983d387bf13eba79238b185a911f",
+          "camera": {
+            "eye": [
+              0,
+              97.5,
+              59
+            ],
+            "look": [
+              63,
+              121.5,
+              -67
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185003324680,
+      35185003324681,
+      35185003324682,
+      35185003324683,
+      35185030284936,
+      35185030284937,
+      35185030284938,
+      35185030284939,
+      35185003324680
+    ],
+    "bottomRanges": [
+      [
+        -9.744515420838525,
+        -5.000033020973206,
+        -2.195439089831325
+      ],
+      [
+        -9.74451639711333,
+        -5.000033020973206,
+        -2.195439089831325
+      ]
+    ],
+    "controls": [
+      [
+        -121,
+        0,
+        0,
+        0
+      ],
+      [
+        121,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -151,
+        0.021,
+        0
+      ],
+      [
+        0,
+        151,
+        -0.002,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -121,
+        0,
+        4.083,
+        4.03
+      ],
+      [
+        121,
+        0,
+        -2.844,
+        -2.595
+      ],
+      [
+        0,
+        0,
+        -0.67,
+        1.084
+      ],
+      [
+        0,
+        -151,
+        15.364,
+        17.454
+      ],
+      [
+        0,
+        151,
+        -11.205,
+        -9.622
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 93.5,
+    "baseR": 93.5,
+    "structure": 93.5,
+    "baseVertices": 972,
+    "planetGaps": [
+      -9.744515420838525,
+      -5.000033020973206,
+      2.804560910168675
+    ],
+    "regionalGaps": [
+      -9.74451639711333,
+      -5.000033020973206,
+      2.804560910168675
+    ],
+    "waterSamples": [
+      74.8894881743388,
+      75.09000652112172,
+      76.06619596481323
+    ],
+    "grades": [
+      {
+        "name": "Guangxi Sports Center Stadium entrance grade",
+        "hash": "sha256:ddccef4da85f98c42b55dab4f87ac01917790f5d58bc690fa1e4b71d11634f33"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6562-3563",
+      "hash": "sha256:e8a9eff9c48f97409266d6027370d934ddec384214fd9ac7b2e2c49dcc279ab4"
+    },
+    {
+      "path": "hd-15-26249-14254",
+      "hash": "sha256:0193858b40a23027b4204157ab22ede54620ff4273ea37aa7459fbf89c55ad0b"
+    },
+    {
+      "path": "hd-15-26249-14255",
+      "hash": "sha256:18656fb23ec6b3df73f8109bebe4b85560e991300c3fb2b4b97b96ef39f97bad"
+    },
+    {
+      "path": "hd-15-26250-14254",
+      "hash": "sha256:e41e14a9630138b54fd34e80eb368d8d120209e6d6ff698118ecc80d67900070"
+    },
+    {
+      "path": "hd-15-26250-14255",
+      "hash": "sha256:5ceb3602bffffaa3f864ca94ae7218eb23e0ebb350b98c4b5b047ede7f0f68a8"
+    },
+    {
+      "path": "14-13124-7127.png",
+      "hash": "sha256:8633b981d9e9ac89c969da84644612790dd08ddd0b8ad27d583a06f035bd76ef"
+    },
+    {
+      "path": "14-13125-7127.png",
+      "hash": "sha256:5f35fd71089eeb104c678a3812384542bc1ba4c768940a0e428609afab00218d"
+    },
+    {
+      "path": "prior-guangxi_sports_center_stadium-terrain.json",
+      "hash": "sha256:bda273d5c4bb68f194a3a6cf484d7a8fc988471484b1e2b73bb1d41d5d3873c6"
+    },
+    {
+      "path": "vis-guangxi_sports_center_stadium-terrain.json",
+      "hash": "sha256:d1b8c0de360cac7cb178ce4b0d1d5f1af6ef2e5ddde9c6a7485893a377953277"
+    },
+    {
+      "path": "vis-guangxi_sports_center_stadium.json",
+      "hash": "sha256:7e260b1d2fd44519e4cf6e7b94536c384e5051ba2a4ec43c72f288bd3d7ea2fb"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The eight intended roof and stadium parts are replaced with the separate structure near the north opening retained. The elliptical grade limits adjacent road height changes to at most 0.74 m on sampled paths while reducing peak grades. Water elevations are unchanged. The pitch and rim controls agree within 22 mm on both grids. Outer support plinths remain partly exposed with buried bases."
+}

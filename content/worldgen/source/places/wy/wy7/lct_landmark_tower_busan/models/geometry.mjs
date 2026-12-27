@@ -22,18 +22,18 @@ export const surfaces = {
 };
 
 const tint = [
-  '638c99',
-  '518297',
-  '517b8b',
-  '6e96a0',
-  '5e8692',
-  '466f85',
-  '678f9e',
-  '548090',
-  '7298a0',
+  '64819d',
+  '546f8f',
+  '596f8c',
+  '7d94b1',
+  '566e8c',
+  '435b77',
+  '7188a4',
+  '526c8a',
+  '8297b0',
 ].map(rgb);
 const stone = rgb('a7aaa1'),
-  light = rgb('8ca4a6'),
+  light = rgb('c7cdd1'),
   dark = rgb('455f6c'),
   metal = rgb('a4b3b1');
 
@@ -53,7 +53,7 @@ const major = [
 ];
 
 function point([y, rx, rz, x, z], angle, border = 0) {
-  const ripple = 1 + 0.116 * Math.cos(3 * angle + 0.9) + 0.054 * Math.sin(6 * angle - 0.3);
+  const ripple = 1 + 0.24 * Math.cos(3 * angle + 1.45) + 0.028 * Math.sin(6 * angle);
   const crownDrop =
     (10.6 * Math.pow(Math.max(0, (y - 371) / 40.6), 1.25) * (1 - Math.cos(3 * angle))) / 2;
   return [
@@ -107,7 +107,7 @@ function facade(out, detail) {
   for (const i of [0, Math.floor(sides / 3), Math.floor((2 * sides) / 3)]) {
     const a = angle(i);
     for (let j = 1; j < major.length; j++) {
-      beam(out, 'steel', point(major[j - 1], a, 0.25), point(major[j], a, 0.25), 0.32, 0.29, light);
+      beam(out, 'steel', point(major[j - 1], a, 0.25), point(major[j], a, 0.25), 0.9, 0.78, light);
     }
   }
   if (detail === 0) return;
@@ -137,11 +137,15 @@ function facade(out, detail) {
 }
 
 function build(out, detail) {
-  const n = [10, 16, 18, 24][detail];
+  const n = [12, 16, 20, 32][detail];
   loft(
     out,
     'base',
-    [radialRing(-0.65, 35.7, 31, n), radialRing(0.36, 35.7, 31, n), radialRing(1.1, 34.2, 30, n)],
+    [-0.68, 0.35, 1.1].map((y) =>
+      Array.from({ length: n }, (_, i) =>
+        point([y, 32.6, 29, 0, 0], (-2 * Math.PI * i) / n, y < 1 ? 1.4 : 0.55),
+      ),
+    ),
     stone,
   );
   box(out, 'glass', [-23, 0.19, 20.5], [23, 10.25, 29], tint[7]);
@@ -150,6 +154,7 @@ function build(out, detail) {
     for (const x of [-20, -14, -8, -2, 4, 10, 16, 22])
       box(out, 'steel', [x - 0.13, 0.3, 28.84], [x + 0.13, 10.4, 29.18], metal);
   }
+  box(out, 'base', [-23.5, -0.58, 20], [23.5, 0.46, 29.82], stone);
   facade(out, detail);
 }
 

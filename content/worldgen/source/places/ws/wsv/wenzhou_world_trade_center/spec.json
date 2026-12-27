@@ -9,34 +9,33 @@
     "longitude": 120.665,
     "latitude": 28.0069
   },
-  "visualBrief": "A tall blue-gray office tower with tapered upper stories, a prominent side spine and a pointed crown above a commercial base.",
+  "visualBrief": "Blue gray glazed office tower rising to a symmetric pointed cap with continuous vertical spines.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is an approximate public-facing side. Check the occupied base and skyline crown orientation on original maps."
+    "note": "Cardinal estimate with the broader podium axis north to south."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 321.9
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://www.skyscrapercenter.com/wenzhou/wenzhou-trade-center/367",
-    "https://zj.cnr.cn/tdzj/20181213/t20181213_524448907.shtml",
-    "https://zh.wikipedia.org/wiki/%E6%B8%A9%E5%B7%9E%E4%B8%96%E7%95%8C%E8%B4%B8%E6%98%93%E4%B8%AD%E5%BF%83",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.wikidata.org/wiki/Q713832",
+    "https://commons.wikimedia.org/wiki/File:Wenzhou_World_Trade_Center_dans_son_environnement_urbain.JPG"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       120.665,
       28.0069
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E5%B7%9E%E4%B8%96%E7%95%8C%E8%B4%B8%E6%98%93%E4%B8%AD%E5%BF%83",
+    "source": "https://www.wikidata.org/wiki/Q713832",
     "sourceDocument": "site-reference.json",
-    "note": "Published WGS84 identifies the completed tower at Jiefang South Road in central Wenzhou. Anchor and plaza fit await native review."
+    "note": "Anchor at the Wikidata point. The current open map has no named tower shell, so use an estimated north to south podium between the service lane and the canal."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -78,10 +77,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use Wikidata Q713832 as a point estimate. The open view shows shaft width around one sixth of the 321.9 m published height. Round that to 50 m at the podium and taper the upper sixth to the crest. Estimate a low commercial base, three window bands and a 55 by 68 m lot to fit between the laterally adjacent open map features. The lot and orientation remain uncertain."
   ],
   "qaCameras": [
     {
@@ -131,20 +129,20 @@
     "optimize": false
   },
   "size": [
-    85.19999694824219,
-    321.8999938964844,
-    75.22999954223633
+    54,
+    327.8999938964844,
+    68
   ],
   "actualBounds": {
     "min": [
-      -42.599998474121094,
-      0,
-      -36.70000076293945
+      -25,
+      -6,
+      -34
     ],
     "max": [
-      42.599998474121094,
+      29,
       321.8999938964844,
-      38.529998779296875
+      34
     ]
   },
   "sharedSurfaces": [
@@ -170,10 +168,57 @@
     }
   ],
   "mesh": {
-    "triangles": 15045,
-    "vertices": 38949,
+    "triangles": 11888,
+    "vertices": 31992,
     "materials": 5,
-    "bytes": 1585980,
-    "sha256": "sha256:46aee44979546e51b46a1e79cefaf723340fee9022cceaa7423cf8fa5ceaa233"
-  }
+    "bytes": 1297584,
+    "sha256": "sha256:082595f95c4904f27f5abb1d6940847f06473a1a0b24047c88b302026e1faae2"
+  },
+  "qaLodCameras": [
+    {
+      "name": "whole-skyline",
+      "position": [
+        346,
+        221,
+        483
+      ],
+      "lookAt": [
+        0,
+        142,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "skyline"
+    },
+    {
+      "name": "whole-district",
+      "position": [
+        346,
+        221,
+        483
+      ],
+      "lookAt": [
+        0,
+        142,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "district"
+    },
+    {
+      "name": "whole-street",
+      "position": [
+        36,
+        5,
+        86
+      ],
+      "lookAt": [
+        0,
+        20,
+        25
+      ],
+      "fov": 45,
+      "reviewLod": "street"
+    }
+  ]
 }

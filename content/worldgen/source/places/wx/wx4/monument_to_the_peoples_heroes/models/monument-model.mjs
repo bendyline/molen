@@ -635,7 +635,7 @@ export function buildMonumentLevel(out, level) {
     }
   }
 }
-export const buildMonumentSkyline = outwardFaces((out) => buildMonumentLevel(out, 'skyline'), { ground: ['granite', 'paving'], grade: -3 });
-export const buildMonumentDistrict = outwardFaces((out) => buildMonumentLevel(out, 'district'), { ground: ['granite', 'paving'], grade: -3 });
-export const buildMonumentStreet = outwardFaces((out) => buildMonumentLevel(out, 'street'), { ground: ['granite', 'paving'], grade: -3, maxTriangles: 16000 });
-export const buildMonumentCloseup = outwardFaces((out) => buildMonumentLevel(out, 'closeup'), { ground: ['granite', 'paving'], grade: -3 });
+export const buildMonumentSkyline = outwardFaces((out) => buildMonumentLevel(out, 'skyline'), { grade: -3 });
+export const buildMonumentDistrict = outwardFaces((out) => buildMonumentLevel(out, 'district'), { grade: -3 });
+export const buildMonumentStreet = outwardFaces((out) => buildMonumentLevel(out, 'street'), { grade: -3, maxTriangles: 16000 });
+export const buildMonumentCloseup = outwardFaces((out) => buildMonumentLevel(out, 'closeup'), { grade: -3 });

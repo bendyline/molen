@@ -1,7 +1,9 @@
 # Gansu Provincial Museum
 
-A pale civic exhibition building with a raised central volume, broad public steps and a glazed central entrance between two long wings.
+Stone exhibition hall with a stepped five-bay entrance, dark narrow glazing and a rear cross wing.
 
-Current national museum directory and built photography identify the main exterior. Overall dimensions remain estimates.
+Face the entrance north northeast toward the pedestrian square and approach. Trace the long street wing, narrower central connection and rear galleries around the two open sides. Estimate the 27 m parapet from the widths of the bays and retain a slim flagpole. Front views show three dark wood doors beneath five tall narrow recesses with deep light piers. Use pale warm grey stone and dark blue glass between the wings. Omit lettering and sculpture.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wq/wq3/gansu_provincial_museum/models/generate.mjs`

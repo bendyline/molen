@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 /** Palais des Papes, its square keeps, Gothic portal, limestone ranges and four open courts. */
 import { readFileSync } from 'node:fs';
 import {
@@ -417,7 +418,7 @@ function façade(out, w, f, tier) {
     retaining = style === 'retaining';
   const west = n[2] < -0.58 && p(0.5, 0)[2] < -26,
     cloister = f.court === 'Old Palace cloister' && len > 5.8;
-  if (tier === 0 && !f.visible && len < 13) return;
+  if (tier === 0 && !f.visible && len < 6) return;
   const g = layout.gate,
     minX = Math.min(f.a[0], f.b[0]),
     maxX = Math.max(f.a[0], f.b[0]),
@@ -437,14 +438,14 @@ function façade(out, w, f, tier) {
     f.visible &&
     len > 8.5 &&
     ((west && (style === 'gate' || style === 'old' || chapel)) || cloister);
-  const base = tier === 0 && !f.visible ? Math.min(...f.top) - 2.8 : null;
+
   if (niche && tier >= 1) recessedFront(out, f, s, tier, cloister, chapel);
   else {
     face(
       out,
       'stone',
       tower ? 'tower' : chapel ? 'chapel' : 'wall',
-      [p(0, base ?? f.base[0]), p(1, base ?? f.base[1]), p(1, f.top[1]), p(0, f.top[0])],
+      [p(0, f.base[0]), p(1, f.base[1]), p(1, f.top[1]), p(0, f.top[0])],
       n,
     );
     if (cloister && tier === 0) {
@@ -453,7 +454,7 @@ function façade(out, w, f, tier) {
     }
   }
   if (!f.visible) return;
-  if ((tower || style === 'gate' || (retaining && tier >= 2)) && len > 3.9)
+  if ((tower || style === 'gate' || (retaining && tier >= 2)) && len > (tier ? 3.9 : 11))
     crest(out, f, s, style, tier);
   if (!tier || len < 3.7 || retaining || niche) return;
   if (tier >= 2 && len > 5.1)
@@ -793,7 +794,7 @@ export function buildAvignonLevel(out, level) {
   approach(out, tier);
   gardens(out, tier);
 }
-export const buildAvignonSkyline = outward((out) => buildAvignonLevel(out, 'skyline'), { ground: ['paving'], grade: -3, maxTriangles: 1000 });
+export const buildAvignonSkyline = layered(outward((out) => buildAvignonLevel(out, 'skyline'), { ground: ['paving'], grade: -3, maxTriangles: 1000 }));
 export const buildAvignonDistrict = outward((out) => buildAvignonLevel(out, 'district'), { ground: ['paving'], grade: -3 });
 export const buildAvignonStreet = outward((out) => buildAvignonLevel(out, 'street'), { ground: ['paving'], grade: -3 });
 export const buildAvignonCloseup = outward((out) => buildAvignonLevel(out, 'closeup'), { ground: ['paving'], grade: -3 });

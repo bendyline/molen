@@ -141,7 +141,7 @@ function elevation(out, side, tier) {
 }
 
 function base(out, tier) {
-  box(out, 'base', [-101, 0, -103], [101, 2.15, 111], pale);
+  box(out, 'base', [-101, -1.5, -103], [101, 2.15, 111], pale);
   box(out, 'base', [-99.3, 2.15, -100], [99.3, 3.5, 104], gray);
   box(out, 'base', [-98.2, 3.5, -99.6], [98.2, 4.88, 100], pale);
   if (tier > 0)
@@ -150,7 +150,7 @@ function base(out, tier) {
       box(
         out,
         'base',
-        [-86.7, 0, z],
+        [-86.7, -1.5, z],
         [86.7, 4.88 - i * 0.63, z + 1.55],
         tint(pale, 0.98 + 0.013 * (i % 3)),
       );

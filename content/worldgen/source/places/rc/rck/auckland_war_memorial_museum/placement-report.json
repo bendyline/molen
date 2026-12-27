@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.auckland_war_memorial_museum",
-  "inputHash": "sha256:c65eea9e2a57561de8a1e05fae2c1088ac9dd31c9b727cff8f813d30f3d62df0",
-  "placementHash": "sha256:5a0d135aba687c54a901853f13728513cc4e07f01a7238b50227288b3963c9ea",
+  "inputHash": "sha256:e3716703f2b34323282ffd4992a6a7f0ad9561f5b29f4b535af47075e6935272",
+  "sourceHash": "sha256:77d995f1023bd0b3f553705ed74a8d2cc1c6e8a0d6a88af4abbc9069209469e7",
+  "runtimeHash": "sha256:96a86229234b74ac8efbb61f7589745ef5c7c34d550293db3795b3d8244bb708",
+  "placementHash": "sha256:466d8174a6fa62c9fd83f8906409af15e2bf758cd38395f3052be02690628c25",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "auckland.war.memorial.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "auckland.war.memorial.museum",
     "title": "Auckland War Memorial Museum",
@@ -143,15 +151,245 @@
       "basis": "The mapped museum with its two raised parts, and the mapped canopy at its south door, all of which the model replaces."
     },
     "bounds": [
-      174.7773126,
+      174.7773048,
       -36.8614074,
-      174.7783074,
-      -36.8601237
+      174.7783152,
+      -36.8597958
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/23906678",
-    "note": "Origin on the axis of the mapped building, square to its walls; the portico looks north. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin on the axis of the mapped building, square to its walls; the portico looks north. The selection bounds include the cenotaph beyond the north portico. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "auckland.war.memorial.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 180.00002,
+    "siteGrades": [
+      {
+        "name": "church-of-st-john-the-baptist-parnell-ground",
+        "elevation": 39.59,
+        "gradeHash": "sha256:297c2fdb033e2436e0586987a396d0bcf71b91e5899b89dbba7435f31c775c29",
+        "basis": "The photograph from the south-west shows the yard beside the church level with the pavement at the entrance; the tiles let it fall by more than two metres."
+      }
+    ],
+    "footprintWays": [
+      "way/23906678",
+      "way/832497385",
+      "way/832497374",
+      "way/1315620264"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/23906678/history/29",
+      "way/832497372/history/2"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 589,
+    "graded": {
+      "supports": {},
+      "base": 60.04,
+      "baseR": 60.04,
+      "structure": 60.04,
+      "modelMin": 58.040000915527344,
+      "modelMax": 92.44000244140625,
+      "planetGaps": [
+        -2.0045864260096096,
+        -2.004243016242981,
+        -1.73656174028838
+      ],
+      "regionalGaps": [
+        -2.0809006818244598,
+        -2.0212073800960297,
+        -1.791453114989963
+      ],
+      "baseVertices": 606,
+      "footings": [
+        -2.0045864260096096,
+        -2.004243016242981,
+        -1.73656174028838
+      ],
+      "highestPoint": [
+        3.299957275390625,
+        -108.40000915527344
+      ],
+      "mappedParts": 2,
+      "nearby": 94
+    }
+  },
+  "fixtureHash": "sha256:fb07350b5e40776af4cf86b47f5b8b61a5eb397219f5717cf5ac1b15e7365c46",
+  "sourceTiles": [
+    {
+      "path": "hd-15-32292-19997",
+      "hash": "sha256:55ecfdf1ea5168c8e61c867cecfdf59b12d0b9dae7295ca056eb90a1b92d1d95"
+    },
+    {
+      "path": "hd-15-32292-19998",
+      "hash": "sha256:04cd774f03a8b2d12058d1eed6e799c21dd53467a7b9286821c6630ff89ea54b"
+    },
+    {
+      "path": "world-13-8073-4999",
+      "hash": "sha256:a1eaa5446ab6d2b758eb71cc4f0c8d1a1ba2fdd7ff549255cc1230da568982c0"
+    },
+    {
+      "path": "terrarium-14-16146-9998",
+      "hash": "sha256:5e8b2c660091d7dc626432910f1196123bd7763c03418925177a32cc14c734cf"
+    },
+    {
+      "path": "terrarium-14-16146-9999",
+      "hash": "sha256:34fa0d8058b2978c53fbc2785758b7a9106b065ee099578f6372caebd23d2ef3"
+    },
+    {
+      "path": "auckland_war_memorial_museum-bbox.json",
+      "hash": "sha256:159b340006f24c7926ca43bb57ae515a741fe54edac35cdbff7155d7cc51aacc"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8763bad200cfa3295521f7c5cf8088d1599c3eac7a10e312636cec5b37983167",
+      "camera": {
+        "eye": [
+          0,
+          1110.04,
+          0
+        ],
+        "look": [
+          0,
+          60.04,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:a74389821fa56c5dd14d4ea6850621e9d5405511868ca7d07f76af95b5de82e9",
+      "camera": {
+        "eye": [
+          -146,
+          154.04,
+          232
+        ],
+        "look": [
+          0,
+          75.03999999999999,
+          18
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d97b8eed7f0bf85bab8ea2c21c420ec1eebbc9c56edd82a8ec577ab68d6c7b51",
+      "camera": {
+        "eye": [
+          146,
+          154.04,
+          -196
+        ],
+        "look": [
+          0,
+          75.03999999999999,
+          18
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:35e887e9cdb63c242ac22091ea05df5f32e038a803e8347f13b290addefb2202",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:a3b848a8963b3dc5c038f3c864c3500914ab3d316aacc45bf645df849556313e",
+          "camera": {
+            "eye": [
+              -146,
+              154.04,
+              232
+            ],
+            "look": [
+              0,
+              75.03999999999999,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:7f077f1c128790a1087dfe5744ebf8d2b0244706633a9a10dbf322bb501102b2",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:cb4c710f33fcd96514167570a26f8924b7a3ff84ef3479c6e0a968eac5adcfe4",
+          "camera": {
+            "eye": [
+              -146,
+              154.04,
+              232
+            ],
+            "look": [
+              0,
+              75.03999999999999,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:fae4ae64e42cda65ea98008c46ac80ae75658a0d3948cef6003390293870fdde",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:f1a31dbd93a25ea43c86068df9bab01171af3c6c9722636d702f3ca198eae3fb",
+          "camera": {
+            "eye": [
+              -146,
+              154.04,
+              232
+            ],
+            "look": [
+              0,
+              75.03999999999999,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:941d4354acafff840cd21a15920472a3791911ef43fd8cc51461d48e08dbd3c1",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:a74389821fa56c5dd14d4ea6850621e9d5405511868ca7d07f76af95b5de82e9",
+          "camera": {
+            "eye": [
+              -146,
+              154.04,
+              232
+            ],
+            "look": [
+              0,
+              75.03999999999999,
+              18
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The portico faces north on the centre line of OSM way 23906678 v29. The cenotaph remains on this axis within the expanded selection bounds. The extended walls and separate memorial base reach both terrain grids. The model accepts a single forecourt level here because the grids omit the lower flight of approach steps."
 }

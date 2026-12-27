@@ -1,6 +1,6 @@
 # Big Air Shougang geometry review
 
-The current FIS photograph confirms neutral exposed steel, pale blue-green ribbons, the open start frame and the elevated floodlights. The published 164 m ramp body ends before the mapped runout. The curved north and east spectator stand follows the Olympic plan and December 8 footprint, while the downstream track widens toward a separate ground-level apron. All four cooling towers stand northwest of the ramp as shown in the site plan and their mapped outlines. [FIS venue photograph](https://www.fis-ski.com/DB/v2/download/competition-attachment/bb2022e5-3b19-4c18-8e27-97dc32006b22.pdf#page=5) · [Olympic master plan](https://www.olympic.sk/sites/default/files/field_media_file/2021-12/Freestyle%20Skiing%26Snowboard-Team%20Leaders%27%20Guide.pdf#page=83)
+The open views show pale steel framing, white rails, a blue to green edge and tan grey cooling towers. The palette keeps the small warm accent and restrains the bright track edging to preserve contrast against the steel.
 
 | Runtime level | Triangles |
 | --- | ---: |

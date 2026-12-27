@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cheong_wa_dae",
-  "inputHash": "sha256:242d4d5da0da82c31d0a05e899aebc877bf38fdb7850ea8ff3c6b833377a3988",
+  "inputHash": "sha256:d79fbd018183973ea0031815ce690de5d53a063b166df8c92c1f5bb9e05bad2d",
+  "sourceHash": "sha256:a204fff2ade7552fe9305b58ca8aad615e5112728ba69377656c37c9fb8caf51",
+  "runtimeHash": "sha256:3950cb93696a08c90162675934a66bee3497ae3141ae9934fc3850a1ba64e0d7",
   "placementHash": "sha256:f365231f9ae6a6c12c5cbb6c71bc4e141e5fc7bab80d5ec11c8d030bc7ce3ae0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "cheong.wa.dae",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "cheong.wa.dae",
     "title": "Cheong Wa Dae",
@@ -53,5 +61,222 @@
     "source": "https://www.openstreetmap.org/way/539791492",
     "note": "The main office building with its forecourt; Y = 0 is the paving of the forecourt. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at zero within 1 mm for the flat bases of Incheon Tri-Bowl and Seoul City Hall) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5e593178018f0063d1e0524f048c8ee7de4bf921132042c5aa98373233923b53",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:292c189b8b9ec3b2825ce4fba7693d27a1ae073970d70c690e86429c4636caa4",
+          "camera": {
+            "eye": [
+              0,
+              3576,
+              0
+            ],
+            "look": [
+              0,
+              87,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:aa3df969cc8b0ac68970bf6067c8ae0fa613e7bdae043cfff859978e0b744da4",
+          "camera": {
+            "eye": [
+              149.73156011895045,
+              207.83499999999998,
+              264.83939662434125
+            ],
+            "look": [
+              0,
+              87,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:53ee8da00defe4b7c28a8779186be9e383035f6c67db7b46be5f0db8d3c6f7c8",
+          "camera": {
+            "eye": [
+              -149.73156011895045,
+              207.83499999999998,
+              -264.83939662434125
+            ],
+            "look": [
+              0,
+              87,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ebc92a53fa8f96f69f89aaf3e1b8d8a7f40b3179ab8c92dad3959d78d6d8080c",
+          "camera": {
+            "eye": [
+              -42.373964958291964,
+              118,
+              110.69980620449813
+            ],
+            "look": [
+              0,
+              84,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:22e0b837e99f1aa1375a90217809ce7c92e9d0b07daa0d9bfa6b3fe1422fee5b",
+          "camera": {
+            "eye": [
+              11.672947349329423,
+              80,
+              65.08258062016121
+            ],
+            "look": [
+              0,
+              86,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:0313f6064170a2389e70ebc6d7e640180a69d18a162ac5d2243320fec49692e8",
+          "camera": {
+            "eye": [
+              18.104533585840553,
+              79,
+              34.120754148159904
+            ],
+            "look": [
+              -0.8196345368035096,
+              82,
+              10.16504792050086
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:e400db861ad2129e15434e1c5dc7e9c2abb2deace49ca05bd2fc6bca3723f205",
+          "camera": {
+            "eye": [
+              -70.70041190673034,
+              88,
+              66.70421093318369
+            ],
+            "look": [
+              -33.36092484688411,
+              84,
+              16.001521595165574
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:a0b2f69e6442b68d8ad8fb4825d5c0ada3e4c9bff0ff3816574b51b4ccbd5aa1",
+          "camera": {
+            "eye": [
+              73.33579143029327,
+              121,
+              -104.26821996798701
+            ],
+            "look": [
+              -1.166706776246791,
+              84,
+              -9.931706565251503
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:6c16d38c99f89dc4bdcbc0f9274616656f75dbe9639025010f7015fab34fb6c8",
+    "features": [
+      "relation/19338601 v2",
+      "way/636449773 v20",
+      "way/1222729682 v2",
+      "way/1222729683 v3",
+      "way/1222729684 v5",
+      "way/1222729685 v5",
+      "way/1413176341 v2"
+    ],
+    "base": 76,
+    "baseR": 76,
+    "structure": 76,
+    "contacts": [
+      {
+        "maxGap": -0.23000836372375488,
+        "half": -1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 2.0500080585479736,
+        "minY": 73.5999984741211
+      },
+      {
+        "maxGap": -0.23000836372375488,
+        "half": 1,
+        "probes": 32,
+        "below": 32,
+        "maxEmbed": 2.0500080585479736,
+        "minY": 73.5999984741211
+      }
+    ],
+    "planetGaps": [
+      -2.0500080585479736,
+      0.24999499320983887,
+      0.36999011039733887
+    ],
+    "regionalGaps": [
+      -2.0500080585479736,
+      0.24999499320983887,
+      0.36999011039733887
+    ],
+    "grades": [
+      {
+        "name": "cheong-wa-dae-forecourt",
+        "hash": "sha256:907edbcf43a011c0bd53089c8c0f0d86fcb3766fd7ce47ebe3a1a927392ea6b9"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27941-12687",
+      "hash": "sha256:4b30633bc519e2a9e27a926196c1a7d3e5ae7dc57ca50bcdd98e315b15201239"
+    },
+    {
+      "path": "world-13-6985-3171",
+      "hash": "sha256:00c79df7761e1d2369a822f9edfa141b3b46ff2f8a1f8a09b1e7181f8008d537"
+    },
+    {
+      "path": "terrarium-14-13970-6343",
+      "hash": "sha256:d88c973a5a3581ad34c2f9b0562f8b1e74152273219c9b85f5ce8f359a81dd42"
+    }
+  ],
+  "notes": "The current office relation and its central and flanking roofs confirm the original bearing. The lower wings and portico face the courtyard with clear ground at the central steps. Current relation 19338601 provides the main control together with way 636449773 and mapped roof parts. All 60 low probes bear on both grids."
 }

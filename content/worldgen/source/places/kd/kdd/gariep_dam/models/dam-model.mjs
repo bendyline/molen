@@ -4,6 +4,7 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const lin = (h) =>
@@ -838,6 +839,6 @@ export function buildDamLevel(o, level = 'master') {
   sideOutlet(o, c);
 }
 export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { ground: ['gravel', 'paving'], grade: -53, maxTriangles: 1000 });
-export const buildDamDistrict = outward((o) => buildDamLevel(o, 'district'), { ground: ['gravel', 'paving'], grade: -53 });
-export const buildDamStreet = outward((o) => buildDamLevel(o, 'street'), { ground: ['gravel', 'paving'], grade: -53 });
-export const buildDamCloseup = outward((o) => buildDamLevel(o, 'closeup'), { ground: ['gravel', 'paving'], grade: -53 });
+export const buildDamDistrict = layered(outward((o) => buildDamLevel(o, 'district'), { ground: ['gravel', 'paving'], grade: -53 }));
+export const buildDamStreet = layered(outward((o) => buildDamLevel(o, 'street'), { ground: ['gravel', 'paving'], grade: -53 }));
+export const buildDamCloseup = layered(outward((o) => buildDamLevel(o, 'closeup'), { ground: ['gravel', 'paving'], grade: -53 }));

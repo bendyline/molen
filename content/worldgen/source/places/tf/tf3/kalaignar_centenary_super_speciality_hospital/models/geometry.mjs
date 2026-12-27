@@ -1,17 +1,12 @@
-/** The existing seven-storey Guindy hospital, registered from the native outline and completed exterior. */
+/** The existing seven-storey Guindy hospital, estimated from the open outline and published floor count. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
-import {
-  beam,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { transform } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   box,
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -25,8 +20,8 @@ export const surfaces = {
 const sandstone = [0.83, 0.708, 0.477];
 const cream = [0.89, 0.8, 0.604];
 const white = [0.88, 0.886, 0.849];
-const terracotta = [0.61, 0.247, 0.158];
-const stroke = [0.12, 0.12, 0.109];
+const terracotta = [0.57, 0.285, 0.189];
+
 const stone = [0.57, 0.55, 0.51];
 const grey = [0.62, 0.62, 0.577];
 const teal = [0.107, 0.297, 0.282];
@@ -180,15 +175,7 @@ function shell(
           v = (col + 0.855) / bays;
         if (tier !== 'skyline')
           segment('trim', u - 0.009, v + 0.009, base - 0.105, head + 0.105, white, 0.05);
-        segment(
-          'glass',
-          u,
-          v,
-          base,
-          head,
-          tint(glass, 0.92 + ((row * 3 + col) % 4) * 0.055),
-          0.1,
-        );
+        segment('glass', u, v, base, head, tint(glass, 0.92 + ((row * 3 + col) % 4) * 0.055), 0.1);
         if (tier === 'master' && length / bays > 3.15) {
           const mid = (u + v) / 2,
             strip = 0.027 / length;
@@ -218,79 +205,6 @@ function shell(
     }
   }
   top(out, slot === 'base' ? 'base' : 'roof', ring, upper, colors.at(-1));
-}
-
-function entrySign(out) {
-  const label = 'KALAIGNAR CENTENARY SUPER SPECIALITY HOSPITAL';
-  const width = 25.8;
-  const height = 0.49;
-  const y = 8.64;
-  const z = 48.266;
-  const ink = transform(out, 0, [-16.4, 0, 0]);
-  lettering(ink, label, { slot: 'trim', width, height, y, z, color: stroke, stroke: 0.062 });
-  const extraGlyphs = {
-    G: [
-      [
-        [1, 0.9],
-        [0.75, 1],
-        [0.25, 1],
-        [0, 0.74],
-        [0, 0.25],
-        [0.24, 0],
-        [0.8, 0],
-        [1, 0.2],
-        [1, 0.46],
-        [0.55, 0.46],
-      ],
-    ],
-    Y: [
-      [
-        [0, 1],
-        [0.5, 0.48],
-        [1, 1],
-      ],
-      [
-        [0.5, 0.48],
-        [0.5, 0],
-      ],
-    ],
-    U: [
-      [
-        [0, 1],
-        [0, 0.28],
-        [0.21, 0],
-        [0.79, 0],
-        [1, 0.28],
-        [1, 1],
-      ],
-    ],
-    O: [
-      [
-        [0.22, 0],
-        [0, 0.23],
-        [0, 0.77],
-        [0.22, 1],
-        [0.78, 1],
-        [1, 0.77],
-        [1, 0.23],
-        [0.78, 0],
-        [0.22, 0],
-      ],
-    ],
-  };
-  const advance = width / label.length;
-  for (const [i, character] of [...label].entries()) {
-    for (const path of extraGlyphs[character] ?? []) {
-      const stations = path.map(([u, v]) => [
-        (i - label.length / 2 + u * 0.75) * advance,
-        y + v * height,
-        z,
-      ]);
-      for (let k = 1; k < stations.length; k++) {
-        beam(ink, 'trim', stations[k - 1], stations[k], 0.062, 0.062, stroke);
-      }
-    }
-  }
 }
 
 function portico(out, tier) {
@@ -336,7 +250,6 @@ function portico(out, tier) {
       stone,
     );
   }
-  if (tier === 'master') entrySign(out);
   const landing = [
     [-23, 37.8],
     [13.6, 37.8],
@@ -384,8 +297,8 @@ function atriumRoof(out, tier) {
 }
 
 function hospital(out, tier) {
-  shell(out, tier, westWing, { lower: 0, upper: 1.95, colors: [stone], slot: 'base' });
-  shell(out, tier, backWing, { lower: 0, upper: 2.6, colors: [stone], slot: 'base' });
+  shell(out, tier, westWing, { lower: -0.5, upper: 1.95, colors: [stone], slot: 'base' });
+  shell(out, tier, backWing, { lower: -0.5, upper: 2.6, colors: [stone], slot: 'base' });
   shell(out, tier, westWing, {
     lower: 1.95,
     upper: 28.4,
@@ -408,20 +321,19 @@ function hospital(out, tier) {
   });
   shell(out, tier, centralBay, {
     lower: 9.0,
-    upper: 23.05,
+    upper: 17.05,
     colors: [terracotta, tint(terracotta, 0.89)],
     slot: 'brick',
-    floors: 3,
-    baySpacing: 4.6,
-  });
-  shell(out, tier, centralBay, { lower: 23.05, upper: 23.68, colors: [white] });
-  shell(out, tier, clerestory, {
-    lower: 23.68,
-    upper: 32.47,
-    colors: [cream, sandstone, white],
     floors: 2,
+    baySpacing: 4.0,
   });
-  box(out, 'trim', [-16.9, 30.1, 28.94], [2.8, 32.45, 29.04], teal);
+  shell(out, tier, centralBay, { lower: 17.05, upper: 17.6, colors: [white] });
+  shell(out, tier, clerestory, {
+    lower: 17.6,
+    upper: 30.1,
+    colors: [cream, sandstone, white],
+    floors: 3,
+  });
   if (tier !== 'skyline') {
     for (let i = 0; i <= 13; i++) {
       const x = -25 + i * 2.35;

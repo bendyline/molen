@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.spasskaya_tower",
   "inputHash": "sha256:5f0c107c13b6403de679ba9d4a28fcaceab4805d9891dc5fadc25537b7798ff3",
+  "sourceHash": "sha256:5b88fd59bb23dae8d0da91cbd9e83b8b4b50d3e9413f4631da05b6d28c9df2aa",
+  "runtimeHash": "sha256:9ef19bc499a4565c64c29e88561092bddd4c99752eccbff4d3754cdc2b7393c7",
   "placementHash": "sha256:83e8a9dfac1a63c3394bf541041ece76e4891f75dd74132342aeb61f827e03a3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "spasskaya.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "spasskaya.tower",
     "title": "Spasskaya Tower",
@@ -116,5 +124,283 @@
     "source": "https://www.openstreetmap.org/#map=19/55.7525128/37.621357",
     "note": "The tower's axis stands at the anchor; +Z faces Red Square, +X runs along the wall to the Senate Tower. The site is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a0e49506ce12859ccdd4ac09c454f665f163568468b491ae1d246b8feaf02ffc",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:01f36d95c84064364a7df6ce1e8eee79c7ccc9fe5fa3a2c97e6ad46303a8775a",
+          "camera": {
+            "eye": [
+              219.2052291815526,
+              436.72239999999994,
+              -621.8579937867029
+            ],
+            "look": [
+              0,
+              174.84,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:f7c23037fe0783183b5929e7b3c50249a2482e90bfb632fcbfe25f3cc8b157e1",
+          "camera": {
+            "eye": [
+              0,
+              951,
+              0
+            ],
+            "look": [
+              0,
+              174.84,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:585802f947ac6f9df6279ccd99acb7630747cf3c262c9cf072ac234d96e95325",
+          "camera": {
+            "eye": [
+              219.2052291815526,
+              436.72239999999994,
+              -621.8579937867029
+            ],
+            "look": [
+              0,
+              174.84,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:36cb7059f817f06b3697a1184a6eecb30a8bcb43f7a619340e68f07e2146b421",
+          "camera": {
+            "eye": [
+              -219.2052291815526,
+              436.72239999999994,
+              621.8579937867029
+            ],
+            "look": [
+              0,
+              174.84,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:6ded44abc7402ba58e3ae7953047aa0693ff9e5b58daeeffd92791f3fe43a1cc",
+    "supportBasis": "The lower rim of a dark inset arch panel at −0.5 m sits above the changing ground beside the wall. The masonry beneath extends to −6 m and the gate approach to −2 m. All 44 primary footing samples reach both grids.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -6,
+        -2
+      ],
+      "readingHash": "sha256:74057d4a1e64cd0ee97c3a5dcccec8e4c5e9035ef5a33dd40e9665f440c379f2",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 36,
+          "below": 36,
+          "maxGap": -1.9999632835388184,
+          "maxEmbed": 5.999963283538818
+        },
+        {
+          "half": 1,
+          "probes": 8,
+          "below": 8,
+          "maxGap": -5.000020861625671,
+          "maxEmbed": 5.999963283538818
+        }
+      ],
+      "reportHash": "sha256:1b1f87b6fe139e13bcc8ac98301f4073c8f62ce07eb23eb8455b2f2b8114853b"
+    },
+    "base": 151,
+    "baseR": 151,
+    "structure": 151,
+    "contacts": [
+      {
+        "maxGap": 0.4999791383743286,
+        "half": -1,
+        "probes": 165,
+        "below": 162,
+        "maxEmbed": 5.999963283538818,
+        "minY": 145
+      },
+      {
+        "maxGap": 0.026800314160027483,
+        "half": 1,
+        "probes": 203,
+        "below": 202,
+        "maxEmbed": 5.999963283538818,
+        "minY": 145
+      }
+    ],
+    "planetGaps": [
+      -5.999963283538818,
+      -1.0000293254852295,
+      0.8999730348587036
+    ],
+    "regionalGaps": [
+      -5.999963283538818,
+      -1.0000293254852295,
+      0.8999730348587036
+    ],
+    "grades": [
+      {
+        "name": "Grand Kremlin Palace west court and return",
+        "hash": "sha256:a96380d8efbc9dc43a149775f75205d487d0f010fc7798aa94457c08948020f5"
+      },
+      {
+        "name": "Grand Kremlin Palace historic northwest return",
+        "hash": "sha256:36c37f737fab186de058a063b392ec747f28cbc62436a8c4834a4ae1b6402deb"
+      },
+      {
+        "name": "Grand Kremlin Palace southern terrace",
+        "hash": "sha256:c4cd845d6223dc606b767b526074c1efa5a38c67624f4cd0d6544b62912bf9d3"
+      },
+      {
+        "name": "Grand Kremlin Palace east arcade court",
+        "hash": "sha256:0b8ba8b03e402728c256bd2fe5cfda9b19241e5a267df4e950f858f3844f1b00"
+      },
+      {
+        "name": "saint_basils_cathedral",
+        "hash": "sha256:22ef2ebca7455ccaf646313d98d2cfa56f368c0e95306bf1d3cbf3d40f87e771"
+      },
+      {
+        "name": "lenins_mausoleum",
+        "hash": "sha256:6fe327dc485e43d11d7a1cddb67d1bb3aa1718c60ed2572bf6aa854f65df432f"
+      },
+      {
+        "name": "gum-moscow",
+        "hash": "sha256:6d2ab80a02c74d72e7716625405d130394ecaa070b93f4c5d4d84c2814f4eb3c"
+      },
+      {
+        "name": "dormition-cathedral-moscow",
+        "hash": "sha256:8d7aa6ea22ced1c4691d463cd9a3307e7586e272ab63746a3d31ab04dc6f50cb"
+      },
+      {
+        "name": "cathedral-square-moscow",
+        "hash": "sha256:39fe9f6143351f3800926225ff5b1751e3f4279faa0554ab01c4968ff5f8b8b7"
+      },
+      {
+        "name": "cathedral-of-the-archangel-moscow",
+        "hash": "sha256:a76a7de4e22f543326347423382aedeb030ca85d58e40f6881ed00151e042029"
+      },
+      {
+        "name": "spasskaya-tower",
+        "hash": "sha256:b2eb5829dd78ca95fef00837e7e2d4ad52bafc69b419c1e8adac468eab887fa0"
+      },
+      {
+        "name": "spasskaya-tower-wall-north",
+        "hash": "sha256:4705c16ebd940ce93de94cab447d3a839e261ae6149efae01df856d0639c1834"
+      },
+      {
+        "name": "spasskaya-tower-wall-south",
+        "hash": "sha256:3a721985414f9f00ae7ec3062813106caa4b17b745ce44aab628769e7d136ea1"
+      },
+      {
+        "name": "spasskaya-tower-wall-alarm",
+        "hash": "sha256:9c9465383f03e63be23f85061d200ac00ef125970f4e495333d0a9899aa28892"
+      },
+      {
+        "name": "ivan-the-great-bell-tower-ground",
+        "hash": "sha256:2a8e604f75cdc738651ca934d970716723e836b1a6bfe663b8b0536f7f4d90dc"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19807-10243",
+      "hash": "sha256:20cdd7c279dcb0542070e042631cd333f856bdd48d23e733760ee8498728f522"
+    },
+    {
+      "path": "hd-15-19807-10244",
+      "hash": "sha256:dc5e4fb7eaa4700ee8e7331bcd7170dec0590e200130fa2ea4bc8d573ec5b61d"
+    },
+    {
+      "path": "hd-15-19808-10243",
+      "hash": "sha256:413468cccd106282d48a968aae5cfdf190bdef09718e652e9cdf977e70aa7c36"
+    },
+    {
+      "path": "hd-15-19808-10244",
+      "hash": "sha256:ed140f85194d84846d093ab07f4aa036402966b0e0750c606816ee8da225fea3"
+    },
+    {
+      "path": "world-13-4951-2560",
+      "hash": "sha256:2a1d745ec715e9c6b1a46ac6f9a3df859c406e8b3ef1919f0b6cf2ba32b060eb"
+    },
+    {
+      "path": "world-13-4952-2560",
+      "hash": "sha256:982933abba1f069be65601b254509f4578e2ba0d65023acfa1c79d03b564f5d5"
+    },
+    {
+      "path": "world-13-4951-2561",
+      "hash": "sha256:b1d1d42a125e3030ce95e3f063afc136d0d611d532b52071b42e2698b75b38b6"
+    },
+    {
+      "path": "world-13-4952-2561",
+      "hash": "sha256:c79a6836c523916bd65bf5cd2d49698e0dcbdba806bcfbd5c8a070ba38d46385"
+    },
+    {
+      "path": "terrarium-14-9903-5121",
+      "hash": "sha256:b66c2795620db0470551813b52215ef9022b0d610c4d040711fd23917b3322f5"
+    },
+    {
+      "path": "terrarium-14-9904-5121",
+      "hash": "sha256:bb8e11afcc6cc852d9d818ad520187dcef924de90b7f4ca41a965b919373eefa"
+    },
+    {
+      "path": "terrarium-14-9903-5122",
+      "hash": "sha256:a73c95d3fe645ac144769008726c9808ef115da72bb589082c29b42b6aa5e443"
+    },
+    {
+      "path": "terrarium-14-9904-5122",
+      "hash": "sha256:c0a29e12bf810256236f9401b47570caa72d5604d16c5c50b5318b6670487c5a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Spasskaya Tower. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The gate faces Red Square and the flanking walls continue along both mapped legs. The rear arcades follow the fall of the grade and the base of the gate and curtain meet the ground."
 }

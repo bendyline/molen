@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.port_harcourt_mall",
-  "status": "pending",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
   "inputHash": "sha256:559cccf95a38357c8bfc9e696e262ff447e034980b020ce994a683e19b76340f",
   "sourceHash": "sha256:fa2129f766b8eea7a7bd047fa8234b7b84f664a999619f21c9cd4666dd675192",
   "runtimeHash": "sha256:63e57e21f4bfd01db1993918ee2d8e13d8ae551d165b82c088d803d688ea2c9d",
   "visualReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:20cda915968c71c9920bd56f4c5e675aae52facbd836c6d81ce66c476e9d2394",
+    "status": "passed",
+    "captureReportHash": "sha256:d82b2ef5b56330dc3293cf415b7d2ce6c25c54763ff9f2865663d44d2b5ef59c",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -21,11 +21,11 @@
       "shots/rear-corner.png",
       "shots/roof-and-plan.png"
     ],
-    "notes": "A broad flat box with stepped corners, pale walls and a grey roof behind a low parapet, with one glass entrance under a white canopy. The turntable shows no open side, gap or flicker. The other walls are plain, so the building looks bare."
+    "notes": "The stepped plan carries a broad flat roof. Three bands of glazing and a small canopy identify the only public entrance. Rear service walls are plain."
   },
   "sharedSurfaceReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:7c2320f1ede163b1f5bc3f6550531ee3e43c1665b187f3f3e69c444e063a225b",
+    "status": "passed",
+    "captureReportHash": "sha256:600a04dcb2a97b0f0854733ff15c3c5de9e3c9673fdac5740551ee428d15741b",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -34,13 +34,14 @@
       "shots/shared/front-and-entrance.png",
       "shots/shared/entrance-close.png",
       "shots/shared/rear-corner.png",
-      "shots/shared/roof-and-plan.png"
+      "shots/shared/roof-and-plan.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "Shared materials give pale stucco walls, a light wall cap, a grey roof and a green glass entrance that stay apart in sun and shade; nothing is missing or see-through."
+    "notes": "The grey ribbed roof and pale walls remain distinguishable in shadow. Muted teal glass and white posts keep the entrance visible."
   },
   "mediumFiReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:8b295bf714c348315b8f1c1dfc8778394d56e06baf3e2419f0183b9fcfc348c7",
+    "status": "passed",
+    "captureReportHash": "sha256:3f907101634cfe4a2afeee8f147a4f11202850fdb259746ee87f5df5f0ee178d",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -64,37 +65,17 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "All medium-fidelity frames were looked at. The four levels keep the same outline, wall colour and entrance; the skyline level only loses glazing bars and canopy posts, so no jump shows at a level change."
-  },
-  "captureReportHash": "sha256:20cda915968c71c9920bd56f4c5e675aae52facbd836c6d81ce66c476e9d2394",
-  "geographicReview": {
-    "inputHash": "sha256:559cccf95a38357c8bfc9e696e262ff447e034980b020ce994a683e19b76340f",
-    "sourceHash": "sha256:fa2129f766b8eea7a7bd047fa8234b7b84f664a999619f21c9cd4666dd675192",
-    "runtimeHash": "sha256:63e57e21f4bfd01db1993918ee2d8e13d8ae551d165b82c088d803d688ea2c9d",
-    "placementHash": "sha256:b6b768f2831f28013f54969c999b2910907c73137edc6eeeaca2ec0616a2b748",
-    "reviewedOn": "2026-12-25",
-    "reviewedBy": "Claude",
-    "status": "passed",
-    "placementId": "port.harcourt.mall",
-    "groundContactVerified": true,
-    "approximateGeographicPreview": true,
-    "report": "placement-report.json",
-    "reportHash": "sha256:a4bb74e03bdf2e235ac9a8e7292a36ff56749c5927521d8f666d9f3669664f30",
-    "notes": "Position and direction follow the mapped mall outline (overlap 0.98). The one mapped building it replaces is removed, nothing is left over, and no road or path crosses the model. On the new site grade the ground around the building lies within 0.3 m of the front ground at 15.2 m on both terrains; before, it stood up to 1.8 m over the foot of the walls at the north corner. The mall and the drawn streets around it both stand about 3 m above the real ground, which satellite laser heights put at 12 m."
+    "notes": "At district distance the glazing reads as one dark central feature. The projecting bays and stepped roof outline survive at skyline distance."
   },
   "fidelityReview": {
+    "status": "passed",
     "target": "medium-fi",
-    "status": "pending",
-    "scope": "The main mall building on its mapped outline, with one glazed entrance and canopy. Signs, loading doors, parking and planting are left out.",
-    "notes": "The plan follows the mapped outline closely and the single entrance agrees with a published study. Height, wall colour, joints, glazing and the exact place of the entrance are assumptions, because no openly licensed photograph was available to compare with. The model stays pending for that reason."
+    "notes": "The block follows OSM 755344367. The IJAEM study describes a single public entrance and multiple retail floors. Three tiers of glazing at the parking-side wall are a generic solution.",
+    "scope": "The main mall building on its mapped outline, with one glazed entrance and canopy. Signs, loading doors, parking and planting are left out."
   },
-  "imageryReview": {
-    "status": "pending",
-    "sourceRecord": "reference-rights/open-review.md",
-    "notes": "OpenStreetMap way 755344367 with the mapped parking lanes, and the text of a published study of the mall, all listed in reference-rights/open-review.md. No openly licensed photograph was available."
-  },
+  "captureReportHash": "sha256:d82b2ef5b56330dc3293cf415b7d2ce6c25c54763ff9f2865663d44d2b5ef59c",
   "runtimeLodReview": {
-    "status": "pending",
+    "status": "passed",
     "recipeHash": "sha256:34efcd1d0a3134cc7ff1a6505793035a64750bc5f342aa85287694501487dc2d",
     "levels": [
       {
@@ -147,13 +128,33 @@
       }
     ]
   },
-  "validation": {
-    "completed": true,
-    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-and-entrance.png, medium-fi/street-noon-high.png",
-    "currentFramesInspected": 38
+  "geographicReview": {
+    "inputHash": "sha256:559cccf95a38357c8bfc9e696e262ff447e034980b020ce994a683e19b76340f",
+    "sourceHash": "sha256:fa2129f766b8eea7a7bd047fa8234b7b84f664a999619f21c9cd4666dd675192",
+    "runtimeHash": "sha256:63e57e21f4bfd01db1993918ee2d8e13d8ae551d165b82c088d803d688ea2c9d",
+    "placementHash": "sha256:b6b768f2831f28013f54969c999b2910907c73137edc6eeeaca2ec0616a2b748",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "port.harcourt.mall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a4bb74e03bdf2e235ac9a8e7292a36ff56749c5927521d8f666d9f3669664f30",
+    "notes": "Position and direction follow the mapped mall outline (overlap 0.98). The one mapped building it replaces is removed, nothing is left over, and no road or path crosses the model. On the new site grade the ground around the building lies within 0.3 m of the front ground at 15.2 m on both terrains; before, it stood up to 1.8 m over the foot of the walls at the north corner. The mall and the drawn streets around it both stand about 3 m above the real ground, which satellite laser heights put at 12 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "The hazy Sentinel-2 scenes do not resolve façade colours. The neutral concrete, grey roof and darker glazing are a low-contrast commercial palette."
   },
   "limitations": [
-    "Height, colours and entrance are assumed; no open photograph was available.",
-    "The ground covers up to 1.8 m of the wall at the north corner."
-  ]
+    "Wall finish and the exact entrance bay are estimates. No licensed street photograph was available.",
+    "The surrounding terrain and model are about 3 m above laser heights."
+  ],
+  "validation": {
+    "completed": true,
+    "viewing": "Portable, shared and medium-fi frames inspected on contact sheets. Hashes checked against the current reports and files.",
+    "currentFramesInspected": 39
+  }
 }

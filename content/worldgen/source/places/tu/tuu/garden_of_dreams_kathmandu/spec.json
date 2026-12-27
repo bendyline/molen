@@ -7,13 +7,13 @@
   "quality": "medium-fi",
   "referenceCoordinate": {
     "longitude": 85.31483,
-    "latitude": 27.71411
+    "latitude": 27.71413695
   },
   "visualBrief": "Restored neoclassical pavilions, pergolas, reflecting basins, formal paths and half-circle amphitheatre steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local Y is up. The pavilion and pond positions follow the garden plan approximately.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces south. The main pavilion faces west across the long axis of the parterre.",
+    "origin": "Local grade at the placement anchor."
   },
   "sourceFacts": {
     "gardenAreaSquareMeters": 6895,
@@ -21,25 +21,39 @@
     "survivingPavilions": 3,
     "designer": "Kishore Narshingh Rana"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry fitted to OpenStreetMap outlines and the open photographs recorded in reference-rights/sources.json.",
   "referencePages": [
     "https://gardenofdreams.org.np/about-2/",
     "https://kathmandu.gov.np/en/heritages/019e5d13-7031-77b1-bd4e-992352b214b8",
-    "https://worldofdecay.blogspot.com/2018/02/fantasy-in-kathmandu-gardens-of-dreams.html",
-    "https://www.openstreetmap.org/way/85650618",
-    "https://whc.unesco.org/en/list/121/maps/"
+    "https://www.openstreetmap.org/way/85650618/history/11",
+    "https://www.openstreetmap.org/way/194871303/history/5",
+    "https://www.openstreetmap.org/way/194871302/history/2",
+    "https://www.openstreetmap.org/way/1086403566/history/2",
+    "https://www.openstreetmap.org/way/1086390790/history/1",
+    "https://www.openstreetmap.org/way/1086390791/history/1",
+    "https://www.openstreetmap.org/way/1086403548/history/2",
+    "https://www.openstreetmap.org/way/1086403554/history/2",
+    "https://www.openstreetmap.org/way/1086403555/history/2",
+    "https://www.openstreetmap.org/way/1086403556/history/1",
+    "https://www.openstreetmap.org/way/1086403560/history/1",
+    "https://www.openstreetmap.org/way/1086403561/history/2",
+    "https://www.openstreetmap.org/way/220704659/history/4",
+    "https://commons.wikimedia.org/wiki/File:Kathmandu-Garden_of_Dreams-04-Amphitheater-2013-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Garden_of_Dreams,_Kathmandu,_Nepal_(September_2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:Garden_of_Dreams_pavilion_and_lawns,_Kathmandu,_Nepal_(September_2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:GARDEN_OF_DREAMS_KATHMANDU_NEPAL_FEB_2013_(8570556975).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       85.31483,
-      27.71411
+      27.71413695
     ],
-    "heading": -0.12,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/85650618",
     "sourceDocument": "site-reference.json",
-    "note": "The nine-node garden boundary identifies the restored estate next to Kaiser Mahal. The restoration descriptions and published site map establish three remaining pavilions, central pond and amphitheatre. Interior footprint coordinates and grade remain approximate."
+    "note": "The boundary of way 85650618 v11 fixes the estate beside Kaiser Mahal. Way 194871303 v5 and way 194871302 v2 mark the eastern cafe and southwest building. The western steps on way 1086403566 v2 and ponds constrain the path and theatre layout. The northwest pavilion corresponds to the small HD building opposite the southwest one. The restored forms and heights are estimates."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,7 +103,7 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The built pavilion and hardscape ensemble is the subject. The neighboring palace, detailed sculpture, grounds planting and other buildings remain separate.",
-    "The documented components are modeled in a provisional arrangement. Context streets, pond levels and exposed amphitheatre grade need native review."
+    "The mapped ponds and paths put the central arch and its pale wings east of the reflecting basin. A curved tiered lawn follows the western steps. Two small pavilions flank it near the HD and mapped building centres. The open photographs give the cream plaster, warm red roof and broad proportions. The taller arched bay rises to roughly two storeys plus parapet and cap, about 11 m. The colonnades, side roofs, terrace rise and rear walls are generic estimates."
   ],
   "qaCameras": [
     {
@@ -109,14 +123,14 @@
     {
       "name": "main-pavilion-and-pond",
       "position": [
-        -23,
-        5.1,
-        16
+        -13,
+        4.1,
+        4
       ],
       "lookAt": [
-        -23,
+        31,
         4,
-        -14
+        5
       ],
       "fov": 60
     },
@@ -137,14 +151,14 @@
     {
       "name": "amphitheatre-and-pergolas",
       "position": [
-        -38,
-        21,
-        32
+        -9,
+        13,
+        28
       ],
       "lookAt": [
-        3,
-        3,
-        14
+        -28,
+        2,
+        2
       ],
       "fov": 57
     }
@@ -153,20 +167,20 @@
     "optimize": false
   },
   "size": [
-    87.79999923706055,
-    12.100000321865082,
-    59.36077308654785
+    82.93999862670898,
+    11.180000305175781,
+    50.0265998840332
   ],
   "actualBounds": {
     "min": [
-      -44.130001068115234,
-      -0.9200000166893005,
-      -29.309999465942383
+      -44.099998474121094,
+      0,
+      -23.52680015563965
     ],
     "max": [
-      43.66999816894531,
+      38.84000015258789,
       11.180000305175781,
-      30.05077362060547
+      26.499799728393555
     ]
   },
   "sharedSurfaces": [
@@ -192,10 +206,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2548,
-    "vertices": 5120,
+    "triangles": 3162,
+    "vertices": 6320,
     "materials": 6,
-    "bytes": 218520,
-    "sha256": "sha256:0b3845b1dfa84868dd85e8bedbaccb18f4ed78e48c1e537281af87687f73fd58"
+    "bytes": 269072,
+    "sha256": "sha256:84c0855032f129a33d6ad127e55acf538999790d667a460bd186eac2729a72e5"
   }
 }

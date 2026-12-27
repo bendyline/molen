@@ -9,26 +9,32 @@
     "longitude": 119.41335,
     "latitude": 25.99927
   },
-  "visualBrief": "Five white jacquard-like jasmine petal venues with stepped roof surfaces, textured louvers and plazas around river-edge gaps.",
+  "visualBrief": "Five white ceramic halls shaped like petals in two groups across the water.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the nominal southern arrival. Individual occupied hull outlines and channel edge grades are required for placement."
+    "note": "+Z points south toward the cinema and gallery."
   },
   "sourceFacts": {
     "petalVenueCount": 5
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://www.pesark.com/strait.html",
     "https://architectureprize.com/winners/winner.php?id=5339",
     "https://english.cscec.com/english_cscec/CompanyNews/CorporateNews/202107/3370911.html",
-    "https://mapcarta.com/W1547649656",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1547649656",
+    "https://www.openstreetmap.org/way/1547649659",
+    "https://www.openstreetmap.org/way/1547649660",
+    "https://www.openstreetmap.org/way/1547649661",
+    "https://www.openstreetmap.org/way/1547649662",
+    "https://www.openstreetmap.org/way/1547649663",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/QP/2026/11/S2A_50RQP_20261130_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/QP/2026/9/S2C_50RQP_20260919_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       119.41335,
       25.99927
@@ -37,7 +43,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1547649656",
     "sourceDocument": "site-reference.json",
-    "note": "The mapped arts center names the intended riverside ensemble specifically. The model includes five halls, the terrace connections and open gaps. The 2021 World Heritage Committee meeting was hosted here, while the building is an independent modern venue."
+    "note": "Use the five public buildings on ways 1547649659 through 1547649663. The two southern petals face the approach across the canal. Smaller riverside shelters remain separate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,22 +95,21 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Trace each main hall separately from ways 1547649659 to 1547649663. Estimate the principal opera roof at one quarter of the mapped long diagonal and the smaller halls at three quarters of that height. Use a shallow central ridge and pale ceramic louvers spaced uniformly. The 10 m scenes confirm the gaps, arrangement and pale roof fields. Glazing color, roof cross sections, and screen spacing are estimates. Omit the smaller shelters, landscaping and footbridges."
   ],
   "qaCameras": [
     {
       "name": "jasmine-petal-layout",
       "position": [
-        266,
-        160,
-        286
+        326,
+        315,
+        350
       ],
       "lookAt": [
         0,
-        18,
+        12,
         0
       ],
       "fov": 47
@@ -112,27 +117,27 @@
     {
       "name": "public-splay-and-louvres",
       "position": [
-        66,
-        13,
-        120
+        67,
+        10,
+        30
       ],
       "lookAt": [
-        0,
-        15,
-        12
+        -10,
+        14,
+        8
       ],
       "fov": 54
     },
     {
       "name": "waterfront-roof-sequence",
       "position": [
-        -226,
-        236,
-        -262
+        -271,
+        387,
+        -357
       ],
       "lookAt": [
         0,
-        17,
+        14,
         0
       ],
       "fov": 46
@@ -142,20 +147,20 @@
     "optimize": false
   },
   "size": [
-    368.07981872558594,
-    45.01106262207031,
-    247.30353546142578
+    320.3798828125,
+    52.14165496826172,
+    379.2500305175781
   ],
   "actualBounds": {
     "min": [
-      -176.43800354003906,
-      0,
-      -155.92332458496094
+      -171.18992614746094,
+      -6,
+      -177.1250457763672
     ],
     "max": [
-      191.64181518554688,
-      45.01106262207031,
-      91.38021087646484
+      149.18995666503906,
+      46.14165496826172,
+      202.12498474121094
     ]
   },
   "sharedSurfaces": [
@@ -191,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13634,
-    "vertices": 32078,
+    "triangles": 15064,
+    "vertices": 31068,
     "materials": 7,
-    "bytes": 1322628,
-    "sha256": "sha256:18bf36f286baf3e6a91928be100ef0a01440c0c55ae6a0643e336ab31bef6e54"
+    "bytes": 1303428,
+    "sha256": "sha256:efff87b26042a56c7e8e5ea6cd19c3eadcee5bc047e9be7c5bf8ea33f64c2c24"
   }
 }

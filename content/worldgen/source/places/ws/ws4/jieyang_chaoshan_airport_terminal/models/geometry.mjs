@@ -378,7 +378,8 @@ function eaves(out, ring, level) {
   });
 }
 
-const base = -2.3;
+// Continue walls and deck supports past the 3 m low point on the regional terrain grid.
+const base = -3.5;
 function walls(out, ring, level, detail) {
   const at = ({ foot, head }, y, lift = 0) => {
     // the wall stands upright up to the deck and leans from there to its head
@@ -551,7 +552,7 @@ function departureWalk(out, detail) {
     const x = (a + b) / 2;
     const top = (u + v) / 2 - 0.86;
     for (const z of [(outerA + outerB) / 2 - 0.75, glassFoot(x) + 8])
-      box(out, 'deck', [x - 0.55, -2.1, z - 0.55], [x + 0.55, top, z + 0.55], concrete);
+      box(out, 'deck', [x - 0.55, base, z - 0.55], [x + 0.55, top, z + 0.55], concrete);
   }
   // both ends of the deck
   for (const [[x, z, y], side] of [
@@ -687,8 +688,8 @@ function forecourt(out, detail) {
       [
         [a, 0.27, z],
         [b, 0.27, w],
-        [b, -2.28, w],
-        [a, -2.28, z],
+        [b, base + 0.02, w],
+        [a, base + 0.02, z],
       ],
       [0, 0, 1],
       concrete,
@@ -711,8 +712,8 @@ function forecourt(out, detail) {
       out,
       'deck',
       [
-        [x, -2.28, glassFoot(x) - 0.5],
-        [x, -2.28, eaveAt(x)[0] + 6.5],
+        [x, base + 0.02, glassFoot(x) - 0.5],
+        [x, base + 0.02, eaveAt(x)[0] + 6.5],
         [x, 0.27, eaveAt(x)[0] + 6.5],
         [x, 0.27, glassFoot(x) - 0.5],
       ],
@@ -749,5 +750,5 @@ function terminal(out, detail) {
 // Afar the soffits must stay, though nobody sees them: without them light falls through the roof.
 export const buildSkyline = (out) => terminal(out, 0);
 export const buildDistrict = (out) => terminal(out, 1);
-export const buildStreet = outward((out) => terminal(out, 2), { grade: -3 });
-export const buildCloseup = outward((out) => terminal(out, 3), { grade: -3 });
+export const buildStreet = outward((out) => terminal(out, 2), { grade: -4 });
+export const buildCloseup = outward((out) => terminal(out, 3), { grade: -4 });

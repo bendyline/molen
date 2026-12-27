@@ -104,6 +104,10 @@ function steps(out, detail) {
     for (let i = 0; i < line.length - 1; i++) {
       const a = line[i],
         b = line[i + 1];
+      if(j===0){
+        // Close the whole front, including the low end where the plaza slopes.
+        face(out,'platform',[[a[0],site.footing,a[2]],[b[0],site.footing,b[2]],b,a],[0,0,1],colors.podium);
+      }
       face(
         out,
         'granite',
@@ -228,15 +232,15 @@ function foldedStone(out, detail) {
   const rows = detail < 0 ? 2 : detail === 0 ? 6 : detail === 1 ? 8 : 12;
   const columns = detail < 0 ? 4 : detail === 0 ? 6 : detail === 1 ? 12 : 18;
   const point = (middle, u, v) => {
-    const narrow = 1 - 0.59 * Math.max(0, (v - 0.27) / 0.73);
-    const a = middle + u * 0.364 * narrow + 0.033 * v * v;
-    const front = Math.max(0, Math.cos(a));
-    const start = 4.8 + 7.8 * Math.pow(front, 8) + 1.32 * u * u;
-    const end = 26.07 + 6.69 * (1 - u * u) + 0.61 * Math.sin(middle);
-    const y = lerp(start, end, v);
-    const bow = Math.sin(Math.PI * v);
-    const radius = lerp(53.16, 45.28, v) + 6.22 * bow + (1 - u * u) * 2.89 * bow;
-    return radial(a, y, radius, radius * 1.058);
+    // Two equal lobes per side of the mapped square. Leave a narrow
+    // joint at the foot and taper to half width at the crown.
+    const a=middle+u*(Math.PI/petals)*.94*(1-.5*v*v);
+    const start=5+8*Math.pow(Math.max(0,Math.cos(a)),8)+u*u;
+    const end=26+7*(1-u*u);
+    const y=lerp(start,end,v);
+    // Bow a shell between the lobby glazing and dome, within the plinth.
+    const radius=lerp(53,45,v)+(9-3*u*u)*Math.sin(Math.PI*v);
+    return radial(a,y,radius,radius*1.06);
   };
   const inside = ([x, y, z]) => {
     const f = 1 - (detail < 0 ? 1 : 0.6) / Math.hypot(x, z);

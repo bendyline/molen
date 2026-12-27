@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Water-drop halls on the Jiangsu performing-arts campus. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
@@ -37,7 +38,7 @@ export const surfaces = {
 const grey = [0.57, 0.57, 0.54];
 const pale = [0.69, 0.68, 0.63];
 const dark = [0.27, 0.36, 0.38];
-const steel = [0.66, 0.69, 0.69];
+const steel = [0.61, 0.64, 0.66];
 const silver = [
   [0.62, 0.65, 0.65],
   [0.65, 0.68, 0.67],
@@ -146,9 +147,9 @@ function platform(out, detail) {
   loft(out, 'terrace', [terraceAt(0, 1), terraceAt(2.2, 0.996), terraceAt(5.4, 0.947)], grey);
   loft(out, 'terrace', [terraceAt(5.18, 0.948), terraceAt(5.62, 0.949)], pale);
   const planter = [
-    [[-114, -121], 15, 42],
-    [[-117, 35], 12, 72],
-    [[101, -95], 13, 34],
+    [[-105, -96], 10, 40],
+    [[-113, 35], 10, 68],
+    [[86, -85], 11, 31],
     [[92, 105], 12, 45],
   ];
   for (const [center, rx, rz] of planter)
@@ -164,6 +165,10 @@ function platform(out, detail) {
   for (let i = 0; i < 6; i++)
     box(out, 'terrace', [90 + i * 3.3, 0, -4], [133 + i * 3.3, 5.38 - i * 0.76, 30], pale);
   if (detail === 'skyline') return;
+  // Recessed entrance and the red name panel below the metal shells.
+  box(out, 'wall', [113, 5.58, -3], [124, 11.85, 31], dark);
+  box(out, 'trim', [110, 11.8, -9], [132, 12.3, 38], steel);
+  box(out, 'trim', [131.8, 11.72, 2], [132.3, 14, 27], [0.58, 0.1, 0.09]);
   const center = [85, 37];
   loft(
     out,
@@ -184,6 +189,6 @@ function build(out, detail) {
   for (const hall of halls) pavilion(out, hall, detail);
 }
 
-export const buildModel = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildModel = outward((out) => build(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

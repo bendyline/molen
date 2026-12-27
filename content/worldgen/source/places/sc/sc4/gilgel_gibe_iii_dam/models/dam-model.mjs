@@ -2,6 +2,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const controls = {
@@ -396,7 +397,7 @@ export function buildDamLevel(out, name) {
   generatorHall(out, tier);
   for (const shaft of controls.shafts) surgeShaft(out, ...shaft, tier);
 }
-export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'), { maxTriangles: 1000 });
-export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'));
-export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'));
-export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'));
+export const buildDamSkyline = layered(outward((out) => buildDamLevel(out, 'skyline'), { maxTriangles: 1000 }));
+export const buildDamDistrict = layered(outward((out) => buildDamLevel(out, 'district')));
+export const buildDamStreet = layered(outward((out) => buildDamLevel(out, 'street')));
+export const buildDamCloseup = layered(outward((out) => buildDamLevel(out, 'closeup')));

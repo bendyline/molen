@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -828,10 +829,17 @@ function build(target, d) {
     supports(face, d);
   }
 }
+const LAYERS = { grade: -2, over: ['roof', 'trim', 'door', 'glass', 'accent'] };
 export const buildStBavoSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
   buildStBavoDistrict = outward((o) => build(o, 1), { grade: -2 }),
-  buildStBavoStreet = outward((o) => build(o, 2), { grade: -2 }),
-  buildStBavoCloseup = outward((o) => build(o, 3), { grade: -2 });
+  buildStBavoStreet = layered(
+    outward((o) => build(o, 2), { grade: -2 }),
+    LAYERS,
+  ),
+  buildStBavoCloseup = layered(
+    outward((o) => build(o, 3), { grade: -2 }),
+    LAYERS,
+  );
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],

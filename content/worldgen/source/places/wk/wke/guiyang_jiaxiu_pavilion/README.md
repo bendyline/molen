@@ -1,7 +1,5 @@
 # Jiaxiu Pavilion
 
-An elevated gray-tiled timber pavilion above a white stone bridge landing on the Nanming River.
+A three-tier timber tower has a square, upturned roof on each level, a narrow finial and twelve light stone columns around its lowest room.
 
-City sources document the existing layered timber pavilion and stone bridge association. Heights and facade relief are interpreted from built photos.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

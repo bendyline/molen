@@ -1,0 +1,362 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ningxia_grand_theatre_yinchuan",
+  "inputHash": "sha256:800b58dc9262bbb16d5e2fb288cf6f2bc07b1b5e4dba9efed4ada3f8d496fb1b",
+  "sourceHash": "sha256:5896ec31bd53e107fc3a25e8ebe06bcdfc1849f9c98e05fb378ab65676dca0db",
+  "runtimeHash": "sha256:08dbf45aea4f6d2d7320968e95e7c67685f480b574d4750eb0336e955aa34328",
+  "placementHash": "sha256:abfc5608f3754497aa825f30295a42ad1c5eb46993495c0d1df7ee7e240756ec",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ningxia.grand.theatre.yinchuan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "ningxia.grand.theatre.yinchuan",
+    "title": "Ningxia Grand Theatre",
+    "asset": "molen.worldgen.structure.ningxia_grand_theatre_yinchuan",
+    "anchor": [
+      106.23287111520767,
+      38.48535342948159
+    ],
+    "heading": -1.6591267672818928,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1111.75,
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/334447455",
+    "mapIdentity": {
+      "names": [
+        "Ningxia Grand Theatre",
+        "宁夏大剧院"
+      ]
+    },
+    "bounds": [
+      106.23195158378601,
+      38.48465196135909,
+      106.23379064662926,
+      38.48605699177228
+    ],
+    "note": "The square theatre foundation follows retained W334447455. The petalled stone shell and glazed west lobby face the civic forecourt. Ningxia Museum and Library stay independent.",
+    "buildingCutout": {
+      "outline": [
+        [
+          63.49152187,
+          67.81781443
+        ],
+        [
+          -63.68051797,
+          67.81781443
+        ],
+        [
+          -63.7243307,
+          -67.79719667
+        ],
+        [
+          63.44770914,
+          -67.79719667
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact independent W334447455 lower platform and confirming same-ID theatre POI."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/334447455",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The square theatre foundation follows retained W334447455. The petalled stone shell and glazed west lobby face the civic forecourt. Ningxia Museum and Library stay independent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2fa9ba68d3e450f77367ca3510b8b293ee7bee82216434df1e916794287c75c1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:025b632d59968590b691632ba58e431eca1c2e2add95455ca1a858bd3ec659ed",
+          "camera": {
+            "eye": [
+              0,
+              2161.75,
+              0
+            ],
+            "look": [
+              0,
+              1111.75,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9bdf22fc1d8c6c115b3eca50c7783707f455d03211b7550fc2f0f22a9eea91bd",
+          "camera": {
+            "eye": [
+              -142.22535998065212,
+              1163.7802028656006,
+              90.48863409604492
+            ],
+            "look": [
+              -0.7221743103984284,
+              1128.799500656128,
+              -0.1808155630558141
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:15097074b3580203e278e0114c533938ee9f36915e8c4697533aa842f88880c5",
+          "camera": {
+            "eye": [
+              159.53256393117707,
+              1164.6758026123048,
+              -85.06156723625465
+            ],
+            "look": [
+              -0.7221743103984284,
+              1123.6450004577637,
+              -0.1808155630558141
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:c838dddf78d1a77d786ffd1e4bf69d9fff853736d1cae4d077b65c9e7c47af8f",
+          "camera": {
+            "eye": [
+              -109.48823246749885,
+              1114.75,
+              0.5068757133702508
+            ],
+            "look": [
+              -52.60382083886672,
+              1119.283500289917,
+              -4.775500125832039
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:56457a0f70a900a79740aa659dc7c32815e93787e2d36cc07fa1967e71242730",
+          "camera": {
+            "eye": [
+              118.03933798401731,
+              1116.75,
+              -51.5838491175465
+            ],
+            "look": [
+              50.00072501436339,
+              1118.0940002441407,
+              -13.576940842270123
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:360c3335a682347a213f48f5b9c7452c8947165bbdeb1f176082de1d69e34c51",
+          "camera": {
+            "eye": [
+              -30.481825314683164,
+              1237.7509578704835,
+              9.567775040573498
+            ],
+            "look": [
+              -0.7221743103984284,
+              1123.6450004577637,
+              -0.1808155630558141
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:ce7ee897146d67698a727780854daa7f314cd3f0a6cd177719a495dffbdadc0b",
+          "camera": {
+            "eye": [
+              -26.102622102607484,
+              1116.75,
+              99.95675868280529
+            ],
+            "look": [
+              -4.39878317882398,
+              1121.2660003662108,
+              41.33422624861344
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184706536287
+    ],
+    "bottomRanges": [
+      [
+        -9.484823226928711,
+        -7.46166545189817,
+        -2.2654893213752985
+      ],
+      [
+        -9.247344288682598,
+        -7.621905627677279,
+        -2.931990573915755
+      ]
+    ],
+    "controls": [
+      [
+        -22,
+        69.27,
+        1.319,
+        1.25
+      ],
+      [
+        -17,
+        69.27,
+        1.219,
+        1.25
+      ],
+      [
+        -13,
+        69.27,
+        0.996,
+        1.235
+      ],
+      [
+        -9,
+        69.27,
+        0.787,
+        1.209
+      ],
+      [
+        -4,
+        69.27,
+        0.56,
+        1.152
+      ],
+      [
+        0,
+        69.27,
+        0.555,
+        1.107
+      ],
+      [
+        4,
+        69.27,
+        0.581,
+        1.083
+      ],
+      [
+        9,
+        69.27,
+        0.612,
+        1.073
+      ],
+      [
+        13,
+        69.27,
+        0.592,
+        1.084
+      ],
+      [
+        17,
+        69.27,
+        0.506,
+        1.047
+      ],
+      [
+        22,
+        69.27,
+        0.378,
+        0.929
+      ]
+    ],
+    "headingRadians": -1.6591267672818928,
+    "base": 1111.75,
+    "baseR": 1111.75,
+    "structure": 1111.75,
+    "baseVertices": 534,
+    "planetGaps": [
+      -9.484823226928711,
+      -6.129676010433741,
+      0.3584008022094167
+    ],
+    "regionalGaps": [
+      -9.247344288682598,
+      -6.520940230686392,
+      0.7113832709787857
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6513-3145",
+      "hash": "sha256:9dde50ccfa908bfefa721291a8ed0dd6bcb00ad592f6a997f54fb602d7f2df10"
+    },
+    {
+      "path": "hd-15-26053-12583",
+      "hash": "sha256:543aa00dca663e6b2586547d519134248286d29d65ab9f3588cd2fead3fc533d"
+    },
+    {
+      "path": "14-13026-6291.png",
+      "hash": "sha256:c10d8cbedce0438fb7f33d5fadbd26bc33f8a4566a42444a407e5f95600efde8"
+    },
+    {
+      "path": "vis-ningxia_grand_theatre_yinchuan-terrain.json",
+      "hash": "sha256:66f91d83b1cc633517a40d0778d1c5a78b7cb3aa246dfbed5d8c37ab4e159d1f"
+    },
+    {
+      "path": "vis-ningxia_grand_theatre_yinchuan.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The platform matches the mapped square at the east end of the forecourt. The glazed doors face the west approach. The sloping viewer surface ranges from local +0.38 to +1.32 m along the stairs and covers the lower treads. Regional terrain reaches about +1.25 m there. The upper flight and glazing remain clear and the deepest walls stay more than 2.2 m below both grids."
+}

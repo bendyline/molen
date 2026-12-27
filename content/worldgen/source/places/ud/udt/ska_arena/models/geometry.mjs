@@ -30,138 +30,119 @@ const place = (a, x, z, y) => [x * Math.cos(a), y, z * Math.sin(a)];
 function face(out, slot, points, color) {
   quad(out, slot, points, normalFor(...points), color);
 }
-function tier(a, i) {
-  const shift = 0.66 * Math.sin(2 * a + 0.4);
-  const levels = [
-    [130, 107, -0.33],
-    [130, 107, 2.15],
-    [125, 103, 4.4],
-    [124, 102, 9.3],
-    [124.7, 102.46, 16],
-    [125.4, 103.3, 22.5],
-    [129, 106, 29.45],
-    [131.3, 109.5, 36.6],
-    [135.4, 113.3, 44.5],
-    [139.2, 116.2, 48.1],
-    [137.8, 115.1, 49.8],
-    [120.1, 101.9, 51.05],
-    [88, 76.5, 52.36],
-    [52, 46.5, 53.18],
-    [19, 15.7, 53.7],
-  ];
-  const [x, z, y] = levels[i];
-  return place(a, x, z, y + (i < 2 || i === 14 ? 0 : shift * Math.min(i / 5, 1)));
-}
-function body(out, detail) {
-  const n = [26, 46, 68, 98][detail];
-  const indices = detail
-    ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-    : [0, 2, 5, 8, 9, 10, 12, 14];
-  for (let i = 0; i < n; i++) {
-    const a = (tau * i) / n,
-      b = (tau * (i + 1)) / n;
+
+function arena(out, detail) {
+  // OSM 1346091702 is the inner cylinder. Ways 1346091700/1 are the much broader roof.
+  // The edge rises above the main axis and pinches down on the long sides.
+  const n = [24, 48, 84, 144][detail];
+  const tier = (a, i) => {
+    const wave = Math.cos(2 * a);
+    const levels = [
+      [92, 92, -0.4],
+      [92, 92, 3.1],
+      [90, 90, 4.4],
+      [91, 91, 12],
+      [91.5, 91.5, 22],
+      [91.8, 91.8, 30],
+      [92, 92, 37],
+      [163, 138, 37 + 3.2 * wave],
+      [164.4, 139.3, 47.4 + 3.2 * wave],
+      [146, 119, 49 + 2 * wave],
+      [106, 92, 51.1],
+      [60, 51, 52.6],
+      [15, 13, 53.7],
+    ];
+    return place(a, ...levels[i]);
+  };
+  const indices = detail ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [0, 1, 2, 6, 7, 8, 10, 12];
+  for (let k = 0; k < n; k++) {
+    const a = (k * tau) / n,
+      b = ((k + 1) * tau) / n;
     for (let j = 1; j < indices.length; j++) {
       const f = indices[j - 1],
         g = indices[j];
-      const closed = f >= 9;
-      const window = f >= 2 && f < 8;
-      face(
-        out,
-        closed ? 'roof' : window ? 'glass' : 'wall',
-        [tier(a, f), tier(a, g), tier(b, g), tier(b, f)],
-        closed
-          ? i % 4 === 0
-            ? seam
-            : roof
-          : window
-            ? i % 9 === 0
-              ? seam
-              : i % 3 === 0
-                ? glass
-                : shaded
-            : f < 2
-              ? ground
-              : white,
-      );
+      const slot = f < 2 ? 'wall' : f < 6 ? 'glass' : 'roof';
+      const color =
+        f < 2
+          ? ground
+          : f < 6
+            ? k % 3
+              ? shaded
+              : glass
+            : f === 6
+              ? rgb('414851')
+              : f === 7
+                ? seam
+                : roof;
+      face(out, slot, [tier(a, f), tier(a, g), tier(b, g), tier(b, f)], color);
     }
-    if (detail) {
-      for (const h of detail === 1 ? [3, 6, 8] : [3, 4, 5, 6, 7, 8]) {
-        const point = (t) => tier(t, h);
-        const expand = ([x, y, z], k) => [x * 1.002, y + k, z * 1.002];
-        face(
-          out,
-          'rib',
-          [
-            expand(point(a), -0.22),
-            expand(point(a), 0.21),
-            expand(point(b), 0.21),
-            expand(point(b), -0.22),
-          ],
-          seam,
-        );
+    if (detail > 1) {
+      for (const j of [3, 4, 5]) {
+        const band = (a, t) => {
+          const [x, y, z] = tier(a, j);
+          return [x * 1.002, y + t, z * 1.002];
+        };
+        face(out, 'rib', [band(a, 0), band(a, 0.47), band(b, 0.47), band(b, 0)], seam);
       }
-      if (i % [1, 3, 2, 2][detail] === 0) {
-        const offset = ([x, y, z]) => [x * 1.0021, y, z * 1.0021];
-        beam(out, 'rib', offset(tier(a, 2)), offset(tier(a, 7)), 0.21, 0.19, white);
+      beam(out, 'rib', place(a, 91, 91, 4), place(a, 92.5, 92.5, 37), 0.23, 0.23, white);
+      const [x, y, z] = tier(a, 7);
+      beam(out, 'rib', place(a, 91, 91, 35.6), [x, y - 0.2, z], 0.44, 0.54, seam);
+      if (detail === 3) {
+        beam(out, 'rib', [x, y, z], tier(a, 8), 0.1, 0.13, seam);
+        beam(out, 'rib', place(a, 93, 93, 36.3), tier(b, 7), 0.32, 0.35, seam);
       }
     }
   }
   for (const [i, slot, normal, color] of [
     [0, 'wall', [0, -1, 0], ground],
-    [14, 'roof', [0, 1, 0], roof],
+    [12, 'roof', [0, 1, 0], roof],
   ]) {
-    const pts = Array.from({ length: n }, (_, k) => tier((tau * k) / n, i));
+    const pts = Array.from({ length: n }, (_, k) => tier((k * tau) / n, i));
     out.addConvexPolygon(slot, 'palette:#ffffff', pts, normal, (p) => [p[0], p[2]], color);
   }
-}
-function frames(out, detail) {
-  const arms = [9, 14, 14, 14][detail];
-  const n = [3, 7, 12, 18][detail];
-  for (let arm = 0; arm < arms; arm++) {
-    const origin = (tau * arm) / arms + 0.17;
-    const phase = arm % 3;
-    const coords = Array.from({ length: n + 1 }, (_, i) => {
-      const u = i / n,
-        a = origin + (0.41 + phase * 0.046) * u;
-      const rise = Math.pow(u, 0.74);
-      return place(
-        a,
-        132 + 18 * Math.sin(Math.PI * u) + 4.8 * u,
-        110 + 15.9 * Math.sin(Math.PI * u) + 3.12 * u,
-        0.12 + 46.92 * rise,
-      );
-    });
-    beamPath(out, 'rib', coords, phase === 0 ? 3.2 : 2.9, 1.35, arm % 2 ? white : light);
-    if (detail) {
-      const brace = Array.from({ length: n + 1 }, (_, i) => {
-        const u = i / n,
-          a = origin + 0.76 - 0.52 * u;
-        return place(
-          a,
-          132 + 15 * Math.sin(Math.PI * u) + 1.8 * u,
-          109 + 12.9 * Math.sin(Math.PI * u) + 4.2 * u,
-          0.11 + 46.39 * Math.pow(u, 0.88),
+  // Leave the centre of the west entry free of low bracing.
+  const bays = [18, 48, 84, 108][detail];
+  for (let i = 0; i < bays; i++) {
+    const a = (i * tau) / bays;
+    if (Math.abs(a - Math.PI) < 0.29) continue;
+    for (const turn of [-1, 1]) {
+      const b = a + turn * 0.154;
+      const landing = place(a, 116, 105, -0.36);
+      const top = place(b, 136, 124, 38.1 + 2.65 * Math.cos(2 * b));
+      const w = [2, 1.32, 0.84, 0.76][detail];
+      beam(out, 'rib', landing, top, w, w, i % 3 ? seam : white);
+      if (detail > 1) {
+        beam(
+          out,
+          'rib',
+          place(a, 106, 99, -0.33),
+          place(b, 113, 108, 38.1 + 1.75 * Math.cos(2 * b)),
+          0.55,
+          0.66,
+          seam,
         );
-      });
-      beamPath(out, 'rib', brace, 1.56, 0.94, white);
+      }
     }
   }
-  const sides = [18, 30, 52, 68][detail];
-  const line = Array.from({ length: sides }, (_, i) => {
-    const a = (tau * i) / sides;
-    return place(a, 139.25, 116.3, 48.12 + 0.68 * Math.sin(2 * a + 0.4));
-  });
-  beamPath(out, 'rib', line, 1.82, 1.15, light, true);
+  const steps = [2, 7, 12, 17][detail];
+  for (let j = 0; j < steps; j++) {
+    const x = -91 - (j * 36) / steps;
+    box(out, 'wall', [x - 36 / steps, -0.31, -29], [x + 0.24, 3.05 * (1 - j / steps), 29], ground);
+  }
   if (detail) {
-    for (let t = 0; t < 5; t++) {
-      const z = 104.82 + 1.5 * t;
-      box(out, 'wall', [-33, -0.29, z], [33, 2.23 - 0.35 * t, z + 1.85], ground);
-    }
+    const points = Array.from({ length: 21 }, (_, i) => [
+      -118,
+      -0.4 + 31 * Math.sin((i * Math.PI) / 20),
+      -44 * Math.cos((i * Math.PI) / 20),
+    ]);
+    beamPath(out, 'rib', points, 1.72, 2.28, seam);
+    const ring = Array.from({ length: n }, (_, i) => tier((i * tau) / n, 7));
+    beamPath(out, 'rib', ring, 0.81, 0.75, light, true);
+    if (detail > 1)
+      for (const [x, y, z] of points.slice(2, -2)) {
+        beam(out, 'rib', [x, y, z], [-135, 39.5, z], 0.45, 0.44, white);
+      }
   }
-}
-function arena(out, detail) {
-  body(out, detail);
-  frames(out, detail);
 }
 export const buildSkyline = (out) => arena(out, 0);
 export const buildDistrict = (out) => arena(out, 1);

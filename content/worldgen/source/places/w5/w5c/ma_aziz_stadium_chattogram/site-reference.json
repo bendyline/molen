@@ -5,29 +5,30 @@
     22.345884249855214
   ],
   "heading": 0,
-  "source": "https://www.openstreetmap.org/relation/7477923",
-  "axes": "Local +Z points south. Pavilion and gallery directions are provisional within the central Chattogram stadium precinct.",
-  "basis": "OSM relation 7477923 inner way W516114707 supplies the 34-point playing-field ring and its area centroid. The outer stand geometry and level remain unresolved. Original retained Terrarium samples span 14.232–25.630 m across the field controls and do not resolve the actual pitch and entry grade.",
+  "source": "https://www.openstreetmap.org/relation/7477925",
+  "axes": "+Z points south. The two-tier stand is placed west and the pavilion east as estimates.",
+  "basis": "OSM relation 7477925 v5 defines the stadium building, with outer way 516114707 v2 and inner way 516114706 v6. The latter also defines the pitch in relation 7480532. Retain the outer ring centre, with +Z south. The earlier draft mistook the stadium building perimeter for the pitch edge. The surrounding grounds of relation 7477923 are outside this asset.",
   "datum": "WGS84 longitude and latitude",
   "controls": {
     "stadiumRelation": 7477923,
     "identity": "District Stadium in Kazir Dewri, Chattogram",
     "distinguishedFrom": "Zahur Ahmed Chowdhury / Bir Shrestha Shahid Flight Lieutenant Motiur Rahman Cricket Stadium",
-    "grade": "No surveyed bowl or entry level supplied",
-    "innerWay": 516114707,
-    "outerWay": 516114708,
+    "grade": "The two open grids place the centre near 19.5 m. Use a level oval under the playing surface. Overlapping bands follow the inside edge of OSM building relation 7477925, tapering under the galleries before the neighbouring buildings.",
+    "innerWay": 516114706,
+    "outerWay": 516114707,
     "innerRing": "field-boundary.json",
-    "retainedControlRangeMeters": [
-      14.232,
-      25.63
+    "openWays": [
+      516114706,
+      516114707
     ],
-    "rawTerrainControls": 35
+    "buildingRelation": 7477925,
+    "pitchRelation": 7480532
   },
   "standardTile": {
     "z": 15,
     "x": 24742,
     "y": 14296
   },
-  "reviewState": "draft",
-  "sourceCoverage": "Mapped field ring and retained Terrarium. Exact outer way controls and surveyed playground datum remain unavailable."
+  "reviewState": "preview",
+  "sourceCoverage": "OpenStreetMap, Qualla HD buildings and planetary terrain, Mapzen Terrarium. The local terrain fit is approximate."
 }

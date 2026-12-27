@@ -902,7 +902,7 @@ export function buildStationLevel(o, level = 'master') {
   entrance(o, c);
   lamps(o, c);
 }
-export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { ground: ['base'], maxTriangles: 1000 });
-export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { ground: ['base'] });
-export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { ground: ['base'] });
-export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { ground: ['base'] });
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -3, maxTriangles: 1000 });
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -3, });
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -3, });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -3, });

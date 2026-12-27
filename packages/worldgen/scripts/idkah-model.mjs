@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -691,10 +692,23 @@ function build(target, d) {
       archBand(face, h, d, 0.13, 'trim', 0.06);
     }
 }
-export const buildIdkahSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
-  buildIdkahDistrict = outward((o) => build(o, 1), { grade: -3 }),
-  buildIdkahStreet = outward((o) => build(o, 2), { grade: -3 }),
-  buildIdkahCloseup = outward((o) => build(o, 3), { grade: -3 });
+const LAYERS = { grade: -3, over: ['paving', 'roof', 'trim', 'tile', 'wood', 'gold'] };
+export const buildIdkahSkyline = layered(
+    outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+    LAYERS,
+  ),
+  buildIdkahDistrict = layered(
+    outward((o) => build(o, 1), { grade: -3 }),
+    LAYERS,
+  ),
+  buildIdkahStreet = layered(
+    outward((o) => build(o, 2), { grade: -3 }),
+    LAYERS,
+  ),
+  buildIdkahCloseup = layered(
+    outward((o) => build(o, 3), { grade: -3 }),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const idkahStudy = {
   id: 'id_kah_mosque',

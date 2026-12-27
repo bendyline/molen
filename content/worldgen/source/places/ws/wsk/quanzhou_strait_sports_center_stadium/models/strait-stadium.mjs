@@ -1,4 +1,4 @@
-/** Quanzhou Strait stadium bowl, red petal roofs and cardinal track setting. */
+/** Quanzhou Strait stadium bowl, pale petal roofs and cardinal track setting. */
 import {
   beam,
   loft,
@@ -20,7 +20,7 @@ export const surfaces = {
 const concrete = rgb('adada2');
 const dark = rgb('6f7773');
 const silver = rgb('b9bbb2');
-const red = [rgb('a0534b'), rgb('a85b52'), rgb('aa5e55')];
+const panels = [rgb('d1d3cc'), rgb('ccd0cd'), rgb('d9d8cf')];
 const blue = [rgb('576e8a'), rgb('647999'), rgb('69859d')];
 const running = rgb('a76e5c');
 const grass = rgb('7b9060');
@@ -62,10 +62,10 @@ const p = (a, y, s) => [117.3 * s * Math.cos(a), y, 91.0 * s * Math.sin(a)];
 function insideRings(out, detail) {
   const n = detail.oval;
   const ring = (y, s) => radialRing(y, 117.3 * s, 91.0 * s, n);
-  loft(out, 'bowl', [ring(0, 1.012), ring(0.41, 1.012), ring(0.42, 0.812)], concrete, {
+  loft(out, 'bowl', [ring(-2, 1.012), ring(0.41, 1.012), ring(0.42, 0.812)], concrete, {
     cap: false,
   });
-  loft(out, 'bowl', [ring(0, 0.82), ring(0.145, 0.82)], concrete);
+  loft(out, 'bowl', [ring(-2, 0.82), ring(0.145, 0.82)], concrete);
   loft(out, 'bowl', [ring(0.37, 0.98), ring(5.83, 0.995), ring(6.28, 1.02)], concrete, {
     cap: false,
   });
@@ -130,7 +130,7 @@ function canopy(out, detail, center, halfSpan, main) {
   for (let i = 1; i <= n; i++) {
     const [a, b, c] = rail(i - 1);
     const [d, e, f] = rail(i);
-    const tint = red[i < n / 5 ? 0 : i > n * 0.8 ? 2 : 1];
+    const tint = panels[i < n / 5 ? 0 : i > n * 0.8 ? 2 : 1];
     face(out, 'cover', [a, d, e, b], tint);
     face(out, 'cover', [b, e, f, c], tint);
     if (detail.oval > 22) {
@@ -138,10 +138,10 @@ function canopy(out, detail, center, halfSpan, main) {
       face(out, 'trim', [c, f, lower(f), lower(c)], silver);
       face(out, 'cover', [lower(b), lower(e), lower(d), lower(a)], silver);
       face(out, 'cover', [lower(c), lower(f), lower(e), lower(b)], silver);
-      if (main && i % 2 === 0) {
+      if (i % 2 === 0) {
         beam(out, 'trim', lower(d), lower(f), 0.42, 0.48, silver);
         const [x, y, z] = lower(d);
-        beam(out, 'trim', [x * 0.995, y - 5.1, z * 0.995], [x, y, z], 0.51, 0.61, concrete);
+        beam(out, 'trim', [x * 0.995, 7.1, z * 0.995], [x, y, z], 0.51, 0.61, concrete);
       }
     }
   }
@@ -150,7 +150,7 @@ function canopy(out, detail, center, halfSpan, main) {
 function features(out, detail) {
   for (const x of [-88, 88])
     for (const z of [-61, 61]) {
-      beam(out, 'trim', [x, 0.4, z], [x * 1.035, 43.2, z * 1.062], 0.94, 0.9, silver);
+      beam(out, 'trim', [x, -1, z], [x * 1.035, 43.2, z * 1.062], 0.94, 0.9, silver);
       box(
         out,
         'trim',
@@ -163,7 +163,7 @@ function features(out, detail) {
   for (const x of [-28, 30])
     for (let i = 0; i < n; i++) {
       const t = i / n;
-      box(out, 'bowl', [x - 9.6, 0, 79.4], [x + 9.6, 0.24 + 6.3 * t, 101.6 - 11.3 * t], concrete);
+      box(out, 'bowl', [x - 9.6, -2, 79.4], [x + 9.6, 0.24 + 6.3 * t, 101.6 - 11.3 * t], concrete);
     }
   if (detail.oval > 22) {
     box(out, 'trim', [-115.9, 8.8, -7.7], [-113.6, 19.0, 7.7], dark);
@@ -181,11 +181,19 @@ function build(out, detail) {
   features(out, detail);
 }
 
-export const buildSkyline = outward((out) =>
-  build(out, { oval: 20, rows: 3, track: 7, roof: 5, lines: false }), { maxTriangles: 1000 });
-export const buildDistrict = outward((out) =>
-  build(out, { oval: 32, rows: 6, track: 12, roof: 9, lines: false }), { maxTriangles: 4000 });
-export const buildStreet = outward((out) =>
-  build(out, { oval: 60, rows: 11, track: 20, roof: 17, lines: true }));
-export const buildCloseup = outward((out) =>
-  build(out, { oval: 94, rows: 21, track: 34, roof: 31, lines: true }));
+export const buildSkyline = outward(
+  (out) => build(out, { oval: 20, rows: 3, track: 7, roof: 5, lines: false }),
+  { maxTriangles: 1000, bowl: true },
+);
+export const buildDistrict = outward(
+  (out) => build(out, { oval: 32, rows: 6, track: 12, roof: 9, lines: false }),
+  { maxTriangles: 4000, bowl: true },
+);
+export const buildStreet = outward(
+  (out) => build(out, { oval: 60, rows: 11, track: 20, roof: 17, lines: true }),
+  { bowl: true },
+);
+export const buildCloseup = outward(
+  (out) => build(out, { oval: 94, rows: 21, track: 34, roof: 31, lines: true }),
+  { bowl: true },
+);

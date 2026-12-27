@@ -8,9 +8,9 @@
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "names": [
       "Wenzhou World Trade Center",
@@ -19,6 +19,51 @@
       "温州世贸中心"
     ]
   },
-  "source": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E5%B7%9E%E4%B8%96%E7%95%8C%E8%B4%B8%E6%98%93%E4%B8%AD%E5%BF%83",
-  "note": "Published WGS84 identifies the completed tower at Jiefang South Road in central Wenzhou. Anchor and plaza fit await native review."
+  "source": "https://www.wikidata.org/wiki/Q713832",
+  "note": "Anchor at the Wikidata point. The current open map has no named tower shell, so use an estimated north to south podium between the service lane and the canal.",
+  "elevation": 12,
+  "buildingCutout": {
+    "outline": [
+      [
+        -26,
+        -36
+      ],
+      [
+        33,
+        -36
+      ],
+      [
+        33,
+        0
+      ],
+      [
+        37,
+        16
+      ],
+      [
+        37,
+        35
+      ],
+      [
+        0,
+        36
+      ],
+      [
+        -12,
+        41
+      ],
+      [
+        -26,
+        41
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Remove the six generic archived buildings that intersect the estimated podium footprint. Keep the canal and service lane on either side."
+  },
+  "bounds": [
+    120.664603187,
+    28.006513724,
+    120.665396813,
+    28.007286276
+  ]
 }

@@ -1,3 +1,4 @@
+import { layered } from './layered-faces.mjs';
 /** St Marks: mapped five-dome cross, narthex arcade and individual west facade. */
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
@@ -845,15 +846,24 @@ export const buildStMarksSkyline = outward((out) => build(out, 0), {
   grade: -3,
   maxTriangles: 1000,
 });
-export const buildStMarksDistrict = outward((out) => build(out, 1), {
-  grade: -3,
-  maxTriangles: 4000,
-});
-export const buildStMarksStreet = outward((out) => build(out, 2), {
-  grade: -3,
-  maxTriangles: 16000,
-});
-export const buildStMarksCloseup = outward((out) => build(out, 3), { grade: -3 });
+export const buildStMarksDistrict = layered(
+  outward((out) => build(out, 1), {
+    grade: -3,
+    maxTriangles: 4000,
+  }),
+  { grade: -3, over: ['white', 'pink', 'trim', 'glass', 'gold'] },
+);
+export const buildStMarksStreet = layered(
+  outward((out) => build(out, 2), {
+    grade: -3,
+    maxTriangles: 16000,
+  }),
+  { grade: -3, over: ['white', 'pink', 'trim', 'glass', 'gold'] },
+);
+export const buildStMarksCloseup = layered(
+  outward((out) => build(out, 3), { grade: -3 }),
+  { grade: -3, over: ['white', 'pink', 'trim', 'glass', 'gold'] },
+);
 export const stMarksStudy = {
   id: 'st_marks_basilica',
   key: 'st_mark_s_basilica',

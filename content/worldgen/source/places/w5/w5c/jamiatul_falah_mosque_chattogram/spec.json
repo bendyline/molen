@@ -6,43 +6,147 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 91.82247,
-    "latitude": 22.35011
+    "longitude": 91.82246844595151,
+    "latitude": 22.350111616967524
   },
-  "visualBrief": "A wide rectilinear mosque with a flat parapeted roof, a broad stair to a raised entry, and pale façade arcades with muted green trim.",
+  "visualBrief": "Broad, pale prayer hall with a five-bay double arcade, rose-beige flanking blocks and a raised approach towards the Eidgah.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the eastern approach and open Eidgah. Local Y 0 is the provisional foot of the main stair.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the open Eidgah to the east.",
+    "origin": "Local grade at the placement anchor."
   },
   "sourceFacts": {
     "use": "Mosque and Islamic Foundation complex",
     "visualFeatures": [
-      "Flat roof",
-      "Broad exterior stair",
-      "Pale and green stacked arcade"
+      "Raised entrance terrace",
+      "Five broad bays between square end towers",
+      "Rows of side screens"
     ],
     "separatePrecinct": "Jamiatul Falah Eidgah Maidan"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry fitted to OpenStreetMap outlines and the open photographs recorded in reference-rights/sources.json.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/244156547/history/4",
+    "https://commons.wikimedia.org/wiki/File:Jamiatul_Falah_Mosque_(3).JPG",
+    "https://commons.wikimedia.org/wiki/File:Jamiatul_Falah_Mosque_(2).JPG",
+    "https://commons.wikimedia.org/wiki/File:Jamiatul_Falah_Mosque_(northern_side).JPG",
+    "https://commons.wikimedia.org/wiki/File:Jamiatul_Falah_Mosque.JPG",
     "https://bdlaws.minlaw.gov.bd/act-print-492.html",
-    "https://mapcarta.com/W244156547",
-    "https://commons.wikimedia.org/wiki/Category:Jamiatul_Falah_Mosque",
-    "https://www.bssnews.net/others/369909",
-    "https://whc.unesco.org/en/statesparties/bd/"
+    "https://www.bssnews.net/others/369909"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      91.82247,
-      22.35011
+      91.82246844595151,
+      22.350111616967524
     ],
-    "heading": 1.589,
+    "heading": 1.5857963267948965,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/244156547",
     "sourceDocument": "site-reference.json",
-    "note": "The exact named mosque way W244156547 gives the representative building point in Ward 15. The primary national Islamic Foundation Act identifies this mosque and complex. The documented open Eidgah lies east, agreeing with the published Commons locality point about 55 m east of the building. The precise frontage azimuth, stair levels, and mosque outline need native review."
+    "note": "OSM way 244156547 v4 fixes the main hall, paired projecting end wings and broad east front. The western wall and the two receding sides give the orientation, with the arcade facing the separate Eidgah. The entrance stair is an estimate on the open approach. The east approach is near 15.5 m in the terrain grids. The 5.6 m rise to the terrace approximates the slope to the west wall.",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15.5,
+    "bounds": [
+      91.82207692,
+      22.34978525,
+      91.8229391,
+      22.35043908
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          28.569,
+          -39.569
+        ],
+        [
+          28.572,
+          -30.106
+        ],
+        [
+          23.428,
+          -30.101
+        ],
+        [
+          23.42,
+          -2.104
+        ],
+        [
+          27.918,
+          -2.109
+        ],
+        [
+          27.911,
+          5.779
+        ],
+        [
+          35.582,
+          5.78
+        ],
+        [
+          35.036,
+          37.744
+        ],
+        [
+          23.482,
+          38.312
+        ],
+        [
+          -26.456,
+          39.468
+        ],
+        [
+          -35.942,
+          39.469
+        ],
+        [
+          -35.949,
+          5.83
+        ],
+        [
+          -27.343,
+          5.825
+        ],
+        [
+          -27.343,
+          -1.63
+        ],
+        [
+          -22.31,
+          -1.637
+        ],
+        [
+          -22.31,
+          -30.633
+        ],
+        [
+          -27.809,
+          -30.633
+        ],
+        [
+          -27.81,
+          -40.219
+        ],
+        [
+          -18.559,
+          -40.214
+        ],
+        [
+          -18.555,
+          -36.044
+        ],
+        [
+          18.719,
+          -36.041
+        ],
+        [
+          18.728,
+          -39.572
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the named mosque way 244156547. Keep adjoining buildings outside the mask."
+    }
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -87,19 +191,19 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The model represents the public mosque exterior and entrance stair. The contiguous open Eidgah, auxiliary precinct structures, and religious interior remain outside scope.",
-    "Arch counts, width and height are medium-fi estimates based on multiple public views. Precise grade and footprint remain pending."
+    "The earlier 45 m block omitted the difference between the rear hall and the wider front. OpenStreetMap gives the 71 m frontage and 80 m depth. The five-bay arcade and flanking towers follow the open Commons series. Each floor averages about 5.4 m, approximately half one bay width. The platforms, lower wall openings and flight of steps are approximate. Muted panels represent the much finer perforated screens. The stair rise is inferred from the two terrain grids."
   ],
   "qaCameras": [
     {
       "name": "east-eidgah-approach",
       "position": [
-        30,
-        17,
-        72
+        41,
+        23,
+        119
       ],
       "lookAt": [
         0,
-        9,
+        12,
         4
       ],
       "fov": 52
@@ -107,42 +211,42 @@
     {
       "name": "raised-main-stair",
       "position": [
-        -21,
-        5,
-        37
+        -20,
+        7,
+        65
       ],
       "lookAt": [
         0,
-        10,
-        16
+        12,
+        32
       ],
       "fov": 64
     },
     {
       "name": "parapet-and-side",
       "position": [
-        53,
-        55,
-        38
+        83,
+        68,
+        64
       ],
       "lookAt": [
         0,
-        9,
-        0
+        10,
+        1
       ],
       "fov": 53
     },
     {
       "name": "west-return",
       "position": [
-        -39,
-        37,
-        -46
+        -69,
+        51,
+        -102
       ],
       "lookAt": [
         0,
-        8,
-        0
+        11,
+        1
       ],
       "fov": 55
     }
@@ -151,20 +255,20 @@
     "optimize": false
   },
   "size": [
-    45.400001525878906,
-    20.610000610351562,
-    48.459999084472656
+    71.27999877929688,
+    31.110000610351562,
+    87.50799942016602
   ],
   "actualBounds": {
     "min": [
-      -22.700000762939453,
-      0,
-      -19.729999542236328
+      -35.63999938964844,
+      -2,
+      -39.68000030517578
     ],
     "max": [
-      22.700000762939453,
-      20.610000610351562,
-      28.729999542236328
+      35.63999938964844,
+      29.110000610351562,
+      47.827999114990234
     ]
   },
   "sharedSurfaces": [
@@ -190,10 +294,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6448,
-    "vertices": 12960,
+    "triangles": 8332,
+    "vertices": 16664,
     "materials": 5,
-    "bytes": 547192,
-    "sha256": "sha256:4690acccfdc3079701aa7521c5d3ba3624f623e58be571ceb1ed1972d2545310"
+    "bytes": 703144,
+    "sha256": "sha256:d4ffaca15b0f311bebec938766ea9145f15fb184ed6cb154e6096931294d5104"
   }
 }

@@ -101,7 +101,7 @@ function arch(out, { a, b, rise, spring }, stage, index) {
     r = (half * half + rise * rise) / (2 * rise),
     theta = Math.asin(half / r),
     n = [
-      [9, 7, 6],
+      [7, 6, 5],
       [22, 16, 14],
       [48, 30, 28],
       [92, 56, 50],
@@ -561,7 +561,82 @@ function bays() {
   return list;
 }
 
+/** Small passage on way 138834903. The separate keep remains a map building. */
+function castlePassage(out, stage) {
+  // Project the mapped corners onto the bridge axis. Use a third of the width for the opening.
+  const near = -62.25,
+    far = -70.78,
+    left = -4.7,
+    right = 1.47;
+  const base = -9,
+    spring = 2.14,
+    crown = 4.3,
+    radius = 1.15;
+  const sections = [2, 6, 12, 18][stage];
+  const end = (x, z1, z2, y1, y2) => {
+    const a = [x, z1],
+      b = [x, z2];
+    if (x === near) wall(out, 'brick', b, a, y2, y1, crown, crown, C.red);
+    else wall(out, 'brick', a, b, y1, y2, crown, crown, C.red);
+  };
+  for (const x of [near, far]) {
+    end(x, left, -radius, base, base);
+    end(x, radius, right, base, base);
+    if (stage) {
+      const facing = x === near ? 1 : -1;
+      const f = x + facing * 0.045;
+      for (const s of [-1, 1]) {
+        const a = [f, s * radius],
+          b = [f, s * (radius + 0.25)];
+        const [p, q] = facing * s < 0 ? [a, b] : [b, a];
+        wall(out, 'trim', p, q, base, base, spring, spring, C.cream);
+      }
+    }
+  }
+  wall(out, 'brick', [near, left], [far, left], base, base, crown, crown, C.middle);
+  wall(out, 'brick', [far, right], [near, right], base, base, crown, crown, C.middle);
+  wall(out, 'brick', [far, -radius], [near, -radius], base, base, spring, spring, C.inner);
+  wall(out, 'brick', [near, radius], [far, radius], base, base, spring, spring, C.inner);
+  top(out, 'brick', [near, left], [far, left], [far, right], [near, right], crown, crown, C.inner);
+  const arc = (i, r) => {
+    const a = (Math.PI * i) / sections;
+    return [spring + r * Math.sin(a), -r * Math.cos(a)];
+  };
+  for (let i = 0; i < sections; i++) {
+    const a = arc(i, radius),
+      b = arc(i + 1, radius);
+    put(
+      out,
+      'brick',
+      [
+        [near, ...a],
+        [near, ...b],
+        [far, ...b],
+        [far, ...a],
+      ],
+      C.inner,
+    );
+    for (const x of [near, far]) {
+      end(x, a[1], b[1], a[0], b[0]);
+      if (!stage) continue;
+      const f = x + (x === near ? 0.045 : -0.045);
+      const band = [
+        [f, ...a],
+        [f, ...b],
+        [f, ...arc(i + 1, radius + 0.25)],
+        [f, ...arc(i, radius + 0.25)],
+      ];
+      put(out, 'trim', x === near ? band.reverse() : band, i % 2 ? C.cream : C.rose);
+    }
+  }
+  if (stage) {
+    battlement(out, line([near, right], [near, left]), () => crown, 1.32, stage, 48, 2.3);
+    battlement(out, line([far, left], [far, right]), () => crown, 1.32, stage, 49, 2.3);
+  }
+}
+
 function build(out, stage) {
+  castlePassage(out, stage);
   const list = bays();
   for (const [i, span] of archSpans.entries()) arch(out, span, stage, i);
   abutments(out);

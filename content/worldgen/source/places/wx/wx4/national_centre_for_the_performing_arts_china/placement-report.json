@@ -1,8 +1,23 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:15f38a5720c816f9f0d63a40a54ba7190b53274c5b0679316a5d628b0f5e7833",
+    "levels": [
+      43.60417666426033
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_centre_for_the_performing_arts_china",
-  "inputHash": "sha256:c5e2cd56a14f97eca5c1f06e38a27f0850fa56e00b4a608cbb65332f770037ef",
-  "placementHash": "sha256:d53fcbdff1ae3e961d64d166c6493a3f1fa8f1a233d397b52733db1ebc78eff2",
+  "inputHash": "sha256:dbe8f1a7b3a57d2e753df14fddeeb3f4531b54571251d08b0b935d5c477c35bd",
+  "sourceHash": "sha256:cfbdfef5691d5521e43450a8b2086682d5dbee429245021a78770aaf86a83a1f",
+  "runtimeHash": "sha256:80b75a1ee42068921496cafd8ef64686ad3956709f3006ff6cffc08d98450392",
+  "placementHash": "sha256:878d154336d3a981bae5618e4b1fe6a04fa55263c878f9817d2f0a6025a3816a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.centre.for.the.performing.arts.china",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.centre.for.the.performing.arts.china",
     "title": "National Centre for the Performing Arts (China)",
@@ -13,7 +28,7 @@
     ],
     "heading": 0.043633,
     "datum": "sea-level",
-    "elevation": 41.5,
+    "elevation": 43.6,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q860188",
@@ -131,7 +146,222 @@
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/4974233",
-    "note": "The middle of the mapped outline stands at the anchor. Y = 0 is the lake as the World draws it: the map's elevation is a rough surface model here (40 m north of the lake, 55 m south of it), and standing water takes the lowest tenth of its shores, about 41 m. The real lake lies level with the streets at about 48 m: with a stage of 48 m authored for water 100391833, elevationMeters and the grade rise by the same amount. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Center the shell on the mapped oval. Model zero meets the surrounding lake at the sampled Earth stage of 43.604 m. The submerged base reaches into the graded bed at 40.9 m. This is a preview on the local terrain grid."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:eef3de8b0cdda77a11781bec3afd280ac0640f8c7917cd1f7f5a1eef4ce8194c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2bd7f7e5345374e1cf454365914f8c522124cbc0aa87a19420ee2472b7e4a450",
+          "camera": {
+            "eye": [
+              0,
+              3543.6,
+              0
+            ],
+            "look": [
+              0,
+              63.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ef2423fb22346c19a44dcdb02273c27e3c7b2c428393a1ccc5a34ed30962c6ae",
+          "camera": {
+            "eye": [
+              230.09961150542404,
+              277.0678,
+              487.16691912905264
+            ],
+            "look": [
+              0,
+              63.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0d2d9e007dd2f2ea88af2f907bc1cfeb97d434e3d75f3eb3eccb85fe31e80bdc",
+          "camera": {
+            "eye": [
+              -230.09961150542404,
+              277.0678,
+              -487.16691912905264
+            ],
+            "look": [
+              0,
+              63.08,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:142d3756cce1c3ecb0042449e3e12f6383ab2f483e811ef5c09e8017758df24c",
+          "camera": {
+            "eye": [
+              16.688566097506396,
+              49.6,
+              -190.9096429246285
+            ],
+            "look": [
+              -1.744766251424912,
+              61.6,
+              -39.96192926683956
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:fa66b8fc7982eeb912877e4e86c20eea9bdfa229dc8f81e38b1dd142efdd19be",
+          "camera": {
+            "eye": [
+              -163.29532594122475,
+              51.6,
+              157.27249131920425
+            ],
+            "look": [
+              0,
+              61.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:bf8855becd304d817c22f87a8c42ff05fa95fdedace1f94f556c37254525361e",
+          "camera": {
+            "eye": [
+              118.18294517807713,
+              183.6,
+              185.02105682606944
+            ],
+            "look": [
+              0,
+              58.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:7c5e7fe4f7d5db6ff5898a30a136b6bdb09a8ce1294a3d431afba5d6bf93f280",
+          "camera": {
+            "eye": [
+              57.92802798532402,
+              47.6,
+              -94.61682500343962
+            ],
+            "look": [
+              39.342876353044176,
+              57.6,
+              -61.77489846425551
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:1441a913c3ff1001189364545d0e995c090d70defab0c302dcb8b2816fa3390f",
+    "features": [
+      "way/4974233 v31"
+    ],
+    "base": 43.6,
+    "baseR": 43.6,
+    "structure": 43.6,
+    "contacts": [
+      {
+        "maxGap": -1.2999786138534546,
+        "half": -1,
+        "probes": 137,
+        "below": 137,
+        "maxEmbed": 1.9472654590920229,
+        "minY": 39.599998474121094
+      },
+      {
+        "maxGap": -1.2999786138534546,
+        "half": 1,
+        "probes": 137,
+        "below": 137,
+        "maxEmbed": 2.034424711436486,
+        "minY": 39.599998474121094
+      }
+    ],
+    "planetGaps": [
+      -2.034424711436486,
+      2.7000213861465454,
+      2.7000213861465454
+    ],
+    "regionalGaps": [
+      -4.215601629637604,
+      2.7000213861465454,
+      2.7000213861465454
+    ],
+    "grades": [
+      {
+        "name": "Great Hall of the People, Beijing",
+        "hash": "sha256:f086d0037e607d1baaf534b2ae6431945e334084014e2b2b83a4a6222d94ccee"
+      },
+      {
+        "name": "Tiananmen Square, Beijing",
+        "hash": "sha256:b72d564ce6400461c24687a0eae5f8d5628a430537240cb4dce04859dfb67c42"
+      },
+      {
+        "name": "Chang’an Avenue at Tiananmen, Beijing",
+        "hash": "sha256:89d56d5c7ae02e4bd905803b077f1a9486714a55c3127b82264939b7c2e8b328"
+      },
+      {
+        "name": "National Centre for the Performing Arts, Beijing (long side)",
+        "hash": "sha256:d06e8849c0bb31d4139322c146ae8574496dcdf422405912f86baa2c533c3b53"
+      },
+      {
+        "name": "National Centre for the Performing Arts, Beijing (middle)",
+        "hash": "sha256:b365d9aa0082fab3ac270bf5ca714c493369d4a57435dca0327a048a1a7fe106"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26977-12416",
+      "hash": "sha256:fda3d2bfa5bb1d57d5a5ab562181122dc01843af3de474508edc2b159069868c"
+    },
+    {
+      "path": "hd-15-26977-12417",
+      "hash": "sha256:6949d030e896bf1f861de64460fb837e06f165e9bcc0dd896da3f09bc02e5c0c"
+    },
+    {
+      "path": "world-13-6744-3104",
+      "hash": "sha256:f1821139dc8c413c98e23c508e251f6a4a33d06fe595d845078ccefadcd76734"
+    },
+    {
+      "path": "terrarium-14-13488-6208",
+      "hash": "sha256:72799eb8601b70767b09a37c0f4d54f0b54a9639a124a2c25cdf6592be2cff04"
+    }
+  ],
+  "notes": "Aligned the shell with the mapped oval and set its waterline to 43.60 m. The Earth water stage measured 43.604 m, more than 2 m above the old datum. The blue water now meets the rim in the placed obliques. All 274 foundation probes reach the graded lake bed."
 }

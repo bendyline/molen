@@ -75,7 +75,7 @@ const config = {
     dense: true,
   },
 };
-const S = (c, n) => (c.far ? 'far' : n);
+const S = (c, n) => (c.far && n !== 'glass' ? 'far' : n);
 function rect(o, slot, p, q, y0, y1, n, color, uv) {
   const points = [
     [...p.slice(0, 1), y0, p[1]],
@@ -140,7 +140,7 @@ function curtainWall(o, c) {
   box(o, S(c, 'frame'), [t.minX, t.glazingBaseY, t.minZ], [t.maxX, t.glazingTopY, t.maxZ], C.frame);
   for (const [fi, f] of faces.entries()) {
     if (c.far) {
-      surface(o, c, f, 0, 1, t.glazingBaseY, t.glazingTopY, 0.025, linear('45494c'));
+      surface(o, c, f, 0, 1, t.glazingBaseY, t.glazingTopY, 0.025, linear('857a6b'));
       continue;
     }
     if (!c.panes) {

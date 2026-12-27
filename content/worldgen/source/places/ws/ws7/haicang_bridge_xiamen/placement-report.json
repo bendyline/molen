@@ -1,0 +1,531 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.haicang_bridge_xiamen",
+  "inputHash": "sha256:2a0cb96d07c5803d0165d3a4fc0c9cfaba1d781c5408c9e59d1246b4a8bc0865",
+  "sourceHash": "sha256:cad94ec1429c5fe79736d1234c635b8747c3815ba6194d777f9fed4484274eb1",
+  "runtimeHash": "sha256:3a51f1e2a661a3e77d2be5a2904f1df887a7091ecd1376c0348394b82d7af0dc",
+  "placementHash": "sha256:8a7ebfe5fa9326335620de7af17eb4c41788ddb70e27cd5252b434f9433a6809",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "haicang.bridge.xiamen",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "haicang.bridge.xiamen",
+    "title": "Haicang Bridge",
+    "asset": "molen.worldgen.structure.haicang_bridge_xiamen",
+    "anchor": [
+      118.06856,
+      24.497078
+    ],
+    "heading": -0.023,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/68757189",
+    "note": "Use the east channel midpoint between the two tower positions in the open 3 December 2026 Sentinel-2 image. Fit the centerline to the two mapped trunk roads, OSM ways 68757189 and 129252344. Both directions share a single archived road identifier.",
+    "mapIdentity": {
+      "osmFeature": "way/68757189",
+      "names": [
+        "Haicang Bridge",
+        "海沧大桥"
+      ]
+    },
+    "replaceRoads": {
+      "length": 1108,
+      "width": 34,
+      "outline": [
+        [
+          -554,
+          -17
+        ],
+        [
+          554,
+          -17
+        ],
+        [
+          554,
+          17
+        ],
+        [
+          -554,
+          17
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -554,
+          0
+        ],
+        [
+          554,
+          0
+        ]
+      ],
+      "deckHeights": [
+        53,
+        53
+      ],
+      "deckProfile": [
+        [
+          -554,
+          53,
+          0
+        ],
+        [
+          -324,
+          57.6,
+          0
+        ],
+        [
+          0,
+          60,
+          0
+        ],
+        [
+          324,
+          57.6,
+          0
+        ],
+        [
+          554,
+          53,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184440846021
+      ]
+    },
+    "minLevel": 14,
+    "bounds": [
+      118.06275,
+      24.49665,
+      118.07437,
+      24.49751
+    ]
+  },
+  "method": "Checked OSM alignment and actual road clipping per level 15 tile, transformed the retained lanes and emitted bridge connections into the local ground scene and checked the deck seams at low angle. The sea views include native water polygons at sea level. Foundations are checked against both viewer heights and a second grid with regional elevations. Surrounding buildings and unrelated roads are omitted. Join tuples give feature identifier, absolute elevation, east and south offsets.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/68757189",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the east channel midpoint between the two tower positions in the open 3 December 2026 Sentinel-2 image. Fit the centerline to the two mapped trunk roads, OSM ways 68757189 and 129252344. Both directions share a single archived road identifier."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f189dc152ab9f9e058c9f9ec9ec4e8d37bdb35da61dc59e1269370b94f6d18c0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:eb442a217db1dca40bf8b9bdeeb6393d81ed7cb50534f00b4fddeb5d3d770d4a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:85fad004837420f154f4031033f64e53573a51860e74c1ea0e55f7c51b4c0f17",
+          "camera": {
+            "eye": [
+              827.9604491855622,
+              298.00799560546875,
+              1123.2954862869194
+            ],
+            "look": [
+              0,
+              58.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:b8df62bdbccb7157e310b4be3da0898a5c2f6b572d8c1df32e0ae69cd25052ab",
+          "camera": {
+            "eye": [
+              0,
+              1050,
+              0
+            ],
+            "look": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:cf2517a97f94edae916a40075cbb228f13630124698e61ff707d44eaa1bf5aa6",
+          "camera": {
+            "eye": [
+              827.9604491855622,
+              298.00799560546875,
+              1123.2954862869194
+            ],
+            "look": [
+              0,
+              58.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6756fc6103322f58bd4225b66b2dd1f5a66f4e04b29aece59947c8eb8141ee98",
+          "camera": {
+            "eye": [
+              -790.1621215160453,
+              260.7719970703125,
+              -1281.8021211359896
+            ],
+            "look": [
+              0,
+              40.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:70bd3638210e890bbbe8f4b6cdbb0cda5f6aba5d4cd6d7fd0bb7084d27ca96c6",
+          "camera": {
+            "eye": [
+              -612.6890581079709,
+              68,
+              22.915454932589
+            ],
+            "look": [
+              -545.8555893662705,
+              51,
+              -12.55689283228499
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:68d97d42a6f0b2df4a70482684dde1ffed472809f66e8cb891a1f51d4101a9bd",
+          "camera": {
+            "eye": [
+              622.6404172801286,
+              70,
+              -20.686004187066306
+            ],
+            "look": [
+              548.85479590125,
+              52,
+              12.625886748945897
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:90acbc9619ba7a8607d8d203fbf679e0a3b8b4a9bfeecce79d2887ac4bc229c1",
+          "camera": {
+            "eye": [
+              -27.689558553243828,
+              216,
+              1203.6815560384427
+            ],
+            "look": [
+              0,
+              50,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:ff1201ad43b8ec49b91dd35b883a0a3f2f3893f263b6a604cda6a0025db300e0",
+          "camera": {
+            "eye": [
+              518.000982873117,
+              57,
+              5.9145365401575125
+            ],
+            "look": [
+              574.9859070377277,
+              54,
+              7.225420956714738
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadGrades": [
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:6a4ff008498e46880bc99358e01a39946ae578318ca98a602cec92931103b161"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:f99cb251e9b8b0281ac56cb22ed615f784413f5d29ba9363062ff8f34807aa7a"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:190e9c79e2fd8f7e2f96a02ab772cb2ac8b7b2f89e21025f5435f0d6a2c1c5f1"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:b0f96ce567418db1f78813e4aafc54a0c058c589ba85ee0f8b50c7bd7b3091a3"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:ffde42c0e071e53658f14dbb966e4d76496828fcf6ce7a44688a0fa3f0192f63"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:d05c2bb4adf6dcb024ac4720bfe43ec9dd9f960fd0f8a1c9a2297db51da344a0"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:003237979ab67a1f97bc8409858f63194fdcdcd9a5bc16727b7ea74b41c680e6"
+      },
+      {
+        "feature": 35184440846021,
+        "hash": "sha256:d5cd91daf6c4fe476bad7340bd05d33e3f0e46d312ca1629602957a3b1e1b3cb"
+      },
+      {
+        "feature": 35184478369746,
+        "hash": "sha256:b6f9145bcafa78439d41ec8949fb0d0c4d09a918bf4ca278d2ee81b679cef97a"
+      },
+      {
+        "feature": 35184478369746,
+        "hash": "sha256:87ad20f813652a434c399f1622a54d3f9570658a35add56ced3b7fd79f281359"
+      }
+    ],
+    "deckJoins": [
+      [
+        35184440846021,
+        53.00000000000088,
+        -554.0420036794541,
+        -4.545355950188168
+      ],
+      [
+        35184440846021,
+        53.00000000001509,
+        -553.6558306802215,
+        -21.332525533517167
+      ],
+      [
+        35184440846021,
+        53.00000000000088,
+        -554.0420036794541,
+        -4.545355950188168
+      ],
+      [
+        35184440846021,
+        53.00000000001509,
+        -553.6558306802215,
+        -21.332525533517167
+      ],
+      [
+        35184440846021,
+        53,
+        553.9871861778122,
+        6.928305413252933
+      ],
+      [
+        35184440846021,
+        53.00000000000803,
+        553.6773449108935,
+        20.39728929592586
+      ],
+      [
+        35184440846021,
+        53,
+        553.9871861778122,
+        6.928305413252933
+      ]
+    ],
+    "features": [],
+    "bottomRanges": [
+      [
+        -39.68381918661976,
+        -15.137191918377312,
+        -6.85497943319433
+      ],
+      [
+        -40.28801369771236,
+        -15.420620761287296,
+        -2.1193902548639016
+      ]
+    ],
+    "controls": [
+      [
+        -554,
+        0,
+        7.216,
+        10.187
+      ],
+      [
+        -324,
+        0,
+        0,
+        5.964
+      ],
+      [
+        0,
+        0,
+        -1.584,
+        -1.571
+      ],
+      [
+        324,
+        0,
+        8.221,
+        5.819
+      ],
+      [
+        554,
+        0,
+        30.131,
+        27.029
+      ]
+    ],
+    "priorControls": [
+      [
+        -554,
+        0,
+        2.057,
+        1.967
+      ],
+      [
+        -324,
+        0,
+        0.767,
+        0.701
+      ],
+      [
+        0,
+        0,
+        -1.584,
+        -1.571
+      ],
+      [
+        324,
+        0,
+        0.017,
+        0.009
+      ],
+      [
+        554,
+        0,
+        0,
+        0.081
+      ]
+    ],
+    "headingRadians": -0.023,
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "baseVertices": 324,
+    "planetGaps": [
+      -39.68381918661976,
+      -13.2389834175317,
+      -1.7000149488449097
+    ],
+    "regionalGaps": [
+      -40.28801369771236,
+      -14.449868000652828,
+      -2.1193902548639016
+    ],
+    "waterSamples": [
+      -7.901494970587919,
+      3.222794290075626,
+      15.814574884367744
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6782-3520",
+      "hash": "sha256:6d13bb5a830f397a3f73efe0ba17a5ab2ab62ca29fa16684a780f2dd07d2cac6"
+    },
+    {
+      "path": "hd-15-27129-14082",
+      "hash": "sha256:b13bcb68ab2ed2adb56000071922f4d840aa678a940216aa0780da067ecbf566"
+    },
+    {
+      "path": "hd-15-27129-14083",
+      "hash": "sha256:d7534f68e5b1b5581b9b81b93d8cbf1394f60f65c2d33cc32abaf428e8a4f253"
+    },
+    {
+      "path": "hd-15-27130-14082",
+      "hash": "sha256:6dc84f713e3c42bdca5f23ece92c3857eb2f50980c3d4edbf74f37b13b392e52"
+    },
+    {
+      "path": "hd-15-27130-14083",
+      "hash": "sha256:a18a6bbaec7e349502a65a911e00c4854002e35ca81fdd086d2352dfe9d8a1fa"
+    },
+    {
+      "path": "hd-15-27131-14082",
+      "hash": "sha256:d9ef690e6359ce9fd0e045fb0be47a6e5571a709ea1f9376c84a678c699ea013"
+    },
+    {
+      "path": "hd-15-27131-14083",
+      "hash": "sha256:59c16b1af37e23eae19284172d78fc1e67644301ce13cf0c4a5e5ee9a55e86b7"
+    },
+    {
+      "path": "14-13564-7041.png",
+      "hash": "sha256:056c94fe8a8aece3ac3168116188d178a281a24295ed1ebdfbf25274341fa427"
+    },
+    {
+      "path": "14-13565-7041.png",
+      "hash": "sha256:b4f6d12390f901d4ed78d9571e254c35bff97088acf488d12fc33fcb95e98c01"
+    },
+    {
+      "path": "prior-haicang_bridge_xiamen-terrain.json",
+      "hash": "sha256:decf9475b936e1364ef0aa4782c1f24a7261a60600d705f0ba82b156099c0ed8"
+    },
+    {
+      "path": "vis-haicang_bridge_xiamen-terrain.json",
+      "hash": "sha256:c22e48cf0038778d8e4d306f154383e422922fb143cd7919e0dc4bc7556cf018"
+    },
+    {
+      "path": "vis-haicang_bridge_xiamen.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "cn-audit-road.mjs",
+      "hash": "sha256:14f7618ab22cdf4835a232f76be7bfeed2b526103e8808b32064b695123bd64b"
+    }
+  ],
+  "notes": "Moved the midpoint about 192 m east using the 10 m Sentinel tower positions and aligned the local X axis with both mapped directions. All seven tile connection records meet the 53 m joints at ±554 m. West transverse offsets are +8.20 and −8.59 m and east offsets +7.66 and −5.81 m. The shoulders narrow into the mapped viaducts but both pairs of lanes remain continuous. The ten applied road sections clear terrain by at least 6.53 m with a peak sampled grade of 5%. Foundations penetrate both grids and the water samples are unchanged."
+}

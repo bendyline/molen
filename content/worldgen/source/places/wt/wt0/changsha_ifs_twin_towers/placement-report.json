@@ -1,0 +1,397 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.changsha_ifs_twin_towers",
+  "inputHash": "sha256:f562679ef72e784c806494700c76ec0303b0f39ccd8969d886d61244d652e80c",
+  "sourceHash": "sha256:864b9d2034268217e05e01dd656ddac7b0917c0bb16344399e0b0b7bffb490f5",
+  "runtimeHash": "sha256:04abdd8d70f105522972a0949c6ec3ab0f24dcd81abff9247e12130e8d9f6326",
+  "placementHash": "sha256:9ee34cfe5154eeeac54ce2c280b40127aa0c43b74bc091b4ba0ea9c016a48d12",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "changsha.ifs.twin.towers",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "changsha.ifs.twin.towers",
+    "title": "Changsha IFS Twin Towers",
+    "asset": "molen.worldgen.structure.changsha_ifs_twin_towers",
+    "anchor": [
+      112.9731082,
+      28.1959478
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/527545435",
+      "names": [
+        "Changsha IFS Twin Towers",
+        "Changsha International Finance Square",
+        "Changsha IFS Tower 1",
+        "长沙国际金融中心",
+        "长沙IFS"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/527545435",
+    "note": "Fit the retail podium and use ways 527545453 and 527545451 for the locations of the taller and shorter towers respectively.",
+    "elevation": 53,
+    "buildingCutout": {
+      "outline": [
+        [
+          -190,
+          -62
+        ],
+        [
+          -132,
+          -63
+        ],
+        [
+          -98,
+          -72
+        ],
+        [
+          -20,
+          -72
+        ],
+        [
+          12,
+          -94
+        ],
+        [
+          46,
+          -96
+        ],
+        [
+          84,
+          -75
+        ],
+        [
+          190,
+          -65
+        ],
+        [
+          190,
+          96
+        ],
+        [
+          -10,
+          96
+        ],
+        [
+          -10,
+          78
+        ],
+        [
+          -26,
+          69
+        ],
+        [
+          -27,
+          50
+        ],
+        [
+          -110,
+          52
+        ],
+        [
+          -120,
+          88
+        ],
+        [
+          -135,
+          88
+        ],
+        [
+          -190,
+          78
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Follow the archived IFS mall and both office towers, avoiding the neighboring blocks north and south."
+    },
+    "bounds": [
+      112.971151212,
+      28.195067451,
+      112.975065188,
+      28.196828149
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/527545435",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Fit the retail podium and use ways 527545453 and 527545451 for the locations of the taller and shorter towers respectively."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6fec43e83cc69d77f82895c6b32dbeb42c1f974e9209d58dde457ad19373e92f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:055b9719162a0a9d32e0faf9f50a756e8292b6c6c8470e0926b388d59a29221d",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a4d6fda15149e17ca182b48e5d008d40154eee4e1260676e85e4bf6b3e933cd4",
+          "camera": {
+            "eye": [
+              0,
+              1103,
+              0
+            ],
+            "look": [
+              0,
+              53,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:66ebfa0d589f11235a5c6cf9c5a330d5dbb010a173c23d5fd98dc49cf999cc45",
+          "camera": {
+            "eye": [
+              508.5,
+              486.91999999999996,
+              657.66
+            ],
+            "look": [
+              0,
+              247.35999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:593bc3aa9c958e71fd9c651863f375130b28fdb5f25687d926bcc1dba058097f",
+          "camera": {
+            "eye": [
+              -488.15999999999997,
+              550.2,
+              -752.58
+            ],
+            "look": [
+              0,
+              188.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:cc9b017854477b746b7b95fa37a3f3c361b8cde2c40a3f3c2a18025f16e09e3f",
+          "camera": {
+            "eye": [
+              35,
+              63,
+              163
+            ],
+            "look": [
+              0,
+              68,
+              47.5
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:2e62de6072ecb4d8896bf7320bac20a604820d528b23adbad5492d3d259a27c0",
+          "camera": {
+            "eye": [
+              -221,
+              65,
+              -129
+            ],
+            "look": [
+              -85.05,
+              68,
+              -23.75
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:883e0c48ca1450e172274cbc58d40ae0c3c2b925104565c8f2417ddc25bc9aed",
+          "camera": {
+            "eye": [
+              77.96249999999999,
+              572.75,
+              -155.92499999999998
+            ],
+            "look": [
+              0,
+              58,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:399028d45c8e743d77e4c0c2c9b05548a681b494d1c86d2a838459534c4697ef",
+          "camera": {
+            "eye": [
+              226,
+              62,
+              87
+            ],
+            "look": [
+              94.5,
+              68,
+              23.75
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35184899634267,
+      35184899634267,
+      35184899634283,
+      35184899634285
+    ],
+    "bottomRanges": [
+      [
+        -15.853701276253332,
+        -9.103966982012707,
+        -2.7399535362085317
+      ],
+      [
+        -15.245183367311938,
+        -8.090070754242333,
+        -3.7065225654725964
+      ]
+    ],
+    "controls": [
+      [
+        40,
+        66,
+        -6.081,
+        -6.302
+      ],
+      [
+        155,
+        -18,
+        3.176,
+        2.751
+      ],
+      [
+        -170,
+        30,
+        2.316,
+        3.5
+      ],
+      [
+        -90,
+        -30,
+        0.211,
+        1.008
+      ],
+      [
+        0,
+        -30,
+        1.649,
+        2.094
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 53,
+    "baseR": 53,
+    "structure": 53,
+    "baseVertices": 312,
+    "planetGaps": [
+      -15.853701276253332,
+      -8.838852625397521,
+      -2.7399535362085317
+    ],
+    "regionalGaps": [
+      -15.245183367311938,
+      -8.039210878098629,
+      -3.7065225654725964
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6666-3426",
+      "hash": "sha256:5a2c3524e2aca3ba900a0196690763672da749ba42edc3993ee50e854a37d7eb"
+    },
+    {
+      "path": "hd-15-26666-13706",
+      "hash": "sha256:07d7c242c279a5c08450910f997eaad67b093c84fd7ba05a930e318bf2bca39f"
+    },
+    {
+      "path": "hd-15-26666-13707",
+      "hash": "sha256:cc26095f9305cd23128138cd9b0c4fe032493bb335057edafe874d2070e16c7a"
+    },
+    {
+      "path": "hd-15-26667-13706",
+      "hash": "sha256:b80cc1d6fb9e233e3a805a127e28416d408834a1a705a500d32dc654cbfe3dec"
+    },
+    {
+      "path": "hd-15-26667-13707",
+      "hash": "sha256:68100af62a8bafac7b174ece58ccb58e6da48eeb4069dae05f4c52255aaaf180"
+    },
+    {
+      "path": "14-13333-6853.png",
+      "hash": "sha256:51443bd87a3d38e86b466ba2784acdcd76451fbfe522cda4b9e71c16ca7d86cc"
+    },
+    {
+      "path": "vis-changsha_ifs_twin_towers-terrain.json",
+      "hash": "sha256:42d9878fe5464f1f7ff35c952a4787aa0bc9e28d2889ba97c759eec9c1379b32"
+    },
+    {
+      "path": "vis-changsha_ifs_twin_towers.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Aligned both towers to ways 527545451 and 527545453 over way 527545435. The revised polygon retains adjacent blocks to the north and south. Five sampled controls range from 6.302 m below to 3.5 m above the datum, leaving the lowest foundation over 2.7 m into native terrain on either grid without grading the streets."
+}

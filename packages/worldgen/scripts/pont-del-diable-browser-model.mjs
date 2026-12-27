@@ -98,13 +98,7 @@ function clip(poly, signed) {
 }
 // Convex stone prism, optionally with a chipped, raised face. gate maps the face across the road.
 
-const MEANS = {
-  sandstone: [0.6849383831581978, 0.6023767969729558, 0.46768227309766186],
-  rawlimestone: [0.753900431769648, 0.7102426360381505, 0.6162437456625109],
-  iron: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
-  copper: [0.6357568684279634, 0.680368873795494, 0.6174688939562135],
-};
-function writer(out, far) {
+function writer(out) {
   const tri = (s, p, c) => {
     p = p.map((v) => v.map(Math.fround));
     const a = p[1].map((v, i) => v - p[0][i]),
@@ -120,7 +114,7 @@ function writer(out, far) {
         [1, 0],
         [0, 1],
       ],
-      far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c,
+      c,
     );
   };
   return {
@@ -735,7 +729,7 @@ function build(target, tier) {
       ring(out, blocked, -2.9, -2.79, 0, 0.42, 'sandstone', false, [3, 6, 16, 24][tier]);
   }
 
-  geometry(writer(target, tier === 0));
+  geometry(writer(target));
 }
 export const buildPontSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
   buildPontDistrict = outward((o) => build(o, 1), { grade: -2 }),

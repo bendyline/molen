@@ -1,11 +1,7 @@
 /** Heliopolis museum's pale drum, glazed dome and diagonal garden stair. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
-import {
-  box,
-  prism,
-  quad,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
@@ -22,18 +18,15 @@ export const surfaces = {
   },
 };
 const tau = 2 * Math.PI,
-  cream = [0.67, 0.60, 0.49],
-  pale = [0.76, 0.72, 0.63],
+  cream = [0.7, 0.68, 0.62],
+  pale = [0.77, 0.76, 0.7],
   sand = [0.53, 0.49, 0.41];
 const glass = [0.089, 0.19, 0.26],
-  dome = [0.067, 0.19, 0.39],
-  frame = [0.49, 0.56, 0.56],
-  wood = [0.28, 0.106, 0.047];
+  dome = [0.045, 0.15, 0.4],
+  frame = [0.49, 0.56, 0.56];
 const tint = (color, f) => color.map((x) => x * f);
-// Plan radii scale so the widest drum ring (19.14 in the photo-based profile) equals the largest
-// circle about the OSM museum-way centroid that stays inside the mapped outline (17.5 m).
-const DRUM = 17.5 / 19.14;
-const at = (a, y, r) => [r * DRUM * Math.sin(a), y, r * DRUM * Math.cos(a)];
+// The maximum 17.5 m radius is inscribed in OSM way 822643170.
+const at = (a, y, r) => [r * Math.sin(a), y, r * Math.cos(a)];
 function face(out, name, points, dir, color) {
   const n = normalFor(...points.slice(0, 3));
   const p = n.reduce((n0, x, i) => n0 + x * dir[i], 0) >= 0 ? points : [...points].reverse();
@@ -123,8 +116,18 @@ function deckChannel(out, point) {
     const a = row / 5;
     const b = (row + 1) / 5 - 0.018;
     const height = (t) => 0.62 + 4.55 * t;
-    face(out, 'glazing', [point(a, -0.6, height(a)), point(b, -0.6, height(b)),
-      point(b, 1.38, height(b)), point(a, 1.38, height(a))], [0, 1, 0], dome);
+    face(
+      out,
+      'glazing',
+      [
+        point(a, -0.6, height(a)),
+        point(b, -0.6, height(b)),
+        point(b, 1.38, height(b)),
+        point(a, 1.38, height(a)),
+      ],
+      [0, 1, 0],
+      dome,
+    );
   }
 }
 
@@ -132,13 +135,20 @@ function deckChannel(out, point) {
 // left of each edge. Generic rule for everything round the drum: the mapped outline is one podium
 // with a flat terrace at the stair landing height; the lower foyer glazing runs along the mapped
 // west frontage that holds entrance node 13597799024, from the outline's notch corner to the stair;
-// every other wall longer than 6 m carries two horizontal glazing bands; a timber pergola stands
-// over the straight run of the mapped terrace footway (way 1232615467) north of the stair. The
-// glazing heights and the pergola's form are read from the project photographs; positions follow
-// the rule, not the real wings.
+// every other long wall carries one strip of generic glazing.
 const podium = [
-  [20.8, -20.75], [21.34, 16.25], [8.42, 16.07], [8.46, 21.12], [-0.96, 21.43], [-6.12, 21.37],
-  [-9.86, 21.32], [-22.31, 21.17], [-22.1, 3.35], [-20.21, 3.37], [-20.09, -6.77], [-16.15, -6.73],
+  [20.8, -20.75],
+  [21.34, 16.25],
+  [8.42, 16.07],
+  [8.46, 21.12],
+  [-0.96, 21.43],
+  [-6.12, 21.37],
+  [-9.86, 21.32],
+  [-22.31, 21.17],
+  [-22.1, 3.35],
+  [-20.21, 3.37],
+  [-20.09, -6.77],
+  [-16.15, -6.73],
   [-15.97, -22.2],
 ];
 const terrace = 4.86;
@@ -159,14 +169,13 @@ function forecourtFacade(out, detail) {
     wallBand(out, 'stone', a, b, 0, length, FOOT, terrace, cream, 0);
     if (foyerEdges.has(i)) {
       // Stop the foyer glass at the south side of the stair (axis x -7.99, half-width 3 m).
-      const end = i === 4 ? (a[0] + 4.49) / (a[0] - b[0]) * length : length;
-      wallBand(out, 'glazing', a, b, 0, end, 0.34, 4.23, glass);
+      const end = i === 4 ? ((a[0] + 4.49) / (a[0] - b[0])) * length : length;
+      wallBand(out, 'glazing', a, b, 0, end, 0.5, 4.0, glass);
       if (detail)
-        for (let s = 3.7; s < end - 0.5; s += 3.7)
-          wallBand(out, 'rim', a, b, s - 0.045, s + 0.045, 0.34, 4.23, frame, 0.06);
+        for (let s = 3.5; s < end - 0.5; s += 3.5)
+          wallBand(out, 'rim', a, b, s - 0.045, s + 0.045, 0.5, 4.0, frame, 0.06);
     } else if (length > 6) {
-      wallBand(out, 'glazing', a, b, 1, length - 1, 1.12, 2.01, glass);
-      wallBand(out, 'glazing', a, b, 1, length - 1, 3.0, 3.91, glass);
+      wallBand(out, 'glazing', a, b, 1, length - 1, 1.5, 3, glass);
     }
   }
   if (
@@ -182,56 +191,20 @@ function forecourtFacade(out, detail) {
     )
   )
     throw Error('Children’s museum terrace triangulation failed');
-  if (!detail) return;
-  // Pergola: a 2.6 m walk centred on the mapped footway (z 19.75), x -21.0 to -10.3, posts in
-  // three equal bays and slats every 1.2 m.
-  const [x0, x1, zc] = [-21.0, -10.3, 19.75];
-  for (const z of [zc - 1.3, zc + 1.3]) {
-    for (let i = 0; i <= 3; i++) {
-      const x = x0 + ((x1 - x0) * i) / 3;
-      box(out, 'rim', [x - 0.08, terrace, z - 0.08], [x + 0.08, 7.06, z + 0.08], wood);
-    }
-    box(out, 'rim', [x0 - 0.3, 7.04, z - 0.09], [x1 + 0.3, 7.27, z + 0.09], wood);
-  }
-  for (let x = x0; x <= x1 + 1e-6; x += (x1 - x0) / 9)
-    box(out, 'rim', [x - 0.07, 7.22, zc - 1.6], [x + 0.07, 7.39, zc + 1.6], wood);
 }
 function build(out, sides, rows, mode) {
   const details = mode !== 'skyline';
   forecourtFacade(out, details);
-  const support = Array.from({length: sides}, (_, i) => {
-    const a = (i * tau) / sides;
-    return [17.5*DRUM*Math.sin(a),17.5*DRUM*Math.cos(a)];
-  });
-  prism(out,'stone',support,-4,0.35,sand);
-  const domePoint = (a, p, lift = 0) =>
-    at(a, 11.77 + 7.3 * Math.cos(p) + lift, 15.56 * Math.sin(p));
-  const domeTop = [0, 19.07, 0];
+  const domePoint = (a, p, lift = 0) => at(a, 11 + 8 * Math.cos(p) + lift, 14 * Math.sin(p));
+  const domeTop = [0, 19, 0];
   for (let i = 0; i < sides; i++) {
     const a = (i * tau) / sides,
       b = ((i + 1) * tau) / sides;
-    const front = Math.cos((a + b) / 2) > 0.32;
-    const shade = tint(cream, 0.96 + 0.024 * (i % 5));
-    belt(out, 'stone', a, b, 0.23, 17.48, 1.35, 17.58, shade);
-    belt(out, front ? 'glazing' : 'stone', a, b, 1.35, 17.58, 4.4, 17.75, front ? glass : shade);
-    belt(out, 'stone', a, b, 4.4, 17.75, 5.48, 17.83, pale);
-    belt(
-      out,
-      'stone',
-      a,
-      b,
-      5.48,
-      17.83,
-      8.8,
-      18.62,
-      shade,
-    );
-    belt(out, 'stone', a, b, 8.8, 18.62, 11.33, 19.03, shade);
-    belt(out, 'stone', a, b, 11.33, 19.03, 11.62, 19.14, pale);
-    belt(out, 'roof', a, b, 11.62, 19.14, 11.77, 15.56, pale);
-    if (details && front) {
-      belt(out, 'rim', a, a + 0.004, 1.35, 17.63, 4.4, 17.81, frame);
-    }
+    const shade = tint(cream, 0.96 + 0.02 * (i % 5));
+    belt(out, 'stone', a, b, terrace, 16.5, 10.5, 16.5, shade);
+    belt(out, 'stone', a, b, 10.5, 16.5, 10.75, 17.5, pale);
+    belt(out, 'stone', a, b, 10.75, 17.5, 11, 17.5, pale);
+    belt(out, 'roof', a, b, 11, 17.5, 11, 14, pale);
     const cap = Math.PI / (2 * rows);
     face(out, 'glazing', [domeTop, domePoint(a, cap), domePoint(b, cap)], [0, 1, 0], dome);
     for (let j = 1; j < rows; j++) {
@@ -267,6 +240,15 @@ function build(out, sides, rows, mode) {
   }
   stair(out, details ? 17 : 5, details);
 }
-export const buildSkyline = outward((out) => build(out, 20, 6, 'skyline'), { ground: ['paving'], grade: -6.8 });
-export const buildDistrict = outward((out) => build(out, 37, 9, 'district'), { ground: ['paving'], grade: -6.8 });
-export const buildMaster = outward((out) => build(out, 64, 15, 'master'), { ground: ['paving'], grade: -6.8 });
+export const buildSkyline = outward((out) => build(out, 20, 6, 'skyline'), {
+  ground: ['paving'],
+  grade: -6.8,
+});
+export const buildDistrict = outward((out) => build(out, 32, 8, 'district'), {
+  ground: ['paving'],
+  grade: -6.8,
+});
+export const buildMaster = outward((out) => build(out, 56, 14, 'master'), {
+  ground: ['paving'],
+  grade: -6.8,
+});

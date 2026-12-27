@@ -15,21 +15,19 @@ export const surfaces = {
   frame: { slot: 'trim', graph: 'wood_painted_lap', roughness: 0.89 },
   foundation: { slot: 'foundation', graph: 'stone_granite', roughness: 0.95 },
   rail: { slot: 'trim', graph: 'stone_marble', roughness: 0.89 },
-  pier: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.93 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.32 },
 };
-const tile = ['657569', '647165', '707b6d', '68786c', '65766a'].map(rgb);
-const red = ['a66c58', '9f6552', 'a46a57', 'a16a57'].map(rgb);
+const tile = ['465347', '445148', '4b594d', '49524b', '47564c'].map(rgb);
+const red = ['794d42', '53382e', '51382b', '684437'].map(rgb);
 const granite = rgb('aaa59a'),
-  pale = rgb('c7c1ad'),
-  pier = rgb('b4ad9b');
-const under = rgb('746c59'),
+  pale = rgb('c7c1ad');
+const under = rgb('5b4334'),
   window = rgb('6c6659');
 function roof(out, halfX, halfZ, y, h, detail) {
   const n = detail === 'master' ? 12 : detail === 'district' ? 7 : 3;
   const levels = detail === 'master' ? 7 : detail === 'district' ? 4 : 2;
   const p = (i, u, t, off = 0) => {
-    const x = halfX * (1 - 0.47 * t),
+    const x = halfX * (1 - 0.93 * t),
       z = halfZ * (1 - 0.93 * t);
     const vertices = [
       [-x, z],
@@ -71,14 +69,14 @@ function roof(out, halfX, halfZ, y, h, detail) {
   abox(
     out,
     'roof',
-    [-halfX * 0.535, y + h - 0.085, -halfZ * 0.087],
-    [halfX * 0.535, y + h + 0.27, halfZ * 0.087],
+    [-halfX * 0.087, y + h - 0.085, -halfZ * 0.087],
+    [halfX * 0.087, y + h + 0.27, halfZ * 0.087],
     tile[3],
   );
 }
 function deck(out, w, d, y, Y, detail, level) {
   abox(out, 'rail', [-w, y - 0.29, -d], [w, y + 0.09, d], pale);
-  abox(out, 'frame', [-w * 0.68, y + 0.1, -d * 0.66], [w * 0.68, Y, d * 0.66], red[level]);
+  abox(out, 'frame', [-w * 0.68, y + 0.08, -d * 0.66], [w * 0.68, Y, d * 0.66], red[level]);
   const n = detail === 'master' ? 8 : detail === 'district' ? 6 : 4;
   for (const z of [-d * 0.664, d * 0.664]) {
     for (let i = 0; i < n; i++) {
@@ -137,62 +135,68 @@ function railing(out, x0, x1, z, y, n) {
   }
 }
 function platform(out, detail) {
+  // OSM records the footbridge independently to the east. The landing
+  // ends before its centerline and does not supply a second bridge deck.
   const ring = [
-    [-11, 8],
-    [8.5, 8.7],
-    [12.4, 4.2],
-    [11.8, -7.1],
-    [4.5, -10.2],
-    [-10.1, -9.2],
-    [-13, -3],
+    [-7.8, 7.8],
+    [7.8, 7.8],
+    [7.8, -7.8],
+    [-7.8, -7.8],
   ];
-  const rings = [0, 2.42, 3.12].map((y, i) =>
-    ring.map(([x, z]) => [x * (1 - i * 0.023), y, z * (1 - i * 0.028)]),
+  const rings = [-3, 2.42, 3.12].map((y, i) =>
+    ring.map(([x, z]) => [x * (1 - i * 0.008), y, z * (1 - i * 0.008)]),
   );
   loft(out, 'foundation', rings, granite);
-  abox(out, 'rail', [-11.8, 3.07, -8.55], [11.7, 3.39, 8.72], pale);
-  const bridgeZ = 2.75,
-    x = 10.2,
-    X = 26.4,
-    h = 3.24;
-  abox(out, 'pier', [x, 2.96, -bridgeZ], [X, h, bridgeZ], pier);
-  for (const center of [14, 22.25]) {
-    const n = detail === 'master' ? 10 : detail === 'district' ? 7 : 4;
-    for (const sign of [-1, 1]) {
-      const z = sign * bridgeZ,
-        radius = 3.15;
-      for (let i = 0; i < n; i++) {
-        const a = (i * Math.PI) / n,
-          b = ((i + 1) * Math.PI) / n;
-        const p = [center + radius * Math.cos(a), 1.92 * Math.sin(a), z];
-        const q = [center + radius * Math.cos(b), 1.92 * Math.sin(b), z];
-        const P = [p[0], h, z],
-          Q = [q[0], h, z];
-        if (sign > 0) quad4(out, 'pier', q, p, P, Q, pier);
-        else quad4(out, 'pier', p, q, Q, P, pier);
-        if (sign > 0) quad4(out, 'foundation', p, q, [q[0], q[1], -z], [p[0], p[1], -z], granite);
-      }
-    }
-    abox(out, 'pier', [center - 4.1, 0, -bridgeZ], [center - 3.14, 2.99, bridgeZ], pier);
-    abox(out, 'pier', [center + 3.14, 0, -bridgeZ], [center + 4.18, 2.99, bridgeZ], pier);
-  }
-  if (detail !== 'skyline') {
-    for (const z of [-2.63, 2.63]) railing(out, 11.1, 25.8, z, h, detail === 'master' ? 12 : 7);
-    for (const z of [-8.12, 8.12]) railing(out, -11.1, 10.9, z, 3.39, detail === 'master' ? 12 : 7);
-  }
+  abox(out, 'rail', [-7.9, 3.07, -7.9], [7.9, 3.39, 7.9], pale);
+  if (detail !== 'skyline')
+    for (const z of [-7.65, 7.65]) railing(out, -7.74, 7.74, z, 3.39, detail === 'master' ? 10 : 6);
 }
 function make(out, detail) {
   platform(out, detail);
   const levels = [
-    [6.8, 5.5, 3.39, 8.3, 8.43, 7.22, 3.32],
-    [5.41, 4.63, 8.1, 12.42, 7.02, 5.88, 3.44],
-    [4.17, 3.6, 12.19, 16.4, 5.68, 4.78, 4.99],
+    [6.8, 5.5, 3.39, 8.3, 7.55, 7.49, 3.32],
+    [5.41, 4.63, 8.1, 12.42, 6.23, 6.18, 3.44],
+    [4.17, 3.6, 12.19, 16.4, 4.97, 4.92, 4.99],
   ];
   for (let i = 0; i < levels.length; i++) {
     const [w, d, y, Y, x, z, h] = levels[i];
     deck(out, w, d, y, Y, detail, i);
     roof(out, x, z, Y - 0.2, h, detail);
   }
+  // The three lighter plaques represent the sign. No glyphs are reproduced.
+  for (const sign of [-1, 1]) {
+    abox(
+      out,
+      'frame',
+      [-2, 13.34, 2.8 * sign - 0.55],
+      [2, 14.82, 2.8 * sign + 0.55],
+      rgb('40322d'),
+    );
+    if (detail !== 'skyline')
+      for (const x of [-1.24, 0, 1.24])
+        abox(
+          out,
+          'frame',
+          [x - 0.31, 13.66, 3.36 * sign - 0.023],
+          [x + 0.31, 14.52, 3.36 * sign + 0.023],
+          rgb('d8ab57'),
+        );
+  }
+  lathe(
+    out,
+    'frame',
+    [0, 0],
+    [
+      [20.7, 0.44, 0.44],
+      [21.55, 0.42, 0.42],
+      [21.92, 0.21, 0.21],
+      [22.1, 0.32, 0.32],
+      [22.35, 0.2, 0.2],
+      [23.39, 0.065, 0.065],
+    ],
+    detail === 'master' ? 12 : 6,
+    under,
+  );
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

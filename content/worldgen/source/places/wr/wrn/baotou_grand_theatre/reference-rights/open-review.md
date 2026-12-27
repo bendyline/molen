@@ -1,6 +1,6 @@
 # Baotou Grand Theatre · Exterior review
 
-2026-12-25 · No openly licensed photograph of the building was found. The searches covered Wikimedia Commons with the Chinese name in simplified and in traditional characters, the English name, the category for Baotou, and pictures of the convention center and the new district. The arrangement of the volumes, their heights and the front are therefore not confirmed, and the model review stays pending.
+2026-12-25 · No openly licensed photograph of the building was found. The searches covered Wikimedia Commons with the Chinese name in simplified and in traditional characters, the English name, the category for Baotou, and pictures of the convention center and the new district. The arrangement of the volumes, their heights and the front are therefore not confirmed, and the model review was left pending at this stage.
 
 ## Published facts
 
@@ -19,3 +19,9 @@
 - All heights: 12.85 m for the walls, 16 to 21 m for the upper steps, 29 m for the stage tower.
 - Glass in the wings, the row of doors, the display panel and the wide stair on the northeast side.
 - The shades of red and the spacing of the layers.
+
+## 26 December 2026
+
+Each scene shows two very bright wings with a much darker red central roof. The white halls beyond the southwest side remain separate. Four shallow curved seams divide the clear strip of the central roof into five bays. They use the published span range and fan arrangement. Their curvature, spacing, visibility and location relative to the stage are generic. The display panel has been removed. The center two thirds of the northeast wall provide the entrance and the two flanking wings have continuous glazing strips. The level lower landing rises to the doors in eleven steps of about 15 cm.
+
+Contains modified Copernicus Sentinel data 2026. See [scene records and licence](sources.json).

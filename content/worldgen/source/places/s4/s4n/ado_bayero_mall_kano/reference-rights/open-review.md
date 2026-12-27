@@ -32,3 +32,11 @@ No openly licensed photograph of the mall was found on Wikimedia Commons. The en
 - [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: the heights at the outer edge of the grade. They read 2.8 m more than the laser in the median.
 
 The site grades "Ado Bayero Mall, halls and car park, Kano" and "Ado Bayero Mall, foot of the halls" hold the ground at 482.0 m. This is about 3 m above the real ground, so that the mall meets the streets around it as the elevation data draw them.
+
+## Daylight check, 2026-12-26
+
+The connected pale roof patches stand out against the car park. Sun glare limits detail. The two arrays follow mapped polygons. Cream cladding, alternating window bays and blue panels are representative finishes. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_32PMU_20261222_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2B_32PMU_20261222_0_L2A/TCI.tif)
+- [S2C_32PMU_20261217_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2C_32PMU_20261217_0_L2A/TCI.tif)
+- [S2B_32PMU_20261212_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2B_32PMU_20261212_0_L2A/TCI.tif)

@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -878,6 +879,18 @@ function court(out, face, d) {
       }
     } else {
       shell(out, d, r, 0, 6.1, fs, 'wall');
+      // The street arcade openings show the rear of the one-sided perimeter.
+      // Give the walk a back wall inside the roughly six-metre covered strip.
+      if (d === 2) {
+        const inside = (p) => p.map((v, k) => v - e.normal[k] * 5.4);
+        const u = inside(a);
+        const v = inside(b);
+        boundary(
+          'wall',
+          [at(u, 0), at(v, 0), at(v, 6.1), at(u, 6.1)],
+          [e.normal[0], 0, e.normal[1]],
+        );
+      }
       for (const h of fs) trimArch(face, h, d, 0.2, 'wall');
     }
   }
@@ -1063,10 +1076,20 @@ function build(target, d) {
   stairs(face, d);
   for (const m of plans.minarets) minaret(face, m, d);
 }
+const LAYERS = { grade: -8, over: ['roof', 'trim', 'door', 'glass', 'gold'] };
 export const buildJamaDelhiSkyline = outward((o) => build(o, 0), { grade: -8, maxTriangles: 1000 }),
-  buildJamaDelhiDistrict = outward((o) => build(o, 1), { grade: -8, maxTriangles: 4000 }),
-  buildJamaDelhiStreet = outward((o) => build(o, 2), { grade: -8, maxTriangles: 16000 }),
-  buildJamaDelhiCloseup = outward((o) => build(o, 3), { grade: -8 });
+  buildJamaDelhiDistrict = layered(
+    outward((o) => build(o, 1), { grade: -8, maxTriangles: 4000 }),
+    LAYERS,
+  ),
+  buildJamaDelhiStreet = layered(
+    outward((o) => build(o, 2), { grade: -8, bowl: true, maxTriangles: 16000 }),
+    LAYERS,
+  ),
+  buildJamaDelhiCloseup = layered(
+    outward((o) => build(o, 3), { grade: -8 }),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const jamaDelhiStudy = {
   id: 'jama_masjid_delhi',

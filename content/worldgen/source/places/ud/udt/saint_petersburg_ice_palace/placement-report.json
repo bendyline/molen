@@ -1,0 +1,245 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.saint_petersburg_ice_palace",
+  "inputHash": "sha256:296863ed003396bd6773f173126f0d796a834c01a465dc6897bf4c4d8c6c0bfb",
+  "sourceHash": "sha256:e874ae0439ffea0bd14371f629fde8034fae5f8fad58d5700383e4b01cae339a",
+  "runtimeHash": "sha256:4c776411d768661b9d42c1ad812cb894e3fc115597cbb85c8787d7f173ec7bc6",
+  "placementHash": "sha256:d86180a0cca4b56cc4acaacc6867c1f913d249e9dd075c6d8dad41a535410ede",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "saint.petersburg.ice.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "saint.petersburg.ice.palace",
+    "title": "Ice Palace",
+    "asset": "molen.worldgen.structure.saint_petersburg_ice_palace",
+    "anchor": [
+      30.4677198404,
+      59.9215338729
+    ],
+    "heading": -0.4536,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/89289491",
+    "note": "Align the podium with the long southeast edge of OSM way 89289491. Shift the drum about 7 m east and 6 m north in this frame to fit way 20032110. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+    "elevation": -0.06,
+    "minLevel": 14,
+    "bounds": [
+      30.4655869074,
+      59.9204648777,
+      30.4698527734,
+      59.9226028681
+    ],
+    "terrainReference": {
+      "anchor": [
+        30.4677198404,
+        59.9215338729
+      ],
+      "modelHeight": 0,
+      "basis": "Centre of the mapped podium rectangle at street level."
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -95,
+          -62
+        ],
+        [
+          95,
+          -62
+        ],
+        [
+          95,
+          62
+        ],
+        [
+          -95,
+          62
+        ]
+      ],
+      "minimumCoverage": 0.88,
+      "basis": "Enclose only the detached arena podium, oval drum and core. Keep other buildings surrounding the plaza."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ccdf6dcbefef9f500b951cbccc319d2f37892c328ea6730b1dd046fb4baf72a4",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b1c203e934ea5054ce9b2351fad9acfe89247fdfd51373ea120a500c317a7abb",
+          "camera": {
+            "eye": [
+              -22.404247072096208,
+              225.79967426567077,
+              399.8578270357759
+            ],
+            "look": [
+              0,
+              66.73687426567078,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:0c227d7a17ebcbd1a969550c42e3126c6bfd6e0508aa9f657ffb1d117a43bf1b",
+          "camera": {
+            "eye": [
+              0,
+              819.9399809265137,
+              0
+            ],
+            "look": [
+              0,
+              34.419980926513674,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fa43d2e1041cffbbac0b95dba54c21e9131e0a8f8f62eddadd1a9aa831b3f012",
+          "camera": {
+            "eye": [
+              -22.404247072096208,
+              193.48278092651367,
+              399.8578270357759
+            ],
+            "look": [
+              0,
+              34.419980926513674,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:98cb2a9b6ac3cf8852dc9b78e833bf6ce84fb11bfb4584126da82944d140a753",
+          "camera": {
+            "eye": [
+              22.404247072096208,
+              193.48278092651367,
+              -399.8578270357759
+            ],
+            "look": [
+              0,
+              34.419980926513674,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:45a5d8b67c0b6d7b5feff5176c4b856715cfea45ff6ab900d844252a93dbe915",
+    "base": 19.939980926513673,
+    "baseR": 19.939980926513673,
+    "structure": 19.939980926513673,
+    "contacts": [
+      {
+        "maxGap": -0.36000061035155895,
+        "half": -1,
+        "probes": 93,
+        "below": 93,
+        "maxEmbed": 0.4123306274414027,
+        "minY": 19.587650299072266
+      },
+      {
+        "maxGap": -0.36000061035155895,
+        "half": 1,
+        "probes": 103,
+        "below": 103,
+        "maxEmbed": 0.4123306274414027,
+        "minY": 19.587650299072266
+      }
+    ],
+    "planetGaps": [
+      -0.41233062744140625,
+      -0.39999961853027344,
+      -0.3600006103515625
+    ],
+    "regionalGaps": [
+      -0.41233062744140625,
+      -0.39999961853027344,
+      -0.3600006103515625
+    ],
+    "grades": [
+      {
+        "name": "Ice Palace",
+        "hash": "sha256:675b9c3fdbae6db7d02521cd9396704f875a751fc03998d6c47d7396f93e4578"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19156-9529",
+      "hash": "sha256:689efd8c40a503f6497e17c2819cd18b7d7dadc37da55808a9939db2f41af161"
+    },
+    {
+      "path": "hd-15-19156-9530",
+      "hash": "sha256:b42229fe2c647c6b90f18d3e20cc81ba9dce497e7b40ddb3b30f9d10b769f109"
+    },
+    {
+      "path": "hd-15-19157-9529",
+      "hash": "sha256:f9aac67ac16674daba135c44dd5307eb4d2b13de29baa430a2adbb5dfa9fcfda"
+    },
+    {
+      "path": "hd-15-19157-9530",
+      "hash": "sha256:15fbfc901da52fab332f50f767b623b7c15dbe0b8272d91566efe7983fcd6c39"
+    },
+    {
+      "path": "world-13-4789-2382",
+      "hash": "sha256:1a814468fa3adb33de58a4da206fb0af72cf70322b3c9a95e315fd7b1a58f23c"
+    },
+    {
+      "path": "terrarium-14-9578-4764",
+      "hash": "sha256:120c7e1adf2c53f2affb744917a3023127ccbbb6bad4e0ac5bcdb24bae415d6b"
+    },
+    {
+      "path": "terrarium-14-9578-4765",
+      "hash": "sha256:7bfa1b1a5164fa3e4e822bbf4a76a896cc17ec38ae161ddb926fa23fe39619f6"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Ice Palace. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The podium follows the long mapped edge. The oval drum lies northeast of the terrace centre, leaving room on the south side for the canopy. The grade removes a roof-height return across the plaza and supports the canopy posts."
+}

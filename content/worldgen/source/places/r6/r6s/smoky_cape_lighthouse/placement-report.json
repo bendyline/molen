@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.smoky_cape_lighthouse",
-  "inputHash": "sha256:15c5021f59755b8dc77d9c35e2b3de542538a0b180351686b82604ab49996366",
-  "placementHash": "sha256:68e75acf7803a2c550c01e5e534d71f85e9697758c488fcb0fdc1df66e35cc1d",
+  "inputHash": "sha256:f0a0377aaf4b0605ec5db96870a53f3316ce57e4cad655498bd9200d9a790f34",
+  "sourceHash": "sha256:2bdf21dc5036e4503b3e6278ff4c3ed00cd4a0107e181af3539b33af79ecbb09",
+  "runtimeHash": "sha256:7a0771dc09f47ae6f5881ad3671a7cb9b9277cdc62c05827a0e79bccc6c31ad4",
+  "placementHash": "sha256:209edf3786ebec72ba45b78884c1779df3de5b5b24634b443b737c9a2dc84449",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "smoky.cape.lighthouse",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "smoky.cape.lighthouse",
     "title": "Smoky Cape Lighthouse",
@@ -99,15 +107,313 @@
       "basis": "Mapped outlines of the tower with its annexe and of the two cottages, widened to the eaves of the model. No other mapped building stands inside."
     },
     "bounds": [
-      153.0863521,
+      153.0861292,
       -30.9229041,
-      153.0875124,
-      -30.9222292
+      153.0875233,
+      -30.9219923
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/node/97610242",
-    "note": "Origin on the tower's axis, taken from the mapped outline of tower and annexe. The model's front (+z) looks north-west (bearing 297 degrees) like the cottages; the tower with its annexe is turned 25 degrees further north, as mapped and as the photographs show. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin on the tower's axis, taken from the mapped outline of tower and annexe. The model's front (+z) looks north-west (bearing 297 degrees) like the cottages; the tower with its annexe is turned 25 degrees further north, as mapped and as the photographs show. The selection bounds include the stables downhill of the cottages. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "smoky.cape.lighthouse",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -116.99999,
+    "siteGrades": [
+      {
+        "name": "smoky-cape-lighthouse-ground",
+        "elevation": 118.5,
+        "gradeHash": "sha256:23006cadd461c57b5df45137a90a6dedc4594d3f358385ea0ca2a1b8aff61d07",
+        "basis": "The tower and its walled court stand on a level top of a granite knob. The tiles smooth the knob to a slope at 107 to 110 m; the fitted photographs put its top 11 m over the head keeper's terrace and 30 m over the eye of a visitor at the car park, where the tiles hold 87 m."
+      },
+      {
+        "name": "smoky-cape-lighthouse-ground-2",
+        "elevation": 107.2,
+        "gradeHash": "sha256:0d38b1620039f8e34f0160ed2eb69cf726b470325b5fdc7829a1288eda032ab2",
+        "basis": "Level terrace cut into the slope for the head keeper's cottage, as the section on the site plan shows; the tiles run from 111 to 114 m across it."
+      },
+      {
+        "name": "smoky-cape-lighthouse-ground-3",
+        "elevation": 104.2,
+        "gradeHash": "sha256:71e2d10418bfcdaae6989030fd5f0ed4a279aa8da2c0df428675603332ce2d12",
+        "basis": "Level terrace of the assistant keepers' cottage, 3 m below the other behind a retaining wall on the plan and in the photographs; the tiles run from 107.6 to 112 m across it."
+      },
+      {
+        "name": "smoky-cape-lighthouse-ground-4",
+        "elevation": 97,
+        "gradeHash": "sha256:23b2b6ba080f7960e60a40231a53b2c23a25a4441dedafbe9fe9a46e7129584d",
+        "basis": "The stables stand level in the photographs, well below the cottages; the tiles hold 97 to 103 m around them, and this is the lowest level that leaves no pit on their downhill side."
+      }
+    ],
+    "footprintWays": [
+      "way/689762451",
+      "way/689762450"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/1467929448/history/1",
+      "way/689762451/history/1",
+      "way/689762450/history/1"
+    ],
+    "publishedOutlineIds": [
+      8120492786843590
+    ],
+    "siteWidthMeters": 487,
+    "graded": {
+      "supports": {
+        "tower": {
+          "modelHeight": -2.6,
+          "count": 165,
+          "planet": [
+            -2.600007653236389,
+            -2.591673173451909
+          ],
+          "regional": [
+            -2.600007653236389,
+            -2.5932997412808163
+          ]
+        },
+        "headKeeper": {
+          "modelHeight": -13.9,
+          "count": 123,
+          "planet": [
+            -2.6255005933717257,
+            -2.33577039235729
+          ],
+          "regional": [
+            -2.6232645951804443,
+            -2.332861708895962
+          ]
+        },
+        "assistants": {
+          "modelHeight": -16.9,
+          "count": 297,
+          "planet": [
+            -3.542418402966632,
+            -2.600036859512329
+          ],
+          "regional": [
+            -3.4644996540857846,
+            -2.600036859512329
+          ]
+        },
+        "stables": {
+          "modelHeight": -24.1,
+          "count": 72,
+          "planet": [
+            -2.6424654310876576,
+            -2.600016236305237
+          ],
+          "regional": [
+            -2.6236286009029754,
+            -2.599967947072173
+          ]
+        }
+      },
+      "base": 118.5,
+      "baseR": 118.5,
+      "structure": 118.5,
+      "modelMin": 94.4000015258789,
+      "modelMax": 137.60025024414062,
+      "planetGaps": [
+        -3.542418402966632,
+        1.8599859476089478,
+        8.079963445663452
+      ],
+      "regionalGaps": [
+        -3.4644996540857846,
+        1.8599859476089478,
+        8.079963445663452
+      ],
+      "baseVertices": 29631,
+      "footings": [
+        -2.6424654310876576,
+        -2.600016236305237,
+        -2.600016236305237
+      ],
+      "highestPoint": [
+        -85.81425476074219,
+        -53.530059814453125
+      ],
+      "mappedParts": 3,
+      "nearby": 1
+    }
+  },
+  "fixtureHash": "sha256:fb07350b5e40776af4cf86b47f5b8b61a5eb397219f5717cf5ac1b15e7365c46",
+  "sourceTiles": [
+    {
+      "path": "hd-15-30318-19345",
+      "hash": "sha256:fca25bc8c0b8ab55fd45b7658f7ba941fb61356b21c3f4d290d74182b20131ff"
+    },
+    {
+      "path": "hd-15-30318-19346",
+      "hash": "sha256:711d75f8284162966a0526fd3facb861ef6bcfee246bc3d327211cf9b7c3a14b"
+    },
+    {
+      "path": "world-13-7579-4836",
+      "hash": "sha256:dc70d411935baa555f6b28f004696b6741587c8a4a2b9120d8c88a5c4ab45ffb"
+    },
+    {
+      "path": "terrarium-14-15159-9672",
+      "hash": "sha256:99cadc3fb9847391278e527789f9c316e7d5caee6b23f5b7aee4a2398727aa7a"
+    },
+    {
+      "path": "terrarium-14-15159-9673",
+      "hash": "sha256:4b4905270471e2d65bbe952f6dcf4a2eb2826f5166b365b9eedb5abcc364f6b2"
+    },
+    {
+      "path": "smoky_cape_lighthouse-bbox.json",
+      "hash": "sha256:705997f107f3affd12be4952017af37b5cc10054085a80b4e012907b906b9a28"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d34eb1f005d49a4da7a40f71be3b019c2a67d8b86bcf0e6998bd544291663fc1",
+      "camera": {
+        "eye": [
+          0,
+          1168.5,
+          0
+        ],
+        "look": [
+          0,
+          118.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4650da19c167e679f12b2a6cd04956df067f692c998297d4f9efd6b2d17f6f70",
+      "camera": {
+        "eye": [
+          -192,
+          206.5,
+          110
+        ],
+        "look": [
+          -59,
+          111.5,
+          -22
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a5998057655bf8dc2bca851b5e8757d68ca99e0c13f36aaa2678bccb6c1c83e7",
+      "camera": {
+        "eye": [
+          74,
+          206.5,
+          -154
+        ],
+        "look": [
+          -59,
+          111.5,
+          -22
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:706fb305882f919bc8bd65bf8a82dd837518a9144eb3a522bbb71cb562cc4e6d",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:bee87b00be7462c33f38c920c983593b6e371c55effc72a6f2c75f944e19c705",
+          "camera": {
+            "eye": [
+              -192,
+              206.5,
+              110
+            ],
+            "look": [
+              -59,
+              111.5,
+              -22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:2ef44ea3ef26004f9bba12e1b02637ac0ffda3879c1f6e293f97af81d1f0c808",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:3ffddc7b48fabf59fb82f512b424bf809046445a0c5371528b81ff34018839e9",
+          "camera": {
+            "eye": [
+              -192,
+              206.5,
+              110
+            ],
+            "look": [
+              -59,
+              111.5,
+              -22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c7cba6f6273f7c2f5ac518e226357b7cddb414535281cd911e9e3abfa391f02e",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:3c90c6cebbe275c03eb06f8c5dbc50b71a136899248f07cc836bdf88a3af1edf",
+          "camera": {
+            "eye": [
+              -192,
+              206.5,
+              110
+            ],
+            "look": [
+              -59,
+              111.5,
+              -22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:48d3bee0dfa8b25fefb2fdc63e3160dc22c22cbce8f5e3b3bae3c490cad0c520",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:4650da19c167e679f12b2a6cd04956df067f692c998297d4f9efd6b2d17f6f70",
+          "camera": {
+            "eye": [
+              -192,
+              206.5,
+              110
+            ],
+            "look": [
+              -59,
+              111.5,
+              -22
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OSM ways 1467929448, 689762451 and 689762450 locate the tower and cottages. Tower, head keeper house, assistant cottages and stables all reach the four separate terraces in both terrain grids. The revised selection bounds admit the complete stables, restoring the 181 triangles lost at the old boundary."
 }

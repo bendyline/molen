@@ -16,13 +16,13 @@ const tile = rgb('8c443d');
 const darkTile = rgb('733332');
 const brightTile = rgb('a65849');
 const stair = rgb('b6a499');
-const roof = rgb('6e625e');
+// Sentinel shows two pale wings flanking a darker red auditorium.
+const roof = rgb('86544a');
+const wingRoof = rgb('dadcda');
 const glass = rgb('566e76');
 const frame = rgb('4a4142');
-const display = rgb('2d3f50');
 // Below the lowest ground at the northwest end of the forecourt.
 const bottom = -3.2;
-const center = (entry.doors[0] + entry.doors[1]) / 2;
 const lerp = (a, b, t) => a + (b - a) * t;
 const at = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 const align = (f) =>
@@ -68,7 +68,7 @@ function top(out, volume, polygon) {
           [1, 0],
           [0, 1],
         ],
-        roof,
+        volume.pale ? wingRoof : roof,
       );
   }
 }
@@ -133,40 +133,13 @@ function mainFront(out, n, tier) {
     [hi + 0.72, entry.doorTop + 0.33, align(hi) + 1.18],
     brightTile,
   );
-  const span = [center - 9.1, center + 9.1],
-    screen0 = 9.05,
-    screen1 = 11.85;
-  side(
-    out,
-    'screen',
-    [span[0], align(span[0]) + 0.21],
-    [span[1], align(span[1]) + 0.21],
-    screen0,
-    screen0,
-    screen1,
-    screen1,
-    n,
-    display,
-  );
   if (tier > 0) {
     for (let i = 1; i < 13; i++) {
       const x = lerp(lo, hi, i / 13),
         zz = behind(x);
       box(out, 'screen', [x - 0.075, z, zz], [x + 0.075, entry.doorTop, zz + 0.144], frame);
     }
-    const left = [a, [span[0] - 1, align(span[0] - 1)]];
-    const right = [[span[1] + 1, align(span[1] + 1)], b];
-    strata(out, ...left, n, 7.11, entry.wallTop, tier);
-    strata(out, ...right, n, 7.11, entry.wallTop, tier);
-    stripe(
-      out,
-      [span[0] - 1.4, align(span[0] - 1.4)],
-      [span[1] + 1.4, align(span[1] + 1.4)],
-      n,
-      12.05,
-      brightTile,
-      0.24,
-    );
+    strata(out, a, b, n, entry.doorTop+.45, entry.wallTop, tier);
   }
 }
 function shell(out, volume, tier, isBase = false) {
@@ -262,9 +235,29 @@ function approach(out, tier) {
     }
   }
 }
+// Five roof bays in a fan, from the published span range. The shallow arcs and
+// visible seams are estimates. They stay on the clear strip ahead of the stage.
+function roofJoints(out, tier) {
+  if (!tier) return;
+  const hall=wings[2];
+  const steps=[0,6,12,24][tier];
+  const point=(s,t)=>{
+    const x=-24+(t-.5)*lerp(62.5,68.2,s);
+    const z=4+12*s+2.5*(1-(2*t-1)*(2*t-1));
+    return [x,hall.y1+hall.slopeX*x+hall.slopeZ*z+.065,z];
+  };
+  for(let k=1;k<5;k++){
+    const s=k/5;
+    for(let i=0;i<steps;i++){
+      const a=i/steps,b=(i+1)/steps;
+      quad(out,'fold',[point(s,a),point(s+.026,a),point(s+.026,b),point(s,b)],[0,1,0],brightTile);
+    }
+  }
+}
 function build(out, tier) {
   shell(out, { shape: podium, y0: bottom, y1: entry.wallTop, slopeX: 0, slopeZ: 0 }, tier, true);
   for (const wing of wings) shell(out, wing, tier);
+  roofJoints(out,tier);
   approach(out, tier);
 }
 export const buildSkyline = (out) => build(out, 0);

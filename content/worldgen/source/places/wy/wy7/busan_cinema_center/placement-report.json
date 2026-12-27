@@ -1,0 +1,298 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.busan_cinema_center",
+  "inputHash": "sha256:42db4ff9130f8e6b8c165baf50d4ea2ab911030417e5b152c2dcdf3c399a6262",
+  "sourceHash": "sha256:ecd40c28c288bedd980a454c9ebe7bcf94fe5c9583a16a5a0a6d347bb44559c2",
+  "runtimeHash": "sha256:46fbe3c3e29cdd734c6ecfcb77e98c6be374beb8ec4718115ba74fc58e19e8a4",
+  "placementHash": "sha256:7386a2a43ac75cbcfe216c685929ade76e5ed00fa2ada2f8a474deb1b39e64e1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "busan.cinema.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "busan.cinema.center",
+    "title": "Busan Cinema Center",
+    "asset": "molen.worldgen.structure.busan_cinema_center",
+    "anchor": [
+      129.1272,
+      35.1712
+    ],
+    "heading": 0.584,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/569696783",
+    "note": "Round the common court near the center of the two roof outlines to four decimals. Rotate the roofs onto the long edge of the Big Roof, with Cinema Mountain to the northwest and BIFF Hill southeast. The Double Cone lies about 49 m west and 11 m down the roof axis in this frame. Use the level 4.35 m entrance grade, estimated between the center readings from Qualla and Terrarium.",
+    "elevation": 4.35,
+    "minLevel": 14,
+    "mapIdentity": {
+      "osmFeature": "way/569696783",
+      "featureIds": [
+        "way/569696783",
+        "way/569696778",
+        "way/569696779",
+        "way/569696780",
+        "way/569696781",
+        "way/569696782",
+        "way/569702853",
+        "way/569702854",
+        "relation/8112573"
+      ],
+      "names": [
+        "Busan Cinema Center",
+        "빅루프"
+      ],
+      "maxDistance": 105
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -81,
+          -88
+        ],
+        [
+          58,
+          -88
+        ],
+        [
+          58,
+          95
+        ],
+        [
+          -81,
+          95
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Round the common court near the center of the two roof outlines to four decimals. Rotate the roofs onto the long edge of the Big Roof, with Cinema Mountain to the northwest and BIFF Hill southeast. The Double Cone lies about 49 m west and 11 m down the roof axis in this frame."
+    },
+    "bounds": [
+      129.12586653,
+      35.17007439,
+      129.12853347,
+      35.17232561
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b289b2fbd6a603013d5905667b180292f963a68f94b573e2498d9a510beb9825",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:ce5e7fbf32239b88317c57789c57bbf8c6dbecb0f8a0e3b16933d314514696e1",
+          "camera": {
+            "eye": [
+              0,
+              3504.35,
+              0
+            ],
+            "look": [
+              0,
+              17.95,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:0dd85a0a2362ecf9efcd03b5171529751eacb9f1593d5b36db7d9a5e409d1d1f",
+          "camera": {
+            "eye": [
+              312.72905674177207,
+              167.346,
+              209.01303166406043
+            ],
+            "look": [
+              0,
+              17.95,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b5511f923b11502c7b9672234eb6ca06580e7d51965e02c127adbf7d55823497",
+          "camera": {
+            "eye": [
+              -312.72905674177207,
+              167.346,
+              -209.01303166406043
+            ],
+            "look": [
+              0,
+              17.95,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:6247253c5241e14e0adcb39432543dd69e0f3e097f5874fbfc35ad2b2ece9709",
+          "camera": {
+            "eye": [
+              198.63862373162448,
+              94.35,
+              55.71083522983763
+            ],
+            "look": [
+              -2.445065389796861,
+              16.35,
+              -12.76799339127404
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:48e147ae48503b6910a884e4ae70b5ebeb8c12017fa7ddcbb75b683afe755e1e",
+          "camera": {
+            "eye": [
+              -44.43245832790699,
+              9.35,
+              83.3052018000005
+            ],
+            "look": [
+              -34.813910210625124,
+              18.35,
+              36.19380687143219
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:64bf17e95ebf6de26199d70f75d4e797c89cbfd6ff47e6b72677fee22c4c7a51",
+          "camera": {
+            "eye": [
+              -172.1673522042126,
+              147.35,
+              -86.39098815843357
+            ],
+            "look": [
+              -2.756826971418122,
+              17.35,
+              -4.171319341606631
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6b71aa395dcb0e17d2407be77362712b5a9bc26a4c50efac5622a82b330be1ab",
+          "camera": {
+            "eye": [
+              47.278840972271794,
+              18.35,
+              37.07709800292674
+            ],
+            "look": [
+              10.337359555268957,
+              15.35,
+              -18.818581174602127
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:47643aa23e98a4081d974560840bcd8ffd80639e094def6bde07bf3e974cf4b5",
+          "camera": {
+            "eye": [
+              83.10316004691559,
+              7.35,
+              94.90977183734418
+            ],
+            "look": [
+              67.42532519431175,
+              10.35,
+              62.11944560635832
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/569696783 v3",
+      "way/569696778 v4",
+      "way/569696779 v6",
+      "way/569696780 v4",
+      "way/569696781 v3",
+      "way/569696782 v1",
+      "way/569702853 v2",
+      "way/569702854 v2",
+      "relation/8112573 v4"
+    ],
+    "base": 4.35,
+    "baseR": 4.35,
+    "structure": 4.35,
+    "contacts": [
+      {
+        "maxGap": -0.06009018421173096,
+        "half": -1,
+        "probes": 62,
+        "below": 62,
+        "maxEmbed": 0.6600364970111059,
+        "minY": 3.6500000953674316
+      },
+      {
+        "maxGap": -0.6100267171859741,
+        "half": 1,
+        "probes": 6,
+        "below": 6,
+        "maxEmbed": 0.6670799910751839,
+        "minY": 3.6500000953674316
+      }
+    ],
+    "planetGaps": [
+      -0.6670799910751839,
+      0.03997313976287842,
+      0.09497344493865967
+    ],
+    "regionalGaps": [
+      -0.6672289771466922,
+      0.03997313976287842,
+      0.09497344493865967
+    ],
+    "grades": [
+      {
+        "name": "Busan Cinema Center entrance level",
+        "hash": "sha256:135e9cfaa14cfa027ec45272254ce9cd940b70ebf976fc4ce582dc83ac2d4446"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28137-12960",
+      "hash": "sha256:5a9e1da222121d00b7381dfddb1eb53bb9c5e3fc55d10e077735767e4952d5b3"
+    },
+    {
+      "path": "world-13-7034-3240",
+      "hash": "sha256:785d6c0a4e7be5b20591a0c42605da2a2d6ec7b1747bc12b0a7ccd95c83a3cae"
+    },
+    {
+      "path": "terrarium-14-14068-6480",
+      "hash": "sha256:528bfd272beb4ff37db05184087d4f5843527535d8edfa41d639e9c509dfe3b9"
+    }
+  ],
+  "notes": "Round the common court near the center of the two roof outlines to four decimals. Rotate the roofs onto the long edge of the Big Roof, with Cinema Mountain to the northwest and BIFF Hill southeast. The Double Cone lies about 49 m west and 11 m down the roof axis in this frame. The two mapped roof envelopes now have the correct long axes and the cone is below the western roof. All 68 low samples reach both grids."
+}

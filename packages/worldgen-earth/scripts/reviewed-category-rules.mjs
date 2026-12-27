@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { matchesEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
+import { reviewedFramesMatch } from './reviewed-frames.mjs';
 
 export const categoryRuleHash = (rules) =>
   `sha256:${createHash('sha256').update(JSON.stringify(rules)).digest('hex')}`;
@@ -106,10 +107,21 @@ export async function reviewedCategoryRules({
       run.errors?.length !== 0
     )
       return undefined;
-    for (const frame of run.frames) {
-      const image = await readImage(frame.path);
-      if (!image || categoryBytesHash(image) !== frame.hash) return undefined;
-    }
+    if (!Array.isArray(run.frames)) return undefined;
+    const inspectedFrames = run.frames.map((frame) => frame?.path);
+    const archived =
+      !!qa.categoryReview.reviewedOn &&
+      !!qa.categoryReview.notes?.trim() &&
+      inspectedFrames.every((path) => /^shots\/site-integration\/[\w.-]+\.png$/.test(path));
+    if (
+      !(await reviewedFramesMatch(
+        { status: qa.categoryReview.status, inspectedFrames },
+        run.frames,
+        readImage,
+        archived,
+      ))
+    )
+      return undefined;
   }
   return {
     rules: active.map((r) => r.id),
@@ -117,7 +129,4 @@ export async function reviewedCategoryRules({
     example: example.feature.id,
     orientationLimit: report.orientationLimit,
   };
-}
-function categoryBytesHash(bytes) {
-  return `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 }

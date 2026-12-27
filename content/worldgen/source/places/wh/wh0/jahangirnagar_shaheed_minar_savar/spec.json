@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 90.26831,
-    "latitude": 23.87981
+    "longitude": 90.26829388842462,
+    "latitude": 23.879816378038562
   },
   "visualBrief": "Three tall ceramic-brick piers arranged in a triangle above a circular platform with eight flights of broad shallow steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z is a provisional radial approach through the circular terrace.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the western edge of the triangle, opposite the eastern apex.",
+    "origin": "Local grade at the placement anchor."
   },
   "sourceFacts": {
     "publishedPierHeightMeters": 21.6408,
@@ -25,25 +25,26 @@
     "architect": "Rabiul Husain",
     "inaugurationYear": 2008
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry fitted to OpenStreetMap outlines and the open photographs recorded in reference-rights/sources.json.",
   "referencePages": [
     "https://www.thedailystar.net/news-detail-23221",
     "https://bdnews24.com/bangladesh/ju-plays-host-to-country-s-tallest-shaheed-minar",
+    "https://www.openstreetmap.org/way/686183756/history/2",
     "https://commons.wikimedia.org/wiki/File:Shaheed_Minar_of_Jahangirnagar_University.jpg",
-    "https://mapcarta.com/W686183756",
-    "https://whc.unesco.org/en/statesparties/bd/"
+    "https://commons.wikimedia.org/wiki/File:Shaheed_Minar_of_JU.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shaheed_Minar,JU.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      90.26831,
-      23.87981
+      90.26829388842462,
+      23.879816378038562
     ],
-    "heading": 0,
+    "heading": -1.5707963267948966,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W686183756",
+    "source": "https://www.openstreetmap.org/way/686183756",
     "sourceDocument": "site-reference.json",
-    "note": "OSM named perimeter W686183756 and node N2521558619 agree on the campus memorial. Draft heading is nominal and needs the Arts Building approach and actual steps verified."
+    "note": "The centre of the three mapped corners on OpenStreetMap way 686183756 fixes the memorial. The eastern point sets the apex of the triangle and its longer western edge faces the approach. The steps are concentric about the three pillars."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -74,11 +75,11 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Pier section, arch shoulders and each stair riser are photo-supported approximations. The 71-foot figure sets the pier height and the separate plinth rise is a model estimate. The surrounding campus ground and native orientation need review."
+    "Three 71 ft ceramic brick piers form a triangle on a 52 ft diameter base. Eight concentric steps rise about 1.12 m in total. The three lower arches and curving inner shoulders follow the open photographs. The exact brick profile, opening radii and orientation relative to campus paths remain estimates."
   ],
   "qaCameras": [
     {
-      "name": "approach and three stems",
+      "name": "approach-and-three-stems",
       "position": [
         25,
         17,
@@ -92,7 +93,7 @@
       "fov": 45
     },
     {
-      "name": "court and ring steps",
+      "name": "court-and-ring-steps",
       "position": [
         -24,
         17,
@@ -106,7 +107,7 @@
       "fov": 47
     },
     {
-      "name": "pier junction",
+      "name": "pier-junction",
       "position": [
         13,
         11,
@@ -153,10 +154,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1386,
-    "vertices": 2208,
+    "triangles": 1788,
+    "vertices": 3000,
     "materials": 2,
-    "bytes": 98080,
-    "sha256": "sha256:37b83b8102f382cbd7e9d587a13d5eb0809886483f5e7f448ed52f40dca7b464"
+    "bytes": 131420,
+    "sha256": "sha256:a02a923ff15cfe9d68c476b62818b4ee82ad6635c0688f52b8ff3558d8345eb8"
   }
 }

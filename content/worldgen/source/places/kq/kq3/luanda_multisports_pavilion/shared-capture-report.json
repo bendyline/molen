@@ -1,13 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.luanda_multisports_pavilion",
-  "inputHash": "sha256:4e07313e88b0fe8cbc0840716036de6aab0343a14cb46c30513d7dddeedd8133",
-  "sourceHash": "sha256:cce52c9ecf82a6cfffeb17e7dfa1be9054c00da395be61292c2052bdbfb4e77c",
-  "runtimeHash": "sha256:20f61ed348e7e06429afef1e98c3734ad2c81f8f396381916873c0cc99543f5a",
+  "inputHash": "sha256:fb5d97aa7bd345b795f0027a220059db5c6b6c31f3d6f87734e1fde52f7ea382",
+  "sourceHash": "sha256:ccfc8e2aa2a4b1ca18aa2cb10e28ad7ec0ff1927b35b805d2ddc72de55fc1643",
+  "runtimeHash": "sha256:24a89f4e92bf8ac1640dc27158830955115ac52cce4daf92afbcecf2aed67c53",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "placementHash": "sha256:6f7fcdf73fd510e8ee8c621a5a92517d159ef2623a46003f7a60b109ea03654e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
@@ -34,48 +35,68 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6d822a42867086f8d4f7b3464255d08555e08993b9850d9e03731f9a45a4add0",
+      "hash": "sha256:6ffd75a880eb3df5a5ecc325bfedd0616e9e7f7e45c0383b2d390631b53861c9",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -87,53 +108,73 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:d99a040aa7a56f687aa7685935ced7fd2fec2a4bc1a8feb53a493d7696c8972a",
+      "hash": "sha256:01480703826dd99bc8611656dc2f75e93a68260fd4c6b2331c3d432d588de5fb",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -145,53 +186,73 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:a65a78be70598cad6b6346bb183e734cf04c57af4eda0aa8ab696ac831daced0",
+      "hash": "sha256:7e980d61b61630cf0390b637fe4ac958b0013c1d17d1113464588e1a9c05e1da",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -203,53 +264,73 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:2c70e92e57e4e16adae084a41f2573afcabfc5350c573f33cf436b5114670e92",
+      "hash": "sha256:6de673ce63002621e85f3737a17813e9541be7bdc180067c3f8b58b1c9161b0a",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -261,12 +342,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/canvas-envelope.png",
-      "hash": "sha256:2b15a595a132ca24d9d60b7b4643462f9a8d8608d58965f7cb0ff8cef6082869",
+      "hash": "sha256:1859610d50cd7188d2c381e41012b662146377fecd1b34f9431cf9773ab66081",
       "camera": {
         "name": "canvas-envelope",
         "position": [
@@ -283,41 +364,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -329,12 +430,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/roof-and-glazed-base.png",
-      "hash": "sha256:f05ea77cbae53ed91328e7c7fc1c0a9e37bfeae64fbd39c937f62b2c56623d6b",
+      "hash": "sha256:76af702c4f7fc38a954e0aa1d18ca0b4c84ef0c45f3392eec25ddf0773777016",
       "camera": {
         "name": "roof-and-glazed-base",
         "position": [
@@ -351,41 +452,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -397,12 +518,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/fabric-facets.png",
-      "hash": "sha256:87783d672887ad436f184b9d52ba1a69913aca0530b7e05f29ad1f9222756e3c",
+      "hash": "sha256:f07e521fe2b6d576852d42b427f5e4ee5f86703f8cccc4c7c791c5bb0637450f",
       "camera": {
         "name": "fabric-facets",
         "position": [
@@ -419,41 +540,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -465,12 +606,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
       }
     },
     {
       "path": "shots/shared/perimeter-entry.png",
-      "hash": "sha256:0740c878aa24efe88ba6968dab3e9481bb6d91a70e32b4293f312ad9d16739bb",
+      "hash": "sha256:891062ae23b62b88cc630316e8ae5efd62f4fcaf0408abdb114aa1e0acc376c7",
       "camera": {
         "name": "perimeter-entry",
         "position": [
@@ -487,41 +628,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
         "position": [
+          -121.98830340825953,
           0,
-          0,
-          0
+          -129.45232036930975
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 19559,
+        "triangles": 19886,
         "bounds": {
           "min": [
-            -56.334999084472656,
-            -1.5,
-            -69.43499755859375
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
           ],
           "max": [
-            56.1349983215332,
-            24.190000534057617,
-            74.43499755859375
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4188d42f-1719-46b9-b1b9-5566f34c1631",
-          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "163ff9c1-c973-4cd2-9baa-c8bd366ec2ff",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "6a7731d1-fec5-4ccb-ab4b-b7e3ae9f1e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fbf6412b-7b28-4401-9415-7b54f6b5fc94",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "98b428c0-751c-475d-838b-4ad19fb6acce"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
         },
         "loads": [
           "molen.worldgen.structure.luanda_multisports_pavilion"
         ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -533,7 +694,85 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 19561
+        "renderedTriangles": 19888
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:777d4f2585e2636defb183f998f8c433398134cae7ebe7d97159911f1d7c529e",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.luanda_multisports_pavilion",
+        "mode": "geographic-flat-terrain",
+        "placementId": "luanda.multisports.pavilion",
+        "position": [
+          -121.98830340825953,
+          0,
+          -129.45232036930975
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 19886,
+        "bounds": {
+          "min": [
+            -56.27586291753687,
+            85.77899932861328,
+            -67.96915844304021
+          ],
+          "max": [
+            56.63036419427954,
+            113.76899719238281,
+            69.60714313166682
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -56.275862883996375,
+            85.779,
+            -67.96915738420391
+          ],
+          "max": [
+            56.63036975007697,
+            113.76899977111816,
+            69.6071394404258
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f",
+          "worldgen:matgraph:molen.worldgen.material.fabric_canvas": "9c7d5cd7-db36-4c7f-b1d0-eed840156cbb",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "594df68e-2ef7-49d3-834d-f93489bfe189"
+        },
+        "loads": [
+          "molen.worldgen.structure.luanda_multisports_pavilion"
+        ],
+        "selectionBounds": [
+          13.282293243073477,
+          -8.979693054719416,
+          13.28462145824225,
+          -8.97739336750949
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "luanda.multisports.pavilion"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 19888
       }
     }
   ],

@@ -22,17 +22,17 @@ export const surfaces = {
 export const plinthBottom = -1.25;
 
 const tau = 2 * Math.PI;
-const granite = [0.46, 0.41, 0.36];
-const lightStone = [0.55, 0.49, 0.41];
-const clearGlass = [0.24, 0.33, 0.35];
-const darkGlass = [0.13, 0.19, 0.21];
-const railBronze = [0.48, 0.26, 0.13];
+const granite = [0.25, 0.17, 0.12];
+const lightStone = [0.4, 0.32, 0.26];
+const clearGlass = [0.07, 0.09, 0.11];
+const darkGlass = [0.05, 0.09, 0.11];
+const railBronze = [0.45, 0.21, 0.1];
 const screenTints = [
-  [0.56, 0.31, 0.14],
-  [0.59, 0.34, 0.16],
-  [0.53, 0.3, 0.13],
-  [0.62, 0.36, 0.17],
-  [0.58, 0.32, 0.15],
+ [0.51, 0.27, 0.13],
+ [0.59, 0.32, 0.16],
+ [0.46, 0.23, 0.1],
+ [0.54, 0.29, 0.14],
+ [0.42, 0.21, 0.09],
 ];
 
 function outline(width, depth, radius, steps) {
@@ -82,19 +82,25 @@ function core(out, detailed, cornerSteps) {
     lintel(out, 'granite', x, -0.1, 3.35, 18.35, 0.2, 4.7, 0.28, granite);
   }
   lintel(out, 'underside', 0, 0, 37, 26.1, 4.6, 5.0, 1.5, [0.26, 0.22, 0.18]);
-  roundedSlab(out, 'granite', 39.5, 28.8, 3.2, 5.0, 6.45, granite, cornerSteps);
+  roundedSlab(out, 'bronze', 39.5, 28.8, 3.2, 5.0, 6.45, railBronze, cornerSteps);
   lintel(out, 'granite', 0, -0.7, 30.8, 21.8, 6.45, 10.5, 0.6, lightStone);
   lintel(out, 'glass', 0, 0, 32, 21.5, 10.5, 17.1, 1.05, darkGlass);
   roundedSlab(out, 'granite', 36, 25.6, 2.9, 16.95, 17.65, granite, cornerSteps);
   lintel(out, 'granite', 0, -0.65, 31.7, 22.1, 17.65, 20.55, 0.85, lightStone);
   roundedSlab(out, 'underside', 41.0, 29.5, 4.1, 20.48, 20.9, railBronze, cornerSteps);
-  roundedSlab(out, 'granite', 40.3, 28.9, 3.9, 20.9, 21.45, granite, cornerSteps);
+  roundedSlab(out, 'bronze', 40.3, 28.9, 3.9, 20.9, 21.45, railBronze, cornerSteps);
   roundedSlab(out, 'roof', 38.3, 27.2, 3.3, 21.45, 21.58, [0.49, 0.49, 0.46], cornerSteps);
   // Generic rule: the rooftop terrace pavilion is centred on the roof.
   lintel(out, 'granite', 0, -0.65, 25.0, 17.4, 21.58, 22.25, 1.2, lightStone);
   lintel(out, 'roof', 0, -0.65, 24.2, 16.6, 22.25, 22.4, 1.1, [0.44, 0.43, 0.39]);
   if (!detailed) return;
 
+  // Five stepped bronze fascias behind the moving sleeves, each carried
+  // by the stone gallery. Leave the glazing above the balcony clear.
+  for(let i=0;i<5;i++){
+    const lo=6.46+.8*i;
+    roundedSlab(out, 'bronze', 35.8-.32*i, 24.9-.28*i, 2.5,lo,lo+.67,railBronze,cornerSteps);
+  }
   for (let i = -5; i <= 5; i++) {
     const x = i * 1.65;
     box(out, 'underside', [x - 0.045, 0.2, 6.052], [x + 0.045, 4.58, 6.15], railBronze);
@@ -134,8 +140,8 @@ function track(plan) {
 
 const curtainTracks = [
   { width: 40.6, depth: 29.15, radius: 4.05, top: 20.56, offset: 0.055 },
-  { width: 39.35, depth: 27.9, radius: 3.8, top: 20.39, offset: 0.233 },
-  { width: 38.1, depth: 26.65, radius: 3.6, top: 20.22, offset: 0.379 },
+  { width: 39.35, depth: 27.9, radius: 3.8, top: 20.56, offset: 0.13 },
+  { width: 38.1, depth: 26.65, radius: 3.6, top: 20.56, offset: 0.205 },
 ];
 
 function hem(u, phase, variation) {

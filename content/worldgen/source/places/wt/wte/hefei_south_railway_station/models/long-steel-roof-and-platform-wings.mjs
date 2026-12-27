@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Long steel terminal roof and covered platform wings at Hefeinan. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -42,7 +43,7 @@ function cover(x, z) {
   return 33.8 + 3.2 * Math.pow(Math.abs(zNorm), 2) + rise + center;
 }
 function mainRoof(out, tier) {
-  const nx = [10, 27, 60][tier],
+  const nx = [9, 21, 51][tier],
     nz = [5, 11, 22][tier];
   const p = (x, z, dy = 0) => [x, cover(x, z) + dy, z];
   for (let i = 0; i < nx; i++) {
@@ -101,6 +102,23 @@ function station(out, tier) {
   box(out, 'wall', [-170.4, 6.35, -71.4], [170.4, 27.08, 71.4], pale);
   for (const sign of [-1, 1]) {
     const z = sign * 71.45;
+    const edge = sign * 170.4;
+    for (let j = 0; j < 8; j++) {
+      const a = mix(-71.4, 71.4, j / 8),
+        b = mix(-71.4, 71.4, (j + 1) / 8);
+      face(
+        out,
+        'glass',
+        [
+          [edge, 27.04, a],
+          [edge, 27.04, b],
+          [edge, cover(edge, b), b],
+          [edge, cover(edge, a), a],
+        ],
+        [sign, 0, 0],
+        tint(glass, 0.69),
+      );
+    }
     const count = [8, 22, 44][tier],
       rows = [2, 4, 7][tier];
     const p = (x, y, d = 0) => [x, y, z + sign * d];
@@ -133,6 +151,18 @@ function station(out, tier) {
         );
       }
     }
+    // The glass clerestory closes the gap between the concourse and the wave roof.
+    for (let i = 0; i < count; i++) {
+      const a = mix(-170.4, 170.4, i / count),
+        b = mix(-170.4, 170.4, (i + 1) / count);
+      face(
+        out,
+        'glass',
+        [p(a, 27.04), p(b, 27.04), p(b, cover(b, z)), p(a, cover(a, z))],
+        [0, 0, sign],
+        tint(glass, 0.71),
+      );
+    }
     for (const y of [6.5, 13, 20, 27]) {
       face(
         out,
@@ -142,7 +172,7 @@ function station(out, tier) {
         silver,
       );
     }
-    const posts = [5, 11, 17][tier];
+    const posts = [5, 9, 13][tier];
     for (let i = 0; i < posts; i++) {
       const x = mix(-170, 170, (i + 0.5) / posts),
         depth = z + sign * 13.46;
@@ -180,13 +210,13 @@ function station(out, tier) {
 }
 function platformWings(out, tier) {
   const bays = [6, 11, 11][tier],
-    length = [1, 2, 16][tier];
+    length = [1, 2, 12][tier];
   for (const s of [-1, 1]) {
-    const lo = Math.min(179 * s, 405 * s),
-      hi = Math.max(179 * s, 405 * s);
+    const lo = Math.min(179 * s, 430 * s),
+      hi = Math.max(179 * s, 430 * s);
     for (let i = 0; i < bays; i++) {
       const z = [-78.3, 0, 0][tier] + i * [31.32, 16.0, 16.0][tier];
-      const center = tier === 0 ? z : z - 80;
+      const center = (tier === 0 ? z : z - 80) * 0.832 - 4.5;
       const g0 = center - 4.8,
         g1 = center + 4.8;
       box(out, 'base', [lo, 0, g0], [hi, 0.69, g1], paving);
@@ -231,11 +261,31 @@ function platformWings(out, tier) {
     }
   }
 }
-function build(out, tier) {
+// OSM way 328506500 measures about 206 m across the front and 390 m along the hall.
+function build(target, tier) {
+  const sx = 0.526,
+    sz = 1.895;
+  function scaled(points, normal) {
+    const n = [normal[0] / sx, normal[1], normal[2] / sz],
+      factor = Math.hypot(...n);
+    return [points.map(([x, y, z]) => [x * sx, y, z * sz]), n.map((t) => t / factor)];
+  }
+  const out = {
+    addConvexPolygon(key, ref, points, normal, ...attrs) {
+      target.addConvexPolygon(key, ref, ...scaled(points, normal), ...attrs);
+    },
+    addTriangle(key, ref, points, normal, ...attrs) {
+      target.addTriangle(key, ref, ...scaled(points, normal), ...attrs);
+    },
+    addQuad(key, ref, points, normal, ...attrs) {
+      target.addQuad(key, ref, ...scaled(points, normal), ...attrs);
+    },
+  };
+
   platformWings(out, tier);
   station(out, tier);
   mainRoof(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { maxTriangles: 16000 });

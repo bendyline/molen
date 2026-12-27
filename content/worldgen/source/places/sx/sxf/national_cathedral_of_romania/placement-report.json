@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_cathedral_of_romania",
-  "inputHash": "sha256:b065dbc429b5735e663f2a1d8ee0cecbc82834470a0dd4915e76bfd1f334fafa",
+  "inputHash": "sha256:190ec8400a8abad4b658522fc2f15ea14bb9c29a4c03c82607bb1ebe9cf00afd",
+  "sourceHash": "sha256:13fc477f58b06d199ab096223699e0661120c492cb9358e8f0fde4ffdcb4d0fc",
+  "runtimeHash": "sha256:089d85df78d189683dfcf000c14c887b0ff1b082a3c7369803ae7123f8b012b6",
   "placementHash": "sha256:e4a8fc88def77627b005d2ff3c252625680dd5552e67979241e8d646f90c3b89",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.cathedral.of.romania",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.cathedral.of.romania",
     "title": "National Cathedral of Romania",
@@ -389,5 +397,181 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The anchor is under the middle of the central dome, +X runs along the axis to the altar apse (5 degrees south of east). Y = 0 is the paving of the plaza at 85.8 m above the sea; the terrace is 4.05 m and the church floor 6.05 m higher. The outline takes in the terrace, the plaza, the four porticos and five small machine-mapped buildings on them and before the gate towers that are not there in photographs of October and November 2025. The chapel and the houses to the south-west stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a66e724386aac42cc2194fa8788a5e581d92c32dbac61188ddf0c4984e3360f0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:3908ec1638bc0ded3a3992a27df0dc8f4346f10c33cfdcfc5fc6883a3bb8e36d",
+          "camera": {
+            "eye": [
+              344.36457884433406,
+              575.7468,
+              1076.933027598469
+            ],
+            "look": [
+              0,
+              126.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:4b1587ede883e7f611b45dcc7a254e2853a114714ce6222fa459ee2433cae039",
+          "camera": {
+            "eye": [
+              0,
+              885.8,
+              0
+            ],
+            "look": [
+              0,
+              126.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:84a03641b0da76b87297ac9eb05574bed3fe6d514b98acd93b49aaae709fea7b",
+          "camera": {
+            "eye": [
+              344.36457884433406,
+              575.7468,
+              1076.933027598469
+            ],
+            "look": [
+              0,
+              126.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a5e40704ce49dadae765c15064c4dd45e99b7beed7e30f3595e8681478d15f2b",
+          "camera": {
+            "eye": [
+              -344.36457884433406,
+              575.7468,
+              -1076.933027598469
+            ],
+            "look": [
+              0,
+              126.68,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:cdd288e38756b6259ceba0b45937f3b7007f7fe59c5d4713d50b4ea56edaca31",
+    "base": 85.8,
+    "baseR": 85.8,
+    "structure": 85.8,
+    "contacts": [
+      {
+        "maxGap": -0.000003933906555175781,
+        "half": -1,
+        "probes": 363,
+        "below": 363,
+        "maxEmbed": 2.950008511543274,
+        "minY": 82.8499984741211
+      },
+      {
+        "maxGap": -2.950008511543274,
+        "half": 1,
+        "probes": 13,
+        "below": 13,
+        "maxEmbed": 2.950008511543274,
+        "minY": 82.8499984741211
+      }
+    ],
+    "planetGaps": [
+      -2.950008511543274,
+      -0.6000100374221802,
+      -0.000003933906555175781
+    ],
+    "regionalGaps": [
+      -2.950008511543274,
+      -0.6000100374221802,
+      -0.000003933906555175781
+    ],
+    "grades": [
+      {
+        "name": "national-cathedral-of-romania",
+        "hash": "sha256:f269580607c66f47222aae87750500de7b029cf3648daa266e394b35f94d07b5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-18757-11860",
+      "hash": "sha256:24116c33a36b2ed42ca2af676e4683670128543312746bfbd67fa80a0af1b20e"
+    },
+    {
+      "path": "hd-15-18757-11861",
+      "hash": "sha256:c72aecc13331d0603206c5b8f986fab8eed0959a5b965db6cbade91f87e4943a"
+    },
+    {
+      "path": "hd-15-18758-11860",
+      "hash": "sha256:976267f87830337df3115d8c088f9ca0660a6b17a20cd084a0daf67416f487ef"
+    },
+    {
+      "path": "hd-15-18758-11861",
+      "hash": "sha256:292a37b1b46c5703fbcb7ab0d903bc6c17c4c20ae55cef782fab90da23ae8f62"
+    },
+    {
+      "path": "world-13-4689-2965",
+      "hash": "sha256:97ccf813a7822848333de5af86a39ef3b8d0db02e01cada5b58d40e639d1f16b"
+    },
+    {
+      "path": "terrarium-14-9378-5930",
+      "hash": "sha256:65c24718dfeafd7c1b5e2b1ffdbad9e5a667e2eeab2a069aa3c9a26f8161e5c9"
+    },
+    {
+      "path": "terrarium-14-9379-5930",
+      "hash": "sha256:58b93f1b397613a66b53977eff3bf1040412b063957133026239aae83516767a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of National Cathedral of Romania. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The main dome anchors the mapped church and the east apse follows the long axis. The paired porticos bound a clear plaza. All 376 support probes reach the site grade. Houses across the street remain outside the mask."
 }

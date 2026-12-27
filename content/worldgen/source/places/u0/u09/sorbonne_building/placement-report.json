@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sorbonne_building",
   "inputHash": "sha256:eb7d4291dfe4aa23f97ad4cb1fd932ce355cf4b9068817c2247ced2e4fd90a19",
+  "sourceHash": "sha256:c57a8b0a5c99c84c3f6c48a8b5e070e4b713781ffe312bea1ec26c5b1f822e3f",
+  "runtimeHash": "sha256:856bbd6bf15ee266cf847110fd20f970be020a5f3a3a976ff874afb8cc862351",
   "placementHash": "sha256:4a1cc3cecbcd307827a823ce99ffbc743565b9a9ce9f8056953fe82f7e37d8c1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sorbonne.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sorbonne.building",
     "title": "Sorbonne",
@@ -186,5 +194,201 @@
     "source": "https://www.openstreetmap.org/relation/572440",
     "note": "The origin is near the middle of the block; +Z runs to the Rue des Écoles, +X to the Rue de la Sorbonne. Y = 0 is the court of honor. The block stands on a slope that climbs 11.5 m toward -Z, which the elevation data follows, so the ground is not graded and the walls run deep. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ff1c6ffb623b9fe2c41b1aec5633ca830c524fd345e4808432d2628d1599cb1b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:0214b4b8c9eafe859bbaaa1ab05c5104c3189df5a47c3c64aa2f7e132c3a1715",
+          "camera": {
+            "eye": [
+              -35.10073273370008,
+              295.2236,
+              -545.3898427342751
+            ],
+            "look": [
+              0,
+              78.16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:1a07252849123e13e84df59ba3fc36d5e8ffd4dc026e620dcce61c62c0da3958",
+          "camera": {
+            "eye": [
+              0,
+              858.4,
+              0
+            ],
+            "look": [
+              0,
+              78.16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:433264f7333c3a03e8d674f4cd3faaa7c05191c6ee5af25a09d4e6da790d5630",
+          "camera": {
+            "eye": [
+              -35.10073273370008,
+              295.2236,
+              -545.3898427342751
+            ],
+            "look": [
+              0,
+              78.16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d59a13e979b8b687568b6a1edd79ef59378374c8fcfa3d459bf9cbe2b707b8d2",
+          "camera": {
+            "eye": [
+              35.10073273370008,
+              295.2236,
+              545.3898427342751
+            ],
+            "look": [
+              0,
+              78.16,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:19c672f9a56b8c5e5a2d3b8e51cf4b12e8ad77340d0861425f6332dd19ce441c",
+    "supportBasis": "The main wall extrusions start at local −8 m. A second scan below −7.9 m isolates their feet. The high offsets near [38,121] in the broader scan belong to projecting facade details on the downslope wall.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:246218b040dba3fa27fdb16d8e78bc3f16a4e60331ccb5af1abe1712d0b6d25f",
+      "datumLimit": -7.9,
+      "contacts": [
+        {
+          "maxGap": -3.7232773715285106,
+          "half": -1,
+          "probes": 43,
+          "below": 43,
+          "maxEmbed": 9.13696239436522,
+          "minY": 50.4
+        },
+        {
+          "maxGap": -1.5662600026104059,
+          "half": 1,
+          "probes": 27,
+          "below": 27,
+          "maxEmbed": 9.40942492472741,
+          "minY": 50.4
+        }
+      ],
+      "reportHash": "sha256:894b4b85e303809f815c2049134ef351459c9b98dfc2027bc40895d34e2163c2"
+    },
+    "base": 58.4,
+    "baseR": 58.4,
+    "structure": 58.4,
+    "contacts": [
+      {
+        "maxGap": 2.1489039646682073,
+        "half": -1,
+        "probes": 414,
+        "below": 319,
+        "maxEmbed": 9.13696239436522,
+        "minY": 50.4
+      },
+      {
+        "maxGap": 4.916235797701702,
+        "half": 1,
+        "probes": 441,
+        "below": 139,
+        "maxEmbed": 9.40942492472741,
+        "minY": 50.4
+      }
+    ],
+    "planetGaps": [
+      -9.620499136378477,
+      0.8918126978259338,
+      6.100644685476389
+    ],
+    "regionalGaps": [
+      -9.500278329629602,
+      1.1179553381645277,
+      6.360934022506761
+    ],
+    "grades": [
+      {
+        "name": "Notre-Dame de Paris, parvis",
+        "hash": "sha256:239bddb1fb42d28fe208f801e58788150c7e88cdc3edcc4f1adb2311ed18bd96"
+      },
+      {
+        "name": "Panthéon, building and forecourt",
+        "hash": "sha256:d48a537b53185358daf4567a4abb5410116f7101f4556e4a1088bab2eb67fc01"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16597-11273",
+      "hash": "sha256:e165826aed411a44d0555efa5151116d9643d9aadd0f9151978f0bf56ac05f9b"
+    },
+    {
+      "path": "hd-15-16597-11274",
+      "hash": "sha256:82961480550a0494c6361e108c349efa179dd2e3a95305873b079d69dd211369"
+    },
+    {
+      "path": "world-13-4149-2818",
+      "hash": "sha256:1ba7ac4e21d82778c0946b99beb68f4d5595004c7c6f887a44abe8d573779a3d"
+    },
+    {
+      "path": "terrarium-14-8298-5636",
+      "hash": "sha256:8834e503720c6c792fb3faebba1526e64a72988a868d7a50fc92600f283dafb0"
+    },
+    {
+      "path": "terrarium-14-8298-5637",
+      "hash": "sha256:44342fe3400658d67f89b8eab451e2009bb32b667809797a0247171f26b98f3d"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Sorbonne. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The Rue des Écoles frontage occupies the lower end of the block and the chapel faces the court. The existing deep walls follow the real slope. All 70 foundation probes reach both grids without a new platform."
 }

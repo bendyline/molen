@@ -34,7 +34,6 @@ const boot = rgb('b23a3a');
 const letters = rgb('b5282a');
 const lamp = rgb('929d9f');
 export const roadY = (distance) => 41.8 - 4.8 * Math.pow(distance / 453, 2);
-export const southJoin = 462.25;
 // Project transverse, vertical and longitudinal measurements to native X along the crossing.
 const bridgePoint = (across, y, along) => [along, y, -across];
 
@@ -86,8 +85,8 @@ function pier(out, v, detail) {
 
 function base(out, detail) {
   const z = detail
-    ? [-453, -406, -359, -259, -125, 0, 125, 259, 359, 406, 453, southJoin]
-    : [-453, -359, 0, 359, 453, southJoin];
+    ? [-453, -406, -359, -259, -125, 0, 125, 259, 359, 406, 453]
+    : [-453, -359, 0, 359, 453];
   // steel over the main and the first side spans, concrete over the short outer spans
   const [steelPart, outer] = [z.filter((v) => Math.abs(v) <= 359), z.filter((v) => v >= 359)];
   const whole = (part, slot, color) =>

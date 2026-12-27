@@ -1,10 +1,24 @@
 {
+  "water": {
+    "fixtureHash": "sha256:8f352167a5d3d4330b4b15269edd607ae48850f06fe55e9ebed9270977ef9968",
+    "levels": [
+      49.57,
+      50.06829810321428
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_xiuyi_bridge",
-  "inputHash": "sha256:636cde813d61ced6af46a5291da2838441c7f89bfd0178fc5b8abc8be1a386e4",
-  "sourceHash": "sha256:4174cf56138ffab43b3da1e463c9f8bac09f121b6768ab4201e8df33a56af37f",
-  "runtimeHash": "sha256:3b2f49bf3ed33b98e4867bfc62505ec2c11d9d011daaa94d2b859134a0e81bd5",
-  "placementHash": "sha256:1742ff83c42de4d3461b4060e7126b5ced11584b65931c5fce0d5953e415cb93",
+  "inputHash": "sha256:440a0869e26e41c21980e08fe96604ff8f47e7d73ab76007ce511f489bda17a8",
+  "sourceHash": "sha256:999034206cec4562dc4b15e113b1bca92b72d7e584a1deed11a1eaee8957879a",
+  "runtimeHash": "sha256:3cf6af6c55635975bb98b29bd80e749e8fd2d30e88b90ca36eafcea25fd30d0e",
+  "placementHash": "sha256:6cebabc3089d57b191dbca8a874ba9491c556b3f3ceb1b7ca99baf6681379e8d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "summer.palace.xiuyi.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "summer.palace.xiuyi.bridge",
     "title": "Summer Palace · Xiuyi Bridge",
@@ -15,7 +29,7 @@
     ],
     "heading": -2.8197661046414426,
     "datum": "sea-level",
-    "elevation": 51.7,
+    "elevation": 50.3,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q4132",
@@ -42,7 +56,7 @@
         ]
       ],
       "preservePaving": true,
-      "minHeight": -0.55,
+      "minHeight": -1.15,
       "basis": "Lower coarse terrain only beneath the documented opening positions. Adjacent banks and paths stay part of the native scene."
     },
     "bounds": [
@@ -351,61 +365,283 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The deck follows the mapped crossing. The water level, individual steps, stone carving and painted timber proportions are interpreted at exterior scale. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. The height sets the deck ends on the drawn path (52.3 m) and the abutments below it."
+    "note": "The deck follows the mapped crossing. The water level, individual steps, stone carving and painted timber proportions are interpreted at exterior scale. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. The height sets the deck ends on the graded banks at 50.9 m, 1.3 m above the lake as it is drawn at 49.57 m."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "summer.palace.xiuyi.bridge",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "summer.palace.xiuyi.bridge",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -161.6,
-    "baseElevation": 51.7,
-    "groundAtAnchor": 53.08,
-    "siteGrades": [],
-    "planM2": 139,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:dfa1ff6cf7db7085b3af3913819778b9b679da6b867f1b8da2e8c131903e3c18",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:6bc88405171a6916f78c84401f90a8a2e843cf5be34dffd785b15643d9064d99",
+          "camera": {
+            "eye": [
+              0,
+              3550.3,
+              0
+            ],
+            "look": [
+              0,
+              58.14,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6211033ec7682c3b05395c85b39ca78df7c2f4f0cf5dec05d2c377b8e49c9165",
+          "camera": {
+            "eye": [
+              -142.89017118586665,
+              144.2624,
+              -163.0973994502479
+            ],
+            "look": [
+              0,
+              58.14,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d27ff67a783ecf230b14d845454487d40e7cef1d07fc6f14ff5b3a3a814de58e",
+          "camera": {
+            "eye": [
+              142.89017118586665,
+              144.2624,
+              163.0973994502479
+            ],
+            "look": [
+              0,
+              58.14,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 1,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.95,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.01,
-      "gapP95": 4.22,
-      "gapMax": 4.78,
-      "zeroMin": -1.82,
-      "zeroP50": -1.39,
-      "zeroMax": -1.33,
-      "floatingRimShare": 0.16
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 51.7,
-      "groundAtAnchor": 53,
-      "gapP50": -2.01,
-      "gapMax": 4.83,
-      "zeroMin": -1.54,
-      "zeroP50": -1.34,
-      "zeroMax": -1.3,
-      "floatingRimShare": 0.16
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:aa047ad9e02b583bf5d6f466a6c5ebb75e485446f3a35d126137c66c07a1756f",
+          "camera": {
+            "eye": [
+              -33.68450523529573,
+              69.81299999999999,
+              -39.06188842659396
+            ],
+            "look": [
+              0,
+              55.70936,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:c70936fce9501e459347e159af22912081c73815134ef1eb0e9c5818026c0630",
+          "camera": {
+            "eye": [
+              -12.64704572772083,
+              53.826499999999996,
+              -20.2269469580541
+            ],
+            "look": [
+              0,
+              54.65754,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:da360132b6e89cef14a3ba938142840538daeea4c14b9d4deeb3a31dbd77fbda",
+          "camera": {
+            "eye": [
+              32.067495311640855,
+              66.81299999999999,
+              29.29414795107967
+            ],
+            "look": [
+              0,
+              55.559099999999994,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:d183007e93cb3e8b9a859721a30cfbac5d6f8742c0867fc9989570bca7a06919",
+          "camera": {
+            "eye": [
+              -10.33490292021785,
+              106.0348485,
+              28.01841457917554
+            ],
+            "look": [
+              0,
+              53.154939999999996,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:326a01303c5c8eb16d2a818b422fc66631929e0a30c5cf81e328c39c110508b6",
+          "camera": {
+            "eye": [
+              17.39168597514841,
+              53.099999999999994,
+              -11.069293515930726
+            ],
+            "look": [
+              13.281229692133426,
+              50.839999999999996,
+              -4.428198038118152
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The steep single arch lies on the mapped footbridge way 187194296 (31.1 m) at the southeast corner of the lake, over the channel that leaves it to the south; the mapped line is left out and the path (way 24804809) joins at both ends. The base was lowered from 53 to 51.7 m, so that both deck ends lie at 52.3 m, the height of the drawn path, and the abutments, which had ended level with the ground, now reach 1.3 m into it. The opening in the ground under the arch was set to 51.15 m, so that the channel water, drawn at 51.55 m, shows there. The red dots are the arch, up to 5.5 m above the ground. Pending because of the channel: south of the bridge its water lies 0.75 m (regional terrain 0.5 m) under ground that is drawn flat at 52.3 m, so the bridge spans dry land, and 14 m north of it the lake begins 1.7 m lower at 49.85 m. The channel bed needs to be lowered and its water set to the level of the lake."
+  "checks": {
+    "deckEnds": [
+      [
+        50.92,
+        50.9,
+        50.9
+      ],
+      [
+        50.9,
+        50.81,
+        50.81
+      ]
+    ],
+    "roadTest": {
+      "columns": [
+        "feature",
+        "bridge",
+        "fromM",
+        "toM",
+        "lateralM"
+      ],
+      "connectionsKey": "Unique feature and joins [absolute elevation, local X, local Z] in meters",
+      "before": [
+        [
+          35184559283128,
+          1,
+          0,
+          31.11,
+          0
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184396893641,
+          [
+            50.904999999999994,
+            15.56,
+            0
+          ]
+        ],
+        [
+          35184396893641,
+          [
+            50.921,
+            -15.56,
+            0
+          ]
+        ]
+      ]
+    },
+    "features": [
+      "way/187194296 v7",
+      "way/1090873352 v6"
+    ],
+    "base": 50.3,
+    "baseR": 50.3,
+    "structure": 50.3,
+    "contacts": [
+      {
+        "maxGap": 0.9199752092361422,
+        "half": -1,
+        "probes": 26,
+        "below": 22,
+        "maxEmbed": 2.2299973487854032,
+        "minY": 48.67000000476837
+      },
+      {
+        "maxGap": 0.856089588251777,
+        "half": 1,
+        "probes": 26,
+        "below": 23,
+        "maxEmbed": 2.199036222623093,
+        "minY": 48.67000000476837
+      }
+    ],
+    "planetGaps": [
+      -2.2299973487854032,
+      -0.8178860864874906,
+      1.1299752026796313
+    ],
+    "regionalGaps": [
+      -2.2299973487854032,
+      -0.8178860864874906,
+      1.1299752026796313
+    ],
+    "groundLifecycle": {
+      "applicable": true,
+      "hiddenRestored": true,
+      "visibleOpen": false,
+      "visibleCapped": true,
+      "unchanged": true
+    },
+    "grades": [
+      {
+        "name": "Xiuyi Bridge and the outlet of Kunming Lake",
+        "hash": "sha256:7ecbdceb470949a3779feef04c95bca4030e209728abc9e451ee1ef271472893"
+      },
+      {
+        "name": "Kunming Lake, dykes and shores of the southern part",
+        "hash": "sha256:d7c15fd590bc713558cb551641b6cc7077416a3d4e00aa59b9d1558b9a2e4375"
+      },
+      {
+        "name": "Summer Palace lakes from afar",
+        "hash": "sha256:3d2512a25be68ea8d1f2c4d3215f4b15d3c2908f00034b315a51486ea3d9d3f6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26967-12407",
+      "hash": "sha256:4088f7fc07f545f0da8d9ae1e5eea7c305ae3d2ee4ddcbb8e5011c39206363c8"
+    },
+    {
+      "path": "world-13-6741-3101",
+      "hash": "sha256:9be1cb8b384cf854f9c0465407f3d1fd870132e703ff03279c2a2a69d6be29b8"
+    },
+    {
+      "path": "terrarium-14-13483-6203",
+      "hash": "sha256:dca4effbf059f2afd7330cbb13d3a3340c1dfa5df0156c6846cf73232bb47485"
+    }
+  ],
+  "notes": "Follow the mapped 31.1 m centerline across the outlet. Approximate a single steep arch with its clear span about two fifths of the total crossing. Use a shallow run of steps at both ends and treat the ornament as simplified. The earlier dry crossing now spans water at 49.57 m. With the 50.30 m datum, the two end steps come within 2 and 10 cm of the graded banks. The high central soffit stays clear. The duplicate bridge disappears and both adjoining footpaths connect to the end steps."
 }

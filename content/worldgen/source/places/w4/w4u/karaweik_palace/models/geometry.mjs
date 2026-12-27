@@ -1,300 +1,219 @@
-/** Twin gilded bird prows and tiered fixed royal-barge hall. */
+/** The parallel hulls and rise of the prows follow the restaurant outline on Kandawgyi Lake. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  beam,
-  loft,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-
+  box,
+  profile,
+  quad,
+} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 export const surfaces = {
-  stucco: { slot: 'wall', graph: 'concrete_plain', roughness: 0.79 },
-  glazed: {
+  wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.82, metallic: 0 },
+  roof: { graph: 'tile_glazed', slot: 'roof', roughness: 0.72, metallic: 0.05 },
+  trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.45, metallic: 0.27 },
+  shade: {
+    localRef: 'palette:#ffffff',
+    name: 'Shadowed palace galleries',
     slot: 'window',
-    localRef: 'palette:#565c4d',
-    name: 'Shadowed emerald hall panels',
-    roughness: 0.7,
+    roughness: 0.73,
+    metallic: 0,
   },
-  gold: {
-    slot: 'trim',
-    localRef: 'palette:#c4a252',
-    name: 'Gilded stucco and roof ornament',
-    roughness: 0.56,
-    metallic: 0.32,
-  },
-  red: { slot: 'trim', graph: 'metal_painted', roughness: 0.72 },
-  roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.67 },
+  hull: { graph: 'metal_painted', slot: 'foundation', roughness: 0.7, metallic: 0 },
 };
-const gold = rgb('c8a14b'),
-  bright = rgb('d5b35c'),
-  shadowGold = rgb('977834');
-const green = rgb('5d725c'),
-  darkGreen = rgb('4d5b4d'),
-  wood = rgb('8a5343');
-const red = rgb('9a4d3d'),
-  ivory = rgb('d6bd75'),
-  dark = rgb('5d4734');
-
-function ellipse(x, y, z, rx, ry, n, dy = 0, dz = 1) {
-  const scale = Math.hypot(dy, dz);
-  return Array.from({ length: n }, (_, i) => {
-    const a = (2 * Math.PI * i) / n;
-    const u = Math.cos(a) * rx,
-      v = Math.sin(a) * ry;
-    return [x + u, y + (v * dz) / scale, z - (v * dy) / scale];
-  });
-}
-function hull(out, x, detail) {
-  const sections = [
-    [-40.7, 1.72, 0.33, 0.2],
-    [-35.1, 1.33, 2.49, 1.02],
-    [-24.1, 1.28, 5.3, 1.61],
-    [-8.23, 1.46, 5.62, 1.83],
-    [14.38, 1.46, 5.34, 1.84],
-    [27.7, 1.79, 4.06, 1.58],
-    [33.9, 2.52, 2.85, 1.47],
-    [39.2, 3.32, 1.2, 0.88],
-    [41.0, 3.95, 0.24, 0.27],
+const gold = [0.86, 0.59, 0.145],
+  light = [0.97, 0.78, 0.29],
+  red = [0.34, 0.035, 0.025],
+  deep = [0.044, 0.044, 0.039],
+  roof = [0.035, 0.163, 0.108],
+  cream = [0.88, 0.81, 0.67];
+// Rectangular frusta permit the aft hull and roof to taper independently along both axes.
+function loft(out, slot, color, levels) {
+  const ring = ([x, y, z, a, b]) => [
+    [x - a, y, z - b],
+    [x + a, y, z - b],
+    [x + a, y, z + b],
+    [x - a, y, z + b],
   ];
-  const n = [4, 8, 12, 16][detail];
-  const selected = detail ? sections : sections.filter((_, i) => [0, 2, 3, 4, 6, 8].includes(i));
-  const body = selected.map(([z, y, rx, ry]) => ellipse(x, y - 0.05, z, rx, ry, n));
-  loft(out, 'red', body, wood);
-  loft(
-    out,
-    'gold',
-    selected.map(([z, y, rx, ry]) => ellipse(x, y + ry - 0.24, z, rx * 1.03, 0.31, n)),
-    gold,
-  );
-  if (detail) {
-    const pairs = [0, 5, 8, 13][detail];
-    for (const sign of [-1, 1]) {
-      for (let i = 0; i < pairs; i++) {
-        const z = -22.5 + i * (46 / (pairs - 1));
-        const taper = z > 13 ? 0.9 - (z - 13) * 0.019 : 1;
-        const hx = x + sign * 5.56 * taper;
-        const y = 1.32 + (i % 2) * 0.14;
-        beam(
-          out,
-          'gold',
-          [hx, y - 0.15, z - 1.08],
-          [hx + sign * 0.04, y + 0.42, z],
-          0.27,
-          0.12,
-          bright,
-        );
-        beam(
-          out,
-          'gold',
-          [hx + sign * 0.04, y + 0.42, z],
-          [hx, y - 0.15, z + 1.08],
-          0.27,
-          0.12,
-          bright,
-        );
-      }
+  let q = ring(levels[0]);
+  quad(out, slot, q, [0, -1, 0], color);
+  for (const level of levels.slice(1)) {
+    const r = ring(level);
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4,
+        p = [q[i], r[i], r[j], q[j]];
+      quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
     }
+    q = r;
+  }
+  quad(out, slot, q.toReversed(), [0, 1, 0], color);
+}
+function flame(out, x, y, z, w, h) {
+  loft(out, 'trim', light, [
+    [x, y, z, w, w],
+    [x, y + h, z, 0.05, 0.05],
+  ]);
+}
+function tier(out, x, y, z, a, b, h, t) {
+  box(out, 'trim', [x - a, y, z - b], [x + a, y + 0.34, z + b], gold);
+  loft(out, 'roof', roof, [
+    [x, y + 0.29, z, a - 0.05, b - 0.05],
+    [x, y + h, z, a * 0.64, b * 0.8],
+  ]);
+  if (t)
+    for (const s of [-1, 1])
+      for (const k of [-1, 1])
+        flame(
+          out,
+          x + s * (a - 0.21),
+          y + 0.28,
+          z + k * (b - 0.21),
+          Math.min(0.35, a * 0.19),
+          Math.min(2.25, h),
+        );
+}
+function bird(out, x, t) {
+  const n = t > 1 ? 18 : t ? 10 : 6;
+  // The breast rises directly out of the water into a swept, crested head.
+  profile(
+    out,
+    [
+      [-1.75, 4.7, 3.3],
+      [0.35, 5.94, 4.62, 'trim', gold],
+      [3.24, 6.46, 5.31, 'trim', gold],
+      [7.5, 5.47, 4.77, 'trim', gold],
+      [11, 3.21, 3.35, 'trim', gold],
+      [13.34, 2.78, 2.7, 'trim', gold],
+      [14.05, 3.35, 3.38, 'trim', light],
+      [15.14, 3.02, 3.14, 'trim', gold],
+      [16.71, 2.31, 2.42, 'trim', gold],
+      [17.03, 0.9, 1.12, 'trim', light],
+    ],
+    n,
+    [x, 32.15],
+  );
+  loft(out, 'trim', light, [
+    [x, 12.91, 35.9, 1.38, 3.81],
+    [x, 13.33, 36.22, 1.52, 4.58],
+    [x, 14.11, 34.65, 1.15, 2.99],
+  ]);
+  if (!t) return;
+  for (let j = 0; j < 3; j++) {
+    loft(out, 'trim', light, [
+      [x, 15.59, 31.8 - j, 1.09, 0.84],
+      [x, 17.93 - 0.29 * j, 30.45 - j, 0.15, 0.1],
+    ]);
+    profile(
+      out,
+      [
+        [10.46 + j * 1.06, 3.36, 3.4],
+        [10.94 + j * 1.06, 3.96, 3.96, 'trim', light],
+        [11.26 + j * 1.06, 3.18, 3.22, 'trim', gold],
+      ],
+      n,
+      [x, 31.5],
+    );
+  }
+  for (const s of [-1, 1]) {
+    profile(
+      out,
+      [
+        [14.54, 0.32, 0.28],
+        [14.98, 0.56, 0.52, 'shade', deep],
+        [15.45, 0.2, 0.28, 'shade', deep],
+      ],
+      8,
+      [x + s * 2.78, 32.93],
+    );
+    profile(
+      out,
+      [
+        [0.8, 1.11, 9.06],
+        [3.55, 1.75, 10.35, 'trim', gold],
+        [6.44, 0.67, 5.55, 'trim', light],
+      ],
+      n,
+      [x + s * 7, 19.54],
+    );
   }
 }
-function bird(out, x, detail) {
-  const n = [6, 10, 13, 17][detail];
-  const path = [
-    [3.11, 29, 3.17, 2.73],
-    [4.51, 30.6, 3.06, 2.61],
-    [6.03, 31.38, 2.35, 2.23],
-    [8.12, 32.88, 1.71, 1.65],
-    [10.42, 33.4, 1.24, 1.15],
-    [12.54, 33.32, 1.29, 1.18],
-    [14.31, 33.05, 1.65, 1.44],
-    [15.06, 34.49, 1.46, 1.16],
-    [14.71, 36.35, 1.17, 0.8],
-    [14.2, 37.77, 0.82, 0.48],
-    [13.81, 39.24, 0.18, 0.16],
-  ];
-  const shaped = detail ? path : path.filter((_, i) => i % 2 === 0);
-  const rings = shaped.map(([y, z, rx, ry], i) => {
-    const prev = shaped[Math.max(0, i - 1)],
-      next = shaped[Math.min(shaped.length - 1, i + 1)];
-    return ellipse(x, y, z, rx, ry, n, next[0] - prev[0], next[1] - prev[1]);
-  });
-  loft(out, 'gold', rings, gold);
-  const chestFeather = [
-    [3, 29.54],
-    [4.15, 27.22],
-    [5.35, 25.93],
-    [6.64, 26.31],
-    [7.07, 27.84],
-    [6.66, 28.62],
-  ];
-  if (detail)
-    for (const sign of [-1, 1]) {
-      for (let i = 1; i < chestFeather.length; i++) {
-        const [a, za] = chestFeather[i - 1],
-          [b, zb] = chestFeather[i];
-        beam(out, 'gold', [x + sign * 2.38, a, za], [x + sign * 2.34, b, zb], 0.58, 0.39, bright);
-      }
-    }
-  const bill = [
-    [13.77, 34.2, 1.15, 0.32],
-    [13.22, 36.57, 0.98, 0.34],
-    [13.34, 38.45, 0.7, 0.23],
-    [13.58, 39.46, 0.1, 0.1],
-  ];
-  loft(
-    out,
-    'gold',
-    bill.map(([y, z, rx, ry]) => ellipse(x, y, z, rx, ry, [5, 7, 10, 13][detail])),
-    bright,
-  );
-  if (detail) {
-    for (const side of [-1, 1]) {
+function palace(out, t) {
+  for (const x of [-13, 13]) {
+    const edge = [6.8, 8.61];
+    loft(out, 'hull', red, [
+      [x, -1.84, -1, edge[0], 30],
+      [x, 4.76, -0.73, edge[1], 31.7],
+    ]);
+    loft(out, 'trim', gold, [
+      [x, -1.82, 16, 6.91, 15.2],
+      [x, 4.81, 17.1, 8.69, 15.58],
+    ]);
+    box(out, 'trim', [x - 8.9, 4.72, -32.7], [x + 8.9, 5.35, 30.2], gold);
+    const tail = [
+      [x, 1.3, -28.72, 6.53, 2.4],
+      [x, 5.16, -31.27, 5.45, 3.02],
+      [x, 8.01, -34.04, 4.65, 2.81],
+      [x, 12.31, -36.54, 3.25, 2.18],
+      [x, 17, -38.65, 2.05, 1.51],
+    ];
+    loft(out, 'hull', red, tail);
+    if (t)
+      for (const k of [-1, 1])
+        loft(
+          out,
+          'trim',
+          gold,
+          tail.map(([m, y, z, w, r]) => [m + k * w, y, z, 0.3, r + 0.05]),
+        );
+    if (t) for (const k of [-1, 0, 1]) flame(out, x + 1.77 * k, 16.95, -38.64, 0.27, 1.46);
+    bird(out, x, t);
+  }
+  box(out, 'trim', [-19.4, 4.43, -19.15], [19.4, 5.45, 17.22], gold);
+  box(out, 'shade', [-18, 5.42, -26.12], [18, 10.23, 23.72], deep);
+  for (const s of [-1, 1]) {
+    const bays = t ? 13 : 6;
+    for (let i = 0; i <= bays; i++) {
+      const z = -26.09 + (49.72 * i) / bays;
       box(
         out,
-        'glazed',
-        [x + side * 1.26 - 0.12, 14.53, 34.45],
-        [x + side * 1.26 + 0.12, 15.08, 35.34],
-        dark,
+        'trim',
+        [s * 18.07 - 0.24, 5.36, z - 0.25],
+        [s * 18.07 + 0.24, 10.18, z + 0.25],
+        gold,
       );
-      beam(
-        out,
-        'gold',
-        [x + side * 1.34, 14.98, 34.23],
-        [x + side * 1.25, 15.21, 35.47],
-        0.16,
-        0.13,
-        bright,
-      );
+      if (t) flame(out, s * 21.3, 5.24, z, 0.22, 1.24);
     }
+    if (t) box(out, 'trim', [s * 21.3 - 0.15, 6, -26.17], [s * 21.3 + 0.15, 6.21, 23.78], light);
   }
-  if (detail > 1) {
-    const tail = new Array(7).fill(0).map((_, i) => {
-      const a = (Math.PI * 1.65 * i) / 6;
-      return [x, 15.21 + 1.33 * Math.sin(a), 32.73 - 1.75 * Math.cos(a)];
-    });
-    for (let i = 1; i < tail.length; i++)
-      beam(out, 'gold', tail[i - 1], tail[i], 0.47 - i * 0.043, 0.46 - i * 0.041, bright);
-  }
-  const crest = [
-    [1.3, -35.6],
-    [3.11, -37.4],
-    [5.37, -39.6],
-    [7.07, -39.7],
-    [8.4, -38.5],
-    [9.68, -36.69],
-  ];
-  loft(
-    out,
-    'gold',
-    (detail ? crest : crest.filter((_, i) => [0, 2, 4, 5].includes(i))).map(([y, z], i) =>
-      radialRing(y, Math.max(0.1, 2.46 - 0.48 * i), Math.max(0.12, 1.87 - 0.37 * i), n, [x, z]),
-    ),
-    shadowGold,
-  );
-}
-
-function rectangle(x, y, z, rx, rz) {
-  return [
-    [x - rx, y, z - rz],
-    [x - rx, y, z + rz],
-    [x + rx, y, z + rz],
-    [x + rx, y, z - rz],
-  ];
-}
-function roof(out, x, z, y, rx, rz, tier, rise, detail) {
-  for (let i = 0; i < tier; i++) {
-    const f = Math.pow(0.73, i);
-    const h = y + rise * i;
-    const wrap = (offset, w, d) => rectangle(x, h + offset, z, rx * w * f, rz * d * f);
-    loft(
-      out,
-      'roof',
-      [wrap(0.05, 1, 1), wrap(rise * 0.42, 0.79, 0.78), wrap(rise * 1.03, 0.63, 0.61)],
-      i % 2 ? green : darkGreen,
-    );
-    if (detail || tier === 4)
-      loft(
-        out,
-        'gold',
-        [wrap(0.05, 1.007, 1.009), wrap(0.21, 1.011, 1.013), wrap(0.42, 0.956, 0.963)],
-        bright,
-      );
-    if (detail) {
-      for (const a of [-1, 1])
-        for (const b of [-1, 1]) {
-          const cx = x + a * rx * f,
-            cz = z + b * rz * f;
-          const flare = Math.max(0.32, f * 0.79);
-          beam(
-            out,
-            'gold',
-            [cx - a * 0.63 * f, h + 0.08, cz - b * 0.6 * f],
-            [cx + a * 0.19 * f, h + flare, cz + b * 0.16 * f],
-            0.16 + 0.36 * f,
-            0.18 + 0.24 * f,
-            gold,
-          );
-        }
-    }
-  }
-  const peak = y + tier * rise;
-  loft(
-    out,
-    'gold',
-    [
-      radialRing(peak - 0.44, 0.91, 0.91, 6, [x, z]),
-      radialRing(peak + 0.46, 0.43, 0.43, 6, [x, z]),
-      radialRing(peak + 2.3, 0.028, 0.028, 6, [x, z]),
-    ],
-    bright,
-  );
-}
-function shell(out, detail) {
-  box(out, 'stucco', [-19.1, 2.56, -33.05], [19.1, 3.29, 20.1], wood);
-  box(out, 'gold', [-19.25, 3.23, -33.15], [19.25, 3.74, 20.3], shadowGold);
-  box(out, 'stucco', [-15.65, 3.7, -28.65], [15.65, 8.7, 16.85], green);
-  box(out, 'gold', [-16.1, 4.15, -29.08], [16.1, 4.45, 17.25], gold);
-  box(out, 'gold', [-16.35, 8.19, -29.36], [16.35, 8.71, 17.32], gold);
-  box(out, 'gold', [-9.49, 3.72, 16.78], [9.49, 10.28, 21.45], shadowGold);
-  box(out, 'glazed', [-7.68, 4.28, 21.449], [7.68, 9.64, 21.517], darkGreen);
-  box(out, 'gold', [-8.3, 9.62, 21.34], [8.3, 9.94, 21.61], gold);
-  box(out, 'stucco', [-8.28, 8.62, -13.2], [8.28, 10.69, 5.54], green);
-  if (detail) {
-    const windows = [0, 8, 11, 13][detail];
-    for (const s of [-1, 1]) {
-      const x = 15.66 * s;
-      for (let i = 0; i < windows; i++) {
-        const z = -26.9 + (42.7 * i) / windows;
-        const span = 42.7 / windows;
-        box(
-          out,
-          'glazed',
-          [x - 0.052, 4.58, z + 0.27],
-          [x + 0.052, 7.82, z + span - 0.29],
-          darkGreen,
-        );
-        box(out, 'gold', [x - 0.29, 4.22, z - 0.12], [x + 0.29, 8.17, z + 0.22], gold);
-        if (detail > 1) {
-          const half = z + 0.5 * span;
-          beam(out, 'gold', [x, 6.17, half - 1.18], [x + s * 0.04, 7.63, half], 0.13, 0.18, bright);
-          beam(out, 'gold', [x + s * 0.04, 7.63, half], [x, 6.17, half + 1.18], 0.13, 0.18, bright);
-        }
+  tier(out, 0, 10.07, -1, 19.67, 26.6, 3.12, t);
+  box(out, 'wall', [-12.44, 13.09, -21.99], [12.44, 15.14, 19.99], cream);
+  tier(out, 0, 15.09, -1, 14.22, 22.77, 3.38, t);
+  if (t)
+    for (const s of [-1, 1])
+      for (let j = -2; j <= 2; j++) {
+        const z = j * 9 - 1;
+        tier(out, s * 15.71, 10.63, z, 4.95, 2.86, 2.52, t > 1 ? 1 : 0);
+        if (t > 1)
+          for (const a of [-1, 1]) {
+            const f = s * 12.47;
+            profile(
+              out,
+              [
+                [13.78, 0.09, 0.18],
+                [14.32, 0.17, 0.52, 'trim', gold],
+                [14.83, 0.09, 0.18, 'trim', gold],
+              ],
+              7,
+              [f, z + a * 1.2],
+            );
+          }
       }
-    }
-    for (const x of [-6.4, -4.23, -0.06, 4.11, 6.32])
-      box(out, 'gold', [x - 0.16, 4.26, 21.51], [x + 0.15, 9.68, 21.75], bright);
+  box(out, 'wall', [-6, 18.41, -8], [6, 20.36, 6], cream);
+  for (let i = 0; i < 7; i++) {
+    const w = 7.43 - i * 1.06;
+    tier(out, 0, 20.27 + i * 2.19, -1, w, w + 1, 2.38, t);
   }
-  roof(out, 0, -4, 10.6, 9.64, 10.72, detail ? 7 : 4, detail ? 1.8 : 3.15, detail);
-  roof(out, 0, 12.65, 8.72, 16.2, 7.4, 3, 1.63, detail);
-  roof(out, 0, -21.92, 8.72, 16.37, 8.95, 3, 1.56, detail);
+  flame(out, 0, 35.71, -1, 0.73, 4.91);
 }
-function palace(out, detail) {
-  for (const x of [-10.8, 10.8]) {
-    hull(out, x, detail);
-    bird(out, x, detail);
-  }
-  shell(out, detail);
-}
-export const buildSkyline = (out) => palace(out, 0);
-export const buildDistrict = (out) => palace(out, 1);
-export const buildStreet = (out) => palace(out, 2);
-export const buildCloseup = (out) => palace(out, 3);
+export const buildSkyline = outward((out) => palace(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => palace(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => palace(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = buildStreet;

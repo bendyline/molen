@@ -1,9 +1,7 @@
-# Taipei Music Center review
+# Taipei Music Center
 
-Inspected the complete campus from above, the folded Concert Hall, the Cultural Cube and Creative Hub across the public plaza, and the main approach stairs from eye height. The main hall uses a dark tilted shell over the glazed entry. The Cultural Cube is upright and the Creative Hub has a distinct pale folded roof. The final camera framing shows the full link and all three separately sited buildings.
+Glazing is recessed below the pale folded hall. The raised walk crosses the clear gap below and meets the south wing. The retained service buildings no longer disappear under duplicate map geometry. The tower is about 38 m west and south of its old position. All 32 low points reach the two grids.
 
-Skyline, district, street and closeup contain 524, 1,028, 4,952 and 9,620 triangles. All four passed mesh validation and were rendered and visually inspected. The tiers preserve the original roof and bridge silhouettes and the final finer tiers expose the glazing subdivisions. The CPU rendering shows fallback materials and local geometry. Live material graph behavior and street clearance need Earth review.
+Warm grey folded panels turn darker at the brows. Shadowed blue grey glazing recedes behind the concert hall skirt. Keep the dark tower distinct from the pale angular roofs.
 
-The generator reproduced source SHA-256 `4f074b7c7fc8d80fc93e74ee67e2cec9ec68063b432acf2cd4d4b5f60f458ec3`. Canonical import verified runtime master SHA-256 `c4b159b0f1dd61d5a630f21e46dddb333dbf623950634e82bf8f33ea58e3de4f` and preserved concrete, painted-metal and stainless-steel bindings. The preview passed validation and 30 deterministic ticks with hash `2bc9d3616cc2230880462e8d292fe6c62f72fea5d52693f517155b05a5609510`.
-
-The schema-checked placement uses the mapped southern Hall edge, the independently mapped Cultural Cube and Creative Hub centers, and the venue's site plan to sign the approach. Terrarium tile z15/27452/14027 was unavailable. Actual grades, structure boundaries and the pedestrian skybridge clearance over Civic Boulevard remain draft.
+Keep the southern frontage of the concert hall facing Civic Boulevard. Place the tower at the center of part 1442282614 on the western end of the Cultural Cube and the Creative Hub over 1442282613. Leave the two small neighboring service buildings in place. Round the two center heights of 11.98 and 12.00 m to 12 m. Continue the level across the plaza and stop before the neighboring blocks. Round the footprint corners to meters and approximate the folds with triangular faces. Use a generic raised walk along the tile crossing from the foyer to the low south wing. Omit the mechanical yards and interiors.

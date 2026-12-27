@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hanging_temple",
-  "inputHash": "sha256:ddac9dc7f42cd94df054b4803c3683a69629694acbd699f6d4c10921fac611a1",
-  "placementHash": "sha256:eb96e0d87a7aef8d6fd4e4d2383d033a947531004eb6fc28dbfe88c373d23541",
+  "inputHash": "sha256:50f89f7870984f43acdc29f7242b6cbaac27f8790ea70bab35b5782db8757139",
+  "sourceHash": "sha256:572581d0e6c846991fac5855c4b35eae28fbdb11c0a26d55680715c425ed0cef",
+  "runtimeHash": "sha256:8f4e008dda2ce31d5a22d82b95cc0d121a410c28b4e4389ce3d0a6eb86af3a0e",
+  "placementHash": "sha256:c405222572995d8fa90288be17b8dc23ce8d166868a0eed1b495f2475d931785",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hanging.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "hanging.temple",
     "title": "Hanging Temple",
@@ -43,15 +51,213 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      113.7079758,
-      39.6591841,
-      113.7086128,
-      39.6599283
+      113.70779549,
+      39.65895471,
+      113.70891209,
+      39.66014904
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/587459639",
     "note": "The anchor stands on the mapped cliff line; +X follows it to the northwest and +Z looks out over the gorge. Y = 0 is the floor of the court at 1,270 m, just clear of the World's slope at the back of the court; the rock's foot runs out into the slope some 35 to 40 m below it. The heights of that slope stand in the recipe, so that the rim of the rock meets it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9192f4a7eb94b5c8cc1bc3b763bd6cdd88eff1971a6afe0cdbc43a8bbae97754",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:fc1d2c82673d073bb1d7c31e84f771ca0913695508ce51a4682f80c1d014f4e4",
+          "camera": {
+            "eye": [
+              0,
+              4770,
+              0
+            ],
+            "look": [
+              0,
+              1282.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:44abcdbd3b9773bea05499b8d7876b1cb9683f0d6297994a57fdc3acd4beaf2b",
+          "camera": {
+            "eye": [
+              271.6572258397477,
+              1421.011,
+              -218.28070131152762
+            ],
+            "look": [
+              0,
+              1282.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:54488e0bf1ae8f1911d5daec988b82ddc026accc97ef503bc29526811067160e",
+          "camera": {
+            "eye": [
+              -271.6572258397477,
+              1421.011,
+              218.28070131152762
+            ],
+            "look": [
+              0,
+              1282.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:56c24d2bf8f3b445e762372e1acaf79d912f5230fac7d40afa8a89d959ca1b04",
+          "camera": {
+            "eye": [
+              92.69804804531698,
+              1264,
+              -21.379239663470408
+            ],
+            "look": [
+              0.5512746979571875,
+              1276,
+              1.9225233957984
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:627d04ce5968c1b45bc0ccca50fd04da79157ed54f182da34feb7c7fb6286694",
+          "camera": {
+            "eye": [
+              30.746498238670885,
+              1278,
+              -23.380608333818174
+            ],
+            "look": [
+              -1.9294614428501564,
+              1279,
+              -6.7288318852944
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c0e8e779e73fed6f097e9b69fb9ecc7ed21d014b9f08fc64175c73c444d07cf6",
+          "camera": {
+            "eye": [
+              40.41461959407694,
+              1280,
+              32.10387084240858
+            ],
+            "look": [
+              4.4101975836575,
+              1272,
+              15.3801871663872
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:220e5d2f349429e1a54354c6abdfd3d3ea2ee6700a97e14e741ce8962b4bcd16",
+          "camera": {
+            "eye": [
+              60.39738512847916,
+              1318,
+              -43.32615687598157
+            ],
+            "look": [
+              -3.979396442560218,
+              1274,
+              4.2619718385905685
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:ba6b92f41d33dc12846ed75611d9aaa2e66aac3c2b7c7f84b038804810fbb07b",
+    "features": [
+      "way/587459639 v1"
+    ],
+    "base": 1270,
+    "baseR": 1270,
+    "structure": 1270,
+    "contacts": [
+      {
+        "maxGap": 21.447502451344462,
+        "half": -1,
+        "probes": 1139,
+        "below": 173,
+        "maxEmbed": 22.79973868371826,
+        "minY": 1226.8133544921875
+      },
+      {
+        "maxGap": 24.86508084361276,
+        "half": 1,
+        "probes": 405,
+        "below": 197,
+        "maxEmbed": 23.826517902651176,
+        "minY": 1215.0994873046875
+      }
+    ],
+    "planetGaps": [
+      -23.826517902651176,
+      8.243241382888755,
+      24.86508084361276
+    ],
+    "regionalGaps": [
+      -35.033220294395505,
+      1.5475533410276512,
+      18.869720211763706
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26733-12445",
+      "hash": "sha256:4c920b472d6f7b70f3d8352e9323316df3e0b615b91b2949a43ab44a53eab8d3"
+    },
+    {
+      "path": "hd-15-26734-12445",
+      "hash": "sha256:5e8c2fe5aa47ce7f05ee2e983d64c5923d6aafc873371a8b93ee36a64f2f7404"
+    },
+    {
+      "path": "world-13-6683-3111",
+      "hash": "sha256:ebe41ce8d0dd30b61e13d4307fb6e88b87247984c38d8aff031b42be4aaff78b"
+    },
+    {
+      "path": "terrarium-14-13366-6222",
+      "hash": "sha256:d60bdf7ceed88043c9f1f687a372194434d5f20131ea013c3ed8e2e8c21d474e"
+    },
+    {
+      "path": "terrarium-14-13367-6222",
+      "hash": "sha256:06f0a0196d889bdcfefd7640479f0c7ac9b503488e7dd3aedef6b543c12f7507"
+    }
+  ],
+  "notes": "The local X axis follows the mapped cliff to the northwest. The court projects over the gorge. After extending the buried margins by 3 m all 194 rim and 57 inner seam vertices lie below both sampled surfaces. The smallest rim cover is 1.2 m on the regional grid. The rear oblique looks beyond the finite terrain patch. Use the gorge views for the visible face."
 }

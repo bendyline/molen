@@ -8,7 +8,9 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:112024931a68989da2dc411672c910e32d5980f05b4b19afdbb95466a937e61c",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:8575de0108bd7627ed3e6a3704f89ba6be863089fed1c51471478e8969354a6e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -22,18 +24,18 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f772c02b8bfcf0ccdfb8f75a47b34c03d4021e62341bb7e91e4dc60b6085003a",
+      "hash": "sha256:26287c63d22716a1f0d07b41e928513dd088809f601e7e391f90a05daf419075",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -42,28 +44,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -74,18 +96,18 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:672d684a985ed9e96e06ad17c74d305b3a6854cf005cf511608ac5e03bda2300",
+      "hash": "sha256:7bcc09e02b9d6e25301daf0ee4d7d187820cc8b8f61a60ec7ab51bf368f91392",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -94,28 +116,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -126,18 +168,18 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:95cd5e81e927545cc76e5a296d5b1944fba37042be286b9ba030402e9b13d39c",
+      "hash": "sha256:892454eaee62437dc7c73982b694b5c394609e80dc95e2142cf58fed28f3ce7e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -146,28 +188,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -178,18 +240,18 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f564621cc109698eac8448c48a165027bebd0981a78b65ca17cd36160a75c641",
+      "hash": "sha256:0b8b4943d4b00f7ebfe3b58470a7c24d3bd8b8505b92bace13f710d0cd342bfa",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -198,28 +260,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -230,7 +312,7 @@
     },
     {
       "path": "shots/shared/four-fields-and-canopies.png",
-      "hash": "sha256:7990432efd558d1b08b6d580c8cbccfbea0ddf5bccb8531140c1792db4043c15",
+      "hash": "sha256:6cad884df62023b5d6d266815b7f87bb11e0363ee005392145892208f88214a4",
       "camera": {
         "name": "four-fields-and-canopies",
         "position": [
@@ -247,11 +329,11 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -260,28 +342,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -292,7 +394,7 @@
     },
     {
       "path": "shots/shared/lot-a-and-main-canopy.png",
-      "hash": "sha256:401e63bbabb1bfd78797c8ba7a85f0d1ec85513f5a9cfca15c5260608d2ab031",
+      "hash": "sha256:b06c7d77c6f3d6b04ed82dd8ee5c526c9cecb31a7bf17b67270b9928bf960952",
       "camera": {
         "name": "lot-a-and-main-canopy",
         "position": [
@@ -309,11 +411,11 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -322,28 +424,48 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -354,7 +476,7 @@
     },
     {
       "path": "shots/shared/sculpted-steel-soffit.png",
-      "hash": "sha256:636e3904e56d1e7a67af83de921b9bd820cc41d8a97dce876d240e8ed253d9ff",
+      "hash": "sha256:14492125397ada92f4cd0483d8d90a2627c91b3a03f0251d48af87f633b41fed",
       "camera": {
         "name": "sculpted-steel-soffit",
         "position": [
@@ -371,11 +493,11 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
         "position": [
           0,
-          0,
+          4.7,
           0
         ],
         "heading": 0,
@@ -384,28 +506,120 @@
         "bounds": {
           "min": [
             -354.94000244140625,
-            0,
+            4.7,
             -242.7797393798828
           ],
           "max": [
             347.17974853515625,
-            49.279998779296875,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
             273.3299865722656
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "986c892a-5132-48a6-bdc6-44a00b2e6510",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0a74b8c0-02b5-468e-98dc-aeeab03f65bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
         },
         "loads": [
           "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
         ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 11846
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:7acb6b680f58125c480b9420505ffb9f0e281c2455ed6dbed649048880a220a3",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
+        "mode": "geographic-flat-terrain",
+        "placementId": "shaoxing.baseball.softball.sports.centre",
+        "position": [
+          0,
+          4.7,
+          0
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 11844,
+        "bounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -354.94000244140625,
+            4.7,
+            -242.7797393798828
+          ],
+          "max": [
+            347.17974853515625,
+            53.97999877929688,
+            273.3299865722656
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7dbb6e06-d92d-4c52-8415-d08ba9f3f52b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "900c3838-2871-4fdb-9db1-d51b4ee4f1e2"
+        },
+        "loads": [
+          "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre"
+        ],
+        "selectionBounds": [
+          120.51800657852485,
+          30.078565125006396,
+          120.5256268669967,
+          30.085159037874583
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "shaoxing.baseball.softball.sports.centre"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 5,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
@@ -421,7 +635,10 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": false,
+    "visibleCapped": true,
     "unchanged": true
   },
   "errors": [],

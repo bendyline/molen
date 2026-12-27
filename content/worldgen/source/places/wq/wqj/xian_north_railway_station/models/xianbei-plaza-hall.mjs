@@ -26,175 +26,78 @@ const pale = [0.7, 0.69, 0.63],
   sky = [0.39, 0.53, 0.57],
   red = [0.65, 0.15, 0.1];
 const tint = (rgb, f) => rgb.map((v) => v * f);
-const profile = (x, z) => 31.7 + 3.8 * (1 - (x * x) / (220 * 220)) - (3.25 * z * z) / (275 * 275);
-const at = (x, z, y = 0) => [x, profile(x, z) + y, z];
-function surface(out, key, points, dir, color) {
-  const n = normalFor(...points.slice(0, 3));
-  const p = n.reduce((sum, v, i) => sum + v * dir[i], 0) >= 0 ? points : [...points].reverse();
-  quad(out, key, p, normalFor(...p.slice(0, 3)), color);
-}
-function northSouthRoof(out, tier) {
-  const nx = [5, 12, 32][tier],
-    nz = [7, 17, 32][tier];
-  for (let i = 0; i < nx; i++) {
-    const x = -220 + (440 * i) / nx,
-      u = -220 + (440 * (i + 1)) / nx;
-    for (let j = 0; j < nz; j++) {
-      const z = -275 + (550 * j) / nz,
-        v = -275 + (550 * (j + 1)) / nz;
-      const panel = [at(x, z), at(u, z), at(u, v), at(x, v)];
-      surface(out, 'roof', panel, [0, 1, 0], tint(pearl, 0.963 + 0.011 * (i % 5)));
-      if (tier > 0)
-        surface(
-          out,
-          'roof',
-          panel.map(([a, y, b]) => [a, y - 1.7, b]),
-          [0, -1, 0],
-          tint(trim, 0.94),
-        );
-      if (i === 0)
-        surface(
-          out,
-          'trim',
-          [at(x, z), at(x, v), at(x, v, -1.7), at(x, z, -1.7)],
-          [-1, 0, 0],
-          trim,
-        );
-      if (i === nx - 1)
-        surface(out, 'trim', [at(u, z), at(u, v), at(u, v, -1.7), at(u, z, -1.7)], [1, 0, 0], trim);
-      if (j === 0)
-        surface(
-          out,
-          'trim',
-          [at(x, z), at(u, z), at(u, z, -1.7), at(x, z, -1.7)],
-          [0, 0, -1],
-          trim,
-        );
-      if (j === nz - 1)
-        surface(out, 'trim', [at(x, v), at(u, v), at(u, v, -1.7), at(x, v, -1.7)], [0, 0, 1], trim);
-    }
-  }
-  const wells = [
-    [-166, -147, -202, 198],
-    [-111, -94, -209, 203],
-    [-36, -18, -214, 207],
-    [18, 36, -214, 207],
-    [94, 111, -209, 203],
-    [147, 166, -202, 198],
+
+function build(out, tier) {
+  const slab = (m, x, y, z, X, Y, Z, c) => box(out, m, [x, y, z], [X, Y, Z], c);
+  slab('base', -98, -1.5, -260, 73, 2.8, 237, stone);
+  slab('glass', -94, 2.7, -253, 70, 28.9, 230, glass);
+  slab('wall', -95, 2.75, -254, 71, 10.4, 231, pale);
+  slab('trim', -96, 9.92, -255, 72, 11, 232, pearl);
+  slab('roof', -110, 26.1, -270, 86, 28.2, 247, pearl);
+  const face = (pts, dir, c) => {
+    const n = normalFor(...pts.slice(0, 3));
+    const oriented = n[0] * dir[0] + n[1] * dir[1] + n[2] * dir[2] < 0 ? [...pts].reverse() : pts;
+    quad(out, 'roof', oriented, normalFor(...oriented.slice(0, 3)), c);
+  };
+  const ring = (x, z, y) => [
+    [-12 - x, y, -11.5 - z],
+    [-12 + x, y, -11.5 - z],
+    [-12 + x, y, -11.5 + z],
+    [-12 - x, y, -11.5 + z],
   ];
-  const divisions = [5, 11, 22][tier];
-  for (const [x, u, lo, hi] of wells) {
-    const m = (x + u) / 2;
-    for (let i = 0; i < divisions; i++) {
-      const z = lo + ((hi - lo) * i) / divisions,
-        v = lo + ((hi - lo) * (i + 1)) / divisions;
-      const panel = [at(x, z, 0.49), at(u, z, 0.49), at(u, v, 0.49), at(x, v, 0.49)];
-      surface(out, 'glass', panel, [0, 1, 0], tint(sky, 0.89 + 0.029 * (i % 5)));
-      if (tier === 0) continue;
-      surface(
-        out,
-        'trim',
-        [at(x, z, 0.52), at(u, z, 0.52), at(u, z + 0.37, 0.52), at(x, z + 0.37, 0.52)],
-        [0, 1, 0],
-        trim,
-      );
-      surface(
-        out,
-        'trim',
-        [
-          at(m - 0.16, z, 0.52),
-          at(m + 0.16, z, 0.52),
-          at(m + 0.16, v, 0.52),
-          at(m - 0.16, v, 0.52),
-        ],
-        [0, 1, 0],
-        trim,
-      );
+  const e = ring(98, 258.5, 28.2),
+    c = ring(46, 203, 39.4);
+  for (let j = 0; j < 4; j++) face([e[j], e[(j + 1) % 4], c[(j + 1) % 4], c[j]], [0, 1, 0], trim);
+  face(c, [0, 1, 0], pearl);
+  for (const side of [-1, 1]) {
+    const z = side === 1 ? 231 : -254;
+    for (let j = -3; j <= 3; j++) {
+      const x = -12 + 23 * j,
+        v = z + side * 1.1;
+      slab('wall', x - 11.3, 2.78, v - 1, x - 9.8, 26.35, v + 1, pearl);
+      slab('glass', x - 8, 2.83, v - 0.3, x + 8, 8.68, v + 0.3, tint(glass, 0.74));
+      if (tier > 0) {
+        const at = (k) => [
+          x + 10 * Math.cos((k * Math.PI) / 8),
+          18 + 5.9 * Math.sin((k * Math.PI) / 8),
+          v + side * 1.2,
+        ];
+        for (let k = 0; k < 8; k++) beam(out, 'trim', at(k), at(k + 1), 0.91, 0.9, pearl);
+        if (tier === 2)
+          for (let l = -4; l <= 4; l++)
+            slab(
+              'trim',
+              x + l * 2 - 0.11,
+              10.98,
+              v - side - 0.14,
+              x + l * 2 + 0.11,
+              25.9,
+              v - side + 0.14,
+              trim,
+            );
+      }
     }
-  }
-}
-function entrances(out, tier) {
-  const count = [11, 23, 29][tier];
-  for (const sign of [-1, 1]) {
-    const z = sign * 258.2;
-    const dir = [0, 0, sign];
-    for (let i = 0; i < count; i++) {
-      const x = -212 + (424 * i) / count,
-        u = -212 + (424 * (i + 1)) / count;
-      const panel = (h, t, zOffset) => [t, h, z + sign * zOffset];
-      const wallHeight = profile((x + u) / 2, z) - 2.0;
-      surface(
-        out,
-        'glass',
-        [panel(3.25, x, 0), panel(3.25, u, 0), panel(wallHeight, u, 0), panel(wallHeight, x, 0)],
-        dir,
-        tint(glass, 0.89 + 0.049 * (i % 5)),
-      );
-      const width = tier === 0 ? 3.6 : 2.1;
-      box(
-        out,
-        'wall',
-        [x - 0.42 * width, 3.0, z + sign * 9.2 - 1.3],
-        [x + 0.58 * width, profile(x, z) - 1.95, z + sign * 9.2 + 1.3],
-        pale,
-      );
-      const band = (h, zOff) =>
-        surface(
-          out,
-          'trim',
-          [
-            panel(h, x, zOff),
-            panel(h, u, zOff),
-            panel(h + 0.56, u, zOff),
-            panel(h + 0.56, x, zOff),
-          ],
-          dir,
-          trim,
-        );
-      band(12.3, 0.3);
-      band(21.0, 0.3);
-      if (tier > 0)
-        for (let j = 1; j < 4; j++) {
-          const a = (j / 4) * (u - x) + x,
-            w = 0.127;
-          surface(
-            out,
-            'trim',
-            [
-              panel(3.36, a - w, 0.2),
-              panel(3.36, a + w, 0.2),
-              panel(wallHeight, a + w, 0.2),
-              panel(wallHeight, a - w, 0.2),
-            ],
-            dir,
-            tint(trim, 0.87),
-          );
-        }
+    const X = side === 1 ? 67 : -234,
+      U = side === 1 ? 219 : -91;
+    slab('roof', X, 18, -208, U, 19.4, 196, pearl);
+    const n = [6, 16, 16][tier];
+    for (let j = 0; j < n; j++) {
+      const w = -208 + ((j + 0.5) * 404) / n;
+      slab('glass', X + 0.5, 19.39, w - 1.79, U - 0.5, 19.75, w + 1.79, sky);
+      if (tier > 0) slab('trim', X + 0.9, 17.08, w - 1.3, U - 0.9, 18.1, w + 1.3, trim);
+      for (const x of side === 1 ? [122, 201] : [-215, -148]) {
+        slab('wall', x - 1.1, -1.5, w - 1, x + 1.1, 17.98, w + 1, pale);
+        if (tier === 2)
+          for (const d of [-1, 1]) beam(out, 'trim', [x, 12, w], [x + d * 7, 17.9, w], 1, 1, pearl);
+      }
     }
-    const slabZ = sign * 266;
-    box(out, 'wall', [-215.25, 4.18, slabZ - 1.0], [215.25, 5.12, slabZ + 1.0], pearl);
-    box(out, 'roof', [-217.55, 23.09, slabZ - 5.8], [217.55, 24.1, slabZ + 5.8], pearl);
+    if (side === 1 && tier > 0)
+      for (let j = 0; j < 12; j++) {
+        const w = -195 + 33.5 * j;
+        slab('glass', -62.4, 39.38, w - 3, 38.4, 39.8, w + 3, sky);
+      }
   }
-}
-function grade(out, tier) {
-  box(out, 'base', [-220, 0, -267.8], [220, 3.36, 268], stone);
-  for (const x of [-215, 215]) {
-    box(out, 'wall', [x - 1.65, 3.3, -258.1], [x + 1.65, 29.7, 258.1], pale);
-    box(out, 'wall', [x - 1.72, 15.0, -258.5], [x + 1.72, 16.2, 258.5], stone);
-  }
-  if (tier === 0) return;
-  for (const sign of [-1, 1])
-    for (let k = 0; k < 7; k++) {
-      const z = 267.15 + 1.85 * k,
-        w = sign * z;
-      box(
-        out,
-        'base',
-        [-191, 0, Math.min(w, w + 1.85 * sign)],
-        [191, 3.33 - 0.44 * k, Math.max(w, w + 1.85 * sign)],
-        tint(pale, 0.95 + 0.018 * (k % 4)),
-      );
-    }
+  signboard(out, tier);
 }
 const signs = [
   [
@@ -312,19 +215,13 @@ const signs = [
 function signboard(out, tier) {
   if (tier === 0) return;
   for (let i = 0; i < signs.length; i++) {
-    const x = -22.4 + i * 11.9;
+    const x = -34.4 + i * 11.9;
     for (const walk of signs[i])
       for (let j = 0; j < walk.length - 1; j++) {
-        const pt = ([a, b]) => [x + 8.75 * a, 27.33 + 8.65 * b, 275.3];
+        const pt = ([a, b]) => [x + 8.75 * a, 27.33 + 8.65 * b, 247.4];
         beam(out, 'trim', pt(walk[j]), pt(walk[j + 1]), 0.6, 0.36, red);
       }
   }
-}
-function build(out, tier) {
-  grade(out, tier);
-  entrances(out, tier);
-  northSouthRoof(out, tier);
-  signboard(out, tier);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

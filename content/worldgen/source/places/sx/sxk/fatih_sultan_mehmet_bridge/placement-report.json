@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fatih_sultan_mehmet_bridge",
-  "inputHash": "sha256:f519448feccf8de341f77702d988fddaf794032ae24c976866ff5c8e8f49bf72",
-  "placementHash": "sha256:189c7b8ec64ffafa08c409c47647e9ab1efc45ff6d23a49fe570dfaa381615d4",
+  "inputHash": "sha256:4f80b8ff7b8284d3347038296bf6b47012468c771ad9c89b8cb298bdf5416fcd",
+  "sourceHash": "sha256:f2e5755a891df86b617a752f9ef35b8ed1e0551a2dfbe0f4e75607e195d05fa2",
+  "runtimeHash": "sha256:ca657f5eb4730604fd336bc5d3a1f5a6d7583c86ee3b267ecac2f243d60bd4dd",
+  "placementHash": "sha256:e93d050efd9f09a6f713bd262fc2dc931c62e166a6b0cf5848992b01ec324811",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fatih.sultan.mehmet.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "fatih.sultan.mehmet.bridge",
     "title": "Fatih Sultan Mehmet Bridge",
@@ -99,9 +107,9 @@
       "basis": "The map's own solid blocks for the towers, and the abutment behind the western one, where no trees stand."
     },
     "bounds": [
-      29.0528022,
+      29.05213879,
       41.0903569,
-      29.0695341,
+      29.07066141,
       41.092222
     ],
     "replaceRoads": {
@@ -292,7 +300,536 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/403376607",
-    "note": "Origin at the middle between the towers, +X to Kavacık (Asia). replaceRoads takes both carriageways off up to 10 m short of the ends of the mapped bridge and hands the road's heights, 65.6 m and 63.3 m, to the motorway beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin at the middle between the towers, +X to Kavacık (Asia). replaceRoads takes both carriageways off up to 10 m short of the ends of the mapped bridge and hands the road's heights, 65.6 m and 63.3 m, to the motorway beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. East and west extents include both cable anchor housings at local x ±764 m with a margin for tile clipping."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the shared placement against the north-up Qualla HD outline, two obliques and both approaches. Combined the native zoom 15 Qualla terrain and water stages with the Earth grades and compared foundation engagement against Terrarium zoom 14. The road report counts retained connection hints from withoutStructureRoads and sums removed line length in metres. End readings give deck, graded terrain and regional terrain before any road lift, in metres. The positive minimum and maximum are footing depths at the lower terrain sample. The generic vertex count includes elevated decks and decorative parts below the model datum. These local views omit final road grading and planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f2e70fc9fc8f03df0c9a6000602fafadd6c8c07afd40f3cf0b8f62a2d4c9391d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:b696e918739136d41ca8aee4504edf5c6e5a41997440e1913060271894a7fb00",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:0be6227387c44163604c30dea8d778b079199e2ccfa97586e9d71269f81e4167",
+          "camera": {
+            "eye": [
+              0,
+              800,
+              0
+            ],
+            "look": [
+              0,
+              119.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6f349f9a8b5cc531ce97eb59ccc9c1ab847248394a5d8a7271f2bc5f9e2161ed",
+          "camera": {
+            "eye": [
+              91.18873477756908,
+              306.1632,
+              1455.065407825252
+            ],
+            "look": [
+              0,
+              119.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bd0769be68fa7da13ee6f3e7791fef0233c7087b6712b4fa963f248abefe21fb",
+          "camera": {
+            "eye": [
+              -91.18873477756908,
+              306.1632,
+              -1455.065407825252
+            ],
+            "look": [
+              0,
+              119.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "first.png",
+          "hash": "sha256:0972f5113c94b4fd91bdaa9c6f1c8cecb286a8f119521db8d4728a3d3abb6297",
+          "camera": {
+            "eye": [
+              -528.2033243200354,
+              125,
+              168.36727169275946
+            ],
+            "look": [
+              -587.846744134845,
+              65.6,
+              36.84026886522456
+            ]
+          }
+        },
+        {
+          "path": "last.png",
+          "hash": "sha256:e05f7f8ef29e06c658647891205bbf18f5d8271cb6485e69753dddfe49afb390",
+          "camera": {
+            "eye": [
+              506.16741527479206,
+              122.69999999999999,
+              103.54340980495176
+            ],
+            "look": [
+              548.9231057286329,
+              63.3,
+              -34.400930179751285
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadReport": {
+      "joins": [
+        [
+          35184395324230,
+          -588.54,
+          25.86,
+          65.6
+        ],
+        [
+          35184395324230,
+          -598.64,
+          26.46,
+          65.6
+        ],
+        [
+          35184496785377,
+          -587.48,
+          42.73,
+          65.6
+        ],
+        [
+          35184496785377,
+          -597.51,
+          43.34,
+          65.6
+        ],
+        [
+          35185593711099,
+          -597.51,
+          43.34,
+          65.6
+        ],
+        [
+          35185593711099,
+          -598.64,
+          26.46,
+          65.6
+        ],
+        [
+          35184395324230,
+          548.42,
+          -42.47,
+          63.3
+        ],
+        [
+          35184395324230,
+          558.47,
+          -43.07,
+          63.3
+        ],
+        [
+          35184496785377,
+          549.41,
+          -26.7,
+          63.3
+        ],
+        [
+          35184496785377,
+          559.59,
+          -27.32,
+          63.3
+        ],
+        [
+          35184512284376,
+          559.59,
+          -27.32,
+          63.3
+        ],
+        [
+          35184512284376,
+          558.47,
+          -43.07,
+          63.3
+        ]
+      ],
+      "removed": 2335.7117866619956,
+      "deckIds": [
+        35184395324230,
+        35184496785377
+      ]
+    },
+    "ends": [
+      [
+        65.6,
+        63.13,
+        63.81
+      ],
+      [
+        63.3,
+        47.9,
+        45.6
+      ]
+    ],
+    "footingDepths": [
+      {
+        "half": -1,
+        "probes": 20,
+        "minimum": 4.7701838232515,
+        "maximum": 26.89169667554347
+      },
+      {
+        "half": 1,
+        "probes": 20,
+        "minimum": 10.18624366842323,
+        "maximum": 26.45270916498771
+      }
+    ],
+    "footingProbesHash": "sha256:e948116ee94e6bc68dc56fcd4efbc5f3a5d85337d05b1d47088fb27b87cf5766",
+    "footprintHash": "sha256:864409614c968ed4468eeba8455c0efef1e0f1db8b6e3b7f27d67173c9880d42",
+    "waterHash": "sha256:69031413098dd28d6ea4ae1e6e73ae244a69320f771afc06998d18918b1894ac",
+    "waterLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "automaticLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": 0.10693328828392623,
+        "half": -1,
+        "probes": 32,
+        "below": 31,
+        "maxEmbed": 26.89169667554347,
+        "minY": 30
+      },
+      {
+        "maxGap": 9.588894070076094,
+        "half": 1,
+        "probes": 32,
+        "below": 20,
+        "maxEmbed": 26.45270916498771,
+        "minY": 30
+      }
+    ],
+    "planetGaps": [
+      -28.311159705033333,
+      -9.884833804040227,
+      7.751161255053148
+    ],
+    "regionalGaps": [
+      -27.69833433009103,
+      -10.18624366842323,
+      9.622057386865663
+    ],
+    "grades": [
+      {
+        "name": "Rumeli Hisarı — castle grounds",
+        "hash": "sha256:6c10de5296190b62bb582d6b176c55ff630b9e2012810bb74518be2bd12705f8"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19027-12272",
+      "hash": "sha256:7889df7047930c5592002461332da84d92316faa7657d524b3c2c5eb27c5d9de"
+    },
+    {
+      "path": "hd-15-19027-12273",
+      "hash": "sha256:55c4762ba2953da035cb224db674e03b6b35d9ae193a69ced53aa2ea61dd22c2"
+    },
+    {
+      "path": "hd-15-19027-12274",
+      "hash": "sha256:000c5b9fe1953fbdbea00153990ad8fc2fc45ca32a5a94d2f09c4c581620e2b0"
+    },
+    {
+      "path": "hd-15-19027-12275",
+      "hash": "sha256:504ccd1413641cd45aba35fb9e1cfaf65dbf046330c546cf79ac3d98b4d02df1"
+    },
+    {
+      "path": "hd-15-19027-12276",
+      "hash": "sha256:36e7b546a8b8f82e906657d0256d8a12292df2148f06315dcbe0636e0334a388"
+    },
+    {
+      "path": "hd-15-19028-12272",
+      "hash": "sha256:50db466d46f9e93e4df543d4fb83dae06d6d98380df6b9a2cbdb2e889e1b6c6d"
+    },
+    {
+      "path": "hd-15-19028-12273",
+      "hash": "sha256:44221202d09fba08e029103d8367bdb63b8c59e32a1620ffad82a407066df7d7"
+    },
+    {
+      "path": "hd-15-19028-12274",
+      "hash": "sha256:ceead88394122dc5feee2ecaffa8b63eb36f2e5f8ad211f986498df14d09cc8d"
+    },
+    {
+      "path": "hd-15-19028-12275",
+      "hash": "sha256:40c18d4857054a5faa90054fbf9aa706744549b5554ee87ce99b5771dd9ad326"
+    },
+    {
+      "path": "hd-15-19028-12276",
+      "hash": "sha256:b75c649a3858cb6c8540446d46c7f67e1b39a9215724c0fa7248615513c08e66"
+    },
+    {
+      "path": "hd-15-19029-12272",
+      "hash": "sha256:20e6ec533a48333d0205849f2af5c257552130f0c82f89706f10c63038891878"
+    },
+    {
+      "path": "hd-15-19029-12273",
+      "hash": "sha256:8a321892f2e2c065ed9654a1629cff7d2a84474577d4879a594a7c8892e762e9"
+    },
+    {
+      "path": "hd-15-19029-12274",
+      "hash": "sha256:b31bdf159e4a7de8b4b28f11901ebac7914abcfe47934ae5082de6a11a8876d3"
+    },
+    {
+      "path": "hd-15-19029-12275",
+      "hash": "sha256:8a77a95d6b76c8a6937603e827e590457e5eb26bceab0c9af954b39ccfb87017"
+    },
+    {
+      "path": "hd-15-19029-12276",
+      "hash": "sha256:276bfa769e55fd4746ba3b3f183a797b0dfdb6e37ac1ed72619bc42293a5f985"
+    },
+    {
+      "path": "hd-15-19030-12272",
+      "hash": "sha256:009a34377e2505c3b634a9d093d2b9691b212c1256c70e0b4d9b86b99b13eb4a"
+    },
+    {
+      "path": "hd-15-19030-12273",
+      "hash": "sha256:fe316013b596ded23832d8b9aeb83ffe7977e0a2f1b8256f9cc3ae7f4e6ae41e"
+    },
+    {
+      "path": "hd-15-19030-12274",
+      "hash": "sha256:782c1a2aa806c61c204a3040f7227bdb498056c42af0ca3ebedff04e2df37423"
+    },
+    {
+      "path": "hd-15-19030-12275",
+      "hash": "sha256:7063b38daa8b5dadb412b54e3108615d9e2db8bf79c4e542811b83032a46ab27"
+    },
+    {
+      "path": "hd-15-19030-12276",
+      "hash": "sha256:ef26770e628fba0c4bd19b4210d51e3828f6bc058fccc9518e236269972d8b5e"
+    },
+    {
+      "path": "world-13-4756-3068",
+      "hash": "sha256:cf97f8015bcb74f1d89f86d9d4dcf1f41fe0c6edf9ef92bf646ed84b4b0dcacc"
+    },
+    {
+      "path": "world-13-4757-3068",
+      "hash": "sha256:5df86b9f9c4af6549a5900026f4c667e0ba50968ed4ca917bdef51edbe547c34"
+    },
+    {
+      "path": "world-13-4756-3069",
+      "hash": "sha256:986bba27e048484b7549fdf0c4749bb9176e28daab003fd73538a51a9be01a40"
+    },
+    {
+      "path": "world-13-4757-3069",
+      "hash": "sha256:73a5920f429d061454030a82511763541161a1887b0b8451be1016c03f4c593c"
+    },
+    {
+      "path": "terrarium-14-9513-6136",
+      "hash": "sha256:52694ed48210ac7b5a1d1ec08ce3846f71af449726ec6f4b6fe4c5fab3d68f21"
+    },
+    {
+      "path": "terrarium-14-9514-6136",
+      "hash": "sha256:ccc7bcedc7940ba966901baf3c761e5d21fe1b87974c0a518fa668b6ce3902c9"
+    },
+    {
+      "path": "terrarium-14-9515-6136",
+      "hash": "sha256:293f3d83e1bbdcbd30ebca9022c9791593772c5c989eb80e78cecbd9840c551b"
+    },
+    {
+      "path": "terrarium-14-9513-6137",
+      "hash": "sha256:b16119301a45c9de1036276433884bf821371ae6681710bfb02cad6cec8cc198"
+    },
+    {
+      "path": "terrarium-14-9514-6137",
+      "hash": "sha256:80981e6404d206257072bbc15bc0bfb6ba70300bcec47314a22ba963493df8e4"
+    },
+    {
+      "path": "terrarium-14-9515-6137",
+      "hash": "sha256:b9c8e37fc4fe0c966bd6b37fcc4282e5f71d7f55b7d7a13589bd98a5568f65e5"
+    },
+    {
+      "path": "terrarium-14-9513-6138",
+      "hash": "sha256:e8df302ab92459f90afa73b3aaf8c1c4c3ad1c6c1f06684547a40868d02409f7"
+    },
+    {
+      "path": "terrarium-14-9514-6138",
+      "hash": "sha256:eebabb0352c0ec5b61ad17d93023577cd0e463135dc9edc6d3ef93e03c6b4050"
+    },
+    {
+      "path": "terrarium-14-9515-6138",
+      "hash": "sha256:0941e9a5e1f22a2c7d3667c62f1d44b53e63750d2342ee5578c5b828d3d416b5"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Fatih Sultan Mehmet Bridge. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "Expanded the geographic bounds to include both inland anchor housings. West and east carriageways receive 65.6 and 63.3 m deck heights. Foundation probes test the concrete pedestals, end walls and anchor blocks at 30, 32, 44, 48 and 60 m. Elevated steel at 50.4 and 51.6 m stands on the pedestals."
 }

@@ -1,0 +1,337 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fosun_foundation_shanghai",
+  "inputHash": "sha256:7b3329fb256c87df38a3721ca44b380d88fc940b2bf49299fc1fca8e0306cb07",
+  "sourceHash": "sha256:578d6188ee3894308505901e078bbd04181f7e19afb14420095a7f550d9e5785",
+  "runtimeHash": "sha256:e11c991ef8fac270c70ba4c6b636c21657d388433a361dde25205265594292d9",
+  "placementHash": "sha256:4f6ccb199906be498f2cf160915d2259a584b5b4f1b1449343f971566f6f1671",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fosun.foundation.shanghai",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "fosun.foundation.shanghai",
+    "title": "Fosun Foundation Shanghai",
+    "asset": "molen.worldgen.structure.fosun_foundation_shanghai",
+    "anchor": [
+      121.49355949465564,
+      31.22887
+    ],
+    "heading": -2.351117825261066,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/520214798",
+    "note": "Aligned to the Fosun Foundation footprint at the Bund Finance Center. The northwestern gallery faces the internal west plaza. The immediate gallery plinth and entrance apron share locally fitted grade.",
+    "elevation": 9.55,
+    "minLevel": 14,
+    "bounds": [
+      121.49330735206604,
+      31.22864447953576,
+      121.49382501840591,
+      31.22908943122289
+    ],
+    "mapIdentity": {
+      "wikidata": "Q141280961",
+      "featureIds": [
+        "way/520214798"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          20.177724054245893,
+          -15.301560106805828
+        ],
+        [
+          21.073983620421988,
+          -14.03323112753305
+        ],
+        [
+          20.756866612307157,
+          12.865606755321178
+        ],
+        [
+          18.940516175078375,
+          15.022863917135437
+        ],
+        [
+          16.76859515883624,
+          16.095076694917008
+        ],
+        [
+          -18.79588941095737,
+          15.73396634263444
+        ],
+        [
+          -21.847573134340628,
+          12.28821831538372
+        ],
+        [
+          -20.9916389450146,
+          -14.06622633993497
+        ],
+        [
+          -19.899263455536467,
+          -15.866077979705752
+        ],
+        [
+          -11.013629090459737,
+          -23.584181291139814
+        ],
+        [
+          -9.026825114132293,
+          -23.754635634541415
+        ],
+        [
+          18.379704486346714,
+          -16.755005989206317
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact Protomaps z15 Fosun Foundation footprint. The CLOUD Bistro building at layer 4 is part of the same roof, as the venue confirms."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/520214798",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Aligned to the Fosun Foundation footprint at the Bund Finance Center. The northwestern gallery faces the internal west plaza. The immediate gallery plinth and entrance apron share locally fitted grade."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ed079082bc986a64afdf673120f7780c6425f13d1c32fde5cfef9ec8749bfa5e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:9700f515b6829559c9c8b8645941b412c2039d5aae4484c46c42193977300440",
+          "camera": {
+            "eye": [
+              0,
+              1059.55,
+              0
+            ],
+            "look": [
+              0,
+              9.55,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f2a88f5d18013c8133b101864b0dadbf3a47d89821f2351ff0874f10fda52688",
+          "camera": {
+            "eye": [
+              -49.896906988526055,
+              32.69650026321411,
+              -6.124873303047163
+            ],
+            "look": [
+              0,
+              19.375500164031983,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ee6b679404f72cd4890ad4f7437eb99d7bc50841d0fca1b01880aa3c4ead60ed",
+          "camera": {
+            "eye": [
+              53.11093788639847,
+              35.492000350952154,
+              11.0371543808685
+            ],
+            "look": [
+              0,
+              16.405000114440917,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:627fe65fe7933d96a846b9ab701ff40b303b1c649933117ff6eddc234ca944a6",
+          "camera": {
+            "eye": [
+              -24.134653702484908,
+              11.55,
+              -18.262488621793352
+            ],
+            "look": [
+              -3.553436990105752,
+              18.55,
+              -3.5175397023129924
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9f20d209dc4a70c3c7050cdac1304487023f985aa274338e784b726e702e7a03",
+          "camera": {
+            "eye": [
+              35.41949858012069,
+              15.55,
+              12.54827160738994
+            ],
+            "look": [
+              6.396186582190354,
+              20.55,
+              6.331571464163386
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:8a8060a1c7258af739fbed738a0fd229481a91c3f0a7962fbb3cec0312ef2eef",
+          "camera": {
+            "eye": [
+              -10.689028800551464,
+              58.55,
+              -16.209400460873972
+            ],
+            "look": [
+              0,
+              18.55,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:a353fb99193351953c488aee1bbe3656c580228d3fb7a0271c70894602d2cb64",
+          "camera": {
+            "eye": [
+              -28.204932736530907,
+              12.55,
+              15.699737874492278
+            ],
+            "look": [
+              -9.863470081593482,
+              16.55,
+              7.121232895328609
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35184892303630
+    ],
+    "bottomRanges": [
+      [
+        -1.3000133037567139,
+        -1.3000133037567139,
+        -1.3000133037567139
+      ],
+      [
+        -1.3000133037567139,
+        -1.3000133037567139,
+        -1.3000133037567139
+      ]
+    ],
+    "controls": [],
+    "headingRadians": -2.351117825261066,
+    "base": 9.55,
+    "baseR": 9.55,
+    "structure": 9.550000190734863,
+    "baseVertices": 42,
+    "planetGaps": [
+      -1.3000133037567139,
+      -1.3000133037567139,
+      -1.3000133037567139
+    ],
+    "regionalGaps": [
+      -1.3000133037567139,
+      -1.3000133037567139,
+      -1.3000133037567139
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Fosun Foundation Shanghai immediate plinth and entry",
+        "hash": "sha256:88b0e0540de2063f59cf5895fa801ae1746727aa9973f747cf7ef0b3e085cddb"
+      },
+      {
+        "name": "Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road",
+        "hash": "sha256:5128ea14d39f15d8d3f2512fb3752cf26b5ed9b23f27ff52402421765dd1c7b1"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6860-3347",
+      "hash": "sha256:1265f1a0f8bd60d031b1bc4a01fef9546c49a1549d6798aaa94b54f98f66d259"
+    },
+    {
+      "path": "hd-15-27442-13389",
+      "hash": "sha256:b04b168435b808a43a4159f5f707bb7326f3572df3cbd622b9c90ec8914ee82a"
+    },
+    {
+      "path": "14-13721-6694.png",
+      "hash": "sha256:04e97097efd1b755c13ee39a640cdd4a69c36c2551a4e311935eae7ee9c57015"
+    },
+    {
+      "path": "vis-fosun_foundation_shanghai-terrain.json",
+      "hash": "sha256:76fcdbd69614d6ca11cf9531cdf840635b789fcb71c676b7810ecffb6affc7e1"
+    },
+    {
+      "path": "vis-fosun_foundation_shanghai.json",
+      "hash": "sha256:c92de8e9e63e96359af2b63ba902692f047ab7e0ef861105a765c46c6e636db9"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The gallery faces the plaza across the diagonal Bund Finance Center block. Only the mapped west venue footprint is suppressed. The existing entry grade lies 0.05 m above the model origin on both grids, leaving a 0.15 m lip at the paving and 1.3 m of buried plinth. Separate blocks and the plaza remain clear."
+}

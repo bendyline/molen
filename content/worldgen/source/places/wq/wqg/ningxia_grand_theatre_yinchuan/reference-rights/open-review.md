@@ -1,6 +1,6 @@
 # Ningxia Grand Theatre · Exterior review
 
-2026-12-25 · No openly licensed photograph of the building was found. The searches covered Wikimedia Commons with the Chinese and English names, the categories for Yinchuan, and pictures of People's Square and its museum. The name was searched in simplified and in traditional characters. The shape of the dome and the petals is therefore not confirmed, and the model review stays pending.
+2026-12-25 · No openly licensed photograph of the building was found. The searches covered Wikimedia Commons with the Chinese and English names, the categories for Yinchuan, and pictures of People's Square and its museum. The name was searched in simplified and in traditional characters. The shape of the dome and the petals is therefore not confirmed, and the model review was left pending at this stage.
 
 ## Published facts
 
@@ -17,3 +17,9 @@
 - Eight petals, their width, bulge and height, and the band of glass behind them.
 - The height of 39.65 m and the flat curve of the dome.
 - Beige stone and gray-beige roof. No published source names the roof color.
+
+## 26 December 2026
+
+The three 10 m scenes show a pale rounded roof on the square platform at the east of the forecourt. The published petal design is represented by two equal lobes per side of the square. Their width halves at the crown. Each bows out from the glass toward the edge of the mapped platform and narrows back to the dome. Raising their lower edges over the west entrance clears the doors. The count, curvature and glazing remain estimates.
+
+Contains modified Copernicus Sentinel data 2026. See [scene records and licence](sources.json).

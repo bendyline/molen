@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.scitech_al_khobar",
-  "inputHash": "sha256:a90442129951c3cc5c9b5fb270932814d22bfc9c0abff5b1aef1ffc9365032c5",
-  "sourceHash": "sha256:d3cda1a5ad9bec7e2a92d1d61f02796d65665bf962df61cdab6e8b3c07621ca8",
-  "runtimeHash": "sha256:2021d5b108c1bf6f9a5f0adee41de8d0b7a54f007729007f6a0e7c7ff7624043",
+  "inputHash": "sha256:5274f370842be00f468d916c6af97d3ba91166edfcec068438502c0d1ce3e68a",
+  "sourceHash": "sha256:ad735e1f44c397e74c12859914380fb3e9aacdf6fe3c447479d3f23612c02483",
+  "runtimeHash": "sha256:5051955bdb252324f649a10b5648b34932dcf4c318c7cab8f5883bfed52e172b",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:98faa827f1b7a6dfc92fe06d59aa210d267edbbe9d08fa33518cdad5e088ba29",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:e463ed1ac7ee298996ebbe73ce92e06f6986054ef6404a547c3d7c23653edd5e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -26,223 +27,351 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:8e37973c1ed392096f45a1208a437cf08aa6300ddc0556f71f3275c268ce2b3e",
+      "hash": "sha256:4659414601c402e8077004d22f1e7eaf9ffc48478dc9a1b4f82efc51489b6b74",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ba113a8fabd5c329445b3c9d7e62b8dbfe34e2f1bf72514be3a5f28da03e49bc",
+      "hash": "sha256:5419d37bc61fbc1584a134c90f1466a3a4b362bbd445df966ab7c57345d8bb07",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:11046a01a02f08417c9de5de4c7a4aa5703a967b7285ec054561101fe1883926",
+      "hash": "sha256:d5ef84227e7bfb60938a6f3a8ce626a6fb18f20e54eac4c86fb42a215953483b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6732f248cacdaf4df2e5cb718652ab5b469febf55166a62951651ecb09852a23",
+      "hash": "sha256:60b4c17168cdc1069440a74864f0de418ec45e45fb6973eba33548de9a4bdc88",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/dome-side.png",
-      "hash": "sha256:d5377fde2f1794f236aa0cb778eb8d8214796cdc9986bd7c786fca4dc4d6591b",
+      "hash": "sha256:e5f1fa454c08514a042edc60c2b11289cd42c2d40a81767811a977fbba5cc120",
       "camera": {
         "name": "dome-side",
         "position": [
@@ -259,54 +388,86 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/observatory-side.png",
-      "hash": "sha256:54757edf56249b7a07c4eeae80c5175f1b1af7ebfd2c0128f3686c6fdea71226",
+      "hash": "sha256:93f22130b8cf02aa7e12fef4fe0d864e9eaa5fe67fa27ebb538a1da4c094490d",
       "camera": {
         "name": "observatory-side",
         "position": [
@@ -323,54 +484,86 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/north-side.png",
-      "hash": "sha256:dc8ff1e26e2150ab2540bf5be4a6f03ba03fc99d41845613c8a48e5b3c747085",
+      "hash": "sha256:d5059b2856f3e4c1b37148d0bf8c90392b3d519050da3643a2142579253f2a6f",
       "camera": {
         "name": "north-side",
         "position": [
@@ -387,54 +580,86 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
       }
     },
     {
       "path": "shots/shared/roof.png",
-      "hash": "sha256:f5229d1f53649c7895811c49e1385f6ee28d501bedd24bcab8dac8e1a0923f72",
+      "hash": "sha256:06f5d284a095ea5f47f70d02a028229f6267615a0e76e1e8db771b57b42d3999",
       "camera": {
         "name": "roof",
         "position": [
@@ -451,49 +676,167 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.scitech_al_khobar",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
         "position": [
+          -127.69966266769916,
           0,
-          0,
-          0
+          -128.45214487006888
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 4068,
+        "triangles": 4880,
         "bounds": {
           "min": [
-            -48.503157801553456,
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
             -3.9990140528289917,
             -69.0999984741211
           ],
           "max": [
-            49.10315627567455,
+            49.4057464967493,
             19.399013671359263,
             68.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ca78bca7-4348-4c30-a186-c6a20f0da38b",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "d33f3168-3ecb-4581-8384-4e2bd722ec88",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0e6ed4e9-de06-4ee7-bf5d-aa0551f980ae"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
         },
         "loads": [
           "molen.worldgen.structure.scitech_al_khobar"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 5,
-        "renderedTriangles": 4070
+        "renderedTriangles": 4882
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:c0f23745daed781b1ae3f3e0133e182012bb506bdf6128ab0a32d7f91c7f9df8",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.scitech_al_khobar",
+        "mode": "geographic-flat-terrain",
+        "placementId": "scitech.al.khobar",
+        "position": [
+          -127.69966266769916,
+          0,
+          -128.45214487006888
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 4880,
+        "bounds": {
+          "min": [
+            -48.803956490941346,
+            -3.999014139175415,
+            -69.09999872138724
+          ],
+          "max": [
+            49.40574504714459,
+            19.39901351928711,
+            68.20000051567331
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -48.803955114913364,
+            -3.9990140528289917,
+            -69.0999984741211
+          ],
+          "max": [
+            49.4057464967493,
+            19.399013671359263,
+            68.19999694824219
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0351d329-baf0-4468-a7ea-2fcd2e10cf80",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1ef9db45-0b80-4e42-a75f-4eecd87f4bb4",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "104fb577-41ba-4594-91d1-cecb89cf810e"
+        },
+        "loads": [
+          "molen.worldgen.structure.scitech_al_khobar"
+        ],
+        "selectionBounds": [
+          50.22665018579528,
+          26.318094212455925,
+          50.22921583420472,
+          26.32039389950251
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "scitech.al.khobar",
+            "coordinate": [
+              50.22793,
+              26.31924
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "scitech.al.khobar"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 4882
       }
     }
   ],

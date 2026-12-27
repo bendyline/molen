@@ -1,0 +1,1211 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.leeds_castle",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.leeds_castle",
+    "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa"
+  },
+  "sourceHash": "sha256:8e2d49d4c6310f6e16d88fddd02b372711ca8a1d07066bf7c7580a6859e9c429",
+  "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 5312,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+      "bytes": 77604,
+      "gzipBytes": 20354,
+      "triangles": 878,
+      "cpuBytes": 76188,
+      "gpuBytes": 76188,
+      "errorMeters": 2,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+      "bytes": 267320,
+      "gzipBytes": 81624,
+      "triangles": 2944,
+      "cpuBytes": 258940,
+      "gpuBytes": 258940,
+      "errorMeters": 0.7,
+      "drawCalls": 7
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:cf6650a13206f7e1eed5c72c4d366b2f2c1f83d784d578c0db0584f5e5ec3727",
+      "bytes": 1063236,
+      "gzipBytes": 262294,
+      "triangles": 11775,
+      "cpuBytes": 1054856,
+      "gpuBytes": 1054856,
+      "errorMeters": 0,
+      "drawCalls": 7
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+      "bytes": 1066008,
+      "gzipBytes": 262871,
+      "triangles": 11805,
+      "cpuBytes": 1057628,
+      "gpuBytes": 1057628,
+      "errorMeters": 0,
+      "drawCalls": 7
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:8bf1fdaebd1fbcf1e15c8d61da03e0d6983cff9437067afadca51ce21abfe1ff"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:0b02d1c6153b7a4dfb9cd2244c25acf75c2222524337734cfdc4c390bd7ad820"
+    }
+  },
+  "fixtureEntities": [
+    {
+      "id": "review-lake",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.04,
+            -40
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            384,
+            0.06,
+            384
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#527a85",
+          "shadows": {
+            "cast": false,
+            "receive": false
+          }
+        }
+      }
+    }
+  ],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:f5f58aa389e31a2794cc411a8eeef398f57b290a9f56d76506d62aecb3893997",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 48682,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          88.73500000000001,
+          78.72500000000001,
+          209.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:8eaec3efe0b181cfdb8ad45c1ced0868cb777dddadb2ee53a7efb5fdea67576c",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 48682,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          88.73500000000001,
+          78.72500000000001,
+          209.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:be2515d88d146263c581b7c258af2b1cbf48067364327b97f2e0c0c46be1cf7f",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 48682,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          88.73500000000001,
+          78.72500000000001,
+          209.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:e52185fac6e21c8dd637ef578402af61008f6192b8426840d4bd656da9e699b6",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 48682,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          88.73500000000001,
+          78.72500000000001,
+          209.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:4f0e63822d76ef20ab591c559d2675c472e79bacbd1f4c5b495e46aed8fad13e",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 39821,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:550877aea284d770600bfa10970b9feeed09d713dff54f684cfcb6e96b37e4c3",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 39821,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:e7129fbef4ed32ae7eaa652e4853743e7deb822188b71f79373592c47b4832c1",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 39821,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:b740dd099271186b3528fde1c961315c3662ba219417a3be3791684567d05964",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 39821,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:7c8a8ff3bb0d705bb3a2894b1d21b0183600adecf37722829bd232c30e86b03d",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 37755,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          468.33500000000004,
+          271.125,
+          867.4963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:dcbf80129ad6adfc2430335e958a42807782b16e99bcb741ba9be11c955d82c9",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 37755,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          468.33500000000004,
+          271.125,
+          867.4963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:38cfa3b8405534539584754ecd45a83c877048600453713c8733e35afbc6faeb",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 37755,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          468.33500000000004,
+          271.125,
+          867.4963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:5942a5621c0a14ab9c5df744e5a6300f4f19c8f829ef840b6039f06e4b529013",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 37755,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          468.33500000000004,
+          271.125,
+          867.4963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:d19a58a72ba2a2ece48ac07d325000c945472cc3fb835a0b900acc2f43e751b7",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 32443,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          468.33500000000004,
+          271.125,
+          867.4963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:f98449a3c3e5fc3204742d2fd54175864f512f55b2c93b74b7fad585870747f8",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:256e5a685e851887493bfdab7f65572d02b57af4cdd9c05f6de59cf9d89d737d",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 37755,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:550877aea284d770600bfa10970b9feeed09d713dff54f684cfcb6e96b37e4c3",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:f39fc36b5dddaf5b7ee5d9402fb3a14b2269b51d5e3b6cd8193f39f2226ab0eb",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 39821,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:f68039a7901c4ae090c6dea4080eb72e889e879bd1c27733988fc68003a515ee",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:cf6650a13206f7e1eed5c72c4d366b2f2c1f83d784d578c0db0584f5e5ec3727",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 48652,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:ae4446796ea517392239cdb8fd87936e6f21e90c7c85195706369c464edb2f54",
+      "state": {
+        "assetId": "molen.worldgen.structure.leeds_castle",
+        "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+        "lodHash": "sha256:5aa01a41163de2cc78eb666a3dd90729258505f003d31847d2789eace24da4d9",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 48682,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-review.height.png"
+        },
+        "position": [
+          216.13500000000002,
+          172.32500000000002,
+          430.6963
+        ],
+        "lookAt": [
+          -36.065,
+          39.725,
+          -6.1037
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 2.6,
+        "reviewCenter": [
+          -36.065,
+          11.125,
+          -6.1037
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 21,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 6,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

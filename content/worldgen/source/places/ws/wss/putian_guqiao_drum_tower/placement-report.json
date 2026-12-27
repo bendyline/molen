@@ -1,0 +1,392 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.putian_guqiao_drum_tower",
+  "inputHash": "sha256:6aeae595644a86eb9791159d21a8ea4cfe4acae2a4bd5a43170967d712afb3e7",
+  "sourceHash": "sha256:e544960f0eb86cba4bf8909c657b37ff68386166542c81b2cb5c66c32a501dcb",
+  "runtimeHash": "sha256:aa9a01cfc52f834a5ac46e1bbcc755eb2a2700fd5e935041159af34c6c451cb6",
+  "placementHash": "sha256:8de7cb3eb1bc81b18097a5b2a82028fa2b4f28fbd4aa9a276c91f46cf618f25d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "putian.guqiao.drum.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "putian.guqiao.drum.tower",
+    "title": "Guqiao Drum Tower",
+    "asset": "molen.worldgen.structure.putian_guqiao_drum_tower",
+    "anchor": [
+      119.0093042,
+      25.4342599
+    ],
+    "heading": -0.103,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Putian Guqiao Drum Tower",
+        "Guqiao Tower",
+        "Guqiaolou",
+        "古谯楼",
+        "莆田谯楼",
+        "興化府譙樓"
+      ],
+      "osmFeature": "way/1419595389"
+    },
+    "source": "https://www.openstreetmap.org/way/1419595389",
+    "note": "Fit the southern gate to the long edge of the named Guqiao Tower.",
+    "elevation": 16,
+    "buildingCutout": {
+      "outline": [
+        [
+          -24.8,
+          -11.8
+        ],
+        [
+          24.8,
+          -11.8
+        ],
+        [
+          24.8,
+          11.8
+        ],
+        [
+          -24.8,
+          11.8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1419595389 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      119.009026852,
+      25.434113588,
+      119.009581548,
+      25.434406212
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1419595389",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Fit the southern gate to the long edge of the named Guqiao Tower."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a0bc534b9cf24a0c5f0b222e5326871526c9679545083d064c447ae402df448c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:348de951244ffc8c378eb7aa4cd2f71f2a97691fa6cc8f029fffd5c435d59cec",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b2fd96b1bc9b4afc8b36d101844efdab1f04174be508b6a9e5694f75b394da25",
+          "camera": {
+            "eye": [
+              28.436835012027554,
+              40.0558342218399,
+              45.846797210914566
+            ],
+            "look": [
+              0,
+              26.196931824684142,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2c32b1d7b5f7aa4fae0019c38518292184da28678d75fed7e02ced0de6142895",
+          "camera": {
+            "eye": [
+              0,
+              1066,
+              0
+            ],
+            "look": [
+              0,
+              16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e58442a0928835b30f44ce20e4b260af53b64efebccf38ddbc96f25fb97a4d0f",
+          "camera": {
+            "eye": [
+              28.436835012027554,
+              39.68093328475952,
+              45.846797210914566
+            ],
+            "look": [
+              0,
+              25.82203088760376,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:42e35d8a42861aa01abc54486f0854de94262f5a13c22cb497c6921e025ecf4c",
+          "camera": {
+            "eye": [
+              -26.490472035360717,
+              42.29457771301269,
+              -51.838430641212234
+            ],
+            "look": [
+              0,
+              22.85257968902588,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:69aaf9ec5b8785ac0b75db1f4645fcf2ef08f92b5db966096a6766aa59c4cf28",
+          "camera": {
+            "eye": [
+              1.669933900050658,
+              18,
+              36.36442383387177
+            ],
+            "look": [
+              -0.5140898770755377,
+              26,
+              4.973500939809749
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:119435e75c1b373a0f1ff58c31ccc9eaf3d3ba193f7d3444814652b03323d9f5",
+          "camera": {
+            "eye": [
+              -33.58833849766387,
+              18,
+              -25.186971174921986
+            ],
+            "look": [
+              -10.038102006868412,
+              26,
+              -3.550916515451237
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:cb92f99063648fe4128581d632823b72a008370904fb3e1b653e95a1d78993a7",
+          "camera": {
+            "eye": [
+              10.803025249129483,
+              104,
+              -16.979241604579126
+            ],
+            "look": [
+              0,
+              21,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:82da836fe5e561219d7d250964bce5c22282480996d39f0749ace68d4ba665c1",
+          "camera": {
+            "eye": [
+              34.32862792065264,
+              18,
+              18.025129821595947
+            ],
+            "look": [
+              11.182007223024653,
+              26,
+              3.6691571871786106
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185791684221
+    ],
+    "bottomRanges": [
+      [
+        -2.656965483535828,
+        -2.001861615780058,
+        -1.9995472440189133
+      ],
+      [
+        -1.9999877214431763,
+        -1.9999877214431763,
+        -1.9999877214431763
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0.213,
+        0
+      ],
+      [
+        14.950000000000001,
+        0,
+        0.424,
+        0
+      ],
+      [
+        -14.950000000000001,
+        0,
+        0.2,
+        0
+      ],
+      [
+        0,
+        6.5,
+        0.283,
+        0
+      ],
+      [
+        0,
+        -6.5,
+        0.011,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -0.375
+      ],
+      [
+        14.950000000000001,
+        0,
+        0.101,
+        -0.375
+      ],
+      [
+        -14.950000000000001,
+        0,
+        -0.079,
+        -0.375
+      ],
+      [
+        0,
+        6.5,
+        0.152,
+        -0.359
+      ],
+      [
+        0,
+        -6.5,
+        -0.407,
+        -0.375
+      ]
+    ],
+    "headingRadians": -0.103,
+    "base": 16,
+    "baseR": 16,
+    "structure": 16,
+    "baseVertices": 60,
+    "planetGaps": [
+      -2.656965483535828,
+      -1.9997888196178337,
+      0.0004626341401490208
+    ],
+    "regionalGaps": [
+      -1.9999877214431763,
+      -1.9999877214431763,
+      0.000012278556823730469
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Guqiao Drum Tower entrance grade",
+        "hash": "sha256:255bcec4c96143d88992ae8ca1818fd38e91eb13af96ce2793fc99dee1e05844"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6804-3497",
+      "hash": "sha256:ab698b5ac4d6d28bd6e2b2948c9f5737c360dca4c0851d587e8a0c6e53e39aef"
+    },
+    {
+      "path": "hd-15-27216-13988",
+      "hash": "sha256:7a3e01d5e489d1a7086a47419ecf26a638dada13b4d925cc34c9ed160f855a53"
+    },
+    {
+      "path": "hd-15-27216-13989",
+      "hash": "sha256:f574323a8cd9accc2cbb85911847417d2fe60c51d9b16d1b5556c0428d0d9b94"
+    },
+    {
+      "path": "14-13608-6994.png",
+      "hash": "sha256:e47c66d817aa4db95789aa32c65fb709f379c6b567137ab5e61afde9246a8bcc"
+    },
+    {
+      "path": "prior-putian_guqiao_drum_tower-terrain.json",
+      "hash": "sha256:da4a2a88c0622501480af08dcabffb502372c9540c251a3cd8ae0275e0e768a9"
+    },
+    {
+      "path": "vis-putian_guqiao_drum_tower-terrain.json",
+      "hash": "sha256:4519c269c4589b6bd50179ca1fb606bc07f1f564a8cc7cc8ff26871790d8dc51"
+    },
+    {
+      "path": "vis-putian_guqiao_drum_tower.json",
+      "hash": "sha256:fbc1260c79777dd846d7f09618c8e5ec281255341e8e8026601df4052d0913b0"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Aligned the gallery and arch to the long side of way 1419595389. Road surfaces meet the embedded stone base between 0.011 and 0.424 m above datum on one grid and within centimeters on the other. The street moves at most 0.35 m with peak grade from 6.4% to 6.5%. The walk reaches 9.5%. Water is clear."
+}

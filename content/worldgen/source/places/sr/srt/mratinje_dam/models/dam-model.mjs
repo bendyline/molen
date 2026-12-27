@@ -10,7 +10,7 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 // The LOD cache keys the entry recipe. Include its source-local terrain dependencies.
 const siteInputs = {
   'gorge-fit.json': '598bc26a431506ae3632f8fc8538dce93c3e6fd3f579803d7d8e571e5972b039',
-  'gorge-fit.mjs': 'a0337d1cabb6887300252a51ad8fa9b4f7ce1408f965048ae68beb1e7f9c04be',
+  'gorge-fit.mjs': '1c3baf11efdf9c2fd8cf0ff76e8420c30428710366b63f146d9bcce5d36b4d07',
 };
 for (const [path, expected] of Object.entries(siteInputs)) {
   const source = readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
@@ -131,7 +131,7 @@ function strip(out, m, a, b, h, k, near, far) {
 function shell(out, d, a, b, h, k, side) {
   const xs = [
       a,
-      ...crest.filter(([u], i) => u > a && u < b && (d.detail > 0 || i % 3 === 0)).map(([u]) => u),
+      ...crest.filter(([u], i) => u > a && u < b && (d.detail > 0 || i % 5 === 0)).map(([u]) => u),
       b,
     ],
     hs = [h, ...sections.filter(([v]) => v > h && v < k).map(([v]) => v), k];
@@ -488,7 +488,7 @@ export function buildDamLevel(out, level) {
   }
   inspectionGallery(out, d);
 }
-export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'), { ground: ['rock'], grade: -10, maxTriangles: 1000 });
-export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'), { ground: ['rock'], grade: -10 });
-export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'), { ground: ['rock'], grade: -10 });
-export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'), { ground: ['rock'], grade: -10 });
+export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'), { grade: -10, maxTriangles: 1000 });
+export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'), { grade: -10 });
+export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'), { grade: -10 });
+export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'), { grade: -10 });

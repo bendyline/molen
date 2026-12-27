@@ -1,8 +1,23 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:ad0287bc073bbb59d34f52a8454464d194822d2dbcfe771e712a0f355ec2fac8",
+    "levels": [
+      2.15
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ponte_25_de_abril",
-  "inputHash": "sha256:caad6abf7cd6af8bc9b1d4f7ff9b375eeaf9323fb2c75c052516e9227ed7cb63",
+  "inputHash": "sha256:f1aad395e37f6e33604fe607d0b2d4143f451c5b8227297ffbf7e321930e3207",
+  "sourceHash": "sha256:9af41e0b712ec2f2a79e8788e434716ca482733aa45806f49f49ae8123719099",
+  "runtimeHash": "sha256:7082d63b2dcbe83c673c7d5a260c4774995e57a24c32f80ac8a1efaa4e04b7df",
   "placementHash": "sha256:ee510dcf894d2b3e988c8ce5cc79954895aebb20932ac85bed02fbe8a4d0e98d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ponte.25.de.abril",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "ponte.25.de.abril",
     "title": "25 de Abril Bridge",
@@ -1462,5 +1477,752 @@
     "source": "https://www.openstreetmap.org/way/10073105",
     "note": "Origin at the middle between the towers, +X north to Lisbon. replaceRoads takes both carriageways off up to 10 m short of the ends of the mapped bridge and hands the road's heights, 70.2 m at Almada and 43.6 m at Alvito, to the motorway; a second deck does the same for both tracks, 41.2 m at Alvito. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:17634f71fd0a9ac0d3fa01b64042fc6e2afa83dddee1d4cf263fd3f91fd497bc",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9a05cee977994fbe055c804dbdcefa46f2a533c3daaab8f7e54159822989846c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:8a8868161cc0164d47283f7f6d624ea1e633fd23f055d8870a899a77cbda6ab3",
+          "camera": {
+            "eye": [
+              0,
+              3500,
+              0
+            ],
+            "look": [
+              0,
+              179.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2eec7b55466ddab3b8247a60f42597c55ae3e7f364707e701fbb54d9f8b7e3f1",
+          "camera": {
+            "eye": [
+              4184.169726762413,
+              2152.506,
+              -2677.163711822823
+            ],
+            "look": [
+              0,
+              179.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4fa2d60bac75963baee9202f719a5aa5b68d5cd1bef28a1783cc9ef67339ee57",
+          "camera": {
+            "eye": [
+              -4184.169726762413,
+              2152.506,
+              2677.163711822823
+            ],
+            "look": [
+              0,
+              179.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ca488e6e24ff5cc45d15d9d17664d24cc7b2ccb38f70715dd590f6e8bcc6bd91",
+          "camera": {
+            "eye": [
+              -388.2250566842415,
+              8,
+              219.50240400168175
+            ],
+            "look": [
+              75.11910768401637,
+              95,
+              433.5402168896874
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f7ddbce67ea8ecb5cce5e75122feb267579c2a236aa5233ea8301d92796ab791",
+          "camera": {
+            "eye": [
+              -8.974084338618212,
+              128,
+              651.0909812079134
+            ],
+            "look": [
+              86.55769908135522,
+              112,
+              499.55656809788974
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:537b4d639282cb6f8637de30e973707ca87f7f0487dcd5c163adb52852959fa7",
+          "camera": {
+            "eye": [
+              -51.215673654315964,
+              85,
+              -326.0429339398948
+            ],
+            "look": [
+              -86.55769908135522,
+              118,
+              -499.55656809788974
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:46fd7219f5e3841a2932b36b451b01abf0df947dca9430d5689be0c8797946f4",
+          "camera": {
+            "eye": [
+              -326.59600989862344,
+              15,
+              -1064.8756013348686
+            ],
+            "look": [
+              -203.16304123631699,
+              46,
+              -1172.5292229516544
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:b99fd74c202872ef84b347379d287479b16d0ff47640e1b5793dc415165d016c",
+          "camera": {
+            "eye": [
+              -325.0601743370515,
+              34,
+              -1466.0272449923862
+            ],
+            "look": [
+              -220.87028088274002,
+              50,
+              -1626.1661412730186
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:84f7a78f710aaecf230ffa5655de5b2d335d40c3faf0e98b997bc425adceed14",
+          "camera": {
+            "eye": [
+              -22.85620227634689,
+              66,
+              -2152.702393276298
+            ],
+            "look": [
+              -79.68257840890351,
+              42,
+              -2041.3661324461393
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:c5ad7e90b171c942ea7f320f6646509cf78f2ad79d8df9fe6e880e3b105ec981",
+    "deckEnds": [
+      [
+        70.2,
+        68.51,
+        68.31
+      ],
+      [
+        43.6,
+        41.64,
+        41.92
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184382161937,
+          [
+            2084.15,
+            279.22
+          ],
+          [
+            1468.86,
+            14.84
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            1467.07,
+            25.18
+          ],
+          [
+            2080.83,
+            288.81
+          ]
+        ],
+        [
+          35184394369991,
+          [
+            1468.3,
+            18.06
+          ],
+          [
+            2063.39,
+            296.67
+          ]
+        ],
+        [
+          35184398828730,
+          [
+            2060.64,
+            300.22
+          ],
+          [
+            1467.59,
+            22.19
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            1498.13,
+            20.62
+          ],
+          [
+            503.6,
+            -5.76
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            501.65,
+            5.49
+          ],
+          [
+            1496.38,
+            30.73
+          ]
+        ],
+        [
+          35184394369991,
+          [
+            502.93,
+            -1.86
+          ],
+          [
+            1497.58,
+            23.84
+          ]
+        ],
+        [
+          35184398828730,
+          [
+            1496.86,
+            27.97
+          ],
+          [
+            502.33,
+            1.59
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            533.83,
+            -5.49
+          ],
+          [
+            -464.91,
+            -7.53
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            -467.14,
+            5.33
+          ],
+          [
+            531.92,
+            5.53
+          ]
+        ],
+        [
+          35184394369991,
+          [
+            -465.75,
+            -2.71
+          ],
+          [
+            533.2,
+            -1.81
+          ]
+        ],
+        [
+          35184398828730,
+          [
+            532.56,
+            1.86
+          ],
+          [
+            -466.35,
+            0.74
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            -1133.18,
+            6.54
+          ],
+          [
+            -436.87,
+            5.37
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            -434.64,
+            -7.49
+          ],
+          [
+            -1133.38,
+            -4.62
+          ]
+        ],
+        [
+          35184394369991,
+          [
+            -1133.43,
+            -1.55
+          ],
+          [
+            -435.48,
+            -2.67
+          ]
+        ],
+        [
+          35184398828730,
+          [
+            -436.08,
+            0.78
+          ],
+          [
+            -1133.23,
+            2.74
+          ]
+        ]
+      ],
+      "after": [
+        [
+          35184382161937,
+          [
+            2084.15,
+            279.22
+          ],
+          [
+            2069.66,
+            274.49
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            2066.75,
+            284.15
+          ],
+          [
+            2080.83,
+            288.81
+          ]
+        ],
+        [
+          35184394369991,
+          [
+            2054.56,
+            289.33
+          ],
+          [
+            2063.39,
+            296.67
+          ]
+        ],
+        [
+          35184398828730,
+          [
+            2060.64,
+            300.22
+          ],
+          [
+            2051.79,
+            292.65
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            -1133.18,
+            6.54
+          ],
+          [
+            -1121,
+            6.29
+          ]
+        ],
+        [
+          35184382161937,
+          [
+            -1121,
+            -4.92
+          ],
+          [
+            -1133.38,
+            -4.62
+          ]
+        ]
+      ],
+      "joins": [
+        [
+          35184603995450,
+          [
+            2080.83,
+            288.81
+          ],
+          [
+            2166.1,
+            315.41
+          ],
+          [
+            43.6,
+            45.897
+          ]
+        ],
+        [
+          35184603995450,
+          [
+            2240.33,
+            319.76
+          ],
+          [
+            2084.15,
+            279.22
+          ],
+          [
+            44.777,
+            43.601
+          ]
+        ],
+        [
+          35184394723936,
+          [
+            -1133.38,
+            -4.62
+          ],
+          [
+            -1429.21,
+            -33.64
+          ],
+          [
+            70.2,
+            70.444
+          ]
+        ],
+        [
+          35184394723936,
+          [
+            -1435.98,
+            5.4
+          ],
+          [
+            -1133.18,
+            6.54
+          ],
+          [
+            70.074,
+            70.2
+          ]
+        ],
+        [
+          35184442050807,
+          [
+            -1188.57,
+            -6.85
+          ],
+          [
+            -1427.54,
+            -43.29
+          ],
+          [
+            70.023,
+            72.947
+          ]
+        ],
+        [
+          35184558980026,
+          [
+            -1442.34,
+            42.14
+          ],
+          [
+            -1190.66,
+            7.93
+          ],
+          [
+            73.221,
+            70.086
+          ]
+        ]
+      ]
+    },
+    "features": [
+      "way/10073105 v40"
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -2.67948651927054,
+        "half": -1,
+        "probes": 12,
+        "below": 12,
+        "maxEmbed": 8.000014901161194,
+        "minY": -8
+      },
+      {
+        "maxGap": -4.8325007233213455,
+        "half": 1,
+        "probes": 20,
+        "below": 20,
+        "maxEmbed": 9.629784155950915,
+        "minY": -8
+      }
+    ],
+    "planetGaps": [
+      -10.926751876662934,
+      -7.296723868089543,
+      -2.67948651927054
+    ],
+    "regionalGaps": [
+      -11.060265380487976,
+      -6.935796304433325,
+      -3.9252352530933194
+    ],
+    "grades": [
+      {
+        "name": "lisbon-cathedral",
+        "hash": "sha256:c596786d8cb158c14eea6ef6734aedd76d97afca430d3131fbc0398bfb636cc3"
+      },
+      {
+        "name": "praca-do-comercio",
+        "hash": "sha256:451aaa30f911f304a68ea7acc3dbc8d3eb1266c6d94fd1dc4deabe7321460b22"
+      },
+      {
+        "name": "ponte-25-de-abril-pragal",
+        "hash": "sha256:8b39f51a6eed94b9c23b27e205ccd402135f7bbb36200eaa6eb776272c6d4bc2"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-15546-12557",
+      "hash": "sha256:7e17bca3970fe31f729bce53e83a75b5e769243e344c39aa7dbaecf78405f1dc"
+    },
+    {
+      "path": "hd-15-15546-12558",
+      "hash": "sha256:94a92bddd020d84e5bc6e674b1d329f59d84bd4172cb16d51e2c2ae01bf5c024"
+    },
+    {
+      "path": "hd-15-15546-12559",
+      "hash": "sha256:2bac496590b4e285339faa1a69dbc3b7fb3d35c29e3c0bf263737d968886e003"
+    },
+    {
+      "path": "hd-15-15546-12560",
+      "hash": "sha256:c5518a989aaefd9ff6fa782a5091790d462bc971755c79b7bbf67f10c5a2cceb"
+    },
+    {
+      "path": "hd-15-15546-12561",
+      "hash": "sha256:a13279f2488ba3839b7a3a0ec56978b958d1ee1ea4ec59385dc3232623d45c86"
+    },
+    {
+      "path": "hd-15-15547-12557",
+      "hash": "sha256:2357a5ebdd237596fd8e730048ddf696bf26c916c62a3dc802e8a979bc8b4761"
+    },
+    {
+      "path": "hd-15-15547-12558",
+      "hash": "sha256:27aeccc42fd034a4b9e37bae3b1b792051bd39bf42a12a7137ea0306a62691ad"
+    },
+    {
+      "path": "hd-15-15547-12559",
+      "hash": "sha256:7ae0034e09c8daebdb80147e744f1ee30221db1d5c9740ffeb735e099f569301"
+    },
+    {
+      "path": "hd-15-15547-12560",
+      "hash": "sha256:1d8408d2386fdc9de7fc06e82780b7103b6816b76e8adab2036b515f9f4a5f78"
+    },
+    {
+      "path": "hd-15-15547-12561",
+      "hash": "sha256:e76bc7d5cfff358925916eab90cb9f8fec15dce34c9fa19e0abf630a2184f7b8"
+    },
+    {
+      "path": "hd-15-15548-12557",
+      "hash": "sha256:b67fd4f27e4245714ea65a8cf2ee74959fd9832d50b657e3902dcd4a03691817"
+    },
+    {
+      "path": "hd-15-15548-12558",
+      "hash": "sha256:f1a38e6e388d4eca520392ff952a6bb7b280868b6bc605091ea251293a8fbd6d"
+    },
+    {
+      "path": "hd-15-15548-12559",
+      "hash": "sha256:3556c4ff0e9684abadd6ab9d92cb079a393319a9456d788cfcc23f0f6fd6b6d1"
+    },
+    {
+      "path": "hd-15-15548-12560",
+      "hash": "sha256:becdbc2597145bf86a6d556727a549a2ea907c06d87c0cac85faf69d5a21952d"
+    },
+    {
+      "path": "hd-15-15548-12561",
+      "hash": "sha256:1f7a7b26bc40966dea9f42c417cc3ed9262111e28aa1fe5b8388c386c9b0fdf3"
+    },
+    {
+      "path": "hd-15-15549-12557",
+      "hash": "sha256:c0c3e312f46cf4711291771eb7ca161744cd2f8253c4996c4ef8228a056308b5"
+    },
+    {
+      "path": "hd-15-15549-12558",
+      "hash": "sha256:185330f2d6257092841eaf79f471ff243689f98798721a1e66e57393943a2c19"
+    },
+    {
+      "path": "hd-15-15549-12559",
+      "hash": "sha256:b704fe59239d822cf908031c28a15880e1054bae55b7d3b8de83ca851682374e"
+    },
+    {
+      "path": "hd-15-15549-12560",
+      "hash": "sha256:a498567486c3ed0828aab4677c58125170ea7e1d850e11eed351e7ac126684e5"
+    },
+    {
+      "path": "hd-15-15549-12561",
+      "hash": "sha256:5b6eade863a42add44ed75df614fd41059dcf6796a1ca841714528ed1539fd3a"
+    },
+    {
+      "path": "hd-15-15550-12557",
+      "hash": "sha256:10f35f17fafb9414cf7e05d3e3bce626612fd199dba5d4ad16552571f14eb4a6"
+    },
+    {
+      "path": "hd-15-15550-12558",
+      "hash": "sha256:19fe2884fa3f33a606f104213bc200f387ae6b125a244d190899afadf795b9db"
+    },
+    {
+      "path": "hd-15-15550-12559",
+      "hash": "sha256:87b0852d089a3fef2c9ce9ff83ac2b43b596cd9046761677160a0e1f098e19c7"
+    },
+    {
+      "path": "hd-15-15550-12560",
+      "hash": "sha256:5a17c1286ab34362c847e4e9d55b2dd60b10df9a5f5948995a046349c24598e0"
+    },
+    {
+      "path": "hd-15-15550-12561",
+      "hash": "sha256:a75aa8f441af8dc5da011488bb1aaa822277765f93770d94def61475a27e82ee"
+    },
+    {
+      "path": "hd-15-15551-12557",
+      "hash": "sha256:ed98d249ca37b72933b01abf5ceacdf2c7f7e43e51c521e71178c8069ab012eb"
+    },
+    {
+      "path": "hd-15-15551-12558",
+      "hash": "sha256:1197cd6a25daf4a8b75d06b06ca8e3061d05731d9bef9a7bb7df185b412a9d1c"
+    },
+    {
+      "path": "hd-15-15551-12559",
+      "hash": "sha256:671096f87708dfc52dd252543be6f5f88171f34ea25bd61e4362534bbb0d6c74"
+    },
+    {
+      "path": "hd-15-15551-12560",
+      "hash": "sha256:5ba12ec7e9fa08facd728974ce91414198ade2bc4fccb5285e24fd5464466236"
+    },
+    {
+      "path": "hd-15-15551-12561",
+      "hash": "sha256:aa75cc2413e727a529d4b3dbf1bf1547acccdba0d66682951f88df05d4135bb3"
+    },
+    {
+      "path": "world-13-3886-3139",
+      "hash": "sha256:a1182a6b1ac210125785127533078b42e0f8d577c79ebec58bc88b9f282f41bb"
+    },
+    {
+      "path": "world-13-3887-3139",
+      "hash": "sha256:98438950c330f1519e74bb5e57fe27022e6b6c92fe27caf0bfdf99c246e03d35"
+    },
+    {
+      "path": "world-13-3886-3140",
+      "hash": "sha256:100ea2d2360d0f91ae7414e631195b13f8e2737aaa289f265609c0e8dfae7295"
+    },
+    {
+      "path": "world-13-3887-3140",
+      "hash": "sha256:c539fce5e9d3bb64beb6408dd08079a5cde09baf7a21cc8888b172fd651f68c0"
+    },
+    {
+      "path": "terrarium-14-7773-6278",
+      "hash": "sha256:520498465268d660c75841146d30c4dcf286a3898b97710f1d8f84a1985e7039"
+    },
+    {
+      "path": "terrarium-14-7774-6278",
+      "hash": "sha256:96249cf5aa8bd3254d71e859fdc03c200f5ddf9f4e849b63aa9c656edd15cc04"
+    },
+    {
+      "path": "terrarium-14-7775-6278",
+      "hash": "sha256:d245aeda9605eba818eccbf796603b4b22a1154321a386e9176c39f6deb2e6ce"
+    },
+    {
+      "path": "terrarium-14-7773-6279",
+      "hash": "sha256:7e9873d3c07316c353080520d62fa68e8044276b46fe18536a80b39ff9a4cdbb"
+    },
+    {
+      "path": "terrarium-14-7774-6279",
+      "hash": "sha256:8140d6ff69a3a020cd16380e6e8a32cce226e41a0ce222e570d7048652b43edc"
+    },
+    {
+      "path": "terrarium-14-7775-6279",
+      "hash": "sha256:6b9acf9fcfe97faa3c7fa3a284a55c1c3b98338de68cc3c456812a6ed796dbb9"
+    },
+    {
+      "path": "terrarium-14-7773-6280",
+      "hash": "sha256:47feff726f0d41969065f448522a464e83bca3f500cbe6eca226d6cf821a4bd0"
+    },
+    {
+      "path": "terrarium-14-7774-6280",
+      "hash": "sha256:69d768197aa774b37657e236544d13803779c59d632ef60ee5830cef6f0fac8a"
+    },
+    {
+      "path": "terrarium-14-7775-6280",
+      "hash": "sha256:72d06eb3070fab7d0ad2119ed90330af09bf37f6072e4ce5fa11cc237ff9c3de"
+    }
+  ],
+  "notes": "Aligned north from Almada over the Tagus at 2.15 m. The staged crossing retains its two main supports and all 32 low probes seat. The road and rail replacement test reduces 16 overlapping paths to six approach pieces. Deck joins reach 70.2 m at Almada and 43.6 m at Alvito."
 }

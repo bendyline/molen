@@ -293,7 +293,7 @@ function towerBody(o, c, outline, y0, y1, rows = c.rows) {
   for (let i = 0; i < r.length; i++) {
     const f = face(r[i], r[(i + 1) % r.length]);
     if (c.far) {
-      panel(o, c, f, 0, f.L, y0, y1, 0, 'wall', C.wall);
+      panel(o, c, f, 0, f.L, y0, y1, 0, 'wall', lin('929b9f'));
       continue;
     }
     const N = Math.max(1, Math.ceil(f.L / c.bay)),

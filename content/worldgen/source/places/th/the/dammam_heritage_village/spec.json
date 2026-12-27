@@ -6,38 +6,195 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 50.1206131,
-    "latitude": 26.4919366
+    "longitude": 50.12055618978848,
+    "latitude": 26.491881173946574
   },
-  "visualBrief": "Model the five-story purpose-built sand-clad museum with round corner bastions, crenellations, arched dark doors and windows, and recessed upper terraces. Use official guide and visible exterior photographs for the exterior sequence.",
+  "visualBrief": "A broad five-storey castle-style museum with a pair of round towers flanking the northeast gate. Lower square projections mark the rear.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is the three-arch visitor frontage. Published attraction locator supplies a provisional anchor. Site review must resolve the main block center, forecourt approach and frontage bearing."
+    "front": "+Z northeast toward the arched gate",
+    "origin": "Foundation datum 4.01 m below the estimated entrance grade"
   },
   "sourceFacts": {
     "reportedStoreys": 5,
-    "appearance": "Sand-colored fortress walls, rounded end towers, light battlements and pointed visitor arches"
+    "style": "Castle-style museum"
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "The stepped footprint of OSM building 723109984 fixes the body, gate projections and bastions. No architectural photograph is used.",
   "referencePages": [
-    "https://www.ithra.com/application/files/4417/0539/2124/Guide_Ithra_-English.pdf#page=10",
-    "https://steller.co/p/heritage-village-3JjXkxhFdc7FbGE2GqySpdX",
-    "https://maaleam.com/en/sa/dammam/dammam-heritage-village",
-    "https://www.thrillophilia.com/tours/half-day-dammam-sightseeing-tour"
+    "https://www.openstreetmap.org/way/723109984/history/1",
+    "https://www.openstreetmap.org/way/12910690",
+    "https://www.openstreetmap.org/way/723276089",
+    "https://www.openstreetmap.org/way/724165862",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
+    "https://www.ithra.com/application/files/4417/0539/2124/Guide_Ithra_-English.pdf#page=10"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "dammam.heritage.village",
+    "title": "Dammam Heritage Village",
+    "asset": "molen.worldgen.structure.dammam_heritage_village",
     "anchor": [
-      50.1206131,
-      26.4919366
+      50.12055618978848,
+      26.491881173946574
     ],
-    "heading": -0.2,
-    "groundModelY": 0,
-    "source": "https://steller.co/p/heritage-village-3JjXkxhFdc7FbGE2GqySpdX",
-    "sourceDocument": "site-reference.json",
-    "note": "Model +Z is the three-arch visitor frontage. Published attraction locator supplies a provisional anchor. Site review must resolve the main block center, forecourt approach and frontage bearing. Pending native viewer footprint, terrain contact and overlap review."
+    "heading": 2.1446,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/723109984",
+    "note": "The mapped castle-like outline on the Ash Shati Al Gharbi waterfront matches the large bright roof in Sentinel-2. OSM way 723109984 gives a pair of rounded projections about 17 m apart on the northeast, flanking the central entrance bay. +Z faces this inferred public approach. The narrower square pair and larger corner sit at the back. Wall heights, roof steps and entrance appearance are estimates.",
+    "mapIdentity": {
+      "featureIds": [
+        "way/723109984"
+      ],
+      "osmFeature": "way/723109984",
+      "names": [
+        "Dammam Heritage Village"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          40.018,
+          -37.588
+        ],
+        [
+          40.02,
+          -25.368
+        ],
+        [
+          37.703,
+          -25.371
+        ],
+        [
+          37.688,
+          33.424
+        ],
+        [
+          18.86,
+          33.414
+        ],
+        [
+          18.855,
+          36.744
+        ],
+        [
+          11.604,
+          36.744
+        ],
+        [
+          10.335,
+          38.237
+        ],
+        [
+          8.396,
+          39.083
+        ],
+        [
+          6.529,
+          38.28
+        ],
+        [
+          5.007,
+          36.739
+        ],
+        [
+          2.204,
+          37.466
+        ],
+        [
+          -2.981,
+          37.614
+        ],
+        [
+          -5.476,
+          36.737
+        ],
+        [
+          -6.496,
+          38.13
+        ],
+        [
+          -8.447,
+          38.933
+        ],
+        [
+          -10.303,
+          38.053
+        ],
+        [
+          -11.519,
+          36.734
+        ],
+        [
+          -18.355,
+          36.729
+        ],
+        [
+          -18.355,
+          33.407
+        ],
+        [
+          -35.134,
+          33.404
+        ],
+        [
+          -35.116,
+          -33.764
+        ],
+        [
+          -11.939,
+          -33.755
+        ],
+        [
+          -11.938,
+          -38.677
+        ],
+        [
+          -6.68,
+          -38.672
+        ],
+        [
+          -6.683,
+          -35.447
+        ],
+        [
+          5.002,
+          -35.439
+        ],
+        [
+          5.002,
+          -38.535
+        ],
+        [
+          10.421,
+          -38.532
+        ],
+        [
+          10.423,
+          -32.896
+        ],
+        [
+          29.603,
+          -32.896
+        ],
+        [
+          29.604,
+          -37.593
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the mapped building way 723109984. Keep adjoining buildings outside the mask."
+    },
+    "bounds": [
+      50.12000942,
+      26.49142415,
+      50.12108031,
+      26.49237601
+    ],
+    "elevation": 0.15,
+    "groundModelY": 4.01,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -106,34 +263,34 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The OSM building is unnamed. Attribution follows the distinctive castle plan at the heritage attraction in the Corniche district.",
+    "Finish, individual openings, setbacks, crest details, stair and exact elevations are generic estimates."
   ],
   "qaCameras": [
     {
       "name": "front-overview",
       "position": [
-        69,
-        39,
-        90
+        91,
+        46,
+        115
       ],
       "lookAt": [
         0,
-        10,
-        0
+        11,
+        2
       ],
       "fov": 45
     },
     {
       "name": "reverse-overview",
       "position": [
-        -66,
-        42,
-        -81
+        -98,
+        44,
+        -114
       ],
       "lookAt": [
         0,
-        10,
+        11,
         0
       ],
       "fov": 45
@@ -141,33 +298,33 @@
     {
       "name": "close-detail",
       "position": [
-        14,
+        8,
         9,
-        40
+        62
       ],
       "lookAt": [
-        0,
-        8,
-        15
+        -1,
+        10,
+        35
       ],
-      "fov": 45
+      "fov": 48
     }
   ],
   "size": [
-    52,
-    21.75,
-    38
+    75.52000045776367,
+    25.239999771118164,
+    77.98999786376953
   ],
   "actualBounds": {
     "min": [
-      -26,
+      -35.380001068115234,
       0,
-      -18
+      -38.79999923706055
     ],
     "max": [
-      26,
-      21.75,
-      20
+      40.13999938964844,
+      25.239999771118164,
+      39.189998626708984
     ]
   },
   "sharedSurfaces": [
@@ -193,10 +350,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4455,
-    "vertices": 9233,
+    "triangles": 6120,
+    "vertices": 12454,
     "materials": 4,
-    "bytes": 388664,
-    "sha256": "sha256:e03c7b26b00b2ad555827c1d7c07c315403c0e1599ab44e1d1dfe3ada75af945"
+    "bytes": 524680,
+    "sha256": "sha256:249ee912515fb0f7e4ff5e943593a8e1561028aacf4bbcebd509e0535cb7b17c"
   }
 }

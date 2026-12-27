@@ -1,0 +1,336 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hanoi_childrens_palace_nam_tu_liem",
+  "inputHash": "sha256:ee79501fb43f8341935fbbf925418b42c04f477d8355feb282c2bb2a9dc3c045",
+  "sourceHash": "sha256:f7067b7376fe508130984dba2a0ac4bf0eab26728a25eb8c4b39b8198874f9e9",
+  "runtimeHash": "sha256:e9b720f566aeb31f7fc448611bae72ee1382683ee1aa5d0da665082d3ac680f4",
+  "placementHash": "sha256:d6179ce2e7ad605bea50ac7163df8df2ec7e5c9065023221bf2907545fb63976",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hanoi.childrens.palace.nam.tu.liem",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "hanoi.childrens.palace.nam.tu.liem",
+    "title": "Hanoi Children’s Palace, Nam Từ Liêm",
+    "asset": "molen.worldgen.structure.hanoi_childrens_palace_nam_tu_liem",
+    "anchor": [
+      105.7807792,
+      21.02524315
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/932758885",
+    "note": "Use the center of the campus bounds on OSM way 932758885. The six-storey wing and western tower are north of the paired domes, joined by the elevated crossing of way 1209484060.",
+    "elevation": 9,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/932758885",
+      "names": [
+        "Hanoi Children's Palace",
+        "Cung Thiếu nhi Hà Nội"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -89,
+          -65
+        ],
+        [
+          75,
+          -65
+        ],
+        [
+          75,
+          84
+        ],
+        [
+          -89,
+          84
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Retain the park and replace only the mapped campus buildings, domes and raised connector."
+    },
+    "bounds": [
+      105.779903426,
+      21.024470599,
+      105.781654974,
+      21.026015701
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/932758885",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the center of the campus bounds on OSM way 932758885. The six-storey wing and western tower are north of the paired domes, joined by the elevated crossing of way 1209484060."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:0536646b59750d10c4809af3bccca375e40a7b41206527cbfa4c71f1a8285490",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:333576f9539fa8a3dc09e834fdb57130a1d0f0754362b8603a6cb1011da9f91b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:7a22b55e205fece51fa6e9e72be522f0b84b0cf40437c8cc81b756ea0bb911fb",
+          "camera": {
+            "eye": [
+              0,
+              1059,
+              0
+            ],
+            "look": [
+              0,
+              9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:78f47e4132b33885b7f2baad1db0049ba5e465376ef6f10a807bc5ce84ba8ed9",
+          "camera": {
+            "eye": [
+              111.17500114440918,
+              84.19799972534179,
+              160.88700042724608
+            ],
+            "look": [
+              -6.649997711181641,
+              38.239999999999995,
+              8.500001907348633
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:225eaebecd7d3b97e2daef03f2cfb07e6326f5164720ea80e99b363942bbe613",
+          "camera": {
+            "eye": [
+              -119.76199661254883,
+              90.41199981689454,
+              -165.8809963989258
+            ],
+            "look": [
+              -6.649997711181641,
+              29.4,
+              8.500001907348633
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:6dae8172256a754cbbae6128d20ae903a79ed0cc682573439a4f91c4ba9eb3ab",
+          "camera": {
+            "eye": [
+              -112,
+              22,
+              73
+            ],
+            "look": [
+              -28,
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:e72e8ac5f8b6191936c75a292f43b65fdb374a8cd3e9e1fdc870e1bb52803955",
+          "camera": {
+            "eye": [
+              123,
+              24,
+              -20
+            ],
+            "look": [
+              45,
+              20,
+              -15
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:82efd3197144bcad62ed88cc24a06f1888560193f7bcc58073662a9df6055137",
+          "camera": {
+            "eye": [
+              30,
+              207,
+              -10
+            ],
+            "look": [
+              0,
+              23,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:f9607b584bb3ee7cb1bcd5935140051d7fe0b41799e8bc2488cd9c07a47c1f83",
+          "camera": {
+            "eye": [
+              57,
+              12.6,
+              9
+            ],
+            "look": [
+              20,
+              17,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185581572887,
+      35185581572888,
+      35185581572889,
+      35185581572890,
+      35185581572891,
+      35185581572892,
+      35185581572893,
+      35185581572894,
+      35185689162635,
+      52776574489142
+    ],
+    "bottomRanges": [
+      [
+        -8.301215666803046,
+        -2.5279901027679443,
+        -1.1917090664878742
+      ],
+      [
+        -8.859996182782538,
+        -4.838376022452394,
+        -1.7762139308131282
+      ]
+    ],
+    "controls": [
+      [
+        -69.2,
+        -0.6,
+        -3.703,
+        -2.669
+      ],
+      [
+        -38,
+        -38,
+        1.468,
+        2.58
+      ],
+      [
+        12,
+        -29,
+        1.584,
+        2.139
+      ],
+      [
+        -16.7,
+        54.9,
+        -2.472,
+        -1.682
+      ],
+      [
+        31,
+        43.1,
+        -2.472,
+        -0.786
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 9,
+    "baseR": 9,
+    "structure": 9,
+    "baseVertices": 612,
+    "planetGaps": [
+      -8.301215666803046,
+      -2.5279901027679443,
+      -1.1917090664878742
+    ],
+    "regionalGaps": [
+      -8.859996182782538,
+      -5.057432406904695,
+      -1.7762139308131282
+    ],
+    "waterSamples": [
+      3.0835022630081994,
+      6.043275950516545,
+      6.527990102767944
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6503-3606",
+      "hash": "sha256:92b9fdd9a346fadbf6cdbb76095dabcf6d293d58bc4934fb07f75b14b2a75337"
+    },
+    {
+      "path": "hd-15-26012-14425",
+      "hash": "sha256:0a93b60db379db25262bf132076ece7d6407416eaddb7edf868d851b4fbc6cae"
+    },
+    {
+      "path": "14-13006-7212.png",
+      "hash": "sha256:dd84b53c02e3784b63a3a1bd180f8177117514fdd86f14ee554760b861a5f23f"
+    },
+    {
+      "path": "vis-hanoi_childrens_palace_nam_tu_liem-terrain.json",
+      "hash": "sha256:0f7406cfffcea3022239f0ea4ea7a4cd3ad580f1a6540f108ed8a6a11972d3b1"
+    },
+    {
+      "path": "vis-hanoi_childrens_palace_nam_tu_liem.json",
+      "hash": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The OSM way 932758885 v6 bounds set the origin and native north is local negative Z. Checked the tower over way 1317073803 v1 and the two halls over ways 1209484055 and 1209484056 v1. The cutout removes the ten corresponding campus features and leaves all 16 neighboring features. The native ground varies between the sloping north wing and the lake edge. At an estimated 9 m datum all 612 sampled footing vertices penetrate both grids by at least 1.19 m. The 26 raised points near the gap are the five-metre-high crossing. No site grade changes the lake or the perimeter."
+}

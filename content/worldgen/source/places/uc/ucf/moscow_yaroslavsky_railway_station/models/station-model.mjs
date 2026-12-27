@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 /** Original whole Yaroslavsky passenger terminal with its individual historic silhouette. */
 import {
   beam,
@@ -1447,7 +1448,7 @@ export function buildStationLevel(o, level = 'master') {
         box(o, c, x - 0.8, x + 0.8, 14, 14.7, b[1] + 4, b[1] + 6, 'metal');
     }
 }
-export const buildStationSkyline = outwardFaces((o) => buildStationLevel(o, 'skyline'), { grade: -5, maxTriangles: 1000 });
-export const buildStationDistrict = outwardFaces((o) => buildStationLevel(o, 'district'), { grade: -5 });
-export const buildStationStreet = outwardFaces((o) => buildStationLevel(o, 'street'), { grade: -5 });
-export const buildStationCloseup = outwardFaces((o) => buildStationLevel(o, 'closeup'), { grade: -5 });
+export const buildStationSkyline = layered(outwardFaces((o) => buildStationLevel(o, 'skyline'), { grade: -5, maxTriangles: 1000 }), { grade: -5, over: ['wall', 'stone', 'trim'] });
+export const buildStationDistrict = layered(outwardFaces((o) => buildStationLevel(o, 'district'), { grade: -5 }), { grade: -5, over: ['wall', 'stone', 'trim'] });
+export const buildStationStreet = layered(outwardFaces((o) => buildStationLevel(o, 'street'), { grade: -5 }), { grade: -5, over: ['wall', 'stone', 'trim'] });
+export const buildStationCloseup = layered(outwardFaces((o) => buildStationLevel(o, 'closeup'), { grade: -5 }), { grade: -5, over: ['wall', 'stone', 'trim'] });

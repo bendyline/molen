@@ -33,3 +33,11 @@ Read on 2026-12-25 for the site grade "Jeddah Superdome grounds, Jeddah", on whi
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL: the outlines, the drives and the parking.
 
 No pass since the opening crosses the wall or the forecourt in the west, so the level of 1.9 m is good to about 0.7 m.
+
+## Daylight check, 2026-12-26
+
+The circular roof is very bright, shaded along its north rim. The small light western projection is consistent across the three passes. The eastern doors use an estimated pair of service bays opposite the entrance. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2A_37QEE_20261223_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/12/S2A_37QEE_20261223_0_L2A/TCI.tif)
+- [S2A_37QEE_20261203_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/12/S2A_37QEE_20261203_0_L2A/TCI.tif)
+- [S2B_37QEE_20261126_1_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/11/S2B_37QEE_20261126_1_L2A/TCI.tif)

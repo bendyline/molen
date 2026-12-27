@@ -21,10 +21,10 @@ export const surfaces = {
 };
 
 const pale = rgb('dedbd0'),
-  warm = rgb('c6c3b6');
+  warm = rgb('d7d5cd');
 const dark = rgb('4c5858'),
-  green = rgb('647477'),
-  blue = rgb('597076');
+  green = rgb('7a8081'),
+  blue = rgb('4b5967');
 const base = rgb('8d9086');
 
 function round(out, slot, rings, count, color) {
@@ -37,6 +37,17 @@ function round(out, slot, rings, count, color) {
 }
 
 function build(out, detail) {
+  // The mapped lobby continues east under the tower and stops short of the pavilion.
+  box(out, 'stone', [-10.1, -0.48, -10.1], [18.75, 0.23, 6.5], base);
+  for (const [x0, x1] of [
+    [-10, -6.9],
+    [7, 18.55],
+  ]) {
+    box(out, 'concrete', [x0, 0.21, -9.95], [x1, 5.76, 6.42], warm);
+    box(out, 'glazing', [x0 + 0.2, 0.44, 6.35], [x1 - 0.22, 3.21, 6.52], blue);
+    box(out, 'concrete', [x0 - 0.15, 5.71, -10.15], [x1 + 0.19, 6.04, 6.61], pale);
+  }
+  box(out, 'concrete', [-7, 0.2, -9.95], [7, 4.21, -5.96], warm);
   const steps = [12, 18, 24, 32][detail];
   box(out, 'stone', [-8.2, -0.45, -6.7], [8.2, 0.28, 7.2], base);
   box(out, 'concrete', [-7.4, 0.26, -6], [7.4, 3.45, 6.6], warm);
@@ -169,7 +180,15 @@ function build(out, detail) {
       const u = ((2 * pane) / num - 1) * width;
       const x = normal[0] * apothem - normal[1] * u;
       const z = normal[1] * apothem + normal[0] * u;
-      beam(out, 'trim', [x, 100.59, z], [x, 105.39, z], 0.19, 0.2, green);
+      beam(
+        out,
+        'trim',
+        [x, 100.59, z],
+        [x, 105.39, z],
+        pane === 0 ? 0.55 : 0.16,
+        pane === 0 ? 0.55 : 0.16,
+        pane === 0 ? pale : green,
+      );
     }
   }
   if (detail < 2) return;

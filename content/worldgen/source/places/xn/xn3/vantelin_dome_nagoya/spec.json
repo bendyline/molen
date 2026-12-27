@@ -9,7 +9,7 @@
     "longitude": 136.9474,
     "latitude": 35.18595
   },
-  "visualBrief": "A broad silver lattice dome with a pale glazed center sits above the stadium’s circular tiered concourses and raised approach.",
+  "visualBrief": "Silver lattice panels, a lighter rim and a deep band of shadow under the large roof. Light vertical supports and diagonal members cross the dark concourse. The air between the upper trusses reads much darker than the painted metal.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z aims west-northwest toward the Aeon Mall and pedestrian approach.",
@@ -25,15 +25,22 @@
     "glassRooflightSquareMetersApprox": 5000,
     "opening": "1997-03-12"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Use six sectors of triangular panels with a circular rooflight sized from the published area. Eight groups of six piers encircle the two dark bands. Glazing stands in for shaded openings behind them. The individual gate and strut positions are estimates.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/48179162",
+    "https://www.openstreetmap.org/way/653131626",
+    "https://www.openstreetmap.org/way/192955415",
     "https://www.nagoya-dome.co.jp/aboutus/gaiyo.php",
     "https://www.jisf.or.jp/business/tech/sctt/docs/no17.pdf#page=8",
     "https://www.dragons.jp/nagoyadome/facilities/",
-    "https://womens-marathon.nagoya/__assets/_common/pdf/guidance/guidance_for_womens_en.pdf#page=3",
-    "https://mapcarta.com/W48179162",
-    "https://mapcarta.com/W158182418",
-    "https://whc.unesco.org/en/statesparties/jp/"
+    "https://commons.wikimedia.org/wiki/File:Nagoya-Dome.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagoya_Dome_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nagoya_Dome_02.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nagoya_Dome_from_Mount_Miroku.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E3%83%8A%E3%82%B4%E3%83%A4%E3%83%89%E3%83%BC%E3%83%A0_(%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%9D%B1%E5%8C%BA%E5%A4%A7%E5%B9%B8%E5%8D%97)_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagoya_Dome_from_Heiwa_Park_Aqua_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_of_Nagoya_Dome_2018-09-19.jpg",
+    "https://cyberjapandata.gsi.go.jp/xyz/dem5a/15/28849/12958.txt"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -43,9 +50,10 @@
     ],
     "heading": -2.05,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W48179162",
+    "source": "https://www.openstreetmap.org/way/48179162",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W48179162 and Wikidata Q929524 identify the stadium building itself. The public access map links the raised deck to transit through the northwest approach, and mapped Aeon Mall lies west-northwest of the stadium center. The draft uses that bearing for the representative deck stair. Verify the exact gate alignment and grade at native review."
+    "note": "The center follows the mapped stadium circle. The mapped projection on its west side carries the concourse and points toward the end of the bridge footway. The approach and mall remain separate.",
+    "orientationPolicy": "approximate-visualization"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -147,25 +155,53 @@
         0
       ],
       "fov": 54
+    },
+    {
+      "name": "west-gate",
+      "position": [
+        -82,
+        10,
+        110
+      ],
+      "lookAt": [
+        -65,
+        8.75,
+        88
+      ],
+      "fov": 50
+    },
+    {
+      "name": "struts",
+      "position": [
+        90,
+        16,
+        96
+      ],
+      "lookAt": [
+        75,
+        18,
+        72
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    252.95201110839844,
-    75.60899639129639,
-    246.68222045898438
+    253.21334838867188,
+    75.60619640350342,
+    246.8787612915039
   ],
   "actualBounds": {
     "min": [
-      -115.32301330566406,
+      -115.5843505859375,
       -8.699999809265137,
-      -114.49160766601562
+      -114.68814849853516
     ],
     "max": [
       137.62899780273438,
-      66.90899658203125,
+      66.90619659423828,
       132.19061279296875
     ]
   },
@@ -187,10 +223,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5250,
-    "vertices": 12900,
+    "triangles": 7554,
+    "vertices": 17508,
     "materials": 4,
-    "bytes": 530216,
-    "sha256": "sha256:28247af0750a762c0588a5bdcf338011cb9ac613134d1b42801ca1eb23b323e0"
+    "bytes": 723748,
+    "sha256": "sha256:d00a6a853f6bead1f7c20a6df9bdc8f6c769434e315804cef6d6222983ff7c58"
   }
 }

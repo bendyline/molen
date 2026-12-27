@@ -98,10 +98,9 @@
   ],
   "limitations": [
     "Royal figures and heraldic relief are original polygonal reconstructions based on the photographed facade rhythm, not reproductions of individual inscriptions or coats of arms.",
-    "The present permanent exterior is modeled, including the nineteenth-century roof; temporary maintenance scaffolding is omitted.",
-    "Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending."
+    "The present permanent exterior is modeled, including the nineteenth-century roof; temporary maintenance scaffolding is omitted."
   ],
-  "reviewStatus": "source-geometry; visual verification required",
+  "reviewStatus": "medium-fi; current hash-bound visual acceptance recorded in qa.json",
   "importOptions": {
     "optimize": false
   },
@@ -171,5 +170,74 @@
         0
       ]
     }
-  ]
+  ],
+  "fidelityTarget": "medium-fi",
+  "mesh": {
+    "triangles": 129766,
+    "vertices": 265708,
+    "groups": 5,
+    "bytes": 11125824,
+    "sha256": "sha256:98753d416c026a8c95716719045a37a300f2886d2e0317fe75c147b0dc48cedb",
+    "min": [
+      -8.170000076293945,
+      0,
+      -7.91379976272583
+    ],
+    "max": [
+      8.34000015258789,
+      65,
+      7.91379976272583
+    ]
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/gothic-heritage-tower-models.mjs",
+    "export": "powderSkyline",
+    "errorMeters": 1.7,
+    "authoredLevels": {
+      "closeup": {
+        "export": "powderCloseup",
+        "errorMeters": 0.18,
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "shadow",
+            "roughness": 1
+          },
+          "carvedstone": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "carvedstone",
+            "roughness": 0.94
+          }
+        }
+      }
+    },
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 0.08
+      },
+      "street": {
+        "triangles": 16000,
+        "errorMeters": 0.2
+      }
+    }
+  }
 }

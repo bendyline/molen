@@ -27,3 +27,11 @@ No openly licensed photograph of the ship was found. Wikimedia Commons was searc
 ## Ground
 
 - Both elevation sources take buildings and park structures for ground: 12.5 to 17 m under the ship, 24.5 m on the flat land by the beach. [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4) (Maarten Pronk, 4TU.ResearchData, CC BY 4.0), read 2026-12-25, has 7.0 to 7.8 m at the ship. Passes of [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) (T. A. Neumann and others, NASA; free to use without restriction, citation asked) and turned into heights above the sea with the [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) (NGA, public domain), read 7.4 to 8.3 m on open ground 50 to 130 m west, north and south of the ship, 6.1 to 7.5 m on the parking lot in the east and 2 to 3 m on the beach. No pass crosses the ship itself. [GEDTM30](https://doi.org/10.5281/zenodo.15645631) (OpenGeoHub, CC BY 4.0) has 9.0 to 9.7 m at the ship, 1.3 to 1.7 m over the laser around it. The site grade "uShaka Marine World, ship and gardens to the beach" lays the ground under the ship at 8.0 m, the model zero stands at 8.1 m.
+
+## Daylight check, 2026-12-26
+
+The narrow brown deck area and nearby pools are visible, though the ship is barely two pixels wide. Use the mapped beam and published cargo-ship type to estimate a central stack, two masts and low timber decks. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2C_36JUM_20261218_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/J/UM/2026/12/S2C_36JUM_20261218_0_L2A/TCI.tif)
+- [S2C_36JUM_20261208_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/J/UM/2026/12/S2C_36JUM_20261208_0_L2A/TCI.tif)
+- [S2C_36JUN_20261208_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/J/UN/2026/12/S2C_36JUN_20261208_0_L2A/TCI.tif)

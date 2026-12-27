@@ -95,8 +95,32 @@ function reliefPanels(out, detail) {
     }
   }
 }
-function make(out, detail) {
-  abox(out, 'base', [-11.3, 0, -11.2], [11.3, 3, 11.2], base[1]);
+
+// Fit every tier to the same mapped envelope. Transform normals by inverse transpose.
+function make(target, detail) {
+  const scale = [1, 1, 1],
+    offset = [-2.63, 0, 2.5];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
+  abox(out, 'base', [-11.3, -1.5, -11.2], [11.3, 3, 11.2], base[1]);
   abox(out, 'base', [-5, 3, -5], [5, 5.7, 5], base[2]);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) pylon(out, sx, sz);
   const n = detail === 'master' ? 28 : detail === 'district' ? 14 : 8;

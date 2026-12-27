@@ -9,16 +9,87 @@
   "heading": 0,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
+  "status": "preview",
   "minLevel": 15,
-  "replaceFootprint": false,
-  "source": "https://mapcarta.com/W244877155",
-  "note": "The mapped university auditorium supplies the current draft anchor. Local +Z shows the photographed entrance. Confirm the signed entrance heading, occupied outline, grade and neighboring paths in World Explorer before activation.",
+  "replaceFootprint": true,
+  "source": "https://www.openstreetmap.org/way/244877155",
+  "note": "OSM way 244877155 v5 defines the cross-shaped building. The broad 31 m projection faces the southern leg of campus road 541690329. Its entrance is inferred from this approach. The mapped western wall meets the road centerline, so the western wing is inset by about 4.7 m to clear the road. The separate Teacher Student Centre remains east of the auditorium. Wing heights, step count and the entrance glazing are estimated.",
   "mapIdentity": {
     "osmFeature": "way/244877155",
     "names": [
       "Zahir Raihan Auditorium",
       "Auditorium"
+    ],
+    "featureIds": [
+      "way/244877155"
     ]
+  },
+  "buildingCutout": {
+    "outline": [
+      [
+        32.98,
+        9.273
+      ],
+      [
+        32.99,
+        -13.904
+      ],
+      [
+        22.526,
+        -13.915
+      ],
+      [
+        22.536,
+        -25.025
+      ],
+      [
+        -25.458,
+        -25.058
+      ],
+      [
+        -25.468,
+        -16.074
+      ],
+      [
+        -34.1,
+        -16.086
+      ],
+      [
+        -34.12,
+        9.596
+      ],
+      [
+        -17.142,
+        9.618
+      ],
+      [
+        -17.152,
+        24.935
+      ],
+      [
+        13.915,
+        24.958
+      ],
+      [
+        13.925,
+        9.251
+      ]
+    ],
+    "minimumCoverage": 0.8,
+    "basis": "The mask follows the mapped building way 244877155. Keep adjoining buildings outside the mask."
+  },
+  "bounds": [
+    90.26902382,
+    23.8786049,
+    90.26968537,
+    23.87905602
+  ],
+  "terrainReference": {
+    "anchor": [
+      90.26936,
+      23.87883
+    ],
+    "modelHeight": 0,
+    "basis": "Read the central datum on the graded building footprint."
   }
 }

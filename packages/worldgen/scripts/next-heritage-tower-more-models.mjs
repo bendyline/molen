@@ -298,16 +298,20 @@ function buildFerdowsi(out) {
   }
 }
 
-function buildEinstein(out) {
+function buildEinstein(out, reduced = false) {
   const ochre = [0.86, 0.82, 0.7],
     edge = [0.89, 0.86, 0.76],
     glass = [0.12, 0.16, 0.17],
     join = [0.65, 0.62, 0.53];
   // Original level zero is the underground laboratory. Current entrance-stair foot is +1.7 m.
   const towerZ = 1.6;
+  const steps = reduced ? 32 : 96,
+    domeSteps = reduced ? 10 : 32,
+    trackSteps = reduced ? 18 : 48,
+    entrySteps = reduced ? 30 : 64;
   const ring = (y) =>
-    Array.from({ length: 96 }, (_, i) => {
-      const a = (-i / 96) * tau,
+    Array.from({ length: steps }, (_, i) => {
+      const a = (-i / steps) * tau,
         taper = 1 - Math.max(0, y - 11) * 0.012;
       return [
         2.8 * taper * Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 0.32),
@@ -318,10 +322,10 @@ function buildEinstein(out) {
   // Three-dimensional window breasts, a continuous curved plaster shell and inset wraparound glazing.
   const rows = [4.05, 6.65, 9.25, 11.85];
   const pAt = (i, y, inset = 0) => {
-    const p = ring(y)[i % 96];
+    const p = ring(y)[i % steps];
     return [p[0] * (1 - inset), y, towerZ + (p[2] - towerZ) * (1 - inset)];
   };
-  for (let i = 0; i < 96; i++) {
+  for (let i = 0; i < steps; i++) {
     const mid = ring(8)[i],
       window = Math.abs(mid[0]) > 1.16 && mid[2] > 2.65;
     let previous = 1.4,
@@ -378,9 +382,9 @@ function buildEinstein(out) {
   }
   // Narrow circular observing room rises from the rounded-square shaft.
   const crownOut = transform(out, 0, [0, 0, towerZ]);
-  const chamber = [radialRing(14.0, 2.3, 2.5, 96), radialRing(14.85, 2.45, 2.45, 96)];
-  for (let i = 0; i < 96; i++) {
-    const k = (i + 1) % 96,
+  const chamber = [radialRing(14.0, 2.3, 2.5, steps), radialRing(14.85, 2.45, 2.45, steps)];
+  for (let i = 0; i < steps; i++) {
+    const k = (i + 1) % steps,
       mid = (chamber[0][i][0] + chamber[0][k][0]) / 2;
     if (Math.abs(mid) < 1.0 && chamber[0][i][2] > 2.2) continue;
     face(crownOut, 'plaster', [chamber[0][i], chamber[0][k], chamber[1][k], chamber[1][i]], ochre);
@@ -397,17 +401,17 @@ function buildEinstein(out) {
   );
   box(crownOut, 'wood', [-0.028, 14.11, 2.37], [0.028, 14.7, 2.43], edge);
   box(crownOut, 'wood', [-0.7, 14.37, 2.37], [0.7, 14.42, 2.43], edge);
-  annulus(crownOut, 'metal', 2.34, 2.52, 14.84, 14.96, edge, 96);
+  annulus(crownOut, 'metal', 2.34, 2.52, 14.84, 14.96, edge, steps);
   // In the 2023 restoration the zinc-covered dome, roofs and plaster share the same ochre finish.
   const dome = [];
-  for (let j = 0; j < 32; j++) {
-    const phi = ((j / 32) * Math.PI) / 2,
+  for (let j = 0; j < domeSteps; j++) {
+    const phi = ((j / domeSteps) * Math.PI) / 2,
       r = 2.45 * Math.cos(phi);
-    dome.push(radialRing(14.96 + 2.55 * Math.sin(phi), r, r, 96, [0, towerZ]));
+    dome.push(radialRing(14.96 + 2.55 * Math.sin(phi), r, r, steps, [0, towerZ]));
   }
   loft(out, 'metal', dome, edge);
   sphere(out, 'metal', [0, 17.5, towerZ], [0.12, 0.035, 0.12], edge, 20, 8);
-  for (let i = 0; i < 32; i++)
+  for (let i = 0; i < (reduced ? 0 : 32); i++)
     for (let j = 0; j < 25; j++) {
       const a = (i / 32) * tau,
         p = (t) => [
@@ -427,14 +431,22 @@ function buildEinstein(out) {
     }
   // The photographed sliding shutter and raised arched guide tracks are kept in a closed weather state.
   for (const x of [-0.61, 0.61]) {
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < trackSteps; i++) {
       const p = (a) => [x, 14.98 + 2.69 * Math.sin(a), towerZ + 2.57 * Math.cos(a)];
-      beam(out, 'metal', p((i / 48) * Math.PI), p(((i + 1) / 48) * Math.PI), 0.11, 0.11, edge);
+      beam(
+        out,
+        'metal',
+        p((i / trackSteps) * Math.PI),
+        p(((i + 1) / trackSteps) * Math.PI),
+        0.11,
+        0.11,
+        edge,
+      );
     }
   }
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI,
-      b = ((i + 1) / 48) * Math.PI,
+  for (let i = 0; i < trackSteps; i++) {
+    const a = (i / trackSteps) * Math.PI,
+      b = ((i + 1) / trackSteps) * Math.PI,
       p = (x, t) => [x, 14.98 + 2.67 * Math.sin(t), towerZ + 2.58 * Math.cos(t)];
     face(out, 'metal', [p(-0.56, a), p(0.56, a), p(0.56, b), p(-0.56, b)], ochre);
   }
@@ -444,8 +456,8 @@ function buildEinstein(out) {
       [-rx, y, -1.4],
       [-rx, y, -6.55],
     ];
-    for (let i = 1; i <= 48; i++) {
-      const a = Math.PI + (i / 48) * Math.PI;
+    for (let i = 1; i <= trackSteps; i++) {
+      const a = Math.PI + (i / trackSteps) * Math.PI;
       p.push([Math.cos(a) * rx, y, -6.55 + Math.sin(a) * rz]);
     }
     p.push([rx, y, -1.4]);
@@ -504,8 +516,8 @@ function buildEinstein(out) {
   // North vestibule, curved roof, two-sided entrance doors and lateral curved glazing.
   const entryRing = (y, r, back) => {
     const p = [[-r, y, back]];
-    for (let i = 0; i <= 64; i++) {
-      const a = Math.PI - (i / 64) * Math.PI;
+    for (let i = 0; i <= entrySteps; i++) {
+      const a = Math.PI - (i / entrySteps) * Math.PI;
       p.push([Math.cos(a) * r, y, 6.6 + Math.sin(a) * r * 0.72]);
     }
     p.push([r, y, back]);
@@ -640,6 +652,83 @@ function buildEinstein(out) {
   // A narrow plinth closes the walls beneath the modeled earth bank.
   box(out, 'plaster', [-3.05, 0, -7.0], [3.05, 1.69, 6.7], ochre);
 }
+
+// Runtime cuts keep the observing drum, stepped windows and curved vestibule.
+// At street distance omit only the hairline dome ribs and simplify the sweeps.
+export const einsteinStreet = outward((out) => buildEinstein(out, true), { maxTriangles: 16000 });
+
+function distantEinstein(out, district) {
+  const plaster = [0.86, 0.82, 0.7],
+    edge = [0.89, 0.86, 0.76],
+    glass = [0.12, 0.16, 0.17],
+    n = district ? 32 : 16;
+  // The shaft changes from a rounded square to the small circular observing chamber.
+  const shaft = (y, r = 1) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = (-i * tau) / n,
+        taper = r * (1 - Math.max(0, y - 11) * 0.012);
+      const bend = (k) => taper * Math.sign(k) * Math.pow(Math.abs(k), 0.32);
+      return [2.8 * bend(Math.cos(a)), y, 1.6 + 3 * bend(Math.sin(a))];
+    });
+  loft(out, 'plaster', [shaft(1.4), shaft(11), shaft(14.05)], plaster);
+  if (district)
+    for (const y of [4.05, 6.65, 9.25, 11.85]) {
+      const base = shaft(y, 1.006),
+        top = shaft(y + 1, 1.006);
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        if (Math.abs(base[i][0]) > 1.16 && base[i][2] > 2.65)
+          face(out, 'shadow', [base[i], base[j], top[j], top[i]], glass);
+      }
+    }
+  const ring = (y, r) => radialRing(y, r, r, n, [0, 1.6]);
+  const dome = [ring(14, 2.3), ring(14.96, 2.45)];
+  const steps = district ? 10 : 4;
+  for (let i = 1; i < steps; i++) {
+    const t = (i * Math.PI) / (2 * steps);
+    dome.push(ring(14.96 + 2.55 * Math.sin(t), 2.45 * Math.cos(t)));
+  }
+  dome.push(ring(17.51, 0.12));
+  loft(out, 'metal', dome, edge);
+  // Workroom, vestibule, stairs and earth bank follow the master stations.
+  const ellipse = (y, rx, rz, z) => radialRing(y, rx, rz, n, [0, z]);
+  loft(
+    out,
+    'plaster',
+    [ellipse(0, 3.38, 5, -5.4), ellipse(7.6, 3.15, 4.45, -5.4), ellipse(8.05, 2.8, 3.9, -5.4)],
+    plaster,
+  );
+  loft(
+    out,
+    'plaster',
+    [ellipse(1.68, 3.3, 3.1, 5.85), ellipse(4.65, 3.4, 3.1, 5.85), ellipse(5.12, 1.2, 1.6, 5.5)],
+    edge,
+  );
+  loft(out, 'plaster', [ellipse(0.03, 4.5, 4.7, 7.3), ellipse(2.45, 3.8, 4, 7.3)], plaster);
+  box(out, 'shadow', [-0.79, 2.45, 8.94], [0.79, 4.1, 9.04], glass);
+  loft(
+    out,
+    'turf',
+    [ellipse(0, 5.3, 11.8, -0.3), ellipse(1.6, 3.45, 10.5, -0.3)],
+    [0.24, 0.31, 0.105],
+  );
+  const count = district ? 9 : 3;
+  for (let i = 0; i < count; i++)
+    box(
+      out,
+      'concrete',
+      [-1.11, 0, 10.35 + ((count - i - 1) * 2.79) / count],
+      [1.11, ((i + 1) * 1.68) / count, 10.35 + ((count - i) * 2.79) / count],
+      [0.58, 0.59, 0.55],
+    );
+}
+
+export const einsteinSkyline = outward((out) => distantEinstein(out, false), {
+  maxTriangles: 1000,
+});
+export const einsteinDistrict = outward((out) => distantEinstein(out, true), {
+  maxTriangles: 4000,
+});
 
 export function resampleRing(ring, step = 1.4) {
   const p = ring.slice();

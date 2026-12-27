@@ -918,11 +918,14 @@ function surroundings(out, detail) {
       detail === 0 ? 6 : 12,
     );
   }
-  if (detail === 0) return;
+  if (detail === 0) {
+    for(const p of layout.paths){const samples=p.patches.flatMap(q=>q.outline);cap(out, 'granite','paving',p.outline,([x,z])=>samples.reduce((a,b)=>Math.hypot(b[0]-x,b[1]-z)<Math.hypot(a[0]-x,a[1]-z)?b:a)[2]);}
+    return;
+  }
   for (const p of layout.paths)
     for (const patch of p.patches)
       cap(out, 'granite', 'paving', patch.outline, (p) => p[2], patch.holes);
-  if (detail > 1)
+  if (detail > 0)
     for (const patch of layout.gardens)
       cap(out, 'turf', 'grass', patch.outline, (p) => p[2], patch.holes);
 }
@@ -936,7 +939,7 @@ export function buildMonument(out, level = 'master') {
   museum(out, detail);
   surroundings(out, detail);
 }
-export const buildMonumentSkyline = outward((out) => buildMonument(out, 'skyline'), { ground: ['turf'], grade: -10 });
+export const buildMonumentSkyline = outward((out) => buildMonument(out, 'skyline'), { ground: ['turf'], grade: -10,maxTriangles:1000 });
 export const buildMonumentDistrict = outward((out) => buildMonument(out, 'district'), { ground: ['turf'], grade: -10, maxTriangles: 4000 });
 export const buildMonumentStreet = outward((out) => buildMonument(out, 'street'), { ground: ['turf'], grade: -10 });
 export const buildMonumentCloseup = outward((out) => buildMonument(out, 'closeup'), { ground: ['turf'], grade: -10 });

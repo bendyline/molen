@@ -42,7 +42,7 @@ function reviewed(o, level) {
         y === 0 && n[1] < 0.98 ? Math.min(1, castelNuovoGround(x, z) - 1.5) : y + 1,
         z,
       ]),
-      col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
+      col = far ? c.map((v, i) => v * (0.55 + 0.45 * (MEANS[s]?.[i] ?? 1))) : c;
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       o.addTriangle(

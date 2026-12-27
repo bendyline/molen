@@ -1,16 +1,5 @@
-# Surat Science Centre geometry review
+# Science centre exterior
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. Three views check the low interconnected galleries, recessed plaza, blue-green glazing and orange stair behind the glass. A plain pavilion represents the planetarium enclosure.
+Orient the long gallery parallel to the west boundary. Assign three gallery levels to its central section with a clear envelope for a 16.3 m projection room. Step down to two floors in the other ranges. Use the two mapped roofs with bright patches in Sentinel-2 as the primary control. Estimate a shorter third range on the southern light patch and leave the center open. Use a generic pale masonry frame, muted glazing, a shallow shelter and small rooflights. No commercial image, photograph or plan informed this reconstruction.
 
-The municipal planetarium lists a 16.30 m projection sphere. Built exterior photos provide the scale of the flat-roofed galleries, recessed court, curtain wall and contrasting staircase. The sphere is represented as an interior upper volume with a compact roof enclosure, since exterior literature establishes no equivalent exposed spherical shell.
-
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 396 | 1000 | 1 |
-| district | 1344 | 4000 | 5 |
-| street | 2742 | 16000 | 5 |
-| closeup | 2742 | 64000 | 5 |
-
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:5f668485098cc23c896ed3a5b3e391fd0f6c1111348e92a8b23f2761807300dc. Canonical runtime sha256:2de9663299fbb4c4f997df2a380b803e0719429c52db35efda0272febc62ccb0.
-
-Named OSM way center agrees within about 9 m with the Gujarat department coordinate for the City Light science center. The district visitor directions are about 49 m north and 5 m west of the mapped center, giving draft approach direction. Building edges, plaza limits and native grade remain open. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://in.geoview.info/surat_science_center%2C20563382159w)
+The named City Light Road science centre occupies OSM area 563382159. Align the long range with the west boundary and +Z toward the road. The west and north ranges follow the two corresponding Qualla HD roofs. A shorter south gallery follows the bright Sentinel-2 return. Leave the courtyard open. Approach, gallery uses, heights and finishes are approximate. Estimate the approach at the approximate 8 m ground level shared by the two terrain grids in front of the central bay. Keep the grade clear of the service lane and adjoining buildings. Carry the remaining ranges down to a foundation datum of 5.74 m. The foundation reaches 2.34 m below the approach to carry the gallery walls. The nearby detached structure remains outside both the mask and the grade.

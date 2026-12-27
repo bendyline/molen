@@ -33,8 +33,12 @@ The scale is 2.4 m a step: the mapped sides of the nose are 60.2 m and 35.8 m wi
 - Layers eleven to seventeen follow the same rule; the photograph ends above them.
 - The side and rear ends of the layers step back by an estimated rule, less than at the street end. Behind, the uppermost layer ends at the mapped outline.
 - The black beams stand every 4.8 m; the photograph shows their ends but not their exact rows.
-- The roof court, the volume behind the lattice, the theatre lobby, the lift, the museum portal with its stair, and the sunken court are kept from the earlier model. No open photograph of them was found on Wikimedia Commons.
+- The exterior bays use multiples of the 2.4 m beam spacing. The two rooftop boxes each occupy four by three bays. The lower lobby spans twelve bays, the lift three by four and the museum portal eight between the jambs. Their finishes repeat the glass, charcoal and scarlet of the measured street face. These secondary masses are estimates.
 
 ## Map
 
 The outline was moved in OpenStreetMap on 2 March 2026 by about 27 m to the southwest, together with the neighboring shopping center. The map tiles of the viewer still hold the earlier position, in which a corner of the building stands on Jiangjia Lane. The model follows the present outline.
+
+## 26 December 2026
+
+The [municipal description](https://www.cq.gov.cn/zjcq/bywh/whss/msg/202408/t20240808_13482511.html) places the art museum on the fifth floor. Allow four 3.5 m floor intervals from the theatre and a flight of 72 rises of about 18 cm up from the public approach. The [project description](https://www.archiposition.com/items/20190703074424) distinguishes the lower theatre and sunken court. Only these published facts are used. Local elevations come from the Mapzen viewer ground and regional Terrarium comparison. The walls reach 20 m below the theatre datum to follow the deep hollow. Each entrance has a short grade, with the lift at the high street and the lower court in the hollow. The profiles and joins remain approximate.

@@ -1,5 +1,6 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Concentric layered stadium with a faceted spherical roof and circular glazed rooflight. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import siteReference from '../site-reference.json' with { type: 'json' };
 import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -12,10 +13,10 @@ export const surfaces = {
 const tau = 2 * Math.PI;
 const wall = [0.659, 0.675, 0.623];
 const pale = [0.781, 0.797, 0.744];
-const lines = [0.463, 0.522, 0.51];
-const silver = [0.722, 0.755, 0.735];
+const lines = [0.129, 0.156, 0.19];
+const silver = [0.585, 0.63, 0.652];
 const glass = [0.405, 0.556, 0.571];
-const dark = [0.292, 0.401, 0.413];
+const dark = [0.08, 0.104, 0.132];
 const tint = (color, m) => color.map((v) => v * m);
 const { center, deck, gate, contactY } = siteReference.site;
 const polar = (r, y, a) => [center[0] + r * Math.sin(a), y, center[1] + r * Math.cos(a)];
@@ -52,7 +53,7 @@ function concourses(out, tier) {
     [111.3, 16.25, 'base', pale],
     [111.3, 17.32, 'metal', pale],
     [106.6, 18.11, 'base', wall],
-    [104.6, 25.9, 'glass', glass],
+    [104.6, 25.9, 'glass', dark],
     [107.8, 30.46, 'metal', silver],
     [115, 31.31, 'metal', pale],
     [115, 32.89, 'metal', pale],
@@ -64,17 +65,27 @@ function concourses(out, tier) {
   }
   const gates = tier === 'skyline' ? 8 : tier === 'district' ? 24 : 48;
   for (let i = 0; i < gates; i++) {
-    const m = (i * tau) / gates;
+    // Offset the structural bays so the west entrance opens between piers.
+    const m = gate.angle + ((i + 0.5) * tau) / gates;
+    if (tier === 'master') {
+      const next = m + tau / gates;
+      beam(out, 'base', polar(113.4, 6.31, m), polar(114.8, 31.5, m), 1.09, 1.22, pale);
+      beam(out, 'metal', polar(114.23, 16.11, m), polar(114.54, 27.46, next), 0.47, 0.52, silver);
+      beam(out, 'metal', polar(114.47, 27.27, m), polar(114.47, 27.27, next), 0.65, 0.99, pale);
+      beam(out, 'metal', polar(113.95, 16.11, m), polar(113.95, 16.11, next), 0.81, 0.94, wall);
+    } else if (tier === 'district') {
+      beam(out, 'base', polar(113.4, 6.31, m), polar(114.8, 31.5, m), 1.32, 1.43, pale);
+    }
     for (const [lo, hi, r] of [
-      [7.12, 15.96, 107.9],
-      [17.26, 26.96, 107.3],
+      [7.02, 15.96, 108.17],
+      [17.26, 26.96, 106.92],
     ]) {
-      const a = m - 0.0032,
-        b = m + 0.0032;
+      const a = m - 0.0055,
+        b = m + 0.0055;
       face(
         out,
         'base',
-        [polar(r, lo, a), polar(r, lo, b), polar(r - 1.4, hi, b), polar(r - 1.4, hi, a)],
+        [polar(r, lo, a), polar(r, lo, b), polar(r - 2.03, hi, b), polar(r - 2.03, hi, a)],
         pale,
       );
     }
@@ -103,7 +114,7 @@ function facet(out, points, color, slot, detailed) {
   if (!detailed) return;
   const middle = a.map((v, j) => (v + b[j] + c[j]) / 3);
   const inset = points.map((p) =>
-    p.map((v, j) => middle[j] + (v - middle[j]) * 0.966 + (j === 1 ? 0.014 : 0)),
+    p.map((v, j) => middle[j] + (v - middle[j]) * 0.947 + (j === 1 ? 0.014 : 0)),
   );
   out.addTriangle(slot, 'palette:#ffffff', inset, normal, uv, color);
 }
@@ -246,6 +257,8 @@ function stadium(out, tier) {
   westGate(out, tier);
   dome(out, tier);
 }
-export const buildMaster = (out) => stadium(out, 'master');
-export const buildDistrict = (out) => stadium(out, 'district');
-export const buildSkyline = (out) => stadium(out, 'skyline');
+export const { buildMaster, buildDistrict, buildSkyline } = outwardLevels({
+buildMaster: (out) => stadium(out, 'master'),
+buildDistrict: (out) => stadium(out, 'district'),
+buildSkyline: (out) => stadium(out, 'skyline'),
+});

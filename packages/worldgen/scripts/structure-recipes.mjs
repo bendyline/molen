@@ -1,9 +1,8 @@
+import { buildCanalLock } from '../../../content/worldgen/source/reusable/infrastructure/e19_canal_lock/models/canal-lock.mjs';
 import { buildFireLookout } from '../../../content/worldgen/source/reusable/infrastructure/e20_fire_lookout_tower/models/fire-lookout-geometry.mjs';
 import {
-  arch,
   box,
   colors,
-  facade,
   framedDeck,
   gable,
   profile,
@@ -1776,16 +1775,7 @@ export function buildInfrastructure(out, code, spec) {
       openPortal(out, w, h, d);
       break;
     case 19:
-      box(out, 'foundation', [-w / 2, 0, -d / 2], [w / 2, 2, d / 2], C.concrete);
-      for (const z of [-d / 2, d / 2 - 5])
-        box(out, 'foundation', [-w / 2, 2, z], [w / 2, h * 0.75, z + 5], C.concrete);
-      box(out, 'roof', [-w / 2 + 5, 2.1, -d / 2 + 5], [w / 2 - 5, 2.3, d / 2 - 5], C.blueGlass);
-      for (const x of [-w * 0.3, w * 0.3]) {
-        for (const z of [-d * 0.35, d * 0.35])
-          box(out, 'wall', [x - 2, 2, z - 2], [x + 2, h, z + 2], C.steel);
-        tube(out, 'trim', [x, 2, -d * 0.32], [x, h * 0.7, 0], 0.45, C.steel);
-        tube(out, 'trim', [x, 2, d * 0.32], [x, h * 0.7, 0], 0.45, C.steel);
-      }
+      buildCanalLock(out, spec);
       break;
     case 20:
       spec.runtimeLodOverlay = {

@@ -1,175 +1,94 @@
-/** Quanzhou Grand Theatre, a single sculpted envelope around opera and concert halls. */
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+/** North concert lobby and screened opera hall in Quanzhou. */
 import {
-  beam,
   loft,
-  normalFor,
+  radialRing,
+  beam,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
-
 export const surfaces = {
-  band: { slot: 'wall', graph: 'metal_painted', metallic: 0.31, roughness: 0.68 },
-  lip: { slot: 'trim', graph: 'metal_painted', metallic: 0.3, roughness: 0.61 },
-  glazing: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.18, roughness: 0.37 },
+  band: { slot: 'wall', graph: 'metal_painted', metallic: 0.21, roughness: 0.6 },
+  lip: { slot: 'trim', graph: 'metal_painted', metallic: 0.21, roughness: 0.62 },
+  glazing: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.18, roughness: 0.35 },
   base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.87 },
   roof: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.87 },
 };
-
-const silver = rgb('ccccbd');
-const pale = rgb('d4d4c7');
-const recess = rgb('88938e');
-const gold = rgb('a19f84');
-const glass = rgb('586c72');
-const dark = rgb('4d5960');
-const paving = rgb('a5a59a');
-
-function heightWave(a, level) {
-  return 1.6 * Math.sin(2 * a - 0.39 * level) + 2.1 * Math.sin(a + 0.54 * level);
-}
-
-function point(a, y, scale, wave = 0) {
-  const swell = 1 + 0.065 * Math.sin(a + 0.51) - 0.059 * Math.cos(3 * a - 0.14);
-  return [
-    scale * 42.7 * swell * Math.cos(a) - 1.1 * Math.sin(a),
-    y + wave,
-    scale * 56.7 * swell * Math.sin(a),
-  ];
-}
-
-const ring = (n, y, scale, wave = () => 0) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (-2 * Math.PI * i) / n;
-    return point(a, y, scale, wave(a));
-  });
-
-function baseSkin(out, detail) {
-  const n = detail.sides;
-  loft(out, 'base', [ring(n, 0, 1.026), ring(n, 1.65, 1.025), ring(n, 2.25, 0.986)], paving);
-  loft(
-    out,
-    'glazing',
-    [ring(n, 2.14, 0.933), ring(n, 13, 0.984), ring(n, 25, 0.97), ring(n, 31.12, 0.925)],
-    glass,
-  );
-  if (detail.sides > 18) {
-    for (let i = 0; i < n; i++) {
-      const a = (-i * Math.PI * 2) / n;
-      const b = point(a, 2.23, 0.939);
-      const middle = point(a, 13.1, 0.989);
-      const top = point(a, 27.0, 0.963);
-      for (const [from, to] of [
-        [b, middle],
-        [middle, top],
-      ])
-        beam(out, 'lip', from, to, 0.11, 0.12, dark);
-    }
-  }
-  for (let i = 0; i < detail.steps; i++) {
-    const t = i / detail.steps;
-    box(
+// Local frame from OSM way 705652320. Keep the taper at both ends.
+const plan = [
+  [-19, 72],
+  [23, 62],
+  [27, 49],
+  [26, -69],
+  [-10, -65],
+  [-27, -54],
+  [-36, -30],
+  [-35, 54],
+  [-30, 63],
+];
+const pale = rgb('cfcfc7'),
+  metal = rgb('959ba3'),
+  shadow = rgb('536471'),
+  stone = rgb('9c9a97'),
+  warm = rgb('91484a');
+const ring = (y, s) => plan.map(([x, z]) => [x * s, y, z * s]);
+function build(out, n, divisions) {
+  loft(out, 'base', [ring(-2, 1.02), ring(2, 1.02)], stone);
+  loft(out, 'glazing', [ring(1.99, 0.975), ring(33, 0.975)], shadow);
+  loft(out, 'roof', [ring(32.95, 1.01), ring(35.8, 0.997)], pale);
+  const cylinder = (y, s) => radialRing(y, 15 * s, 14 * s, n, [-4, 60]);
+  loft(out, 'glazing', [cylinder(1.9, 1), cylinder(34.6, 1)], warm);
+  loft(out, 'roof', [cylinder(34.5, 1.01), cylinder(35.2, 0.99)], metal);
+  for (let j = 0; j < 7; j++) {
+    const y = 4.6 + j * 4.15;
+    loft(
       out,
-      'base',
-      [-11.4 + t * 1.1, 0, 60.8],
-      [11.6 - t * 1.2, 0.18 + 2.1 * t, 69.25 - t * 8.5],
-      paving,
+      'band',
+      [ring(y, 0.95), ring(y + 0.3, 1.004), ring(y + 3.15, 1), ring(y + 3.25, 0.95)],
+      j % 2 === 0 ? metal : rgb('9da1a7'),
+      { cap: false },
     );
-  }
-}
-
-function band(out, detail, level, center, lower, upper, lean) {
-  const n = detail.sides;
-  const bottom = (a) => heightWave(a, level) * lower;
-  const high = (a) => heightWave(a, level + 0.28) * upper;
-  const smooth = (a) => 0.44 * Math.sin(a - level * 0.57);
-  const width = 1.021 + lean;
-  loft(
-    out,
-    'band',
-    [
-      ring(n, center - 0.35, width - 0.018, bottom),
-      ring(n, center + 0.33, width, bottom),
-      ring(n, center + 2.04, width + 0.007, (a) => high(a) + smooth(a)),
-    ],
-    silver,
-    { cap: false },
-  );
-  if (n > 18) {
+    if (divisions === 0) continue;
     loft(
       out,
       'lip',
-      [ring(n, center + 1.98, width + 0.008, high), ring(n, center + 2.16, width + 0.005, high)],
-      level % 2 === 0 ? pale : gold,
+      [
+        cylinder(y, 0.99),
+        cylinder(y + 0.05, 1.02),
+        cylinder(y + 0.36, 1.02),
+        cylinder(y + 0.42, 0.99),
+      ],
+      shadow,
       { cap: false },
     );
+    const a = ring(y + 1.5, 1.005);
+    for (let i = 0; i < a.length; i++) {
+      const p = a[i],
+        q = a[(i + 1) % a.length];
+      const count = Math.ceil(Math.hypot(p[0] - q[0], p[2] - q[2]) / divisions);
+      const at = (t) => p.map((v, k) => v + (q[k] - v) * t);
+      for (let k = 0; k < count; k++) {
+        const point = at((k + 0.1) / count),
+          end = at((k + 0.61) / count);
+        end[1] += 0.61;
+        beam(out, 'lip', point, end, 0.15, 0.16, pale);
+      }
+    }
   }
-  if (!detail.pattern) return;
-  for (let i = 0; i < n; i++) {
-    const a = (-2 * Math.PI * (i + 0.34)) / n;
-    const b = a - (2 * Math.PI * 0.28) / n;
-    const top = (a) => center + 1.02 + 0.45 * high(a) + 0.55 * bottom(a);
-    const p = [
-      point(a, top(a) - 0.16, width + 0.011),
-      point(b, top(b) - 0.16, width + 0.011),
-      point(b, top(b) + 0.12, width + 0.011),
-      point(a, top(a) + 0.12, width + 0.011),
-    ];
-    quad(out, 'lip', p, normalFor(...p.slice(0, 3)), recess);
+  if (divisions) {
+    for (let i = 0; i < 2 * n; i++) {
+      const angle = (Math.PI * i) / (2 * n - 1),
+        x = -4 + 15 * Math.cos(angle),
+        z = 60 + 14 * Math.sin(angle);
+      beam(out, 'lip', [x, 2, z], [x, 34.6, z], 0.12, 0.12, metal);
+    }
   }
+  for (let i = 0; i < 10; i += divisions ? 1 : 5)
+    box(out, 'base', [-15, -2, 69], [8, 2 - i * 0.2, 80 - i * 0.58], stone);
 }
-
-function envelope(out, detail) {
-  const layout = [
-    [6.0, 0.51, 0.53, 0.005],
-    [10.55, 0.71, 0.67, 0.027],
-    [15.0, 0.79, 0.77, 0.034],
-    [19.58, 0.88, 0.81, 0.023],
-    [24.01, 0.86, 0.78, 0.005],
-    [28.25, 0.69, 0.64, -0.024],
-  ];
-  if (detail.sides <= 18) {
-    const simplified = [
-      [6.1, 0.4, 0.46, 0.013],
-      [12.86, 0.64, 0.67, 0.023],
-      [20.22, 0.75, 0.7, 0.02],
-      [27.6, 0.5, 0.57, -0.021],
-    ];
-    simplified.forEach((data, i) => {
-      band(out, detail, i, ...data);
-    });
-  } else {
-    layout.forEach((data, i) => {
-      band(out, detail, i, ...data);
-    });
-  }
-  const edge = (a) => 0.7 * Math.sin(a + 1.1) + 0.46 * Math.cos(2 * a);
-  loft(
-    out,
-    'band',
-    [
-      ring(detail.sides, 29.1, 0.953, edge),
-      ring(detail.sides, 31.93, 0.958, edge),
-      ring(detail.sides, 34.72, 0.875, edge),
-    ],
-    pale,
-    { cap: false },
-  );
-  loft(
-    out,
-    'roof',
-    [ring(detail.sides, 34.72, 0.875, edge), ring(detail.sides, 35.8, 0.49)],
-    silver,
-    { cap: false },
-  );
-  loft(out, 'roof', [ring(detail.sides, 35.755, 0.49), ring(detail.sides, 35.8, 0.483)], silver);
-}
-
-function build(out, detail) {
-  baseSkin(out, detail);
-  envelope(out, detail);
-}
-
-export const buildSkyline = outward((out) => build(out, { sides: 18, steps: 1, pattern: false }), { maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, { sides: 28, steps: 5, pattern: false }));
-export const buildStreet = outward((out) => build(out, { sides: 60, steps: 10, pattern: false }));
-export const buildCloseup = outward((out) => build(out, { sides: 100, steps: 14, pattern: true }));
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, 10, 0),
+  buildDistrict: (out) => build(out, 20, 21),
+  buildStreet: (out) => build(out, 36, 5),
+  buildCloseup: (out) => build(out, 64, 3.5),
+});

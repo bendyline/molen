@@ -4,7 +4,13 @@
   "inputHash": "sha256:3dbe4b76f7de32ead66371dbb150a4e7e484337a5edff2c364cc8600369b94e4",
   "sourceHash": "sha256:95d3e22eb0f33e1af63b25a59bfd35a5f8ddfc2eccceff412b6554c6521cdbc5",
   "runtimeHash": "sha256:fab20b0cbcbee4eb585f520604a7d6e87d9606196756ee8ec8391204313322e1",
-  "placementHash": "sha256:22f25b0e943865c165009dfbe50ef9edbe46bbe115e52e4f1b688e1ab8621f4d",
+  "placementHash": "sha256:b7b0e18d63d83b3ab0457ae8386b5eaf09d50e6af4769d3a056578c0adcb50bb",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "alamut.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "alamut.castle",
     "title": "Alamut Castle",
@@ -33,149 +39,387 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/590499418",
-    "note": "Fresh exact-Q4706020 way 590499418 v3 and all retained component/stair/ruin coordinates match within 0.662 mm. Native +X points southeast at 135.629 degrees and +Z southwest at 225.629 degrees. Northwest cistern/cell ridge, southeast excavation/gate and approach plus Willey north arrow sign the direction. Retained public Terrarium numeric heights form a 16641-value 4 m native grid over a 512 m window. Y0 is decoded 2098.7457 m anchor working datum, not a surveyed regional/ellipsoidal datum. Architectural bodies receive one rigid -25.47 m shift; retained sloping plateau intercept becomes 12.53 m above anchor. This translation is constrained by retained terrain at ruin bases, cut-reservoir floors and interpreted incoming stair route with 0.25 m allowance. It is not an archaeological elevation survey. Local cliff shell and occupied ledge feet extend 4 m below sampled terrain; all five reservoir floors remain above the retained host ground. No whole-precinct terrain cutout/replacement. The host supplies the rest of the mountain. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The upper castle follows OSM way 590499418 v3 and the last flight of way 590499446 v2 on the northeast side. Native +X points southeast along the ridge at about 135.6 degrees, with the modeled paired cisterns at its northwest end. Site heights are relative to a Terrarium anchor near 2098.75 m. Two short strips use the retained 4 m elevation grid at the stepped ledge and opposing cliff toe to keep the lower rock faces in contact with the mountain. Local rock faces and the five reservoir floors are estimates. The host terrain supplies the surrounding mountain."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "alamut.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows the OSM castle boundary, approach steps and HD building outlines. The trial uses the current open controls in map-frame.json and site-grade.json. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
-    "placement": "alamut.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -45.6,
-    "baseElevation": 2099,
-    "groundAtAnchor": 2099,
-    "siteGrades": [],
-    "planM2": 7463,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.143,
-      "modelOutsideMapped": 0.86,
-      "centroidOffsetM": 5.1,
-      "buildings": [
+    "terrainFit": {
+      "checks": {
+        "master": {
+          "samples": 1447,
+          "minimumEmbedM": [
+            -7.44,
+            3.27,
+            1.94,
+            2.4
+          ]
+        },
+        "skyline": {
+          "samples": 913,
+          "minimumEmbedM": [
+            0.96,
+            2.04,
+            1.91,
+            2.05
+          ]
+        },
+        "district": {
+          "samples": 1258,
+          "minimumEmbedM": [
+            -7.44,
+            2.07,
+            2.06,
+            2.11
+          ]
+        },
+        "street": {
+          "samples": 1320,
+          "minimumEmbedM": [
+            -7.44,
+            2.99,
+            1.9,
+            2.4
+          ]
+        },
+        "closeup": {
+          "samples": 1447,
+          "minimumEmbedM": [
+            -7.44,
+            3.27,
+            1.94,
+            2.4
+          ]
+        }
+      },
+      "pools": [
+        [
+          -74,
+          -19.5,
+          21.84,
+          20.18
+        ],
+        [
+          -60.5,
+          -16.5,
+          22.73,
+          21.22
+        ],
+        [
+          6.75,
+          -0.1,
+          8.99,
+          8.66
+        ],
+        [
+          9.6,
+          13.7,
+          13.66,
+          12.81
+        ],
+        [
+          21.95,
+          5.8,
+          11.2,
+          9.37
+        ]
+      ],
+      "stairMinimum": [
+        0.39,
+        0.05
+      ],
+      "method": "Sampled all edges with both endpoints at the modeled rock or approach footing, 4 m below the retained 4 m grid, at intervals up to half a metre. Minimum embed values are planet and regional before, then planet and regional after. A negative value means a gap. Pools report native x,z followed by floor height above the two corrected grids at the center. Stair minima use the inferred approach grade at the centerline and both edges. These are local estimates. Above-ground rock faces also occur below the anchor level and appear in the broader vertex gap statistics.",
+      "sources": [
         {
-          "osm": "way/327113832",
-          "id": 35184699202664,
-          "areaM2": 421,
-          "covered": 1
+          "z": 15,
+          "x": 20988,
+          "y": 12816,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20988/12816.png",
+          "file": "grade-15-20988-12816.png",
+          "hash": "sha256:b68728d65fae2504dd2b6f83c330fd9ea7951c59f187a648aa5afc5fc9bff931"
         },
         {
-          "osm": "way/590499424",
-          "id": 35184962588256,
-          "areaM2": 201,
-          "covered": 1
-        },
-        {
-          "osm": "way/590525649",
-          "id": 35184962614481,
-          "areaM2": 74,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499421",
-          "id": 35184962588253,
-          "areaM2": 59,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499427",
-          "id": 35184962588259,
-          "areaM2": 58,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499420",
-          "id": 35184962588252,
-          "areaM2": 57,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499431",
-          "id": 35184962588263,
-          "areaM2": 55,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499429",
-          "id": 35184962588261,
-          "areaM2": 41,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499423",
-          "id": 35184962588255,
-          "areaM2": 37,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499426",
-          "id": 35184962588258,
-          "areaM2": 33,
-          "covered": 1
-        },
-        {
-          "osm": "way/590499425",
-          "id": 35184962588257,
-          "areaM2": 31,
-          "covered": 1
+          "z": 15,
+          "x": 20988,
+          "y": 12817,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20988/12817.png",
+          "file": "grade-15-20988-12817.png",
+          "hash": "sha256:5fb1734d3274a80d5cc3d77514b500432b1c6141ec99336da3e0bb98165622ce"
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "placement": "alamut.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "headingDegrees": -45.6289,
+    "siteGrades": [
       {
-        "id": 35184962588265,
-        "osm": "way/590499433",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 250
+        "name": "Alamut Castle northeast cliff and stepped ledge",
+        "elevation": 2089.664,
+        "gradeHash": "sha256:4750b23b7b01058177075b07ea2e55106d8273535ee3a0bc0daaa46d5283eba4",
+        "basis": "Restore the open ridge profile under the northeast cliff and stepped ledge from the 4 m Terrarium controls in alamut_castle/site-grade.json. Blend into the host slopes beyond the exposed cliff and ledge footings. Local elevation estimates, without a surveyed geological section."
       },
       {
-        "id": 35184962588267,
-        "osm": "way/590499435",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 6
-      },
-      {
-        "id": 35184962588272,
-        "osm": "way/590499440",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 17
+        "name": "Alamut Castle southwest cliff toe",
+        "elevation": 2087.182,
+        "gradeHash": "sha256:0f8849d42c0a41e2709df1fe9067d8a7c2b4fecdf14dd4c0f6dd8597fd6ada95",
+        "basis": "Restore the open ridge profile under the southwest cliff toe from the 4 m Terrarium controls in alamut_castle/site-grade.json. Blend into the host slopes beyond the exposed cliff and ledge footings. Local elevation estimates, without a surveyed geological section."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.09,
-      "gapP95": 2.8,
-      "gapMax": 5.51,
-      "zeroMin": 1.67,
-      "zeroP50": 12.39,
-      "zeroMax": 45.78,
-      "floatingRimShare": 0.08
+    "footprintWays": [
+      "way/327113832",
+      "way/590499420",
+      "way/590499421",
+      "way/590499423",
+      "way/590499424",
+      "way/590499425",
+      "way/590499426",
+      "way/590499427",
+      "way/590499429",
+      "way/590499431",
+      "way/590525649"
+    ],
+    "mappedControls": [
+      "way/590499418 v3",
+      "way/590499446 v2"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 390,
+    "ungraded": {
+      "supports": {},
+      "base": 2098.999261856079,
+      "baseR": 2098.6616015434265,
+      "structure": 2098.999261856079,
+      "modelMin": 2052.2796382904053,
+      "modelMax": 2120.557861328125,
+      "planetGaps": [
+        -10.507581897436012,
+        5.124888325185111,
+        40.49454486871491
+      ],
+      "regionalGaps": [
+        -11.742975455511441,
+        2.9967908543826525,
+        36.31709413753879
+      ],
+      "baseVertices": 25634,
+      "footings": [
+        -1.1128053608240407,
+        -1.1128053608240407,
+        -1.1128053608240407
+      ],
+      "highestPoint": [
+        72.26642286812827,
+        33.67206382369845
+      ],
+      "mappedParts": 11,
+      "nearby": 4
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2098.66,
-      "groundAtAnchor": 2098.66,
-      "gapP50": -4.7,
-      "gapMax": -3.1,
-      "zeroMin": 1.48,
-      "zeroP50": 11.62,
-      "zeroMax": 43.33,
-      "floatingRimShare": 0
+    "graded": {
+      "supports": {},
+      "base": 2098.999261856079,
+      "baseR": 2098.6616015434265,
+      "structure": 2098.999261856079,
+      "modelMin": 2052.2796382904053,
+      "modelMax": 2120.557861328125,
+      "planetGaps": [
+        -11.619523615789149,
+        2.951109621390515,
+        36.06540966630246
+      ],
+      "regionalGaps": [
+        -11.95713732412014,
+        2.7916792445143983,
+        35.72774935364987
+      ],
+      "baseVertices": 25634,
+      "footings": [
+        -3.740210183588715,
+        -3.740210183588715,
+        -3.740210183588715
+      ],
+      "highestPoint": [
+        76.77837578673244,
+        36.503300657091174
+      ],
+      "mappedParts": 11,
+      "nearby": 4
     }
   },
-  "notes": "All eleven mapped ruins on the ridge (ways 327113832, 590525649 and 590499420 to 590499431) now go. The model covers each of them fully and has its own ruins in their places, so the overlap of 0.14 only says that the model also carries the whole rock ridge, 7,463 m2, which the map does not draw as a building. Nothing else is mapped within the plan; the mapped footpath runs over the ridge as it should. The foot of the rock body reaches 0.5 to 9 m into the published slope nearly all round, but along 35 m of its north-east edge, 46 to 72 m east of the anchor, it ends above the ground, mostly 3.3 m and up to 5.5 m. On the finer regional terrain the same edge is at least 3.1 m in the ground. The rock foot there should go about 6 m deeper."
+  "fixtureHash": "sha256:65fc1679710e477027cbf5f7e4047d256fb713ffcb17163ba995e67bab0af848",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20988-12817",
+      "hash": "sha256:64695aa40408ca7ddeacb53eabe6191584fdcbdc1eca0754ba8c97cf97f9bc1b"
+    },
+    {
+      "path": "world-13-5247-3204",
+      "hash": "sha256:2d3bf5ba4c933d51b40ab5f5741db6550d35c577be09723498565e50b073bbe9"
+    },
+    {
+      "path": "terrarium-14-10494-6408",
+      "hash": "sha256:3a978d11374a8ae5209b3c88a0f14663960f3ac94734f243c83561e68024f7ed"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:c2d7f7375fb7be4c6a27657952ca8daafed2f61b90e77148cd8e47efaf63763a",
+      "camera": {
+        "eye": [
+          166,
+          2112.999261856079,
+          -90
+        ],
+        "look": [
+          39,
+          2091.999261856079,
+          16
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:6c2a23755311790f227ed9b45053ae69eb66c7f674d76a5136773f062af53e96",
+      "camera": {
+        "eye": [
+          0,
+          3148.999261856079,
+          0
+        ],
+        "look": [
+          0,
+          2098.999261856079,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:22468a1685380e25c380b9d554e1198781a677dd9bebb3a0667068329b35114a",
+      "camera": {
+        "eye": [
+          166,
+          2112.999261856079,
+          -90
+        ],
+        "look": [
+          39,
+          2091.999261856079,
+          16
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:cf4347c5ee20b45d5b84c49541bd0574ed9e0f112f4b62fb3f7aef9aefb1e2f5",
+      "camera": {
+        "eye": [
+          -133,
+          2142.999261856079,
+          172
+        ],
+        "look": [
+          0,
+          2097.999261856079,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:8197c738723091c8959adfe0301c57c3da2462520c8032f70175e045303a186c",
+      "fixtureHash": "sha256:9617552cec8de6800c1c1b2481b5504c5050892c6b63fcbca2be93777fa65443",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:59f9bea2b07c700a668a521b0005bac9326f5ed5f05f2e19d16563d7cdb9f9a8",
+          "camera": {
+            "eye": [
+              166,
+              2112.999261856079,
+              -90
+            ],
+            "look": [
+              39,
+              2091.999261856079,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:d424b212bdd2cbadf19414f3050e788d43f0bfca2e28dd66e4a5e712f23963fc",
+      "fixtureHash": "sha256:9617552cec8de6800c1c1b2481b5504c5050892c6b63fcbca2be93777fa65443",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:49a4439d738a78fb12a93e4b0dea46bb24aa6605a606bbaae6b9ad2b516f8257",
+          "camera": {
+            "eye": [
+              166,
+              2112.999261856079,
+              -90
+            ],
+            "look": [
+              39,
+              2091.999261856079,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:42f55c7df2e9effeda387e210fff61b7970d7df0b431408ffb68516e2f287d08",
+      "fixtureHash": "sha256:9617552cec8de6800c1c1b2481b5504c5050892c6b63fcbca2be93777fa65443",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:13dda72c58f3275f8896dada9f60bae08d78c067f8b356d69a224fad115129af",
+          "camera": {
+            "eye": [
+              166,
+              2112.999261856079,
+              -90
+            ],
+            "look": [
+              39,
+              2091.999261856079,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:8b2f0092d8a7aaf1d0f2931c84da86fb0e3e8ab48d2fc358e361678f452e0c74",
+      "fixtureHash": "sha256:9617552cec8de6800c1c1b2481b5504c5050892c6b63fcbca2be93777fa65443",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:22468a1685380e25c380b9d554e1198781a677dd9bebb3a0667068329b35114a",
+          "camera": {
+            "eye": [
+              166,
+              2112.999261856079,
+              -90
+            ],
+            "look": [
+              39,
+              2091.999261856079,
+              16
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The upper ridge follows OpenStreetMap way 590499418 v3, with +X southeast and the modeled stepped ascent meeting way 590499446 v2 on the northeast slope. The north-up plan shows the matching kink at the narrow northwest end and the wider southeastern court over the mapped ruin groups. The northeast and opposite obliques show both rock bases entering the slope after restoring the local Terrarium profiles. The closest approach shows the handrail and stepped ledge still exposed. All five dark reservoir floors sit above the corrected host and are visible from above. The distant skyline omits the small stepped ledge and uses baked stone colors. Cliff shapes, step elevations and the rock cuts remain illustrative. This placement check uses open map and terrain controls only."
 }

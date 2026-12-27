@@ -6,39 +6,38 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 119.01249,
-    "latitude": 25.4609
+    "longitude": 119.0124883,
+    "latitude": 25.4609021
   },
-  "visualBrief": "An S-shaped municipal museum with two circular pavilions, a sweeping glazed connector and a red-clad principal hall.",
+  "visualBrief": "A larger circular museum to the south and a smaller round wing to the north meet along a narrow diagonal glass gallery.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is provisional public approach. Confirm the north-side campus floors and access plaza with authentic map and terrain."
+    "note": "+Z follows the line from the smaller hall toward the south approach."
   },
   "sourceFacts": {
     "modelScope": "municipal museum main public building"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://slt.fujian.gov.cn/wzsy/mtjj/202310/t20231026_6286080.htm",
-    "https://you.ctrip.com/sight/putian317/1832951.html",
-    "https://sg.trip.com/travel-guide/attraction/putian/putian-museum-24652090/",
-    "https://www.museumschina.cn/Museums?pages=2&province=1168&size=20",
-    "https://mapcarta.com/W1424329960",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1424329960",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PP/2026/12/S2B_50RPP_20261203_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PP/2026/11/S2A_50RPP_20261130_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/QP/2026/11/S2A_50RQP_20261130_1_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      119.01249,
-      25.4609
+      119.0124883,
+      25.4609021
     ],
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1424329960",
     "sourceDocument": "site-reference.json",
-    "note": "Named OSM building way marks the present municipal museum by Yanshou Creek. The original smaller exhibitions elsewhere in the city are separate."
+    "note": "Use the two rounded lobes of the museum outline. Place the broader lobe at the southern end."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -80,10 +79,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Fit the two round roof fields to OSM way 1424329960, roughly 84 and 50 m in diameter. Use one third of the larger and two fifths of the smaller diameter for the heights. Set the connector to the mapped neck width of about 16 m and allow for the rising north approach. Use generic warm panels and pale roof caps from the broad tones in the open imagery. The glass colors and panel seams are estimates."
   ],
   "qaCameras": [
     {
@@ -103,14 +101,14 @@
     {
       "name": "public-foyer",
       "position": [
-        42,
-        10,
-        68
+        85,
+        8,
+        -5
       ],
       "lookAt": [
-        0,
-        13,
-        10
+        18,
+        12,
+        -9
       ],
       "fov": 54
     },
@@ -133,20 +131,20 @@
     "optimize": false
   },
   "size": [
-    167.8290023803711,
-    29.539997100830078,
-    117.4540023803711
+    86.71000289916992,
+    33.33999824523926,
+    179.69300079345703
   ],
   "actualBounds": {
     "min": [
-      -86.25800323486328,
-      0,
-      -55.05400085449219
+      -43.39400100708008,
+      -4,
+      -89.81600189208984
     ],
     "max": [
-      81.57099914550781,
-      29.539997100830078,
-      62.400001525878906
+      43.316001892089844,
+      29.339998245239258,
+      89.87699890136719
     ]
   },
   "sharedSurfaces": [
@@ -172,10 +170,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7500,
-    "vertices": 15092,
+    "triangles": 7968,
+    "vertices": 15944,
     "materials": 5,
-    "bytes": 636576,
-    "sha256": "sha256:8411ede3fbb6de688071def2c3a158da66779186138e5d39f5f5a59d4b86c6aa"
+    "bytes": 672864,
+    "sha256": "sha256:04f58fbe53693ff3fb08b59b2d2c0fca944eaef9e522f9c5de54e8bf7752601f"
   }
 }

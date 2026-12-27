@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.lusaka_national_museum",
-  "inputHash": "sha256:e0e36d5f68987244070a241c059082e4ac158ad1d22186c692ff19b98f52cc6c",
-  "sourceHash": "sha256:99287b28540d46fe0dd1b6e2d7b5428ca01d54d35e6ed56f9d854acfa5a15529",
-  "runtimeHash": "sha256:a4364d32ce97c715ea2651d4666f81cbc4b8b7f01db4c14bf90e2c857c92325b",
+  "inputHash": "sha256:6b805e117988d15b9de00ba0d45f0c7fee617483a7687f84b9dfa2c71229dbf1",
+  "sourceHash": "sha256:634aaab8062cbec7d6836a857cf42420c7c9ac2aae026ec8a6d505ddcdab42b5",
+  "runtimeHash": "sha256:c92718805f241e14cce9ba88f870a7a4ed4fa9af61cc1476375e08a208ac5c87",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:da379298cad3af2450387252eb64756924f46558a568bed06a4d52cb92d83949",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:3773e9958ab7341d989a6b7daf8fc4be8ad79d75cef65f0d0932bb95d879e1f5",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
@@ -30,231 +31,319 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f67e044ffed6de4d08bc05a4c998c3643e8b651eb4ede5a6ccafde4073b4e1ce",
+      "hash": "sha256:397f2aa312d59d59607ee079d306aa74987262863e1bfcb1a19aab40d56863af",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:38f597fd2eb8c6368b1e29adaa1b82dd423ba5e63889a06d480014811cfb49ca",
+      "hash": "sha256:0796cda6aa035a940059f0c3d836d5295a1d26a864a3507b25fd1f9b485ec6dc",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:422380911be97370a6248a52019115f9726bd46f26fd0e23e20b15258080cbcc",
+      "hash": "sha256:2b8624a478f79191f6c6346fac81f3a02b9b6f457e43442ed7877f73e4f83e0b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c2d32b1ef61552d7a9df3c1bbdd7e84f95645f3a02673e9d614213e5d72c80a6",
+      "hash": "sha256:a9b2c4b14a1997df0aacf770e3ed9392f0274d6c5fc40316896e5f2b51634e19",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
       "path": "shots/shared/panelled-museum-and-entry.png",
-      "hash": "sha256:bbb1e28271ede1edb0eb8a96ca7e95c2251f8fa1f2a140a51ce44665d08c367e",
+      "hash": "sha256:a1a04f655b9532d136a0dff475a283e96e6451d4cf2cf47e061e765c5c72455a",
       "camera": {
         "name": "panelled-museum-and-entry",
         "position": [
@@ -271,58 +360,80 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
-      "path": "shots/shared/steps-and-recessed-glass.png",
-      "hash": "sha256:c30debabd59840b493d00ada4c2d00350bf8fc242c9de17044cc027d4aec0881",
+      "path": "shots/shared/stair-and-shaded-foyer.png",
+      "hash": "sha256:c175bc48e41991722bfd3e09d69a8e5ca9b5d42457e68dc746c272d37b32099e",
       "camera": {
-        "name": "steps-and-recessed-glass",
+        "name": "stair-and-shaded-foyer",
         "position": [
           -15,
           11,
@@ -337,56 +448,78 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
       }
     },
     {
       "path": "shots/shared/gallery-shell-and-roofs.png",
-      "hash": "sha256:6a7910daae79a9a07864de389da5225a7f89310de3d2c236f1c2a5b3832b5abc",
+      "hash": "sha256:6e50aa0d294cfd846f766c3dc116b3d08c26aa6eceb6ff886b68f15b14966b2c",
       "camera": {
         "name": "gallery-shell-and-roofs",
         "position": [
@@ -403,51 +536,151 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.lusaka_national_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
         "position": [
+          -68.18704718071967,
           0,
-          0,
-          0
+          -65.90264284121804
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 1164,
+        "triangles": 720,
         "bounds": {
           "min": [
-            -26.841999053955078,
-            -2.200000047683716,
-            -27.53424072265625
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
           ],
           "max": [
-            18.341999053955078,
-            14.75,
-            21.31658172607422
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bd759a52-37b8-490a-b390-2016869130fd",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "ca53cad1-46ab-4423-87e9-382f9a157c6e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bd837838-9a5c-4578-aaa1-dd20b234a719",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "763ba8c8-68bd-4f20-a203-be9caac13bd1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
         },
         "loads": [
           "molen.worldgen.structure.lusaka_national_museum"
         ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 6,
-        "renderedTriangles": 1166
+        "renderedTriangles": 722
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:0f44ea006ca2b6ea4eee21d2aa954ece21f82bbe385706fed50757a0141d3cae",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.lusaka_national_museum",
+        "mode": "geographic-flat-terrain",
+        "placementId": "lusaka.national.museum",
+        "position": [
+          -68.18704718071967,
+          0,
+          -65.90264284121804
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 720,
+        "bounds": {
+          "min": [
+            -31.54414862114936,
+            1279.800048828125,
+            -30.49920045840554
+          ],
+          "max": [
+            20.700266662053764,
+            1296,
+            23.403471355559304
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -31.544150077503108,
+            1279.7999999523163,
+            -30.49919964385885
+          ],
+          "max": [
+            20.70026623498585,
+            1296,
+            23.403473819233632
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6e077def-dc05-4acf-b4b8-0348743a7219",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f727d7a2-47d2-4e67-a9c4-4cc9edd27c45",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df363a06-cea1-47fe-9bc7-5188201019b2",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "516881a4-52d3-414d-9d5f-24ef25e7f7d8"
+        },
+        "loads": [
+          "molen.worldgen.structure.lusaka_national_museum"
+        ],
+        "selectionBounds": [
+          28.29070458655918,
+          -15.422447829301289,
+          28.291897377914538,
+          -15.421297985643015
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "lusaka.national.museum"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 722
       }
     }
   ],

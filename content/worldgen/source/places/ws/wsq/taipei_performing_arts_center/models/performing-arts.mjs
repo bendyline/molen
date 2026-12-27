@@ -18,7 +18,7 @@ export const surfaces = {
   grass: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.95, metallic: 0 },
 };
 
-const glass = ['5b737a', '718b90', '617c83', '637c80', '7f969a', '4f686f'].map(rgb);
+const glass = ['334656', '415261', '384859', '3d5260', '4b5d69', '394857'].map(rgb);
 const silver = ['afb7b5', 'c1c5be', 'b8bfbc', 'c8cbc4', 'b5bcb7'].map(rgb);
 const globeMetal = ['b8bfbc', 'bcc1bd', 'b7bdba', 'c1c5bf', 'b9c0bd'].map(rgb);
 const blueBox = ['919fa5', 'a0abb1', 'a5afb4', '939fa2'].map(rgb);
@@ -29,7 +29,7 @@ const plazaStripe = rgb('9b988b');
 const roofGrass = rgb('839368');
 const lobbyTint = rgb('50676d');
 
-const halfX = 24.2;
+const halfX = 29.8;
 const halfZ = 25.2;
 const lowerEdge = 10.3;
 const roof = 55;
@@ -41,6 +41,30 @@ const detail = {
 };
 
 function corrugatedWalls(out, options) {
+  if (options.waves > 5)
+    for (let j = 1; j <= 10; j++) {
+      const y = 9.8 + j * 4.04;
+      for (const sign of [-1, 1]) {
+        beam(
+          out,
+          'edge',
+          [-halfX - 0.48, y, sign * (halfZ + 0.37)],
+          [halfX + 0.48, y, sign * (halfZ + 0.37)],
+          0.34,
+          0.53,
+          mullion,
+        );
+        beam(
+          out,
+          'edge',
+          [sign * (halfX + 0.37), y, -halfZ - 0.48],
+          [sign * (halfX + 0.37), y, halfZ + 0.48],
+          0.34,
+          0.53,
+          mullion,
+        );
+      }
+    }
   const walls = [
     [facade([-halfX, halfZ], [1, 0]), halfX * 2],
     [facade([halfX, halfZ], [0, -1]), halfZ * 2],
@@ -141,17 +165,17 @@ function grandTheatre(out, options) {
   const profile = [
     [-22.3, 12.1],
     [-30.0, 13.4],
-    [-51.5, 27.7],
-    [-56.4, 34.8],
-    [-52.8, 42.9],
+    [-59.5, 27.7],
+    [-65.6, 34.8],
+    [-62.8, 42.9],
     [-42.6, 46.9],
     [-26.1, 49.1],
     [-21.8, 47.5],
   ];
   const front = profile.map(([x, y]) => [x, y, 13.2]);
-  const back = profile.map(([x, y]) => [x, y, -17.5]);
+  const back = profile.map(([x, y]) => [x, y, -27.5]);
   const frontCenter = [-36, 32, 13.2];
-  const backCenter = [-36, 32, -17.5];
+  const backCenter = [-36, 32, -27.5];
   for (let i = 0; i < profile.length; i++) {
     const next = (i + 1) % profile.length;
     tri(out, 'metal', front[next], front[i], frontCenter, silver[(i + 1) % silver.length]);
@@ -167,7 +191,7 @@ function grandTheatre(out, options) {
     );
   }
   if (options.trim) {
-    for (const z of [-17.56, 13.26])
+    for (const z of [-27.56, 13.26])
       for (const y of [30.1, 33.2, 36.5, 40.0])
         beam(out, 'edge', [-51.0, y, z], [-24.5, y, z], 0.072, 0.1, mullion);
   }
@@ -176,11 +200,23 @@ function grandTheatre(out, options) {
 }
 
 function otherVolumes(out, options) {
-  abox(out, 'metal', [22.7, 13.3, -19.9], [53.8, 35.9, 8.8], blueBox[1]);
-  abox(out, 'metal', [24.2, 35.87, -20.05], [54.02, 36.54, 9.02], blueBox[2]);
+  // Two rear cores, separated by the narrow notch between their mapped parts.
+  for (const [left, right] of [
+    [-29.8, -7],
+    [12, 29.8],
+  ]) {
+    abox(out, 'glass', [left, 0.13, -46.8], [right, 54.5, -25], glass[0]);
+    abox(out, 'metal', [left, 54.5, -46.8], [right, 54.9, -25], blueBox[0]);
+    if (options.trim)
+      for (let j = 1; j < 12; j++)
+        abox(out, 'edge', [left, 4.5 * j, -47], [right, 4.5 * j + 0.24, -46.72], mullion);
+  }
+
+  abox(out, 'metal', [22.7, 13.3, -19.9], [57.8, 35.9, 8.8], blueBox[1]);
+  abox(out, 'metal', [24.2, 35.87, -20.05], [58.02, 36.54, 9.02], blueBox[2]);
   abox(out, 'grass', [27.65, 36.55, -17.2], [50.8, 36.7, 5.85], roofGrass);
   for (const z of [-16.0, 5.8])
-    beam(out, 'metal', [42.7, 0.52, z], [45.6, 13.5, z], 1.57, 1.66, silver[0]);
+    beam(out, 'metal', [42.7, 0.08, z], [45.6, 13.5, z], 1.57, 1.66, silver[0]);
   if (options.trim) {
     for (let i = 0; i < 11; i++) {
       const x = 25.5 + 2.48 * i;
@@ -198,13 +234,13 @@ function otherVolumes(out, options) {
 }
 
 function podium(out, options) {
-  abox(out, 'floor', [-57.2, 0, -31.6], [56.0, 0.14, 58], concrete);
+  abox(out, 'floor', [-66, -0.625, -47], [58, 0.14, 49], concrete);
   for (let i = 0; i < options.paving; i++) {
-    const a = -31 + (i * 88) / options.paving;
+    const a = -31 + (i * 79) / options.paving;
     abox(out, 'floor', [-55.2, 0.141, a], [54.6, 0.151, a + 0.22], plazaStripe, { bottom: false });
   }
   abox(out, 'floor', [-halfX, 9.15, -halfZ], [halfX, lowerEdge, halfZ], concrete);
-  abox(out, 'glass', [-13.2, 0.16, -15.1], [12.2, 9.14, 15.8], lobbyTint);
+  abox(out, 'glass', [-13.2, 0.125, -15.1], [12.2, 9.14, 15.8], lobbyTint);
   abox(
     out,
     'floor',
@@ -225,7 +261,7 @@ function podium(out, options) {
     );
   for (const x of [-20.6, 20.4]) {
     for (const z of [-20.2, 20.0])
-      abox(out, 'floor', [x - 0.69, 0.16, z - 0.69], [x + 0.69, 9.16, z + 0.69], concrete);
+      abox(out, 'floor', [x - 0.69, 0.125, z - 0.69], [x + 0.69, 9.16, z + 0.69], concrete);
   }
 }
 

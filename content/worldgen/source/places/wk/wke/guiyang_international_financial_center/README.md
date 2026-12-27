@@ -1,7 +1,5 @@
 # Guiyang International Financial Center Tower 1
 
-A blue-gray supertall tower with four softly curved curtain walls, inverted corner channels and upper setbacks around a layered crown.
+The 401 m tower has a blue-gray glass envelope, slim vertical fins and a modest taper above the upper service level.
 
-Published architectural sources give 401 m nominal height and distinguish the main tower from the shorter 275 m tower. Building width, band depths and crown proportions are reconstructed.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

@@ -13,7 +13,13 @@ export const surfaces = {
   podium: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
   bowl: { slot: 'wall', graph: 'concrete_panel', roughness: 0.83, metallic: 0 },
   fascia: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.61, metallic: 0.19 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.58, metallic: 0.1 },
+  roof: {
+    slot: 'roof',
+    localRef: 'palette:#769ace',
+    name: 'blue ETFE daylight canopy',
+    roughness: 0.44,
+    metallic: 0.06,
+  },
   glazing: {
     slot: 'window',
     localRef: 'palette:#54707c',
@@ -49,15 +55,15 @@ const weave = [0.55, 0.59, 0.58];
 const dark = [0.31, 0.36, 0.37];
 const glass = [0.23, 0.34, 0.39];
 const roof = [
-  [0.57, 0.63, 0.64],
-  [0.61, 0.66, 0.66],
-  [0.65, 0.7, 0.69],
+  [0.3, 0.48, 0.69],
+  [0.35, 0.51, 0.68],
+  [0.32, 0.5, 0.67],
 ];
 const seats = [
-  [0.19, 0.35, 0.49],
-  [0.27, 0.49, 0.54],
-  [0.61, 0.47, 0.21],
-  [0.26, 0.42, 0.5],
+  [0.75, 0.55, 0.095],
+  [0.66, 0.47, 0.1],
+  [0.065, 0.19, 0.37],
+  [0.08, 0.23, 0.46],
 ];
 
 function point(a, y, rx, rz, shape = 1) {
@@ -78,7 +84,7 @@ function stadiumBowl(out, detail) {
     out,
     'podium',
     [
-      ring(0, 142.5, 161, 0.91, sides),
+      ring(-3, 142.5, 161, 0.91, sides),
       ring(0.67, 142.5, 161, 0.91, sides),
       ring(7, 136, 153, 0.94, sides),
     ],
@@ -87,17 +93,9 @@ function stadiumBowl(out, detail) {
   loft(out, 'glazing', [ring(7, 82, 104, 0.88, sides), ring(14.5, 87, 109, 0.88, sides)], glass, {
     cap: false,
   });
-  loft(
-    out,
-    'bowl',
-    [
-      ring(11.9, 83, 106, 0.88, sides),
-      ring(32, 97, 117, 0.91, sides),
-      ring(41.5, 101, 121, 0.91, sides),
-    ],
-    weave,
-    { cap: false },
-  );
+  loft(out, 'bowl', [ring(14.5, 87, 109, 0.88, sides), ring(32, 97, 117, 0.91, sides)], weave, {
+    cap: false,
+  });
   const rows = detail === 'master' ? 14 : detail === 'district' ? 7 : 1;
   for (let j = 0; j < rows; j++) {
     const u = j / rows,
@@ -106,39 +104,56 @@ function stadiumBowl(out, detail) {
     const outer = ring(7 + 25 * t, 40 + 55 * t, 55 + 59 * t, 0.53 + 0.32 * t, sides);
     for (let i = 0; i < sides; i++) {
       const k = (i + 1) % sides;
-      const aisle = (i * 22) % sides < 10;
-      const shade = aisle ? cement : seats[(j * 2 + Math.floor((i * 7) / sides)) % seats.length];
+      const aisle = detail !== 'skyline' && (i * 16) % sides < 16;
+      const shade = aisle
+        ? cement
+        : j === Math.floor(rows * 0.48) && rows > 1
+          ? dark
+          : seats[(u < 0.48 ? 0 : 2) + ((i + j) % 2)];
       face(out, 'seats', [inner[i], outer[i], outer[k], inner[k]], shade);
     }
   }
+  // The upper rows end at the circulation ring under the canopy.
+  const cap = ring(41.5, 101, 121, 0.91, sides);
+  const last = ring(32, 95, 114, 0.85, sides),
+    rim = ring(32, 97, 117, 0.91, sides);
+  for (let i = 0; i < sides; i++) {
+    const k = (i + 1) % sides;
+    face(out, 'bowl', [last[i], rim[i], rim[k], last[k]], cement);
+    const upper = [rim[i], rim[k], cap[k], cap[i]];
+    face(out, 'bowl', upper, weave);
+    face(out, 'bowl', upper.toReversed(), dark);
+  }
   if (detail === 'skyline') return;
-  const loops = detail === 'master' ? 6 : 3;
+  const loops = detail === 'master' ? 8 : 3;
   for (let j = 0; j < loops; j++) {
     for (let i = 0; i < sides; i++) {
       const a = (-2 * Math.PI * i) / sides,
         b = (-2 * Math.PI * (i + 1)) / sides;
-      const y = (angle) => 18 + j * 3.7 + 3.1 * Math.sin(angle * 2 + j * 0.75);
+      const y = (angle) => 17 + (j / (loops - 1)) * 21 + 1.35 * Math.sin(angle * 4 + j * 0.75);
       const p = (angle, dy) =>
         point(
           angle,
           y(angle) + dy,
-          87.5 + (y(angle) - 15) * 0.49,
-          108.9 + (y(angle) - 15) * 0.45,
+          88 + (y(angle) - 15) * 0.54,
+          109.7 + (y(angle) - 15) * 0.48,
           0.9,
         );
-      const tone = j % 2 === 0 ? light : dark;
-      face(out, 'fascia', [p(a, -0.51), p(b, -0.51), p(b, 0.51), p(a, 0.51)], tone);
+      const tone = (i + j) % 4 < 2 ? light : [0.42, 0.46, 0.47];
+      const strip = [p(a, -0.51), p(b, -0.51), p(b, 0.51), p(a, 0.51)];
+      face(out, 'fascia', strip, tone);
+      face(out, 'fascia', strip.toReversed(), dark);
     }
   }
 }
 
 function roofRim(out, detail) {
-  const sides = { master: 96, district: 48, skyline: 32 }[detail];
+  const sides = { master: 88, district: 44, skyline: 24 }[detail];
   const bands = detail === 'skyline' ? [0, 0.51, 1] : [0, 0.27, 0.62, 0.85, 1];
   const p = (a, t) => {
-    const base = 46.3 + 6.7 * Math.cos(2 * a - 0.16) + 1.9 * Math.sin(a);
+    const base = 47 + 6 * Math.cos(2 * a) + 1.3 * Math.sin(a);
     const y = base + (11.7 - 8.8 * t) * Math.sin(t * Math.PI) - 2 * t;
-    return point(a, y + 4.333, 101 - 52 * t, 121 - 56 * t, 0.91 - 0.12 * t);
+    return point(a, y + 4.1, 101 - 52 * t, 121 - 56 * t, 0.91 - 0.12 * t);
   };
   for (let j = 0; j < bands.length - 1; j++) {
     for (let i = 0; i < sides; i++) {
@@ -166,7 +181,7 @@ function roofRim(out, detail) {
   const step = detail === 'master' ? 2 : 3;
   for (let i = 0; i < sides; i += step) {
     const a = (-2 * Math.PI * i) / sides;
-    beam(out, 'fascia', p(a, 0.18), p(a + 0.135, 1), 0.26, 0.29, dark);
+    beam(out, 'fascia', p(a, 0.26), p(a + 0.12, 1), 0.32, 0.35, light);
   }
 }
 
@@ -206,6 +221,15 @@ function build(out, detail) {
   roofRim(out, detail);
   pitch(out, detail);
 }
-export const buildModel = outward((out) => build(out, 'master'));
-export const buildDistrict = outward((out) => build(out, 'district'));
-export const buildSkyline = outward((out) => build(out, 'skyline'));
+export const buildModel = outward((out) => build(out, 'master'), {
+  bowl: true,
+  maxTriangles: 16000,
+});
+export const buildDistrict = outward((out) => build(out, 'district'), {
+  bowl: true,
+  maxTriangles: 4000,
+});
+export const buildSkyline = outward((out) => build(out, 'skyline'), {
+  bowl: true,
+  maxTriangles: 1000,
+});

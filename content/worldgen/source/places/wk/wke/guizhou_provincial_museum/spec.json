@@ -9,26 +9,26 @@
     "longitude": 106.639,
     "latitude": 26.6513
   },
-  "visualBrief": "A stepped bronze angular museum with dark horizontal cladding, a multicolored inset panel and tall broad forecourt.",
+  "visualBrief": "Dark bronze folded wings wrap around a recessed hall with narrow colored panels. The lighter lines of the facade continue around the corners.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the public plaza direction. Verify the high wing split, access terraces and slope at the current city block."
+    "note": "Local +Z points south, toward the public stair. X points east."
   },
   "sourceFacts": {
     "currentBuildingOpened": 2017
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
     "https://www.gzmuseum.com/",
     "https://gz.cri.cn/20171019/514f3ee6-e8e5-37f4-6c53-7da85601c591.html",
-    "https://art.icity.ly/museums/kyqitsd",
-    "https://mapcarta.com/W671094641",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/671094641",
+    "https://commons.wikimedia.org/wiki/File:%E8%B4%B5%E5%B7%9E%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%B4%B5%E5%B7%9E%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86_%E8%BF%9C.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       106.639,
       26.6513
@@ -37,7 +37,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/671094641",
     "sourceDocument": "site-reference.json",
-    "note": "This exact mapped building identifies the new Guanshanhu provincial museum, distinctly separate from the old city museum location."
+    "note": "OSM way 671094641 gives a folded three-storey outline, about 111 by 112 m. Put the entrance and broad steps in its southern recess facing the mapped footpath approaches. Keep the service loop at the west clear."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,10 +84,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the 111 by 112 m envelope of OSM way 671094641. Estimate the two taller wings at 29 to 30 m from the number and relative depth of the horizontal bands above three high museum floors. Assume 8 m for each floor plus 5 to 6 m for the base and roof edge. The recesses carry warmer tiled panels. The strip count, exact roof pitches, glazing and entry details are estimates. Lettering is omitted."
   ],
   "qaCameras": [
     {
@@ -107,14 +106,14 @@
     {
       "name": "terraces-and-public-foyer",
       "position": [
-        49,
-        10,
-        76
+        11,
+        6,
+        69
       ],
       "lookAt": [
         0,
-        13,
-        13
+        10,
+        32
       ],
       "fov": 54
     },
@@ -137,20 +136,20 @@
     "optimize": false
   },
   "size": [
-    177,
-    33.20000076293945,
-    111.5
+    111.27020263671875,
+    39,
+    112.05390548706055
   ],
   "actualBounds": {
     "min": [
-      -88,
-      0,
-      -67
+      -55.57053756713867,
+      -9,
+      -55.98365783691406
     ],
     "max": [
-      89,
-      33.20000076293945,
-      44.5
+      55.69966506958008,
+      30,
+      56.070247650146484
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +180,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7844,
-    "vertices": 19958,
+    "triangles": 10130,
+    "vertices": 25092,
     "materials": 6,
-    "bytes": 816292,
-    "sha256": "sha256:3092f3810ecc7ddc0bc4703d5317b421361f5e2efb05db34a9888838e15c5432"
+    "bytes": 1028600,
+    "sha256": "sha256:6b03f2d338b9e323ee2eaa115317ff0fc71685ce5cc6742b29a3436253b5f0c6"
   }
 }

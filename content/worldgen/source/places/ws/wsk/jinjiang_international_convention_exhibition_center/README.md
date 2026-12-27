@@ -1,5 +1,5 @@
 # Jinjiang International Convention and Exhibition Center
 
-Jinjiang’s four-hall exposition complex, with angular silver roofs, a central spine, stacked dark glazing and gold registration canopy accent.
+Four linked exhibition halls flank the covered central spine. The west wing projects farther north than the east wing. Repeated pale strips cross the dark gray roofs.
 
-Run `node content/worldgen/source/places/ws/wsk/jinjiang_international_convention_exhibition_center/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+See [the site review](review.md), [design data](design-and-placement.json) and [source credits](reference-rights/sources.json).

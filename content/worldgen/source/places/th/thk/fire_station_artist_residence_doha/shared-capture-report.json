@@ -1,13 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.fire_station_artist_residence_doha",
-  "inputHash": "sha256:953d5abc81c5d5427fa98b1e0b40e6676cc398dbabc63ebadae13a42dd28ffb6",
-  "sourceHash": "sha256:885464618b69da102e518013ca697aa803e8b19dc16443c9010c314b83bf9ace",
-  "runtimeHash": "sha256:858daf46e46897467cbd229ea923f2b54bf1a93a4d1a7b5777cbc274d6f5da33",
+  "inputHash": "sha256:692d8426fc78d126091032fc9e1a39d1259951710be126901909cf5ddcc89b36",
+  "sourceHash": "sha256:1d09a9330e085e59c2bc0ccab66126bbef9f0783beb18740869b96732685ee61",
+  "runtimeHash": "sha256:fdd6df1fe9b2fd4a68ff6562568c3a06faf88210f054905c422b4a4851c48fc5",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "placementHash": "sha256:5fe5575c1118b601bf28b821e01743c2ab286ff55d9fdff320ef6febd0bf0a11",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
@@ -34,239 +35,327 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c9b068a9c4aa0ee127d778163d3014b4ccfd472e69085d83f1ed4a1f940720e8",
+      "hash": "sha256:f41c4183ff45a9fbe4d66d7cf6a6a8b985dc700224b8bc0f384d89ab3364454b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b45041e14dc5ff567301f9b5c6acad2de870a78c61e71a03f0f6ff1ad2349548",
+      "hash": "sha256:4a4b8cfccee885715d74be629b2fe2dc02ae5f01b1319979944dcbf12905441d",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:570245b29bbe02ebeedafba18bfa3b869beb7e656a11336dc02ee668125a6494",
+      "hash": "sha256:74e17b3ca0f2d8c36a870f5c4bffa076e5e020c88e67184630e7fd92ede4b270",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:42b2512b61b4cfe1dcfb8c4b27152c29fe193fcb251b61b640054496e9969dce",
+      "hash": "sha256:fdf1880cf6956ca0a3167f170b398b7326b09c394f913a3ed2a8cbe2032f6f32",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
       }
     },
     {
       "path": "shots/shared/street.png",
-      "hash": "sha256:3ef3f4fc552dbd073748d9b65ee86d77b109ce5f46e7ed7b882cf75f9fc54e99",
+      "hash": "sha256:12dcf170d722bc644dfa5d82df93f23d526221b56b69dcf1b25f4969dda2ac3a",
       "camera": {
         "name": "street",
         "position": [
@@ -283,58 +372,80 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
       }
     },
     {
       "path": "shots/shared/courtyard.png",
-      "hash": "sha256:c2a1e731a421ec96fa39303911fd5dee8d6f467e523112b4a04891a4afd58fc7",
+      "hash": "sha256:0c273930f15f847314caffb35e638e28f2c92e9d86e8a1ca532e2ef3ecd9cca3",
       "camera": {
         "name": "courtyard",
         "position": [
@@ -351,53 +462,155 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
         "position": [
+          -59.276134660467505,
           0,
-          0,
-          0
+          -68.9939902597107
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 11106,
+        "triangles": 8700,
         "bounds": {
           "min": [
-            -14.855998992919922,
-            -2.200000047683716,
-            -29.20220947265625
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
           ],
           "max": [
-            33.487998962402344,
-            25.5,
-            14.009998321533203
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "5a11fe0f-2b03-4717-ad9f-d96a829229e5",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "23eda907-1bc3-4308-a8f6-626ed2bf86f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "61da4876-e685-43ea-b105-8923f539f33c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "79a33238-2865-432c-8079-60b029957250",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb67faf5-6530-4522-ad98-d602c945d7b2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
         },
         "loads": [
           "molen.worldgen.structure.fire_station_artist_residence_doha"
         ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 8,
-        "renderedTriangles": 11108
+        "renderedTriangles": 8702
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:e1cd3772a7b12ed90413bb6e014de892f1fda6069f049e899e92dd34403e1c63",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.fire_station_artist_residence_doha",
+        "mode": "geographic-flat-terrain",
+        "placementId": "fire.station.artist.residence.doha",
+        "position": [
+          -59.276134660467505,
+          0,
+          -68.9939902597107
+        ],
+        "heading": 0,
+        "meshes": 7,
+        "triangles": 8700,
+        "bounds": {
+          "min": [
+            -23.655712297186255,
+            16.238964080810547,
+            -28.22650750214234
+          ],
+          "max": [
+            33.09348661638796,
+            43.93896484375,
+            18.254590672906488
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -23.655713134473345,
+            16.238965034444846,
+            -28.226509146870782
+          ],
+          "max": [
+            33.09348473855898,
+            43.93896508212856,
+            18.254589349436287
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "549e45e8-6deb-45a8-9d30-64140f7d51b3",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "c867dd44-b99e-4dfa-ba37-bfd989fde5b1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ae32d096-1f3d-4bda-8771-39ac5bc23e62",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f3aa676a-d53f-472d-a8b2-3827164ddb9e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fd41e161-d83f-409d-a2d1-363c6c742c2f"
+        },
+        "loads": [
+          "molen.worldgen.structure.fire_station_artist_residence_doha"
+        ],
+        "selectionBounds": [
+          51.50717695685504,
+          25.30191382728811,
+          51.50844881720588,
+          25.30306367042615
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "fire.station.artist.residence.doha"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
+        },
+        "draws": 8,
+        "renderedTriangles": 8702
       }
     }
   ],

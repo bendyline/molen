@@ -130,13 +130,15 @@ function curvedBlock(out, detail) {
   }
 }
 function build(out, detail) {
-  abox(out, 'base', [-61, 0, -23], [61, 0.36, 21.4], stone);
-  abox(out, 'stone', [-57.5, 0.36, -22], [57.5, 14.8, 13.9], cream);
-  abox(out, 'roof', [-58, 14.74, -22.35], [58, 15.23, 14.52], shadow);
+  // Match the 100 m headhouse width and stop at the adjoining waiting room (OSM 219032855).
+
+  abox(out, 'base', [-50, 0, -17], [50, 0.36, 21.4], stone);
+  abox(out, 'stone', [-48.5, 0.36, -16], [48.5, 14.8, 13.9], cream);
+  abox(out, 'roof', [-49, 14.74, -16.35], [49, 15.23, 14.52], shadow);
   for (const side of [-1, 1]) {
     const n = detail === 'skyline' ? 3 : 8;
-    const left = side === -1 ? -58 : 23;
-    const right = side === -1 ? -23 : 58;
+    const left = side === -1 ? -49 : 23;
+    const right = side === -1 ? -23 : 49;
     for (let i = 0; i < n; i++) {
       const x = left + ((right - left) * (i + 0.2)) / n;
       const w = ((right - left) * 0.61) / n;
@@ -146,13 +148,17 @@ function build(out, detail) {
         [10.55, 2.02],
       ]) {
         abox(out, 'glass', [x, y, 13.87], [x + w, y + h, 14.02], glass);
-        if (detail !== 'skyline') abox(out, 'glass', [x, y, -22.13], [x + w, y + h, -21.95], glass);
+        if (detail !== 'skyline') abox(out, 'glass', [x, y, -16.13], [x + w, y + h, -15.95], glass);
       }
     }
   }
   for (const y of [2.59, 6.53, 10.02, 13.79]) {
-    abox(out, 'stone', [-58, y, 13.81], [58, y + 0.24, 14.25], lintel);
+    abox(out, 'stone', [-49, y, 13.81], [49, y + 0.24, 14.25], lintel);
   }
+  // Low continuous canopy along the forecourt seen in the south station photographs.
+  abox(out, 'roof', [-48, 4.9, 13.5], [48, 5.53, 23.4], shadow);
+  for (const x of [-44, -33, -22, -11, 0, 11, 22, 33, 44])
+    abox(out, 'stone', [x - 0.39, 0.29, 20.2], [x + 0.39, 4.93, 20.99], cream);
   curvedBlock(out, detail);
 }
 export const buildMaster = (out) => build(out, 'master');

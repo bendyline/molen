@@ -164,12 +164,15 @@ function sizeFor(code) {
 function previewScene(spec) {
   const [width, height, depth] = spec.size;
   const bridge = spec.planId.startsWith('C');
+  const lock = spec.planId === 'E19';
   const far = bridge
     ? Math.max(190, width * 0.48)
     : Math.max(Math.max(width, depth) * 1.9, height * 1.35);
-  const camera = bridge
-    ? { position: [width * 0.08, height * 1.4, far], lookAt: [0, height * 0.29, 0], fov: 45 }
-    : { position: [far * 0.62, height * 0.8, far], lookAt: [0, height * 0.46, 0], fov: 42 };
+  const camera = lock
+    ? { position: [-198, 49, 77], lookAt: [-96, 0, 11], fov: 45 }
+    : bridge
+      ? { position: [width * 0.08, height * 1.4, far], lookAt: [0, height * 0.29, 0], fov: 45 }
+      : { position: [far * 0.62, height * 0.8, far], lookAt: [0, height * 0.46, 0], fov: 42 };
   return {
     format: 'molen/scene@3',
     name: `${spec.title} asset preview`,
@@ -180,7 +183,11 @@ function previewScene(spec) {
         id: 'structure',
         components: {
           transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
-          renderable: { kind: 'gltf', ref: spec.id, shadows: { cast: true, receive: true } },
+          renderable: {
+            kind: 'gltf',
+            ref: spec.assetId ?? spec.id,
+            shadows: { cast: true, receive: true },
+          },
         },
       },
       {
@@ -194,7 +201,7 @@ function previewScene(spec) {
           renderable: {
             kind: 'primitive',
             ref: 'box',
-            materialRef: bridge ? 'palette:#63899d' : 'palette:#777b72',
+            materialRef: bridge || lock ? 'palette:#63899d' : 'palette:#777b72',
             shadows: { receive: true },
           },
         },
@@ -334,6 +341,15 @@ for (const entry of pending) {
     ),
   );
   const hash = `sha256:${createHash('sha256').update(glb).digest('hex')}`;
+  if (entry.planId === 'E19') {
+    spec.mesh = {
+      triangles: buffers.triangleCount,
+      vertices: buffers.vertexCount,
+      materials: buffers.groups.length,
+      bytes: glb.length,
+      sha256: hash,
+    };
+  }
   const dir = structureSourceDirectory(key);
   const manifestPath = resolve(dir, 'source.json');
   const registeredDocuments = (await readOptionalJson(manifestPath))?.files.documents ?? [];
@@ -370,7 +386,10 @@ for (const entry of pending) {
       documents: [...new Set([...registeredDocuments, 'README.md', 'preview.png'])],
     },
   };
-  const readme = `# ${entry.title} — ${entry.planId} structure asset\n\n![Lit Molen preview](preview.png)\n\nOriginal stylized geometry generated from the [100-structure plan](${relative(dir, planPath).replaceAll('\\', '/')}) by \`packages/worldgen/scripts/generate-structure-catalog.mjs\`. Visual brief: ${entry.brief}.\n\nProvisional dimensions: ${spec.size[0]} × ${spec.size[1]} × ${spec.size[2]} meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is \`${id}\`.\n\nSource: \`spec.json\`, \`models/source.glb\`; the imported runtime GLB and sidecar are under \`content/worldgen/${structureAssetSidecarPath(id).replace(/\/asset\.json$/, '')}\`. \`source.json\` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from \`scene.json\`.\n\nRebuild and re-import from the repository root using \`node packages/worldgen/scripts/generate-structure-catalog.mjs\` and \`node packages/worldgen/scripts/import-structure-catalog.mjs\`. Verify with \`node packages/worldgen/scripts/generate-structure-catalog.mjs --check\`, \`node scripts/check-source-bundles.mjs\`, and \`molen asset inspect ${id} --project content/worldgen/project.json --verify\`.\n\n${entry.planId[0] === 'C' ? 'The full-span design master needs tile-sized sections, measured approach transitions and segmented driveable collision before Earth placement.' : 'Site anchor, exact facade detail, LOD and collision refinement remain to be completed before in-place Earth-viewer release.'}\n`;
+  const readme =
+    entry.planId === 'E19'
+      ? `# Ballard Locks - E19\n\n![Lit Molen preview](preview.png)\n\n${spec.scaleBasis} +Y is up. Both lock chambers and the five gate walkways are modeled. The viewer supplies water and terrain. Gate leaves are fixed in the closed position.\n\nRebuild with node packages/worldgen/scripts/generate-structure-catalog.mjs --ids=E19 and node packages/worldgen/scripts/import-structure-models.mjs --ids=E19. The asset ID is ${id}.\n`
+      : `# ${entry.title} — ${entry.planId} structure asset\n\n![Lit Molen preview](preview.png)\n\nOriginal stylized geometry generated from the [100-structure plan](${relative(dir, planPath).replaceAll('\\', '/')}) by \`packages/worldgen/scripts/generate-structure-catalog.mjs\`. Visual brief: ${entry.brief}.\n\nProvisional dimensions: ${spec.size[0]} × ${spec.size[1]} × ${spec.size[2]} meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is \`${id}\`.\n\nSource: \`spec.json\`, \`models/source.glb\`; the imported runtime GLB and sidecar are under \`content/worldgen/${structureAssetSidecarPath(id).replace(/\/asset\.json$/, '')}\`. \`source.json\` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from \`scene.json\`.\n\nRebuild and re-import from the repository root using \`node packages/worldgen/scripts/generate-structure-catalog.mjs\` and \`node packages/worldgen/scripts/import-structure-catalog.mjs\`. Verify with \`node packages/worldgen/scripts/generate-structure-catalog.mjs --check\`, \`node scripts/check-source-bundles.mjs\`, and \`molen asset inspect ${id} --project content/worldgen/project.json --verify\`.\n\n${entry.planId[0] === 'C' ? 'The full-span design master needs tile-sized sections, measured approach transitions and segmented driveable collision before Earth placement.' : 'Site anchor, exact facade detail, LOD and collision refinement remain to be completed before in-place Earth-viewer release.'}\n`;
   await emit(resolve(dir, 'models/source.glb'), glb);
   await emitJson(resolve(dir, 'spec.json'), spec);
   await emitJson(resolve(dir, 'scene.json'), previewScene(spec));

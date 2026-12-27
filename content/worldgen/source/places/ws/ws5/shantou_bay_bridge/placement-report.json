@@ -1,0 +1,518 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shantou_bay_bridge",
+  "inputHash": "sha256:97310e6edfb49fc3a5b2e2b1ee16746db0fd37b51f10721791e97683f6f2f871",
+  "sourceHash": "sha256:6fd18074bb2ece897cdfac866a16f8159a306cb6bc8819462e217fb995627664",
+  "runtimeHash": "sha256:fa19fca92eb454088372bc35f3bc0c6e74b3c6c861c270115439ca086d083c09",
+  "placementHash": "sha256:05fa7cba3b7b9cee2065ec38114615ed1b07102df34f10bb63f9f2a83d070dca",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shantou.bay.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "shantou.bay.bridge",
+    "title": "Shantou Bay Bridge",
+    "asset": "molen.worldgen.structure.shantou_bay_bridge",
+    "anchor": [
+      116.74495638038674,
+      23.332100788553817
+    ],
+    "heading": -1.9355724644605057,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.fx361.com/page/2024/0407/23367482.shtml",
+    "note": "Aligned to the mapped G15 carriageways and the mapped anchorage widenings over Huangsha Bay south of Mayu Island. The 959.12 m authored suspension and approach unit follows the published engineering stations. The mask trims only the overlapping G15 lanes and the closed carriageway-edge lines. Mayu Island ramp loops, the north channel bridge and the extended expressway remain native.",
+    "minLevel": 12,
+    "bounds": [
+      116.7430774129443,
+      23.327958044267362,
+      116.74683534782916,
+      23.33624340364354
+    ],
+    "mapIdentity": {
+      "osmFeature": "way/59139023",
+      "names": [
+        "汕头海湾大桥",
+        "汕頭海灣大橋",
+        "Shantou Bay Bridge"
+      ]
+    },
+    "replaceRoads": {
+      "length": 959.12,
+      "width": 29.4,
+      "outline": [
+        [
+          -479.56,
+          -14.7
+        ],
+        [
+          479.56,
+          -14.7
+        ],
+        [
+          479.56,
+          14.7
+        ],
+        [
+          -479.56,
+          14.7
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184431227855,
+        35185731199131,
+        35185731199132
+      ],
+      "deckHeight": 44.53,
+      "deckProfile": [
+        [
+          -479.56,
+          44.53,
+          0
+        ],
+        [
+          -454.5,
+          44.87,
+          0
+        ],
+        [
+          -429.5,
+          45.37,
+          0
+        ],
+        [
+          -404.5,
+          46.03,
+          0
+        ],
+        [
+          -380,
+          46.65,
+          0
+        ],
+        [
+          -226,
+          49.02,
+          0
+        ],
+        [
+          -105.76,
+          49.17,
+          0
+        ],
+        [
+          0,
+          49.25,
+          0
+        ],
+        [
+          105.76,
+          49.17,
+          0
+        ],
+        [
+          226,
+          49.02,
+          0
+        ],
+        [
+          380,
+          46.65,
+          0
+        ],
+        [
+          404.5,
+          46.03,
+          0
+        ],
+        [
+          429.5,
+          45.37,
+          0
+        ],
+        [
+          454.5,
+          44.87,
+          0
+        ],
+        [
+          479.56,
+          44.53,
+          0
+        ]
+      ]
+    }
+  },
+  "method": "Checked OSM alignment and actual road clipping per level 15 tile, transformed the retained lanes and emitted bridge connections into the local ground scene and checked the deck seams at low angle. The sea views include native water polygons at sea level. Foundations are checked against both viewer heights and a second grid with regional elevations. Surrounding buildings and unrelated roads are omitted. Join tuples give feature identifier, absolute elevation, east and south offsets.",
+  "sources": [
+    {
+      "url": "https://www.fx361.com/page/2024/0407/23367482.shtml",
+      "license": "Published facts only",
+      "use": "Placement identity and site basis. Aligned to the mapped G15 carriageways and the mapped anchorage widenings over Huangsha Bay south of Mayu Island. The 959.12 m authored suspension and approach unit follows the published engineering stations. The mask trims only the overlapping G15 lanes and the closed carriageway-edge lines. Mayu Island ramp loops, the north channel bridge and the extended expressway remain native."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:32792792d331902160daaec180f6ae001f32191bde575755836f28a1ce21bd47",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:4c1850bf24bf999c669a9e0adbac2781d8086730f59cd4e02fd23b8fa944c9b8",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3a3ecaffefc3ab7c34be2383a1006f4033f227bb62921ab6a4277f3bf259a037",
+          "camera": {
+            "eye": [
+              0,
+              1050,
+              0
+            ],
+            "look": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:4de44383a82ac1f720b03fb38f1ffe6b4a7235818f0fdcd34f784a2b7d2b4b70",
+          "camera": {
+            "eye": [
+              -369.7889429157465,
+              71,
+              612.3733646210087
+            ],
+            "look": [
+              -171.5920219666009,
+              42,
+              449.3519533699765
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e07f1fa561767dc36ae2b02d53724804df8011455a2f4a277c10587801941ab4",
+          "camera": {
+            "eye": [
+              338.80385851767704,
+              77,
+              -539.6414971567085
+            ],
+            "look": [
+              167.3111399216961,
+              42,
+              -438.14150962685864
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:d3447f491649201233a79cd6e7e6a8cf19703e0e2dd42da38b3104084c120ad9",
+          "camera": {
+            "eye": [
+              159.2415312977769,
+              60.53,
+              -503.9074203759447
+            ],
+            "look": [
+              171.07831612121234,
+              43.53,
+              -448.0067001208024
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:6c2d0b412f64b6280ba8fd6a686eb3a7cda66baa7e7b54c17c100a9d23ea0f52",
+          "camera": {
+            "eye": [
+              -209.9092514462499,
+              60.53,
+              482.4183037129447
+            ],
+            "look": [
+              -171.07831612121234,
+              43.53,
+              448.0067001208024
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:5ee07093a9d2174589512994ca5b7ddb2c312293619ad46b9610f545c565b576",
+          "camera": {
+            "eye": [
+              -916.181742267957,
+              169,
+              -356.28080938334415
+            ],
+            "look": [
+              0,
+              42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:cf9600b96218a7ad1d7fb958afb91ce291f2b5c423771eeb9dd9b62f9e81b45f",
+          "camera": {
+            "eye": [
+              -170.82419680578437,
+              47.53,
+              464.1601958221522
+            ],
+            "look": [
+              -155.5690759166848,
+              46.53,
+              418.604940508863
+            ]
+          }
+        },
+        {
+          "path": "anchA.png",
+          "hash": "sha256:c9d0b6353d5c2fd442461a1f754c1765e774d2a0783e4ec60346aecc6440c430",
+          "camera": {
+            "eye": [
+              121.38123002149342,
+              36,
+              -429.9902289569721
+            ],
+            "look": [
+              170.52180145537469,
+              33,
+              -446.54934243419706
+            ]
+          }
+        },
+        {
+          "path": "anchB.png",
+          "hash": "sha256:87fd8476a67a2820af0a8deb9969172318ace99f4cc745812860ee18886e89ba",
+          "camera": {
+            "eye": [
+              -197.62918876239047,
+              31,
+              399.80333133819613
+            ],
+            "look": [
+              -170.87854162578344,
+              30,
+              447.48354607945686
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadGrades": [
+      {
+        "feature": 35184431227855,
+        "hash": "sha256:4508669a8407433f8615f870e607c35bbee3aafd19c762809117b747e9f114cb"
+      },
+      {
+        "feature": 35184431227855,
+        "hash": "sha256:a9215c5485676de887406443b361d0fc63bd9e03edcefe80383be3192382b7aa"
+      },
+      {
+        "feature": 35185731199131,
+        "hash": "sha256:ca41b52a6fb31695628e4f6e8f55ad46b322e23593ef6d98d353f2ab4e976c2a"
+      },
+      {
+        "feature": 35185731199131,
+        "hash": "sha256:b25363d00fb0ef924711416903e3566a50f48ce74cbc8861e1b65a34f1b1bcfc"
+      },
+      {
+        "feature": 35184431227855,
+        "hash": "sha256:4c1bc679049248cd51293dafb2bf04a0295ea222adf8e2771e4cf241ec242a23"
+      },
+      {
+        "feature": 35184431227855,
+        "hash": "sha256:754d8f43fbbd37deaec6a3a31b6ae56a5dc90a3a23b1a8569f11a58e0b22cb97"
+      },
+      {
+        "feature": 35185731199131,
+        "hash": "sha256:eea96f3acbd0293444cefb4f7fdd5c35a2329fe01fdeca930aebed22e7b99087"
+      },
+      {
+        "feature": 35185731199131,
+        "hash": "sha256:729ef96b38f10c3cd5b7fb8ce19da6f2e15d72b1a58c986c77ecd0b15b420bbe"
+      }
+    ],
+    "deckJoins": [
+      [
+        35184431227855,
+        44.530000000004904,
+        167.0853051757123,
+        -449.53149336269206
+      ],
+      [
+        35184431227855,
+        44.53000000000297,
+        174.89515046515967,
+        -446.54918264994865
+      ],
+      [
+        35185731199131,
+        44.53,
+        161.983760787023,
+        -451.4795973161103
+      ],
+      [
+        35185731199131,
+        44.53000000000539,
+        180.69674783590384,
+        -444.3337525928996
+      ],
+      [
+        35184431227855,
+        44.53,
+        -175.89954219761188,
+        446.1656400684945
+      ],
+      [
+        35184431227855,
+        44.53000000000205,
+        -167.78132546095557,
+        449.2657072074164
+      ],
+      [
+        35185731199131,
+        44.53,
+        -182.44039243816158,
+        443.6679148224694
+      ],
+      [
+        35185731199131,
+        44.530000000001706,
+        -160.78632796502941,
+        451.9368556357949
+      ]
+    ],
+    "features": [],
+    "bottomRanges": [
+      [
+        -35.127935166309726,
+        -18.373757775967533,
+        -0.7200149297714233
+      ],
+      [
+        -34.83221551263887,
+        -18.0418881263721,
+        -1.6732956474687626
+      ]
+    ],
+    "controls": [],
+    "headingRadians": -1.9355724644605057,
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "baseVertices": 324,
+    "planetGaps": [
+      -35.127935166309726,
+      -18.373757775967533,
+      -0.7200149297714233
+    ],
+    "regionalGaps": [
+      -34.83221551263887,
+      -18.0418881263721,
+      -1.6732956474687626
+    ],
+    "waterSamples": [
+      -0.2825841199204433,
+      4.558446023174724,
+      15.105383959350206
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6752-3549",
+      "hash": "sha256:7a80ac1f186b039e677ec0f54f8968d5bb8521c43a4d2de8c9b9496642c33f47"
+    },
+    {
+      "path": "hd-15-27009-14198",
+      "hash": "sha256:527e63e939e27fb5521478f4f745c76bff3202a87716ca286ff93a103100fec9"
+    },
+    {
+      "path": "hd-15-27009-14199",
+      "hash": "sha256:60186b4a6eac2771e976a177e27c3029a749188f9348a3dd053c5be8f0b62e4c"
+    },
+    {
+      "path": "hd-15-27010-14198",
+      "hash": "sha256:41a9dc593c5f093bc2d3c4c3e709e79aeeb0e01db29306a0ebb14594ab9037ea"
+    },
+    {
+      "path": "hd-15-27010-14199",
+      "hash": "sha256:5015505d565b66c4bcb51bbd074158b3b3e0cd22055f01ffdea9f37c7624ee45"
+    },
+    {
+      "path": "hd-15-27011-14198",
+      "hash": "sha256:f5e69a915f1ab0e44d70388dc2806edb61cb74df55e02fdb698b7dd60299ec60"
+    },
+    {
+      "path": "hd-15-27011-14199",
+      "hash": "sha256:b1dd9f4cb6170075515e21677137f929efa26e9a93f8167ad27438bf129be1e8"
+    },
+    {
+      "path": "14-13504-7099.png",
+      "hash": "sha256:c6c8f9fa3044b7fcf92605e2894d5b6905cdf6f26b2ad4a759bbed378569e2a3"
+    },
+    {
+      "path": "14-13505-7099.png",
+      "hash": "sha256:3c5d4b15ef1d5805fa5aaf937830e3ae906223d9e2f34a844663c37415e0950a"
+    },
+    {
+      "path": "vis-shantou_bay_bridge-terrain.json",
+      "hash": "sha256:a32db2a24748bcff777174ebfd7ffb3c750414debb7483d3a5e77ebbbee5d277"
+    },
+    {
+      "path": "vis-shantou_bay_bridge.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "cn-audit-road.mjs",
+      "hash": "sha256:14f7618ab22cdf4835a232f76be7bfeed2b526103e8808b32064b695123bd64b"
+    }
+  ],
+  "notes": "All eight clipped carriageway and side-road connections meet the model at 44.53 m. Sampled approaches peak near 11 percent on the short north side route and below 9 percent on the main roads. The generated edge rails vary slightly in width and stop just short of the model rail. Both centerlines meet the deck continuously. Water and terrain samples remained unchanged. North anchorage cables pass below the sloping terrain and south cables enter the end block above ground."
+}

@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Nanjingnan terminal with the double eaves of the central rail concourse. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
@@ -66,8 +67,8 @@ function elevation(out, sign, detail) {
   box(
     out,
     'stone',
-    [-193, 2.1, sign > 0 ? 124 : -154],
-    [193, 13.6, sign > 0 ? 154 : -124],
+    [-193, 1.48, sign > 0 ? 124 : -154],
+    [193, 13.7, sign > 0 ? 154 : -124],
     concrete,
   );
   box(
@@ -101,7 +102,8 @@ function elevation(out, sign, detail) {
       ? [-181, -125, -77, -27, 27, 77, 125, 181]
       : [-200, -170, -139, -111, -83, -55, -27, 27, 55, 83, 111, 139, 170, 200];
   for (const x of columns) {
-    const top = Math.abs(x) < 126 ? 46 : 35.4;
+    // Carry the central eaves all the way to their curved soffit.
+    const top = Math.abs(x) < 126 ? 53.7 : 36.35;
     const m = sign * 131.4;
     box(out, 'stone', [x - 1.25, 14.66, m - 1.25], [x + 1.25, top, m + 1.25], stone);
     box(out, 'bronze', [x - 2.65, top - 3, m - 2.3], [x + 2.65, top - 1.85, m + 2.3], warm);
@@ -142,7 +144,12 @@ function canopy(out, width, depth, height, spring, detail, central) {
         b = xs[i + 1],
         m = rows[j],
         n = rows[j + 1];
-      face(out, 'roof', [point(a, m), point(a, n), point(b, n), point(b, m)], roof);
+      face(
+        out,
+        'roof',
+        [point(a, m), point(a, n), point(b, n), point(b, m)],
+        central ? [0.73, 0.65, 0.46] : roof,
+      );
       if (detail !== 'skyline') {
         face(
           out,
@@ -151,8 +158,11 @@ function canopy(out, width, depth, height, spring, detail, central) {
           warm,
         );
       }
-      if (central && detail !== 'skyline' && Math.abs((m + n) / 2) < 0.82) {
-        const divisions = detail === 'master' ? 8 : 3;
+      if (
+        (!central && Math.abs((a + b) / 2) > 0.57 && Math.abs((m + n) / 2) < 0.88) ||
+        (central && Math.abs((a + b) / 2) < 0.31 && Math.abs((m + n) / 2) < 0.8)
+      ) {
+        const divisions = detail === 'master' ? 8 : detail === 'skyline' ? 1 : 3;
         for (let k = 0; k < divisions; k++) {
           const u = a + ((b - a) * (k + 0.07)) / divisions,
             v = a + ((b - a) * (k + 0.91)) / divisions;
@@ -253,6 +263,7 @@ const strokes = [
   ],
 ];
 function signboard(out) {
+  box(out, 'glass', [-26, 46.2, 128.8], [26, 53.3, 135.34], glass[0]);
   for (const [i, character] of strokes.entries()) {
     const left = -25 + i * 12.7;
     for (const [x0, y0, x1, y1] of character)
@@ -269,16 +280,18 @@ function signboard(out) {
 }
 
 function shell(out, detail) {
-  box(out, 'stone', [-225, 0, -208.5], [225, 1.4, 208.5], stone);
+  box(out, 'stone', [-225, 0, -180], [225, 1.4, 174], stone);
   box(out, 'wall', [-222, 1.39, -118], [222, 14.36, 118], concrete);
   box(out, 'wall', [-211, 14.3, -125.9], [211, 34.6, 125.9], [0.4, 0.39, 0.36]);
   box(out, 'wall', [-125, 34.4, -125.9], [125, 47.8, 125.9], [0.39, 0.38, 0.36]);
   for (const side of [-1, 1]) {
-    const x = side * 223.8;
+    const x = side * 223.35;
     const ribs = detail === 'skyline' ? 6 : 14;
     for (let i = 0; i < ribs; i++) {
       const z = -172.0 + (344.0 * i) / (ribs - 1);
-      box(out, 'stone', [x - 1.2, 1.36, z - 0.94], [x + 1.2, 28.4, z + 0.94], concrete);
+      const v = z / 186;
+      const top = 38 - 3.2 * v * v + 1.28 * Math.pow(v, 4) - 0.08;
+      box(out, 'stone', [x - 1.2, 1.36, z - 0.94], [x + 1.2, top, z + 0.94], concrete);
     }
   }
   box(out, 'glass', [-122, 46.4, -129.1], [122, 53.95, 129.1], glass[0]);
@@ -289,6 +302,6 @@ function shell(out, detail) {
   if (detail !== 'skyline') signboard(out);
 }
 
-export const buildModel = (out) => shell(out, 'master');
-export const buildDistrict = (out) => shell(out, 'district');
-export const buildSkyline = (out) => shell(out, 'skyline');
+export const buildModel = outward((out) => shell(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => shell(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => shell(out, 'skyline'), { maxTriangles: 1000 });

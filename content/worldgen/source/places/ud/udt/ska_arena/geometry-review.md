@@ -1,16 +1,7 @@
 # SKA Arena geometry review
 
-Reviewed December 1, 2026. Inspected the four detail levels and three approach views. The broad silver oval and pale structural ribbons remain recognizable at district range. At grade the repeated braces meet the forecourt and frame a recessed dark glass facade. The ribbon phasing and roof sections are simplified. The geographic draft faces the Gagarin Avenue approach. Native ground, footprint replacement and browser review remain pending.
+The completed project record gives a built height of 53.7 m. The outer roof is about 329 by 279 m while the glazing occupies a circular core about 182 m across. Fit the broad east-west canopy of OSM way 1024552165 and parts 1346091700 and 1346091701 around the 182 m diameter glazed core on way 1346091702. Centre the stair on the west side facing Gagarin Avenue. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 844 |
-| District | 3,936 |
-| Street | 6,648 |
-| Closeup | 9,560 |
+The silver roof projects far beyond the glass and has a very dark underside. Narrow diagonal braces form several layers. A low arch spans the front steps between rows of X braces beneath the rippling roof edge. Looking across the snow shows the long covered entry, broad stairs and criss-cross soffit trusses.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-W1024552165 anchors the 2023 SKA Arena. Operator distinguishes the west Gagarin forecourt from the eastern Kosmonavtov approach; the west is the nominal front. Exact ribbon phase and terrain remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:8884241277401f6565a77d530ce273ace47d69f1036400608679b7b1518800c4`.
+The park and plaza across both sides sit at 21–22 m. Use their midpoint under the frame, stair, core and open arcades to remove the high central return of up to 58 m. Remove only complete building parts of the arena, including both halves of the large roof, while retaining the neighbouring ancillary buildings.

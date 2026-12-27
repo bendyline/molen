@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-  "inputHash": "sha256:90b6398f57c2b3e3cab5ae176f7e19ed63ceede14b82e8cebaf0ed689629e70d",
+  "inputHash": "sha256:b9db32d5fd924b755668b7b46255ab0d166dd6f609f20e8e0df9d331403ee79d",
   "sourceHash": "sha256:13bc69995461adf84f78b11dfe885a6ed66882f3a6fb1ec0bef4c464041e7d4b",
   "runtimeHash": "sha256:40d26174888d533119e82550e764e1e96df1d953f02a844594c7651bbe4a7ffe",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:51f2348ef4f4944186c724eca9d77a35d331559c95d1b3a4431775cd2fbe576d",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:3beaef780b275fd404917d996c274f175967711f3579675140148bc4ebf30d1d",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
       "path": "materials/brick.matgraph.json",
@@ -30,24 +32,36 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:afb6c7b27f977396d0b471b64eadab67fc9195b9d181219116f2cffe3a8c7bb1",
+      "hash": "sha256:a25da7b0d77634bed53e87e08c80bc5ca3a1c4fed1cdf942d9d3ca25b43019ed",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -61,16 +75,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -86,24 +117,36 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:0c4168808efc75ac13e26eb6c1f8d35073576722667817679d9df9f907f2de50",
+      "hash": "sha256:2aa9a1a7f3d92d47466433346829d88570559f131956ff54f2d0f23517165b59",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -117,16 +160,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -142,24 +202,36 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:926ccac740c96bcbd95673d12f7412cc73ca9ded9e973adf1076e3a52d2e203a",
+      "hash": "sha256:f27a535eb623063dce405d1e83f89d3eddd0cba9aa820fb176eb15e1c81ef7d3",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -173,16 +245,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -198,24 +287,36 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d825ffed49ea84956d9456bf07593d37cd970e86d8f6261f6e0972f3917cb2fd",
+      "hash": "sha256:57bc3befab7112b79d956daa99dbb30ebb87a960653863e52104db2be291addb",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -229,16 +330,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -254,13 +372,13 @@
     },
     {
       "path": "shots/shared/plaza-from-west.png",
-      "hash": "sha256:ca2126f954cf059da78a938cd6d0b381735b0c2e4d2cf0e010e732d40d1c78da",
+      "hash": "sha256:f44583bd326d83bdf808afe726c348d969afc6107ac841c99ac5e5a2603714bc",
       "camera": {
         "name": "plaza-from-west",
         "position": [
-          -62,
-          1.7,
-          6
+          -57,
+          4,
+          5
         ],
         "lookAt": [
           0,
@@ -271,17 +389,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -295,16 +425,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -320,7 +467,7 @@
     },
     {
       "path": "shots/shared/gallery-and-crown.png",
-      "hash": "sha256:46ebbbe1bdcfacbd7fe29f8d92196abc01b5db81ff76aa4a16031885c3ba4751",
+      "hash": "sha256:e5d469ab0b97f43da48b4b05bdae236d48d1131344ee931edbc672d43f69e571",
       "camera": {
         "name": "gallery-and-crown",
         "position": [
@@ -337,17 +484,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -361,16 +520,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -380,40 +556,52 @@
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7628
+        "draws": 5,
+        "renderedTriangles": 7388
       }
     },
     {
       "path": "shots/shared/from-the-lane-in-the-north.png",
-      "hash": "sha256:c8c4672133f47f88996b14d066abdaf25db03bc83477700185fcffa84b618a50",
+      "hash": "sha256:ac202c66d7d5b6eafc5af925126030319efdeea767f450cde0b3a02bd1f3c723",
       "camera": {
         "name": "from-the-lane-in-the-north",
         "position": [
-          24,
-          1.7,
-          -46
+          14,
+          4,
+          -19
         ],
         "lookAt": [
           0,
-          29,
+          22,
           0
         ],
         "fov": 60
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -427,16 +615,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -446,13 +651,13 @@
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7628
+        "draws": 5,
+        "renderedTriangles": 7388
       }
     },
     {
       "path": "shots/shared/foot-and-lower-bands.png",
-      "hash": "sha256:afcfca4dbc15c233808b7da364255c217583b7f78d4e6547251caca8072347dd",
+      "hash": "sha256:c6ee99fa07b8c369ded21742eb996fa2197a4e47eb7311d89bbdd22ba99e8cf2",
       "camera": {
         "name": "foot-and-lower-bands",
         "position": [
@@ -469,17 +674,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
         "position": [
+          -63.99999999906868,
           0,
-          0,
-          0
+          -64.00000757165253
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 7626,
         "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -8.025184631347656,
             -2,
@@ -493,16 +710,118 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "78225f4a-4d90-4346-9f1e-a241d3f8dd4f",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "af19dad0-c97e-407f-8cf2-c6d64e6414c4",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cc9cd20f-52c9-473d-b3b5-ccc72dff1b6b",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "33a4e587-8d69-4837-bdd2-d585722d4717"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
         },
         "loads": [
           "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_checker_fine": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_drywall": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 3462
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:93fa8c238962915c4256c8ea980ddf13b4fc762e083615d3841d0c76873e6051",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
+        "mode": "geographic-flat-terrain",
+        "placementId": "silk.road.sightseeing.tower.urumqi",
+        "position": [
+          -63.99999999906868,
+          0,
+          -64.00000757165253
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 7626,
+        "bounds": {
+          "min": [
+            -8.025184630416334,
+            -2,
+            -8.025184573605657
+          ],
+          "max": [
+            8.025184632278979,
+            61,
+            8.025184689089656
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -8.025184631347656,
+            -2,
+            -8.025184631347656
+          ],
+          "max": [
+            8.025184631347656,
+            61,
+            8.025184631347656
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick": "9acb3d2d-f016-4d08-b565-baa9da41d428",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "899cd6cd-35fa-43b3-896d-16ea8e8ca51f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "f8581b51-dad0-45e8-8026-a11cbd4bbe81",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9c1a1877-a8f9-4cd1-836d-4a2c4c3abe0d"
+        },
+        "loads": [
+          "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi"
+        ],
+        "selectionBounds": [
+          87.61440363276732,
+          43.77782177552216,
+          87.61599616723268,
+          43.77897161908584
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "silk.road.sightseeing.tower.urumqi",
+            "coordinate": [
+              87.6150757,
+              43.7783967
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "silk.road.sightseeing.tower.urumqi"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,

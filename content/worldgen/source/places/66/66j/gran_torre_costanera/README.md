@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-14,106 triangles; 28,548 vertices; 6 material groups; 1,200,508 bytes. Native bounds: -25.745, 0.000, -32.931 to 25.745, 300.002, 25.745. Source hash: `sha256:6d23d9efb2515c9efa2bf14b8d5cf7a8de5c59a5927d54bb2a9f27cb9e80ef78`.
+14,106 triangles; 28,548 vertices; 6 material groups; 1,200,504 bytes. Native bounds: -25.854, 0.000, -32.931 to 25.854, 300.002, 25.854. Source hash: `sha256:1e6d1aa3610fb37150d6641380e559b3180c6a2c82aa6603b0f6c5a5ca12429f`.
 
 {"up":"+Y","longitudinal":"+X northeast along signed tower axis","front":"-Z northwest Andrés Bello reconstructed office frontage","origin":"Centered exact tower footprint at approximate pavement"}
 

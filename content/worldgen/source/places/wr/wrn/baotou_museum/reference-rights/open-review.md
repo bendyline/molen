@@ -21,3 +21,9 @@
 ## Searched without result
 
 Wikimedia Commons (category and Chinese and English names), KartaView and Panoramax around the building, 2026-12-25. An open daylight photograph of the west front would settle the shape of the walls, the color and the entrance.
+
+## 26 December 2026
+
+Three Sentinel scenes show blue patches at both ends of the long eastern roof and on the short southwest projection. The center is gray. Approximate the eastern color breaks at local X of −10 and +20 m by sampling at 10 m intervals across the roof. The names of the materials remain estimates. The stair width uses the middle three quarters of the projecting bay, one high lobby storey above the approach, with the door occupying half the bay. Two straight course joints per high floor follow each roof slope. The plain lettering uses the mapped name.
+
+Contains modified Copernicus Sentinel data 2026. See [scene records and licence](sources.json).

@@ -22,25 +22,34 @@
     "perimeterColumnDiameterMeters": 0.6,
     "completed": 2020
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Use the mapped commercial hall on the island. Align the south approach to the rotated grid. Treat the irregular mapped walls as the enclosed core, keeping the documented 200 m square roof above the colonnade. Estimate the recesses and stair depth.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/837448656",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/CU/2026/10/S2A_49SCU_20261006_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/CU/2026/4/S2C_49SCU_20260417_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/CU/2026/8/S2B_49SCU_20260830_0_L2A/TCI.tif",
     "https://www.gmp.de/en/projects/9488/xi-an-international-conference-center",
-    "https://www.gmp.de/en/news/41/press/8323/silk-road-international-conference-center-xi-an-china-conference-center-completed",
-    "https://mapcarta.com/W982013427",
-    "https://mapcarta.com/W837448656",
-    "https://whc.unesco.org/en/list/1442/maps/"
+    "https://www.gmp.de/en/news/41/press/8323/silk-road-international-conference-center-xi-an-china-conference-center-completed"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       109.05414,
       34.32818
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0.162,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/837448656",
     "sourceDocument": "site-reference.json",
-    "note": "The named way on 2626 Shibo Avenue identifies the conference center beside the Expo park and west of Guangyun Bridge. The architect describes this pavilion at the eastern side of the site. The draft is distinct from the separate Xi’an International Exhibition Center. Native footprint, waterside alignment and grade remain open."
+    "note": "Use the mapped commercial hall on the island. Align the south approach to the rotated grid. Treat the irregular mapped walls as the enclosed core, keeping the documented 200 m square roof above the colonnade. Estimate the recesses and stair depth. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 389.8,
+    "datum": "sea-level",
+    "bounds": [
+      109.05280028,
+      34.32700688,
+      109.05547972,
+      34.32935312
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,8 +93,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Use the mapped commercial hall on the island. Align the south approach to the rotated grid. Treat the irregular mapped walls as the enclosed core, keeping the documented 200 m square roof above the colonnade. Estimate the recesses and stair depth.",
+    "The overhead scenes show a pale roof and a bright central approach. Use a light stone podium, pearl trim and grey-blue glass as daylight estimates. The 180 columns and stepped podium are simplified.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -136,13 +146,13 @@
   },
   "size": [
     202,
-    45.380001068115234,
+    46.880001068115234,
     214
   ],
   "actualBounds": {
     "min": [
       -101,
-      0,
+      -1.5,
       -103
     ],
     "max": [
@@ -172,7 +182,17 @@
     "triangles": 11880,
     "vertices": 22680,
     "materials": 4,
-    "bytes": 961824,
-    "sha256": "sha256:53465ea3c3e0f2e98a726a61ee1235f5484aaaac15a1dd3d98285ec9c7f5395f"
+    "bytes": 961828,
+    "sha256": "sha256:594fe27e813c190ab819de640526774602d5007af6f08ae11566f3163c766f00"
+  },
+  "mediumFiContext": {
+    "scale": 2.7,
+    "focus": {
+      "center": [
+        0,
+        16,
+        0
+      ]
+    }
   }
 }

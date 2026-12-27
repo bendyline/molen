@@ -6,38 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 30.44024,
-    "latitude": 59.93215
+    "longitude": 30.4400236621,
+    "latitude": 59.932196883
   },
-  "visualBrief": "Silver barrel roofs over three arched glazed station bays and an elevated concourse carried across the railway.",
+  "visualBrief": "Three pointed silver vaults above an elevated station hall, with dark exposed framing, slender vents and a cylindrical brick office.",
+  "mediumFiContext": {
+    "scale": 1.9
+  },
   "size": [
-    164.89999389648438,
-    26.914948046207428,
-    99.72000122070312
+    89.44000244140625,
+    27.03889885544777,
+    65.19999694824219
   ],
   "actualBounds": {
     "min": [
-      -82.44999694824219,
-      -0.3100000023841858,
-      -43.08000183105469
+      -29.700000762939453,
+      -0.4000000059604645,
+      -32.599998474121094
     ],
     "max": [
-      82.44999694824219,
-      26.604948043823242,
-      56.63999938964844
+      59.7400016784668,
+      26.638898849487305,
+      32.599998474121094
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southeast metro and Zanevsky public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z along the main railway towards the southwest tram forecourt",
+    "origin": "Beneath the middle pointed vault at track level"
   },
   "sourceFacts": [
-    "Studio 44’s record gives 26.45 m, 2003 opening and an elevated concourse spanning rail tracks. Municipal tourism photographs show three arched fronts and round tower turrets.",
-    "Lengiprotrans describes the modern through station and integrated transit relationship without assigning geometry to disconnected facilities."
+    "The project record gives 26.45 m as the station height and 2003 as the opening year.",
+    "The plan gives a roughly 60 m transverse span for the three main vaults and a 29 m office diameter."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -55,38 +63,39 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/33004669",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
     "https://archi.ru/projects/russia/4400/vokzalnyi-kompleks-ladozhskii-sankt-peterburg",
-    "https://lgt.ru/en/projects/railway-terminals/station-complex-ladozhsky",
-    "https://visit-petersburg.ru/leisure/tp-8transport/tp-194254-ladozhskiy-vokzal/",
-    "https://mapcarta.com/W33004669",
-    "https://mapcarta.com/N94896142",
-    "https://whc.unesco.org/en/list/540/maps/"
+    "https://commons.wikimedia.org/wiki/File:Ladozhsky_Rail_Terminal_of_SPB_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ladoga-terminal02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ladozhsky_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:SPb_249.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      30.44024,
-      59.93215
+      30.4400236621,
+      59.932196883
     ],
-    "heading": 1.05842,
+    "heading": -0.5618,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/fr/W33004669",
+    "source": "https://www.openstreetmap.org/way/33004669",
     "orientationPolicy": "approximate-visualization",
-    "note": "The railway station building way and the east/southeast metro approach establish the draft center and sign. Track geometry, approach grade and loaded context remain pending."
+    "note": "OSM way 33004669 and adjacent way 1113165829 define the main hall. Rotate the transverse line of the three glazed arches across their common axis. Place the round office on the right of the southwest face at way 1112300935. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exact glass panel subdivisions, spans, roofs and supports are visual approximations. The ground crossings are representative and no track replacement is assigned.",
-    "Models the railway building shell and attached access canopies. Excludes independent metro lobby, active rails, station signage, bus facilities and town blocks."
+    "The vault bays divide the mapped central span into three near-equal arches. The column spacing, vents and office floors are approximations.",
+    "Limited to the main hall and office exterior. Tracks, independent metro lobby, approach structures, signage and platforms are outside scope."
   ],
   "qaCameras": [
     {
       "name": "triple-silver-vaults",
       "position": [
-        127,
-        65,
-        157
+        83,
+        46,
+        103
       ],
       "lookAt": [
         0,
@@ -98,23 +107,23 @@
     {
       "name": "arched-light-hall-and-columns",
       "position": [
-        7,
-        9,
-        84
+        3,
+        10,
+        68
       ],
       "lookAt": [
-        0,
+        3,
         13,
-        37
+        22
       ],
       "fov": 47
     },
     {
       "name": "rail-side-concourse",
       "position": [
-        -106,
-        14,
-        -138
+        -66,
+        17,
+        -95
       ],
       "lookAt": [
         0,
@@ -130,6 +139,11 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.84
+      },
       "stone": {
         "slot": "wall",
         "graph": "concrete_plain",
@@ -156,6 +170,11 @@
       "district": {
         "export": "buildDistrict",
         "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.84
+          },
           "stone": {
             "slot": "wall",
             "graph": "concrete_plain",
@@ -183,6 +202,11 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.84
+          },
           "stone": {
             "slot": "wall",
             "graph": "concrete_plain",
@@ -213,10 +237,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8592,
-    "vertices": 16320,
-    "materials": 4,
-    "bytes": 693452,
-    "sha256": "sha256:ff7237864d128aedc82fdfe3b3da7797fcd8ec7274cffdf6c55a3d719839fb28"
+    "triangles": 14620,
+    "vertices": 28968,
+    "materials": 5,
+    "bytes": 1221564,
+    "sha256": "sha256:41897ec6b0bb400fe35dbfd523dafc72bcdd7bf435805467f6c6ebe0b93f864f"
   }
 }

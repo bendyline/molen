@@ -385,7 +385,7 @@ function main(o, d) {
   facade(o, outer, k.courtyardAttachmentY, exteriorHeight, d, 'plaster', undefined, towerEdge);
   facade(o, inner, k.courtyardAttachmentY, interiorHeight, d, 'plaster', -Math.sign(area(inner)));
   for (const r of roofs) roof(o, r);
-  if (d) cap(o, frame.geometry.holes[0], k.courtyardFloorY, 'paving', 'aggregate');
+  cap(o, frame.geometry.holes[0], k.courtyardFloorY, 'paving', 'aggregate');
 }
 function profile(o, c, rings, n, color = 'copper', slot = 'patina') {
   for (let j = 1; j < rings.length; j++) {
@@ -430,7 +430,7 @@ function towers(o, d) {
         [y + 9.1, 1.4],
         [y + tower.helmRise, 0.08],
       ],
-      d === 0 ? 8 : d === 1 ? 12 : 16,
+      d === 0 ? 7 : d === 1 ? 12 : 16,
     );
     if (d) {
       for (const h of d >= 2 ? [y + 4.6, y + 7.0] : [])

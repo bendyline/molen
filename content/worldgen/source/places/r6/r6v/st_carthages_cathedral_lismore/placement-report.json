@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_carthages_cathedral_lismore",
   "inputHash": "sha256:1d97b12400336735342c1013a781d9bf51984a6b0d30226b5e425780ee65f1ce",
+  "sourceHash": "sha256:347b67839a828adf8453ff22556638ced415000b15a86c4ee1ad35b85c011bc9",
+  "runtimeHash": "sha256:cf150b04a830cd106d18dd1d8e8c37f504e37794c03331e604f28617b3a396f9",
   "placementHash": "sha256:82dc0d1a26e7841e814e7fdf6bc990d577f501554f4f2293a06e0fae893e14ac",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.carthages.cathedral.lismore",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "st.carthages.cathedral.lismore",
     "title": "St Carthage's Cathedral, Lismore",
@@ -153,5 +161,229 @@
     "source": "https://www.openstreetmap.org/way/629301426",
     "note": "Front square to the mapped walls, facing Leycester Street. The nave, aisles, transepts and chapel follow the mapped outline to about a metre; the mapped tower lies several metres off the position that five photographs agree on, so the tower stands where the photographs put it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "st.carthages.cathedral.lismore",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 3.35003,
+    "siteGrades": [],
+    "footprintWays": [
+      "way/629301426"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/629301426/history/1"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 181,
+    "graded": {
+      "supports": {
+        "nave": {
+          "modelHeight": -3.4,
+          "count": 1615,
+          "planet": [
+            -3.3975049257278442,
+            -1.728785264575663
+          ],
+          "regional": [
+            -3.5947027197811394,
+            -1.7727143322517804
+          ]
+        }
+      },
+      "base": 19,
+      "baseR": 19,
+      "structure": 19,
+      "modelMin": 15.600000381469727,
+      "modelMax": 48.36000061035156,
+      "planetGaps": [
+        -3.3975049257278442,
+        -0.011974903194072795,
+        1.5003475063186897
+      ],
+      "regionalGaps": [
+        -3.5947027197811394,
+        -0.3525025037698697,
+        1.157647393892148
+      ],
+      "baseVertices": 3929,
+      "footings": [
+        -3.3975049257278442,
+        -2.8969337238318076,
+        -1.728785264575663
+      ],
+      "highestPoint": [
+        22.664932250976562,
+        18.28680419921875
+      ],
+      "mappedParts": 1,
+      "nearby": 21
+    }
+  },
+  "fixtureHash": "sha256:fb07350b5e40776af4cf86b47f5b8b61a5eb397219f5717cf5ac1b15e7365c46",
+  "sourceTiles": [
+    {
+      "path": "hd-15-30336-19123",
+      "hash": "sha256:a331f6a85de8b012fd167328228d53481585060d758326d86c8fc8089cf99384"
+    },
+    {
+      "path": "world-13-7584-4780",
+      "hash": "sha256:d14ed496ecd552e5e594348657d5b33540243b13ccbdce80eed6bc95f5761894"
+    },
+    {
+      "path": "terrarium-14-15168-9561",
+      "hash": "sha256:5bb73d492c6c2c73b64b0cc070da885e20bd801303d3adcdc8b5dd4f4787eef8"
+    },
+    {
+      "path": "st_carthages_cathedral_lismore-bbox.json",
+      "hash": "sha256:a5eba4a58be00d0458e47da965419227191bd3b4eced3700c939980ef694efc0"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:51bcf0c9e8a50bab2b3966c61a36a26660a546b93fa913e6e13883cddd34406a",
+      "camera": {
+        "eye": [
+          0,
+          1069,
+          0
+        ],
+        "look": [
+          0,
+          19,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9f8f1b46f1bc41e5a6e1099413b1cb46545dfd37b5814d000a05f7b325f9c0cf",
+      "camera": {
+        "eye": [
+          -51,
+          49,
+          64
+        ],
+        "look": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7b8416ba9d8c58014a6b700fbfca6917aa322f6e68149dbe6a49fdbd6dc4f87f",
+      "camera": {
+        "eye": [
+          51,
+          49,
+          -64
+        ],
+        "look": [
+          0,
+          30,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:a796972c947ca005c842a4c91b359505dfb18c3074eb1f4dac2786e157e8533c",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:1e0914a25e62780cc26771cfc4c79320e30f662e4e8d5f1b1a91fa20cf6510fb",
+          "camera": {
+            "eye": [
+              -51,
+              49,
+              64
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:d20dbf66422cb7f9b007fe0adaaea2b9c2cd05e7d2a618c03ee3f2b171bf7537",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:71c35fb1869d2d81a31ca4c998ebad2a83489dbb972162bf93faa98eed64b1d3",
+          "camera": {
+            "eye": [
+              -51,
+              49,
+              64
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:527b8e217c4f297c06e753f219a73057377720cbffed0898accce732ffdd00be",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a5918c67fcbc57190fb9f45e235fcd9bf07fae035266f5827635caf603551085",
+          "camera": {
+            "eye": [
+              -51,
+              49,
+              64
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:918a2417ff42556a5550d669fe9a39e337255c40e945be30d1837df91dfb505f",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:9f8f1b46f1bc41e5a6e1099413b1cb46545dfd37b5814d000a05f7b325f9c0cf",
+          "camera": {
+            "eye": [
+              -51,
+              49,
+              64
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Way 629301426 v1 sets the nave axis and cross wings. The tower lies a little north of the mapped projection, consistent with the frontal and oblique views. The lower footings under the nave and tower penetrate both surfaces by at least 1.72 m. The steps face Leycester Street, free of neighboring blocks."
 }

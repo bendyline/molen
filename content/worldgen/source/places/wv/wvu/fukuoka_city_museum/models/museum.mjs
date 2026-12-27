@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Original medium-fi exterior of the Fukuoka City Museum main building. */
 import {
   ShapeUtils,
@@ -20,15 +21,15 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.23, metallic: 0.3 },
 };
 const colors = {
-  shell: rgb('b6b3a9'),
+  shell: rgb('91918b'),
   lightStone: rgb('c7c3b7'),
   darkerStone: rgb('9d9f99'),
   plinth: rgb('a9a69d'),
-  roof: rgb('656e70'),
-  barrel: rgb('616d70'),
+  roof: rgb('999d9d'),
+  barrel: rgb('b8bfc1'),
   flash: rgb('828b8e'),
-  frame: rgb('505e63'),
-  glazing: ['64777f', '687c86', '71828a', '77858a'].map(rgb),
+  frame: rgb('26353a'),
+  glazing: ['374959', '415465', '3f535e', '50636e'].map(rgb),
 };
 const eaves = 20;
 const front = fit.frontageZ;
@@ -67,6 +68,10 @@ function glazing(out, e, lo, hi, maxBays, detail, range = [0.025, 0.975]) {
       colors.glazing[i % colors.glazing.length],
     );
     if (detail === 0) continue;
+    if (hi > 15) {
+      const p = at(e, a, 0.32);
+      box(out, 'metal', [p[0] - 0.19, 0, p[1] - 0.39], [p[0]+0.19, 19.42, p[1]+0.39], colors.frame);
+    }
     const width = 0.085 / e.length;
     face(out, 'metal', at(e, a - width, 0.064), at(e, a + width, 0.064), lo, hi, colors.frame);
   }
@@ -103,8 +108,8 @@ function museumShell(out, detail) {
         glazing(
           out,
           e,
-          3.1,
-          16.7,
+          0.55,
+          18.18,
           detail === 2 ? Math.max(7, Math.round(e.length / 2.9)) : detail ? 8 : 3,
           detail,
           [0.075, 0.915],
@@ -186,7 +191,7 @@ function vaultedHall(out, detail) {
     rise = 9,
     z0 = -46.2,
     z1 = front - 0.1;
-  const count = detail === 2 ? 28 : detail ? 14 : 8;
+  const count = detail === 2 ? 32 : detail ? 14 : 8;
   const p = (i, z) => {
     const theta = (Math.PI * i) / count;
     return [(width / 2) * Math.cos(theta), eaves + rise * Math.sin(theta), z];
@@ -211,10 +216,10 @@ function vaultedHall(out, detail) {
 function gateway(out, detail) {
   const [left, z0, right, z1] = fit.portalBounds;
   const center = (left + right) / 2;
-  const radius = 4.66,
-    spring = 5.85,
-    cap = 13.1;
-  const toe = front + 0.1;
+  const radius = 5.09,
+    spring = 11.65,
+    cap = 23.35;
+  const toe = front + 0.32;
   const shell = (x0, x1, low, high, near, far, tint = colors.lightStone) =>
     box(out, 'masonry', [x0, low, near], [x1, high, far], tint);
   for (const [a, b] of [
@@ -225,8 +230,8 @@ function gateway(out, detail) {
     shell(a, b, spring, cap, toe, z1 - 0.055);
     shell(a, b, cap, cap + 0.31, toe, z1 - 0.03, colors.darkerStone);
   }
-  shell(left, right, 11.83, cap, toe, z1 - 0.06);
-  shell(left, right, cap, cap + 0.32, z1 - 2, z1, colors.darkerStone);
+  shell(center-radius, center+radius, 17.73, cap, toe, z1 - 0.06);
+  shell(center-radius, center+radius, cap, cap + 0.32, z1 - 2, z1, colors.darkerStone);
   const count = detail === 2 ? 22 : detail ? 14 : 8;
   for (let i = 0; i < count; i++) {
     const a = (Math.PI * i) / count,
@@ -238,11 +243,11 @@ function gateway(out, detail) {
     ];
     const q0 = point(a, z1 - 0.065),
       q1 = point(b, z1 - 0.065);
-    const t0 = [q0[0], 11.83, q0[2]],
-      t1 = [q1[0], 11.83, q1[2]];
+    const t0 = [q0[0], 17.73, q0[2]],
+      t1 = [q1[0], 17.73, q1[2]];
     quad4(out, 'masonry', q1, q0, t0, t1, colors.lightStone);
-    quad4(out, 'masonry', point(a, z0 + 0.21), q0, q1, point(b, z0 + 0.21), colors.darkerStone);
-    if (detail === 2) {
+    quad4(out, 'masonry', point(a, toe), q0, q1, point(b, toe), colors.darkerStone);
+    if (detail > 0) {
       const rim = (theta, r) => [
         center + r * Math.cos(theta),
         spring + r * Math.sin(theta),
@@ -272,7 +277,13 @@ function build(out, detail) {
   entryCurtain(out, detail);
   vaultedHall(out, detail);
   gateway(out, detail);
+  for (const x of [-31.2,31.2]) {
+    box(out,'metal',[x-18.25,18.14,56.1],[x+18.25,19.28,57.48],colors.frame);
+    box(out,'metal',[x-17.95,3.02,56.05],[x+17.95,3.49,57.04],colors.frame);
+  }
 }
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const { buildMaster, buildDistrict, buildSkyline } = outwardLevels({
+buildMaster: (out) => build(out, 2),
+buildDistrict: (out) => build(out, 1),
+buildSkyline: (out) => build(out, 0),
+});

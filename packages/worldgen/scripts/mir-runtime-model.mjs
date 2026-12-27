@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1093,7 +1094,10 @@ function translated(out, baked = false) {
   );
 }
 export const buildMirReviewedMaster = (o) => buildMirRuntime(translated(o), 'closeup');
-export const buildMirReviewedCloseup = (o) => buildMirRuntime(translated(o), 'closeup');
+export const buildMirReviewedCloseup = layered((o) => buildMirRuntime(translated(o), 'closeup'), {
+  grade: -10,
+  over: ['tile'],
+});
 export const buildMirReviewedStreet = (o) => buildMirRuntime(translated(o), 'street');
 export const buildMirReviewedDistrict = (o) => buildMirRuntime(translated(o), 'district');
 export const buildMirReviewedSkyline = (o) => buildMirRuntime(translated(o, true), 'skyline');

@@ -19,8 +19,8 @@ export const surfaces = {
 const stone = rgb('b1aca0'),
   postStone = rgb('c3bcae'),
   backing = rgb('969286');
-const lacquer = ['9e6356', 'a06b5b', '905e51', 'a16755'].map(rgb);
-const green = ['637b68', '687e6a', '6b826d', '68836d', '6f836d'].map(rgb);
+const lacquer = ['983f37', 'a25044', '88372f', '9b473b'].map(rgb);
+const green = ['405349', '4f5d50', '495e55', '485c50', '506057'].map(rgb);
 const olive = rgb('a09d78'),
   umber = rgb('716451'),
   inside = rgb('665e53'),
@@ -124,8 +124,8 @@ function gallery(out, x, z, w, d, lower, upper, detail) {
   }
 }
 function wings(out, x, detail) {
-  gallery(out, x, -3.1, 10.8, 10.3, 12, 17.66, detail);
-  roof(out, x, -3.1, 13.4, 13.4, 17.2, 6.05, detail);
+  gallery(out, x, -3.1, 9.1, 9.5, 12, 17.66, detail);
+  roof(out, x, -3.1, 11.3, 11.3, 17.2, 6.05, detail);
   if (detail !== 'skyline') {
     const side = x > 0 ? -1 : 1,
       start = x + 10.5 * side,
@@ -145,48 +145,40 @@ function wings(out, x, detail) {
   }
 }
 function make(out, detail) {
-  abox(out, 'terrace', [-49, 0, -28], [49, 3.8, 23], stone);
-  abox(out, 'base', [-44.7, 3.8, -26.4], [44.7, 10.85, 20.1], backing);
-  abox(out, 'terrace', [-47, 10.8, -27], [47, 12, 21.75], stone);
+  abox(out, 'terrace', [-36, 0, -24], [36, 3.8, 14], stone);
+  abox(out, 'base', [-34.7, 3.8, -23.4], [34.7, 10.85, 13.91], backing);
+  abox(out, 'terrace', [-36, 10.8, -24], [36, 12, 15], stone);
   const steps = detail === 'master' ? 33 : detail === 'district' ? 17 : 8;
   for (let i = 0; i < steps; i++) {
-    const z = 51 - (i * 29.7) / steps,
+    const z = 51 - (i * 36.7) / steps,
       y = (12 * (i + 1)) / steps;
     abox(
       out,
       'terrace',
-      [-16.1, 0, z - 29.7 / steps - 0.1],
-      [16.1, y, z],
+      [-9.4, 0, z - 36.7 / steps - 0.1],
+      [9.4, y, z],
       i % 5 === 0 ? postStone : stone,
     );
   }
   for (const side of [-1, 1]) {
-    beam(
-      out,
-      'terrace',
-      [side * 16.6, 0.35, 51],
-      [side * 16.6, 12.24, 21.4],
-      0.89,
-      0.62,
-      postStone,
-    );
+    beam(out, 'terrace', [side * 9.7, 0.35, 51], [side * 9.7, 12.24, 14.4], 0.89, 0.62, postStone);
     if (detail !== 'skyline') {
       for (let i = 0; i < 11; i++) {
-        const x = side * (17.3 + i * 2.38);
-        abox(out, 'terrace', [x - 0.12, 12, 21.23], [x + 0.12, 13.15, 21.58], postStone);
+        const x = side * (10.3 + i * 2.38);
+        abox(out, 'terrace', [x - 0.12, 12, 14.24], [x + 0.12, 13.15, 14.58], postStone);
       }
       beam(
         out,
         'terrace',
-        [side * 17.3, 13.07, 21.43],
-        [side * 41.13, 13.07, 21.43],
+        [side * 10.3, 13.07, 14.43],
+        [side * 34.13, 13.07, 14.43],
         0.33,
         0.23,
         postStone,
       );
     }
   }
-  for (const x of [-32, 32]) wings(out, x, detail);
+  for (const x of [-26, 26]) wings(out, x, detail);
   const decks = [
     [17.85, 14.75, 12, 20.75, 22.15, 17.68, 4.1],
     [14.9, 12.45, 19.53, 27.18, 19.1, 15.75, 4.35],

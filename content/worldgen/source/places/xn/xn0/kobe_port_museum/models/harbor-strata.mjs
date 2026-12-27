@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Raised concrete strata, actual approach cuts and roof terraces at Kobe Port Museum. */
 import {
   beam,
@@ -39,8 +40,8 @@ export const surfaces = {
 const tau = 2 * Math.PI;
 const tone = {
   sand: rgb('999a93'),
-  rock: rgb('8d9088'),
-  pale: rgb('a8a9a0'),
+  rock: rgb('858784'),
+  pale: rgb('babab4'),
   warm: rgb('9c9d93'),
   recess: rgb('777c76'),
   shade: rgb('656963'),
@@ -250,7 +251,7 @@ function strata(out, detail) {
       const maxB = Math.max(y, Math.min(h, hb));
       if (Math.max(maxA - minA, maxB - minB) < 0.015) continue;
       const color =
-        row === 0 ? tone.sill : tint(aggregate[row - 1], 0.96 + ((i + row) % 5) * 0.014);
+        row === 0 ? tone.sill : tint(aggregate[row - 1], 0.89 + ((i + row) % 5) * 0.042);
       wallSpan(
         out,
         a,
@@ -276,8 +277,8 @@ function strata(out, detail) {
           [
             push(envelope(a, y)),
             push(envelope(b, y)),
-            push(envelope(b, y + 0.041)),
-            push(envelope(a, y + 0.041)),
+            push(envelope(b, y + 0.097)),
+            push(envelope(a, y + 0.097)),
           ],
           normal,
           tint(tone.recess, 1.19),
@@ -542,14 +543,16 @@ function build(out, detail) {
   entry(out, detail);
   summit(out, detail);
 }
-export const buildSkyline = (out) =>
+export const { buildSkyline, buildDistrict, buildStreet, buildMaster } = outwardLevels({
+buildSkyline: (out) =>
   build(
     {
       addTriangle: (_slot, ...args) => out.addTriangle('silhouette', ...args),
       addQuad: (_slot, ...args) => out.addQuad('silhouette', ...args),
     },
     0,
-  );
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildMaster = (out) => build(out, 3);
+  ),
+buildDistrict: (out) => build(out, 1),
+buildStreet: (out) => build(out, 2),
+buildMaster: (out) => build(out, 3),
+});

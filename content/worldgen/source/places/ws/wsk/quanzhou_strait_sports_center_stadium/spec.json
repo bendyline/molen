@@ -8,12 +8,11 @@
   "quality": "medium-fi",
   "referenceCoordinate": {
     "longitude": 118.656262,
-    "latitude": 24.929541
+    "latitude": 24.92958
   },
   "visualBrief": [
-    "Open stadium bowl around football field and running track",
-    "Two large red petal roofs, low end canopies and gaps",
-    "Four high corner floodlights and two eastern stairs"
+    "Open stadium with four pale canopy petals framing a red track.",
+    "East stairs reach the raised concourse. Four floodlights mark the corners."
   ],
   "sourceFacts": {
     "heightMeters": 44.2,
@@ -26,7 +25,7 @@
   "actualBounds": {
     "min": [
       -119.64600372314453,
-      0,
+      -2,
       -92.7681655883789
     ],
     "max": [
@@ -37,7 +36,7 @@
   },
   "size": [
     239.29200744628906,
-    44.20000076293945,
+    46.20000076293945,
     194.3681640625
   ],
   "nativeAxes": {
@@ -71,18 +70,23 @@
     "https://szb.qzwb.com/qzwb/pc/att/202603/25/ae1f610b-1fac-430f-9372-48080650caf9.pdf#page=1",
     "https://news.sina.cn/sa/2008-04-02/detail-ikkntian0468290.d.html?wm=3049_0015",
     "https://en.wikipedia.org/wiki/Quanzhou_Sports_Center",
-    "https://www.amap.com/place/B0253032XE"
+    "https://www.openstreetmap.org/way/303573396",
+    "https://www.openstreetmap.org/way/303573400",
+    "https://www.openstreetmap.org/way/1220322619",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/12/S2B_50RPN_20261203_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261130_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261110_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       118.656262,
-      24.929541
+      24.92958
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.58,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Quanzhou_Sports_Center",
-    "note": "The stadium design specifies a true north–south athletics field, supported by two main eastern public stairs by Anji Road. The model has track long axis local X and +Z east."
+    "source": "https://www.openstreetmap.org/way/303573400",
+    "note": "Use pitch way 303573396 to sign the long axis. Keep the separate smaller field to the northwest and the indoor hall to the east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -233,15 +237,13 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The geometry uses two dominant red petals and two shorter end canopies, as the four separated roof zones are documented. Roof shape, floodlight dimensions and seat profile are estimated.",
-    "Represents the open stadium only. Nearby indoor gymnasium and commercial sites are separate.",
-    "Named location and cardinal signs remain draft pending native center, ground contact and alignment."
+    "Center the 400 m track on way 303573396, with an oval shell inside the outer edge of way 303573400. The 10 m open scenes show pale cover along the two long sides and at the ends. Use generic blue seating and a dark red track based on the published description. Estimate the stand tops at three to four platform heights, with the roof and floodlights one and three more platform heights above respectively. The exact overhang and support pattern remain schematic."
   ],
   "qaCameras": [
     {
-      "name": "red-petals-and-bowl",
+      "name": "pale-petals-and-bowl",
       "position": [
         222,
         238,
@@ -301,10 +303,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 23490,
-    "vertices": 46544,
+    "triangles": 23918,
+    "vertices": 47400,
     "materials": 4,
-    "bytes": 1960288,
-    "sha256": "sha256:8013e4b42b416186fea715e4ae0ec201c7f22e2c9ad37dd77b6d099eec11cad6"
+    "bytes": 1996240,
+    "sha256": "sha256:e2bf4cdfde1132456b3cd1c88e7cb0ce5291a52805f6afdb41ea8c901ae19e09"
   }
 }

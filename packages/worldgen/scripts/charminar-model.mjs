@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -942,8 +943,12 @@ function build(target, d) {
   for (const p of plans.towers) tower(face, p, d);
   cupola(face, d);
 }
+const LAYERS = { grade: 0, over: ['roof', 'trim', 'glass', 'metal'] };
 export const buildCharminarSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
-  buildCharminarDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildCharminarDistrict = layered(
+    outward((o) => build(o, 1), { maxTriangles: 4000 }),
+    LAYERS,
+  ),
   buildCharminarStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
   buildCharminarCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });

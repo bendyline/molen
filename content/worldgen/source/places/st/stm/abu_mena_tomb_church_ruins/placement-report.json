@@ -4,48 +4,435 @@
   "inputHash": "sha256:81a680a521042f696aefa03c15f8fc5975e6f1c18ca6fed1a82853c85944b84c",
   "sourceHash": "sha256:54797c35cb4c437c61edb472064add9648e0d075c33d752be4e2ac68136208e4",
   "runtimeHash": "sha256:baf304e2a09ebb6fee93f800f70b724663105affa2c833d3ab53c234512e60d6",
-  "placementHash": "sha256:5748f5076b7bf0cfc6f7b19b737c162b7eeb43b63a86e1e129c71672eb3faff2",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:d7f964c1dc7d9193ba4f2db2b78b18ba2cf72be752d890f63b8eaf0bbcef3888",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "abu-mena-tomb-church-ruins",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "abu-mena-tomb-church-ruins",
+    "title": "Tomb Church Ruins at Abu Mena",
+    "asset": "molen.worldgen.structure.abu_mena_tomb_church_ruins",
+    "anchor": [
+      29.662915218,
+      30.841086484
+    ],
+    "heading": -0.08726646259971649,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 39.09206094697308,
+    "bounds": [
+      29.662674577090826,
+      30.840915804096017,
+      29.66315585890917,
+      30.841257163903986
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Tomb Church Ruins at Abu Mena",
+        "Tomb Church Ruins, Abu Mena",
+        "Basilica of the Crypt at Abu Mena",
+        "Martyr Church at Abu Mina",
+        "Church of the Tomb of Saint Menas"
+      ],
+      "maxDistance": 30
+    },
+    "source": "https://www.openstreetmap.org/node/6565629885",
+    "note": "Approximate placement. The crypt church adjoins the west end of the Great Basilica on the shared 82-degree axis from nearby HD outlines. The centre lies 49.05 m along that axis toward the west, using the measured extents of both meshes and a 0.978 horizontal factor derived from the published length of the Great Basilica. The terrain profile follows the same transform. The tomb rim remains above grade.",
+    "scale": [
+      0.978,
+      1,
+      0.978
+    ]
+  },
+  "method": "World Explorer landmark library with the three church placements together and the bath separately. Planetary and regional elevations on 257 by 257 sample grids with current Earth site grades and HD building outlines. The plan marks native footprints before clipping and obliques show planetary terrain. No streaming or road grading. Compare runtime vertices against each original relief grid transformed with the model. Foot samples cover vertices deeper than 1.32 m for the bath, 1.1 m for the basilica and 0.18 m for the two smaller ruins relative to local relief, on both terrains. Positive embed denotes soil cover. Profile errors are graded height minus intended local ground. Raw datum gaps also include above-ground courses on sloping sites. Cut pairs give the native detector ID and covered fraction per polygon. Nearby distances and overlaps use main-mesh vertices. The frame before grading uses the corrected placement. This supersedes prior placement inferences.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
+    "terrainFit": {
+      "cut": [
+        [
+          6185672749009959,
+          0.9965
+        ],
+        [
+          7945356441266889,
+          1
+        ],
+        [
+          6185672749009959,
+          1
+        ]
+      ],
+      "retainedPolygons": 14,
+      "levels": [
+        {
+          "level": "main",
+          "profileErrorM": [
+            -0.0187,
+            0.0282
+          ],
+          "embeddedFootingsM": [
+            0.2715,
+            0.3172
+          ],
+          "footSamples": 304,
+          "overlaps": {},
+          "nearestPreserved": [
+            [
+              "7281729354950414",
+              10.3691
+            ],
+            [
+              "7893954583140291",
+              21.1198
+            ],
+            [
+              "5368796395946694",
+              23.9011
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "profileErrorM": [
+            -0.0186,
+            0.0274
+          ],
+          "embeddedFootingsM": [
+            0.2514,
+            0.3174
+          ],
+          "footSamples": 360
+        },
+        {
+          "level": "district",
+          "profileErrorM": [
+            -0.0187,
+            0.0272
+          ],
+          "embeddedFootingsM": [
+            0.2514,
+            0.3172
+          ],
+          "footSamples": 360
+        },
+        {
+          "level": "street",
+          "profileErrorM": [
+            -0.0187,
+            0.0272
+          ],
+          "embeddedFootingsM": [
+            0.2715,
+            0.3172
+          ],
+          "footSamples": 304
+        },
+        {
+          "level": "closeup",
+          "profileErrorM": [
+            -0.0187,
+            0.0282
+          ],
+          "embeddedFootingsM": [
+            0.2715,
+            0.3172
+          ],
+          "footSamples": 304
+        }
+      ],
+      "localOffsetFromChurchPointM": [
+        -44.069,
+        -1.924
+      ],
+      "collocation": [
+        "abu-mena-great-basilica-ruins",
+        "abu-mena-tomb-church-ruins",
+        "abu-mena-west-baptistery-ruins"
+      ]
+    },
     "placement": "abu-mena-tomb-church-ruins",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 39.09,
-    "groundAtAnchor": 39.1,
-    "siteGrades": [],
-    "planM2": 39,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": -5,
+    "siteGrades": [
+      {
+        "name": "abu-mena-great-basilica",
+        "elevation": 37.36692905686646,
+        "gradeHash": "sha256:e8465f90bb31690880af37d80b29632522fa5b3774c0999fc89ce253a8ae2a5a",
+        "basis": "Carry the local terrain profile to which the masonry is fitted with this approximate placement. Its retained height samples agree with the regional grid at their original location to within 0.2 m. Preserve the changing relief under the exposed walls."
+      },
+      {
+        "name": "abu-mena-tomb-church",
+        "elevation": 39.09206094697308,
+        "gradeHash": "sha256:add06cd5f3bb5a4a3595e4b5b3f7eec74a852fc27e6b806aaeadc9bc3153c85b",
+        "basis": "Carry the local terrain profile to which the masonry is fitted with this approximate placement. Its retained height samples agree with the regional grid at their original location to within 0.2 m. Preserve the changing relief under the exposed walls."
+      },
+      {
+        "name": "abu-mena-western-baptistery",
+        "elevation": 38.105067701998706,
+        "gradeHash": "sha256:c5a17c6e19a582b748d9156879d4b8abbccf23f337a013316fa371d90f9c0d53",
+        "basis": "Carry the local terrain profile to which the masonry is fitted with this approximate placement. Its retained height samples agree with the regional grid at their original location to within 0.2 m. Preserve the changing relief under the exposed walls."
+      }
+    ],
+    "footprintWays": [],
+    "mappedControls": [
+      "node/6565629885 v3"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 190,
+    "ungraded": {
+      "supports": {},
+      "base": 39.09206094697308,
+      "baseR": 39.09206094697308,
+      "structure": 39.09206094697308,
+      "modelMin": 37.87989807128906,
+      "modelMax": 41.9122200012207,
+      "planetGaps": [
+        -1.0968555754632234,
+        -0.18165266513824463,
+        0.1860806000274806
+      ],
+      "regionalGaps": [
+        -1.110251301401604,
+        -0.12479498858806437,
+        0.5635642970325989
+      ],
+      "baseVertices": 15572,
+      "footings": [
+        -1.0968555754632234,
+        -1.0968555754632234,
+        -1.0959033846561397
+      ],
+      "highestPoint": [
+        -16.735694885253906,
+        -9.414115905761719
+      ],
+      "mappedParts": 0,
+      "nearby": 17
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.37,
-      "gapP95": -0.3,
-      "gapMax": -0.05,
-      "zeroMin": -0.86,
-      "zeroP50": 0.09,
-      "zeroMax": 0.92,
-      "floatingRimShare": 0
+    "graded": {
+      "supports": {},
+      "base": 39.09206094697308,
+      "baseR": 39.09206094697308,
+      "structure": 39.09206094697308,
+      "modelMin": 37.87989807128906,
+      "modelMax": 41.9122200012207,
+      "planetGaps": [
+        -0.3038422878905749,
+        -0.14594213082568785,
+        0.8940731143009089
+      ],
+      "regionalGaps": [
+        -0.3038422878905749,
+        -0.14594213082568785,
+        0.8940731143009089
+      ],
+      "baseVertices": 15572,
+      "footings": [
+        -0.289618478756438,
+        -0.28961331473692553,
+        -0.28961331473692553
+      ],
+      "highestPoint": [
+        -16.735694885253906,
+        -9.414115905761719
+      ],
+      "mappedParts": 0,
+      "nearby": 17
     }
   },
-  "notes": "The Tomb Church is not mapped separately. The record puts it 49.2 m west of the church point (node 6565629885) along the 77 degree axis of a published excavation plan; in the drawing it stands in open ground between baptistery and basilica with no path across it. Open data cannot confirm the distance. The lowest cover is at one rim, where the foot is only 0.05 m below the terrain; nothing floats."
+  "fixtureHash": "sha256:2d2e60a3b0c579473ffa290da922ff897a96643cf9d1495b0ee95c89105581e4",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19083-13430",
+      "hash": "sha256:4cd84e7799e4b6c99040775801fa5450f2ec693badbd45b38ca80d5a030f4ebf"
+    },
+    {
+      "path": "hd-15-19084-13430",
+      "hash": "sha256:d66691edb958f39d09c1a40afb208c41bed5da7769750564513e836a700cd869"
+    },
+    {
+      "path": "world-13-4770-3357",
+      "hash": "sha256:fd0840d40e2e68152c2f3948e8c5be6cd6a145a3ae6ac4587263b42fac11d252"
+    },
+    {
+      "path": "world-13-4771-3357",
+      "hash": "sha256:7bfbb1d2bc439aa51a96fff7af648b6d63e1123633d2f89f38eff3acc21e7122"
+    },
+    {
+      "path": "terrarium-14-9541-6715",
+      "hash": "sha256:22e6345dcaa1adafedcc9ad193177f7d37f47a65ccfbe5bf9cb0fafcd244705e"
+    },
+    {
+      "path": "terrarium-14-9542-6715",
+      "hash": "sha256:c5eb38e92ad362689ea6a121894fed03d34b439f79712c08ff96e89eddd8f3f8"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:90ff47fcc8377a39c38f56a893c698947cbb462766326df50237092935d9a7b8",
+      "camera": {
+        "eye": [
+          19.6,
+          67.51206094697308,
+          40.669999999999995
+        ],
+        "look": [
+          0,
+          40.09206094697308,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:3993d4c1142be69c41aa20dfdfceb918256596b3dc6316022ebeca59defd4b6b",
+      "camera": {
+        "eye": [
+          0,
+          1089.092060946973,
+          0
+        ],
+        "look": [
+          0,
+          39.09206094697308,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:8e31a62ea37735492357f83687e465fe731b0510efd6defbfb752edd8ef0af26",
+      "camera": {
+        "eye": [
+          19.6,
+          67.51206094697308,
+          40.669999999999995
+        ],
+        "look": [
+          0,
+          40.09206094697308,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b5eaa7beed84a046843d986086643b2bbecfdb3bef3ccd28b7ed3008cf1d76f1",
+      "camera": {
+        "eye": [
+          -19.6,
+          51.83206094697308,
+          -40.669999999999995
+        ],
+        "look": [
+          0,
+          40.09206094697308,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:7569301b00230e2d1becba6baa3dfb1b71603dae3f8def72730e94fb778899c1",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:6f874feadd30761e13add5b815550e140a327bd880b15a3f7bec9c861f40e711",
+          "camera": {
+            "eye": [
+              19.6,
+              67.51206094697308,
+              40.669999999999995
+            ],
+            "look": [
+              0,
+              40.09206094697308,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:0ff1349dff9fe8fb3e023de7729b14e1a6e900b14b3c62d3b92e8b076cbbf75c",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:40ab0a4d6e47048ae220b0c5cdf2c1adc4cd63dcc67c0b378925892a343ebde6",
+          "camera": {
+            "eye": [
+              19.6,
+              67.51206094697308,
+              40.669999999999995
+            ],
+            "look": [
+              0,
+              40.09206094697308,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:aee6bd0a8866600504541528c336daa852c406e0ba8658a6483ea3e055b312ed",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:61fb1c6e9cc0ff65a0e3d50d68d9d6fbb9863d05d1f870c182127018a1b5e81a",
+          "camera": {
+            "eye": [
+              19.6,
+              67.51206094697308,
+              40.669999999999995
+            ],
+            "look": [
+              0,
+              40.09206094697308,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:1123250669517435bdcd7534d303f1b188d79bd3b246587a915ad3b51dd5a4de",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:8e31a62ea37735492357f83687e465fe731b0510efd6defbfb752edd8ef0af26",
+          "camera": {
+            "eye": [
+              19.6,
+              67.51206094697308,
+              40.669999999999995
+            ],
+            "look": [
+              0,
+              40.09206094697308,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Approximate placement. The crypt church adjoins the west end of the Great Basilica on the shared 82-degree axis from nearby HD outlines. The centre lies 49.05 m along that axis toward the west, using the measured extents of both meshes and a 0.978 horizontal factor derived from the published length of the Great Basilica. The terrain profile follows the same transform. The tomb rim remains above grade. The ungraded view buried the west party wall. Both obliques now show its pale courses and both sides of the square burial rim above the earth, with the passage and inner rows clear. The two western buildings remain intact. Spacing follows the abutting wall edges of the three meshes. This is a relative placement, without an independent survey of the crypt."
 }

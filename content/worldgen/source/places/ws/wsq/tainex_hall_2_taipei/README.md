@@ -1,3 +1,5 @@
 # Taipei Nangang Exhibition Center, Hall 2
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. Stacked exhibition halls with translucent jade louvers, a tall east entrance foyer, a folded silver roof and planted roof terraces. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the east entrance foyer toward Hall 1.
+Use the east foyer chord on 558011740 rather than the angled delivery side to align the entrance with Jingmao Road and Hall 1. Include the twelve mapped parts. Round the mean of 19.85 m on the world grid and 20.32 m on the regional grid to a decimeter. Use the published hall dimensions and roof height. Approximate the front rhythm with six triangular bays across the long glazed opening. Set the lower service appendage to three 4 m levels.
+
+See reference-rights/sources.json for footprint versions and image attribution.

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.peterhof_palace",
-  "inputHash": "sha256:df8a4e1a26dc1d447b34e2269f77c0a0f83dd16334768969863f43c8433115d6",
+  "inputHash": "sha256:2b79812b3bec188c67e3f955896dfc216458d738c5f16ccf2380b51d2ad99338",
+  "sourceHash": "sha256:50438de0e0f070b560105e1e606d3935e50f6ad262e455de7c611da0659f2907",
+  "runtimeHash": "sha256:524fa1df88b691b0ed7070fe636644226123c6913c18c770bb78d929ebf4cd32",
   "placementHash": "sha256:dfc2b87d06aa15f884ec55e2b82b970831c43cdbfb5c6c3100ef789ce7b0ffee",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "peterhof.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "peterhof.palace",
     "title": "Peterhof Palace",
@@ -546,5 +554,393 @@
     "source": "https://www.openstreetmap.org/#map=18/59.88454/29.90881",
     "note": "The anchor is the middle of the palace; +X runs east along it, -Z looks down the sea canal. Terrace, slope and lower park are graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Compared local and automatic water levels over the native zoom 15 Qualla terrain fields. The comparison holds the original automatic level outside the updated boundary. A separate native water pass with site grades measures 11.65 m there, down from 12.28 m ungraded. The seam is below ground at both levels. Checked grade against Qualla World zoom 15 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4afdbd8832617fb9092421f392c4b98c24d580c0ca17df1a00f7327c23c74180",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3acb9a30883d24e7621f1bc28ffe041321a8dfd48aea88c59d33db0d1d2bca66",
+      "inspectedFrames": [
+        {
+          "path": "before-cascade.png",
+          "hash": "sha256:aa47bfc3149308cfc68e3d6744b8b7a32fe0d62b5ba492bd20c0b60b1ffcbdad",
+          "camera": {
+            "eye": [
+              58.36298507903821,
+              24,
+              -109.63011435123089
+            ],
+            "look": [
+              17.858488265692834,
+              14,
+              -66.64888893945728
+            ]
+          }
+        },
+        {
+          "path": "before-neck.png",
+          "hash": "sha256:800fa92ff6131bb9834697dc93222305ffd3a27c821ad11a720fb06603c146d3",
+          "camera": {
+            "eye": [
+              37.49155452275846,
+              13.5,
+              -109.01093220162383
+            ],
+            "look": [
+              22.776043005521295,
+              11,
+              -85.0014815459745
+            ]
+          }
+        },
+        {
+          "path": "before-step.png",
+          "hash": "sha256:dc1291f00cc6a689c5003f8d13b3b484515928510f26a45b04385a7a15621b1c",
+          "camera": {
+            "eye": [
+              79.25299198644207,
+              47,
+              -125.77346008278913
+            ],
+            "look": [
+              32.61115248517822,
+              11,
+              -121.70666675900895
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:7e26308e2aebb35b0d6f2c89fd2a81ece6d57a2ed0ef7b90c366a71a1e18bb84",
+          "camera": {
+            "eye": [
+              0,
+              823,
+              0
+            ],
+            "look": [
+              0,
+              45.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d2732c87044789520febd492f6bf6437acc2fbf118ce46c5a536afe43babdb04",
+          "camera": {
+            "eye": [
+              82.69380792525445,
+              287.62879999999996,
+              605.0595447301539
+            ],
+            "look": [
+              0,
+              45.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e11e1ea50d54607cba681b431dd5910f0b81d43512efacfe21fd218056259692",
+          "camera": {
+            "eye": [
+              -82.69380792525445,
+              287.62879999999996,
+              -605.0595447301539
+            ],
+            "look": [
+              0,
+              45.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "cascade.png",
+          "hash": "sha256:b275a0349ffc264fc2596823607636be9c30a58dc4d261eed8614fad9b9a758d",
+          "camera": {
+            "eye": [
+              58.36298507903821,
+              24,
+              -109.63011435123089
+            ],
+            "look": [
+              17.858488265692834,
+              14,
+              -66.64888893945728
+            ]
+          }
+        },
+        {
+          "path": "neck.png",
+          "hash": "sha256:4927a34c30a50f8a7b0218f5749ffe412fc4aa8a03edcbc9aa97141df91425a5",
+          "camera": {
+            "eye": [
+              37.49155452275846,
+              13.5,
+              -109.01093220162383
+            ],
+            "look": [
+              22.776043005521295,
+              11,
+              -85.0014815459745
+            ]
+          }
+        },
+        {
+          "path": "step.png",
+          "hash": "sha256:6867284434281d588351e75bec142bebd5870701e285fff05729ce1c8e419b66",
+          "camera": {
+            "eye": [
+              79.25299198644207,
+              47,
+              -125.77346008278913
+            ],
+            "look": [
+              32.61115248517822,
+              11,
+              -121.70666675900895
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "postGradeNativeLevels": [
+      {
+        "address": {
+          "level": 15,
+          "x": 19106,
+          "z": 9536
+        },
+        "id": 4430843,
+        "y": 11.07,
+        "points": 14
+      },
+      {
+        "address": {
+          "level": 15,
+          "x": 19106,
+          "z": 9536
+        },
+        "id": 4430843,
+        "y": 11.649977588653565,
+        "points": 13
+      }
+    ],
+    "waterFeatureHash": "sha256:350595b2dda00a4c3bc40a53e10fb70989268b280cd5115918b022874c876306",
+    "footprintHash": "sha256:4df6a6ad72b1d6936520dbec2856bf321b718db7339354cb1ad93f0c6054f166",
+    "waterHash": "sha256:1f885c8187e09d05041b0f635ff6bc199bd9c10fbe88ce7732567e449b5c5070",
+    "waterLevels": [
+      [
+        774283,
+        14.842641517268385
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        14.612030410766602
+      ],
+      [
+        774283,
+        15.680145645141602
+      ],
+      [
+        4430843,
+        11.07
+      ],
+      [
+        4430843,
+        12.278632744160086
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ]
+    ],
+    "automaticLevels": [
+      [
+        774283,
+        14.842641517268385
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        14.612030410766602
+      ],
+      [
+        774283,
+        15.680145645141602
+      ],
+      [
+        4430843,
+        12.278632744160086
+      ],
+      [
+        774283,
+        23.61486496925354
+      ],
+      [
+        774283,
+        23.61486496925354
+      ]
+    ],
+    "supportBasis": "The palace walls at −2.2 m, terrace and cascade retaining walls at −14 and −16 m and pool foundations at −25 m all reach both height fields across 269 probes. Treads and cornices step outward above this masonry.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -2.2,
+        -14,
+        -16,
+        -25
+      ],
+      "readingHash": "sha256:ce52d3ada684de9eb88c187ee344360c7268354a58e8d8ac33b74a697efe7811",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 133,
+          "below": 133,
+          "maxGap": -1.7068077906611734,
+          "maxEmbed": 13.815024724835325
+        },
+        {
+          "half": 1,
+          "probes": 136,
+          "below": 136,
+          "maxGap": -1.707141889301738,
+          "maxEmbed": 13.815005837036438
+        }
+      ],
+      "reportHash": "sha256:89e568d5fc007f0ec559b253c8822164f8ff795d5826afebf5a445524f0bd292"
+    },
+    "base": 23,
+    "baseR": 23,
+    "structure": 23,
+    "contacts": [
+      {
+        "maxGap": 3.879914898526067,
+        "half": -1,
+        "probes": 1098,
+        "below": 775,
+        "maxEmbed": 13.815024724835325,
+        "minY": -2
+      },
+      {
+        "maxGap": 3.955932350362332,
+        "half": 1,
+        "probes": 1211,
+        "below": 838,
+        "maxEmbed": 13.815005837036438,
+        "minY": -2
+      }
+    ],
+    "planetGaps": [
+      -13.815024724835325,
+      0.7840597683755277,
+      4.070076943438153
+    ],
+    "regionalGaps": [
+      -13.815024724835325,
+      0.7840597683755277,
+      4.070076943438153
+    ],
+    "grades": [
+      {
+        "name": "peterhof-bluff",
+        "hash": "sha256:dd25671b11d6b08182e00b8a4643439ec33846899f6efa60d499d24461565f85"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19105-9536",
+      "hash": "sha256:d1b5e24bd4ef42ea4d3bf719d6f7545dbaa0a565718730239e3993ee8b287734"
+    },
+    {
+      "path": "hd-15-19105-9537",
+      "hash": "sha256:6f9fe4dc03081c22aac31334bd3a1412f41dd540e169845bb8f7da10fdb50322"
+    },
+    {
+      "path": "hd-15-19106-9536",
+      "hash": "sha256:d108a18c48752e2ba0fd4a2cc40cb24edf3fbe037ac6b2cab5ff9483fa93d870"
+    },
+    {
+      "path": "hd-15-19106-9537",
+      "hash": "sha256:ac2f20fc2374bcbe93d35386f7d109dc085b085cb6f53dacb97579c4cf3dc893"
+    },
+    {
+      "path": "world-13-4776-2384",
+      "hash": "sha256:7cc7c21a82f6db85e07df743877a27891a21513d17565da7a2835a802794efb2"
+    },
+    {
+      "path": "terrarium-14-9552-4768",
+      "hash": "sha256:f060f35d382374c504749debdb85b89827b224ae1ad7d0949b7256dd3c04c1d5"
+    },
+    {
+      "path": "terrarium-14-9553-4768",
+      "hash": "sha256:e7ed12f3d2b778a5c131f70268389fabd29ad898fffe5caf0098d2e97b2e5bc4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Peterhof Palace. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The wings fit the mapped building parts and the cascade descends the graded bluff on the Sea Canal axis. A local water stage at 11.07 m reveals Samson and the lowest steps. Its boundary lies beneath higher ground across the canal neck. Coarse terrain still interrupts the canal beyond the pool."
 }

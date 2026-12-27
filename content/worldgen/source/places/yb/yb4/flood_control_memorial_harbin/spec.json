@@ -22,25 +22,41 @@
     "colonnadeColumnCount": 20,
     "completed": 1958
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations.",
   "referencePages": [
+    "https://www.openstreetmap.org/node/3455170924",
+    "https://www.openstreetmap.org/way/338438411",
+    "https://commons.wikimedia.org/wiki/File:%E6%96%AF%E5%A4%A7%E6%9E%97%E5%85%AC%E5%9B%AD%E7%9A%84%E6%8A%97%E6%B4%AA%E7%BA%AA%E5%BF%B5%E5%A1%94_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%8A%97%E6%B4%AA%E7%B4%80%E5%BF%B5%E5%A1%94_Anti-flood_Monument_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%98%B2%E6%B4%AA%E7%B4%80%E5%BF%B5%E5%A1%94_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%98%B2%E6%B4%AA%E7%B4%80%E5%BF%B5%E5%A1%94_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%98%B2%E6%B4%AA%E7%B4%80%E5%BF%B5%E5%A1%94_-_panoramio_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%98%B2%E6%B4%AA%E7%BA%AA%E5%BF%B5%E5%A1%94_(29614363775).jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2B_52TCR_20260911_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2B_52TCR_20260924_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2A_52TCR_20260918_0_L2A/TCI.tif",
     "https://www.hljksx.com/news/371.html",
-    "https://m.gdcts.com/product/jingdian/detail/id/4150",
-    "https://www.hrbtv.net/folder137/2025-04-29/1031985.html",
-    "https://mapcarta.com/N3455170924",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://m.gdcts.com/product/jingdian/detail/id/4150"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       126.61132,
       45.77869
     ],
-    "heading": 0,
+    "heading": 0.177,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/3455170924",
     "sourceDocument": "site-reference.json",
-    "note": "The monument node sits at the foot of Central Street on the south bank of the Songhua River. The model covers the pedestal, the shaft and memorial colonnade; adjacent park paths and modern detached fountain fixtures remain separate."
+    "note": "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 120,
+    "datum": "sea-level",
+    "bounds": [
+      126.61064285,
+      45.77820321,
+      126.61199715,
+      45.77917679
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -80,21 +96,22 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Use the monument node for the 22.5 m shaft. Fit twenty columns to the mapped 70 m chord along the river side, leaving the opening southeast toward the city. Treat the upper figures and relief as sculptural masses. Omit fountains and seasonal installations.",
+    "The shaft is pale warm granite on a darker stepped plinth. The figures and relief band are almost black against the sky. Keep a subtle green bronze tint and warm the arcade capitals.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
       "name": "landward-plaza",
       "position": [
-        24,
-        15,
-        40
+        37,
+        25,
+        78
       ],
       "lookAt": [
-        0,
-        7,
-        -2
+        -3,
+        8,
+        -10
       ],
       "fov": 44
     },
@@ -115,14 +132,14 @@
     {
       "name": "river-colonnade",
       "position": [
-        -26,
-        18,
-        -29
+        -51,
+        40,
+        -79
       ],
       "lookAt": [
-        0,
+        -3,
         7,
-        0
+        -10
       ],
       "fov": 48
     }
@@ -131,18 +148,18 @@
     "optimize": false
   },
   "size": [
-    26.985519409179688,
-    22.5,
-    20
+    72.1594467163086,
+    24,
+    46.230000495910645
   ],
   "actualBounds": {
     "min": [
-      -13.492759704589844,
-      0,
-      -13.949999809265137
+      -39.0797233581543,
+      -1.5,
+      -40.18000030517578
     ],
     "max": [
-      13.492759704589844,
+      33.0797233581543,
       22.5,
       6.050000190734863
     ]
@@ -173,7 +190,17 @@
     "triangles": 5998,
     "vertices": 12228,
     "materials": 4,
-    "bytes": 515092,
-    "sha256": "sha256:fcaa766e6dc39b28f0bd72f9257ab3d5daf3bba504a2acfcd9dd8577b9ee7d24"
+    "bytes": 515088,
+    "sha256": "sha256:6930c064c9aa1fea8a883e9ebb05612720f3d6e31f15aeeeb54486baeb778dff"
+  },
+  "mediumFiContext": {
+    "scale": 1.25,
+    "focus": {
+      "center": [
+        -3,
+        8,
+        -11
+      ]
+    }
   }
 }

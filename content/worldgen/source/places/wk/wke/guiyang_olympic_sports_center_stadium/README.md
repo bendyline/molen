@@ -1,7 +1,5 @@
 # Guiyang Olympic Sports Center Stadium
 
-An outdoor stadium with paired sweeping roof shells, a broad visible bowl opening and exposed diagonal light-colored supports.
+Two curving white steel canopies enclose an athletics track and a green pitch. Colored bands distinguish the end and side stands.
 
-Published construction and current stadium photos document the open field, sweep of both roof halves and the perimeter structure. Base and rise estimates derive from these views.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

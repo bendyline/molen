@@ -14,10 +14,10 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25 },
 };
 const wall = ['c6c6bc', 'c8c8bd', 'c4c6bf', 'c7c7c0'].map(rgb);
-const screen = ['c6c7bf', 'c4c5bc', 'c7c8be', 'c3c6bd'].map(rgb);
+const screen = ['a8a8a1', 'a5a59e', 'aaa9a2', 'a3a69d'].map(rgb);
 const glass = ['647574', '677779', '637474', '697b79', '697979'].map(rgb);
 const gray = rgb('a7a79d'),
-  crisp = rgb('afb2aa'),
+  crisp = rgb('8e7460'),
   shadow = rgb('a3a79f');
 function cladVolume(out, lo, hi, detail, section) {
   const [x, y, z] = lo,
@@ -71,9 +71,9 @@ function base(out, detail) {
   for (const side of [-1, 1]) {
     const x = side < 0 ? -103 : 17,
       X = side < 0 ? -17 : 103;
-    abox(out, 'floor', [x, 0, -70], [X, 1.26, 69], gray);
+    abox(out, 'floor', [x, -1.6, -70], [X, 1.26, 69], gray);
   }
-  abox(out, 'floor', [-18.1, 0, -67], [18.1, 0.29, 67], gray);
+  abox(out, 'floor', [-18.1, -1.45, -67], [18.1, 0.29, 67], gray);
   const n = detail === 'master' ? 9 : detail === 'district' ? 6 : 4;
   for (let i = 0; i < n; i++) {
     const z = 68.19 + i * 0.8;
@@ -84,7 +84,31 @@ function base(out, detail) {
       abox(out, 'floor', [x, 0, z], [X, 1.24 - (i * 1.1) / n, z + 0.85], gray);
   }
 }
-function make(out, detail) {
+
+// Fit every tier to the same mapped envelope. Transform normals by inverse transpose.
+function make(target, detail) {
+  const scale = [1.04, 1.2649800266311586, 0.6],
+    offset = [0, 0, 0];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
   base(out, detail);
   abox(out, 'shell', [-98, 1.26, -66], [-17, 12.3, 64], wall[0]);
   abox(out, 'shell', [17, 1.26, -66], [98, 12.3, 64], wall[1]);

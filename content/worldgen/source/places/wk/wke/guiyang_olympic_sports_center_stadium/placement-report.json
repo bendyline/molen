@@ -1,0 +1,392 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guiyang_olympic_sports_center_stadium",
+  "inputHash": "sha256:e461d6ab0957a7b1d0eb3109d8d290edfad555fdd142a0ae56d247ab551e530e",
+  "sourceHash": "sha256:c92ebd0c9a25ff7a8294f093ba56160dc35be45f35e6571a7798d9a5f0666436",
+  "runtimeHash": "sha256:9a5037781ca708768106821259ebbc5907e4601657d232e77d1af857e86cf2df",
+  "placementHash": "sha256:d49b57b679f0a100c68da03b8bca0c46bb34b9e6c463fd91c03c010537a6abbe",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "guiyang.olympic.sports.center.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "guiyang.olympic.sports.center.stadium",
+    "title": "Guiyang Olympic Sports Center Stadium",
+    "asset": "molen.worldgen.structure.guiyang_olympic_sports_center_stadium",
+    "anchor": [
+      106.60585,
+      26.62073
+    ],
+    "heading": 1.46,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/664472010",
+      "names": [
+        "Guiyang Olympic Sports Center Stadium",
+        "Guiyang Olympic Sports Centre Stadium",
+        "Guiyang Olympic Stadium",
+        "贵阳奥林匹克体育中心体育场"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/664472010",
+    "note": "Use the center of OSM way 664472010. The two canopy outlines on ways 664472008 and 664472009 bracket the north to south track with the longer western apron swinging slightly west toward the southern end. Leave the surrounding halls and road network intact.",
+    "elevation": 1308,
+    "buildingCutout": {
+      "outline": [
+        [
+          -149,
+          -133
+        ],
+        [
+          149,
+          -133
+        ],
+        [
+          149,
+          133
+        ],
+        [
+          -149,
+          133
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/664472010 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      106.604336121,
+      26.619249647,
+      106.607363879,
+      26.622210353
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/664472010",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the center of OSM way 664472010. The two canopy outlines on ways 664472008 and 664472009 bracket the north to south track with the longer western apron swinging slightly west toward the southern end. Leave the surrounding halls and road network intact."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:63d687d129c9862e7b3543a1390fa217dd93acbfa3345fba04f9da1384707d19",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:66ece78ef6d61259549c3d6e35d66313ba60e482338c01137329d06056d192f8",
+          "camera": {
+            "eye": [
+              302.5555896570284,
+              1389.767908267975,
+              -184.88320327631067
+            ],
+            "look": [
+              0.053589032607577594,
+              1327.0223071479797,
+              -0.504047019477879
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:403eeabe22e83c6cd18bbbab7322ebc642feb1fb96f52dbf3090134983abc167",
+          "camera": {
+            "eye": [
+              0,
+              2358,
+              0
+            ],
+            "look": [
+              0,
+              1308,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a9452c5c152afe6962a0f6dc8980b9889c9d5c48ce906bfd02da3c1a22221f9e",
+          "camera": {
+            "eye": [
+              302.5555896570284,
+              1388.5054537582398,
+              -184.88320327631067
+            ],
+            "look": [
+              0.053589032607577594,
+              1325.7598526382446,
+              -0.504047019477879
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0dd6e1b9708cbd3155ea12177d47c93278a5561c49693b92abc8e85cf797fe6d",
+          "camera": {
+            "eye": [
+              -341.6919406092326,
+              1380.669214630127,
+              170.7878670663853
+            ],
+            "look": [
+              0.053589032607577594,
+              1320.3905948638917,
+              -0.504047019477879
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:75235ec862b4f0044973acf0c13c4a4e929baf13b1d493b5722fc6324ff52fdb",
+          "camera": {
+            "eye": [
+              163.8877874228532,
+              1314,
+              -53.205198370475856
+            ],
+            "look": [
+              102.37348005127535,
+              1321,
+              -24.83285288063233
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:f6580c7e65f1effb6035385e67427075a70358c489c26bbe9bbb2015598a2ab4",
+          "camera": {
+            "eye": [
+              -176.0277894136192,
+              1313,
+              -0.46621256369092734
+            ],
+            "look": [
+              -88.13139258895906,
+              1329,
+              50.56537985945299
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:819691b23b19b73b95879ee70a6f6ea72cc26848e3c5518f10e83da542d040f1",
+          "camera": {
+            "eye": [
+              -151.17478205348317,
+              1481,
+              -42.978893320813555
+            ],
+            "look": [
+              0,
+              1320,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:2a1d16447b02ae60dedc47b3a4fde5a238c0e1f394b710a3257f670a6ce62e88",
+          "camera": {
+            "eye": [
+              -7.187035688304523,
+              1312,
+              64.60144362175691
+            ],
+            "look": [
+              8.624442825965428,
+              1320,
+              -77.5217323461083
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185036560840,
+      35185036560841,
+      52776567209765
+    ],
+    "bottomRanges": [
+      [
+        -1.5001080049673874,
+        -1.500028133392334,
+        -1.4997737470175707
+      ],
+      [
+        -1.500028133392334,
+        -1.500028133392334,
+        -1.500028133392334
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -117,
+        0,
+        0
+      ],
+      [
+        0,
+        117,
+        0,
+        0
+      ],
+      [
+        -140,
+        0,
+        0,
+        0
+      ],
+      [
+        140,
+        0,
+        -0.001,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -1.807
+      ],
+      [
+        0,
+        -117,
+        -11.725,
+        -13.531
+      ],
+      [
+        0,
+        117,
+        1.91,
+        -0.019
+      ],
+      [
+        -140,
+        0,
+        -16.444,
+        -16.39
+      ],
+      [
+        140,
+        0,
+        10.737,
+        10.487
+      ]
+    ],
+    "headingRadians": 1.46,
+    "base": 1308,
+    "baseR": 1308,
+    "structure": 1308,
+    "baseVertices": 651,
+    "planetGaps": [
+      -1.5001080049673874,
+      -1.500028133392334,
+      0.009981632232666016
+    ],
+    "regionalGaps": [
+      -1.500028133392334,
+      -1.500028133392334,
+      0.009981632232666016
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Guiyang Olympic Sports Center Stadium entrance grade",
+        "hash": "sha256:5ae5e47699b0573b96cd97d17ed41ec3d0741043cf0bbe1d9a30bf187ac90ce4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6521-3467",
+      "hash": "sha256:3c7ea6de449ad627c08188058d5019f1b9814bac1e633eff6c4c5693863ebaaf"
+    },
+    {
+      "path": "hd-15-26087-13868",
+      "hash": "sha256:5756f707f84b43bda3e8f3466bb0fc928e686e2e1dce4c7ef904d01e0f1b18e1"
+    },
+    {
+      "path": "hd-15-26087-13869",
+      "hash": "sha256:37ab85eefd4455aae295625a649c62580d1b8251de9ef28ac7550b05b018cc27"
+    },
+    {
+      "path": "14-13043-6934.png",
+      "hash": "sha256:b27a75cf27a194e4870ea2332cf399cf619ff0138df0921f3aac6f85bd3b13e6"
+    },
+    {
+      "path": "prior-guiyang_olympic_sports_center_stadium-terrain.json",
+      "hash": "sha256:e1814d6cd68be7eaa8d26aa4ef269c3e51865fe69b3dc10576575188a761c521"
+    },
+    {
+      "path": "vis-guiyang_olympic_sports_center_stadium-terrain.json",
+      "hash": "sha256:83d86189af9d801c5d1be9615aa57cf4046e6dcf81363745aa469292f3c9e235"
+    },
+    {
+      "path": "vis-guiyang_olympic_sports_center_stadium.json",
+      "hash": "sha256:26225e3870c93b273f9dcf1f8a1d2546293c37bddd7b0acda921f34a1bac0b62"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Matched the long axis of the athletics track and the two offset roof shells on OSM ways 664472008 and 664472009. Only the mapped stadium relation and its two wings are replaced. The approximately level 1308 m pitch needs nearly 26 m of local cut or fill against the hillside grid. Both grids keep the pitch clear and the lower rim seated with no nearby road or water change."
+}

@@ -115,7 +115,13 @@ const notInputs = new Set([
   'capture-report.json',
   'shared-capture-report.json',
   'medium-fi-report.json',
+  'review-supplement.json',
+  'medium-fi-supplement.json',
+  'capture-supplement.json',
+  'shared-capture-supplement.json',
+  'map-frame-supplement.json',
   'placement-report.json',
+  'placement-recheck.json',
   'category-integration-report.json',
   'import-report.json',
 ]);

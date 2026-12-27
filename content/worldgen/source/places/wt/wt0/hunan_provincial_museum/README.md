@@ -1,7 +1,5 @@
 # Hunan Museum
 
-A modern provincial museum with solid warm outer panels, monumental public steps and an expressive raised roof volume around a tall entry court.
+Stone museum wings beside a deep glazed entry. A broad charcoal roof projects over two pairs of tall piers.
 
-The provincial visitor authority and façade consultant document the present museum. Exterior photos give approximate relative heights and major enclosing surfaces.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

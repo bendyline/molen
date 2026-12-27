@@ -1,0 +1,311 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kobe_port_museum",
+  "inputHash": "sha256:2b0e23be44e9eefee344a4dca712b1dd7f433f9f248f44ca20fe429afb01c34d",
+  "sourceHash": "sha256:edfd201b2a12ba728b1292acb47ea4170fed6e6d8206fbef7f7575ebb0d754b7",
+  "runtimeHash": "sha256:a806251c5bcdc4c00f14f30a6763ca0d7b81b625674200d331dbeddf09ca38f6",
+  "placementHash": "sha256:723537f58667b242a2b9fbcbb34a45f83542f5070799a63f5a48d4f40e7197e9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kobe.port.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "kobe.port.museum",
+    "title": "Kobe Port Museum",
+    "asset": "molen.worldgen.structure.kobe_port_museum",
+    "anchor": [
+      135.19362296954733,
+      34.68318979972696
+    ],
+    "heading": 0.12869650126321186,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "node/9250177140",
+      "names": [
+        "Kobe Port Museum",
+        "神戸ポートミュージアム",
+        "アトア"
+      ]
+    },
+    "source": "https://www.taisei-design.jp/de/works/2021/kobeportmuseum.html",
+    "note": "The oval, deeply recessed west entrance, north stair and south harbor terrace are aligned to the retained Shinko pier building. Authoritative local GSI terrain ties the public thresholds to the paved pier.",
+    "elevation": 1.64,
+    "bounds": [
+      135.19338081,
+      34.68290157,
+      135.19386808,
+      34.68347871
+    ],
+    "minLevel": 15,
+    "buildingCutout": {
+      "outline": [
+        [
+          8.451,
+          28.678
+        ],
+        [
+          0.155,
+          31.566
+        ],
+        [
+          -8.666,
+          28.939
+        ],
+        [
+          -13.55,
+          24.593
+        ],
+        [
+          -18.142,
+          16.076
+        ],
+        [
+          -21.382,
+          4.764
+        ],
+        [
+          -20.789,
+          -5.557
+        ],
+        [
+          -19.176,
+          -12.281
+        ],
+        [
+          -17.234,
+          -17.724
+        ],
+        [
+          -13.673,
+          -24.195
+        ],
+        [
+          -8.322,
+          -29.197
+        ],
+        [
+          0.155,
+          -31.566
+        ],
+        [
+          11.708,
+          -27.1
+        ],
+        [
+          18.506,
+          -14.584
+        ],
+        [
+          21.382,
+          3.366
+        ],
+        [
+          17.732,
+          16.263
+        ]
+      ],
+      "minimumCoverage": 0.94,
+      "basis": "Only the single retained Protomaps Kobe Port Museum outline is replaced. The adjacent east building, arena, four pier roads and harbor water retain their native features."
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json for this building. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e214a92a3c7aa14723073c24d6607fd5a8aadcc26c83264645624309cd9e6d10",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:912a079e3bd300912a143baab5864ed876976f8398b92f6c00bc91bf8d8ffbd1",
+          "camera": {
+            "eye": [
+              0,
+              3501.64,
+              0
+            ],
+            "look": [
+              0,
+              8.040000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ab588ab46fb1c4be3a99bc0090ac8488d21a8a1e02a46cd66d0c69642ef5a22d",
+          "camera": {
+            "eye": [
+              88.92248133775756,
+              78.344,
+              153.05329871889776
+            ],
+            "look": [
+              0,
+              8.040000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5eca751373ce15f9fe30ef1cd882c01f7c2ab087fb0d24bc3a4213b9a9d0fe61",
+          "camera": {
+            "eye": [
+              -88.92248133775756,
+              78.344,
+              -153.05329871889776
+            ],
+            "look": [
+              0,
+              8.040000000000001,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3e8f5ceb85e43ec0a8b50a4bb3af4c202ce334ca8927b1ace96305afd4620c44",
+          "camera": {
+            "eye": [
+              -83.78368635118615,
+              8.64,
+              14.875950437066674
+            ],
+            "look": [
+              0,
+              11.64,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:a6d158968f16941ce1ec29445ff6be078f6330d8b632fe77b0f7771a0df63d82",
+          "camera": {
+            "eye": [
+              -27.326245899596017,
+              4.09,
+              22.59394354765923
+            ],
+            "look": [
+              -9.017742818935972,
+              6.39,
+              19.92210617508924
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:b9c4ec24b4f9baca1d02c8959d8d57c91656055328e68516efbe1ad3712f5cb4",
+          "camera": {
+            "eye": [
+              -10.054975754465032,
+              4,
+              -41.855674198095535
+            ],
+            "look": [
+              -6.732096786178149,
+              5.4399999999999995,
+              -27.86644707998366
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:919ad2f33c5d51a3b2e322e6c53922c64e81633eca4dc0564f52ec4694371b40",
+          "camera": {
+            "eye": [
+              -85.06710168424038,
+              84.64,
+              90.66745949370758
+            ],
+            "look": [
+              2.1118015916232706,
+              11.64,
+              0.7350469628652456
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/996539147 v5"
+    ],
+    "base": 1.64,
+    "baseR": 1.64,
+    "structure": 1.64,
+    "contacts": [
+      {
+        "maxGap": 0.031147152222729346,
+        "half": -1,
+        "probes": 81,
+        "below": 78,
+        "maxEmbed": 0.7282246750997956,
+        "minY": 1
+      },
+      {
+        "maxGap": -0.02429300655296629,
+        "half": 1,
+        "probes": 60,
+        "below": 60,
+        "maxEmbed": 0.6886499474513812,
+        "minY": 1
+      }
+    ],
+    "planetGaps": [
+      -0.7282246750997956,
+      -0.5143429610558314,
+      0.24579619244855166
+    ],
+    "regionalGaps": [
+      -0.7282246750997956,
+      -0.5143429610558314,
+      0.24579619244855166
+    ],
+    "grades": [
+      {
+        "name": "Kobe Port Museum Shinko Pier arrivals",
+        "hash": "sha256:2da5378c0fa3628239cce5a18e723f7d66e29c984fe46ceb63ae597c14db3c56"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28689-13014",
+      "hash": "sha256:addb2b4828bc895373f8f099b4e7a2539eb8cf35ffc4321c32f68f7ee7873bef"
+    },
+    {
+      "path": "world-13-7172-3253",
+      "hash": "sha256:98ff50da52af26a28c1183ed1a4b795ca0fd2e6e7a9576359ab1bc2dbfe87915"
+    },
+    {
+      "path": "terrarium-14-14344-6507",
+      "hash": "sha256:f847b3835b0961c23ad256549ff864f9555b2336d153be0e1d9f35c9b3145673"
+    }
+  ],
+  "notes": "The mapped oval follows the pier with a projecting neighbor to the east. The broad recessed entrance faces west and the narrow stair at the north end faces the landward approach. The magenta outline follows the oval. Both entry surfaces remain clear. 138 of 141 low samples reach both grids. Three underside points on the narrow sill are up to 3.2 cm above the ground, with adjacent support and no visible lifted edge in either entrance view."
+}

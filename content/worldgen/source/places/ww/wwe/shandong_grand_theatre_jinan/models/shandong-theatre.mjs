@@ -20,7 +20,7 @@ const stone = rgb('aca79d');
 const matte = rgb('b0b5ad');
 function hall(out, shape, detail) {
   const { x, z, width, depth, height, tilt } = shape;
-  const n = detail === 'master' ? 48 : detail === 'district' ? 26 : 12;
+  const n = detail === 'master' ? 48 : detail === 'district' ? 24 : 12;
   const layers = [
     [3.6, 0.77, 0.81, 0],
     [5.8, 0.89, 0.96, 0],
@@ -33,8 +33,17 @@ function hall(out, shape, detail) {
   ];
   const rows =
     detail === 'skyline' ? [layers[0], layers[2], layers[3], layers[5], layers.at(-1)] : layers;
+  // Lock glazed band edges to the same panel indices all the way up the dome.
+  const edge = Math.floor(n * 0.21);
   const at = ([y, sx, sz, pull], i) => {
-    const a = (i * 2 * Math.PI) / n;
+    const quadrant = Math.floor(i / (n / 4));
+    const j = quadrant % 2 ? n / 4 - (i % (n / 4)) : i % (n / 4);
+    const bound = Math.acos(Math.min(0.7, 0.245 / sx));
+    const arc =
+      j <= edge
+        ? (j / edge) * bound
+        : bound + ((Math.PI / 2 - bound) * (j - edge)) / (n / 4 - edge);
+    const a = (quadrant * Math.PI) / 2 + (quadrant % 2 ? Math.PI / 2 - arc : arc);
     const r = 1 + 0.035 * Math.sin(3 * a + tilt * 2) + 0.015 * Math.cos(5 * a);
     return [
       x + sx * width * r * Math.cos(a) + width * pull * tilt,
@@ -48,7 +57,9 @@ function hall(out, shape, detail) {
         b = at(rows[v], j + 1),
         c = at(rows[v + 1], j + 1),
         d = at(rows[v + 1], j);
-      const window = v === 0 || (v === 1 && j > n * 0.12 && j < n * 0.42);
+      // The roof photograph shows a continuous glazed strip following each hall.
+      const side = j % (n / 2);
+      const window = v === 0 || (side >= edge && side < n / 2 - edge);
       const palette = window ? glazing : light;
       const slot = window ? 'glass' : 'steel';
       tri(out, slot, b, a, d, palette[(j + v) % palette.length]);
@@ -58,26 +69,29 @@ function hall(out, shape, detail) {
         beam(out, 'trim', lifted(a), lifted(d), 0.1, 0.1, silver);
       }
     }
+  // Close the cantilevered shell where it projects beyond the podium.
+  for (let i = 0; i < n; i++)
+    tri(out, 'wall', [x, rows[0][0], z], at(rows[0], i), at(rows[0], i + 1), matte);
   const top = rows.at(-1);
   for (let i = 0; i < n; i++)
     tri(
       out,
-      'steel',
+      'glass',
       [x + width * top[3] * tilt, height, z + depth * top[3]],
       at(top, i + 1),
       at(top, i),
-      light[0],
+      glazing[1],
     );
 }
 function build(out, detail) {
-  abox(out, 'stone', [-131, 0, -44], [131, 0.68, 67], stone);
-  abox(out, 'wall', [-128, 0.68, -42], [126, 4.72, 56], matte);
-  abox(out, 'glass', [-126, 1.54, 53], [124, 4.64, 56.35], glazing[0]);
-  abox(out, 'trim', [-128.3, 4.54, -42.6], [126.25, 5.05, 56.83], silver);
+  abox(out, 'stone', [-96, 0, -27], [83, 0.68, 48], stone);
+  abox(out, 'wall', [-94, 0.68, -25], [81, 4.72, 46], matte);
+  abox(out, 'glass', [-92, 1.54, 43], [79, 4.64, 46.35], glazing[0]);
+  abox(out, 'trim', [-101.3, 4.54, -42.6], [96.25, 5.05, 49.83], silver);
   for (const h of [
-    { x: -80, z: -2, width: 39, depth: 46, height: 31.5, tilt: -0.5 },
-    { x: -3, z: 2, width: 33, depth: 39, height: 25.8, tilt: 0.18 },
-    { x: 75, z: -5, width: 46, depth: 52, height: 42, tilt: 0.52 },
+    { x: -67, z: -6, width: 33, depth: 46, height: 31.5, tilt: -0.5 },
+    { x: -6, z: 9, width: 29, depth: 39, height: 25.8, tilt: 0.18 },
+    { x: 59, z: -2, width: 36, depth: 52, height: 42, tilt: 0.52 },
   ])
     hall(out, h, detail);
 }

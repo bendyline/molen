@@ -6,38 +6,39 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.98824,
-    "latitude": 28.21531
+    "longitude": 112.9882414,
+    "latitude": 28.2153133
   },
-  "visualBrief": "A modern provincial museum with solid warm outer panels, monumental public steps and an expressive raised roof volume around a tall entry court.",
+  "visualBrief": "Stone museum wings beside a deep glazed entry. A broad charcoal roof projects over two pairs of tall piers.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the draft public entry staircase. Confirm the glazed frontage, terrace and parkward façade with local maps."
+    "note": "+Z faces the museum forecourt."
   },
   "sourceFacts": {
     "modelScope": "current provincial museum exterior"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://whhlyt.hunan.gov.cn/whhlyt/Museum/202205/t20220523_24630662.html",
-    "https://www.cimafacade.com/en/works/hunan/",
-    "https://architect-atlas.com/buildings/hunan-museum/",
-    "https://mapcarta.com/W269856520",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/269856520",
+    "https://www.openstreetmap.org/way/1390943169",
+    "https://commons.wikimedia.org/wiki/File:New_building_of_Hunan_Museum_20230403a.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_building_of_Hunan_Museum_2023030101.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_of_Hunan_Museum%2C_2018-09-28.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      112.98824,
-      28.21531
+      112.9882414,
+      28.2153133
     ],
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/269856520",
     "sourceDocument": "site-reference.json",
-    "note": "The named provincial museum building is the current central Changsha exhibition venue. Changsha City Museum and Mawangdui archaeological contexts are separate physical sites."
+    "note": "Align the museum with the main outline, preserving the offset east wing and the stepped southern approach."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,11 +70,6 @@
             "graph": "stone_granite",
             "roughness": 0.93
           },
-          "garden": {
-            "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.94
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -89,10 +85,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use way 269856520 and part 1390943169 for the extent and alignment. Use the mapped 144 m roof span and estimate its height at one quarter of the span. Use gray beige stone and cool dark glazing with a deep roof shadow. Glazing divisions, entry doors and stair spacing are approximate."
   ],
   "qaCameras": [
     {
@@ -142,31 +137,26 @@
     "optimize": false
   },
   "size": [
-    155,
-    36.95000076293945,
-    96.5999984741211
+    176,
+    41,
+    136.5
   ],
   "actualBounds": {
     "min": [
-      -76,
-      0,
-      -52
+      -88,
+      -5,
+      -61.5
     ],
     "max": [
-      79,
-      36.95000076293945,
-      44.599998474121094
+      88,
+      36,
+      75
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -191,10 +181,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7602,
-    "vertices": 16650,
-    "materials": 7,
-    "bytes": 694768,
-    "sha256": "sha256:d5bc93d16faf356b0dfaa508aff6ab4a0a8103c9d8e31361780e4594f993e366"
+    "triangles": 978,
+    "vertices": 2010,
+    "materials": 6,
+    "bytes": 87732,
+    "sha256": "sha256:5275fe05f34c0a8f4ea2c938c08829c7414fd5e3a03249f60211736ba5977c25"
   }
 }

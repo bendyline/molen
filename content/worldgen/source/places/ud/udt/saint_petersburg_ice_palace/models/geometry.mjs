@@ -1,4 +1,6 @@
 /** The 2000 Pyatiletok Ice Palace with blue perimeter glazing and terrace. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   normalFor,
@@ -21,12 +23,17 @@ const silver = rgb('b4bdbe'),
   light = rgb('c8caca'),
   blue = rgb('6c8598'),
   mid = rgb('7e94a0');
-const dark = rgb('5c7386'),
+const dark = rgb('455e72'),
   gray = rgb('9fa6a6'),
   base = rgb('a5a6a0');
-const p = (a, x, z, y) => [x * Math.cos(a), y, z * Math.sin(a)];
+const p = (a, x, z, y) => [7 + 0.966 * x * Math.cos(a), y, -6 + 0.805 * z * Math.sin(a)];
 function quadFace(out, slot, points, tint) {
   quad(out, slot, points, normalFor(...points), tint);
+  // The projecting spandrels can also be seen from the recess against the glass.
+  if (slot === 'trim') {
+    const reverse = [...points].reverse();
+    quad(out, slot, reverse, normalFor(...reverse), tint);
+  }
 }
 function arena(out, detail) {
   const n = [32, 54, 78, 112][detail];
@@ -83,22 +90,22 @@ function arena(out, detail) {
       const y = [8.2, 13.8, 19.48, 23.97];
       const bands = detail === 1 ? [1, 3] : [0, 1, 2, 3];
       for (const i of bands) {
-        const radius = 81.5 + 2.42 * i;
-        const depth = 61.45 + 1.45 * i;
+        const radius = [84.82, 85.62, 87.98, 88.6][i];
+        const depth = [63.3, 63.95, 65.22, 65.62][i];
         quadFace(
           out,
           'trim',
           [
             p(a, radius, depth, y[i]),
-            p(a, radius, depth, y[i] + 0.25),
-            p(b, radius, depth, y[i] + 0.25),
+            p(a, radius, depth, y[i] + 1.34),
+            p(b, radius, depth, y[i] + 1.34),
             p(b, radius, depth, y[i]),
           ],
-          gray,
+          light,
         );
       }
       if (k % [1, 4, 3, 2][detail] === 0)
-        beam(out, 'trim', p(a, 82.07, 61.27, 5.55), p(a, 88.09, 64.9, 23.86), 0.16, 0.23, gray);
+        beam(out, 'trim', p(a, 83.58, 62.01, 5.55), p(a, 88.44, 65.39, 23.86), 0.16, 0.23, gray);
     }
   }
   for (const [ix, normal, tint, slot] of [
@@ -110,36 +117,36 @@ function arena(out, detail) {
   }
 }
 function entrances(out, detail) {
-  box(out, 'wall', [-57, -0.3, 46.3], [55, 3.62, 70.6], base);
-  box(out, 'glass', [-53, 0.62, 69.36], [52, 7.36, 70.67], dark);
-  box(out, 'roof', [-55.2, 7.22, 50.6], [55.2, 8.08, 77.5], silver);
-  box(out, 'trim', [-55.32, 7.4, 76.95], [55.32, 8.27, 77.92], light);
-  box(out, 'wall', [39.13, -0.32, -59.2], [79, 5.51, -42.32], base);
-  box(out, 'roof', [38.8, 5.5, -59.62], [79.55, 5.96, -40.4], gray);
-  box(out, 'glass', [-75.2, -0.33, 39.1], [-65.3, 30.17, 55.73], blue);
-  box(out, 'trim', [-75.54, 30.08, 38.9], [-64.95, 30.92, 56.04], silver);
-  box(out, 'roof', [48.9, 5.5, 51.3], [76.13, 6.18, 66.85], silver);
-  beam(out, 'trim', [73.22, 0.3, 64.81], [73.22, 5.61, 64.81], 0.48, 0.46, light);
+  box(out, 'wall', [-57, -0.3, 35.651], [55, 3.62, 54.362], base);
+  box(out, 'glass', [-53, 0.62, 53.407], [52, 7.36, 54.416], dark);
+  box(out, 'roof', [-55.2, 7.22, 38.962], [55.2, 8.08, 59.675], silver);
+  box(out, 'trim', [-55.32, 7.4, 59.252], [55.32, 8.27, 59.998], light);
+  box(out, 'wall', [39.13, -0.32, -45.584], [79, 5.51, -32.586], base);
+  box(out, 'roof', [38.8, 5.5, -45.907], [79.55, 5.96, -31.108], gray);
+  box(out, 'glass', [-75.2, -0.33, 30.107], [-65.3, 30.17, 42.912], blue);
+  box(out, 'trim', [-75.54, 30.08, 29.953], [-64.95, 30.92, 43.151], silver);
+  box(out, 'roof', [48.9, 5.5, 39.501], [76.13, 6.18, 51.474], silver);
+  beam(out, 'trim', [73.22, -0.33, 49.904], [73.22, 5.61, 49.904], 0.48, 0.46, light);
   if (detail) {
     const count = [0, 8, 12, 17][detail];
     for (let i = 0; i < count; i++) {
       const x = -51.6 + (103.2 * i) / (count - 1);
-      beam(out, 'trim', [x, 0.43, 72.9], [x, 7.45, 74.9], 0.23, 0.25, light);
-      if (detail > 1) box(out, 'trim', [x - 0.053, 0.61, 70.67], [x + 0.053, 7.34, 70.77], gray);
+      beam(out, 'trim', [x, -0.33, 56.133], [x, 7.45, 57.673], 0.23, 0.25, light);
+      if (detail > 1) box(out, 'trim', [x - 0.053, 0.61, 54.4], [x + 0.053, 7.34, 54.51], gray);
     }
     const y = [5.7, 11.9, 17.5, 23.4, 28.2];
-    for (const h of y) box(out, 'trim', [-75.47, h, 38.76], [-64.81, h + 0.18, 56.1], light);
+    for (const h of y) box(out, 'trim', [-75.47, h, 29.845], [-64.81, h + 0.18, 43.197], light);
     for (const x of [38.7, 45, 52, 59, 66, 73, 79.55])
-      beam(out, 'trim', [x, 5.91, -58.6], [x, 6.98, -58.6], 0.07, 0.08, light);
+      beam(out, 'trim', [x, 5.91, -45.122], [x, 6.98, -45.122], 0.07, 0.08, light);
     if (detail > 1)
-      beam(out, 'trim', [38.72, 6.82, -58.6], [79.52, 6.82, -58.6], 0.075, 0.08, light);
+      beam(out, 'trim', [38.72, 6.82, -45.122], [79.52, 6.82, -45.122], 0.075, 0.08, light);
   }
 }
 function palace(out, detail) {
   arena(out, detail);
   entrances(out, detail);
 }
-export const buildSkyline = (out) => palace(out, 0);
-export const buildDistrict = (out) => palace(out, 1);
-export const buildStreet = (out) => palace(out, 2);
-export const buildCloseup = (out) => palace(out, 3);
+export const buildSkyline = layered(outward((out) => palace(out, 0), { maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => palace(out, 1), { maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => palace(out, 2), { maxTriangles: 16000 }));
+export const buildCloseup = layered(outward((out) => palace(out, 3), { maxTriangles: 64000 }));

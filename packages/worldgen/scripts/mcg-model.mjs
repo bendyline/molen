@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildMcgStadium } from './mcg-stadium-model.mjs';
 import { outward } from './outward-faces.mjs';
 
@@ -70,10 +71,15 @@ function build(out, detail) {
   };
   buildMcgStadium(emit, detail, r);
 }
+const buildMaster = outward((o) => build(o, 3));
+const layers = { over: ['glass', 'metal', 'mark'] };
 export const buildMcgSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
   buildMcgDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
-  buildMcgStreet = outward((o) => build(o, 2)),
-  buildMcgCloseup = outward((o) => build(o, 3));
+  buildMcgStreet = layered(
+    outward((o) => build(o, 2)),
+    layers,
+  ),
+  buildMcgCloseup = layered(buildMaster, layers);
 export const mcgStudy = {
   id: 'melbourne_cricket_ground',
   key: 'melbourne_cricket_ground',
@@ -83,7 +89,7 @@ export const mcgStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildMcgCloseup,
+  build: buildMaster,
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

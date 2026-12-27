@@ -1,7 +1,5 @@
 # Du Fu River Pavilion
 
-A compact raised riverside pavilion with layered, upturned gray roof eaves, russet columns and pale stepped stone balustrades.
+Dark tiled hip roofs with raised tips and three stacked timber galleries over pale riverbank steps.
 
-The provincial government current photographs record the roof, staircase and contemporary pavilion. Architectural widths and roof reaches are estimated from those views.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

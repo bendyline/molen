@@ -233,7 +233,7 @@ function build(out, stride, tolerance) {
 }
 
 export const buildMaster = outward((out) => build(out, 1, 0), { ground: ['ice', 'rock', 'scree'] });
-export const buildSkyline = outward((out) => build(out, 28, 60), { ground: ['ice', 'rock', 'scree'] });
-export const buildDistrict = outward((out) => build(out, 10, 24), { ground: ['ice', 'rock', 'scree'] });
-export const buildStreet = outward((out) => build(out, 4, 7), { ground: ['ice', 'rock', 'scree'] });
-export const buildCloseup = outward((out) => build(out, 2, 2.5), { ground: ['ice', 'rock', 'scree'] });
+export const buildSkyline = outward((out) => build(out, 28, 20), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 10, 24), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 4, 7), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 2, 2.5), { maxTriangles: 64000 });

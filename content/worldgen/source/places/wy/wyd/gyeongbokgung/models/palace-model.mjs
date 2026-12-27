@@ -686,7 +686,7 @@ function footbridge(out, level) {
 function build(out, level) {
   for (const b of layout.buildings)
     for (const p of b.parts) {
-      if (level === 0 && !majorKinds.has(b.kind) && b.kind !== 'island' && p.width * p.depth < 302)
+      if (level === 0 && !majorKinds.has(b.kind) && b.kind !== 'island' && p.width * p.depth < 288)
         continue;
       if (level === 0 && !majorKinds.has(b.kind) && b.kind !== 'island') {
         const o = frame(out, p.center, p.floor, p.angle);

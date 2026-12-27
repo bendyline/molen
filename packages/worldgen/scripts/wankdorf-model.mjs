@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildWankdorfStadium } from './wankdorf-stadium-model.mjs';
 
@@ -74,13 +75,18 @@ function build(out, detail) {
   };
   buildWankdorfStadium(emit, detail, r);
 }
+const buildMaster = outward((o) => build(o, 3), { grade: -3, open: ['clearGlass'] });
+const layers = { over: ['glass', 'metal', 'mark'], grade: -3 };
 export const buildWankdorfSkyline = outward((o) => build(o, 0), {
     grade: -3,
     open: ['clearGlass'],
   }),
   buildWankdorfDistrict = outward((o) => build(o, 1), { grade: -3, open: ['clearGlass'] }),
-  buildWankdorfStreet = outward((o) => build(o, 2), { grade: -3, open: ['clearGlass'] }),
-  buildWankdorfCloseup = outward((o) => build(o, 3), { grade: -3, open: ['clearGlass'] });
+  buildWankdorfStreet = layered(
+    outward((o) => build(o, 2), { grade: -3, open: ['clearGlass'] }),
+    layers,
+  ),
+  buildWankdorfCloseup = layered(buildMaster, layers);
 export const wankdorfStudy = {
   id: 'stadion_wankdorf',
   key: 'stadion_wankdorf',
@@ -90,7 +96,7 @@ export const wankdorfStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildWankdorfCloseup,
+  build: buildMaster,
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -1,0 +1,1219 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.liverpool_street_station",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.liverpool_street_station",
+    "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a"
+  },
+  "sourceHash": "sha256:7dd2efc854193ec60140ab2a95ae79bf6cd6df38c551ec1a908ee95be8227837",
+  "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+      "bytes": 90212,
+      "gzipBytes": 23347,
+      "triangles": 1000,
+      "cpuBytes": 81568,
+      "gpuBytes": 81568,
+      "errorMeters": 1.6,
+      "drawCalls": 7
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+      "bytes": 336260,
+      "gzipBytes": 75162,
+      "triangles": 4000,
+      "cpuBytes": 327560,
+      "gpuBytes": 327560,
+      "errorMeters": 0.72,
+      "drawCalls": 7
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:600b6262eed11ccee7fa9a01af0a2d64c5f9d757491adebcb013cd0f3ce9ef01",
+      "bytes": 1308528,
+      "gzipBytes": 285936,
+      "triangles": 16000,
+      "cpuBytes": 1298620,
+      "gpuBytes": 1298620,
+      "errorMeters": 0.28,
+      "drawCalls": 8
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+      "bytes": 5271584,
+      "gzipBytes": 1003076,
+      "triangles": 61993,
+      "cpuBytes": 5261636,
+      "gpuBytes": 5261636,
+      "errorMeters": 0.1,
+      "drawCalls": 8
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:7e4d4f9e38a45e1ffa296e3d36dfaffeb5b3ca34b4d70a74a35b87641132e240"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:384077b1642e00278ec94f668cbf7fe3b5b1e64532c0206e52496bc974eacb72"
+    }
+  },
+  "focus": {
+    "center": [
+      -9,
+      6,
+      6
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:3c38d2ff609c75d6c8b802418451d3fe0f1f96f2e0e247cc124415f12cc9b124",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 15,
+        "triangles": 267339,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          39,
+          32,
+          89
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:e3503e910ca0836d0b9547c54ed08a8bcc3c908c3f727317721345af3602af01",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 267339,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          39,
+          32,
+          89
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:711660a49a40692c71cbe30d16de713f7724522fa50ac96554efa93e27a5ddbc",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 15,
+        "triangles": 267339,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          39,
+          32,
+          89
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:6df414428bf5405e7d65ca3c48d8153a03bc58245c1def50a18a920666143c7d",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 267339,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          39,
+          32,
+          89
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:6fc65ad26cf086287a52845189c5d7eabe24f7b60304df2db551c99a7c5a81b0",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 208940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:2b8f13c7c0f1c2d27b7c6bbe2439beba41e68c2fb2a1823fd7f06faa18d20e4a",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 208940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:4096638de0928a57dd0f3e0fe111bc5d7519101a9fcc3d5ebaad7c43ae408ac0",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 208940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:8a46d49de39c4993e64381c9c7a5cc002831d16e457a936d59e9a16f85868b24",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 208940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:d22b3125a83ce06bf9c989a61d0519853ade198bc94f600a8ab4308af3501750",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 205940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          185,
+          106,
+          342
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:ae4006f9f302ebf7c7c17ec7c5f19989628e8d4ba7f18337b81c75a9bc09e867",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 205940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          185,
+          106,
+          342
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:1449d4a753874e3d2d8946857c1fc7b904140845f0f90f7da3591cb93355135e",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 205940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          185,
+          106,
+          342
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:f008b733cf7c4224cd99682b049dd9f783bbe1597a5bd85adacaca315f16be1c",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 205940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          185,
+          106,
+          342
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:d3d487353687a23bf810054dc994c150ba155072ad7b5a7e1b9bf67ca02689ae",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 199700,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          185,
+          106,
+          342
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:a9b6596d23a5fe1ea74c002fea2bc6bda737d9e5e081598b68e062ad430bc35a",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:016b22cf98d43ca808c2c79964fc4d42ba25ae369f7f5989a71bd1b2cbfd69a6",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 205940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:2b8f13c7c0f1c2d27b7c6bbe2439beba41e68c2fb2a1823fd7f06faa18d20e4a",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:6048bb398a4762b6aa6e0e166b3a1a34e6ffe003f8b63d005b730b79a25eb8cd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 208940,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:817e2a66a26c68e7ab42b91ee9f6f29d5afac2cd0726d69da744d06e4313a2fc",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:600b6262eed11ccee7fa9a01af0a2d64c5f9d757491adebcb013cd0f3ce9ef01",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 221202,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:c380a10f758ee8750e38fcfca256ac30250ec4acc448e2b2be08a3700b556779",
+      "state": {
+        "assetId": "molen.worldgen.structure.liverpool_street_station",
+        "runtimeHash": "sha256:04c7a31e751ed897f125ad137cac9da87b940146493d1844d72d460326c1ab1a",
+        "lodHash": "sha256:b5df58d3604277912ace47a3f58b399275bc746265d5a64d749141cf042310a4",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 267339,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/liverpool_street_station/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          68,
+          174
+        ],
+        "lookAt": [
+          -9,
+          17,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -9,
+          6,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 37,
+          "outlines": 6,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 54,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

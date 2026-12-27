@@ -16,7 +16,7 @@ export const surfaces = {
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.82 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.24 },
 };
-const yellow = ['ad997c', 'b3a083', 'ae997b', 'ab9678'].map(rgb);
+const yellow = ['a16c5b', 'a87561', 'aa725e', 'a66d56'].map(rgb);
 const stucco = rgb('ada294'),
   limestone = rgb('beb7a4'),
   base = rgb('9d9b90'),
@@ -139,11 +139,53 @@ function entry(out, detail) {
   abox(out, 'limestone', [-8.3, 8.72, 15.82], [8.3, 9.42, 18.54], limestone);
   for (const x of [-6.63, -2.18, 2.18]) frontBay(out, x, 11.65, 15.82, 3.25, 4.33, detail, false);
 }
-function make(out, detail) {
-  abox(out, 'base', [-45, 0, -19.27], [45, 0.94, 16.4], base);
+
+// Fit every tier to the same mapped envelope. Transform normals by inverse transpose.
+function make(target, detail) {
+  const scale = [1.065, 1, 0.562],
+    offset = [-15.33, 0, -0.2];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
+  abox(out, 'base', [-45, -1.5, -19.27], [45, 0.94, 16.4], base);
   studioWing(out, -44, -9.2, detail, 0);
   studioWing(out, 9.2, 44, detail, 1);
   entry(out, detail);
+  // Lower attached ranges at either end of the museum.
+  for (const [x, X, z, Z] of [
+    [44.7, 70, -29.6, 12],
+    [-45.1, -34.6, -30, -18.2],
+  ]) {
+    abox(out, 'base', [x, -1.5, z], [X, 0.86, Z], base);
+    abox(out, 'masonry', [x + 0.06, 0.85, z + 0.06], [X - 0.06, 10.1, Z - 0.06], yellow[2]);
+    abox(out, 'roof', [x - 0.12, 10.08, z - 0.12], [X + 0.12, 10.5, Z + 0.12], roof);
+    if (x > 0)
+      for (let j = 0; j < 6; j++)
+        for (const y of [1.56, 5.58])
+          frontBay(out, x + 0.52 + 4.1 * j, y, Z + 0.05, 2.93, 3.27, detail, false);
+  }
+  // Short return toward the sound stages.
+  abox(out, 'base', [36.2, -1.5, -30.2], [44.6, 0.92, -18], base);
+  abox(out, 'masonry', [36.6, 0.91, -29.9], [44.1, 14.65, -18.7], yellow[2]);
+  abox(out, 'roof', [36.35, 14.64, -30.1], [44.35, 15.21, -18.5], roof);
+  for (const y of [2.12, 8.37]) frontBay(out, 38, y, -29.94, 4.3, 4.15, detail, true);
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

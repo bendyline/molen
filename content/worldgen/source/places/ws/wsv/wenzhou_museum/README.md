@@ -1,7 +1,5 @@
 # Wenzhou Museum
 
-A low modern public museum with horizontally layered pale blocks, a raised center and long glazed vestibules.
+A broad museum with a high stone wall beside the raised, glazed entrance and a low curved wing behind.
 
-The visitor office establishes the current museum building. Exterior dimensions are estimated from publicly visible current photographs.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

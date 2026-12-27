@@ -1,7 +1,9 @@
 # Changchun Railway Station South Headhouse
 
-The current south public hall with flat pale projecting roofs, broad glazed elevation, elevated sign band and oversized station entrances.
+Shallow swept station hall with metal roof, glazed bays and a raised public entrance facing the south plaza.
 
-The modern South Headhouse has recorded exterior photography. The bulk mass and frontage dimensions are visual estimates.
+Fit the shallow south headhouse to its angular frontage. Follow the northern edge facing the adjoining station hall and keep the central entry toward the plaza. Estimate a 22 m roof from three tall public levels and the projecting canopy. Include the attached low vestibule on the south edge as a glazed projection about 9 m high. Station views show cool grey glass and pale metallic edges. The north facade provides a palette reference only. Estimate the south mullions and awning profile. The satellite crops show the brighter main roof immediately north.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wz/wzc/changchun_station_south_headhouse/models/generate.mjs`

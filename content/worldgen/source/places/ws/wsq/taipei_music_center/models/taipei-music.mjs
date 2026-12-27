@@ -113,50 +113,50 @@ function concertHall(out, options) {
     [-56, 27.2, -17],
   ].map(([x, y, z]) => [x, y, z]);
   const visor = ring.map(([x, y, z], i) => [x * 1.05, i < 3 ? y * 0.43 : y * 0.55, z * 1.02]);
-  foldedRoof(out, 'darkMetal', ring, visor, [-12, 34.8, -10], slate, options.seams);
-  abox(out, 'paving', [-56, 0, -55], [59, 1.15, 59], concrete);
+  foldedRoof(out, 'darkMetal', ring, visor, [-12, 34.8, -10], light, options.seams);
+  abox(out, 'paving', [-56, -0.625, -55], [59, 1.15, 59], concrete);
   abox(out, 'paving', [-43, 1.15, -39], [42, 4.95, 40], concrete);
   glazing(
     out,
     'glass',
     [
-      [-42.9, 4.95, -37.5],
-      [41.25, 19.8, 40.7],
+      [-35.5, 4.95, -34],
+      [34.7, 16.5, 36],
     ],
     glass,
     options,
   );
-  abox(out, 'darkMetal', [-43, 19.8, -38], [42, 20.38, 41], slate[1]);
+  abox(out, 'darkMetal', [-36, 16.5, -34.5], [35, 16.9, 36.5], slate[1]);
   for (const x of [-34, -10, 19, 39])
     abox(out, 'paving', [x - 0.57, 1.15, 40.4], [x + 0.57, 13.4, 41.7], concrete);
   for (let i = 0; i < options.steps; i++) {
     const y = 4.9 - (3.65 * i) / options.steps;
-    const z = 40.5 + (18 * i) / options.steps;
-    abox(out, 'paving', [-36.6, 1.15, z], [36.2, y, z + 18.2 / options.steps], paving);
+    const z = 36 + (22.5 * i) / options.steps;
+    abox(out, 'paving', [-36.6, 1.15, z], [36.2, y, z + 22.7 / options.steps], paving);
   }
 }
 
 function culturalCube(out, options) {
-  const x = 8.12;
-  const z = 130.38;
-  abox(out, 'paving', [x - 25, 0, z - 26], [x + 27, 1.12, z + 26], concrete);
+  const x = -27.5;
+  const z = 143.5;
+  abox(out, 'paving', [x - 22, -0.625, z - 20], [x + 22, 1.12, z + 20], concrete);
   glazing(
     out,
     'studioGlass',
     [
-      [x - 21.8, 1.13, z - 21.8],
-      [x + 22.8, 46.15, z + 22.1],
+      [x - 18.4, 1.1, z - 18.4],
+      [x + 18.4, 46.15, z + 18.4],
     ],
     cubeGlass,
     options,
   );
-  abox(out, 'darkMetal', [x - 22.2, 46.14, z - 22], [x + 23.1, 46.7, z + 22.3], slate[2]);
+  abox(out, 'darkMetal', [x - 18.7, 46.14, z - 18.7], [x + 18.7, 46.7, z + 18.7], slate[2]);
   for (const y of [12, 24.6, 36.4])
-    abox(out, 'darkMetal', [x - 22, y, z - 21.94], [x + 23, y + 0.14, z + 22.26], slate[0]);
+    abox(out, 'darkMetal', [x - 18.52, y, z - 18.52], [x + 18.52, y + 0.14, z + 18.52], slate[0]);
   if (options.seams)
     for (let i = 0; i < options.bay; i++) {
-      const u = x - 21 + i * (43.6 / options.bay);
-      abox(out, 'darkMetal', [u, 1.2, z + 22.16], [u + 0.085, 46.15, z + 22.28], slate[2]);
+      const u = x - 18 + i * (36 / options.bay);
+      abox(out, 'darkMetal', [u, 1.2, z + 18.32], [u + 0.085, 46.15, z + 18.54], slate[2]);
     }
 }
 
@@ -164,37 +164,51 @@ function creativeHub(out, options) {
   const x = 181.94;
   const z = 84.62;
   const ring = [
-    [-49, 20, 11],
+    [-48, 20, 11],
     [-24, 27, 29],
     [23, 24.7, 24],
-    [56, 17, 5],
+    [46, 17, 5],
     [40, 26, -21],
-    [-7, 26.7, -22],
+    [-7, 26.7, -27],
   ].map(([a, y, b]) => [a + x, y, b + z]);
   const visor = ring.map(([a, y, b]) => [x + (a - x) * 0.98, y * 0.51, z + (b - z) * 0.96]);
   foldedRoof(out, 'lightMetal', ring, visor, [x - 2.2, 30.0, z + 1.5], light, options.seams);
-  abox(out, 'paving', [x - 51, 0, z - 24], [x + 51, 1.12, z + 29], concrete);
+  abox(out, 'paving', [x - 48, -0.625, z - 24], [x + 47, 1.12, z + 29], concrete);
   glazing(
     out,
     'glass',
     [
-      [x - 47, 1.12, z - 18],
-      [x + 47, 15.32, z + 23],
+      [x - 28, 1.12, z - 11],
+      [x + 26, 14, z + 14],
     ],
     glass,
     options,
   );
-  abox(out, 'lightMetal', [x - 47, 15.32, z - 18], [x + 47, 15.73, z + 23], light[0]);
+  abox(out, 'lightMetal', [x - 28.5, 14, z - 11.5], [x + 26.5, 14.4, z + 14.5], light[0]);
 }
 
 function publicLoop(out, options) {
-  abox(out, 'paving', [39, 0, 111], [139, 0.3, 146], paving);
+  abox(out, 'paving', [45, -0.625, 102], [145, 0.3, 114], paving);
+  // Public south wing follows the angled site between the tower and plaza.
+  abox(out, 'paving', [-9, -0.625, 116], [51, 1.12, 142], concrete);
+  glazing(
+    out,
+    'glass',
+    [
+      [-9.2, 1.11, 116],
+      [50.6, 7.56, 141],
+    ],
+    glass,
+    options,
+  );
+  abox(out, 'lightMetal', [-9.3, 7.55, 115.8], [51, 8.02, 141.3], light[0]);
+  abox(out, 'paving', [27, -0.625, 99], [58, 1.12, 117], concrete);
+  abox(out, 'glass', [27, 1.12, 99], [58, 6.55, 116.2], glass[1]);
+  abox(out, 'lightMetal', [26.8, 6.54, 98.8], [58.2, 7.14, 116.5], light[2]);
   const connector = [
-    [32, 6.9, 37.2],
-    [36, 6.9, 70],
-    [44, 6.9, 101.5],
-    [59, 6.9, 116],
-    [94, 6.9, 116],
+    [33, 6.9, 35],
+    [32, 6.9, 55],
+    [41, 6.9, 100],
   ];
   beamPath(out, 'paving', connector, 5.3, 0.58, concrete);
   if (options.rails) {
@@ -219,15 +233,14 @@ function publicLoop(out, options) {
     });
   }
   for (const [x, z] of [
-    [34, 55.5],
-    [48.9, 106.6],
-    [92.6, 116],
+    [32, 55.5],
+    [40.7, 98],
   ])
-    abox(out, 'paving', [x - 0.45, 0, z - 0.48], [x + 0.45, 6.78, z + 0.48], concrete);
+    abox(out, 'paving', [x - 0.45, -0.625, z - 0.48], [x + 0.45, 6.78, z + 0.48], concrete);
   for (let i = 0; i < options.steps; i++) {
-    const x = 94.0 + (13 * i) / options.steps;
+    const x = 58 + (13 * i) / options.steps;
     const y = 6.4 - (6.0 * i) / options.steps;
-    abox(out, 'paving', [x, 0.3, 113.2], [x + 13.1 / options.steps, y, 119], paving);
+    abox(out, 'paving', [x, 0.3, 105.2], [x + 13.1 / options.steps, y, 111], paving);
   }
 }
 

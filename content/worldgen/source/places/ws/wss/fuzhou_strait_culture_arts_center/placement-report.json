@@ -1,0 +1,397 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fuzhou_strait_culture_arts_center",
+  "inputHash": "sha256:64a43c13ce0c122a650563302d66a7500c32ccc20bdeac8aab8261ea4b4df0e2",
+  "sourceHash": "sha256:efff87b26042a56c7e8e5ea6cd19c3eadcee5bc047e9be7c5bf8ea33f64c2c24",
+  "runtimeHash": "sha256:4cc6403fbe2e5afcf6acda33b4d9f319da677e87385d2b9abe82a0a169b41693",
+  "placementHash": "sha256:fa754f973e2706fc5f1e2c0ac16b25f65e992fa93751c0e5fa04d4bf0b0d6506",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fuzhou.strait.culture.arts.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "fuzhou.strait.culture.arts.center",
+    "title": "Fuzhou Strait Culture and Arts Center",
+    "asset": "molen.worldgen.structure.fuzhou_strait_culture_arts_center",
+    "anchor": [
+      119.41335,
+      25.99927
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1547649656",
+      "names": [
+        "Fuzhou Strait Culture and Arts Center",
+        "Fuzhou Strait Culture and Art Centre",
+        "Strait Culture Art Center",
+        "海峡文化艺术中心"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1547649656",
+    "note": "Use the five public buildings on ways 1547649659 through 1547649663. The two southern petals face the approach across the canal. Smaller riverside shelters remain separate.",
+    "elevation": 5,
+    "buildingCutout": {
+      "outline": [
+        [
+          -175,
+          -80
+        ],
+        [
+          -144,
+          -114
+        ],
+        [
+          -83,
+          -113
+        ],
+        [
+          -78,
+          -178
+        ],
+        [
+          -48,
+          -205
+        ],
+        [
+          34,
+          -170
+        ],
+        [
+          34,
+          -12
+        ],
+        [
+          70,
+          38
+        ],
+        [
+          146,
+          75
+        ],
+        [
+          174,
+          127
+        ],
+        [
+          174,
+          208
+        ],
+        [
+          12,
+          208
+        ],
+        [
+          -96,
+          69
+        ],
+        [
+          -176,
+          -20
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Enclose the five mapped halls and their common outline on way 1547649656. Keep the outlying shelters to the east."
+    },
+    "bounds": [
+      119.411570959,
+      25.997383538,
+      119.415129041,
+      26.001156462
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1547649656",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the five public buildings on ways 1547649659 through 1547649663. The two southern petals face the approach across the canal. Smaller riverside shelters remain separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:eac34e0d7d5efb91e881b65286ea5107ecc07d124200f0d2908a290708c394a2",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:b519b2a9d3a596b84e402f7992b4e00e8cedc84b8664554d5282c1c91fb1c2a6",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:015cb2537ed04ea13fdae657f117598c2e3c031447d1e0ee47ab65639a5018a5",
+          "camera": {
+            "eye": [
+              0,
+              1055,
+              0
+            ],
+            "look": [
+              0,
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3f5467aaa4fb930a7b222079cb5befe0b9b50e677388956f9883fd424dd796cd",
+          "camera": {
+            "eye": [
+              273.43753814697266,
+              105.10274742126464,
+              380.3724990844726
+            ],
+            "look": [
+              -10.999984741210938,
+              24.840911636352537,
+              12.499969482421875
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:84da83f00461d9ef4af0b32380c52a0caa3f06f7a3b746af10c233799ed4c5e0",
+          "camera": {
+            "eye": [
+              -284.06000671386715,
+              92.96032623291016,
+              -408.46756439208986
+            ],
+            "look": [
+              -10.999984741210938,
+              18.842496490478517,
+              12.499969482421875
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:2b5047f085efeb594d31c8da4b800ae05229ba34d89ac33d1ad7ecb7870c4955",
+          "camera": {
+            "eye": [
+              13,
+              10,
+              328
+            ],
+            "look": [
+              0,
+              18,
+              82
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:3cb6161310cc4255f62a48f5e3bf40b6cc6b7f33416254cf4eb7a80ff740d62a",
+          "camera": {
+            "eye": [
+              -258,
+              13,
+              -184.5
+            ],
+            "look": [
+              -103.2,
+              15,
+              -61.5
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:6782f13b30e81e12aec86ee43383f68241e8977a41e2eb59dcd7837a0141c7e5",
+          "camera": {
+            "eye": [
+              86,
+              445.75,
+              -205
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:dd5cf6b237c4c2841f705737b3ce8cb034fec484e35802a9487088e70a57b5e9",
+          "camera": {
+            "eye": [
+              215,
+              14,
+              147.6
+            ],
+            "look": [
+              103.2,
+              18,
+              51.25
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      6303754828114996,
+      6017483941639915,
+      6466726181253595,
+      7294372837880757,
+      6615231711608587,
+      4635440670661439,
+      6303754828114996,
+      6615231711608587,
+      4635440670661439
+    ],
+    "bottomRanges": [
+      [
+        -9.8722738740463,
+        -7.027311086654663,
+        -2.328413237073505
+      ],
+      [
+        -9.081762048444602,
+        -6.999729702808736,
+        -2.2213725294003552
+      ]
+    ],
+    "controls": [
+      [
+        -41,
+        -133,
+        -0.228,
+        -0.726
+      ],
+      [
+        -91,
+        -57,
+        1.027,
+        0.864
+      ],
+      [
+        -38,
+        33,
+        1.05,
+        1.549
+      ],
+      [
+        38,
+        135,
+        0.381,
+        0.061
+      ],
+      [
+        118,
+        139,
+        2.938,
+        3
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 5,
+    "baseR": 5,
+    "structure": 5,
+    "baseVertices": 2820,
+    "planetGaps": [
+      -9.8722738740463,
+      -7.027311086654663,
+      -2.328413237073505
+    ],
+    "regionalGaps": [
+      -9.081762048444602,
+      -6.936421501702398,
+      -2.2213725294003552
+    ],
+    "waterSamples": [
+      0.000014901161193847656,
+      3.444695187135949,
+      8.157793456589502
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6813-3482",
+      "hash": "sha256:fb5f59d77efa1b941b8bd6529c10b7eee89463bbeae9d7b5b0c261d485a0ded9"
+    },
+    {
+      "path": "world-13-6813-3483",
+      "hash": "sha256:7fe7fa8c837826c7e889815e293ab06c8a942c1e2270d175069bc9b3d97ce792"
+    },
+    {
+      "path": "hd-15-27252-13931",
+      "hash": "sha256:83555b3b7a52b347402757e3d752b06e1eb29cc3150a26cc5f319edad71d37df"
+    },
+    {
+      "path": "hd-15-27252-13932",
+      "hash": "sha256:2e6c66ed989b01d9b4c9c49ec142d266f54d9b28eb90b9b52cffb4197f51f152"
+    },
+    {
+      "path": "hd-15-27253-13931",
+      "hash": "sha256:ada7ca0ce789d68e5f7d5fa803745594154628c6106cb22e9d9597313c8b156a"
+    },
+    {
+      "path": "hd-15-27253-13932",
+      "hash": "sha256:61546f008fb16ba68f0ce6b7271f417a9eb8e92b356c114432f12a52fa4e6b89"
+    },
+    {
+      "path": "14-13626-6965.png",
+      "hash": "sha256:b519ef30e93a099d36cf22ffec62c2fcfea12c142a834b6b9b312ec3b9a7866e"
+    },
+    {
+      "path": "14-13626-6966.png",
+      "hash": "sha256:f9d7caf9bb9279ac3ec32eb27bb9b2d91a1b6386ee969035702454b87aeafdad"
+    },
+    {
+      "path": "vis-fuzhou_strait_culture_arts_center-terrain.json",
+      "hash": "sha256:0ee2005b4ee167955eb5589f934386e396cd0a5ddb1fbb66451843955c79da07"
+    },
+    {
+      "path": "vis-fuzhou_strait_culture_arts_center.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The mask includes the shared perimeter and five halls only, preserving both outlying shelters. No terrain change was applied near the channel. At five hall centers the two terrain grids range from about 0.7 m below to 3 m above datum. All five foundations extend at least 2.2 m into native ground. The raised lobby floors clear the surveyed bank range."
+}

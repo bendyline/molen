@@ -1,0 +1,399 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.yunnan_military_academy_museum",
+  "inputHash": "sha256:45dd9330ae8ab51a418317f0175b1650b691318a45563b3bf5c439f69160f633",
+  "sourceHash": "sha256:50273cc4011825c6ac1f2ecde5f8c5ab715f6ee6511e269fe42138ac62d26791",
+  "runtimeHash": "sha256:c53b1c0d3a9aa28a69e70f5a291eed62b4bc072e18114e8c60ca5de223c1d8f5",
+  "placementHash": "sha256:ba271888cb09b6adc9d3549b4172c3ea2192e6a53fc028984b6fa61a864f4743",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "yunnan.military.academy.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "yunnan.military.academy.museum",
+    "title": "Yunnan Military Academy History Museum",
+    "asset": "molen.worldgen.structure.yunnan_military_academy_museum",
+    "anchor": [
+      102.69915515,
+      25.05079855
+    ],
+    "heading": 1.817,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "relation/10842481",
+      "names": [
+        "Yunnan Military Academy History Museum",
+        "Yunnan Military Academy",
+        "云南陆军讲武堂",
+        "云南陆军讲武堂历史博物馆"
+      ],
+      "wikidata": "Q9665597"
+    },
+    "source": "https://www.openstreetmap.org/relation/10842481",
+    "note": "OSM relation 10842481 identifies the two-storey quadrangle inside the larger academy precinct. The main stepped entrance faces the eastern gate in the geotagged open view. Keep the court open.",
+    "elevation": 1894.8,
+    "buildingCutout": {
+      "outline": [
+        [
+          -62,
+          -61
+        ],
+        [
+          62,
+          -61
+        ],
+        [
+          62,
+          61
+        ],
+        [
+          -62,
+          61
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM relation/10842481 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      102.698398849,
+      25.050106869,
+      102.699911451,
+      25.051490231
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/relation/10842481",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. OSM relation 10842481 identifies the two-storey quadrangle inside the larger academy precinct. The main stepped entrance faces the eastern gate in the geotagged open view. Keep the court open."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bdabe43758cc2c202ca87f564872ded8fd8aa0e163cb931414474751965ed223",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:416185ec2a1dc6dde7d6ff02b36597d5374c810635b52da8c2461687d6acd3e1",
+          "camera": {
+            "eye": [
+              93.80880933098183,
+              1931.2167220687866,
+              -118.49546655763041
+            ],
+            "look": [
+              0.7734498614251977,
+              1904.8326222610474,
+              -0.19436947587699424
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:6aa7e97def542bb8213bb0f06684c3d03a9a24762e9adfc15391aa62768cce5e",
+          "camera": {
+            "eye": [
+              0,
+              2944.8,
+              0
+            ],
+            "look": [
+              0,
+              1894.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d90da70d9ef3162e55cbfc23e5f8eea621970dddc6c966059375a292729bea35",
+          "camera": {
+            "eye": [
+              93.80880933098183,
+              1928.2790998077392,
+              -118.49546655763041
+            ],
+            "look": [
+              0.7734498614251977,
+              1901.895,
+              -0.19436947587699424
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:fc0cfc9c96f934d24bdbb147c9a91f2da8a01d5cb007d44f975df21784128bdd",
+          "camera": {
+            "eye": [
+              -109.82548772876729,
+              1924.7093998718262,
+              118.72364432431138
+            ],
+            "look": [
+              0.7734498614251977,
+              1899.75,
+              -0.19436947587699424
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:e3908f201ad74065a56af5bd9d8f8bc5acc2b1248fccd4de6ce4f0cb369465cb",
+          "camera": {
+            "eye": [
+              95.53222479804269,
+              1897.8,
+              -21.94525062823926
+            ],
+            "look": [
+              57.22083515904981,
+              1902.8,
+              -14.379708748818532
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:b52ec9a667e27737080df2d041a1996fe9168873f3ce410f19811b0e5fb719f6",
+          "camera": {
+            "eye": [
+              -1.4017331264104982,
+              1898.8,
+              43.658162401117195
+            ],
+            "look": [
+              46.776064356581564,
+              1899.8,
+              -27.221311564818826
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:247b6d5af1cb353bfb30a347098a792af7e5e36a8b9c13ce073fb7ef53e9872c",
+          "camera": {
+            "eye": [
+              93.18085038664655,
+              2012.8,
+              38.44904577777437
+            ],
+            "look": [
+              0,
+              1896.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:671b665ba46f57d805d4c825a0489484bdc893751625f753e95b6274589688e8",
+          "camera": {
+            "eye": [
+              54.43885561732965,
+              1906.8,
+              -107.51005068864741
+            ],
+            "look": [
+              40.19551967491885,
+              1899.8,
+              -53.40711748506196
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      52776568975729
+    ],
+    "bottomRanges": [
+      [
+        -4.7047750788810845,
+        -3.722820155385307,
+        -1.3630422707469734
+      ],
+      [
+        -4.022464315451543,
+        -3.7203385964435256,
+        -1.4541193409531843
+      ]
+    ],
+    "controls": [
+      [
+        -56,
+        56,
+        -1.933,
+        -1.788
+      ],
+      [
+        56,
+        56,
+        -1.878,
+        -1.788
+      ],
+      [
+        -56,
+        -56,
+        0.874,
+        0.484
+      ],
+      [
+        56,
+        -56,
+        0.537,
+        0.484
+      ],
+      [
+        0,
+        62,
+        -2.135,
+        -2.1
+      ]
+    ],
+    "priorControls": [
+      [
+        -56,
+        56,
+        0.067,
+        -1.12
+      ],
+      [
+        56,
+        56,
+        -1.012,
+        -1.242
+      ],
+      [
+        -56,
+        -56,
+        -0.426,
+        0.23
+      ],
+      [
+        56,
+        -56,
+        -5.362,
+        -4.867
+      ],
+      [
+        0,
+        62,
+        -1.529,
+        -0.89
+      ]
+    ],
+    "headingRadians": 1.817,
+    "base": 1894.8,
+    "baseR": 1894.8,
+    "structure": 1894.7999901771545,
+    "baseVertices": 414,
+    "planetGaps": [
+      -4.7047750788810845,
+      -3.6890674152728025,
+      1.1976031939034328
+    ],
+    "regionalGaps": [
+      -4.022464315451543,
+      -3.690307928238326,
+      1.1550392282838402
+    ],
+    "waterSamples": [
+      1890.855073928833,
+      1891.1684908593506,
+      1892.2834979798513
+    ],
+    "grades": [
+      {
+        "name": "Yunnan Military Academy History Museum entrance grade",
+        "hash": "sha256:aff0c562c85e918cd41e9af44aa44cb4e9f7d92bc556bda4c5a275ae23ca96d6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6432-3506",
+      "hash": "sha256:80f3dbf6c975ca69d4bd180bce18cb0bb26225a1662a6153f250313c3392daef"
+    },
+    {
+      "path": "world-13-6433-3506",
+      "hash": "sha256:04c971b13f44df549f9ec80d678109e7d8eb3e10f730b10339fc3d0fcca38af0"
+    },
+    {
+      "path": "hd-15-25731-14027",
+      "hash": "sha256:6c6e63e263569cc2af4c9d7be9b8ebf39118ba50ee9075d12120c3672d98c56e"
+    },
+    {
+      "path": "hd-15-25732-14027",
+      "hash": "sha256:7a008cb6999dc3ad0bc1fbe9a593998f968184eedfdd45406b0f0e025ab31cc4"
+    },
+    {
+      "path": "14-12865-7013.png",
+      "hash": "sha256:42fc0599f666a67e2a694521d48a86ea3465ed28238071810320e66ab6cf511f"
+    },
+    {
+      "path": "14-12866-7013.png",
+      "hash": "sha256:af96f8c417573635046844098c0afae6187647a8122d7129de8c8320f7bafd58"
+    },
+    {
+      "path": "prior-yunnan_military_academy_museum-terrain.json",
+      "hash": "sha256:352e4a40846af1de032fe7c37afe6ec463eddf63babcb0caa59ba4bb4be70b1f"
+    },
+    {
+      "path": "vis-yunnan_military_academy_museum-terrain.json",
+      "hash": "sha256:cbf32204c3abaa49f15650e30f8c56969c6ff111dd6aabc7f69ffa7bb5cb6ed4"
+    },
+    {
+      "path": "vis-yunnan_military_academy_museum.json",
+      "hash": "sha256:28c10f709a937b67d5572b0a9d87d59a3b25005b50c35ba2f3204bf443dbbcad"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Matched the academy quadrangle to OSM relation 10842481 and directed the main arch toward the east gate. The entrance sits downhill from the rear wing. The upper parts of the foundation stand exposed there while every lowest footing is buried at least 1.36 m on both grids. The arch and court remain open. Water checks around the site are unchanged."
+}

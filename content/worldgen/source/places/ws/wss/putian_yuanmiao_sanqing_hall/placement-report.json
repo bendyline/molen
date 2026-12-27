@@ -1,0 +1,387 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.putian_yuanmiao_sanqing_hall",
+  "inputHash": "sha256:dd3e78e57c197996e4b87e7a8283c31309ee90ac3251535f942914c34cc55f32",
+  "sourceHash": "sha256:a5dd6796b4a59d931f2d9ce41f4ee962d3503cf158e89607b896248fab205cdd",
+  "runtimeHash": "sha256:ab37642aca767afb775df0ec6f1aee23d625a0e073d8a2f18a156c5f31469cae",
+  "placementHash": "sha256:36985f9b4a1de75b5b39d0062d3b12b7794df3b883b2a1b456d5ddbd750e611a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "putian.yuanmiao.sanqing.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "putian.yuanmiao.sanqing.hall",
+    "title": "Yuanmiao Temple Sanqing Hall",
+    "asset": "molen.worldgen.structure.putian_yuanmiao_sanqing_hall",
+    "anchor": [
+      119.0131475,
+      25.4383
+    ],
+    "heading": 0.064,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1449876347",
+      "names": [
+        "Putian Yuanmiao Temple",
+        "Yuanmiao Temple Sanqing Hall",
+        "Sanqing Hall Putian",
+        "莆田元妙观三清殿",
+        "元妙观"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1449876347",
+    "note": "Use the Sanqing Hall footprint inside the Yuanmiao temple. Keep adjacent pavilions and gates separate.",
+    "elevation": 14,
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.8,
+          -13.8
+        ],
+        [
+          17.8,
+          -13.8
+        ],
+        [
+          17.8,
+          13.8
+        ],
+        [
+          -17.8,
+          13.8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1449876347 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      119.012942121,
+      25.438148093,
+      119.013352879,
+      25.438451907
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1449876347",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the Sanqing Hall footprint inside the Yuanmiao temple. Keep adjacent pavilions and gates separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7d28e88189f010da3ba889cde0dd033a7d6af75dd4ba635b7d7ff426d20b6313",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:618d68c2dc2c5b682e939ac331531f2f6e1a6ed2e339ae428d7e4b93cb890d2e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:531812eea88166711f499d3ffd3bfa93026f1b4aa2659343ec69131ae8bd3550",
+          "camera": {
+            "eye": [
+              30.40551840630315,
+              32.21567565917969,
+              35.856785911955996
+            ],
+            "look": [
+              0.09273664930774884,
+              21.142185974121094,
+              1.4470312231407119
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2c1f8cbbf0674e76e271be93ff6d4c4c404ee279a0f22bc04419ac2e0d6a0fcd",
+          "camera": {
+            "eye": [
+              0,
+              1064,
+              0
+            ],
+            "look": [
+              0,
+              14,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:252ed2e773b40f5bb8bcf74f25b64c9ef33f69bc29d92ac1976e6d1f0a58f75b",
+          "camera": {
+            "eye": [
+              30.40551840630315,
+              32.253645248413086,
+              35.856785911955996
+            ],
+            "look": [
+              0.09273664930774884,
+              21.180155563354493,
+              1.4470312231407119
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b7c239c394eb5ebed9d720f4ceb577b31b422fe157654a3c83db3c9c08c17ffc",
+          "camera": {
+            "eye": [
+              -29.43521742995548,
+              33.85019348144532,
+              -38.25976300262805
+            ],
+            "look": [
+              0.09273664930774884,
+              19.009410858154297,
+              1.4470312231407119
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:289ef25fb523141d642b7b156aa7cb6a5d2fb40aaf27f4688d3c2428d2232b49",
+          "camera": {
+            "eye": [
+              7.691372032449376,
+              16,
+              35.58093304367461
+            ],
+            "look": [
+              0.3837379096818557,
+              24,
+              5.98771619373138
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:73db66c98510d206e8056eb4ae99d1af0d3651d3f17d69cb0d46ecaaa1a8147f",
+          "camera": {
+            "eye": [
+              -37.30775363724296,
+              16,
+              -19.25335083934183
+            ],
+            "look": [
+              -7.377128387318583,
+              24,
+              -2.533372605247463
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:7cc264776474d2f80e05e0c186b6ebe1ab46e66145561f69000fd719834dad34",
+          "camera": {
+            "eye": [
+              7.830360561551503,
+              102,
+              -18.538755445716923
+            ],
+            "look": [
+              0,
+              19,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:f1d1eb7ff01645e253a5e186a1b43245f581bcb241d8e6864d62e07718ae6e81",
+          "camera": {
+            "eye": [
+              36.84726814562473,
+              16,
+              12.068091406864177
+            ],
+            "look": [
+              8.175490546482768,
+              24,
+              2.4822075506232157
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185821965179
+    ],
+    "bottomRanges": [
+      [
+        -1.99904049344525,
+        -1.9975294760085944,
+        -1.9839636927171114
+      ],
+      [
+        -2.000028371810913,
+        -2.000028371810913,
+        -1.996890629330096
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        10.4,
+        0,
+        0,
+        0
+      ],
+      [
+        -10.4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7.800000000000001,
+        0,
+        0
+      ],
+      [
+        0,
+        -7.800000000000001,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.038
+      ],
+      [
+        10.4,
+        0,
+        0,
+        0.002
+      ],
+      [
+        -10.4,
+        0,
+        0,
+        0.038
+      ],
+      [
+        0,
+        7.800000000000001,
+        0,
+        0.038
+      ],
+      [
+        0,
+        -7.800000000000001,
+        0,
+        -0.008
+      ]
+    ],
+    "headingRadians": 0.064,
+    "base": 14,
+    "baseR": 14,
+    "structure": 14,
+    "baseVertices": 162,
+    "planetGaps": [
+      -1.9995288969281546,
+      -1.9973263158683494,
+      -1.9839636927171114
+    ],
+    "regionalGaps": [
+      -2.000028371810913,
+      -2.000028371810913,
+      -1.996890629330096
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Yuanmiao Temple Sanqing Hall entrance grade",
+        "hash": "sha256:0bb02162004ae4c3a50474a797fdb75640a643b5c2db2d96782adf407f477418"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6804-3497",
+      "hash": "sha256:ab698b5ac4d6d28bd6e2b2948c9f5737c360dca4c0851d587e8a0c6e53e39aef"
+    },
+    {
+      "path": "hd-15-27216-13988",
+      "hash": "sha256:7a3e01d5e489d1a7086a47419ecf26a638dada13b4d925cc34c9ed160f855a53"
+    },
+    {
+      "path": "14-13608-6994.png",
+      "hash": "sha256:e47c66d817aa4db95789aa32c65fb709f379c6b567137ab5e61afde9246a8bcc"
+    },
+    {
+      "path": "prior-putian_yuanmiao_sanqing_hall-terrain.json",
+      "hash": "sha256:72de12440d9149912191cb78a9d42968d6db820177ca9e6c95e7f92cc3eebf49"
+    },
+    {
+      "path": "vis-putian_yuanmiao_sanqing_hall-terrain.json",
+      "hash": "sha256:c02dbad079689e5395410296282173579d9a56cf27711cf92d3b250a329aa634"
+    },
+    {
+      "path": "vis-putian_yuanmiao_sanqing_hall.json",
+      "hash": "sha256:babbfc1c26c7ba6fb76bf8c51c8f93fe775dd9902f081d7d507ed1028a2a4edf"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Moved the hall from the general temple position to way 1449876347 with stairs toward the courtyard. The raised stone base meets both grids at five controls without moving the neighboring temple buildings or water."
+}

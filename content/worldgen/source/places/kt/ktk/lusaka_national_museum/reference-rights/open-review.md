@@ -19,8 +19,14 @@ Read on 24 December 2026.
 
 - No openly licensed photo of the outside was found on Wikimedia Commons, Flickr or KartaView. Eight open aerial views of Lusaka from September 2022 show other parts of the city.
 
-## Estimates
+## Exterior revision, 2026-12-26
 
-- The entrance recess, the canopy, the steps, the facade panels, the small side windows and the raised middle roof come from the earlier model. It cites photos that are not openly licensed, and this review did not open them.
-- The height of 14.75 m is an estimate. No published height was found.
-- The walls stand up to 8 m inside the mapped outline on the south side, because the terrace and the steps fill that part. The map does not say whether its outline includes the steps.
+The earlier cladding diagram, entrance, windows and roof have been replaced with an independent generic design based on the open plan and published gallery floors. A 45 by 42 m shell leaves about 7 m of the mapped depth for a southern landing and seven generic steps facing the broader setback. Two galleries of about 5 m each stand above a 1.2 m plinth. A raised central roof brings the centre to 14 m. Its area is about one sixth of the roof. The foyer occupies one third of the frontage. Pale cladding and a light roof use a muted warm neutral to match the broad daylight tone, with shadowed blue-grey windows above eye level. All architectural details and colours are estimates.
+
+## Daylight check, 2026-12-26
+
+The roof reads pale cream on Sentinel-2. The light neutral walls and roof use subdued stone colours. Deep shaded glazing provides contrast at the entry. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_35LPC_20261209_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/35/L/PC/2026/12/S2B_35LPC_20261209_0_L2A/TCI.tif)
+- [S2C_35LPD_20261204_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/35/L/PD/2026/12/S2C_35LPD_20261204_0_L2A/TCI.tif)
+- [S2B_35LPC_20261129_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/35/L/PC/2026/11/S2B_35LPC_20261129_0_L2A/TCI.tif)

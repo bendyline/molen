@@ -6,40 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.97352,
-    "latitude": 28.19536
+    "longitude": 112.9731082,
+    "latitude": 28.1959478
   },
-  "visualBrief": "The taller highly slender reflective tower and broad lower sister tower, with lightly folded elevations and a shared retail podium.",
+  "visualBrief": "A pair of cool glass towers over a broad irregular retail base, the 452 m tower south and west of its companion.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The local origin sits at Tower 1. The second mapped core lies about 115 m east and 83 m north relative to Tower 1. Check the podium outline and both original footprints before activating."
+    "note": "Tower 1 faces the south street and the shorter Tower 2 stands northeast of it."
   },
   "sourceFacts": {
     "towerCount": 2,
     "reportedMainTowerHeightMeters": 452,
     "secondTowerOsmWay": 527545451
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://www.wongtung.com/en/projects/changsha-international-finance-square/",
     "https://www.wongtung.com/wp-content/uploads/2017/03/changsha-ifs-tower-t1_2017-02-27-04-15-49.pdf#page=1",
-    "https://mapcarta.com/W527545451",
-    "https://mapcarta.com/W527545453",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/527545435",
+    "https://www.openstreetmap.org/way/527545451",
+    "https://www.openstreetmap.org/way/527545453",
+    "https://commons.wikimedia.org/wiki/File:Changsha_IFS.jpg",
+    "https://commons.wikimedia.org/wiki/File:Changsha_IFS_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Changsha_IFS_Tower_24_August_2023c.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      112.97352,
-      28.19536
+      112.9731082,
+      28.1959478
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/527545453",
+    "source": "https://www.openstreetmap.org/way/527545435",
     "sourceDocument": "site-reference.json",
-    "note": "Tower 1 and Tower 2 are independently mapped and can be registered as separate occupied cores in the one complex."
+    "note": "Fit the retail podium and use ways 527545453 and 527545451 for the locations of the taller and shorter towers respectively."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,51 +84,50 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the named podium and tower footprints with the three OSM heights of 60, 452 and 315 m. Follow the daylight views for the small clipped corners, upper setbacks, pale blue glazing and darker mechanical strips. Subdivide the retail facade into generic tall shop windows beneath stone bands."
   ],
   "qaCameras": [
     {
       "name": "paired-towers-and-podium",
       "position": [
-        370,
-        230,
-        530
+        490,
+        380,
+        560
       ],
       "lookAt": [
-        47,
-        200,
-        36
+        15,
+        168,
+        0
       ],
       "fov": 47
     },
     {
       "name": "west-podium-entry",
       "position": [
-        67,
-        20,
-        138
+        26,
+        14,
+        147
       ],
       "lookAt": [
-        27,
-        26,
-        19
+        39,
+        22,
+        75
       ],
       "fov": 57
     },
     {
       "name": "tall-glass-crowns",
       "position": [
-        -285,
-        440,
-        -370
+        197,
+        411,
+        215
       ],
       "lookAt": [
-        55,
-        315,
-        37
+        67,
+        330,
+        20
       ],
       "fov": 48
     }
@@ -134,20 +136,20 @@
     "optimize": false
   },
   "size": [
-    230,
-    452,
-    175
+    375.8500061035156,
+    461,
+    188.24000549316406
   ],
   "actualBounds": {
     "min": [
-      -57,
-      0,
-      -128
+      -187.9250030517578,
+      -9,
+      -94.12000274658203
     ],
     "max": [
-      173,
+      187.9250030517578,
       452,
-      47
+      94.12000274658203
     ]
   },
   "sharedSurfaces": [
@@ -173,10 +175,57 @@
     }
   ],
   "mesh": {
-    "triangles": 15144,
-    "vertices": 36480,
+    "triangles": 15320,
+    "vertices": 35910,
     "materials": 5,
-    "bytes": 1498212,
-    "sha256": "sha256:fd52fd1d2bb9f84fe9e5331e56663e1a1e769890198ee0d5e1b7140a81068d2f"
-  }
+    "bytes": 1479864,
+    "sha256": "sha256:864b9d2034268217e05e01dd656ddac7b0917c0bb16344399e0b0b7bffb490f5"
+  },
+  "qaLodCameras": [
+    {
+      "name": "whole-skyline",
+      "position": [
+        476,
+        295,
+        750
+      ],
+      "lookAt": [
+        27,
+        174,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "skyline"
+    },
+    {
+      "name": "whole-district",
+      "position": [
+        476,
+        295,
+        750
+      ],
+      "lookAt": [
+        27,
+        174,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "district"
+    },
+    {
+      "name": "whole-street",
+      "position": [
+        55,
+        5,
+        168
+      ],
+      "lookAt": [
+        40,
+        25,
+        90
+      ],
+      "fov": 45,
+      "reviewLod": "street"
+    }
+  ]
 }

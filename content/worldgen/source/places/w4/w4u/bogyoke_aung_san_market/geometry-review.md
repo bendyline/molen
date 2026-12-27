@@ -1,16 +1,19 @@
-# Bogyoke Aung San Market geometry review
+# Bogyoke Aung San Market review
 
-Reviewed December 1, 2026. Inspected the final offline street, skyline, courtyard and rear views. The wide salmon-trimmed arcade, spandrel arches, open upper veranda, low clock and cupola and separate rear red roofs read at the appropriate distances. Historic arches and alleys are approximated. Named original market location and sampled provider-relative ground are documented; exact facade bearing, native footprint fit and browser captures remain pending.
+Reviewed 2026-12-26.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 983 |
-| District | 3,499 |
-| Street | 4,479 |
-| Closeup | 5,591 |
+The rebuilt frontage matches the two-story arcades, cream clock dome, red arch trim, open upper loggia with light railing and taller fanlight bays at the ends. The former repeated second-floor arches have been removed. The rear treatment is simpler. Separate market sheds stay outside the model.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The daylight views show warm cream walls, dark storefronts, red painted arches and roofs. Shared roofs are a softer clay red in sun and deeper red in shade. The central dome stays pale.
 
-Use the named Scott Market way as a provisional site anchor. The historic entrance frontage is on Bogyoke Aung San Road, establishing the nominal south front. The heritage halls, exact bearing and grade require native verification. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+At skyline distance the pitched roof runs between raised end blocks under the central dome. The finer fanlight spokes and clock hands resolve at district distance. Close views show the upper railings.
 
-Master hash `sha256:e21bdb4a8ae64bf6dc1a4bdd1e3514258a7dab4f2f1e4567443e5d3dfdea686e`.
+The street block sits about 60 m south of the previous marketplace anchor. The front edge of way 186939487 gives a heading of −0.042 radians. The cutout takes this U-shaped hall alone, leaving the separate sheds and lanes behind it. Earlier ground hid the front openings or left a gap under the corners. A short blend at 21.63 m now meets the base on both grids within 0.1 mm. Service lanes run around the returns. The west footbridge remains above the adjacent lane and outside the block.
+
+## Limits
+
+The southern historic block alone is modeled. Neighboring market sheds remain separate. The 23.57 m top is an estimate from two stories of about 5 m and the tower proportions in open street photos.
+
+The bay spacing, arcade shadows, ironwork and shorter rear walls simplify the visible exterior. Signs and interiors are omitted.
+
+See the image credits and observations in [qa.json](qa.json).

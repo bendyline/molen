@@ -43,16 +43,15 @@ function face(out, slot, q, color) {
 }
 function around(a, y, offset = 0) {
   const grade = y / 51;
-  const sx = 48 + 3.8 * Math.sin(grade * Math.PI) - 3 * grade + offset;
-  const sz = 37 + 5.2 * Math.sin(grade * Math.PI) - 3.6 * grade + offset;
-  const shape = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.6);
-  return [shape(Math.cos(a)) * sx + 1.3 * grade, y, shape(Math.sin(a)) * sz];
+  const sx = 43 + 2.3 * Math.sin(grade * Math.PI) - 3 * grade + offset;
+  const sz = 34 + 2.7 * Math.sin(grade * Math.PI) - 3.6 * grade + offset;
+  const shape = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.51);
+  return [shape(Math.cos(a)) * sx + 1.3 * grade, y, shape(Math.sin(a)) * sz + 5];
 }
 function mouth(a) {
-  const s = Math.sin(a),
-    c = Math.cos(a);
-  const arch = (w, h) => h * Math.pow(Math.max(0, 1 - Math.pow(c / w, 2)), 0.67);
-  return 1.2 + (s > 0.1 ? arch(0.54, 27.8) : s < -0.4 ? arch(0.42, 11.2) : 0);
+  const height = Math.sin(a) > 0 && Math.cos(a) < 0 ? 29 : 19;
+  const distance = Math.abs(Math.cos(2 * a));
+  return 0.64 + height * Math.pow(Math.max(0, 1 - distance / 0.79), 1.42);
 }
 function envelope(out, detail) {
   const count = { master: 132, district: 69, skyline: 28 }[detail];
@@ -60,7 +59,7 @@ function envelope(out, detail) {
   const a = (i) => (-2 * Math.PI * i) / count;
   const p = (angle, t, offset = 0) => {
     const floor = mouth(angle);
-    const crown = 49.8 + 2.4 * Math.cos(2 * angle - 0.4);
+    const crown = 51.5;
     return around(angle, floor + (crown - floor) * t, offset);
   };
   for (let i = 0; i < count; i++) {
@@ -76,7 +75,7 @@ function envelope(out, detail) {
         metal[(i + (j % 2)) % metal.length],
       );
       if (detail === 'skyline') continue;
-      const mid = left + (right - left) * (j % 2 === 0 ? 0.44 : 0.57);
+      const mid = left + (right - left) * (j % 2 === 0 ? 0.15 : 0.79);
       const next = mid + (right - left) * (detail === 'master' ? 0.08 : 0.16);
       face(
         out,
@@ -104,26 +103,26 @@ function envelope(out, detail) {
   }
 }
 function atrium(out, detail) {
-  box(out, 'foundation', [-50, 0, -40], [51, 0.68, 48], pavement);
-  box(out, 'wall', [-33, 12.12, -29], [32.5, 25.89, -12.3], shadow);
+  box(out, 'foundation', [-48, -0.625, -34], [49, 0.68, 46], pavement);
+  box(out, 'wall', [-28, 12.12, -22], [29, 25.89, -12.3], shadow);
   box(out, 'wall', [-19, 24.2, -17], [21.1, 43.9, 22.9], shadow);
   box(out, 'lobby', [-24, 26.45, -22.7], [24, 27.02, 30.8], bronze);
-  box(out, 'roof', [-17, 43.6, -11], [18, 51.04, 15], roof);
-  box(out, 'glass', [-26, 5.9, -26.1], [26, 20.6, -25.42], glass);
+  box(out, 'roof', [-17, 43.6, -11], [18, 52.1, 15], roof);
+  box(out, 'glass', [-23, 5.9, -22.3], [23, 20.6, -21.8], glass);
   for (const sign of [-1, 1]) {
-    const x = sign * 32.6;
-    box(out, 'wall', [x - 6.85, 0.66, -21], [x + 6.85, 27.2, 24.8], shadow);
-    box(out, 'lobby', [x - 6.44, 8.9, -16], [x + 6.44, 9.44, 28], bronze);
+    const x = sign * 24;
+    box(out, 'wall', [x - 5.85, 0.66, -9], [x + 5.85, 27.2, 14.8], shadow);
+    box(out, 'lobby', [x - 6.44, 8.9, -16], [x + 6.44, 9.44, 21], bronze);
     if (detail === 'skyline') continue;
-    for (const dz of [-13, 2, 17])
+    for (const dz of [-8, 2, 13])
       box(out, 'wall', [x - 6.5, 0.67, dz - 0.49], [x + 6.5, 10.83, dz + 0.49], pavement);
   }
   for (let i = 0; i < 5; i++)
     box(
       out,
       'foundation',
-      [-22, 0, 39 + i * 1.57],
-      [22.7, 1.64 - i * 0.23, 40.64 + i * 1.57],
+      [-45, -0.625, 44 + i * 1.57],
+      [-16, 0.63 - i * 0.12, 45.64 + i * 1.57],
       pavement,
     );
   if (detail !== 'skyline') {

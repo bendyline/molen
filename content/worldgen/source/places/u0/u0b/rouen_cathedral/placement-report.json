@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rouen_cathedral",
   "inputHash": "sha256:3dcaf6a759bd0dbac89fcc7f8a82cd6f8121f85591c532005aa2642792d6f95a",
+  "sourceHash": "sha256:435d83783281c093e7b07de0876554867e6c191f3967a01782a3905391c7a555",
+  "runtimeHash": "sha256:a45841efafaf318b9541e61dd46c757b751d714f8dedf038ca2e159775f23628",
   "placementHash": "sha256:caa4ea145307480c2259c05ef4cc50a41601e357e0822794ccf536711c3f0fe1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rouen.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rouen.cathedral",
     "title": "Rouen Cathedral",
@@ -197,5 +205,177 @@
     "source": "https://www.openstreetmap.org/relation/1373890",
     "note": "The crossing stands at the anchor; the heading runs from the west front to the chevet along the mapped nave roof. The elevation data bulges 4 m over the site, so it is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5f6d874d4a6c7689758cd7dbcd164ae450f74a6f31657743b9ac979903a3d229",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b1e5e69b2ac4fcfe53fecdb7996a94fa16a9c2fff1c550354cc585283cb241cb",
+          "camera": {
+            "eye": [
+              -15.215495822994924,
+              160.9642,
+              323.7921554582514
+            ],
+            "look": [
+              0,
+              32.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:c76f51492efb3d6a522c535d8103f69f651180991a002b24b44e7f1df913c46b",
+          "camera": {
+            "eye": [
+              0,
+              820.5,
+              0
+            ],
+            "look": [
+              0,
+              32.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e1b673b0d494a5fc5773f3d621c048a246a7a6f2b8784f1c2462656990abece9",
+          "camera": {
+            "eye": [
+              -15.215495822994924,
+              160.9642,
+              323.7921554582514
+            ],
+            "look": [
+              0,
+              32.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4325352b9e9ff86b5b316acad23d4b56d30c5177452848f1b6443ddffb6d6556",
+          "camera": {
+            "eye": [
+              15.215495822994924,
+              160.9642,
+              -323.7921554582514
+            ],
+            "look": [
+              0,
+              32.22,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:303f05570df582576bb54b0ad96565e341592f929d8a6900bd2c0b4f9fd3ca96",
+    "base": 20.5,
+    "baseR": 20.5,
+    "structure": 20.5,
+    "contacts": [
+      {
+        "maxGap": 0.000010609626770019531,
+        "half": -1,
+        "probes": 267,
+        "below": 263,
+        "maxEmbed": 1.199990153312683,
+        "minY": 19.299999237060547
+      },
+      {
+        "maxGap": 0.000010609626770019531,
+        "half": 1,
+        "probes": 302,
+        "below": 298,
+        "maxEmbed": 1.199990153312683,
+        "minY": 19.299999237060547
+      }
+    ],
+    "planetGaps": [
+      -1.199990153312683,
+      -1.199990153312683,
+      0.000010609626770019531
+    ],
+    "regionalGaps": [
+      -1.199990153312683,
+      -1.199990153312683,
+      0.000010609626770019531
+    ],
+    "grades": [
+      {
+        "name": "rouen-cathedral-site",
+        "hash": "sha256:ba54a84163af25133bd8b37c0a49a18a26e35b47733d1cee811d2f083638d66e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16483-11191",
+      "hash": "sha256:0f016d4c3b6209a18ff0ad2dca3f52cbd622812a2027f41a02f6f4c8d52e4b8d"
+    },
+    {
+      "path": "hd-15-16483-11192",
+      "hash": "sha256:b661b9a58cc266aa62eedfae438585214089936ea8ade6f585f8d1e58ddbb26d"
+    },
+    {
+      "path": "world-13-4120-2797",
+      "hash": "sha256:2385e0d67afadb45b7cf3c7d953f1bdb963939b165b2865933ecbd36bfa77375"
+    },
+    {
+      "path": "world-13-4120-2798",
+      "hash": "sha256:53322e6a026173d44828a7f2568561ad15550e683995f6a285efe27a85b1f50f"
+    },
+    {
+      "path": "terrarium-14-8241-5595",
+      "hash": "sha256:17f0dbbf75c6408b0313efdab93280184cc4082b30ae9e41458e41ebb0e5c40d"
+    },
+    {
+      "path": "terrarium-14-8241-5596",
+      "hash": "sha256:03f390f9a76db47a2bc0d86e9de1476ac0c027a07ccf2171a6dfe8fe34e5cc16"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Rouen Cathedral. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The crossing falls at the anchor and the axis follows the mapped nave into the chevet. Both ends of the church meet the existing graded platform. The highest low probe is flush."
 }

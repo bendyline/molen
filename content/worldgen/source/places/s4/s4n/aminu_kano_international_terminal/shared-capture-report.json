@@ -8,7 +8,8 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:cfe35786bbf689b6974de9e5649ea68a3dad7affbbc1c368eab5e98f2c44db08",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:30ebb2feb62d144d7b6379b538c4fb5ea49771501d9f7c0791743cf2844bbacc",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
@@ -22,51 +23,77 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:44efb7fe4fa6cb7c37282e48701bea170879f8ad4b62b17992e26a7533a2157a",
+      "hash": "sha256:652512cc9279eb14d5bb3099f57b424a165e42581fd4cdc3c967e46a4c5c031d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -74,51 +101,77 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:add854f376024e42606f0bf1d1c5cdfc8f43e9616e5e21a00e7a7606d452e894",
+      "hash": "sha256:7672105d4409bd2d046fa90541f28519b2c01f715272a4c61c5ad59c659c83bd",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -126,51 +179,77 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:68f2f8144799e2a4164252b427d956d754257500c0cf32120459a47730581223",
+      "hash": "sha256:8269c1777bdd3782d7891d57400656705f89df8983ee6d068ef7a488fd053593",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -178,51 +257,77 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:81ef1d80f3225c66d37ba0dff1b172f6a8f50b112582db4618d192e274dbaee7",
+      "hash": "sha256:7a50da6da1e310f7d35b8a76264c028e4bdc929a3c3808937bc0ca4adedf4ee9",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -230,7 +335,7 @@
     },
     {
       "path": "shots/shared/landside-front.png",
-      "hash": "sha256:4fcd89fce94dd47dad8d6ea8cb2a33efdebe685840a1d8d7c6a8921e70565c8a",
+      "hash": "sha256:175e373cfcd453245dff141cb21f3ca487fb47eadaef0f7c0f5939cba7fe528a",
       "camera": {
         "name": "landside-front",
         "position": [
@@ -247,44 +352,70 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -292,7 +423,7 @@
     },
     {
       "path": "shots/shared/landside-canopy.png",
-      "hash": "sha256:4f6a15a5fdbc80ff69bdeccd8ed61c5fb822b57f03aaaa0b6d6c8729a2aa2a84",
+      "hash": "sha256:11f708b886eb1cf205f4d634fb0836d83ab075967c25643d421525dcc6e1f69e",
       "camera": {
         "name": "landside-canopy",
         "position": [
@@ -309,44 +440,70 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -354,7 +511,7 @@
     },
     {
       "path": "shots/shared/apron-side.png",
-      "hash": "sha256:7d9bc036d586b59b8548d81a55a6425892ff3f64ab0cbe92375a99f29698b684",
+      "hash": "sha256:14c7a7339b019b5025770da8b485f5e693f86d13fe95a7593584bc47761bcdd5",
       "camera": {
         "name": "apron-side",
         "position": [
@@ -371,44 +528,70 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596
@@ -416,7 +599,7 @@
     },
     {
       "path": "shots/shared/boarding-bridges.png",
-      "hash": "sha256:72b11fa73091e8c8319b05950834b220ec105bbe47dd39d1af1c099bf8234889",
+      "hash": "sha256:8e498dfe8e500ba5c75649c5962a933520c71d5c05caf81ab6bc9b1cf59512a5",
       "camera": {
         "name": "boarding-bridges",
         "position": [
@@ -433,44 +616,148 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
         "position": [
+          -140.52009836339857,
           0,
-          0,
-          0
+          -141.91514473152347
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 3594,
         "bounds": {
           "min": [
-            -98.75379943847656,
-            -6,
-            -88.78840637207031
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
           ],
           "max": [
-            90.19999694824219,
-            15,
-            52.20000076293945
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ad505822-11e8-4f9b-9133-03d29a79b1cd",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed25f09d-6131-4e02-b637-7c716ef011e0"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
         },
         "loads": [
           "molen.worldgen.structure.aminu_kano_international_terminal"
         ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3596
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:a7640a88c15340aa4ac003acceb4b7007bf9483037a92564161e9c881d78d059",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.aminu_kano_international_terminal",
+        "mode": "geographic-flat-terrain",
+        "placementId": "aminu.kano.international.terminal",
+        "position": [
+          -140.52009836339857,
+          0,
+          -141.91514473152347
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3594,
+        "bounds": {
+          "min": [
+            -124.5570580115309,
+            462.8999938964844,
+            -93.755484392168
+          ],
+          "max": [
+            90.90096792078111,
+            483.8999938964844,
+            77.6133129100781
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -124.55705806531047,
+            462.9,
+            -93.75548578558691
+          ],
+          "max": [
+            90.90096355496931,
+            483.9,
+            77.61331167938634
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b92e80fc-7179-4e80-b588-a329fca9c6e1",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "aafbf247-62c8-4824-b039-31bbc1ad4fe3"
+        },
+        "loads": [
+          "molen.worldgen.structure.aminu_kano_international_terminal"
+        ],
+        "selectionBounds": [
+          8.512489290387116,
+          12.039685156353285,
+          8.514840709612885,
+          12.04198484241031
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "aminu.kano.international.terminal"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 3596

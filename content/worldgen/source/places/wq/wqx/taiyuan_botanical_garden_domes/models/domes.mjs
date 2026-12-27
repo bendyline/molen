@@ -22,7 +22,7 @@ export const surfaces = {
     baseColorFactor: [1, 1, 1, 0.71],
   },
   insulated: { slot: 'roof', graph: 'metal_painted', metallic: 0.09, roughness: 0.74 },
-  water: { slot: 'trim', localRef: 'palette:#ffffff', metallic: 0.17, roughness: 0.37 },
+  grass: { slot: 'roof', localRef: 'palette:#ffffff', metallic: 0, roughness: 0.96 },
 };
 
 const glulam = ['907663', '967a66', '9c7f66', 'a1856b'].map(rgb);
@@ -30,13 +30,13 @@ const glass = ['8faaa8', '89a3a5', '96acab', '9aadad', '879fa4'].map(rgb);
 const insulated = ['9ca7a6', 'a5aeaa', '96a3a2'].map(rgb);
 const base = rgb('a19f95');
 const deck = rgb('a58d74');
-const water = rgb('6e8985');
+const grass = rgb('82916c');
 const window = rgb('59777a');
 
 const domes = [
   { x: 0, z: 0, radius: 47.5, height: 30, inset: 0.04, deckZ: 2.1 },
-  { x: -109, z: 72, radius: 30, height: 21, inset: 0.085, deckZ: 1.6 },
-  { x: -58, z: 91, radius: 21.5, height: 12, inset: 0.053, deckZ: 1.1 },
+  { x: -107.5, z: 64, radius: 30, height: 21, inset: 0.085, deckZ: 1.6 },
+  { x: -46, z: 123.5, radius: 21.5, height: 12, inset: 0.053, deckZ: 1.1 },
 ];
 
 function ringBand(out, slot, outer, inner, tint) {
@@ -51,7 +51,7 @@ function terrace(out, dome, level) {
   const { x, z, radius: r, deckZ } = dome;
   const n = [12, 18, 30, 44][level];
   const slab = (y, q) => radialRing(y, r + q, r * 0.9 + q, n, [x, z]);
-  loft(out, 'foundation', [slab(0, 0.87), slab(deckZ - 0.18, 1.48)], base);
+  loft(out, 'foundation', [slab(-4, 0.87), slab(deckZ - 0.18, 1.48)], base);
   ringBand(out, 'deck', slab(deckZ - 0.11, 3.28), slab(deckZ - 0.1, 0.2), deck);
   if (level === 0) return;
   box(
@@ -155,32 +155,82 @@ function shell(out, dome, level) {
   }
 }
 
+// Paired west and east edges, simplified from OSM way 1415432825.
+// The projecting domes conceal the joins at the ends of the terrace.
 function boardwalk(out, level) {
-  const points = [
-    [-3, 0.19, 42.5],
-    [-22.7, 0.32, 51.9],
-    [-36.3, 0.42, 57.0],
-    [-48.2, 0.54, 68.4],
-    [-53.7, 0.6, 84.6],
-    [-57.9, 0.68, 101.7],
-    [-73.3, 0.72, 98.7],
-    [-87.1, 0.91, 92.9],
-    [-104.8, 1.02, 95.8],
+  const section = [
+    [
+      [-41, 0],
+      [-19, 38],
+    ],
+    [
+      [-78, 18],
+      [-51, 65],
+    ],
+    [
+      [-107, 34],
+      [-81, 92],
+    ],
+    [
+      [-132, 66],
+      [-88, 104],
+    ],
+    [
+      [-128, 127],
+      [-93, 129],
+    ],
+    [
+      [-122, 145],
+      [-87, 147],
+    ],
+    [
+      [-101, 162],
+      [-74, 157],
+    ],
+    [
+      [-63, 181],
+      [-50, 163],
+    ],
+    [
+      [-25, 200],
+      [-21, 167],
+    ],
+    [
+      [-10, 208],
+      [-8, 182],
+    ],
   ];
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i],
-      b = points[i + 1];
-    beam(out, 'deck', a, b, 4.8, 0.27, deck);
-    if (level < 2) continue;
-    const guard = (p, s) => [p[0] - 1.68, p[1] + s, p[2] + 1.68];
-    beam(out, 'timber', guard(a, 0.97), guard(b, 0.97), 0.114, 0.106, glulam[1]);
-    beam(out, 'timber', guard(a, 0.11), guard(a, 1.0), 0.138, 0.147, glulam[0]);
+  const top = ([x, z]) => [x, 0.82, z],
+    foot = ([x, z]) => [x, -4, z];
+  const panel = (key, q, color) => quad(out, key, q, normalFor(...q.slice(0, 3)), color);
+  for (let i = 1; i < section.length; i++) {
+    const [a, b] = section[i - 1],
+      [c, d] = section[i];
+    panel('grass', [top(a), top(c), top(d), top(b)], grass);
+    panel('foundation', [top(a), foot(a), foot(c), top(c)], base);
+    panel('foundation', [top(b), top(d), foot(d), foot(b)], base);
   }
-  const n = [12, 18, 28, 44][level];
-  const wet = radialRing(0.027, 37.6, 30.4, n, [-55, 93]);
-  out.addConvexPolygon('water', 'palette:#ffffff', wet, [0, 1, 0], ([x, , z]) => [x, z], water);
+  const [a, b] = section.at(-1);
+  panel('foundation', [top(a), foot(a), foot(b), top(b)], base);
+  const path = [
+    [-21, 1.87, 37],
+    [-44, 1.54, 57],
+    [-75, 1.39, 80],
+    [-100, 1.44, 90],
+    [-95, 1.32, 111],
+    [-65, 1.03, 122],
+  ];
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1],
+      b = path[i];
+    beam(out, 'deck', a, b, 4.8, 0.43, deck);
+    if (level > 1) {
+      const rail = ([x, y, z]) => [x, y + 1.15, z + 1.8];
+      beam(out, 'timber', rail(a), rail(b), 0.14, 0.15, glulam[1]);
+      beam(out, 'timber', [a[0], a[1], a[2] + 1.8], rail(a), 0.14, 0.15, glulam[0]);
+    }
+  }
 }
-
 function build(out, level) {
   boardwalk(out, level);
   for (const dome of domes) {

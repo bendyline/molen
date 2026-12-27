@@ -1,5 +1,6 @@
 /** Reviewed Princess Tower browser derivatives; original recipe is preserved. */
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { face, mappedCap, mappedSolid, tri } from './signature-tower-expansion-models.mjs';
 import { tube } from './structure-mesh.mjs';
@@ -842,6 +843,15 @@ function build(out, name) {
         k,
         (slot, r, p, n, uv, c) => {
           if (name === 'skyline') out[k]('silhouette', 'palette:#ffffff', p, n, uv, c);
+          else if (name === 'district' && slot === 'glass')
+            out[k](
+              slot,
+              r,
+              p,
+              n,
+              uv,
+              c.map((v, i) => v + [0.156, 0.115, 0.106][i]),
+            );
           else out[k](slot, r, p, n, uv, means[slot] ? c.map((v, i) => v / means[slot][i]) : c);
         },
       ]),
@@ -861,12 +871,16 @@ export const buildPrincessDistrict = outward((out) => build(out, 'district'), {
   open: ['clear_glass'],
   maxTriangles: 4000,
 });
-export const buildPrincessStreet = outward((out) => build(out, 'street'), {
-  open: ['clear_glass'],
-  maxTriangles: 16000,
-});
-export const buildPrincessCloseup = outward((out) => build(out, 'closeup'), {
-  open: ['clear_glass'],
-  maxTriangles: 64000,
-  dropUnseen: true,
-});
+export const buildPrincessStreet = layered(
+  outward((out) => build(out, 'street'), {
+    open: ['clear_glass'],
+    maxTriangles: 16000,
+  }),
+);
+export const buildPrincessCloseup = layered(
+  outward((out) => build(out, 'closeup'), {
+    open: ['clear_glass'],
+    maxTriangles: 64000,
+    dropUnseen: true,
+  }),
+);

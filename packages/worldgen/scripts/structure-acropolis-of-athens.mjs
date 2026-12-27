@@ -144,7 +144,7 @@ const hill = {
     ],
   ],
 };
-/** The level foundations reach at a point: 2 m into the hill. */
+/** Reach 2 m into the hill, or under the local slope grades where they cut into it. */
 function footAt(x, z) {
   const u = (x - hill.x) / hill.step,
     v = (z - hill.z) / hill.step,
@@ -152,7 +152,15 @@ function footAt(x, z) {
     j = Math.max(0, Math.min(hill.heights.length - 2, Math.floor(v))),
     row = (h) => h[i] + (h[i + 1] - h[i]) * (u - i),
     near = row(hill.heights[j]);
-  return near + (row(hill.heights[j + 1]) - near) * (v - j) - 2;
+  const foot = near + (row(hill.heights[j + 1]) - near) * (v - j) - 2;
+  // Lower terraces in site-grades.json, relative to the approximate 119 m Beulé datum.
+  // Allow for the bank beside the orchestra and the west end of the Stoa.
+  if (x < -154 && z > 5) return Math.min(foot, -22.5);
+  if (x > 8 && z > 84) return Math.min(foot, -20);
+  if (x >= -154 && x < 8 && z > 54) return Math.min(foot, -20);
+  // The coarse hill grid runs high under the western edge of the Parthenon.
+  if (x > -38 && x < -24 && Math.abs(z) < 18) return foot - 2;
+  return foot;
 }
 /** Masonry from a level down into the hill round an outline; `floor` also lays a floor on it. */
 function footing(o, s, p, top, floor = false) {
@@ -915,7 +923,11 @@ function theatre(o, d, kind) {
       B(o, 'stone', [start, floor + 7.4, z], [end, floor + 7.4, z], 2.1, 1.6);
       B(o, 'stone', [start, floor + 15, z], [end, floor + 15, z], 2.1, 1.5);
     }
-    for (const x of xx) B(o, 'stone', [x, floor + 5, z], [x, floor + 5, 38], 2.3, 10);
+    footing(o, 'stone', rect(-198, z, 80, 2.1), floor);
+    for (const x of xx) {
+      B(o, 'stone', [x, floor + 5, z], [x, floor + 5, 38], 2.3, 10);
+      footing(o, 'stone', rect(x, (38 + z) / 2, 2.3, z - 38), floor);
+    }
   } else {
     const z = 156;
     B(o, 'stone', [35, floor + 0.8, z], [104, floor + 0.8, z], 5, 1.6);
@@ -998,6 +1010,8 @@ function stoa(o, d) {
   }
   B(o, 'stone', [a[0], y + 6.5, a[1]], [b[0], y + 6.5, b[1]], 1.5, 1.1);
   B(o, 'stone', [a[0], y + 0.3, a[1]], [b[0], y + 0.3, b[1]], 1.8, 0.6);
+  const edge = ([x, z], side) => [x - side * Math.sin(yaw), z + side * Math.cos(yaw)];
+  footing(o, 'stone', [edge(a, -0.9), edge(b, -0.9), edge(b, 0.9), edge(a, 0.9)], y);
 }
 function build(o, _f, d = 3) {
   if (d === 0) return skyline(o);
@@ -1152,10 +1166,10 @@ function skyline(o, seats = true) {
   ]) {
     B(o, 'stone', [x - w / 2, -14, 65], [x + w / 2, -14, 65], 2, 2);
     B(o, 'stone', [x - w / 2, -6, 65], [x + w / 2, -6, 65], 2, 2);
-    for (const s of [-1, 1]) shaft(o, x + (s * w) / 2, 65, 0.75, -21, h, 0);
+    for (const s of [-1, 1]) shaft(o, x + (s * w) / 2, 65, 0.75, -22.5, h + 1.5, 0);
   }
   B(o, 'stone', [-152, -8.5, 61], [-2, -8.5, 115], 1.5, 2);
-  for (let i = 0; i < 5; i++) shaft(o, -145 + i * 34, 64 + i * 12, 0.6, -15, 6, 0);
+  for (let i = 0; i < 5; i++) shaft(o, -145 + i * 34, 64 + i * 12, 0.6, -20, 11, 0);
   prism(o, 'stone', plan.agrippa.outline, 2.5, 16, C.stone, false);
   prism(o, 'stone', plan.gate.outline, 0, 6, C.stone, false);
   cap(o, 'marble', [plan.roma.outline], 28.6);

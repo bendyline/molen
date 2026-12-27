@@ -14,19 +14,19 @@ export const surfaces = {
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.7, metallic: 0.2 },
   panes: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.23, metallic: 0.24 },
 };
-const stone = rgb('aba79a');
+const stone = rgb('b5a38a');
 const gray = rgb('b7bdb6');
 const silver = rgb('a8b0a9');
-const bronze = rgb('8f7f61');
+const bronze = rgb('95754c');
 const glazing = ['6a8490', '64808b', '6a8a92', '617785'].map(rgb);
 const roof = rgb('acb5ad');
 const trim = rgb('a3aeaa');
 function drum(out, detail) {
   const n = detail === 'master' ? 68 : detail === 'district' ? 34 : 14;
   const coords = ([y, r], i) => [
-    r * Math.cos((i * 2 * Math.PI) / n),
+    -36 + 0.625 * r * Math.cos((i * 2 * Math.PI) / n),
     y,
-    r * Math.sin((i * 2 * Math.PI) / n),
+    40 + 0.625 * r * Math.sin((i * 2 * Math.PI) / n),
   ];
   const sections = [
     [0.55, 36.5],
@@ -54,11 +54,11 @@ function drum(out, detail) {
   lathe(
     out,
     'roof',
-    [0, 0],
+    [-36, 40],
     [
-      [23.9, 39.15, 39.15],
-      [24.27, 39.16, 39.16],
-      [24.8, 31.7, 31.7],
+      [23.9, 39.15 * 0.625, 39.15 * 0.625],
+      [24.27, 39.16 * 0.625, 39.16 * 0.625],
+      [24.8, 31.7 * 0.625, 31.7 * 0.625],
     ],
     n,
     roof,
@@ -67,10 +67,10 @@ function drum(out, detail) {
     lathe(
       out,
       'metal',
-      [0, 0],
+      [-36, 40],
       [
-        [20.32, 41.55, 41.55],
-        [20.72, 41.68, 41.68],
+        [20.32, 41.55 * 0.625, 41.55 * 0.625],
+        [20.72, 41.68 * 0.625, 41.68 * 0.625],
       ],
       n,
       bronze,
@@ -78,32 +78,96 @@ function drum(out, detail) {
     );
     for (let i = 0; i < (detail === 'master' ? n : 24); i += 2) {
       const a = (i * 2 * Math.PI) / (detail === 'master' ? n : 24);
-      const p = (r, y, t) => [r * Math.cos(t), y, r * Math.sin(t)];
+      const p = (r, y, t) => [-36 + 0.625 * r * Math.cos(t), y, 40 + 0.625 * r * Math.sin(t)];
       const [a0, a1] = [a - 0.03, a + 0.03];
       tri(out, 'metal', p(41.71, 21.28, a0), p(41.7, 22.08, a), p(41.71, 21.28, a1), bronze);
     }
   }
 }
 function build(out, detail) {
-  abox(out, 'footing', [-51, 0, -39], [51, 0.55, 42], stone);
-  abox(out, 'rim', [-53, 0.55, -18], [-28, 11.9, 15], gray);
-  abox(out, 'rim', [28, 0.55, -22], [56, 12.4, 12], gray);
-  abox(out, 'panes', [-52, 1.08, 14.8], [-28.0, 9.9, 15.13], glazing[0]);
-  abox(out, 'panes', [32, 1.21, 11.73], [55.5, 10.4, 12.09], glazing[1]);
-  for (let j = 0; j < 7; j++) {
-    const y = j * 0.26;
-    abox(
-      out,
-      'footing',
-      [-18 + j * 0.39, y, 40 - j * 1.2],
-      [18 - j * 0.39, y + 0.27, 54 - j * 1.2],
-      stone,
-    );
+  // Approximate the four lower galleries with the two courts visible
+  // through the mapped ring. The circular entry is at the southwest end.
+  const gallery = (plan, h) => {
+    const roofPoints = plan.map(([x, z]) => [x, h, z]);
+    const center = roofPoints.reduce((a, p) => a.map((v, i) => v + p[i] / plan.length), [0, 0, 0]);
+    const low = ([x, , z], y) => [x, y, z];
+    for (let i = 0; i < plan.length; i++) {
+      const a = roofPoints[i],
+        b = roofPoints[(i + 1) % plan.length];
+      const band = (x, z, s, c) => quad4(out, s, low(a, x), low(b, x), low(b, z), low(a, z), c);
+      band(-6, 4.1, 'footing', stone);
+      band(4.1, h - 3, 'rim', gray);
+      band(h - 3, h - 1.3, 'panes', glazing[i % 4]);
+      band(h - 1.3, h, 'rim', gray);
+      tri(out, 'roof', a, b, center, roof);
+    }
+  };
+  gallery(
+    [
+      [-70, 27],
+      [-53, 25],
+      [-53, -33],
+      [-69, -60],
+    ],
+    14,
+  );
+  gallery(
+    [
+      [-70, -29],
+      [-15, 0],
+      [20, -18],
+      [-12, -48],
+      [-69, -69],
+    ],
+    17,
+  );
+  gallery(
+    [
+      [-13, 4],
+      [25, 46],
+      [70, 47],
+      [26, -22],
+      [-2, -33],
+    ],
+    16,
+  );
+  gallery(
+    [
+      [-23, 68],
+      [69, 49],
+      [56, 35],
+      [-32, 55],
+    ],
+    13,
+  );
+  gallery(
+    [
+      [-46, 17],
+      [-11, 40],
+      [1, 6],
+      [-15, -5],
+      [-32, 15],
+    ],
+    15,
+  );
+  lathe(
+    out,
+    'footing',
+    [-36, 40],
+    [
+      [-6, 24, 24],
+      [2.5, 24, 24],
+    ],
+    detail === 'master' ? 64 : 28,
+    stone,
+  );
+  for (let j = 0; j < 15; j++) {
+    const z = 75 - j * 0.88;
+    abox(out, 'footing', [-48, -6, z - 1], [-24, -1.45 + (j + 1) * 0.25, z], stone);
   }
-  abox(out, 'roof', [-19, 9.47, 29], [19, 10.05, 43.5], roof);
-  for (const x of [-15.6, -5.2, 5.2, 15.6]) {
-    abox(out, 'metal', [x - 0.36, 1.67, 41.95], [x + 0.36, 9.74, 42.68], trim);
-  }
+  abox(out, 'roof', [-49, 9.1, 58], [-23, 9.73, 67.5], roof);
+  for (const x of [-47, -39.7, -32.3, -25])
+    abox(out, 'metal', [x - 0.25, 0.8, 65.5], [x + 0.25, 9.2, 66], trim);
   drum(out, detail);
 }
 export const buildMaster = (out) => build(out, 'master');

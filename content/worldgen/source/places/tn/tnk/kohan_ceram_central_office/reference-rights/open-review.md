@@ -25,3 +25,11 @@ A web search summary of further articles, read 2026-12-24, gives a six-storey bl
 - Recesses: one bay a floor on each front, stepping along it. Their real places are not known.
 - Colors: terracotta after the published material, no measured value.
 - The north and east sides, the entrance, the gate and the cooling units are generic.
+
+## Daylight check, 2026-12-26
+
+The 10 m pixel size leaves too little detail for a specific colour measurement. A subdued orange-brown brick is estimated from the documented material, with dark glass and muted green planting. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2A_39SWV_20261224_1_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/39/S/WV/2026/12/S2A_39SWV_20261224_1_L2A/TCI.tif)
+- [S2C_39SWV_20261222_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/39/S/WV/2026/12/S2C_39SWV_20261222_0_L2A/TCI.tif)
+- [S2C_39SWV_20261212_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/39/S/WV/2026/12/S2C_39SWV_20261212_0_L2A/TCI.tif)

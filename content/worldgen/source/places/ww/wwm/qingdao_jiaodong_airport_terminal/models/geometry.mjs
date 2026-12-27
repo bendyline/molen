@@ -50,12 +50,13 @@ const blue = [
   [0.31, 0.45, 0.49],
   [0.32, 0.47, 0.5],
 ];
+// Approximate radial bearings and lengths taken from T1's OSM outline (way 472034975).
 const piers = [
-  { angle: -1.98, length: 415, width: 99 },
-  { angle: -0.92, length: 442, width: 77 },
-  { angle: 0, length: 477, width: 74 },
-  { angle: 0.92, length: 442, width: 77 },
-  { angle: 1.98, length: 415, width: 99 },
+  { angle: -2.074, length: 636, width: 56 },
+  { angle: -1.052, length: 630, width: 65 },
+  { angle: 0, length: 619, width: 68 },
+  { angle: 1.052, length: 630, width: 65 },
+  { angle: 2.074, length: 636, width: 56 },
 ];
 function face(out, s, p, c) {
   quad(out, s, p, normalFor(...p.slice(0, 3)), c);
@@ -63,10 +64,10 @@ function face(out, s, p, c) {
 function pier(out, { angle, length, width }, tier) {
   const h = Math.sin(angle),
     k = Math.cos(angle);
-  const position = (along, x, y) => [h * along + k * x, y, -k * along + h * x - 43];
+  const position = (along, x, y) => [h * along + k * x, y, -k * along + h * x + 70];
   const edge = (t) => width * (0.53 - 0.107 * t + 0.03 * Math.sin(t * 6.28));
   const yAt = (t, u) => 26.25 - 7.1 * t + 1.4 * (1 - u * u) + 1.03 * Math.cos(t * 6.0);
-  const ns = tier === 2 ? 24 : tier === 1 ? 15 : 7,
+  const ns = tier === 2 ? 24 : tier === 1 ? 14 : 6,
     nx = tier === 2 ? 8 : tier === 1 ? 5 : 3;
   const start = 70,
     sweep = length - start;
@@ -97,8 +98,8 @@ function pier(out, { angle, length, width }, tier) {
       const p = [
         wall(i, 0),
         wall(i + 1, 0),
-        wall(i + 1, yAt((i + 1) / ns, sign) - 1.85),
-        wall(i, yAt(i / ns, sign) - 1.85),
+        wall(i + 1, yAt((i + 1) / ns, sign) - 1.5),
+        wall(i, yAt(i / ns, sign) - 1.5),
       ];
       face(out, 'glass', sign > 0 ? p : p.reverse(), blue[(i + 6 + sign) % blue.length]);
       const lip = [roof(i, j, -1.72), roof(i + 1, j, -1.72), roof(i + 1, j), roof(i, j)];
@@ -169,14 +170,14 @@ function pier(out, { angle, length, width }, tier) {
 }
 function headhouse(out, tier) {
   const roofY = (s, t) => 36.1 + 4.02 * (1 - s * s) - 4.7 * t * t + 2.18 * Math.cos(2.9 * s + t);
-  const d = 179,
+  const d = 167,
     w = 155;
-  const nx = tier === 2 ? 39 : tier === 1 ? 20 : 10,
-    nz = tier === 2 ? 24 : tier === 1 ? 11 : 6;
+  const nx = tier === 2 ? 39 : tier === 1 ? 15 : 8,
+    nz = tier === 2 ? 24 : tier === 1 ? 8 : 4;
   const p = (i, j, under = 0) => {
     const s = (i * 2) / nx - 1,
       t = (j * 2) / nz - 1;
-    return [s * w * (1 + 0.1 * t), roofY(s, t) - under, 30 + t * d + 12.7 * (1 - s * s)];
+    return [s * w * (1 + 0.1 * t), roofY(s, t) - under, 43 + t * d + 12.7 * (1 - s * s)];
   };
   for (let i = 0; i < nx; i++)
     for (let j = 0; j < nz; j++) {
@@ -188,6 +189,16 @@ function headhouse(out, tier) {
         useGlass ? [0.45, 0.53, 0.55] : silver[i % silver.length],
       );
     }
+  // Close the eave and carry the upper spandrel from the solid core into
+  // the underside of the silver canopy, including the glazed plaza face.
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < nz; j++)
+      face(
+        out,
+        'roof',
+        [p(i, j, 2.2), p(i + 1, j, 2.2), p(i + 1, j + 1, 2.2), p(i, j + 1, 2.2)],
+        silver[2],
+      );
   for (let i = 0; i < nx; i++)
     for (const j of [0, nz]) {
       const q = [p(i, j, 2.24), p(i + 1, j, 2.24), p(i + 1, j), p(i, j)];
@@ -201,10 +212,25 @@ function headhouse(out, tier) {
   loft(
     out,
     'wall',
-    [chamferedRectangle(0, 0.95, 18, 296, 329, 16), chamferedRectangle(0, 27.3, 18, 296, 329, 16)],
+    [chamferedRectangle(0, 0, 27, 296, 301, 16), chamferedRectangle(0, 27.3, 33, 296, 312, 16)],
     concrete,
   );
-  const glassY = (t) => roofY(t, 0.94) - 3.16,
+
+  const inset = (i, j, base) => {
+    const [x, y, z] = p(i, j);
+    return [x * 0.9, base ? 24 : y - 1.98, 43 + (z - 43) * 0.91];
+  };
+  for (let j of [0, nz])
+    for (let i = 0; i < nx; i++) {
+      const q = [inset(i, j, true), inset(i + 1, j, true), inset(i + 1, j), inset(i, j)];
+      face(out, 'wall', j === 0 ? q.reverse() : q, concrete);
+    }
+  for (let i of [0, nx])
+    for (let j = 0; j < nz; j++) {
+      const q = [inset(i, j, true), inset(i, j + 1, true), inset(i, j + 1), inset(i, j)];
+      face(out, 'wall', i === nx ? q.reverse() : q, concrete);
+    }
+  const glassY = (t) => roofY(t, 0.94) - 1.88,
     front = (t) => 202.5 + 12.5 * (1 - t * t);
   const bays = tier === 2 ? 54 : tier === 1 ? 28 : 14;
   for (let i = 0; i < bays; i++) {
@@ -214,10 +240,10 @@ function headhouse(out, tier) {
     face(
       out,
       'glass',
-      [r(a, 2.4), r(b, 2.4), r(b, glassY(b)), r(a, glassY(a))],
+      [r(a, 1.95), r(b, 1.95), r(b, glassY(b)), r(a, glassY(a))],
       blue[(i * 3) % blue.length],
     );
-    if (tier !== 0) beam(out, 'trim', r(a, 2.1), r(a, glassY(a)), 0.65, 0.51, trim);
+    if (tier !== 0) beam(out, 'trim', r(a, 1.95), r(a, glassY(a)), 0.65, 0.51, trim);
     if (tier === 2) {
       const z = front(a);
       box(

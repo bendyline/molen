@@ -12,7 +12,7 @@
   },
   "visualBrief": "A double-deck red steel truss over the Yangtze, with pale twin shuttle-shaped pylons and a single plane of red cable stays. Road traffic runs above the rail deck.",
   "sourceFacts": {
-    "heightMeters": 139.4,
+    "heightMeters": 169,
     "publishedMainTrussLengthMeters": 858,
     "publishedProjectLengthMeters": 954,
     "publishedMainSpanMeters": 445,
@@ -26,19 +26,19 @@
   },
   "actualBounds": {
     "min": [
-      -429.3194885253906,
+      -477.3194885253906,
       0,
       -15.9399995803833
     ],
     "max": [
-      429.3194885253906,
-      139.39999389648438,
+      381.3194885253906,
+      169.03240966796875,
       15.9399995803833
     ]
   },
   "size": [
     858.6389770507812,
-    139.39999389648438,
+    169.03240966796875,
     31.8799991607666
   ],
   "nativeAxes": {
@@ -69,14 +69,15 @@
     "https://www.tylin.com/work/projects/twin-river-bridges",
     "https://content.scirp.org/pdf/wjet_2022082616454987.pdf#page=7",
     "https://english.liangjiang.gov.cn/2019-10/09/c_800561.htm",
-    "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_Chongqing.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_20180430_114521.jpg",
     "https://www.openstreetmap.org/way/1255686315",
-    "https://whc.unesco.org/en/list/912/maps/",
-    "https://whc.unesco.org/en/list/1248/maps/"
+    "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_Chongqing.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chongqing_Dongshuimen_Changjiang_Daqiao_2014.04.21_14-07-07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Twin_River_Bridges_in_Chongqing_%28Dongshuimen_segment%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_20251028_%281%29.jpg",
+    "https://qualla.com/_data/tiles/archive-set.json"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       106.587537075,
       29.56057245
@@ -84,7 +85,7 @@
     "heading": -0.2956616375196654,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1255686315",
-    "note": "The midpoints of the two terminal edges of OSM way 1255686315 are [106.58379305, 29.5615644] at Yuzhong and [106.5912811, 29.5595805] at Nan’an. The anchor is their midpoint, and local +X follows the signed line at 106.94 degrees compass."
+    "note": "The signed axis runs from Yuzhong to Nan’an on OSM way 1255686315. End the 858 m steel truss at the paired Nan’an approach nodes 381 m east along this axis and carry the extra 100 m into the straight Yuzhong viaduct. Replace only the upper twin carriageways and the lower Line 6 crossing. Keep bank streets and both rail tunnels mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -259,23 +260,21 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The 858 m engineering truss length includes portions beyond the roughly 758 m mapped man-made bridge boundary. Bearing follows the mapped terminal edges. Detailed road connections and tunnels are outside the model.",
-    "The visible concrete elevation span is an estimate relative to a neutral model base. The engineering report measures structural heights including the foundation. The waterline and absolute road height need Earth review.",
-    "The original material, shape and cable pattern are represented. Detailed rail infrastructure, accessories and dynamic traffic are outside the recipe."
+    "Use a base at 150 m, just below the low open river samples around 152 m. Interpolate deck height between 232 m near the Yuzhong approach and 251 m beside the Nan’an approach. This approximate profile connects the 236 m tunnel mouth and 254 m crest. The two river pier shapes and exposed heights are estimated from the daylight photographs. Tunnel interiors and seasonal water levels are outside the model."
   ],
   "qaCameras": [
     {
       "name": "yangtze-upstream",
       "position": [
-        145,
-        195,
+        97,
+        221,
         706
       ],
       "lookAt": [
-        0,
-        58,
+        -48,
+        84,
         0
       ],
       "fov": 51
@@ -283,13 +282,13 @@
     {
       "name": "nanan-aerial",
       "position": [
-        511,
-        334,
+        463,
+        360,
         -602
       ],
       "lookAt": [
-        0,
-        61,
+        -48,
+        87,
         0
       ],
       "fov": 56
@@ -297,13 +296,13 @@
     {
       "name": "shuttle-pylon-and-stays",
       "position": [
-        252,
-        114,
+        204,
+        140,
         169
       ],
       "lookAt": [
-        196,
-        99,
+        148,
+        125,
         0
       ],
       "fov": 57
@@ -311,13 +310,13 @@
     {
       "name": "road-and-rail-truss",
       "position": [
-        137,
-        58,
+        89,
+        84,
         74
       ],
       "lookAt": [
-        205,
-        62,
+        157,
+        88,
         0
       ],
       "fov": 60
@@ -331,6 +330,6 @@
     "vertices": 24976,
     "materials": 4,
     "bytes": 1052560,
-    "sha256": "sha256:444c654e0c58ced829156b967f0ebbf8a7ef27b9613fe1f90ab3c66ba51607be"
+    "sha256": "sha256:ebe0b07bf7f6af581cc414cfdf40700f9c226a9629fd21b4e32b1cfab0878285"
   }
 }

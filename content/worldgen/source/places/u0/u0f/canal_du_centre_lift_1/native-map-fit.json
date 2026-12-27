@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-native-map-fit@1",
   "candidateId": "canal_du_centre_lift_1",
-  "status": "pending-geographic-fit",
+  "status": "stock-baseline",
   "anchor": [
     4.175837,
     50.4874864
@@ -45,11 +45,11 @@
     "scope": [
       [
         -27.3,
-        -45.0
+        -45
       ],
       [
         29.18,
-        -45.0
+        -45
       ],
       [
         29.18,
@@ -281,5 +281,24 @@
     ],
     "reason": "The lift is a point attraction. Nearby building polygons include small control cabins, the separate machine house and adjacent sideworks. Road and water features remain independent."
   },
-  "conclusion": "Stock terrain does not resolve the two-level junction. The draft uses downstream water level as model zero and a stock lower-reach sample for diagnostic overlays only."
+  "conclusion": "The stock comparison predates the corrected preview. See placement-report.json for the graded fit.",
+  "preview": {
+    "head": 120.847,
+    "tail": 105.45,
+    "offset": -0.303,
+    "inlet": -50.25,
+    "estimate": "The attached east hall, accumulator and gantry cabins occupy the corresponding OpenStreetMap footprints. The upper intake extends to z −50.25 m to reach the mapped water. A simplified 2.35 m tall shed on a short metal platform represents way 1202087355. Its fittings, height and finish are estimates. The cross street, the towpaths and the detached machine works to the east are independent.",
+    "reason": "The stock terrain resolves only part of the 15.397 m step. Estimated grade profiles keep the upper inlet and lower apron distinct. The two operating levels use a common preview offset of −0.303 m to meet the upper basin.",
+    "replacesBuildingIds": [
+      35185574175726,
+      35185574176045,
+      35185574176135,
+      35185574176187,
+      35185722714963,
+      35185722714964
+    ],
+    "surfacePassageIds": [
+      35184405150186
+    ]
+  }
 }

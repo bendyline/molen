@@ -1,7 +1,7 @@
 # Children’s Civilization and Creativity Center
 
-A pale, flared museum drum below a segmented blue dome. A broad western stair rises around a glazed central channel beside the recessed lower entrance and a timber pergola.
+A white gallery drum with a large blue cap over the mapped west stair and a dark entrance lobby.
 
-The architect describes four linked galleries and a Nilotic garden. The drum is centred on the mapped museum outline and sized to the largest circle inside it, and the west stair follows the two mapped step flights. Round the drum, a generic rule replaces the wings and forecourt: the mapped outline is one podium whose flat terrace is the stair landing, the lower foyer glazing runs along the mapped west frontage holding the entrance node, the other long walls carry two glazing bands, and a timber pergola stands over the mapped terrace footway north of the stair. Photographs set only the glazing heights and the pergola’s look. The podium walls reach 6.8 m down, below the lowest ground along them. The dome rise and glazing rhythms are modeled estimates.
+The architect describes four linked galleries and a projection dome upstairs. World Science Museums lists a 21 m planetarium. Allow 3.5 m of radial access and structure outside its 10.5 m radius, making a 14 m outer radius. The cap rises by a little over half that radius. Two roughly 5 m gallery levels and a parapet set the spring at 11 m. The blue dome and white walls are described in published text. The mapped terrace, entrance and twin stairs determine the plan. The wings use a single podium with a plain lower foyer and one window band per long side. The landing, joints and rail positions are estimates.
 
 See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).

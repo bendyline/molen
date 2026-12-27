@@ -1,8 +1,27 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:6944cf530cddad25ff26765c9fb8cffd103d71479e9cd186e29e328559bd02fd",
+    "levels": [
+      50.623294138908385,
+      49.56925504577648,
+      48.63415287708508,
+      50.94953820458445,
+      49.67960360051725
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tiananmen_gate",
-  "inputHash": "sha256:12f9e7b5790517222adb9d96c116c17c50a3a2f8ff00995624c32b636f786c13",
-  "placementHash": "sha256:ecbc069c5138146aa3103131b7bb2aa2827f14cd01ce93cfc62228c9bba0222b",
+  "inputHash": "sha256:fa58204676bce9a3632709afd1eea682b914795072b6f0c206136647254e554c",
+  "sourceHash": "sha256:e492006da597b3c85b90494c3fb39d4d566e84d02a8a67a55fc3d5597cdaf109",
+  "runtimeHash": "sha256:9faec8eb67c864305b6094bf9cf7b581ad86f4596abb963b539ba3230fbcce30",
+  "placementHash": "sha256:e73c533e695eb982df61880c3e8be435f88fcc5594d7339b7612ed37359058a3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tiananmen.gate",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tiananmen.gate",
     "title": "Tiananmen",
@@ -148,7 +167,7 @@
     },
     "bounds": [
       116.3895386,
-      39.9068926,
+      39.90657534,
       116.392927,
       39.9075487
     ],
@@ -161,5 +180,256 @@
     "source": "https://www.openstreetmap.org/relation/8847697",
     "note": "The axis of the hall stands at the anchor; the heading runs along the mapped platform. The forecourt between the stands lies inside the first outline so that nothing grows in it. The site and the south bank of the moat are graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6d7d5d4bc75bec6152dd199b2d57af523d94e40a0a839711fdb50f9230b524cb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f4549337f73f4a6b98121976d0bf363525e9f2c7d2d4f329360e5b6254553465",
+          "camera": {
+            "eye": [
+              0,
+              3548.4,
+              0
+            ],
+            "look": [
+              0,
+              70.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:23533fd7a372e11b36321fb026278d1084293980a4b0fad89c700128a47a29ae",
+          "camera": {
+            "eye": [
+              246.5058759449882,
+              308.71419999999995,
+              547.8214813367892
+            ],
+            "look": [
+              0,
+              70.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d0405225c2bd86a730c83861ddc8d72a3432458e22d23250e64db1a32c423510",
+          "camera": {
+            "eye": [
+              -246.5058759449882,
+              308.71419999999995,
+              -547.8214813367892
+            ],
+            "look": [
+              0,
+              70.12,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:bb3bd3ff0089c4c693a0766f5f852c0ad8cd83c185cc768ad37e09b1f849feca",
+          "camera": {
+            "eye": [
+              3.402314729395515,
+              62.4,
+              134.95712005849168
+            ],
+            "look": [
+              0,
+              62.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:c2fcdf9fa69d34657eac9c61fa49e5498ca41c1b158dc52f74d5220064e6e47b",
+          "camera": {
+            "eye": [
+              97.74208167252013,
+              90.4,
+              107.57083931215935
+            ],
+            "look": [
+              8.249482279717693,
+              60.4,
+              9.795205057405576
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:40c587da9d2f41dcbd2b651554fe454718aaacecc828fda78e94bfa1846a981b",
+          "camera": {
+            "eye": [
+              59.29209873571173,
+              82.4,
+              50.52174806471576
+            ],
+            "look": [
+              5.998094224821853,
+              68.4,
+              -0.151213987973134
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:040df8a3363dc714a2fd1274c140432c24f6c95e112d5f298b3b41c16afbb34f",
+          "camera": {
+            "eye": [
+              -62.37516372445981,
+              76.4,
+              -93.45768534661467
+            ],
+            "look": [
+              0,
+              62.4,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:6e090f573df7280859439dac6bffa4ca43211f5332f0bb3a1ae66c3d7d6581aa",
+    "features": [
+      "relation/8847697 v11"
+    ],
+    "base": 48.4,
+    "baseR": 48.4,
+    "structure": 48.4,
+    "contacts": [
+      {
+        "maxGap": -0.20002877712249756,
+        "half": -1,
+        "probes": 247,
+        "below": 247,
+        "maxEmbed": 6.799409864892368,
+        "minY": 43.400001525878906
+      },
+      {
+        "maxGap": 0.22270197927173285,
+        "half": 1,
+        "probes": 245,
+        "below": 243,
+        "maxEmbed": 5.762788870486702,
+        "minY": 43.400001525878906
+      }
+    ],
+    "planetGaps": [
+      -6.799409864892368,
+      -1.2000287771224976,
+      0.22270197927173285
+    ],
+    "regionalGaps": [
+      -7.613942130702526,
+      -1.2000287771224976,
+      0.04997122287750244
+    ],
+    "grades": [
+      {
+        "name": "Tiananmen moat south bank",
+        "hash": "sha256:84438ca34eaddb3b55cd4e467e6342a02f70a33ce6f9275d95722111f9014a2d"
+      },
+      {
+        "name": "Tiananmen gate and stands",
+        "hash": "sha256:d772e5e8b3b0951bcbcccecbe3b3e9cecaa025a6370de3ffcf989c8f41e88533"
+      },
+      {
+        "name": "Great Hall of the People, Beijing",
+        "hash": "sha256:f086d0037e607d1baaf534b2ae6431945e334084014e2b2b83a4a6222d94ccee"
+      },
+      {
+        "name": "Tiananmen Square, Beijing",
+        "hash": "sha256:b72d564ce6400461c24687a0eae5f8d5628a430537240cb4dce04859dfb67c42"
+      },
+      {
+        "name": "Chang’an Avenue at Tiananmen, Beijing",
+        "hash": "sha256:89d56d5c7ae02e4bd905803b077f1a9486714a55c3127b82264939b7c2e8b328"
+      },
+      {
+        "name": "National Museum of China, Beijing",
+        "hash": "sha256:242dad1d5acd23d4ac288459bcfca7923feaa09bfd80b2e230690e9713b7e57b"
+      },
+      {
+        "name": "Chairman Mao Memorial Hall, south court",
+        "hash": "sha256:676b41afc215474e20852f9d8cb85e35f57a251422d826304190aa88d01f32b8"
+      },
+      {
+        "name": "imperial-ancestral-temple-ground",
+        "hash": "sha256:e652bf674a9f8aa215f2a466df00266b0b5c2175de1247df9e7570911bdb48a6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26977-12415",
+      "hash": "sha256:306c347bd31c2e5cfb636f3e49671d8dcafb2abf000b399dee13e86a1911d3fa"
+    },
+    {
+      "path": "hd-15-26977-12416",
+      "hash": "sha256:fda3d2bfa5bb1d57d5a5ab562181122dc01843af3de474508edc2b159069868c"
+    },
+    {
+      "path": "hd-15-26978-12415",
+      "hash": "sha256:f3cc8a2b53e6fb99a90216dbf13621751feaf8df36aa07f4c8ae4481c7f0fd85"
+    },
+    {
+      "path": "hd-15-26978-12416",
+      "hash": "sha256:4f711a521c7dae82bde46cedd56702701ff1e791484652add69e67897822438d"
+    },
+    {
+      "path": "world-13-6744-3103",
+      "hash": "sha256:127bfb8878988040f3e389863a8c3ee1f0994e7c532f76c72c7655efaf9b9bf1"
+    },
+    {
+      "path": "world-13-6744-3104",
+      "hash": "sha256:f1821139dc8c413c98e23c508e251f6a4a33d06fe595d845078ccefadcd76734"
+    },
+    {
+      "path": "terrarium-14-13488-6207",
+      "hash": "sha256:8b457ad58fad8976f3a7a5ffcea161ddfc47eafd37ab6c0e1b84996cf5eecad1"
+    },
+    {
+      "path": "terrarium-14-13489-6207",
+      "hash": "sha256:085c7f457a9eb37bdfc72e24c3f603a13c391a9fb30b05e98b4ee4eabe709695"
+    },
+    {
+      "path": "terrarium-14-13488-6208",
+      "hash": "sha256:72799eb8601b70767b09a37c0f4d54f0b54a9639a124a2c25cdf6592be2cff04"
+    },
+    {
+      "path": "terrarium-14-13489-6208",
+      "hash": "sha256:f8d469ff6f4c4fc8628971877f9a1ba788c15d4c1fcf8149f97b362fd34c08b2"
+    }
+  ],
+  "notes": "The mapped hall sets the platform axis. The stands clear the forecourt and five decks run across the moat toward the square. The marble walls extend 5 m below the datum. Of 492 low samples, 490 reach both grids. The two positive readings up to 0.223 m at local X 26.56 are the dark arch faces offset 6 cm from the outer bridge wall, above the channel bed."
 }

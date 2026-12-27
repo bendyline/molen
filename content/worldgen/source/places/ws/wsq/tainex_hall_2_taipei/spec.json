@@ -10,7 +10,7 @@
     "longitude": 121.61545,
     "latitude": 25.05618
   },
-  "visualBrief": "Stacked exhibition halls with translucent jade louvers, a tall east entrance foyer, a folded silver roof and planted roof terraces.",
+  "visualBrief": "Blue green glass is broken up by pale horizontal sunshades and white frames. Deep shade under the folded silver canopy outlines alternating open triangles.",
   "sourceFacts": {
     "heightMeters": 46.05,
     "publishedLongHallMeters": 153,
@@ -23,19 +23,19 @@
   "actualBounds": {
     "min": [
       -62.20000076293945,
-      0,
-      -72.66500091552734
+      -0.6549999713897705,
+      -96.5
     ],
     "max": [
       62.20000076293945,
-      46.04999923706055,
+      46.06063461303711,
       98
     ]
   },
   "size": [
     124.4000015258789,
-    46.04999923706055,
-    170.66500091552734
+    46.71563458442688,
+    194.5
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -62,15 +62,32 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/558011740",
+    "https://www.openstreetmap.org/way/1320372820",
+    "https://www.openstreetmap.org/way/1320372821",
+    "https://www.openstreetmap.org/way/1320372822",
+    "https://www.openstreetmap.org/way/1320372823",
+    "https://www.openstreetmap.org/way/1320372824",
+    "https://www.openstreetmap.org/way/1320372825",
+    "https://www.openstreetmap.org/way/1320372826",
+    "https://www.openstreetmap.org/way/1320372827",
+    "https://www.openstreetmap.org/way/1320372828",
+    "https://www.openstreetmap.org/way/1320372829",
+    "https://www.openstreetmap.org/way/1320372830",
+    "https://www.openstreetmap.org/way/1320372831",
+    "https://commons.wikimedia.org/wiki/File:TaiNEX_2_view_from_TaiNEX_1_20190601.jpg",
+    "https://commons.wikimedia.org/wiki/File:TaiNEX2_20190810.jpg",
+    "https://commons.wikimedia.org/wiki/File:Side_view_of_the_entrance_to_TaiNEX2_20191225.jpg",
+    "https://commons.wikimedia.org/wiki/File:TaiNEX2_front_view_20210129a.jpg",
+    "https://commons.wikimedia.org/wiki/File:TaiNEX2_front_view_20210129b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nangang_Road_side,_TaiNEX2_20230513.jpg",
     "https://www.gmp.de/en/projects/7623/taipei-nangang-exhibition-center-tainex-2",
     "https://www.gmp.de/en/news/41/press/9273/nangang-exhibition-hall-gmp-completes-expansion-of-exhibition-center-in-taipei",
     "https://www.twarchitect.org.tw/works/%E5%9C%8B%E5%AE%B6%E6%9C%83%E5%B1%95%E4%B8%AD%E5%BF%83%E5%8D%97%E6%B8%AF%E5%B1%95%E8%A6%BD%E9%A4%A8%E4%BA%8C%E9%A4%A8/",
-    "https://www.tainex.com.tw/about/about",
-    "https://www.openstreetmap.org/way/558011740",
-    "https://whc.unesco.org/en/list/"
+    "https://www.tainex.com.tw/about/about"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       121.61545,
       25.05618
@@ -78,7 +95,7 @@
     "heading": 1.572820872427573,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/558011740",
-    "note": "OpenStreetMap way 558011740 identifies Hall 2. The east-facing foyer chord from node 12218574320 northward to node 12218574322 establishes local +X. The architect and operator both show the foyer facing Hall 1 across Jingmao 2nd Road, signing local +Z at 89.88 degrees compass."
+    "note": "Use the east foyer chord on 558011740 rather than the angled delivery side to align the entrance with Jingmao Road and Hall 1. Include the twelve mapped parts."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -255,22 +272,31 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The roof height and hall widths follow published dimensions and the mapped building. Fold heights, glazing modules and terrace planting layout are approximated from photographs.",
-    "Only the second exhibition center is represented. Hall 1, city roads, exhibition installations and below-ground access are outside this model.",
-    "The east foyer is map-signed. Native foundation, delivery grade and street connections remain to be checked."
+    "Use the published hall dimensions and roof height. Approximate the front rhythm with six triangular bays across the long glazed opening. Set the lower service appendage to three 4 m levels.",
+    "Only the second exhibition center is represented. Hall 1, city roads, exhibition installations and below-ground access are outside this model."
   ],
+  "mediumFiContext": {
+    "scale": 2.7,
+    "focus": {
+      "center": [
+        0,
+        15,
+        4
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "east-foyer-and-jade-side",
       "position": [
-        153,
-        72,
-        193
+        62,
+        58,
+        149
       ],
       "lookAt": [
         0,
-        16,
-        0
+        26,
+        56
       ],
       "fov": 53
     },
@@ -315,16 +341,30 @@
         72
       ],
       "fov": 72
+    },
+    {
+      "name": "folded-eaves",
+      "position": [
+        -46,
+        17,
+        137
+      ],
+      "lookAt": [
+        -12,
+        29,
+        91
+      ],
+      "fov": 61
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10006,
-    "vertices": 20388,
+    "triangles": 12599,
+    "vertices": 25381,
     "materials": 5,
-    "bytes": 857236,
-    "sha256": "sha256:5f739dbf29de1b4ff50ba037c3dcf3a739a4c5b252f5ed9707d425664d330426"
+    "bytes": 1068108,
+    "sha256": "sha256:27ff3d7ae6c82c7b3e197343641e17130a7f37f2ea93d9f3082eb749e4d0fdad"
   }
 }

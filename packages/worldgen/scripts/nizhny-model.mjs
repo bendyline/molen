@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildNizhnyStadium } from './nizhny-stadium-model.mjs';
 import { outward } from './outward-faces.mjs';
 
@@ -72,10 +73,15 @@ function build(out, detail) {
   };
   buildNizhnyStadium(emit, detail, r);
 }
+const buildMaster = outward((o) => build(o, 3), { grade: -3 });
+const layers = { over: ['metal', 'blue', 'mark'], grade: -3 };
 export const buildNizhnySkyline = outward((o) => build(o, 0), { grade: -3 }),
   buildNizhnyDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
-  buildNizhnyStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
-  buildNizhnyCloseup = outward((o) => build(o, 3), { grade: -3 });
+  buildNizhnyStreet = layered(
+    outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+    layers,
+  ),
+  buildNizhnyCloseup = layered(buildMaster, layers);
 export const nizhnyStudy = {
   id: 'nizhny_novgorod_stadium',
   key: 'nizhny_novgorod_stadium',
@@ -85,7 +91,7 @@ export const nizhnyStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildNizhnyCloseup,
+  build: buildMaster,
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

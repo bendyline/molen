@@ -6,35 +6,38 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 30.34115,
-    "latitude": 59.86921
+    "longitude": 30.3411470472,
+    "latitude": 59.8692085178
   },
-  "visualBrief": "Broad 2023 oval hockey drum, silver rooftop and overlapping white structural ribbons around recessed glazing.",
+  "visualBrief": "A silver overhanging roof on crossed trusses with an open western arch and recessed circular glass hall.",
+  "mediumFiContext": {
+    "scale": 3.4
+  },
   "size": [
-    307.7541198730469,
-    54.1739222407341,
-    255.0016098022461
+    328.9288330078125,
+    54.289720356464386,
+    278.69921875
   ],
   "actualBounds": {
     "min": [
-      -153.84686279296875,
-      -0.3340136408805847,
-      -127.25224304199219
+      -164.46441650390625,
+      -0.5897195935249329,
+      -139.349609375
     ],
     "max": [
-      153.90725708007812,
-      53.839908599853516,
-      127.7493667602539
+      164.46441650390625,
+      53.70000076293945,
+      139.349609375
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal west toward the Yuri Gagarin Avenue public forecourt",
-    "origin": "Building center at assumed grade"
+    "front": "−X towards the western forecourt, +Z south",
+    "origin": "Centre of the mapped roof envelope projected to the plaza"
   },
   "sourceFacts": [
-    "Mageba completed project record gives 53.7 m built height. 2024–25 exterior imagery shows closed silver-gray roof, continuous dark glazing and looping broad white trusses.",
-    "The design competition concept is used for formal vocabulary only. The built arena photo and supplier record control visual and height choices."
+    "The completed project record gives a built height of 53.7 m.",
+    "The outer roof is about 329 by 279 m while the glazing occupies a circular core about 182 m across."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,39 +58,38 @@
     }
   ],
   "referencePages": [
-    "https://coop-himmelblau.at/projects/sca-arena-and-park-sports-and-concert-complex/",
+    "https://www.openstreetmap.org/way/1024552165",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
     "https://www.mageba-group.com/ch/data/docs/en_AU/53012/Refsheet-SKA-Arena-EN.pdf?v=1.3#page=1",
-    "https://www.mgf-spb.ru/projects/ska-arena/",
     "https://commons.wikimedia.org/wiki/File:SKA_Arena_in_Saint_Petersburg,_2024-11-24.jpg",
-    "https://t.me/s/ska_arena_official?before=1572",
-    "https://mapcarta.com/W1024552165",
-    "https://whc.unesco.org/en/list/540/maps/"
+    "https://commons.wikimedia.org/wiki/File:SKA_Arena_SPB_(img1).jpg",
+    "https://commons.wikimedia.org/wiki/File:SKA_Arena_SPB.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      30.34115,
-      59.86921
+      30.3411470472,
+      59.8692085178
     ],
-    "heading": -1.570796,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1024552165",
+    "source": "https://www.openstreetmap.org/way/1024552165",
     "orientationPolicy": "approximate-visualization",
-    "note": "W1024552165 anchors the 2023 SKA Arena. Operator distinguishes the west Gagarin forecourt from the eastern Kosmonavtov approach; the west is the nominal front. Exact ribbon phase and terrain remain pending."
+    "note": "Fit the broad east-west canopy of OSM way 1024552165 and parts 1346091700 and 1346091701 around the 182 m diameter glazed core on way 1346091702. Centre the stair on the west side facing Gagarin Avenue. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Footprint radii, ribbon count and branching profiles are visual estimates. Scope concerns public exterior design.",
-    "Excludes separate outdoor practice facilities and demolished SKK Petersburgsky. This is separate from the 2000 Ice Palace in Nevsky."
+    "The outer roof is an oval approximation of the irregular mapped canopy. Frame spacing, arch rise, plaza stair and roof profile are simplified from open exterior views.",
+    "Only the built arena exterior is represented. Separate sports facilities, signs, park features and the former stadium are outside scope."
   ],
   "qaCameras": [
     {
-      "name": "white-ribbon-and-ring-roof",
+      "name": "crossed-trusses-and-ring-roof",
       "position": [
-        205,
-        108,
-        260
+        240,
+        128,
+        316
       ],
       "lookAt": [
         0,
@@ -99,23 +101,23 @@
     {
       "name": "west-forecourt-and-frames",
       "position": [
-        30,
-        8,
-        166
+        -199,
+        6,
+        25
       ],
       "lookAt": [
-        0,
-        23,
-        78
+        -116,
+        22,
+        3
       ],
       "fov": 47
     },
     {
       "name": "upper-roof-and-crown",
       "position": [
-        -187,
-        153,
-        -191
+        -239,
+        178,
+        -248
       ],
       "lookAt": [
         0,
@@ -214,10 +216,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9560,
-    "vertices": 23732,
+    "triangles": 17996,
+    "vertices": 37032,
     "materials": 4,
-    "bytes": 971880,
-    "sha256": "sha256:8884241277401f6565a77d530ce273ace47d69f1036400608679b7b1518800c4"
+    "bytes": 1551908,
+    "sha256": "sha256:c847b96e7eb1af0c02f5f9133920a70a132aabbff1cbb96440df80a96796a80d"
   }
 }

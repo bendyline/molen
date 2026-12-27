@@ -10,89 +10,66 @@ export const surfaces = {
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.29, metallic: 0.2 },
 };
 
-const concrete = [0.66, 0.63, 0.56];
-const facade = [0.77, 0.73, 0.64];
+const concrete = [0.52, 0.49, 0.44];
+const facade = [0.6, 0.57, 0.51];
 const roof = [0.48, 0.47, 0.43];
 const trim = [0.84, 0.8, 0.7];
 const dark = [0.29, 0.26, 0.23];
 const glass = [0.28, 0.38, 0.38];
 const grade = [0.63, 0.59, 0.53];
 
-function layeredHall(out, detail) {
-  box(out, 'base', [-26, 0, -22.8], [24.5, 0.65, 22], grade);
-  box(out, 'wall', [-25.85, 0.65, -22.6], [24.4, 7.55, 21.95], facade);
-  box(out, 'concrete', [-26.2, 7.55, -22.95], [24.75, 8.08, 22.3], concrete);
-  box(out, 'wall', [-24.3, 8.08, -21.1], [23, 10.05, 18.4], facade);
-  box(out, 'concrete', [-25, 10.05, -21.6], [23.7, 10.53, 19.1], trim);
-  box(out, 'wall', [-22.75, 10.53, -19.65], [21.65, 12.62, 15.4], concrete);
-  box(out, 'roof', [-23.05, 12.62, -19.95], [21.95, 12.96, 15.7], roof);
-  if (detail === 0) return;
-
-  for (const x of [-23, -18.8, 16.45, 20.65]) {
-    box(out, 'glass', [x, 4.65, 21.92], [x + 2.15, 6.82, 22.01], glass);
-    box(out, 'trim', [x - 0.07, 4.54, 21.92], [x + 2.22, 4.66, 22.12], trim);
-  }
-  for (const side of [-1, 1]) {
-    const x = side < 0 ? -25.85 : 24.4;
-    for (const z of [-17.4, -11.2, -5, 1.2, 7.4, 13.6]) {
-      box(out, 'glass', [x - 0.055, 4.25, z], [x + 0.055, 6.63, z + 2.63], glass);
-      if (detail < 2) continue;
-      box(out, 'metal', [x - 0.09, 4.28, z + 1.3], [x + 0.09, 6.6, z + 1.37], dark);
-      box(out, 'trim', [x - 0.13, 4.12, z - 0.08], [x + 0.13, 4.26, z + 2.71], trim);
-    }
-  }
-}
-
-function seminarWing(out, detail) {
-  box(out, 'base', [24.15, 0, -11.8], [39.2, 0.55, 14.1], grade);
-  box(out, 'wall', [24.1, 0.55, -11.7], [38.85, 6.9, 13.95], facade);
-  box(out, 'concrete', [23.85, 6.9, -12], [39.18, 7.45, 14.33], trim);
-  box(out, 'roof', [24.2, 7.45, -11.7], [38.85, 7.63, 13.95], roof);
-  if (detail === 0) return;
-  for (const y of [1.7, 4.63]) {
-    for (const x of [26.15, 30.3, 34.45]) {
-      box(out, 'glass', [x, y, 13.92], [x + 2.55, y + 1.76, 14.03], glass);
-      if (detail === 2) box(out, 'metal', [x + 1.24, y, 14.02], [x + 1.31, y + 1.76, 14.09], dark);
-    }
-  }
-}
-
-function entry(out, detail) {
-  const left = -15.7;
-  const right = 15.7;
-  const approach = 27.25;
-  box(out, 'concrete', [left, 5.83, 21.02], [right, 6.72, 27.94], trim);
-  box(out, 'roof', [left + 0.29, 6.72, 21.04], [right - 0.29, 6.93, 27.5], roof);
-  box(out, 'base', [left, 0, 21.2], [right, 0.92, approach], grade);
-  for (const x of [-14.7, -7.36, 7.36, 14.7])
-    box(out, 'concrete', [x - 0.24, 0.91, 26.7], [x + 0.24, 5.84, 27.24], facade);
-  for (let step = 0; step < 5; step++) {
-    const y = step * 0.184;
+// Use the shoulder changes on OSM way 244877155. The street line
+// along the west boundary overlaps the mapped corner, so inset that wing.
+function build(out, detail) {
+  const block = (x, z, u, v, height) => {
+    box(out, 'base', [x, 0, z], [u, 0.72, v], grade);
+    box(out, 'concrete', [x + 0.08, 0.69, z + 0.07], [u - 0.08, height, v - 0.07], concrete);
+    box(out, 'roof', [x - 0.12, height - 0.04, z - 0.1], [u + 0.12, height + 0.16, v + 0.1], roof);
+  };
+  block(-25.43, -24.96, 22.46, 9.3, 10.72);
+  box(out, 'wall', [-23.73, 10.63, -23.22], [20.7, 12.78, 7.2], facade);
+  box(out, 'roof', [-23.88, 12.71, -23.34], [20.81, 12.99, 7.35], roof);
+  block(-29.42, -15.93, -25.2, 9.56, 8.27);
+  block(22.25, -13.83, 32.9, 9.15, 8.44);
+  // The broad southern stem opens onto the circulation loop.
+  block(-16.95, 9.12, 13.8, 18.2, 8.29);
+  box(out, 'base', [-16.87, 0, 17.95], [13.72, 0.79, 22.95], grade);
+  box(out, 'concrete', [-17.1, 5.78, 18.05], [13.94, 7.24, 24.8], concrete);
+  box(out, 'roof', [-16.91, 7.21, 18.17], [13.79, 7.38, 24.48], roof);
+  for (const x of [-15.73, -8.67, 5.56, 12.79])
+    box(out, 'concrete', [x - 0.26, 0.72, 21.86], [x + 0.26, 5.85, 22.47], facade);
+  for (let i = 0; i < 4; i++)
     box(
       out,
       'base',
-      [left - 0.33, y, approach - 0.12],
-      [right + 0.33, y + 0.184, 30.48 - step * 0.61],
+      [-16.89 - i * 0.04, 0, 22.92 + i * 0.45],
+      [13.74 + i * 0.04, 0.75 - i * 0.18, 23.41 + i * 0.45],
       grade,
     );
-  }
-  box(out, 'glass', [-13.72, 0.91, 21.91], [13.72, 5.81, 22.07], glass);
+  box(out, 'glass', [-15.99, 0.81, 18.09], [12.84, 5.81, 18.3], glass);
   if (detail === 0) return;
-  for (const x of [-13.72, -10.3, -6.86, -3.43, 0, 3.43, 6.86, 10.3, 13.72])
-    box(out, 'metal', [x - 0.035, 0.92, 22.04], [x + 0.035, 5.79, 22.12], dark);
-  box(out, 'metal', [-13.72, 3.15, 22.04], [13.72, 3.23, 22.12], dark);
-  if (detail === 2) {
-    for (const x of [-11.7, -4.3, 4.3, 11.7])
-      box(out, 'metal', [x - 0.45, 2.13, 22.13], [x + 0.45, 2.19, 22.18], trim);
+  for (let i = 0; i < 9; i++) {
+    const x = -16 + i * 3.6;
+    box(out, 'metal', [x - 0.07, 0.8, 18.25], [x + 0.07, 5.82, 18.42], dark);
   }
+  box(out, 'metal', [-16, 3.23, 18.31], [12.91, 3.35, 18.48], dark);
+  for (const x of [-22.55, -19.53, 16.6, 19.58, 25.19, 28.21, 31.23]) {
+    const z = x > 23 ? 9.13 : 9.27;
+    box(out, 'glass', [x - 0.71, 2.8, z - 0.11], [x + 0.71, 6.17, z + 0.02], glass);
+    if (detail === 2) box(out, 'trim', [x - 0.84, 2.7, z - 0.14], [x + 0.84, 2.85, z + 0.14], trim);
+  }
+  // Subtle formwork courses on the broad blank walls.
+  for (const y of [2.35, 4.83, 7.31, 9.79]) {
+    box(out, 'wall', [-25.38, y, -24.96], [22.36, y + 0.06, -24.85], facade);
+    if (y < 8) {
+      box(out, 'wall', [32.77, y, -13.7], [32.88, y + 0.06, 9.05], facade);
+      box(out, 'wall', [-29.38, y, -15.8], [-29.27, y + 0.06, 9.45], facade);
+    }
+  }
+  if (detail === 2)
+    for (const x of [-10.54, -3.35, 3.84, 11.03])
+      box(out, 'metal', [x - 0.49, 2.1, 18.31], [x + 0.49, 2.22, 18.5], trim);
 }
-
-function build(out, detail) {
-  layeredHall(out, detail);
-  seminarWing(out, detail);
-  entry(out, detail);
-}
-
 export const buildMaster = (out) => build(out, 2);
 export const buildDistrict = (out) => build(out, 1);
 export const buildSkyline = (out) => build(out, 0);

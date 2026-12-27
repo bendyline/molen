@@ -65,16 +65,45 @@ function bowl(out, n, steps) {
     }
   }
 }
+// Grey roof of way 654424035, around the east straight and both ends.
+// Leave the west straight open for the separate white main stand canopy.
+function galleryRoof(out, tier) {
+  const n = tier === 2 ? 24 : tier === 1 ? 15 : 9;
+  const innerEdge = capsule(50, 13, n);
+  const outerEdge = capsule(65, 11.9, n);
+  const start = n + 1 + Math.round(n * 0.18);
+  const end = Math.round(n * 0.66);
+  const lower = ([x, y, z]) => [x, y - 0.48, z];
+  const grey = rgb('858787');
+  for (let i = start; i !== end; i = (i + 1) % innerEdge.length) {
+    const j = (i + 1) % innerEdge.length;
+    const a = innerEdge[i], b = innerEdge[j], c = outerEdge[j], d = outerEdge[i];
+    quad4(out, 'roof', a, b, c, d, grey);
+    quad4(out, 'roof', lower(d), lower(c), lower(b), lower(a), glazing);
+    quad4(out, 'roof', a, lower(a), lower(b), b, grey);
+    quad4(out, 'roof', d, c, lower(c), lower(d), grey);
+    if (i === start) quad4(out, 'roof', a, d, lower(d), lower(a), grey);
+    if (j === end) quad4(out, 'roof', b, lower(b), lower(c), c, grey);
+    if (tier && i % 2 === 0) {
+      const x = a[0] * 0.3 + d[0] * 0.7, z = a[2] * 0.3 + d[2] * 0.7;
+      box(out, 'trim', [x - 0.14, 0, z - 0.14], [x + 0.14, 11.94, z + 0.14], paint);
+    }
+  }
+  if (tier) {
+    for (let z = -42; z <= 42; z += 14)
+      box(out, 'trim', [60.3, 0, z - 0.14], [60.6, 11.94, z + 0.14], paint);
+  }
+}
 function stands(out, tier) {
-  box(out, 'concrete', [-74.46, 0, -51.2], [-59.14, 10.81, 49.0], dressing);
-  box(out, 'shade', [-59.15, 8.48, -48.88], [-59.09, 11.77, 45.67], glazing);
-  box(out, 'roof', [-75.17, 13.02, -51.93], [-48.59, 14.16, 49.73], roof);
+  box(out, 'concrete', [-74.46, 0, -42.1], [-59.14, 10.81, 49.0], dressing);
+  box(out, 'shade', [-59.15, 8.48, -41.88], [-59.09, 11.77, 40.67], glazing);
+  box(out, 'roof', [-75.17, 13.02, -43.2], [-48.59, 14.16, 41.73], roof);
   const y0 = 12.94,
     beamY = 14.12;
   if (tier) {
     const n = tier === 2 ? 14 : 8;
     for (let j = 0; j < n; j++) {
-      const z = -49 + (96 * j) / (n - 1);
+      const z = -41 + (81 * j) / (n - 1);
       box(out, 'trim', [-70.49, 10.62, z - 0.147], [-70.19, beamY, z + 0.147], paint);
       quad4(
         out,
@@ -86,7 +115,7 @@ function stands(out, tier) {
         roof,
       );
     }
-    box(out, 'trim', [-49.18, 12.8, -51.86], [-48.59, 13.22, 49.68], paint);
+    box(out, 'trim', [-49.18, 12.8, -43.16], [-48.59, 13.22, 41.68], paint);
   }
 }
 function light(out, x, z, tier) {
@@ -145,6 +174,7 @@ function build(out, tier) {
   }
   bowl(out, n, tier === 2 ? 7 : tier === 1 ? 3 : 1);
   stands(out, tier);
+  galleryRoof(out, tier);
   for (const [x, z] of [
     [-65, -75],
     [64, -75],

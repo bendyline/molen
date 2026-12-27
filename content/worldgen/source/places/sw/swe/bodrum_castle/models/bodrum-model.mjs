@@ -553,7 +553,8 @@ function principalTower(o, c, name, index) {
     inner = offset(r, -0.85);
   if (c.far) {
     shell(o, c, r, (x, z) => bodrumGroundY(x, z) - 0.5, l.parapet);
-    for (const p of r)
+    // Keep the opposite corner silhouettes and reserve the remaining faces for terrace floors.
+    for (const p of [r[0], r[Math.floor(r.length / 2)]])
       box(
         o,
         c,
@@ -822,7 +823,10 @@ function stair(o, c, start, end, y0, y1, width = 2) {
   }
 }
 function terraces(o, c) {
-  if (c.far) return;
+  if (c.far) {
+    for (const t of a.terraces) cap(o, c, [t.outline], t.floor, 'ground', C.ground);
+    return;
+  }
   for (const t of a.terraces)
     shell(o, c, t.outline, (x, z) => bodrumGroundY(x, z) - 0.5, t.floor, 'ground', C.ground);
   for (const k of a.gates.filter((k) => k.target !== 'range')) {

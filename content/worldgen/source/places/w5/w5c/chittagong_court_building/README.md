@@ -1,9 +1,7 @@
 # Chittagong Court Building
 
-A long red brick courthouse with layered arched verandas, a central southern pavilion, domed square towers, and a laterally extended east wing.
+Historic Fairy Hill courthouse with a long red brick south arcade, square domed towers, short west return and an extended east wing on falling ground.
 
-The asset includes the recognizable historic courthouse exterior and return wings. Site landscape, street, retaining walls and later court annexes are separate.
+The southern court frontage of OSM way 1115754798 aligns with the forecourt north of service way 779588364. The southward western end, longer eastern wing and abrupt fall to the north agree with the published account of the historic courthouse. Local +X follows the range toward east-southeast. +Z faces the court. Preserve the rest of the larger merged building, the distinct structure in the court and the service loop. The rear depth and extent of the historic fabric are estimates.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/w5/w5c/chittagong_court_building/models/generate.mjs`
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

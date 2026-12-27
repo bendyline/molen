@@ -38,6 +38,18 @@ const linear = (hex) =>
 
 function build(out, detail) {
   const emit = (role, points, target) => {
+    // At skyline detail the simplified west wing's brick wall extends to
+    // the footing. Its long outer face already covers this paving skirt.
+    if (
+      detail === 0 &&
+      role === 'paving' &&
+      target[1] === 0 &&
+      [
+        [-102.39, -43.86],
+        [-64.86, -68.2],
+      ].every(([x, z]) => points.some(([px, , pz]) => Math.hypot(px - x, pz - z) < 0.1))
+    )
+      return;
     let ps = points.map((p) => p.map(Math.fround));
     const first = ps
       .slice(2)

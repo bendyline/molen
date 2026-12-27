@@ -247,9 +247,9 @@ function towerBody(o, cfg) {
     ys = Array.from({ length: cfg.bodySteps + 1 }, (_, i) => lo + ((hi - lo) * i) / cfg.bodySteps);
   loft(
     o,
-    S(cfg, 'gold'),
+    cfg.far ? 'glass' : 'gold',
     ys.map((y) => Array.from({ length: n }, (_, i) => bodyPoint(y, (-i * Math.PI * 2) / n))),
-    C.gold,
+    cfg.far ? C.glass : C.gold,
   );
   if (cfg.far) return;
   const rows = cfg.panes ? a.tower.rows : 12,
@@ -483,7 +483,7 @@ function triangleCell(o, cfg, ps, seed) {
     color = shellColors[seed % shellColors.length];
   if (cfg.far) {
     o.addTriangle(
-      'far',
+      'shell',
       'palette:#ffffff',
       ps,
       n,
@@ -492,7 +492,7 @@ function triangleCell(o, cfg, ps, seed) {
         [1, 0],
         [0, 1],
       ],
-      C.gold,
+      color,
     );
     return;
   }

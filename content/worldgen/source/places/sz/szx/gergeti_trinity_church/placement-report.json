@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gergeti_trinity_church",
   "inputHash": "sha256:7b82d09f682c5b7f63c06582c88af55357a486b609a441ee443e366d76a1a564",
+  "sourceHash": "sha256:d4eb1fa9c64b4207c6d04d5b7aeb98e4445ab888f256bb71012f397fdd9b06d0",
+  "runtimeHash": "sha256:bc6b9ae0cdbc635e1e70f2404be7e1cf1ad226880947fc90796c85b6713ebee8",
   "placementHash": "sha256:87ec279324127835a5d0ea8ad7eaf875966f106cb84d272ebc396a30e9c660e1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gergeti.trinity.church",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gergeti.trinity.church",
     "title": "Gergeti Trinity Church",
@@ -100,5 +108,191 @@
     "source": "https://www.openstreetmap.org/way/122024199",
     "note": "The dome stands at the anchor; +Z is the west front and +X the south. Y = 0 is the yard at 2187 m, graded level in terrain/site-grades.json; the drystone wall goes down 6 m to follow the slope outside. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:dadfd9a5bb911a4ae0437440cfd320a84217fcb1d0aa69aa84bc9b81a15c78a1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:31fcce22e58ebec592ed406196616b8ee19a18f11d045b05359bc976b3e2e6da",
+          "camera": {
+            "eye": [
+              -137.5608348543033,
+              2246.925,
+              14.172833668222383
+            ],
+            "look": [
+              0,
+              2192,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:a1cd5ff69ad1c4fd566f508ac1afb5e7701439ff1a8d22370d9d9c4ff30f41d2",
+          "camera": {
+            "eye": [
+              0,
+              2987,
+              0
+            ],
+            "look": [
+              0,
+              2192,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:04a34f84d4da14baf7e7925622d578576a951c2864e86f592a7a4c8b85805799",
+          "camera": {
+            "eye": [
+              -137.5608348543033,
+              2246.925,
+              14.172833668222383
+            ],
+            "look": [
+              0,
+              2192,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6280bd2d038f25ac745bfdcd25759f7f106a67ecf70b5422d35139d2af89bb2a",
+          "camera": {
+            "eye": [
+              137.5608348543033,
+              2246.925,
+              -14.172833668222383
+            ],
+            "look": [
+              0,
+              2192,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:1143a877843c89661fcc256a520ba2fcd5e5a8a071427423c5823ad9e7726618",
+    "supportBasis": "The outer stones project from the boundary. All 120 footing probes at the church base of −2.5 m and the deep wall base of −6 m engage both grids.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -2.5,
+        -6
+      ],
+      "readingHash": "sha256:ccafe0f20dfcac426fa4546f802ddafba8565c29d362043f35e9d1aaf345e053",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 51,
+          "below": 51,
+          "maxGap": -2.4998574256896973,
+          "maxEmbed": 6.007533602449257
+        },
+        {
+          "half": 1,
+          "probes": 69,
+          "below": 69,
+          "maxGap": -2.142600632749236,
+          "maxEmbed": 5.999857425689697
+        }
+      ],
+      "reportHash": "sha256:b7e7931cd980f88c1c4f9e164986ca9a9db9fcc8a1898831e35ef9e59d46d609"
+    },
+    "base": 2187,
+    "baseR": 2187,
+    "structure": 2187,
+    "contacts": [
+      {
+        "maxGap": 1.4499502920753002,
+        "half": -1,
+        "probes": 349,
+        "below": 282,
+        "maxEmbed": 6.007533602449257,
+        "minY": 2181
+      },
+      {
+        "maxGap": 0.3044387429881681,
+        "half": 1,
+        "probes": 359,
+        "below": 301,
+        "maxEmbed": 5.999857425689697,
+        "minY": 2181
+      }
+    ],
+    "planetGaps": [
+      -6.028037628191669,
+      -0.32017435022635254,
+      0.5404730266091065
+    ],
+    "regionalGaps": [
+      -6.135742395394573,
+      -0.33994531631469727,
+      1.449950292075755
+    ],
+    "grades": [
+      {
+        "name": "Gergeti Trinity Church yard",
+        "hash": "sha256:cea025beb15ee271f5510716645a8afc05ebca538c77342ae032fad38a845b3c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-20445-12082",
+      "hash": "sha256:10ac45115add96b3cdc2e28597f70378c340c99b58d634be05e711f4f2a0b17f"
+    },
+    {
+      "path": "world-13-5111-3020",
+      "hash": "sha256:051e5fd3eda1c6b7f495a3660d3b1049e41d11e879c9275cc9b7494d3658f6fd"
+    },
+    {
+      "path": "terrarium-14-10222-6041",
+      "hash": "sha256:9789063bf10896118e02d996b3ef898c0209c694e9c6e099469bef3eedaa9784"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Gergeti Trinity Church. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The church faces the western approach. The graded enclosure and the separate bell tower follow the two mapped buildings. The deep wall retains the yard over the falling outer ground. A generic neighbour has a tall exposed downhill base outside the enclosure."
 }

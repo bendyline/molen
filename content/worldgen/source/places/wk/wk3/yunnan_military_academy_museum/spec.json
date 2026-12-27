@@ -6,41 +6,44 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 102.699,
-    "latitude": 25.0508
+    "longitude": 102.69915515,
+    "latitude": 25.05079855
   },
-  "visualBrief": "Four ochre masonry school wings with red window frames, roof tiles and corner arch passages around a square courtyard.",
+  "visualBrief": "Four ochre two-storey wings enclose a square courtyard. A taller stepped gatehouse and a stone-lined arch mark the eastern entrance.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the south wing and central entrance study. Exact historic perimeter alignment and stairs require the original map review."
+    "note": "Local +Z faces the gate on the east wing. Local X follows the long axis of that wing."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 10,
+    "architecturalHeightMeters": 16.5,
     "wingCount": 4,
     "wingLengthMeters": 120,
-    "wingDepthMeters": 10
+    "wingDepthMeters": 10,
+    "wingHeightMeters": 10
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
     "https://www.yunnanmilitaryacademymuseum.com/intro",
     "https://m.voc.com.cn/news/detail/14554016",
-    "https://commons.wikimedia.org/wiki/Category:Yunnan_Military_Academy",
-    "https://mapcarta.com/W24046825",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/relation/10842481",
+    "https://www.openstreetmap.org/way/24046825",
+    "https://commons.wikimedia.org/wiki/File:%E6%98%86%E6%98%8E%E8%AE%B2%E6%AD%A6%E5%A0%82_%E5%85%A5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kunming_Yunnan_Lujun_Jiangwutang_Jiuzhi_2014.09.27_18-40-15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kunming_Yunnan_Lujun_Jiangwutang_Jiuzhi_2014.09.27_18-44-27.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      102.699,
-      25.0508
+      102.69915515,
+      25.05079855
     ],
-    "heading": 0,
+    "heading": 1.817,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/24046825",
+    "source": "https://www.openstreetmap.org/relation/10842481",
     "sourceDocument": "site-reference.json",
-    "note": "The mapped academy museum grounds sit beside Green Lake. This asset models the permanent historic four-wing main building and open courtyard."
+    "note": "OSM relation 10842481 identifies the two-storey quadrangle inside the larger academy precinct. The main stepped entrance faces the eastern gate in the geotagged open view. Keep the court open."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,10 +85,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the published 120 m wing length, 10 m depth and 10 m roof height. The upper entrance is about twice the height of the wall at the eaves in the gate photograph. Estimate its finial at 16.5 m above the courtyard datum. Approximate the curved pediment with three diminishing levels, a plaque and reddish window frames. Regular bay spacing and wing portals are estimates. The outer fence and detached buildings remain separate."
   ],
   "qaCameras": [
     {
@@ -103,15 +105,15 @@
       "fov": 46
     },
     {
-      "name": "southern-portico",
+      "name": "eastern-gatehouse",
       "position": [
-        17,
+        -7,
         5,
-        91
+        92
       ],
       "lookAt": [
         0,
-        5,
+        7,
         59
       ],
       "fov": 55
@@ -136,19 +138,19 @@
   },
   "size": [
     121.1500015258789,
-    10,
-    121.1500015258789
+    20.05999994277954,
+    122.74499893188477
   ],
   "actualBounds": {
     "min": [
       -60.57500076293945,
-      0,
+      -3.559999942779541,
       -60.57500076293945
     ],
     "max": [
       60.57500076293945,
-      10,
-      60.57500076293945
+      16.5,
+      62.16999816894531
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +176,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8758,
-    "vertices": 17524,
+    "triangles": 9582,
+    "vertices": 19172,
     "materials": 5,
-    "bytes": 739216,
-    "sha256": "sha256:2d3fc4e5b555da18e2cb73ac15f655690e349faf0b364be1b13ae25f554a4cfd"
+    "bytes": 808452,
+    "sha256": "sha256:50273cc4011825c6ac1f2ecde5f8c5ab715f6ee6511e269fe42138ac62d26791"
   }
 }

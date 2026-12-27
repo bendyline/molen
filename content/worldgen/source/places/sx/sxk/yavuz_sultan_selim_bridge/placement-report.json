@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.yavuz_sultan_selim_bridge",
-  "inputHash": "sha256:86ea59bee988ad3267c161ba82e219bff76a8e90808929eb24847625ea460795",
+  "inputHash": "sha256:07d4b19ba65227746b3800b3057b50d84ce9774b3049ca0fc338a6620b97d3b0",
+  "sourceHash": "sha256:0386505e0fe393c83fabc5a0216ef4e7b9fcdfa1f7172806de7ed2a4ad210c8e",
+  "runtimeHash": "sha256:75904e18745490723761f0d9151116bd6714d00c0a3e5c3740fead181e413fcb",
   "placementHash": "sha256:26eb204af6b7c56e7b8186fb1765d249f8344f7bb95e8608a504f82bd2dd2c9f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "yavuz.sultan.selim.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "yavuz.sultan.selim.bridge",
     "title": "Yavuz Sultan Selim Bridge",
@@ -335,5 +343,493 @@
     "source": "https://www.openstreetmap.org/way/223995599",
     "note": "Origin at the middle between the pylons, +X to Poyrazköy (Asia). replaceRoads takes both carriageways off up to 10 m short of the ends of the mapped bridge and hands the road's heights, 74.6 m and 78.2 m, to the motorway beyond, which two site grades lead up to the surveyed ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the shared placement against the north-up Qualla HD outline, two obliques and both approaches. Combined the native zoom 15 Qualla terrain and water stages with the Earth grades and compared foundation engagement against Terrarium zoom 14. The road report counts retained connection hints from withoutStructureRoads and sums removed line length in metres. End readings give deck, graded terrain and regional terrain before any road lift, in metres. The positive minimum and maximum are footing depths at the lower terrain sample. The generic vertex count includes elevated decks and decorative parts below the model datum. These local views omit final road grading and planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7cc08d3917806de2ac367575ee6f9ceb289deb6bdcf02c59adde68e5cfe3e176",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:23b948d2913a4a086bd7db521c0fd071f827efa6d244569ae4a1d8cec613305c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:8a9f0324591e1da47be5cfe3efd5eed2ab726a64b17024a713f5e96eeecf397a",
+          "camera": {
+            "eye": [
+              0,
+              800,
+              0
+            ],
+            "look": [
+              0,
+              132.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:785cbdd5c7e341c0e9f3189f2b5fca7842c3ab5cfb758d0dca54232a261ee44e",
+          "camera": {
+            "eye": [
+              -1294.1948892605496,
+              525.6383999999999,
+              2142.49126724285
+            ],
+            "look": [
+              0,
+              132.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:15932e72c0e1c92ec0c84d4dcd0d28d6cb222fde107d291f31e24f1cd880d507",
+          "camera": {
+            "eye": [
+              1294.1948892605496,
+              525.6383999999999,
+              -2142.49126724285
+            ],
+            "look": [
+              0,
+              132.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "first.png",
+          "hash": "sha256:767cbb5ff21194c2a56239a4b16234e89dc4be0010846219fb9305f07ca12ab6",
+          "camera": {
+            "eye": [
+              -875.427116937462,
+              134,
+              -371.0927147365781
+            ],
+            "look": [
+              -849.5359973226672,
+              74.6,
+              -513.1713546691605
+            ]
+          }
+        },
+        {
+          "path": "last.png",
+          "hash": "sha256:4e49bdd0571fa925a177eb48f96da3bb2f3e0149bb3fe1eb3900c233619c21bb",
+          "camera": {
+            "eye": [
+              710.5731343866387,
+              137.6,
+              586.9477921314193
+            ],
+            "look": [
+              824.2853052108095,
+              78.2,
+              497.9184025656439
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadReport": {
+      "joins": [
+        [
+          35184596084431,
+          -856.86,
+          -501.05,
+          74.6
+        ],
+        [
+          35184596084431,
+          -866.39,
+          -506.81,
+          74.6
+        ],
+        [
+          35184596084431,
+          -840.89,
+          -527.49,
+          74.6
+        ],
+        [
+          35184596084431,
+          -849.77,
+          -532.87,
+          74.6
+        ],
+        [
+          35184703881686,
+          -866.39,
+          -506.81,
+          74.6
+        ],
+        [
+          35184703881686,
+          -849.77,
+          -532.87,
+          74.6
+        ],
+        [
+          35184596084431,
+          815.31,
+          512.78,
+          78.2
+        ],
+        [
+          35184596084431,
+          823.85,
+          518.26,
+          78.2
+        ],
+        [
+          35184596084431,
+          831.49,
+          485.98,
+          78.2
+        ],
+        [
+          35184596084431,
+          840.25,
+          491.53,
+          78.2
+        ],
+        [
+          35184918702789,
+          823.85,
+          518.26,
+          78.2
+        ],
+        [
+          35184918702789,
+          840.25,
+          491.53,
+          78.2
+        ]
+      ],
+      "removed": 4156.7730354053565,
+      "deckIds": [
+        35184596084431
+      ]
+    },
+    "ends": [
+      [
+        74.6,
+        73.6,
+        73.6
+      ],
+      [
+        78.2,
+        77.27,
+        77.27
+      ]
+    ],
+    "footingDepths": [
+      {
+        "half": -1,
+        "probes": 28,
+        "minimum": 5.1098608268350745,
+        "maximum": 23.12232846287077
+      },
+      {
+        "half": 1,
+        "probes": 28,
+        "minimum": 4.482057646894191,
+        "maximum": 29.551213968719026
+      }
+    ],
+    "footingProbesHash": "sha256:fd89ad89d728744b3f07ebd65c3a3b371293eab7f6c71acb9e19124728673d52",
+    "footprintHash": "sha256:b37f765380fdd8c4ca316b3908cdae640d88d0fbc3d3db9e0b775e5a0f2e6595",
+    "waterHash": "sha256:671d845bf97232c311ed61860065bb9e5e97e85c708e2927da1bcdf0f0cfe7a0",
+    "waterLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "automaticLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -5.1098608268350745,
+        "half": -1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 23.12232846287077,
+        "minY": -6
+      },
+      {
+        "maxGap": -4.482057646894191,
+        "half": 1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 29.551213968719026,
+        "minY": -6
+      }
+    ],
+    "planetGaps": [
+      -32.64851405730974,
+      -18.840406674020073,
+      -5.1098608268350745
+    ],
+    "regionalGaps": [
+      -29.551213968719026,
+      -17.195039624874084,
+      -4.482057646894191
+    ],
+    "grades": [
+      {
+        "name": "yavuz-sultan-selim-bridge-west",
+        "hash": "sha256:c5dea2828f21fdf5dd34f976c9be15aff2d344f1f907d1eb49c3e887f8f6645a"
+      },
+      {
+        "name": "yavuz-sultan-selim-bridge-east",
+        "hash": "sha256:8a67af9ca0181620e7434374a9d12da71f2e73514ffb812d66fa3ec3082f1656"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19032-12259",
+      "hash": "sha256:687c50df26912ea669ae35cb8752bf44016c96fed10ce52761ccac73c597ba72"
+    },
+    {
+      "path": "hd-15-19032-12260",
+      "hash": "sha256:74c66a5e95ec0a3a1c0065bc5033cb7d091407a6e184c34a656cfff6b684848f"
+    },
+    {
+      "path": "hd-15-19032-12261",
+      "hash": "sha256:28c4c804446b474cbd2a3fd2f34678ed459b72fd49668e22c75903764bd04ff7"
+    },
+    {
+      "path": "hd-15-19032-12262",
+      "hash": "sha256:5ab9c27e4fe3be813096852c82b578f9cb36c3e539331138e9cac01cfea0e623"
+    },
+    {
+      "path": "hd-15-19033-12259",
+      "hash": "sha256:997cdc50a2829f9b4463601eeb7e5707df933b471ae502bf782735ad0a743196"
+    },
+    {
+      "path": "hd-15-19033-12260",
+      "hash": "sha256:9ef819b63c3212797a4794875b94239af8ef39891405a92b57d1d3520ec7df64"
+    },
+    {
+      "path": "hd-15-19033-12261",
+      "hash": "sha256:1fb2541fb372a1baf24912eff22eb037e3d8508f894992698b9ba5da2f309c81"
+    },
+    {
+      "path": "hd-15-19033-12262",
+      "hash": "sha256:5ab9c27e4fe3be813096852c82b578f9cb36c3e539331138e9cac01cfea0e623"
+    },
+    {
+      "path": "hd-15-19034-12259",
+      "hash": "sha256:5ab9c27e4fe3be813096852c82b578f9cb36c3e539331138e9cac01cfea0e623"
+    },
+    {
+      "path": "hd-15-19034-12260",
+      "hash": "sha256:5ab9c27e4fe3be813096852c82b578f9cb36c3e539331138e9cac01cfea0e623"
+    },
+    {
+      "path": "hd-15-19034-12261",
+      "hash": "sha256:920a0cae5ae5193a891c4af05506007f782ceb1a0b3921eaf50a2b93841fa7ac"
+    },
+    {
+      "path": "hd-15-19034-12262",
+      "hash": "sha256:fe174d82319c8fe643cef495bc6cfef2996ddedc90607cf4298507979c6093c4"
+    },
+    {
+      "path": "hd-15-19035-12259",
+      "hash": "sha256:5ab9c27e4fe3be813096852c82b578f9cb36c3e539331138e9cac01cfea0e623"
+    },
+    {
+      "path": "hd-15-19035-12260",
+      "hash": "sha256:7bcf5f71d2acb7a722e2e2031681ef3b850ede4ebb5f46f07a0afb9936d110f5"
+    },
+    {
+      "path": "hd-15-19035-12261",
+      "hash": "sha256:430d6b5d72f44ffa9613d9a3169a396664b2729e41dae4c73cef136f0a3c4e40"
+    },
+    {
+      "path": "hd-15-19035-12262",
+      "hash": "sha256:d107644316a27e9b06d8806029448d2e6149c3052142e1e82e511054a047cca8"
+    },
+    {
+      "path": "world-13-4758-3064",
+      "hash": "sha256:26b94b2044edc68291780e5fdcc8da400228142ee71517fcb5ef0795b3b3ec47"
+    },
+    {
+      "path": "world-13-4758-3065",
+      "hash": "sha256:26af818bed1de5b91a2c4357773cddc24e02dea3accee923bbc5df8a1ba10c63"
+    },
+    {
+      "path": "terrarium-14-9516-6129",
+      "hash": "sha256:ee454d50fc30c125e0f89cc572734159a027ae9f53353dd10187634dc136b944"
+    },
+    {
+      "path": "terrarium-14-9517-6129",
+      "hash": "sha256:4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc"
+    },
+    {
+      "path": "terrarium-14-9516-6130",
+      "hash": "sha256:d9f805ac856a97b53b8a8c62f10306e6582f87da1c7223b03bb771cc82d59af2"
+    },
+    {
+      "path": "terrarium-14-9517-6130",
+      "hash": "sha256:3d109fdb3aa4fd8c76adcd77b211b9782ec1b78970c2bce813caf62b505c1f5c"
+    },
+    {
+      "path": "terrarium-14-9516-6131",
+      "hash": "sha256:812d5e5ed4b5a545ac8f7ec52b56e67b187838889f3414dd6577bafc0c450f29"
+    },
+    {
+      "path": "terrarium-14-9517-6131",
+      "hash": "sha256:cf0f3f95dbe2767f12e92409a4b251ebd674e92e61a3e2c537a7d31539e2c30e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Yavuz Sultan Selim Bridge. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The deck tracks the motorway from Garipçe towards Poyrazköy. The western and eastern approach grades rise to about one metre below the 74.6 and 78.2 m road surfaces. Both ends pass those heights to the paired carriageways."
 }

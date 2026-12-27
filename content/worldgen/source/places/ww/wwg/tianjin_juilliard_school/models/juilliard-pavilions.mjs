@@ -11,6 +11,7 @@ import { campus } from './campus-plan.mjs';
 
 export const surfaces = {
   panel: { graph: 'concrete_plain', slot: 'wall', roughness: 0.89, metallic: 0 },
+  lining: { graph: 'wood_plain', slot: 'trim', roughness: 0.8, metallic: 0 },
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
   frame: { graph: 'metal_painted', slot: 'trim', roughness: 0.58, metallic: 0.13 },
   roof: { graph: 'membrane', slot: 'roof', roughness: 0.84, metallic: 0 },
@@ -19,6 +20,7 @@ export const surfaces = {
 };
 
 const chalk = [0.895, 0.895, 0.86];
+const lining = [0.47, 0.22, 0.108];
 const cream = [0.82, 0.818, 0.775];
 const grey = [0.735, 0.75, 0.751];
 const zinc = [0.69, 0.708, 0.7];
@@ -142,6 +144,11 @@ function clad(out, tier, hall, index) {
           face(out, 'frame', fin.reverse(), tint(chalk, 0.85));
         }
       }
+    } else if (i === [2, 2, 1, 5][index]) {
+      // Estimate the warm inner lining at the bridge landings as a diagonal inset.
+      region('panel', 0, 1, 0.035, 0.035, 0.14, 0.38, color);
+      region('lining', 0, 1, 0.14, 0.38, 0.91, 0.76, lining);
+      region('panel', 0, 1, 0.91, 0.76, 1, 1, color);
     } else {
       region('panel', 0, 1, 0.035, 0.035, 1, 1, color);
     }
@@ -281,7 +288,7 @@ function bridge(out, tier, link) {
       .reverse()
       .map((point) => atHeight(point, bottom));
     if (normalFor(...soffit.slice(0, 3))[1] > 0) soffit.reverse();
-    face(out, 'panel', soffit, zinc);
+    face(out, 'lining', soffit, lining);
   }
 }
 

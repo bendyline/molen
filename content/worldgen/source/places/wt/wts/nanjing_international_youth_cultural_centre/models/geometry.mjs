@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Folded glass towers and rhomboid-panel conference pods along Nanjing's riverfront. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
@@ -34,12 +35,12 @@ const glass = [
   [0.36, 0.48, 0.52],
   [0.29, 0.39, 0.45],
 ];
-const white = [0.72, 0.72, 0.69];
+const white = [0.78, 0.79, 0.77];
 const pale = [0.67, 0.68, 0.66];
 const graph = [0.52, 0.54, 0.5];
 const towers = [
-  { x: -53.2, z: 0, height: 315, mirror: 1, w: 30, d: 29 },
-  { x: 53.2, z: 0, height: 255, mirror: -1, w: 27.6, d: 25.5 },
+  { x: -63, z: 0, height: 315, mirror: 1, w: 30, d: 29 },
+  { x: 58, z: 0, height: 255, mirror: -1, w: 27.6, d: 25.5 },
 ];
 const outline = [
   [-1, -0.56],
@@ -63,7 +64,7 @@ function mix(a, b, t) {
 function towerRing(tower, t) {
   const { x, z, height, mirror, w, d } = tower;
   const flare = 1.16 - 0.23 * Math.sin(t * Math.PI) - 0.26 * t;
-  const drift = -mirror * (7.2 * Math.sin(t * 3.7) - 2.7 * t);
+  const drift = -mirror * (6.8 * Math.sin(t * 2.1) + 5.9 * t);
   const crestSlope = (u, v) => 3.2 * (1 - mirror * u) + 2.3 * (v + 1);
   const highest = Math.min(...outline.map(([u, v]) => crestSlope(u, v)));
   return outline.map(([u, v], i) => {
@@ -102,7 +103,7 @@ function tower(out, form, detail) {
       const at = (h) => 0.26 + 0.23 * Math.sin(i * 0.63 + h * 4.3 * form.mirror);
       const u = at((j - 1) / steps),
         v = at(j / steps);
-      const breadth = (i === 2 || i === 6 ? 0.26 : 0.12) * (1.3 - (j / steps) * 0.62);
+      const breadth = (i === 2 || i === 6 ? 0.36 : 0.19) * (1.3 - (j / steps) * 0.62);
       const n = normalFor(a, b, c).map((value) => value * 0.18);
       const offset = (point) => point.map((value, m) => value + n[m]);
       face(
@@ -123,10 +124,10 @@ function tower(out, form, detail) {
   loft(out, 'roof', [horizontal, top], graph);
 }
 const pods = [
-  { center: [-54, -6], rx: 43, rz: 44, top: 39, offset: [-7, 1] },
-  { center: [53, -7], rx: 41, rz: 44, top: 35, offset: [6, 0] },
-  { center: [-48, 77], rx: 55, rz: 46, top: 39, offset: [-15, 5] },
-  { center: [51, 76], rx: 49, rz: 45, top: 34, offset: [15, 3] },
+  { center: [-58, -6], rx: 43, rz: 44, top: 39, offset: [-7, 1] },
+  { center: [55, -7], rx: 41, rz: 44, top: 35, offset: [6, 0] },
+  { center: [-39, 118], rx: 46, rz: 89, top: 39, offset: [-15, 5] },
+  { center: [37, 119], rx: 40, rz: 90, top: 34, offset: [15, 3] },
 ];
 
 function pod(out, form, detail) {
@@ -182,12 +183,12 @@ function pod(out, form, detail) {
 function podium(out, detail) {
   const apron = [
     [-105, -62],
-    [-118, 14],
-    [-115, 88],
-    [-97, 129],
-    [87, 127],
-    [111, 89],
-    [111, 7],
+    [-104, 14],
+    [-98, 135],
+    [-86, 205],
+    [76, 208],
+    [86, 120],
+    [95, 7],
     [98, -58],
   ];
   const slab = (y) => apron.map(([x, z]) => [x, y, z]);
@@ -203,7 +204,7 @@ function podium(out, detail) {
   box(out, 'shell', [-15, 21, -39], [12, 34, 27], pale);
   box(out, 'shell', [-12, 21, 48], [13, 33, 104], pale);
   if (detail === 'skyline') return;
-  for (const x of [-76, 74]) {
+  for (const x of [-73, 66]) {
     loft(
       out,
       'landscaping',
@@ -217,6 +218,6 @@ function build(out, detail) {
   podium(out, detail);
   for (const form of towers) tower(out, form, detail);
 }
-export const buildModel = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildModel = outward((out) => build(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

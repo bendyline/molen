@@ -31,3 +31,11 @@ No openly licensed photograph of the new terminal was found on Wikimedia Commons
 - [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: the heights at the outer edge of the grade. Along the two runways their median is 468.7 m (planet terrain) and 469.2 m (zoom 14).
 
 The site grade "Mallam Aminu Kano International Terminal, hall and forecourt" holds the ground at 468.9 m, between the two levels at which the viewer lays the airfield.
+
+## Daylight check, 2026-12-26
+
+The bright rectangular roof follows the diagonal terminal axis beside the apron. The samples do not resolve the individual bridges. Use mapped bridge lines and a light roof over two levels with shaded windows. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_32PMU_20261222_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2B_32PMU_20261222_0_L2A/TCI.tif)
+- [S2C_32PMU_20261217_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2C_32PMU_20261217_0_L2A/TCI.tif)
+- [S2B_32PMU_20261212_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/P/MU/2026/12/S2B_32PMU_20261212_0_L2A/TCI.tif)

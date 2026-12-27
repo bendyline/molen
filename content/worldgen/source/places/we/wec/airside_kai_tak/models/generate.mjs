@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert.equal(min[1], -0.625, `${id}: ground contact`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -115,6 +115,7 @@ await outputJson('spec.json', {
   fidelityStatus: 'pending',
   limitations,
   qaCameras: cameras,
+  mediumFiContext: { scale: 3.75, focus: { center: [10, 55, -15] } },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.canal_du_centre_lift_1",
-  "inputHash": "sha256:de0e4e3a01e0758865557d8487f7ffc17cf0d0e6ef516ec2bcb53351981aca4b",
-  "sourceHash": "sha256:f7866815b2f4ae92a9b68643f351a211ad9fdc563f4a86f0189ae0da985df355",
-  "runtimeHash": "sha256:8632948a57f5e4f00e16f628302accc50a880636ffe90447c49873a83e167914",
+  "inputHash": "sha256:7474bf62047e9b5d0e5b70c47392610ed5340aa5b65d1f20eeae4e553a10c1df",
+  "sourceHash": "sha256:9aa00643d18d3227f8ab8a4df9381038da0773882ec041fc183eeceb0ff7b9ed",
+  "runtimeHash": "sha256:caf681a63cc9fb90c675eae35a27c13184ee3a0fe8d6965d2b250b80378ad082",
   "reviewGroundY": -3.05,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:b2e492e658503289e14653277f4e0e6a7334c17607247f783db85f615f257696",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": null,
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:80b5053ac33f68543a342f981521eb32767a1f632e94f3609fb50ccb2d711aea",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
       "path": "materials/brick.matgraph.json",
@@ -31,47 +33,67 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:31362ace7c04e313652da9016fe21793796105fa8a3757c6ab12a1ad9c3ee0fe",
+      "hash": "sha256:acd77bd19d8df3c3d255c2bdeee2b352d8430413cb8e205090125a4dde228588",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -82,52 +104,72 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:9610ec52b200828b6d8e412ac9d08df1d953c3314c2cb28fb0a9016948f727c2",
+      "hash": "sha256:91b1ee3b686baf12e713f7e9758d116e066d47bcc48a80ac2df4222dda0a1e8d",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -138,52 +180,72 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:126f093b271f965ae311a8cf8d1c34db091c195eaaa3b19f246e4fcf8b1968c9",
+      "hash": "sha256:00f272bfe0e4b8893b33ee76285685a78cf809a81585e44c4fda10e6c48e28ac",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -194,52 +256,72 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0501560f7abc2d3c7776e591ce81b07653efbc41b4f867509664d1878993d7ee",
+      "hash": "sha256:ed37b8025637bb0ee496c454aac7da0724ab5df622303741267574e74f143199",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -250,12 +332,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/downstream-silver-gantries-and-brick-headworks.png",
-      "hash": "sha256:40c12bbfcb170a573ffe51e242e29296af82b0bd0c80c078b9b8b78dde3237d6",
+      "hash": "sha256:a351768204d84d34b0de3ade167768d725f47b9bff2065a9c86083531c0a322e",
       "camera": {
         "name": "downstream-silver-gantries-and-brick-headworks",
         "position": [
@@ -272,40 +354,60 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -316,12 +418,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/east-lowered-caisson-and-raised-ram.png",
-      "hash": "sha256:46729fd7c38e9e6f27a4582fac54db1785f4956607800d7df684cd1ec507a574",
+      "hash": "sha256:e8fa4cde00dedaa7628724d53d4be8e019a62a26934006c8ee216c2e15665cd2",
       "camera": {
         "name": "east-lowered-caisson-and-raised-ram",
         "position": [
@@ -338,40 +440,60 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -382,12 +504,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/upper-aqueduct-and-open-tanks.png",
-      "hash": "sha256:ec68b55b5ed9d35e31f64e555c808a80852e2defb694a581ed4b98ff725cb3b0",
+      "hash": "sha256:c3c8c6c58b6feb0f72b70320a8762b63661768b13d245595020a77c6b86671ef",
       "camera": {
         "name": "upper-aqueduct-and-open-tanks",
         "position": [
@@ -404,40 +526,60 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -448,12 +590,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
       }
     },
     {
       "path": "shots/shared/plan-three-stations-and-two-caissons.png",
-      "hash": "sha256:98f1505c6713c073a3edc1d3eec7d819913f27c6280f689173b3e726fb3e1b75",
+      "hash": "sha256:06da9d5ec88148f164e14f192a635b2809b75c1c0d2608c8860a349db75e0b76",
       "camera": {
         "name": "plan-three-stations-and-two-caissons",
         "position": [
@@ -470,40 +612,60 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
         "position": [
+          -58.46135502588004,
           0,
-          0,
-          0
+          -75.25072173820809
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 18646,
+        "triangles": 25034,
         "bounds": {
           "min": [
-            -27.06999969482422,
-            -2.799999952316284,
-            -44.97600173950195
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
           ],
           "max": [
-            28.8700008392334,
-            24.425399780273438,
-            25.149999618530273
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
           ]
         },
         "reviewGroundY": -3.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "67eb1c03-4b90-47ae-ae84-97df3f6cee8a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "421cae0f-82e4-40f7-b58c-3ff86aa5e4ce",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "07bb44aa-41b0-4a28-9990-f3f9204bd1b0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b4f4e91d-88d9-48b4-a148-044189e2bb47"
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
         },
         "loads": [
           "molen.worldgen.structure.canal_du_centre_lift_1"
         ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -514,7 +676,83 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 18648
+        "renderedTriangles": 25036
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:8840052b856a2260076692820e2c81ac14b493b927d56c7a7e9521eae7e65242",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
+        "mode": "geographic-flat-terrain",
+        "placementId": "canal-du-centre-lift-1",
+        "position": [
+          -58.46135502588004,
+          0,
+          -75.25072173820809
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 25034,
+        "bounds": {
+          "min": [
+            -20.40032749902457,
+            102.6500015258789,
+            -49.708939359057695
+          ],
+          "max": [
+            39.75995845068246,
+            129.87539672851562,
+            27.644068911205977
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.40032797021245,
+            102.65000004768372,
+            -49.70893860584474
+          ],
+          "max": [
+            39.75995678496835,
+            129.87539978027343,
+            27.64406658399887
+          ]
+        },
+        "reviewGroundY": -3.05,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick": "d886c8a6-c98b-49f1-b79c-e4f64411582e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5be6f14-3ae6-42f9-8ad3-ef86e3c56c5f",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f45f4130-cda8-448a-a28c-5e646d688a62",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "9f59fa96-f70b-4314-af0a-3dcd603bc973"
+        },
+        "loads": [
+          "molen.worldgen.structure.canal_du_centre_lift_1"
+        ],
+        "selectionBounds": [
+          4.17501158548356,
+          50.48701254279512,
+          4.17681881451644,
+          50.488162383899414
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "canal-du-centre-lift-1"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 25036
       }
     }
   ],

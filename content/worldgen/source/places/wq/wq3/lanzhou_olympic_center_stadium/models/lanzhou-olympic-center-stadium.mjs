@@ -18,7 +18,7 @@ export const surfaces = {
   seat: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.87 },
 };
 const steel = ['b3a48c', 'b8aa92', 'b6a88f', 'b9ac94'].map(rgb);
-const petal = ['b3a691', 'b6ac96', 'b8ab95', 'b7a993', 'b8ad98'].map(rgb);
+const petal = ['c9a36e', 'cfaf83', 'baa17a', 'c5a374', 'c9ae83'].map(rgb);
 const red = ['a47666', 'a16e61', 'a97968', 'a57463'].map(rgb);
 const seat = ['8f9b91', '839b8a', '8e9d93', '83a193', '8f9f90'].map(rgb);
 const plinth = rgb('a6a59b'),
@@ -55,7 +55,7 @@ function annular(out, slot, n, inner, outer, color) {
 function grounds(out, n, detail) {
   const inX = openX - trackWidth,
     inZ = openZ - trackWidth;
-  abox(out, 'grass', [-pitchX, 0, -pitchZ], [pitchX, 0.25, pitchZ], grass);
+  abox(out, 'grass', [-pitchX, -1.5, -pitchZ], [pitchX, 0.25, pitchZ], grass);
   for (let i = 0; i < n; i++) {
     const a = (i * Math.PI * 2) / n,
       b = ((i + 1) * Math.PI * 2) / n;
@@ -101,7 +101,12 @@ function grounds(out, n, detail) {
 function stands(out, detail, n) {
   const count = detail === 'master' ? 12 : detail === 'district' ? 7 : 3;
   const at = (a, t, dy = 0) =>
-    ellipse(a, openX + (standTop - openX) * t, openZ + (standTop - openZ) * t, 0.39 + 20.45 * t + dy);
+    ellipse(
+      a,
+      openX + (standTop - openX) * t,
+      openZ + (standTop - openZ) * t,
+      0.39 + 20.45 * t + dy,
+    );
   for (let i = 0; i < n; i++) {
     const a = (2 * Math.PI * i) / n,
       b = (2 * Math.PI * (i + 1)) / n;
@@ -191,6 +196,14 @@ function roofPetal(out, k, detail) {
 function make(out, detail) {
   const n = detail === 'master' ? 96 : detail === 'district' ? 50 : 14;
   grounds(out, n, detail);
+  annular(
+    out,
+    'base',
+    n,
+    (a) => ellipse(a, outerRadius - 2, outerRadius - 2, 0),
+    (a) => ellipse(a, outerRadius - 2, outerRadius - 2, -1.5),
+    plinth,
+  );
   stands(out, detail, n);
   for (let k = 0; k < 8; k++) roofPetal(out, k, detail);
 }

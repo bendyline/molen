@@ -1,4 +1,14 @@
-# Catacombs of Paris draft review
+# Catacombs of Paris · approximate underground circuit
+
+The [current placement](placement-report.json) joins the independent [Denfert entrance](../catacombs_denfert_entrance/) and [René-Coty exit](../catacombs_rene_coty_exit/). The two portals supply the street buildings. The underground model supplies the landing pads, spiral stairs and galleries. Only the two shaft openings cut the terrain.
+
+The [1857 IGC survey](https://commons.wikimedia.org/wiki/File:Plan_cata_paris_1857_jms.jpg) gives average passage dimensions and the extent of the historic ossuary. The [museum’s visitor information](https://catacombes.paris.fr/visiter/informations-pratiques) supplies the approximate 1.5 km length, 20 m depth and 131 descending and 112 ascending steps. The bends, rooms, shaft positions and vault spacing are schematic. This model is unsuitable for navigation.
+
+The placed review checked both portal approaches at eye height and compared all three models together. The two graded thresholds leave a 10 cm step. At 48 points around the shafts the terrain and surface models leave the treads exposed. The underground checks found a floor and at least 2.04 m of clearance in 761 samples along the route around the barrel. The report lists the open photographs, reviewed views and geometric checks.
+
+## Historical combined draft
+
+The following notes, preview images and older reference observations describe a superseded draft. The exhibition reconstructions, former Fontis exit and planning diagram trace do not form part of the current model.
 
 The stop 7 limestone plaque now has its scalloped tablet, flared pedestal, four lines of verse and the low skull course with closely spaced bone ends. The street tier retains the tablet and pedestal. The Fontis vestibule stair joins a limestone spiral with 83 individual treads in the master and close-up. The street level uses a continuous spiral. The handrail follows the shaft wall to the modeled upper landing. [Entrance preview](preview.png) · [Restored vestibule preview](ossuary-preview.webp) · [Museum restoration photos](https://www.catacombes.paris.fr/sites/default/files/2026-04/Visuels%20Catacombes%20r%C3%A9nov%C3%A9es.pdf)
 

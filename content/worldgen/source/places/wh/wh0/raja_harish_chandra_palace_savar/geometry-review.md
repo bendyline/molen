@@ -1,11 +1,5 @@
-# Raja Harish Chandra’s Palace Ruins exterior review
+# Northern shrine
 
-Review scope is the photographed exposed stupa: broad keyed brick base, narrowing terraces, central south approach and turf at the edges and crown. The archaeological medhi dimensions bound the base. Distinct surface colors describe brick weathering, compression of the setbacks and grass without mapped textures. The historical enclosure and southern vihara are outside the model.
+Use the published widths as the maximum extent of the keyed medhi and estimate each exposed rise at about 0.8 m. Keep the dark red base, lighter orange brick above and green terrace tops distinct in the open photographs. The study plan and commercial images were not used.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:71022a042403f198b822e9a24154e323ec731f1140cdafce5c9d145ac51844fd
-
-Staged runtime hash sha256:943377f54d3021daf586bec938178392a0a605735eda123deb382e0e8852db64
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 95 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Use the published site coordinate for the northern shrine within OSM ruins way 1013952597. The measured 26.21 by 26.61 m base fits the narrow northern part of the enclosure. Its 31 m north edge runs 0.75 m northward toward the east. Align local X with that edge and +Z toward the documented south approach and former vihara. This is an estimate of the surviving stair axis. The OSM area covers multiple remains and stays unmasked. The measured 26.21 by 26.61 m brick base and the short approach share a level floor. Split the difference between 16.41 m world and 17.73 m regional at the surveyed site point. Retain the slope beyond the immediate monument, the southern ruins and separate perimeter buildings. The surrounding houses are clear of the transition. No mapped building is removed.

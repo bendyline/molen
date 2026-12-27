@@ -7,7 +7,9 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-reference.json"
+      "site-reference.json",
+      "harbor-review.water.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -15,7 +17,7 @@
         "assetId": "molen.worldgen.structure.osanbashi_passenger_terminal",
         "output": "assets/places/xn/xn7/osanbashi_passenger_terminal/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:22beda39cc6692fdb814843abef44d64a39e931ca00cee61dba3824b70ed7134"
+        "sha256": "sha256:67bec3536aea57d928b29c2c3a9c34d85a4a56e26bf5046a77fce8c483f1fcc7"
       }
     ],
     "generators": [
@@ -29,7 +31,12 @@
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
@@ -38,7 +45,11 @@
       "preview.png",
       "import-report.json",
       "native-placement-review.json",
-      "medium-fi-report.json"
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "placement-report.json"
     ]
   }
 }

@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Four folded exhibition halls, covered ecological spine and two entry halls. */
 import {
   beam,
@@ -14,14 +15,14 @@ export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', metallic: 0, roughness: 0.86 },
 };
 
-const pale = rgb('d1d0c4');
-const silver = rgb('c2c5bd');
+const pale = rgb('78787e');
+const silver = rgb('aaa9ac');
 const grey = rgb('afb2aa');
 const graphite = rgb('808987');
 const deep = rgb('4e5b5c');
 const glass = rgb('56676c');
-const gold = rgb('bd9b43');
-const goldShade = rgb('ac872e');
+const lightEdge = rgb('d2d0bf');
+const endTrim = rgb('babbb2');
 const stone = rgb('a3a29a');
 
 function face(out, slot, points, tint) {
@@ -34,20 +35,25 @@ function roofPanel(out, stations, footprint, depthShift, detail, mirror, accent 
     const [x0, y0] = stations[i - 1];
     const [x1, y1] = stations[i];
     const a = [x0, y0, z0];
-    const b = [x0, y0 + mirror * 0.59, z1 + depthShift * i];
-    const c = [x1, y1 + mirror * 0.59, z1 + depthShift * i];
+    const b = [x0, y0 + mirror * 0.25, z1 + depthShift * i];
+    const c = [x1, y1 + mirror * 0.25, z1 + depthShift * i];
     const d = [x1, y1, z0];
-    const color = i % 2 === 0 ? pale : silver;
+    const color = z1 < -50 ? lightEdge : i % 2 === 0 ? pale : silver;
     face(out, 'roof', [a, b, c, d], color);
+    // Drop the roof edge to the corresponding glazing lintel. This closes
+    // the taller end of each fold as well as its two exposed gables.
+    const sill = Math.min(...stations.map(([, height]) => height)) > 14 ? 13.7 : 10.4;
+    const floor = ([x, , z]) => [x, sill, z];
+    face(out, 'fascia', [floor(a), floor(d), floor(c), floor(b)], grey);
+    if (i === 1) face(out, 'fascia', [a, floor(a), floor(b), b], silver);
+    if (i === stations.length - 1) face(out, 'fascia', [d, c, floor(c), floor(d)], silver);
     for (const [p, q, side] of [
       [d, a, -1],
       [b, c, 1],
     ]) {
-      const thickness = side === accent ? 1.48 : 0.74;
-      const under = ([x, y, z]) => [x, y - thickness, z];
-      face(out, 'fascia', [q, p, under(p), under(q)], side === accent ? gold : grey);
+      face(out, 'fascia', [q, p, floor(p), floor(q)], side === accent ? lightEdge : grey);
     }
-    if (detail.divisions < 16) continue;
+    if (detail.divisions < 12) continue;
     for (let j = 1; j < 6; j++) {
       const k = j / 6;
       const s = a.map((v, n) => v + (b[n] - v) * k);
@@ -57,9 +63,9 @@ function roofPanel(out, stations, footprint, depthShift, detail, mirror, accent 
         'trim',
         [s[0], s[1] + 0.065, s[2]],
         [t[0], t[1] + 0.065, t[2]],
-        0.07,
-        0.095,
-        silver,
+        2.15,
+        0.16,
+        lightEdge,
       );
     }
   }
@@ -70,21 +76,20 @@ function hall(out, info, detail) {
   const expandedX0 = x0 - 2.0;
   const expandedX1 = x1 + 2.6;
   const w = expandedX1 - expandedX0;
-  box(out, 'base', [x0 - 0.7, 0, z0 - 0.7], [x1 + 0.7, 0.65, z1 + 0.75], stone);
+  box(out, 'base', [x0 - 0.7, -2, z0 - 0.7], [x1 + 0.7, 0.65, z1 + 0.75], stone);
   box(out, 'glass', [x0, 0.6, z0], [x1, 13.92, z1], glass);
   const profile = [
-    [0, 14.42],
-    [0.25, 15.98],
-    [0.365, 14.75],
-    [0.606, 17.29],
-    [0.814, 15.2],
-    [1, 14.48],
+    [0, 14.5],
+    [0.25, 17.5],
+    [0.5, 15.5],
+    [0.75, 17.5],
+    [1, 14.5],
   ];
   roofPanel(
     out,
     profile.map(([t, y]) => [expandedX0 + t * w, y + mirror * (0.06 - t * 0.13)]),
     [z0 - 2.57, z1 + 1.96],
-    0.22 * mirror,
+    0,
     detail,
     mirror,
   );
@@ -145,12 +150,12 @@ function hall(out, info, detail) {
 }
 
 function corridor(out, detail) {
-  box(out, 'base', [-23.3, 0, -105.8], [24.1, 0.62, 109.1], stone);
-  box(out, 'glass', [-20.5, 0.6, -110.9], [19.4, 10.82, 110.9], glass);
+  box(out, 'base', [-24.5, -2, -105.8], [24.1, 0.62, 109.1], stone);
+  box(out, 'glass', [-24.1, 0.6, -110.9], [19.4, 10.82, 110.9], glass);
   roofPanel(
     out,
     [
-      [-22, 10.76],
+      [-24.4, 10.76],
       [-10.3, 13.62],
       [4.8, 13.73],
       [20.7, 10.82],
@@ -170,7 +175,7 @@ function corridor(out, detail) {
 function entries(out, detail) {
   for (const s of [-1, 1]) {
     const z = s * 109.3;
-    box(out, 'base', [-48, 0, z - 22.3], [47.9, 0.7, z + 22.1], stone);
+    box(out, 'base', [-48, -2, z - 22.3], [47.9, 0.7, z + 22.1], stone);
     box(out, 'glass', [-46, 0.6, z - 9.8], [45.9, 11.65, z + 10.25], deep);
     roofPanel(
       out,
@@ -183,7 +188,7 @@ function entries(out, detail) {
         [50.7, 14.01],
       ],
       [z - 16.2, z + 17.3],
-      0.09 * s,
+      0,
       detail,
       s > 0 ? 0.1695 : 0,
       s > 0 ? 1 : 0,
@@ -208,19 +213,22 @@ function entries(out, detail) {
       );
     }
   }
-  box(out, 'fascia', [49.5, 0.36, 105.5], [52.0, 17.14, 111.4], goldShade);
+  box(out, 'fascia', [49.5, 0.36, 105.5], [52.0, 17.14, 111.4], endTrim);
 }
 
 function build(out, detail) {
-  hall(out, { x0: -154, x1: -17.8, z0: 7, z1: 101.8, mirror: 1 }, detail);
-  hall(out, { x0: 17.4, x1: 151.5, z0: 11.9, z1: 98.9, mirror: -1 }, detail);
-  hall(out, { x0: -153, x1: -18, z0: -106.2, z1: -7.1, mirror: -1 }, detail);
-  hall(out, { x0: 18.5, x1: 150.2, z0: -112.1, z1: -8.4, mirror: 1 }, detail);
+  // The two western zones share a long roof, while the eastern wing stops short on the north side.
+  hall(out, { x0: -174, x1: -24, z0: -106, z1: 49, mirror: 1 }, detail);
+  hall(out, { x0: 15, x1: 164, z0: 49, z1: 123, mirror: -1 }, detail);
+  hall(out, { x0: 15, x1: 164, z0: -33, z1: 43, mirror: 1 }, detail);
+  hall(out, { x0: 15, x1: 164, z0: -108, z1: -56, mirror: -1 }, detail);
   corridor(out, detail);
   entries(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { divisions: 5 });
-export const buildDistrict = (out) => build(out, { divisions: 8 });
-export const buildStreet = (out) => build(out, { divisions: 16 });
-export const buildCloseup = (out) => build(out, { divisions: 28 });
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, { divisions: 5 }),
+  buildDistrict: (out) => build(out, { divisions: 8 }),
+  buildStreet: (out) => build(out, { divisions: 16 }),
+  buildCloseup: (out) => build(out, { divisions: 28 }),
+});

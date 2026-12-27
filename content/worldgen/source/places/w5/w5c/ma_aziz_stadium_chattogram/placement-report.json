@@ -1,0 +1,548 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ma_aziz_stadium_chattogram",
+  "inputHash": "sha256:07a7315064e88fbce9d0155b3c49980493396f3a5f64c0dd6ddc7f623ec69a1c",
+  "sourceHash": "sha256:f97219ceb406a16c6e77acfe0c56e0678928e1a9d4692f6010be3234995f90ba",
+  "runtimeHash": "sha256:c953b3a0064a8d06d19d7ed33ee0f8e7c01c894c92f30267fe304494a5fddfc7",
+  "placementHash": "sha256:f09e564de043379aa81ca06c125cabe9955e73810bd292f8669a622413faab2e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ma.aziz.stadium.chattogram",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "ma.aziz.stadium.chattogram",
+    "title": "MA Aziz Stadium",
+    "asset": "molen.worldgen.structure.ma_aziz_stadium_chattogram",
+    "anchor": [
+      91.82442512981147,
+      22.345884249855214
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/7477925",
+    "note": "OSM relation 7477925 v5 defines the stadium building, with outer way 516114707 v2 and inner way 516114706 v6. The latter also defines the pitch in relation 7480532. Retain the outer ring centre, with +Z south. The earlier draft mistook the stadium building perimeter for the pitch edge. The surrounding grounds of relation 7477923 are outside this asset.",
+    "minLevel": 13,
+    "mapIdentity": {
+      "names": [
+        "MA Aziz Stadium",
+        "District Stadium",
+        "M. A. Aziz Stadium"
+      ],
+      "maxDistance": 120,
+      "featureIds": [
+        "way/516114707",
+        "way/516114706",
+        "relation/7477925",
+        "relation/7477923",
+        "relation/7480532"
+      ]
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.04,
+          108.219
+        ],
+        [
+          -28.029,
+          103.666
+        ],
+        [
+          -42.392,
+          94.827
+        ],
+        [
+          -57.99,
+          84.063
+        ],
+        [
+          -68.584,
+          71.695
+        ],
+        [
+          -78.077,
+          54.229
+        ],
+        [
+          -86.015,
+          32.9
+        ],
+        [
+          -91.256,
+          -5.082
+        ],
+        [
+          -91.236,
+          -30.552
+        ],
+        [
+          -86.51,
+          -47.784
+        ],
+        [
+          -81.393,
+          -62.099
+        ],
+        [
+          -72.971,
+          -74.456
+        ],
+        [
+          -58.608,
+          -88.204
+        ],
+        [
+          -45.841,
+          -96.207
+        ],
+        [
+          -33.28,
+          -102.419
+        ],
+        [
+          -17.444,
+          -106.85
+        ],
+        [
+          -4.945,
+          -108.274
+        ],
+        [
+          11.518,
+          -107.017
+        ],
+        [
+          28.311,
+          -102.007
+        ],
+        [
+          44.321,
+          -93.681
+        ],
+        [
+          48.676,
+          -89.573
+        ],
+        [
+          55.307,
+          -83.094
+        ],
+        [
+          65.448,
+          -74.189
+        ],
+        [
+          77.124,
+          -59.405
+        ],
+        [
+          83.93,
+          -43.153
+        ],
+        [
+          88.213,
+          -21.479
+        ],
+        [
+          91.003,
+          2.599
+        ],
+        [
+          92.619,
+          25.642
+        ],
+        [
+          88.583,
+          46.225
+        ],
+        [
+          75.188,
+          69.357
+        ],
+        [
+          58.684,
+          87.925
+        ],
+        [
+          40.532,
+          98.901
+        ],
+        [
+          26.097,
+          104.289
+        ],
+        [
+          8.862,
+          107.017
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the stadium outer wall on way 516114707. Keep the open pitch clear and preserve buildings outside the stadium ring."
+    },
+    "bounds": [
+      91.82353783,
+      22.3449112,
+      91.82532566,
+      22.34685779
+    ],
+    "terrainReference": {
+      "anchor": [
+        91.82442512981147,
+        22.345884249855214
+      ],
+      "modelHeight": 0,
+      "basis": "Read the central datum on the graded playing surface."
+    }
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 257 × 257 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "ma.aziz.stadium.chattogram",
+    "status": "preview",
+    "datum": "terrain",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "ma-aziz-pitch-01",
+        "elevation": 19.5,
+        "gradeHash": "sha256:c5e127ec272e0d915d74f0eb78410ac1f14bd77a803763ae069af66818abd524",
+        "basis": "The two open grids place the centre near 19.5 m. Use a level oval under the playing surface. Overlapping bands follow the inside edge of OSM building relation 7477925, tapering under the galleries before the neighbouring buildings."
+      },
+      {
+        "name": "ma-aziz-pitch-02",
+        "elevation": 19.5,
+        "gradeHash": "sha256:7630c08cd963b85aaa49af87c5f486afac6e165349f48b030a7e43647f12f4be",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-03",
+        "elevation": 19.5,
+        "gradeHash": "sha256:58525055adf0334ab0a4ac3f68ae57337dd3b85b71f65f9efe359fc06d8ccc11",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-04",
+        "elevation": 19.5,
+        "gradeHash": "sha256:2c55cd4530095ca139432d387343081a4471835f02504242b7a0311ff73f3cc1",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-05",
+        "elevation": 19.5,
+        "gradeHash": "sha256:d8f0868d306cd67962c1b5872c9d0d81ccd34f81f92d3d0aa830dfedc070a2e6",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-06",
+        "elevation": 19.5,
+        "gradeHash": "sha256:06cc101c44abe508c02a9c4363f035905a909df5addb1a6081b76c7fd53df8a9",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-07",
+        "elevation": 19.5,
+        "gradeHash": "sha256:44c460f1af42e6aa2a20fb9c174a252a23ec41dbd49d8ab97bcf315454c1ad46",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-08",
+        "elevation": 19.5,
+        "gradeHash": "sha256:4b2b83b5537a19fa651550e6b150dde0f2f86652c61b3c0b2cfc4d0ce0d69277",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-09",
+        "elevation": 19.5,
+        "gradeHash": "sha256:e368cfc23616ae1fd1aaa945d42043ebf3eff3e55db3539814bd32527fa4b28a",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-10",
+        "elevation": 19.5,
+        "gradeHash": "sha256:4c6151525570acf879bfefffe6812fe49267a4fc41cb3c7b11c17197e27c538d",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-11",
+        "elevation": 19.5,
+        "gradeHash": "sha256:b423ed402aa5fd65370a311f4e6470eba41f899c6fe339c5d0b63f273f3e1331",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      },
+      {
+        "name": "ma-aziz-pitch-12",
+        "elevation": 19.5,
+        "gradeHash": "sha256:16d79d8ed81d0b3cba59f36e72487c5dca8ee804027be3d3a70fd4e903357a13",
+        "basis": "Maintain the 19.5 m field level on the next section of the mapped oval, with the outer stands and surrounding streets following the slope."
+      }
+    ],
+    "footprintWays": [],
+    "footprintRelations": [
+      "relation/7477925"
+    ],
+    "mappedControls": [
+      "way/516114706",
+      "way/516114707"
+    ],
+    "publishedOutlineIds": [
+      6350804323124902
+    ],
+    "siteWidthMeters": 407,
+    "ungraded": {
+      "supports": {},
+      "base": 19.375398755073547,
+      "baseR": 19.665896892547607,
+      "structure": 19.375398755073547,
+      "modelMin": 11.375398635864258,
+      "modelMax": 54.815399169921875,
+      "planetGaps": [
+        -13.413518751605125,
+        -6.308815437127805,
+        4.241138489128389
+      ],
+      "regionalGaps": [
+        -13.928771023227227,
+        -7.2030872464210915,
+        4.063280118791454
+      ],
+      "baseVertices": 1293,
+      "footings": [
+        -13.413518751605125,
+        -10.563577822652178,
+        -2.1232472484532536
+      ],
+      "highestPoint": [
+        68.502685546875,
+        -24.932937622070312
+      ],
+      "mappedParts": 3,
+      "nearby": 154
+    },
+    "graded": {
+      "supports": {},
+      "base": 19.499972462654114,
+      "baseR": 19.499972462654114,
+      "structure": 19.499972462654114,
+      "modelMin": 11.499972343444824,
+      "modelMax": 54.939971923828125,
+      "planetGaps": [
+        -13.288945044024558,
+        -6.184241729547239,
+        0.05499923229217529
+      ],
+      "regionalGaps": [
+        -14.094695453120721,
+        -7.369011676314585,
+        0.05499923229217529
+      ],
+      "baseVertices": 1293,
+      "footings": [
+        -13.288945044024558,
+        -10.439004115071612,
+        -1.9986735408726872
+      ],
+      "highestPoint": [
+        1.649993896484375,
+        10.05999755859375
+      ],
+      "mappedParts": 3,
+      "nearby": 154
+    }
+  },
+  "fixtureHash": "sha256:c844cb07d84c1486b16813c36ef9309b8fd1d1282b081f056e54cc3219034b4c",
+  "sourceTiles": [
+    {
+      "path": "hd-15-24741-14296",
+      "hash": "sha256:26fff2f729ba9bf3872826094a15e09bdd7f8417c34d4074358c7ab2a130283f"
+    },
+    {
+      "path": "hd-15-24742-14296",
+      "hash": "sha256:9a52cea8d42e8df5a8e8621b652767a7b95067f7d5ffbb011e751e282a969cba"
+    },
+    {
+      "path": "world-13-6185-3574",
+      "hash": "sha256:bc8ea26018aed5d56de8bcee94f373b37e39a340b010d600e0de84d885811907"
+    },
+    {
+      "path": "terrarium-14-12370-7148",
+      "hash": "sha256:867f8ea4c7fbcc22446d63029eefc6f3d456d856a3b245182971f42e6f06a5bd"
+    },
+    {
+      "path": "terrarium-14-12371-7148",
+      "hash": "sha256:82111c55da75460d9e4fc8fca28d83ef7b9d0de5077be47248b7489cec19c889"
+    },
+    {
+      "path": "osm-516114706.json",
+      "hash": "sha256:6653548030844db3c3502fe70d3246d60d4a4d16ccddbddc92839215c541f456"
+    },
+    {
+      "path": "osm-516114707.json",
+      "hash": "sha256:58898f15da7d6fbc0fe1bd59d377bbf9b91fbbf3392d27e3bc50eed805479378"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:4b2bf217f81c53b8b1ceab99fea82057c4149439eb707935877bf9a83dfc10be",
+      "camera": {
+        "eye": [
+          161,
+          187.37539875507355,
+          209
+        ],
+        "look": [
+          0,
+          23.375398755073547,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:98d274a4b7cd3099fc951676857d108d3b33b7dae7ea328d702856d6b6f8b6d8",
+      "camera": {
+        "eye": [
+          0,
+          1069.4999724626541,
+          0
+        ],
+        "look": [
+          0,
+          19.499972462654114,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d4933f8435771a15a80139851e908f3f7008024e186c00960b7867bd6089883e",
+      "camera": {
+        "eye": [
+          161,
+          187.4999724626541,
+          209
+        ],
+        "look": [
+          0,
+          23.499972462654114,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:4c9e5e8df7286c9889571b162746328ddfec2bff531a834fd086bbcc279dfbf9",
+      "camera": {
+        "eye": [
+          -161,
+          187.4999724626541,
+          -209
+        ],
+        "look": [
+          0,
+          23.499972462654114,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:397b470ef35cb193b2f3c67c970ff089eafe2896b8f23045a69966bbe4c23b5e",
+      "fixtureHash": "sha256:9d23aa579bd9234a007dc1d1b86a918298a364df4e2f060c6b2f39d1a95e9fc7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:8bf52202f951abdbdde9a8710cea89cdb30266a0013878c14a92882db0f2fe78",
+          "camera": {
+            "eye": [
+              161,
+              187.4999724626541,
+              209
+            ],
+            "look": [
+              0,
+              23.499972462654114,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:33f6b3b0dc3709308b0be673461fbb6f6e27b12b664415470b5fae2d167ba1fb",
+      "fixtureHash": "sha256:9d23aa579bd9234a007dc1d1b86a918298a364df4e2f060c6b2f39d1a95e9fc7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:52ac3d376106bd82c86a07e5d2f4ec6de51b0c695f11991b0bba21fdc019c1e4",
+          "camera": {
+            "eye": [
+              161,
+              187.4999724626541,
+              209
+            ],
+            "look": [
+              0,
+              23.499972462654114,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:f54064a6c7adfe1046cda6d5053e51358c9f35583d415136ae77a203d09495fc",
+      "fixtureHash": "sha256:9d23aa579bd9234a007dc1d1b86a918298a364df4e2f060c6b2f39d1a95e9fc7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:d45edf2671cd37f46205c50ae816d363c4ff129209df071f476984fdbc924f84",
+          "camera": {
+            "eye": [
+              161,
+              187.4999724626541,
+              209
+            ],
+            "look": [
+              0,
+              23.499972462654114,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:f54064a6c7adfe1046cda6d5053e51358c9f35583d415136ae77a203d09495fc",
+      "fixtureHash": "sha256:9d23aa579bd9234a007dc1d1b86a918298a364df4e2f060c6b2f39d1a95e9fc7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:d45edf2671cd37f46205c50ae816d363c4ff129209df071f476984fdbc924f84",
+          "camera": {
+            "eye": [
+              161,
+              187.4999724626541,
+              209
+            ],
+            "look": [
+              0,
+              23.499972462654114,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The pink controls trace the OSM outer and inner stadium walls. The corrected model follows both and the HD rectangle within the open pitch is suppressed. The swimming pool and surrounding buildings remain outside the grade. The field was partly hidden by a slope on both terrain products. With the local grade, grass and wicket sit 0.03 and 0.055 m above terrain. The skirt reaches at least 1.99 m into the slope and the stand tops remain visible. The four mapped level views show continuous open grass and stable galleries as rows resolve."
+}

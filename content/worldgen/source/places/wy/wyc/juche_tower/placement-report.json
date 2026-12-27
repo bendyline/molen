@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.juche_tower",
-  "inputHash": "sha256:1b0f987acea654c77a44434951735cea777828a756be7d449418e0cc29f725af",
+  "inputHash": "sha256:73740232620e6bf10d4eb19784d3b338ec0da6df1fcd8b3ca5dfe33e27c960c9",
+  "sourceHash": "sha256:e3680f4676c4beab3abec02a00eed84cb8954fa8a21571f2ad19d6f6606095bf",
+  "runtimeHash": "sha256:2a74edf78f1755403ce28383422a830cf561eb872c73b31ad849cab4c9dc3910",
   "placementHash": "sha256:e5ec0e6764e783279a3ebf4710ce45dd0390fc429a7e44f62259dd0055051b2e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "juche.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "juche.tower",
     "title": "Juche Tower",
@@ -90,5 +98,211 @@
     "source": "https://www.openstreetmap.org/way/31647011",
     "note": "The axis of the shaft stands 0.6 m from the anchor. Terrace, stair and forecourt are graded in terrain/site-grades.json: the terrace at 15 m, the forecourt at 11.4 m, the river front at 8.4 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at zero within 1 mm for the flat bases of Incheon Tri-Bowl and Seoul City Hall) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:02b3dad8ea2239060f67d133f883247a54e0c312931297f8723ddafb2b921bf1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4f22c7d5230770a73b8a47008feb01e64dbe7da473c2514212aee2a984dbb40e",
+          "camera": {
+            "eye": [
+              0,
+              3515,
+              0
+            ],
+            "look": [
+              0,
+              27.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fdc93eaf9e81c46f240bc7053f4c70d9bb9c561ed45f146cd6809e9ad70b3019",
+          "camera": {
+            "eye": [
+              -338.3296486998243,
+              163.61399999999998,
+              56.146159500481396
+            ],
+            "look": [
+              0,
+              27.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a3ee7396dbb4caefa06731221e642cfdc5fc390c12a14042941823453c89458b",
+          "camera": {
+            "eye": [
+              338.3296486998243,
+              163.61399999999998,
+              -56.146159500481396
+            ],
+            "look": [
+              0,
+              27.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:4bdcba36986a9093250b9a757e356dfd3d5b3977bc146339acb76c173013010f",
+          "camera": {
+            "eye": [
+              -291.8812513347789,
+              45,
+              -69.32052451650712
+            ],
+            "look": [
+              0,
+              95,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:54b88129d167a823e4591f5938bbc7bd4cf42a6bd3c928eb522267d4724701b6",
+          "camera": {
+            "eye": [
+              -107.24194309838313,
+              21,
+              -2.857558482893708
+            ],
+            "look": [
+              -19.920886919095306,
+              29,
+              -2.675493292201949
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:52a839dbc0045272cea535bf4b76fb138f1eebe5a885ecfc5503e01dbdae94a9",
+          "camera": {
+            "eye": [
+              -39.08765394270556,
+              155,
+              17.440049003810028
+            ],
+            "look": [
+              -0.5278160508127194,
+              171,
+              0.49133513664754813
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:773f790845f0e547c5247aa08952ec568290a3be0fca398b9786cdec247bf048",
+          "camera": {
+            "eye": [
+              154.81923188820687,
+              75,
+              170.38487443885867
+            ],
+            "look": [
+              0,
+              91,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:179b29c3e1904c6f8adefb36c6679c299986b993d32d790a9939409539203610",
+    "features": [
+      "way/31647011 v27"
+    ],
+    "base": 15,
+    "baseR": 15,
+    "structure": 15,
+    "contacts": [
+      {
+        "maxGap": -0.9999707937240601,
+        "half": -1,
+        "probes": 42,
+        "below": 42,
+        "maxEmbed": 5.059181510612916,
+        "minY": 9.96999979019165
+      },
+      {
+        "maxGap": -0.9999707937240601,
+        "half": 1,
+        "probes": 42,
+        "below": 42,
+        "maxEmbed": 5.0713892353503525,
+        "minY": 9.96999979019165
+      }
+    ],
+    "planetGaps": [
+      -5.079297430177235,
+      0.03694965931038041,
+      0.6877083712164449
+    ],
+    "regionalGaps": [
+      -5.0713892353503525,
+      0.03694965931038041,
+      0.6877083712164449
+    ],
+    "groundLifecycle": {
+      "applicable": true,
+      "hiddenRestored": true,
+      "visibleOpen": true,
+      "visibleCapped": false,
+      "unchanged": false
+    },
+    "grades": [
+      {
+        "name": "Juche Tower terrace, Pyongyang",
+        "hash": "sha256:d0cd3eb67167c028ede082e5bddf8362a6fa8ac43f30dc31ed796afe48caa24d"
+      },
+      {
+        "name": "Juche Tower stair and forecourt, Pyongyang",
+        "hash": "sha256:231f11463f037fecb26e5bb3c2d90d1376ed09f48e4db5f58e5f8b8b67590e32"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27831-12521",
+      "hash": "sha256:2bac9312490f2b5177f1dc3fd4c964b68f0a03f6b77d45e8d3af78a966fadb47"
+    },
+    {
+      "path": "world-13-6957-3130",
+      "hash": "sha256:cc3de287d6a7378b45a0eb5d4ab8e116bff58001b4b2af278f901c43267b3d48"
+    },
+    {
+      "path": "terrarium-14-13915-6260",
+      "hash": "sha256:b01b1ded3f12d2922b2f625663e3d01331d5a002cb2d7418b736fc19e9626f53"
+    }
+  ],
+  "notes": "The mapped tower faces the river across its terraced approach. The red top is visible in the distant view over the group. The lower stairs and upper terrace use distinct ground levels. All 84 low probes reach both grids. The opening starts 44.6 m from center at the stairs. The shared stage opens it when visible and restores the hill on unload."
 }

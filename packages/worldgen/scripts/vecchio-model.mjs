@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildVecchio } from './vecchio-geometry.mjs';
 
@@ -12,8 +13,7 @@ const source = new URL(
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
   frame = read('map-frame.json'),
   r = frame.reconstruction,
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
       const v = parseInt(s, 16) / 255;
@@ -39,8 +39,7 @@ function build(out, detail) {
     if (first.reduce((n, v, k) => n + v * target[k], 0) < 0) ps = ps.toReversed();
     const tile = role === 'wall' ? 1 / 1.8 : role === 'roof' || role === 'stone' ? 0.5 : 1.5,
       verticalTile = role === 'wall' ? 1 / 1.5 : tile,
-      tint = palette[role],
-      color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
+      color = palette[role];
     if (
       detail &&
       ps.length === 4 &&
@@ -99,8 +98,8 @@ function build(out, detail) {
 }
 export const buildVecchioSkyline = outward((o) => build(o, 0), { grade: -2 }),
   buildVecchioDistrict = outward((o) => build(o, 1), { grade: -2 }),
-  buildVecchioStreet = outward((o) => build(o, 2), { grade: -2 }),
-  buildVecchioCloseup = outward((o) => build(o, 3), { grade: -2 });
+  buildVecchioStreet = layered(outward((o) => build(o, 2), { grade: -2 })),
+  buildVecchioCloseup = layered(outward((o) => build(o, 3), { grade: -2 }));
 export const vecchioStudy = {
   id: 'palazzo_vecchio',
   key: 'palazzo_vecchio',
@@ -110,7 +109,7 @@ export const vecchioStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildVecchioCloseup,
+  build: outward((o) => build(o, 3), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

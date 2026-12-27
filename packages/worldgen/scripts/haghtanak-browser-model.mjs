@@ -202,3 +202,5 @@ export const buildHaghtanakSkyline = layered((out) => build(out, false));
 export const buildHaghtanakDistrict = layered((out) => build(out, true));
 export const buildHaghtanakMediumFi = (out) => build(out, true, true);
 export const buildHaghtanakStreet = layered((out) => build(out, true, 'street'));
+
+export const buildHaghtanakCloseup = layered(buildHaghtanakMediumFi);

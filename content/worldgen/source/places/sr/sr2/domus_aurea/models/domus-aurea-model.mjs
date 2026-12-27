@@ -874,10 +874,60 @@ function galleries(out, detail, sections, westRooms = false) {
   }
 }
 
+// At skyline range show the full gallery circuit and the open oculus. Use the same
+// roof profiles and centerlines, omitting the interior doors, stairs and furniture.
+function distantGalleries(out) {
+  const longRoom = (frame, half, spring, rise) => {
+    const end = (z) =>
+      [
+        [-half, 0],
+        [half, 0],
+        [half, spring],
+        [0, spring + rise],
+        [-half, spring],
+      ].map(([x, y]) => frame.point(x, y, z));
+    loft(out, 'vault', [end(0), end(frame.length)], limestone);
+  };
+  longRoom(basis(controls.entrance, controls.gallery24End), 3.16, 5.27, 2.17);
+  longRoom(basis(controls.gallery24End, controls.westLanding), 2.05, 2.8, 1.45);
+  longRoom(basis(controls.westLanding, controls.westGalleryHead), 1.93, 2.8, 1.64);
+  longRoom(basis(controls.cryptoporticoWest, controls.cryptoporticoEast), 2.25, 3.1, 1.85);
+  const { west, east } = visitorRouteSections();
+  for (const { frame, half, spring, rise } of [...west, ...east])
+    longRoom(frame, half, spring, rise);
+  for (const { center, roomHalf, depth, spring, rise } of roomDoors(west[0])) {
+    const point = west[0].frame.point;
+    const end = (d) => {
+      const [x, , z] = point(-west[0].half - d, 0, center);
+      return [x, z];
+    };
+    longRoom(basis(end(0), end(depth)), roomHalf, spring, rise);
+  }
+  const { octagonApothem, lintelY, oculusRadius, oculusY } = controls;
+  const back = octagonApothem + 1.12;
+  const radius = back / Math.cos(tau / 16);
+  const rim = (y, r) => radialRing(y, r, r, 8, [0, 0], tau / 16);
+  loft(out, 'brick', [rim(0, radius), rim(lintelY, radius)], brick, { cap: false });
+  loft(
+    out,
+    'vault',
+    [rim(lintelY, radius), rim(oculusY - 1.8, octagonApothem), rim(oculusY, oculusRadius)],
+    limestone,
+    { cap: false },
+  );
+  for (const [i, depth] of [7.7, 0, 4.22, 5.18, 6.05, 5.18, 4.22].entries()) {
+    if (!depth) continue;
+    const angle = (i * tau) / 8;
+    const radial = (d) => [d * Math.sin(angle), d * Math.cos(angle)];
+    longRoom(basis(radial(back), radial(back + depth)), 1.82, 3.04, 1.27);
+  }
+}
+
 export function buildDomusAurea(out, tier) {
   const detail = tiers[tier];
   retainingWalls(out);
-  const westEntrance = westernSector(out, detail, tier !== 'skyline');
+  if (tier === 'skyline') return distantGalleries(out);
+  const westEntrance = westernSector(out, detail, true);
   if (!westEntrance) return;
   octagonalHall(out, detail);
   const northGallery = cryptoportico(out, detail);
@@ -888,7 +938,7 @@ export function buildDomusAurea(out, tier) {
   landingRoom(out, [endOf(west.at(-1), true), northGallery, endOf(east[0], false)], detail);
 }
 
-export const buildSkyline = outwardFaces((out) => buildDomusAurea(out, 'skyline'), { grade: -2 });
+export const buildSkyline = outwardFaces((out) => buildDomusAurea(out, 'skyline'), { grade: -2, maxTriangles: 1000 });
 export const buildDistrict = outwardFaces((out) => buildDomusAurea(out, 'district'), { grade: -2 });
 export const buildStreet = outwardFaces((out) => buildDomusAurea(out, 'street'), { grade: -2 });
 export const buildCloseup = outwardFaces((out) => buildDomusAurea(out, 'closeup'), { grade: -2 });

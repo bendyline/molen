@@ -1,0 +1,282 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.peace_palace_the_hague",
+  "inputHash": "sha256:519a280219b3d9b4083152734ee4707fbad115587098a859c3c28f76abc534cb",
+  "sourceHash": "sha256:0f574fe69bc7df3907575e41290b9c8dba470c2560ed6c05da3a9b0e10b3d425",
+  "runtimeHash": "sha256:34b1a4a105b275e144b4895d57583d9c0544ceb52d386c6017fde253467b75b5",
+  "placementHash": "sha256:2d6098590f3d807338430923e3001c34fce5e3df747b4276e36534aba7a7b2b4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.hague.peace.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "the.hague.peace.palace",
+    "title": "Peace Palace",
+    "asset": "molen.worldgen.structure.peace_palace_the_hague",
+    "anchor": [
+      4.2955,
+      52.0866
+    ],
+    "heading": 1.8784,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/relation/3590044",
+    "note": "Walls of relation 3590044 give the heading, with +Z to the front facing Carnegieplein and the bell tower at its left end, where part 1312875279 is mapped.",
+    "mapIdentity": {
+      "wikidata": "Q834448",
+      "names": [
+        "Vredespaleis",
+        "Peace Palace"
+      ],
+      "maxDistance": 60
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -41,
+          -7.8
+        ],
+        [
+          -41,
+          22
+        ],
+        [
+          -27.4,
+          22
+        ],
+        [
+          -27.4,
+          25.4
+        ],
+        [
+          37.8,
+          25.4
+        ],
+        [
+          37.8,
+          -7.8
+        ],
+        [
+          33,
+          -7.8
+        ],
+        [
+          33,
+          -33
+        ],
+        [
+          34.5,
+          -33
+        ],
+        [
+          34.5,
+          -56.4
+        ],
+        [
+          30,
+          -58
+        ],
+        [
+          26,
+          -58
+        ],
+        [
+          -29,
+          -58
+        ],
+        [
+          -33,
+          -58
+        ],
+        [
+          -38,
+          -56.4
+        ],
+        [
+          -38,
+          -33
+        ],
+        [
+          -36,
+          -33
+        ],
+        [
+          -36,
+          -7.8
+        ]
+      ],
+      "basis": "Walls of the 1913 palace from relation 3590044, grown by about one metre, with both tower parts inside. The later wings on the garden side stay with the map."
+    },
+    "bounds": [
+      4.294553996839267,
+      52.08611462158318,
+      4.296012906534124,
+      52.08698603494313
+    ],
+    "terrainReference": {
+      "anchor": [
+        4.2955,
+        52.0866
+      ],
+      "modelHeight": 0,
+      "basis": "Street level beside the palace, read from open terrain."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6a0bd5334faeac23284d03ba1d876634a99da599727e358c39ace812ca90d943",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:85bad2ff39d29e1b5c9597bde3a5e2c1ce07d46b97229c8710196e3a24656555",
+          "camera": {
+            "eye": [
+              0,
+              808.0109536647797,
+              0
+            ],
+            "look": [
+              0,
+              16.970953664779664,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:1e0d9d4da95fd082f41efe5facaaa86bd377eecf8ce12f7c9b37ac0044915a4a",
+          "camera": {
+            "eye": [
+              188.70073583662526,
+              115.39655366477966,
+              -160.635523372871
+            ],
+            "look": [
+              0,
+              16.970953664779664,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f1f89293f235b936acbcc290fe443b0629ccb911606fc48e08cc7d467e291f13",
+          "camera": {
+            "eye": [
+              -188.70073583662526,
+              115.39655366477966,
+              160.635523372871
+            ],
+            "look": [
+              0,
+              16.970953664779664,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:180a8e3b58ee3cf159b0509425e80425474f3cba597147354197d85805e4f6a5",
+    "base": 8.010953664779663,
+    "baseR": 7.981598377227783,
+    "structure": 8.010953664779663,
+    "contacts": [
+      {
+        "maxGap": -1.8467795848846436,
+        "half": -1,
+        "probes": 130,
+        "below": 130,
+        "maxEmbed": 1.9993674755096436,
+        "minY": 6.0115861892700195
+      },
+      {
+        "maxGap": -1.8467795848846436,
+        "half": 1,
+        "probes": 126,
+        "below": 126,
+        "maxEmbed": 2.2404267653316765,
+        "minY": 6.0115861892700195
+      }
+    ],
+    "planetGaps": [
+      -2.2404267653316765,
+      -1.9993674755096436,
+      -1.8467795848846436
+    ],
+    "regionalGaps": [
+      -2.3660026937079692,
+      -1.998249888420105,
+      -1.8890637527925946
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16774-10810",
+      "hash": "sha256:c128bea8dbb62c85a0ecb07270437411a785825f61985d352c31e9147bd493f5"
+    },
+    {
+      "path": "hd-15-16774-10811",
+      "hash": "sha256:1035f72fe54836f71135cb52e3db4ca889ae059f00773cd5040c51d292db3029"
+    },
+    {
+      "path": "hd-15-16775-10810",
+      "hash": "sha256:bc3dedc0c754ce5a3c094aa83356f5d4abac313b2a330764f608b3e044a533ea"
+    },
+    {
+      "path": "hd-15-16775-10811",
+      "hash": "sha256:dd80ff651efa2b3ef2cdca65f992e1a6b6b164b689720715b33619d90918e1d3"
+    },
+    {
+      "path": "world-13-4193-2702",
+      "hash": "sha256:2b659de76a21323c2e1fe9b3f88bcfbbe6076caf954a8714eb23cb082c3f3f1f"
+    },
+    {
+      "path": "terrarium-14-8387-5405",
+      "hash": "sha256:089b19a62653a070b1434f1d18ed89700916dd1144ebe7f9b22c45e2ae8d21dc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Peace Palace. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The tower falls on mapped part 1312875279 at the left of the approach from Carnegieplein. The rear buildings meet the wings without entering the court. All 256 probes reach both grids."
+}

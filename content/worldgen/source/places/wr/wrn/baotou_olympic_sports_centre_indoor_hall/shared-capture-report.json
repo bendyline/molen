@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-  "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
-  "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",
-  "runtimeHash": "sha256:911d00d1a7123dd63bf76e2953d0916a2e26a7eedc77c0374b71aee36cd5008b",
+  "inputHash": "sha256:0ef66ee9b48e91e7e77e0f5a4a1fc5ffe68e17bc4af7813a6d3f15459c05bc16",
+  "sourceHash": "sha256:b2cc05c6f5a008626b9610f9d80f3c74beb39d5c8711bade674594cd02786bb8",
+  "runtimeHash": "sha256:82f11bd719969509f5fa06f4a395724a010c6d45049865f5eac337d2706add79",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:4ad797b3430653ff3720a4e53ef91f52da3764a986e2654d33d025ba74a73332",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:2c4f443dd89ca966d04e2311c58a69cafcdac92f115f8224d3aebbad15a36d1f",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_panel": {
       "path": "materials/concrete_panel.matgraph.json",
@@ -34,57 +36,84 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:cb7b5e5c932224884ce42847ccb92bef697a71b86c00bbe22de5db6f8538649d",
+      "hash": "sha256:6f1f0b3d61deaea5c09c846f05688b75ae530f97625e7009d8613fa1535e0fec",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354
@@ -92,57 +121,84 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:4fefd0fc7603850ac26a678fe300c12f929c46b9f7111564c5f691ab68371612",
+      "hash": "sha256:12999ddea1f928d329a007602241c32f2c5aa9dde2c2c14f32927749e0e05f2d",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354
@@ -150,57 +206,84 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:1d6b788c97644bccbab796dac80192c87b3b2f07603e0ca0a1e8818c35a62886",
+      "hash": "sha256:72f5488ea2a5e19afa60a9c9b3e66a3d8dcb8efbd83d345cdf3ea63183ec982c",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354
@@ -208,57 +291,84 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:1a92d6a74db26b83c2842855773363e1cd57e571852e77817b44ee329b56009d",
+      "hash": "sha256:f15a2bdca9b070999d11d9cf9c8812e03a94a53226a041620cd7c808a145cbe0",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354
@@ -266,7 +376,7 @@
     },
     {
       "path": "shots/shared/west-terrace.png",
-      "hash": "sha256:c81223d6f038b983420e7142451977f9706e6abd7945bac154fdff87bc4029c9",
+      "hash": "sha256:60cd6ecc9df1a128db70c2b704f86c301d5e1e1eb16b69d27e858cdd5628da55",
       "camera": {
         "name": "west-terrace",
         "position": [
@@ -283,50 +393,77 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354
@@ -334,7 +471,7 @@
     },
     {
       "path": "shots/shared/roof-and-east-ring.png",
-      "hash": "sha256:6a84a4a53636f07f47a58945ff4fcc590052106f35475c872ff1582edb13acde",
+      "hash": "sha256:82b9f4e11145f116adf6ff8b1a1ec00ffd4a5e60cb34f1662eb665cae46063f2",
       "camera": {
         "name": "roof-and-east-ring",
         "position": [
@@ -351,50 +488,162 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
         "position": [
+          -126.35530610382557,
           0,
-          0,
-          0
+          -125.62913367385045
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 5352,
         "bounds": {
           "min": [
-            -51.383567810058594,
-            -4.150000095367432,
-            -55.22714614868164
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
           ],
           "max": [
-            59.03279495239258,
-            22.399999618530273,
-            58.45000076293945
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "e697c4d3-32e0-435a-865a-cfbdb8b0177a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a6c3f88c-62be-4587-bceb-d216de9fefd0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "eb9593b9-e753-4163-a5d7-bfb392520744",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "83a416d3-6483-43c1-baa4-d030d056383a",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "5df790c7-d317-4102-ac64-58899fa57890"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
         ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5354
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:399475285ba3e56204fa478184a41e8dc0ada818a2514746882ac55454c5cf3e",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.olympic.sports.centre.indoor.hall",
+        "position": [
+          -126.35530610382557,
+          0,
+          -125.62913367385045
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 5352,
+        "bounds": {
+          "min": [
+            -58.450002148747444,
+            1042.8858642578125,
+            -51.3835663520731
+          ],
+          "max": [
+            55.22715239226818,
+            1069.4359130859375,
+            59.0327925956808
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -58.45000076293945,
+            1042.8858999046327,
+            -51.383567810058594
+          ],
+          "max": [
+            55.22714614868164,
+            1069.4358996185304,
+            59.03279495239258
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d08e9e2a-34a2-40f7-a134-cc549a79db70",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
+        },
+        "loads": [
+          "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall"
+        ],
+        "selectionBounds": [
+          109.90957991676933,
+          40.62878514831313,
+          109.91261008323066,
+          40.63108483617388
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "baotou.olympic.sports.centre.indoor.hall"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
         "renderedTriangles": 5354

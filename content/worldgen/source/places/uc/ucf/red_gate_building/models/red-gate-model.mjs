@@ -491,7 +491,8 @@ function buildWings(out, level) {
       belvedere(out, resize(plan, 0.975), top, level);
     } else if (level >= 2 && height >= 28) {
       if (level === 3) bands(out, plan, top - 0.43, 0.62, 1);
-      mappedSolid(out, 'roof', resize(plan, 0.97), top + 0.01, top + 0.1, steel);
+      if (level === 2) mappedSolid(out, 'pale', resize(plan, 1.055), top - 0.43, top + 0.19, trim);
+      else mappedSolid(out, 'roof', resize(plan, 0.97), top + 0.01, top + 0.1, steel);
     }
   }
   groundCourses(out, level);

@@ -56,10 +56,47 @@ const nose = (x, k) => NOSE.z - Math.abs(x - NOSE.x) - PITCH * setback(k);
 const rear = (x, k) => (x > -33.4 && x < 30.8 ? -50.1 : -24.4) + 1.4 * setback(k);
 
 const detail = {
-  skyline: { every: 3, step: 7, size: 3.2, ends: 0, solid: true, facadeCols: 3, rail: false, stairs: 4, coarse: true },
-  district: { every: 2, step: 3, size: 2.05, ends: 0, solid: true, facadeCols: 8, rail: false, stairs: 10 },
-  street: { every: 1, step: 1, size: BEAM, black: 4.8, ends: 1, facadeCols: 15, rail: true, stairs: 35 },
-  closeup: { every: 1, step: 1, size: BEAM, black: 4.8, ends: 2, facadeCols: 23, rail: true, stairs: 36 },
+  skyline: {
+    every: 3,
+    step: 7,
+    size: 3.2,
+    ends: 0,
+    solid: true,
+    facadeCols: 3,
+    rail: false,
+    stairs: 6,
+    coarse: true,
+  },
+  district: {
+    every: 2,
+    step: 3,
+    size: 2.05,
+    ends: 0,
+    solid: true,
+    facadeCols: 8,
+    rail: false,
+    stairs: 18,
+  },
+  street: {
+    every: 1,
+    step: 1,
+    size: BEAM,
+    black: 4.8,
+    ends: 1,
+    facadeCols: 15,
+    rail: true,
+    stairs: 72,
+  },
+  closeup: {
+    every: 1,
+    step: 1,
+    size: BEAM,
+    black: 4.8,
+    ends: 2,
+    facadeCols: 23,
+    rail: true,
+    stairs: 72,
+  },
 };
 
 function bar(out, slot, along, a, b, y0, y1, center, width, tint) {
@@ -84,7 +121,15 @@ function beamEnd(out, x, y, z, side, level) {
   const h = BEAM / 2,
     F = side > 0 ? facade([x, z], [1, 0]) : facade([x, z], [-1, 0]);
   const plate = (slot, u0, v0, u1, v1, d, color) =>
-    quad4(out, slot, F.P(u0, y + v0, d), F.P(u1, y + v0, d), F.P(u1, y + v1, d), F.P(u0, y + v1, d), color);
+    quad4(
+      out,
+      slot,
+      F.P(u0, y + v0, d),
+      F.P(u1, y + v0, d),
+      F.P(u1, y + v1, d),
+      F.P(u0, y + v1, d),
+      color,
+    );
   const w = 0.1;
   if (level < 2) {
     plate('scarlet', -h, -h, h, h, 0.04, copper);
@@ -127,9 +172,26 @@ function redBeams(out, options) {
       if (end - start < 4) continue;
       // The upper layers leave the roof court open and only frame it.
       const inner = end - 24;
-      const spans = y > 35 && x > -23 && x < 27 && inner > 13 ? [[start, 9.5], [inner, end]] : [[start, end]];
+      const spans =
+        y > 35 && x > -23 && x < 27 && inner > 13
+          ? [
+              [start, 9.5],
+              [inner, end],
+            ]
+          : [[start, end]];
       for (const [a, b] of spans) {
-        bar(out, 'scarlet', 'z', a, b, y - size / 2, y + size / 2, x, size, colors(reds, i + 25 + k));
+        bar(
+          out,
+          'scarlet',
+          'z',
+          a,
+          b,
+          y - size / 2,
+          y + size / 2,
+          x,
+          size,
+          colors(reds, i + 25 + k),
+        );
         if (!ends) continue;
         if (b === end) beamEnd(out, x, y, b, 1, ends);
         if (a === start && !museum) beamEnd(out, x, y, a, -1, ends);
@@ -160,7 +222,8 @@ function darkLayers(out, options) {
       [e, wing],
       [-32, wing],
     ];
-    const flat = e > -31.9 ? ring.filter((_, i) => i < 7).map(([x, z]) => [Math.max(x, e), z]) : ring;
+    const flat =
+      e > -31.9 ? ring.filter((_, i) => i < 7).map(([x, z]) => [Math.max(x, e), z]) : ring;
     const court = [
       [-20, 10],
       [24, 10],
@@ -243,9 +306,12 @@ function plan(x0, x1, z0, back) {
 }
 
 function base(out, options) {
-  abox(out, 'stone', [-34.6, -16.3, -42], [39.9, 0.11, 34.0], wall);
+  abox(out, 'stone', [-34.6, -20, -42], [39.9, 0.11, 34.0], wall);
   extrude(out, 'charcoal', plan(-27.4, 32.1, -27.2, 34), 0.08, 28.2, blacks[0], { bottom: true });
-  extrude(out, 'glass', plan(-22.4, 26.7, -23, 27), 28.1, 36.55, glass[4], { topSlot: 'stone', topColor: wall });
+  extrude(out, 'glass', plan(-22.4, 26.7, -23, 27), 28.1, 36.55, glass[4], {
+    topSlot: 'stone',
+    topColor: wall,
+  });
   if (!options.coarse) {
     for (const [x, z] of [
       [-29, 6],
@@ -259,130 +325,111 @@ function base(out, options) {
   }
   extrude(out, 'charcoal', plan(-21.8, 24.8, 10.75, 26), 35.85, 40, blacks[1], { bottom: true });
   extrude(out, 'stone', plan(-17.9, 20.7, 12.75, 28), 39.9, 40.48, wall);
-  abox(out, 'charcoal', [-14.6, 40.43, 16.2], [-2.5, 42.1, 25.2], blacks[0]);
-  abox(out, 'charcoal', [9.7, 40.43, 18.6], [17.7, 42.0, 27.5], blacks[0]);
-  for (const z of options.coarse ? [] : [18.1, 20.3, 22.5]) {
-    abox(out, 'stone', [-13.9, 42.09, z], [-2.85, 42.28, z + 0.73], paving);
-    abox(out, 'stone', [9.9, 41.99, z], [17.5, 42.22, z + 0.73], paving);
+  // Two plant boxes in the gap between the beams. Each occupies
+  // four pitches by three and rises one layer above the roof.
+  for (const x of [-7.2, 12]) {
+    abox(out, 'charcoal', [x - 4.8, 40.43, 16.8], [x + 4.8, 40.48 + LAYER, 24], blacks[0]);
+    if (!options.coarse)
+      for (const z of [18, 20.4, 22.8])
+        abox(out, 'stone', [x - 4.4, 42.91, z - 0.3], [x + 4.4, 43.03, z + 0.3], paving);
   }
-  const theatre = facade([-33.9, -26.0], [0, 1]);
-  glazing(out, theatre, 47.2, 0.08, 13.45, options);
-  // The lobby behind the glass, cut off along the nose of the lattice.
-  extrude(
-    out,
-    'glass',
-    [
-      [-33.8, -26],
-      [-14, -26],
-      [-14, 26.5],
-      [-26.6, 28.4],
-      [-33.8, 21.2],
-    ],
-    0.08,
-    13.6,
-    glass[2],
-    { topSlot: 'stone', topColor: wall },
-  );
-  abox(out, 'paving', [-46.0, -0.83, -23.1], [-33.6, 0.02, 29.75], paving);
-  abox(out, 'paving', [-47.1, -0.99, -16.5], [-45.9, -0.14, 21.5], step);
-  for (const z of [-22.75, -5.6, 9.8, 26.2]) {
-    abox(out, 'charcoal', [-42.9, -0.2, z - 0.78], [-40.95, 17.3, z + 0.78], blacks[0]);
-  }
-  if (options.rail) {
-    for (const d of [13.95, 16.65, 19.35, 22.05, 24.75]) {
-      fbox(out, 'charcoal', theatre, d - 0.08, d + 0.08, 0.08, 3.2, 0.16, 0.35, blacks[0]);
+  // The theatre lobby occupies twelve bays, with the apron one low
+  // step above the ground. Retaining walls reach below the terrain.
+  const theatre = facade([-33.6, -16.8], [0, 1]);
+  glazing(out, theatre, 28.8, 0.12, 14.4, options);
+  abox(out, 'glass', [-33.57, 0.11, -16.8], [-12, 14.42, 12], glass[2]);
+  abox(out, 'paving', [-45.6, -20, -14.4], [-33.58, 0.12, 7.2], paving);
+  if (!options.coarse) {
+    for (const z of [-12, -4.8, 2.4]) {
+      abox(out, 'charcoal', [-42.6, 0.1, z - 0.6], [-41.4, 26, z + 0.6], blacks[0]);
     }
-    fbox(out, 'charcoal', theatre, 13.85, 24.85, 3.06, 3.2, 0.19, 0.37, blacks[0]);
+    abox(out, 'charcoal', [-43.2, 24.6, -14.4], [-28.8, 26.4, 4.8], blacks[1]);
   }
 }
 
 function lift(out, options) {
-  const floor = 10.32;
-  abox(out, 'stone', [-34.1, -3.8, 31.1], [-22.4, floor, 41.2], wall);
-  abox(out, 'paving', [-37.25, floor - 0.4, 31.6], [-31.49, floor, 40.0], paving);
-  abox(out, 'charcoal', [-31.35, floor, 31.65], [-25.7, 21.4, 40.5], blacks[0]);
-  glazing(out, facade([-31.54, 31.25], [0, 1]), 10.05, floor + 0.02, 20.4, options);
-  glazing(out, facade([-31.78, 40.53], [1, 0]), 6.2, floor + 0.02, 20.4, options);
-  abox(out, 'charcoal', [-31.75, 20.38, 31.11], [-25.06, 21.11, 41.22], blacks[1]);
-  for (const z of [33.95, 37.75]) {
-    abox(out, 'stone', [-31.83, floor, z - 1.45], [-31.55, floor + 3.02, z + 1.45], step);
+  // Three by four bays reached from the high street.
+  const floor = 14.85;
+  abox(out, 'stone', [-33.6, -20, 28.8], [-24, floor, 40.8], wall);
+  abox(out, 'paving', [-36, floor - 0.6, 31.2], [-33.5, floor, 39.6], paving);
+  abox(out, 'charcoal', [-31.2, floor, 31.2], [-24, 24, 40.8], blacks[0]);
+  glazing(out, facade([-31.2, 31.2], [0, 1]), 9.6, floor, 23.95, options);
+  glazing(out, facade([-31.2, 40.8], [1, 0]), 7.2, floor, 23.95, options);
+  abox(out, 'charcoal', [-31.8, 23.98, 30.6], [-23.4, 24.6, 41.4], blacks[1]);
+  for (const z of [33.6, 38.4]) {
+    abox(out, 'stone', [-31.45, floor, z - 1.2], [-31.21, floor + 3, z + 1.2], step);
     abox(
       out,
       'glass',
-      [-31.89, floor + 0.06, z - 0.97],
-      [-31.83, floor + 2.37, z + 0.97],
+      [-31.55, floor + 0.05, z - 0.97],
+      [-31.43, floor + 2.45, z + 0.97],
       glass[0],
     );
     abox(
       out,
       'charcoal',
-      [-31.93, floor + 0.09, z - 0.05],
-      [-31.88, floor + 2.38, z + 0.05],
+      [-31.6, floor + 0.06, z - 0.05],
+      [-31.54, floor + 2.45, z + 0.05],
       blacks[0],
     );
   }
 }
 
 function museum(out, options) {
-  const y = 14.15;
-  abox(out, 'scarlet', [6.2, y, -49.7], [8.2, 30.3, -33.5], frame);
-  abox(out, 'scarlet', [30.7, y, -49.7], [33.2, 30.3, -33.5], frame);
-  abox(out, 'scarlet', [6.2, 28.9, -49.7], [33.2, 30.3, -33.5], reds[0]);
-  glazing(out, facade([30.67, -35.7], [-1, 0]), 22.3, y + 0.04, 27.75, options);
-  abox(out, 'scarlet', [-7.8, 13.4, -45.25], [6.16, 19.0, -38.5], reds[0]);
-  if (!options.coarse) abox(out, 'scarlet', [32.95, 15.18, -46.5], [41.3, 28.8, -42.3], frame);
-  if (!options.coarse) glazing(out, facade([40.98, -46.6], [-1, 0]), 7.45, 19.9, 25.95, options);
-  if (!options.coarse) abox(out, 'stone', [4.9, -8.65, -54.58], [34.6, 12.16, -34.9], wall);
-  abox(out, 'paving', [4.9, 12.15, -55.1], [34.6, y, -34.9], paving);
-  abox(out, 'paving', [7.9, 6.9, -76.0], [30.9, 7.86, -68.2], paving);
-  const total = options.stairs;
-  for (let i = 0; i < total; i++) {
-    const a = i / total,
-      b = (i + 1) / total;
-    const z0 = -68.2 + 13.12 * a,
-      z1 = -68.2 + 13.12 * b;
+  // Four nominal 3.5 m storeys to the fifth floor. The plinth under
+  // the stair supports the entire flight over the terrain depression.
+  const floor = 14,
+    toe = 1.06,
+    start = -73,
+    end = -48;
+  abox(out, 'stone', [7.2, -20, end], [31.2, floor, -33.6], wall);
+  abox(out, 'scarlet', [7.2, floor, -47.95], [9.6, 30, -33.6], frame);
+  abox(out, 'scarlet', [28.8, floor, -47.95], [31.2, 30, -33.6], frame);
+  abox(out, 'scarlet', [9.6, 27.6, -47.95], [28.8, 30, -33.6], reds[0]);
+  abox(out, 'charcoal', [9.59, floor, -36], [28.81, 27.65, -33.6], blacks[0]);
+  glazing(out, facade([28.8, -36], [-1, 0]), 19.2, floor + 0.03, 27.58, options);
+  abox(out, 'paving', [9.6, -20, -77], [28.8, toe, start], paving);
+  for (let i = 0; i < options.stairs; i++) {
+    const t = i / options.stairs,
+      u = (i + 1) / options.stairs;
     abox(
       out,
       'paving',
-      [8.3, 6.73, z0],
-      [30.3, 7.86 + (y - 7.86) * b, z1],
+      [9.6, -20, start + (end - start) * t],
+      [28.8, toe + (floor - toe) * u, start + (end - start) * u],
       i % 2 ? step : paving,
     );
   }
-  if (options.rail) {
-    for (const x of [8.55, 19.32, 30.05]) {
-      beam(out, 'charcoal', [x, 8.92, -68.02], [x, 15.05, -55.08], 0.09, 0.09, blacks[1]);
-      for (let i = 0; i < 5; i++) {
-        const t = (i + 0.07) / 5,
-          z = -67.9 + 12.65 * t,
-          y0 = 7.92 + (y - 7.86) * t;
+  if (options.rail)
+    for (const x of [9.85, 19.2, 28.55]) {
+      beam(
+        out,
+        'charcoal',
+        [x, toe + 1.12, start],
+        [x, floor + 1.12, end],
+        0.095,
+        0.095,
+        blacks[1],
+      );
+      for (let i = 0; i < 12; i++) {
+        const t = i / 12,
+          z = start + (end - start) * t;
+        const y = toe + (floor - toe) * t;
         abox(
           out,
           'charcoal',
-          [x - 0.045, y0, z - 0.045],
-          [x + 0.045, y0 + 0.98, z + 0.045],
+          [x - 0.05, y - 0.05, z - 0.05],
+          [x + 0.05, y + 1.17, z + 0.05],
           blacks[1],
         );
       }
     }
-  }
 }
 
 function lowerCourt(out, options) {
-  abox(out, 'paving', [37.3, -7.15, -30.0], [47.55, -6.5, -8.55], paving);
-  abox(out, 'stone', [46.55, -13.2, -29.75], [47.53, -2.7, -8.55], wall);
-  abox(out, 'stone', [37.35, -8.45, -30.1], [47.53, -4.25, -28.95], wall);
-  glazing(out, facade([39.98, -8.45], [0, -1]), 20.6, -6.49, -0.08, options);
-  for (let i = 0; i < options.stairs / 2; i++) {
-    const t = i / (options.stairs / 2);
-    abox(
-      out,
-      'paving',
-      [41.4, -7.05, -8.6 + 6.8 * t],
-      [45.7, -6.5 + 3.4 * t, -8.6 + 6.8 * (t + 2 / options.stairs)],
-      step,
-    );
-  }
+  abox(out, 'paving', [39.8, -20, -24], [46.8, -16.12, -9.6], paving);
+  abox(out, 'stone', [39.8, -20, -24.2], [46.8, -12, -23.4], wall);
+  glazing(out, facade([39.9, -9.6], [0, -1]), 13.8, -16.1, -9, options);
 }
 
 function build(out, options) {
@@ -394,7 +441,9 @@ function build(out, options) {
   if (!options.coarse) lowerCourt(out, options);
 }
 
-export const buildSkyline = layered(outward((out) => build(out, detail.skyline), { grade: -17, maxTriangles: 1000 }));
-export const buildDistrict = layered(outward((out) => build(out, detail.district), { grade: -17 }));
-export const buildStreet = layered(outward((out) => build(out, detail.street), { grade: -17 }));
-export const buildCloseup = layered(outward((out) => build(out, detail.closeup), { grade: -17 }));
+export const buildSkyline = layered(
+  outward((out) => build(out, detail.skyline), { grade: -20, maxTriangles: 1000 }),
+);
+export const buildDistrict = layered(outward((out) => build(out, detail.district), { grade: -20 }));
+export const buildStreet = layered(outward((out) => build(out, detail.street), { grade: -20 }));
+export const buildCloseup = layered(outward((out) => build(out, detail.closeup), { grade: -20 }));

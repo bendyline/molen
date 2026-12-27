@@ -18,23 +18,19 @@
     "shaftFootprint": 583267795,
     "hostPodium": 670838626
   },
-  "visualBrief": "A long warm concrete octagonal shaft carries a wider, triple-banded observation head and slender steel antenna on Duryu Hill.",
+  "visualBrief": "The daylight park view shows a light shaft and dark, layered observation windows below a thin mast. Use warm off-white concrete, cool blue-grey glass and a silver rim. The night illumination is excluded from the day palette.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z points south-southwest toward the mapped pedestrian approach on the near side of the podium.",
     "origin": "Retained W583267795 tower footprint anchor, with source centroid control derived from both exact fragments."
   },
-  "geometrySource": "Original metre-scale exterior based on the retained W583267795 tower centroid and envelope, published 153 m plus 49 m structural dimensions, and daylight public photos.",
+  "geometrySource": "Use both fragments of OpenStreetMap way 583267795 for the tower shaft. Fit the visitor podium separately to way 670838626. Replace both generic shells because the tile boundary splits the podium and buries the long wing. The local slab at 116.4 m follows the mapped summit building only. The low visitor wing is a generic two-storey block with glazing bays at about 4.5 m intervals and a pale metal roof. No open reference in this review resolves individual storefronts.",
   "referencePages": [
-    "https://www.daegutour.or.kr/bbs/board.php?bo_table=place&wr_id=10",
-    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=77261",
-    "https://eworld.kr/file/guideMap.pdf#page=1",
-    "https://www.kukinews.com/article/view/kuk201802010311",
-    "https://www.skydb.net/building/284190397/83-tower/",
-    "https://www.civitatis.com/en/daegu/tourist-bus/",
     "https://www.openstreetmap.org/way/583267795",
     "https://www.openstreetmap.org/way/670838626",
-    "https://whc.unesco.org/en/list/1498/maps/"
+    "https://www.daegutour.or.kr/bbs/board.php?bo_table=place&wr_id=10",
+    "https://commons.wikimedia.org/wiki/File:11%EA%B2%BD_83%ED%83%80%EC%9B%8C.jpg",
+    "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EA%B5%AC_83%ED%83%80%EC%9B%8C(%ED%92%8D%EB%93%B1%EC%B6%95%EC%A0%9C).jpg"
   ],
   "geographicProposal": {
     "anchor": [
@@ -44,7 +40,7 @@
     "heading": -0.27085,
     "elevation": 118.01756636077687,
     "datum": "sea-level",
-    "status": "draft",
+    "status": "preview",
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/583267795",
     "sourceDocument": "site-reference.json"
@@ -128,8 +124,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Tower-only exterior, including the structural shaft, observation head and mast above the attached independently mapped podium.",
-    "The exact upper height uses the published structural dimension. Relative contact uses retained regional terrain and the ordinary viewer podium. Observation band and detailed fabrication heights are proportional estimates."
+    "Keep the 202 m OSM total height. The top quarter is the open antenna, and the width of the flared head is estimated from the mapped diameter. The mast uses alternating red and white as a generic aviation marking.",
+    "Approximate exterior. The surroundings and interior layout are outside the model.",
+    "Use the mapped outline of the visitor building. The two floors, window spacing and neutral cladding are generic estimates. The local terrain correction keeps the building visible across the map tile seam."
   ],
   "qaCameras": [
     {
@@ -159,26 +156,54 @@
         0
       ],
       "fov": 47
+    },
+    {
+      "name": "shaft-meets-podium",
+      "position": [
+        35,
+        30,
+        60
+      ],
+      "lookAt": [
+        0,
+        15,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "hill-podium",
+      "position": [
+        137,
+        66,
+        158
+      ],
+      "lookAt": [
+        24,
+        12,
+        40
+      ],
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    32.90854454040527,
+    138.19199752807617,
     204.79699993133545,
-    32.90854454040527
+    150.88700103759766
   ],
   "actualBounds": {
     "min": [
-      -16.36627197265625,
+      -31.700000762939453,
       -2.796999931335449,
-      -16.68827247619629
+      -39.76300048828125
     ],
     "max": [
-      16.542272567749023,
+      106.49199676513672,
       202,
-      16.220272064208984
+      111.1240005493164
     ]
   },
   "sharedSurfaces": [
@@ -204,10 +229,21 @@
     }
   ],
   "mesh": {
-    "triangles": 8678,
-    "vertices": 17326,
+    "triangles": 10681,
+    "vertices": 21345,
     "materials": 5,
-    "bytes": 731160,
-    "sha256": "sha256:ab3a35a960456dac647226eaa9cd892530ee89daa8ca07b48a94e96638b80020"
+    "bytes": 899884,
+    "sha256": "sha256:bdf1a3ae3d702dec3a6444fdf1d3a4e91b1001c6b7b653a0e4afe0184cdfa72b"
+  },
+  "mediumFiContext": {
+    "scale": 3.65,
+    "focus": {
+      "center": [
+        0,
+        54,
+        0
+      ]
+    },
+    "groundY": -1.62
   }
 }

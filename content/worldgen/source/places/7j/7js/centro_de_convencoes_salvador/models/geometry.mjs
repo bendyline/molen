@@ -31,7 +31,6 @@ const paving = rgb('8d8a85');
 const glass = rgb('5b7480');
 const glassDark = rgb('43575f');
 const plant = rgb('9aa09f');
-const folds = ['59625c', '56636a', '5f5d57', '505a62', '666a5f', '4a5861'].map(rgb);
 
 const FLOOR = 0.8;
 const ROOF = 14.9;
@@ -70,7 +69,7 @@ const BACK_L = [
 ];
 const OUTLINE = [...FRONT_L, ...MIDDLE, ...FRONT_R, ...BACK_R, ...BACK_L];
 
-/** The front line moved back by `depth`, so that the folded panels end on the outline. */
+/** The front line moved back by `depth`, so that the outer fins end on the outline. */
 function setBack([a, b], depth) {
   const F = wallFace(a, b);
   return [a, b].map(([x, z]) => [x - F.normal[0] * depth, z - F.normal[1] * depth]);
@@ -152,54 +151,32 @@ function glazing(out, F, u0, u1, y0, y1, posts, rails, color = glass, bars = fra
   for (const y of rails) fbox(out, 'panel', F, u0, u1, y - 0.07, y + 0.07, 0, 0.17, bars);
 }
 
-/** Folded metal panels above the ground floor of a hall. */
-function foldedFront(out, line, tier, phase) {
+/** Repeat the light and dark framing at the foyer in generic eight-metre bays.
+ * Neither the actual cladding profile nor the bay spacing is resolved. */
+function hallFront(out, line, tier) {
   const F = wallFace(...line);
-  const count = [5, 14, 21][tier];
+  const bays = Math.round((F.length - 4) / 8);
   const y0 = 4.9;
   const y1 = 14.5;
-  for (let i = 0; i < count; i++) {
-    const a = (F.length * i) / count;
-    const b = (F.length * (i + 1)) / count;
-    const m = a + (b - a) * (i % 2 ? 0.38 : 0.6);
-    const [low, high] = i % 2 ? [0.55, 1.42] : [1.42, 0.55];
-    const A = F.P(a, y0, 0.12);
-    const B = F.P(b, y0, 0.12);
-    const C = F.P(b, y1, 0.12);
-    const D = F.P(a, y1, 0.12);
-    const K = F.P(m, y0, low);
-    const T = F.P(m, y1, high);
-    const plain = folds[(i + phase) % folds.length];
-    const dim = plain.map((v) => v * 0.82);
-    tri(out, 'panel', A, K, D, dim);
-    tri(out, 'panel', K, T, D, dim);
-    tri(out, 'panel', K, B, T, plain);
-    tri(out, 'panel', B, C, T, plain);
-    tri(out, 'panel', A, B, K, frame);
-  }
+  fbox(out, 'panel', F, 0, F.length, y0, y1, 0.05, 0.6, plant, {bottom:true});
   fbox(out, 'shell', F, 0, F.length, y1, PARAPET, 0.02, 1.5, wall, { bottom: true });
-  const bays = [3, 9, 18][tier];
-  glazing(
-    out,
-    F,
-    2,
-    F.length - 2,
-    FLOOR,
-    4.3,
-    bays * (tier === 2 ? 2 : 1),
-    tier ? [3.1] : [],
-    glassDark,
-  );
-  for (let i = 0; i <= bays && tier; i++) {
+  glazing(out, F, 2, F.length - 2, FLOOR, 4.3, tier ? bays * tier : 3, tier ? [3.1] : [], glassDark);
+  if (!tier) return;
+  for (let i = 0; i <= bays; i++) {
     const u = 2 + ((F.length - 4) * i) / bays;
-    fbox(out, 'shell', F, u - 0.25, u + 0.25, FLOOR, y0 + 0.1, 0.62, 1.12, shade);
+    fbox(out, 'shell', F, u - 0.25, u + 0.25, FLOOR, y0, 0.62, 1.12, shade);
+    fbox(out, 'panel', F, u - 0.12, u + 0.12, y0, y1, 0.57, 1.36, doorFrame, {bottom:true});
+    if (tier === 2 && i < bays) {
+      const m = u + (F.length - 4) / (2 * bays);
+      fbox(out, 'panel', F, m - 0.04, m + 0.04, y0, y1, 0.56, 0.71, frame, {bottom:true});
+    }
   }
 }
 
-/** Sea side of a hall: wide doors, windows of the meeting rooms, a thin canopy. */
+/** Repeat glazed entrance modules at an estimated twelve-metre pitch. */
 function seaSide(out, a, b, tier) {
   const F = wallFace(a, b);
-  const doors = [2, 6, 6][tier];
+  const doors = tier === 2 ? Math.round((F.length - 6) / 12) : tier ? Math.round((F.length - 6) / 24) : 2;
   const step = (F.length - 6) / doors;
   for (let i = 0; i < doors; i++) {
     const u = 3 + step * i;
@@ -364,8 +341,8 @@ function build(out, tier) {
     quad4(out, 'shell', at(a, PARAPET), at(b, PARAPET), at(c, PARAPET), at(d, PARAPET), wall);
     quad4(out, 'shell', at(c, ROOF), at(d, ROOF), at(d, PARAPET), at(c, PARAPET), wall);
   });
-  foldedFront(out, LINE_L, tier, 0);
-  foldedFront(out, LINE_R, tier, 3);
+  hallFront(out, LINE_L, tier);
+  hallFront(out, LINE_R, tier);
   endWall(out, FRONT_R[1], BACK_R[0], tier);
   endWall(out, BACK_L.at(-1), FRONT_L[0], tier);
   seaSide(out, BACK_R[4], BACK_R[5], tier);

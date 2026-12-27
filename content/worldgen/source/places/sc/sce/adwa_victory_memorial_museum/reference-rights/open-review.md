@@ -23,3 +23,11 @@ No openly licensed photograph of the finished museum was found. The English Wiki
 - The main building has five storeys on the low sides, as published. Its roof edge at 18.6 m above the west floor is an estimate.
 - The wing has two storeys, after the second mapped number. Its roof edge at 11.4 m is an estimate.
 - The gates stand in the middle of the four long sides. Their form, the windows, the glazed passage to the wing and the colors are representative.
+
+## Daylight check, 2026-12-26
+
+The main roof reads light grey to cream from above. Wall tone follows that roof with slightly warmer stone and dark windows for shade. No street-level colour sample is claimed. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_37PDK_20261223_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/P/DK/2026/12/S2B_37PDK_20261223_0_L2A/TCI.tif)
+- [S2B_37PDL_20261223_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/P/DL/2026/12/S2B_37PDL_20261223_0_L2A/TCI.tif)
+- [S2C_37PDL_20261218_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/P/DL/2026/12/S2C_37PDL_20261218_0_L2A/TCI.tif)

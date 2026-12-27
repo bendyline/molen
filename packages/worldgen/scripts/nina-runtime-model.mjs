@@ -268,7 +268,11 @@ function tower(o, short, detail, sky = false) {
     refuge = short ? [13] : [22, 32, 53],
     h = (occupied - 42) / rows;
   if (sky) {
-    const breaks = [42, ...refuge.flatMap((row) => [42 + row * h, 42 + (row + 2) * h]), occupied];
+    const breaks = [
+      42,
+      ...refuge.flatMap((row) => [42 + row * h, 42 + (row + 2) * h]),
+      occupied - 0.22,
+    ];
     for (let i = 0; i + 1 < breaks.length; i++)
       wall(o, p, breaks[i], breaks[i + 1], i % 2 ? 'recess' : 'glass', i % 2 ? dark : blue);
   } else facade(o, p, 42, occupied, rows, refuge, detail);

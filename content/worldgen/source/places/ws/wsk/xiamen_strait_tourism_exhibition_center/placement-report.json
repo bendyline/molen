@@ -1,0 +1,435 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.xiamen_strait_tourism_exhibition_center",
+  "inputHash": "sha256:5b1d65ccf23f4e4526242ff85536d86b6d32a0ddaa4650d4a76d511ce6b05bea",
+  "sourceHash": "sha256:37edd8da076ce7b2cee0691c95072ec80aaafcdd36af6eb52e483a490c35f010",
+  "runtimeHash": "sha256:eaf0902b4d770e7d64c4a4f72677ac6a9fb7d7e4932f756ee41a7e3dfc8bfb2c",
+  "placementHash": "sha256:0942d84c96cb2202470e0f732fec6e33b76b31c08a5b0cfaa23cc06e204c24ec",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "xiamen.strait.tourism.exhibition.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "xiamen.strait.tourism.exhibition.center",
+    "title": "Xiamen Strait Tourism and Exhibition Center",
+    "asset": "molen.worldgen.structure.xiamen_strait_tourism_exhibition_center",
+    "anchor": [
+      118.18735,
+      24.52915
+    ],
+    "heading": -2.78,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/905682726",
+    "note": "Orient the exhibition hall along the broad roof above the seafront on OSM way 905682726. Keep the hotel to the northeast separate.",
+    "elevation": 1.5,
+    "mapIdentity": {
+      "names": [
+        "Xiamen Strait Tourism and Exhibition Center"
+      ],
+      "osmFeature": "way/905682726"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          95.4,
+          75.1
+        ],
+        [
+          76.1,
+          87.3
+        ],
+        [
+          43.6,
+          80.2
+        ],
+        [
+          -3,
+          70
+        ],
+        [
+          -50.7,
+          60.9
+        ],
+        [
+          -92.4,
+          67
+        ],
+        [
+          -115.7,
+          -23.3
+        ],
+        [
+          -83.2,
+          -33.5
+        ],
+        [
+          -60.9,
+          -29.4
+        ],
+        [
+          0,
+          -41.6
+        ],
+        [
+          68,
+          -57.9
+        ],
+        [
+          99.5,
+          -63.9
+        ],
+        [
+          111.6,
+          -54.8
+        ],
+        [
+          105.6,
+          11.2
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/905682726 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      118.18618028,
+      24.528275443,
+      118.18851972,
+      24.530024557
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/905682726",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Orient the exhibition hall along the broad roof above the seafront on OSM way 905682726. Keep the hotel to the northeast separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:667fbf1b9d615bb8a6d8d159668798aac760208b5970f90398a779d5cd746721",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9355ef45e66d3bf6ae0596d8294a2594b08f5ec0961d9074ce48df24c1d9b54e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:f0667f5c0f766cbb1342b7dc40d09443d703cd645e073937a60f74f0b604c708",
+          "camera": {
+            "eye": [
+              -236.31465359173814,
+              58.329622936248775,
+              -155.32675787132538
+            ],
+            "look": [
+              -2.2044441254891964,
+              11.776999835968017,
+              -11.46325130454245
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:7ba725e37b3237f14c942665854668d0cb82c8f9f580a60d49df651e91f2d15d",
+          "camera": {
+            "eye": [
+              0,
+              1051.5,
+              0
+            ],
+            "look": [
+              0,
+              1.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:47991f18b4d4ff255bfcbbec437a5d8b538595483ccfcb12ddf72858a94a0673",
+          "camera": {
+            "eye": [
+              -236.31465359173814,
+              58.329622936248775,
+              -155.32675787132538
+            ],
+            "look": [
+              -2.2044441254891964,
+              11.776999835968017,
+              -11.46325130454245
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d4e090cdcf6abdabd4fc9a1d6fc1f99ddeba4222159e5039b202d9d9c2e00093",
+          "camera": {
+            "eye": [
+              236.71658781110722,
+              50.38041511535644,
+              164.1242903716196
+            ],
+            "look": [
+              -2.2044441254891964,
+              8.669999885559083,
+              -11.46325130454245
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:f431b1b9b6fc13fbd21a8bfa1f29815caa2fa6e2f7c6e0cde87566c4d36f4ef1",
+          "camera": {
+            "eye": [
+              -67.06357601030702,
+              6.5,
+              -140.5649912770238
+            ],
+            "look": [
+              -13.726056597684353,
+              14.5,
+              -36.29098194148467
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:0f67ec17a394a72af6119a7f36ae8bde7b25269781d11a028c52d8c4f04deebc",
+          "camera": {
+            "eye": [
+              213.27387163833384,
+              9.5,
+              12.670662034617592
+            ],
+            "look": [
+              83.25064016568088,
+              11.5,
+              -0.3753824773756662
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:98980c847c33c2150446d0c21b0d91a49d4566a9228740b510c5fa69569d8776",
+          "camera": {
+            "eye": [
+              -26.48160660363714,
+              281,
+              113.72213729828596
+            ],
+            "look": [
+              0,
+              9.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:65054b533cd7c63821c5bddc78034d4763010b0eaa58ac7b6a024213d47c9c86",
+          "camera": {
+            "eye": [
+              -176.69877212045188,
+              10.5,
+              -7.8370613832366445
+            ],
+            "look": [
+              -81.53488309097034,
+              14.5,
+              4.911755220061245
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185277771558
+    ],
+    "bottomRanges": [
+      [
+        -3.999965786933899,
+        -3.999965786933899,
+        -3.7649881498375635
+      ],
+      [
+        -3.999965786933899,
+        -3.999965786933899,
+        -3.782696913910172
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        91,
+        0,
+        0,
+        0
+      ],
+      [
+        -91,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        67.89999999999999,
+        0,
+        0
+      ],
+      [
+        0,
+        -67.89999999999999,
+        -0.007,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        -3.422,
+        -3.25
+      ],
+      [
+        91,
+        0,
+        -2.846,
+        -2.771
+      ],
+      [
+        -91,
+        0,
+        -2.817,
+        -2.782
+      ],
+      [
+        0,
+        67.89999999999999,
+        -2.322,
+        -2.226
+      ],
+      [
+        0,
+        -67.89999999999999,
+        -3.442,
+        -3.54
+      ]
+    ],
+    "headingRadians": -2.78,
+    "base": 1.5,
+    "baseR": 1.5,
+    "structure": 1.5,
+    "baseVertices": 840,
+    "planetGaps": [
+      -3.999965786933899,
+      -3.999965786933899,
+      -3.7649881498375635
+    ],
+    "regionalGaps": [
+      -3.999965786933899,
+      -3.999965786933899,
+      -3.782696913910172
+    ],
+    "waterSamples": [
+      0.011942662933392967,
+      0.10059046868605037,
+      0.17610793774576905
+    ],
+    "grades": [
+      {
+        "name": "Xiamen Strait Tourism and Exhibition Center entrance grade",
+        "hash": "sha256:6ca057a7c69ed60a0c3ff6f82f1b6e2a3913f045a6a46d24c94e7174987eeb4d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6785-3519",
+      "hash": "sha256:d9336c16e809fd2873ecfa9de74af27e5dae6704f8646abdee693c2784046c6c"
+    },
+    {
+      "path": "hd-15-27141-14079",
+      "hash": "sha256:39a45ce06c3aba2b0337f11a76e998a9cb3d6316618679102f2bc3988610cadf"
+    },
+    {
+      "path": "hd-15-27141-14080",
+      "hash": "sha256:303b42dd88957ee38d6cfd4b894cad96edb52adaf36521c151b74d9445db4ac7"
+    },
+    {
+      "path": "world-13-6785-3520",
+      "hash": "sha256:f25d5796306c322c13cdc0da58173d5d31d9bd69fa67c031fbd8b36ba5dae023"
+    },
+    {
+      "path": "14-13570-7039.png",
+      "hash": "sha256:864578abb65bfd8bdd1ed70c63ed64229a0f28c15af6afc5c05138718e70a731"
+    },
+    {
+      "path": "14-13570-7040.png",
+      "hash": "sha256:35db70e8f0d9cee68c3a0095e9d983aeecd3248dce059807061b4112c6128141"
+    },
+    {
+      "path": "prior-xiamen_strait_tourism_exhibition_center-terrain.json",
+      "hash": "sha256:75f572ec5e76438fe0f9fc59ced919a4be16ecb30a026e8c5baef92a83a29d3a"
+    },
+    {
+      "path": "vis-xiamen_strait_tourism_exhibition_center-terrain.json",
+      "hash": "sha256:6b7b5e8aadf0bea92a66914bfcad9953aa04f69ecce1981985408319ae857388"
+    },
+    {
+      "path": "vis-xiamen_strait_tourism_exhibition_center.json",
+      "hash": "sha256:0d5ac075527a8eab659b7686ea187b75d35cf96d2eb51bc898a8139586dcccc0"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The northwest entrance faces inland on way 905682726. Masked just the hall, leaving the hotel and outlet separate. The two dry platforms agree within a centimeter at all five controls. Water samples are unchanged. A nearby bridge path runs across the blend with an estimated 11% terrain slope below the crossing."
+}

@@ -13,11 +13,11 @@ export const surfaces = {
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.27, metallic: 0.12 },
 };
 
-const ivory = [0.88, 0.87, 0.82];
-const limestone = [0.7, 0.69, 0.64];
+const ivory = [0.85, 0.85, 0.83];
+const limestone = [0.68, 0.69, 0.68];
 const soffit = [0.62, 0.62, 0.57];
-const glazing = [0.2, 0.32, 0.35];
-const darkGlass = [0.13, 0.2, 0.22];
+const glazing = [0.09, 0.15, 0.22];
+const darkGlass = [0.04, 0.07, 0.1];
 const membrane = [0.54, 0.55, 0.52];
 const beams = [0.33, 0.37, 0.37];
 const trim = [0.66, 0.66, 0.63];
@@ -55,11 +55,11 @@ const facadeAxes = [
   { a: [78, 58], b: [78, -58], outward: [1, 0], tone: 1.2, face: 'west' },
   {
     a: [78, -58], b: [-78, -58], outward: [0, -1], tone: 2.6, face: 'south',
-    lobby: [0.84, 0.93], sill: 2.53,
+    lobby: [0.84, 0.93], sill: 0.34,
   },
   {
     a: [-78, -58], b: [-78, 58], outward: [-1, 0], tone: 3.8, face: 'east',
-    lobby: [0.31, 0.52], sill: 1.38,
+    lobby: [0.31, 0.52], sill: 0.34,
   },
 ];
 
@@ -73,9 +73,12 @@ function verticalSkin(out, axis, count, detailed) {
     return [x + offsetX * offset, y, z + offsetZ * offset];
   };
   const wrap = (t) => Math.sin(Math.PI * t);
-  const wave = (t) => 0.8 + wrap(t) * (1.6 + 1.45 * Math.sin(2 * Math.PI * t + tone));
-  const hem = (t) =>
-    28 + wrap(t) * (4.8 * Math.sin(2 * Math.PI * t + tone) + 1.8 * Math.sin(5 * Math.PI * t + 0.8));
+  // A few metres per scallop in the close view. Keep the larger wave at distance.
+  const wave = (t) => {
+    const ripple = detailed ? 0.48 * (1 - Math.cos(34 * Math.PI * t)) : 0;
+    return 1 + ripple + wrap(t) * (1.2 + Math.sin(2 * Math.PI * t + tone));
+  };
+  const hem = (t) => 27 + 4.5 * wrap(t) * Math.sin(2 * Math.PI * t + tone);
   const yHigh = (t) => 43.3 + wrap(t) * (0.7 + 0.6 * Math.sin(2 * Math.PI * t + tone + 1));
   const facade = (slot, a0, b0, lo, hi, offset, tint) => {
     panel(
@@ -124,20 +127,16 @@ function verticalSkin(out, axis, count, detailed) {
       soffit,
     );
     // Glazed terraces behind the stone hem, with broad covered marble panels between them.
-    const glazed =
-      face === 'north'
-        ? middle < 0.44 || middle > 0.77
-        : face === 'east'
-          ? middle > 0.44
-          : middle > 0.22 && middle < 0.62;
+    const glazed = middle < 0.16 || middle > 0.68 || (face === 'north' && middle < 0.45);
     const lobby = axis.lobby && middle > axis.lobby[0] && middle < axis.lobby[1];
+    const shop = middle < 0.22 || middle > 0.78 || lobby;
     if (lobby) facade('pavement', l, r, 0.14, axis.sill, -2.8, limestone);
     facade(
-      lobby ? 'glass' : 'marble', l, r, lobby ? axis.sill : 0.14, 10.8, -2.8,
-      lobby ? glazing : limestone,
+      shop ? 'glass' : 'marble', l, r, lobby ? axis.sill : 0.14, 7.2, -2.8,
+      shop ? glazing : limestone,
     );
-    facade('marble', l, r, 10.8, 12.4, -1.73, ivory);
-    facade(glazed ? 'glass' : 'marble', l, r, 12.4, 18.8, -2.65, glazed ? glazing : limestone);
+    facade('marble', l, r, 7.2, 12.4, -1.73, ivory);
+    facade('marble', l, r, 12.4, 18.8, -1.73, limestone);
     facade('marble', l, r, 18.8, 20.15, -1.73, ivory);
     panel(
       out,
@@ -178,8 +177,7 @@ function verticalSkin(out, axis, count, detailed) {
         hemTint,
       );
       for (const [present, bottom, top, depth] of [
-        [lobby, axis.sill, 10.6, -2.7],
-        [glazed, 12.45, 18.78, -2.55],
+        [shop, lobby ? axis.sill : 0.15, 7.2, -2.7],
         [glazed, 20.2, Math.min(hhL, hhR) - 0.6, -2.55],
       ]) {
         if (!present) continue;
@@ -272,9 +270,9 @@ function spiral(out, sections) {
 function arrivalAprons(out) {
   // Each apron reaches from the recessed doors to the adjoining Mapzen grade.
   const aprons = [
-    [[-20, 0.17, 60.8], [-1, 0.17, 60.8], [-1, 0.34, 54.9], [-20, 0.34, 54.9]],
-    [[-75, 1.38, -19], [-81, 1.31, -19], [-81, 1.31, -3], [-75, 1.38, -3]],
-    [[-55, 2.47, -62], [-66, 2.47, -62], [-66, 2.53, -54.9], [-55, 2.53, -54.9]],
+    [[-20, 0.13, 60.8], [-1, 0.13, 60.8], [-1, 0.34, 54.9], [-20, 0.34, 54.9]],
+    [[-75, 0.34, -19], [-81, 0.13, -19], [-81, 0.13, -3], [-75, 0.34, -3]],
+    [[-55, 0.13, -62], [-66, 0.13, -62], [-66, 0.34, -54.9], [-55, 0.34, -54.9]],
   ];
   const base = ([x, y, z]) => [x, y - 1.15, z];
   for (const points of aprons) {

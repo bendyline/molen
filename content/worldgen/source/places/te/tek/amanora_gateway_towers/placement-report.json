@@ -1,89 +1,329 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.amanora_gateway_towers",
-  "inputHash": "sha256:d61d2668324988ac1e9fcc30b0b0ec100e4d27c7dab5c81bd9dc7973e0c743da",
-  "sourceHash": "sha256:d602761015e6bd1db053b6437915f57fd9d15340f8e768923dcafedcd1d1b2a0",
-  "runtimeHash": "sha256:4bea6b7b95255c5dfa4026cb60f21c39808a5ff217d501a30887f32ccb4a6f46",
-  "placementHash": "sha256:059976d8e2862b7225906700cfbadacdd378dda89bfa9b04ac5fa4aff05e514e",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:49a6a3bc45cb88ac38c698b1976a34c6c624d66394697b391b8529316fa77f1e",
+  "sourceHash": "sha256:33069773ccfe14445363916c57ff1b7449d045fd0d8103762a71b51cbe4107af",
+  "runtimeHash": "sha256:4a85429bd88780aad65038edea0af2b71c9d86d964841fcd4c476d39e0eda6e5",
+  "placementHash": "sha256:620ef7dbed44b40ce162f4d63b61dee27b51aa91e80e2394dac3148db7d74b72",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "amanora.gateway.towers",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "amanora.gateway.towers",
+    "title": "Amanora Gateway Towers",
+    "asset": "molen.worldgen.structure.amanora_gateway_towers",
+    "anchor": [
+      73.94054350302522,
+      18.517660029206763
+    ],
+    "heading": -1.419,
+    "datum": "terrain",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/675214085",
+    "note": "The published registration point of Tower 100 (P52100000380) falls within the stepped wing mapped as OSM way 675214085. Use its long axis and approximate centre. Represent this wing only. The separate registration for 98 and 99 is south of here. The southern end recedes as the building rises, with heights estimated from the published 45 storeys and the OSM level sequence.",
+    "minLevel": 14,
+    "mapIdentity": {
+      "featureIds": [
+        "way/675214085"
+      ],
+      "names": [
+        "Amanora Gateway Towers",
+        "Amanora Gateway Tower 100"
+      ],
+      "maxDistance": 90
+    },
+    "bounds": [
+      73.94017350302522,
+      18.516770029206764,
+      73.94091350302523,
+      18.51855002920676
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          55.3226,
+          17.2432
+        ],
+        [
+          -51.397,
+          22.1129
+        ],
+        [
+          -65.6204,
+          2.7521
+        ],
+        [
+          -83.0968,
+          -19.6842
+        ],
+        [
+          -53.0288,
+          -23.3907
+        ],
+        [
+          -17.7224,
+          -18.2762
+        ],
+        [
+          69.9955,
+          -16.8873
+        ],
+        [
+          73.0312,
+          -16.1365
+        ],
+        [
+          84.1364,
+          6.7572
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Match only way 675214085 and its 26 nested OSM parts 1250299971 to 1250299996 in the published z15 tile. Retain the other apartment buildings and both access drives."
+    },
+    "terrainReference": {
+      "anchor": [
+        73.94054350302522,
+        18.517660029206763
+      ],
+      "modelHeight": 0,
+      "basis": "Use the central terrain sample as the local podium datum. Both open grids are near 553 m there, with the podium extending 2 m below and 2.5 m above this level."
+    }
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "amanora.gateway.towers",
-    "status": "draft",
+    "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 553.98,
-    "groundAtAnchor": 553.98,
+    "headingDegrees": -81.30271,
     "siteGrades": [],
-    "planM2": 2708,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": [
+    "footprintWays": [
+      "way/675214085",
+      "way/1250299971",
+      "way/1250299972",
+      "way/1250299973",
+      "way/1250299974",
+      "way/1250299975",
+      "way/1250299976",
+      "way/1250299977",
+      "way/1250299978",
+      "way/1250299979",
+      "way/1250299980",
+      "way/1250299981",
+      "way/1250299982",
+      "way/1250299983",
+      "way/1250299984",
+      "way/1250299985",
+      "way/1250299986",
+      "way/1250299987",
+      "way/1250299988",
+      "way/1250299989",
+      "way/1250299990",
+      "way/1250299991",
+      "way/1250299992",
+      "way/1250299993",
+      "way/1250299994",
+      "way/1250299995",
+      "way/1250299996"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 320,
+    "graded": {
+      "supports": {},
+      "base": 553.0632436275482,
+      "baseR": 552.9653429985046,
+      "structure": 553.0632436275482,
+      "modelMin": 551.063232421875,
+      "modelMax": 701.063232421875,
+      "planetGaps": [
+        -3.8867957542399836,
+        -2.0192258064707858,
+        -1.7245907614051248
+      ],
+      "regionalGaps": [
+        -3.533288179518422,
+        -2.0161533239515848,
+        -1.348522854951625
+      ],
+      "baseVertices": 42,
+      "footings": [
+        -3.8867957542399836,
+        -2.0192258064707858,
+        -1.7245907614051248
+      ],
+      "highestPoint": [
+        -20.713638305664062,
+        -49.43627166748047
+      ],
+      "mappedParts": 27,
+      "nearby": 28
+    }
+  },
+  "fixtureHash": "sha256:8c1d9c55678baeee60204a5e9fd5ee31c679a0ac7d4d6f776962d13e65e82565",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23114-14668",
+      "hash": "sha256:c6d43f8a2faf1fd7030184a5b5a76a93f649e84ad9ca348e17391a464d3313dc"
+    },
+    {
+      "path": "world-13-5778-3667",
+      "hash": "sha256:92e540f05fccebe3b885f4eaa4aff2e76707ae10eec1d68b0692a54031976d4b"
+    },
+    {
+      "path": "terrarium-14-11557-7334",
+      "hash": "sha256:5b2c921c1079332efdb5dfbb7d385c23b2991a8dac75dd21cdd837a8547476e9"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:82df9d659a8b647bcda76797741bddb63812c47b4423cce4f97273d0b480a7d2",
+      "camera": {
+        "eye": [
+          0,
+          1603.0632436275482,
+          0
+        ],
+        "look": [
+          0,
+          553.0632436275482,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:c8b6fda2d8f91b4471fc44e9b594d2dde9b873f416864cd978f7dcdfa4d96871",
+      "camera": {
+        "eye": [
+          -276,
+          680.0632436275482,
+          145
+        ],
+        "look": [
+          0,
+          618.0632436275482,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:2a5f6a21a999e5cc86b7dc77d618eea7205d3ef96d7708f0c23b9767d017466c",
+      "camera": {
+        "eye": [
+          276,
+          680.0632436275482,
+          -145
+        ],
+        "look": [
+          0,
+          618.0632436275482,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:16ca2442988693821f0cb58a544e7a11e5ef445da5959f27d686fe72a4674393",
+      "fixtureHash": "sha256:fda289bccc7efae8d13979021bb0dd20c9ddc65c4943e93a89b3cf830cea6f30",
+      "frames": [
         {
-          "osm": "way/675214082",
-          "id": 35185047302914,
-          "areaM2": 1131,
-          "covered": 0.4
-        },
-        {
-          "osm": "way/675214085",
-          "id": 35185047302917,
-          "areaM2": 2835,
-          "covered": 0.01
-        },
-        {
-          "osm": "way/1250299971",
-          "id": 35185622388803,
-          "areaM2": 2765,
-          "covered": 0
+          "path": "skyline.png",
+          "hash": "sha256:633746ae4fa82a07263032e0dd92831b87cce16a47223b8c62233825b96f58f3",
+          "camera": {
+            "eye": [
+              -276,
+              680.0632436275482,
+              145
+            ],
+            "look": [
+              0,
+              618.0632436275482,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:ccf931e1948e53f5cba603afa0a807f418a95063cb34ae22dee1a509be3e9fbd",
+      "fixtureHash": "sha256:fda289bccc7efae8d13979021bb0dd20c9ddc65c4943e93a89b3cf830cea6f30",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:a3a667555a13a6325eb12eab2a784432d04dc010c6212311935f54e451ff30d3",
+          "camera": {
+            "eye": [
+              -276,
+              680.0632436275482,
+              145
+            ],
+            "look": [
+              0,
+              618.0632436275482,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185491648126,
-        "osm": "way/1119559294",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 17
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.57,
-      "gapP95": 0,
-      "gapMax": 0,
-      "zeroMin": -1.07,
-      "zeroP50": -0.57,
-      "zeroMax": 0,
-      "floatingRimShare": 0
+    {
+      "level": "street",
+      "variantHash": "sha256:481e7be579e769fb757c9a760d7a0b776e41741dc947e393db832cc37365cce0",
+      "fixtureHash": "sha256:fda289bccc7efae8d13979021bb0dd20c9ddc65c4943e93a89b3cf830cea6f30",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:ea54f69ac1bb09d8738eea68a24e481b527ec19842520064794f38ac9d4a701c",
+          "camera": {
+            "eye": [
+              -276,
+              680.0632436275482,
+              145
+            ],
+            "look": [
+              0,
+              618.0632436275482,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 553.97,
-      "groundAtAnchor": 553.97,
-      "gapP50": -0.89,
-      "gapMax": 0.06,
-      "zeroMin": -1.25,
-      "zeroP50": -0.89,
-      "zeroMax": 0.06,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e1c9bbaa8af3891d5cba1ad8b480c1181ee177e32daa8fa2809a0073145cf229",
+      "fixtureHash": "sha256:fda289bccc7efae8d13979021bb0dd20c9ddc65c4943e93a89b3cf830cea6f30",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:c8b6fda2d8f91b4471fc44e9b594d2dde9b873f416864cd978f7dcdfa4d96871",
+          "camera": {
+            "eye": [
+              -276,
+              680.0632436275482,
+              145
+            ],
+            "look": [
+              0,
+              618.0632436275482,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The record stays a draft. No open source gives the position of the towers by name. At the registered point the model covers 40 percent of an unnamed mapped building (way 675214082) and a service road. Two unnamed outlines just to the north may be the towers: way 675214085, which has parts in steps from 1 to 35 floors, and way 359942617. This is a guess until someone confirms it."
+  ],
+  "notes": "The published P52100000380 point falls inside way 675214085, about 8 m from the approximate model centre. Use the long boundary and its 26 mapped parts to align the descending terraces. The centre terrain sample is near 553 m on both grids. The plinth extends below the low end of the slope while its deck stays above the high end. The z15 plan shows separate blocks 359942617 and 675214082 still present. Sampling the cutout every 0.25 m gave over 99% cover of the parent and all 26 parts, without covering any other tested building. The podium remains about 4.7 m or more from the centre lines of service roads 1123597658 and 1393748610. No water, road or terrain modifications."
 }

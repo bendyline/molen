@@ -3,14 +3,14 @@
   "title": "Jiaxiu Pavilion",
   "asset": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
   "anchor": [
-    106.71593,
-    26.57494
+    106.715938,
+    26.5749445
   ],
-  "heading": 0,
+  "heading": 0.394,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/1058249912",
     "names": [
@@ -22,5 +22,34 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/1058249912",
-  "note": "Exact named OSM building way locates the historic pavilion on Fuyu Bridge, separate from the temple and modern urban fabric."
+  "note": "Fit the roof and stone landing to the shared center of archived OSM ways 1058249912 and 1058249915. The current online outline lies about 6 m southeast of that center. Follow the archive to preserve the neighboring pedestrian way and Fuyu Bridge. The approach spans stay separate.",
+  "elevation": 1051,
+  "buildingCutout": {
+    "outline": [
+      [
+        -8,
+        -8
+      ],
+      [
+        8,
+        -8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        -8,
+        8
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Match only the archived building footprint for OSM way/1058249912 with a small allowance for tile rounding."
+  },
+  "bounds": [
+    106.715812866,
+    26.574832587,
+    106.716063134,
+    26.575056413
+  ]
 }

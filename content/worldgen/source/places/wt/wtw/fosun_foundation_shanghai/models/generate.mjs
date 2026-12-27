@@ -113,7 +113,7 @@ await json('spec.json', {
     completed: 2017,
   },
   geometrySource:
-    'Original deterministic reconstruction from published venue dimensions, architectural elevations and exterior photographs.',
+    'Original deterministic reconstruction from published venue dimensions, the mapped OSM footprint and open exterior photographs.',
   materialMethod:
     'Shared bronze, painted metal, granite, concrete and roof membrane with metric UVs. Locally tinted blue-grey glazing.',
   sharedSurfaces: materialList.flatMap((material) =>

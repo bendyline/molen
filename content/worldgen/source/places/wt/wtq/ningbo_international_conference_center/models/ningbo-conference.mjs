@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
@@ -13,28 +14,31 @@ export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.26, metallic: 0.23 },
 };
-const dark = ['6b7976', '778580', '7d8880', '687773'].map(rgb);
+const dark = ['979f9f', 'a2aaa8', 'acafab', '98a39f'].map(rgb);
 const ochre = rgb('a39985');
 const silver = rgb('a9aea6');
 const stone = rgb('a7a79a');
 const glass = rgb('58777d');
-const gray = rgb('8b9a92');
+const gray = rgb('9ca9a7');
+// Four groups on the mapped conference spine, with a pair of roofs in C.
+// Leave the channel crossings open beneath the covered links.
 const halls = [
-  [-403, 96, 40.5, 19.2, -3],
-  [-188, 94, 44.2, 23.6, 1],
-  [39, 115, 45.4, 27.1, -2],
-  [252, 80, 41.3, 21.9, 4],
-  [430, 67, 38.0, 23.2, 4],
+  [-433, 68, 42, 19.2, -2],
+  [-319, 43, 42, 23.6, -2],
+  [-84, 110, 45.4, 27.1, 0],
+  [149, 71, 43.3, 21.9, 2],
+  [390, 100, 42.0, 23.2, 3],
 ];
 function pagodaRoof(out, detail, z, length, width, height, offset) {
-  const nx = detail === 'master' ? 20 : detail === 'district' ? 10 : 4;
-  const nz = detail === 'master' ? 14 : detail === 'district' ? 7 : 4;
+  const nx = detail === 'master' ? 16 : detail === 'district' ? 8 : 4;
+  const nz = detail === 'master' ? 14 : detail === 'district' ? 5 : 4;
   const coord = (u, v) => {
     const a = u * 2 - 1,
       b = v * 2 - 1;
     const side = width * (1 - 0.06 * Math.pow(Math.abs(b), 3)) * a;
     const y =
-      height +
+      height -
+      2.95 +
       6.7 * (1 - Math.abs(a)) +
       (2.95 * Math.pow(Math.abs(a), 2) + 3.75 * Math.pow(Math.abs(b), 4)) *
         Math.max(Math.abs(a), Math.abs(b));
@@ -52,6 +56,20 @@ function pagodaRoof(out, detail, z, length, width, height, offset) {
       tri(out, 'roof', under(a), under(c), under(d), dark[0]);
       tri(out, 'roof', under(a), under(b), under(c), dark[1]);
     }
+  // Seal the end gables under the upturned standing seam.
+  for (const side of [-1, 1]) {
+    const edge = side > 0 ? 1 : 0;
+    for (let i = 0; i < 4; i++) {
+      const at = (t, top) => {
+        const [x, y] = coord(0.045 + 0.91 * t, edge);
+        return [x, top ? y - 0.15 : height - 0.28, z + side * (length - 5.2)];
+      };
+      const f = i / 4,
+        g = (i + 1) / 4;
+      const panel = [at(f, false), at(g, false), at(g, true), at(f, true)];
+      quad4(out, 'wall', ...(side > 0 ? panel : panel.reverse()), ochre);
+    }
+  }
   const roofEdge = ([x, y, z]) => [x, y - 0.34, z];
   for (let j = 0; j < nz; j++)
     for (const i of [0, 1]) {
@@ -89,7 +107,7 @@ function room(out, detail, z, length, width, height, offset) {
   abox(out, 'trim', [lx - 0.38, 4.58, lz], [hx + 0.43, 5.0, hz], silver);
   abox(out, 'trim', [lx - 0.28, height - 0.44, lz], [hx + 0.34, height, hz], silver);
   for (const side of [-1, 1]) {
-    const n = detail === 'master' ? 25 : detail === 'district' ? 12 : 5;
+    const n = detail === 'master' ? 25 : detail === 'district' ? 9 : 5;
     for (let i = 0; i < n; i++) {
       const zz = lz + 3 + ((hz - lz - 5) * i) / (n - 1),
         x = side < 0 ? lx : hx;
@@ -122,11 +140,20 @@ function build(out, detail) {
     if (hi <= lo) continue;
     abox(out, 'base', [-9.4, 4.45, lo], [9.4, 5.29, hi], stone);
     abox(out, 'roof', [-9.6, 10.4, lo], [9.6, 10.68, hi], dark[1]);
+    for (const x of [-8.9, 8.9]) {
+      if (detail !== 'skyline')
+        for (let z = lo + 3; z < hi - 1; z += 8)
+          abox(out, 'trim', [x - 0.18, 5.24, z - 0.18], [x + 0.18, 10.51, z + 0.18], silver);
+    }
     if (detail !== 'skyline')
       for (const x of [-9.05, 9.05])
         beam(out, 'trim', [x, 6.03, lo], [x, 6.03, hi], 0.27, 0.23, gray);
   }
 }
-export const buildMaster = layered((out) => build(out, 'master'));
-export const buildDistrict = layered((out) => build(out, 'district'));
-export const buildSkyline = layered((out) => build(out, 'skyline'));
+export const buildMaster = layered(outward((out) => build(out, 'master'), { maxTriangles: 16000 }));
+export const buildDistrict = layered(
+  outward((out) => build(out, 'district'), { maxTriangles: 4000 }),
+);
+export const buildSkyline = layered(
+  outward((out) => build(out, 'skyline'), { maxTriangles: 1000 }),
+);

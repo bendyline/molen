@@ -1,7 +1,5 @@
 # Nanning International Convention Center Hibiscus Hall
 
-Twelve pale folded hibiscus petals rise from a meeting rotunda above the broad terraced head building of Nanning’s exhibition campus.
+The white, fluted flower roof draws in from a round glazed hall and turns outward at the tips. The adjoining exhibition building stays separate.
 
-Operator identifies twelve symbolic petals and original architect identifies the hall above its terraced earthwork. Heights, widths and individual fold geometry are exterior estimates.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

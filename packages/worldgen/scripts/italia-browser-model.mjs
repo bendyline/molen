@@ -16,14 +16,8 @@ import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 const map = JSON.parse(readFileSync(structureSourcePath('edificio_italia', 'map-frame.json'))),
-  MEANS = {
-    stone: [0.7011092892788303, 0.7011092892788303, 0.7011092892788303],
-    metal: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
-    concrete: [0.7108161524542215, 0.7108161524542215, 0.6819278525713045],
-    glass: [1, 1, 1],
-  },
   pale = [0.75, 0.75, 0.68];
-function writer(out, far) {
+function writer(out) {
   const tri = (s, p, c) => {
     p = p.map((v) => v.map(Math.fround));
     const a = p[1].map((v, i) => v - p[0][i]),
@@ -39,7 +33,7 @@ function writer(out, far) {
         [1, 0],
         [0, 1],
       ],
-      far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c,
+      c,
     );
   };
   return {
@@ -97,7 +91,7 @@ function _closed(p, error) {
 }
 
 function build(target, tier) {
-  const out = writer(target, tier === 0),
+  const out = writer(target),
     plan = simplify(localOutline(map), [2.4, 1, 0.35, 0.1][tier]);
   solidPlan(out, 'stone', plan, 0, 0.45, [0.4, 0.42, 0.4]);
   function curtain(p, lo, hi, pitch, rows, fin = true) {
@@ -123,7 +117,15 @@ function build(target, tier) {
               point((j + 1) / cols, y1),
               point(j / cols, y1),
             ],
-            (i + j + k) % 7 === 0 ? [0.44, 0.46, 0.4] : [0.27, 0.3, 0.28],
+            // At a distance the omitted pale sunshades contribute to the pane color.
+            (i + j + k) % 7 === 0
+              ? [0.44, 0.46, 0.4]
+              : [
+                  [0.38, 0.41, 0.36],
+                  [0.41, 0.44, 0.39],
+                  [0.36, 0.39, 0.35],
+                  [0.27, 0.3, 0.28],
+                ][tier],
           );
           if (tier === 3 && (i + j + k) % 7 === 0)
             for (let l = 1; l < 5; l++) {

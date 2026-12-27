@@ -1,0 +1,382 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.quanzhou_strait_sports_center_stadium",
+  "inputHash": "sha256:cda7cb201cb1c9f98d735ee52e0482bfd5029600955a86a7b32ec346632822db",
+  "sourceHash": "sha256:e2bf4cdfde1132456b3cd1c88e7cb0ce5291a52805f6afdb41ea8c901ae19e09",
+  "runtimeHash": "sha256:21291bf1607b9b2e2997e68e2fbee24935417f5d2bb8ced759585c78ee04e648",
+  "placementHash": "sha256:f5e430dd7dca551d99bdc88b24b340c698c358452ebd8178e90d61cf440731ee",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "quanzhou.strait.sports.center.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "quanzhou.strait.sports.center.stadium",
+    "title": "Quanzhou Strait Sports Center Stadium",
+    "asset": "molen.worldgen.structure.quanzhou_strait_sports_center_stadium",
+    "anchor": [
+      118.656262,
+      24.92958
+    ],
+    "heading": 1.58,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/303573400",
+    "note": "Use pitch way 303573396 to sign the long axis. Keep the separate smaller field to the northwest and the indoor hall to the east.",
+    "mapIdentity": {
+      "wikidata": "Q7269118",
+      "osmFeature": "way/303573400"
+    },
+    "elevation": 1.9,
+    "buildingCutout": {
+      "outline": [
+        [
+          -143,
+          -121
+        ],
+        [
+          143,
+          -121
+        ],
+        [
+          143,
+          121
+        ],
+        [
+          -143,
+          121
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/303573400 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      118.655030558,
+      24.928267493,
+      118.657493442,
+      24.930892507
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/303573400",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use pitch way 303573396 to sign the long axis. Keep the separate smaller field to the northwest and the indoor hall to the east."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:05b2e9a188fa96777b4cc60824aea4354c40a8304072cb33e5d8c0cc15f444b6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:6a0adfca1bbd6ae4cbfb64559cd934009d3289791cc6213c82d53595d473eadf",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:4dced7aa895c6971f7c4d45329664e548f3eb32fdbe56605b004b753484f8f27",
+          "camera": {
+            "eye": [
+              234.8673950692312,
+              75.4634712743759,
+              -181.6383108360956
+            ],
+            "look": [
+              4.415729413348467,
+              20.898909735679627,
+              -0.040642078053406305
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:db51939cc8d26339e64ea65b6ed0038ef161e9dcb8d2b137b58bb64075a9f94a",
+          "camera": {
+            "eye": [
+              0,
+              1051.9,
+              0
+            ],
+            "look": [
+              0,
+              1.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:630de236b3b7a790c6b6e858ba163338edb042f1a875e1dfce52792fabe07295",
+          "camera": {
+            "eye": [
+              234.8673950692312,
+              75.47056186676025,
+              -181.6383108360956
+            ],
+            "look": [
+              4.415729413348467,
+              20.906000328063964,
+              -0.040642078053406305
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f61dd1a5ccb0f8e4f5e894042b7c832db7a6675eed065573c7f3436c4a1eead8",
+          "camera": {
+            "eye": [
+              -259.6014684357397,
+              71.27904159545899,
+              174.68689731044796
+            ],
+            "look": [
+              4.415729413348467,
+              15.160000228881836,
+              -0.040642078053406305
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:98f5ae577f2b22a3790abc816d939617a6c352520e4543fd86fd2b9bbd44192b",
+          "camera": {
+            "eye": [
+              193.4721542996616,
+              6.9,
+              -14.781255381324915
+            ],
+            "look": [
+              48.39795009053903,
+              14.9,
+              -0.44545149421032354
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9325edef7848351fd016334b10439e5fec68ce6e6df10201289a864501687b08",
+          "camera": {
+            "eye": [
+              -106.92122767255341,
+              9.9,
+              215.49318103595297
+            ],
+            "look": [
+              -35.50879855544051,
+              11.9,
+              86.13045469024964
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:0ee4ceb9e51e68ffd977ffca76b9232e913adc122a65050dd98e6c6306d5aca5",
+          "camera": {
+            "eye": [
+              -121.65292857006735,
+              309.34999999999997,
+              -70.3833429891341
+            ],
+            "look": [
+              0,
+              9.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:25e905c963f7fb418ce5fe40dd73a4602cb11f93c7516709327c4eddedc12a7f",
+          "camera": {
+            "eye": [
+              85.47117680367073,
+              10.9,
+              -179.54424200122838
+            ],
+            "look": [
+              29.45905479412313,
+              14.9,
+              -86.07477325347335
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      6591345926014150,
+      7529750540425100
+    ],
+    "bottomRanges": [
+      [
+        -2.00025197229661,
+        -1.9999874606728554,
+        -1.9999874606728554
+      ],
+      [
+        -1.9999874606728554,
+        -1.9999874606728554,
+        -1.9999874606728554
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100.1,
+        0,
+        0,
+        0
+      ],
+      [
+        -100.1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        84.69999999999999,
+        0,
+        0
+      ],
+      [
+        0,
+        -84.69999999999999,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -0.105
+      ],
+      [
+        100.1,
+        0,
+        1.083,
+        0.842
+      ],
+      [
+        -100.1,
+        0,
+        -1.517,
+        -1.051
+      ],
+      [
+        0,
+        84.69999999999999,
+        1.083,
+        1.093
+      ],
+      [
+        0,
+        -84.69999999999999,
+        -0.73,
+        -0.061
+      ]
+    ],
+    "headingRadians": 1.58,
+    "base": 1.9,
+    "baseR": 1.9,
+    "structure": 1.8999999985098839,
+    "baseVertices": 1308,
+    "planetGaps": [
+      -2.00025197229661,
+      -1.9999874606728554,
+      -0.9288632869720459
+    ],
+    "regionalGaps": [
+      -1.9999874606728554,
+      -1.9999874606728554,
+      -0.9288632869720459
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Quanzhou Strait Sports Center Stadium entrance grade",
+        "hash": "sha256:5a95ea5bb93ceefbf8e42e484976f28973bcc7c9619e90804bd3259cc99f6772"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6796-3509",
+      "hash": "sha256:16b3624994580eda8cda2aba5ad7e627c3cd0035bdf12b4bdf74320572749048"
+    },
+    {
+      "path": "hd-15-27184-14039",
+      "hash": "sha256:2078e0e82a7c089f22c1bcca87ac3ca0a9300c7d51bfc89da94c5c0fbe154460"
+    },
+    {
+      "path": "14-13592-7019.png",
+      "hash": "sha256:f1f380548a8803a5e90465fa41abff43be16163213032d8b63595b80a60ceaa2"
+    },
+    {
+      "path": "prior-quanzhou_strait_sports_center_stadium-terrain.json",
+      "hash": "sha256:e2a95fd6e8493032731fa72bf1a8288e9b850a8c7a2f4c9fe0e952447c274c23"
+    },
+    {
+      "path": "vis-quanzhou_strait_sports_center_stadium-terrain.json",
+      "hash": "sha256:4d983837498b893dbb644ef6e5e35b9bd6f496a6ec40133882617d4797801ced"
+    },
+    {
+      "path": "vis-quanzhou_strait_sports_center_stadium.json",
+      "hash": "sha256:149a85de349aadbd4067d3a4ec39618f92ecbc301932aee0bd85eea21e4904c1"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The long axis runs north to south over the track on way 303573396. Replaced only the two stadium records. Both sampled grids support the extended foundation at all five controls. The apron softens the older bank without changing water or nearby anchors."
+}

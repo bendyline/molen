@@ -140,7 +140,7 @@ const scene = {
   seed: id,
   tickRate: 30,
   physics: { engine: 'none' },
-  camera: { mode: 'fixed', ...camera },
+  camera: { mode: 'fixed', position: camera.position, lookAt: camera.lookAt, fov: camera.fov },
   entities: [
     {
       id: 'bridge',
@@ -153,7 +153,8 @@ const scene = {
       id: 'river',
       components: {
         transform: {
-          pos: [0, layout.waterSurface - 0.08, 0],
+          // The preview river uses local zero when the layout omits an explicit stage.
+          pos: [0, (layout.waterSurface ?? 0) - 0.08, 0],
           scale: [1900, 0.15, 1500],
           rot: [0, 0, 0, 1],
         },

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_china",
   "inputHash": "sha256:c7e069a2a0085bf5368955f24e2e7454816c9021ab1005e75ebbff1224209147",
+  "sourceHash": "sha256:00b416d760ce8bee8ac0e14321fdd0102fc5d6352d02fc7af323c9ea844e712c",
+  "runtimeHash": "sha256:e935d82772b82a769d28f571033cc31e288592a990da28dd0e6564eee974dc7c",
   "placementHash": "sha256:4ea8d525065ca2cc72d4179951c31b081cef23c971beea36238d912759317bcf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.museum.of.china",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.museum.of.china",
     "title": "National Museum of China",
@@ -101,5 +109,232 @@
     "source": "https://www.openstreetmap.org/relation/8607825",
     "note": "The axis of the gate is the middle of the mapped front; +Z runs west to Tiananmen Square. Y = 0 is the ground at 48.5 m, graded level in terrain/site-grades.json with the square beside it: the elevation data here holds the buildings themselves. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:05f175847de469de0bd12d3199d3de3ec2324291984dad8233bc4925408a4408",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f6ee2a3c66896c30badfae7dad5181f9bd31c07b9178b1ca399443d1978bdee0",
+          "camera": {
+            "eye": [
+              0,
+              3548.5,
+              0
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f0924470bd56edd97535531cc4e0dc02e317fc44daedf74fcaf8b12d5d5bc676",
+          "camera": {
+            "eye": [
+              -627.2472481610355,
+              346.6868,
+              282.9814356339447
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0cf4d1e5b9a0779dd2079f9ad01f25a459f5e6990db69ada828ec12c60a9707a",
+          "camera": {
+            "eye": [
+              627.2472481610355,
+              346.6868,
+              -282.9814356339447
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:1cf9ab74de13ab896945c9c32af2b532973395ce5ebd819e35a8014518459d4a",
+          "camera": {
+            "eye": [
+              -222.28056951714555,
+              58.5,
+              -84.21014437188329
+            ],
+            "look": [
+              -59.979438889106035,
+              66.5,
+              1.5706401713933895
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b1c73f2d6bac244a9488223497cc9d3e330a9fb25c54866f260c0e19b0bfce6e",
+          "camera": {
+            "eye": [
+              -224.89830313613453,
+              178.5,
+              -184.17587585372667
+            ],
+            "look": [
+              0,
+              58.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:72af6bbcec9781e42f6cb02f7f32291a460bbc6861fd0ab4dd47eb05a7eebded",
+          "camera": {
+            "eye": [
+              -111.43807253586681,
+              52.5,
+              22.92500794963634
+            ],
+            "look": [
+              -67.9766974076535,
+              68.5,
+              1.780058860912508
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b91f7dc8d32ff16980b3332d05e179e3a3cafa039d1de2a1ae7586ab8ce131ea",
+          "camera": {
+            "eye": [
+              -66.5237729365785,
+              62.5,
+              -248.34368853321507
+            ],
+            "look": [
+              -3.9266004284834737,
+              62.5,
+              -149.94859722276507
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:c9d9f70474aaa74eaae47347a311dacf3a1eef7d74ddbd5366a8dc43795bb18e",
+    "features": [
+      "relation/8607825 v9"
+    ],
+    "base": 48.5,
+    "baseR": 48.5,
+    "structure": 48.5,
+    "contacts": [
+      {
+        "maxGap": -1.2000170946121216,
+        "half": -1,
+        "probes": 121,
+        "below": 121,
+        "maxEmbed": 1.2000170946121216,
+        "minY": 47.29999923706055
+      },
+      {
+        "maxGap": -1.2000170946121216,
+        "half": 1,
+        "probes": 121,
+        "below": 121,
+        "maxEmbed": 1.2000170946121216,
+        "minY": 47.29999923706055
+      }
+    ],
+    "planetGaps": [
+      -1.2000170946121216,
+      -1.2000170946121216,
+      -1.2000170946121216
+    ],
+    "regionalGaps": [
+      -1.2000170946121216,
+      -1.2000170946121216,
+      -1.2000170946121216
+    ],
+    "grades": [
+      {
+        "name": "Tiananmen moat south bank",
+        "hash": "sha256:84438ca34eaddb3b55cd4e467e6342a02f70a33ce6f9275d95722111f9014a2d"
+      },
+      {
+        "name": "Tiananmen gate and stands",
+        "hash": "sha256:d772e5e8b3b0951bcbcccecbe3b3e9cecaa025a6370de3ffcf989c8f41e88533"
+      },
+      {
+        "name": "Great Hall of the People, Beijing",
+        "hash": "sha256:f086d0037e607d1baaf534b2ae6431945e334084014e2b2b83a4a6222d94ccee"
+      },
+      {
+        "name": "Tiananmen Square, Beijing",
+        "hash": "sha256:b72d564ce6400461c24687a0eae5f8d5628a430537240cb4dce04859dfb67c42"
+      },
+      {
+        "name": "Chang’an Avenue at Tiananmen, Beijing",
+        "hash": "sha256:89d56d5c7ae02e4bd905803b077f1a9486714a55c3127b82264939b7c2e8b328"
+      },
+      {
+        "name": "National Museum of China, Beijing",
+        "hash": "sha256:242dad1d5acd23d4ac288459bcfca7923feaa09bfd80b2e230690e9713b7e57b"
+      },
+      {
+        "name": "Chairman Mao Memorial Hall, south court",
+        "hash": "sha256:676b41afc215474e20852f9d8cb85e35f57a251422d826304190aa88d01f32b8"
+      },
+      {
+        "name": "imperial-ancestral-temple-ground",
+        "hash": "sha256:e652bf674a9f8aa215f2a466df00266b0b5c2175de1247df9e7570911bdb48a6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26978-12416",
+      "hash": "sha256:4f711a521c7dae82bde46cedd56702701ff1e791484652add69e67897822438d"
+    },
+    {
+      "path": "hd-15-26978-12417",
+      "hash": "sha256:33ca2cc994d1684a355f0647b703b07f52efdc4a58c96a959966bfbd654d1c74"
+    },
+    {
+      "path": "world-13-6744-3104",
+      "hash": "sha256:f1821139dc8c413c98e23c508e251f6a4a33d06fe595d845078ccefadcd76734"
+    },
+    {
+      "path": "terrarium-14-13489-6208",
+      "hash": "sha256:f8d469ff6f4c4fc8628971877f9a1ba788c15d4c1fcf8149f97b362fd34c08b2"
+    }
+  ],
+  "notes": "The central gate faces west across the square. The plan follows the mapped wings, leaving the east neighbors clear. The plinth and stair meet the 48.5 m grade with 242 contacts on both grids."
 }

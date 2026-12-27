@@ -1,7 +1,9 @@
 # Tangshan Museum
 
-Three older galleries are linked by a linear hall, an open entry court and white glass extensions at the edge of Phoenix Hill.
+North and south galleries face across an open court backed by a western range.
 
-The provincial heritage authority identifies the current campus and pavilions. Exterior images establish the facade types and approximate heights.
+The mapped plan has two deep gallery wings facing across a court with a narrower western range. Run local X north and local Z east. Use the footprint breaks for the widths of the north, south and west blocks. Approximate each height as two tall exhibition floors with a low roof. Estimate portal and window spacings from the daylight court views. Grey stone frames, dark doors, light fascia bands and small deep red plaques define the galleries. The roof stays grey. The muted color preserves the relief between the columns and shaded glazing.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wx/wxh/tangshan_museum/models/generate.mjs`

@@ -651,7 +651,7 @@ function reviewed(o, level) {
           : y + -35.036710874664,
         z,
       ]),
-      col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
+      col = far ? c.map((v, i) => v * (0.55 + 0.45 * (MEANS[s]?.[i] ?? 1))) : c;
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       o.addTriangle(

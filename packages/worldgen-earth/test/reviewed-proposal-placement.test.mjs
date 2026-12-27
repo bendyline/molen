@@ -47,14 +47,21 @@ const validReport = {
     inspectedFrames: [{ path: `shots/proposal/${name}.png`, hash: hashBytes(image) }],
   })),
 };
-const check = (report, readImage = async () => image) => {
+const check = (report, readImage = async () => image, signed = false) => {
   const reportBytes = JSON.stringify(report);
   return reviewedProposalPlacement({
     placement,
     placementHash,
     inputHash,
     sidecar,
-    qa: { geographicReview: { proposalReportHash: hashEvidenceText(reportBytes) } },
+    qa: {
+      reviewedOn: signed ? '2026-12-26' : undefined,
+      geographicReview: {
+        status: 'passed',
+        placementHash,
+        proposalReportHash: hashEvidenceText(reportBytes),
+      },
+    },
     reportBytes,
     mapBytes,
     readImage,
@@ -62,6 +69,15 @@ const check = (report, readImage = async () => image) => {
 };
 
 describe('reviewed proposal placements', () => {
+  it('checks archived proposal frames against a signed report and rejects mismatched local files', async () => {
+    const absent = async () => undefined;
+    expect(await check(validReport, absent)).toBe(false);
+    expect(await check(validReport, absent, true)).toBe(true);
+    expect(await check(validReport, async () => Buffer.from('different'), true)).toBe(false);
+    const broken = structuredClone(validReport);
+    broken.levels[0].inspectedFrames[0].hash = 'bad';
+    expect(await check(broken, absent, true)).toBe(false);
+  });
   it('requires current site and model evidence in all four levels', async () => {
     expect(await check(validReport)).toBe(true);
     expect(await check({ ...validReport, selectedProposal: 'unrelated' })).toBe(false);

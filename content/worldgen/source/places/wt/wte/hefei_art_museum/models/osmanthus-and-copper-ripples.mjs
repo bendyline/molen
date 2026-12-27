@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Rounded copper east gallery and pale osmanthus facade of the city art museum. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
@@ -88,7 +89,7 @@ function envelope(out, rect, high, bottom, tier, metal) {
   const cx = (x0 + x1) / 2,
     cz = (z0 + z1) / 2;
   const outline = plan(rect, [3, 5, 8][tier], (metal ? [5, 10, 21] : [6, 10, 18])[tier]);
-  const rows = (metal ? [1, 5, 10] : [1, 4, 8])[tier];
+  const rows = (metal ? [1, 5, 9] : [1, 4, 7])[tier];
   const scale = (point, y, delta = 0) => {
     const [x, z] = point;
     const f = 1 + delta;
@@ -157,11 +158,28 @@ function entry(out, tier) {
     }
   }
 }
-function build(out, tier) {
+// Fit the two curved galleries to the roughly 62 m by 114 m OSM outline on way 1421532636.
+function build(target, tier) {
+  const sx = 0.628,
+    sz = 1.233;
+  function scaled(points, normal) {
+    const n = [normal[0] / sx, normal[1], normal[2] / sz],
+      factor = Math.hypot(...n);
+    return [points.map(([x, y, z]) => [x * sx, y, z * sz]), n.map((t) => t / factor)];
+  }
+  const out = {
+    addTriangle(key, ref, points, normal, ...attrs) {
+      target.addTriangle(key, ref, ...scaled(points, normal), ...attrs);
+    },
+    addQuad(key, ref, points, normal, ...attrs) {
+      target.addQuad(key, ref, ...scaled(points, normal), ...attrs);
+    },
+  };
+
   entry(out, tier);
   envelope(out, [-50.15, 28.4, -45.13, 9.6, 10.46], 29.2, 5.8, tier, false);
   envelope(out, [-31.67, 49.2, -24.2, 42.8, 10.12], 31.87, 8.4, tier, true);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { maxTriangles: 16000 });

@@ -6,35 +6,34 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 118.19512,
+    "longitude": 118.19499,
     "latitude": 24.56681
   },
-  "visualBrief": "White asymmetric wing roofs, open athletics bowl, tall transverse glazed slots and the raised western rim.",
+  "visualBrief": "Two white wings rise above a glazed concourse. The crest is higher on the west. The central oval stays open.",
   "size": [
-    290,
-    86.59999999403954,
-    360.34999084472656
+    330.2685241699219,
+    90.25,
+    360.2032775878906
   ],
   "actualBounds": {
     "min": [
-      -145,
-      -0.3499999940395355,
-      -180.1699981689453
+      -152.10934448242188,
+      -4,
+      -180.1016387939453
     ],
     "max": [
-      145,
+      178.1591796875,
       86.25,
-      180.17999267578125
+      180.1016387939453
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal south toward the large waterfront opening",
+    "front": "+Z faces south across the entrance.",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "2023 local reporting measures maximum height at 86.25 m and identifies the west roof crest about 8 m higher than the east. The 350 m north–south arch and nominal 80 m southwest/facing-south viewing slot are documented.",
-    "The architects’ aerial and event views record an open oval, stretched PTFE/ETFE shell, sculpted envelope and convertible seats."
+    "Reported 86.25 m crest, about 8 m higher on the west. The north to south arch spans about 350 m and the southern viewing slot is about 80 m wide."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -57,28 +56,30 @@
   "referencePages": [
     "https://news.xmnn.cn/xmxw/202308/t20230814_96149.html",
     "https://xm.fjsen.com/wap/2023-08/26/content_31395227_0.htm",
-    "https://www.gooood.cn/xiamen-new-sports-center-egret-stadium-by-china-architecture-design-and-research-group.htm",
-    "https://mapcarta.com/W1233039694",
-    "https://whc.unesco.org/en/list/1541/maps/",
-    "https://whc.unesco.org/en/list/1113/maps/"
+    "https://www.openstreetmap.org/way/1233039694",
+    "https://www.openstreetmap.org/relation/19248811",
+    "https://www.openstreetmap.org/way/1394914280",
+    "https://commons.wikimedia.org/wiki/File:Xiamen_Olympic_Sports_Center_20260102.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/12/S2B_50RPN_20261203_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261130_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261110_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      118.19512,
+      118.19499,
       24.56681
     ],
-    "heading": 0,
+    "heading": -0.02,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1233039694",
+    "source": "https://www.openstreetmap.org/way/1233039694",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named OSM stadium outline anchors the isolated venue. The sourced higher west roof and south waterfront slot establish the signed cardinal frame. Exact native polygon and terrain require verification."
+    "note": "The long axis follows the opening above pitch 1394914280. The white canopy follows relation 19248811. The higher west wing faces inland."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Rendered body uses a representative athletics layout with visually estimated seat sections, cladding pattern and roof transitions.",
-    "Includes the stadium and its attached stairs only. Excludes nearby arena, natatorium, unrelated precinct buildings, controlled traffic surfaces and coast."
+    "Fit the outer diamond to the 331 by 361 m extent and the oval opening to the inner 96 by 144 m ring of OSM relation 19248811. Interpolate white wing profiles between the two. Estimate the low exterior at roughly one quarter of peak height and use a standard athletics layout. Exact panel seams, seat rows and muted interior colors are generic."
   ],
   "qaCameras": [
     {
@@ -147,13 +148,13 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#849eaa",
+        "localRef": "palette:#ffffff",
         "name": "Blue-green stadium glazing",
         "roughness": 0.44
       },
       "field": {
         "slot": "trim",
-        "localRef": "palette:#7c9073",
+        "localRef": "palette:#ffffff",
         "name": "Athletics surface and infield",
         "roughness": 0.9
       }
@@ -179,13 +180,13 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#849eaa",
+            "localRef": "palette:#ffffff",
             "name": "Blue-green stadium glazing",
             "roughness": 0.44
           },
           "field": {
             "slot": "trim",
-            "localRef": "palette:#7c9073",
+            "localRef": "palette:#ffffff",
             "name": "Athletics surface and infield",
             "roughness": 0.9
           }
@@ -212,13 +213,13 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#849eaa",
+            "localRef": "palette:#ffffff",
             "name": "Blue-green stadium glazing",
             "roughness": 0.44
           },
           "field": {
             "slot": "trim",
-            "localRef": "palette:#7c9073",
+            "localRef": "palette:#ffffff",
             "name": "Athletics surface and infield",
             "roughness": 0.9
           }
@@ -231,10 +232,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12928,
-    "vertices": 25864,
+    "triangles": 13390,
+    "vertices": 26630,
     "materials": 5,
-    "bytes": 1089368,
-    "sha256": "sha256:f2e2b633d987061e55241dc7af5d5e96dff03f1c3f6fde2fa722817ff8798818"
+    "bytes": 1122496,
+    "sha256": "sha256:44b8d3608c36290d2d4ffc36b450de89849de46f2008a2e9bd5009ebcab7576e"
   }
 }

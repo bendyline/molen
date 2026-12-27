@@ -21,7 +21,7 @@ export const surfaces = {
   garden: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.94, metallic: 0 },
 };
 
-const jade = ['74907f', '769183', '879d8d', '718c7d', '80998a', '7b9583'].map(rgb);
+const jade = ['617976', '688686', '6e8686', '688084', '728986', '6b8181'].map(rgb);
 const glass = ['527479', '638187', '68858a', '5e787c', '769298', '607c80'].map(rgb);
 const steel = ['aeb7b6', 'b9c0be', 'a4aeac', 'bec5c3', 'aab4b4', 'bac3c2'].map(rgb);
 const mullion = rgb('9caeac');
@@ -129,7 +129,7 @@ function endFoyer(out, options) {
     }
   }
   // Entry sill and the upper glazed threshold connect the continuous foyer from end to end.
-  abox(out, 'paving', [-38, 0, 91.3], [38, 0.85, 98], stone);
+  abox(out, 'paving', [-38, -0.625, 91.3], [38, 0.85, 98], stone);
   abox(out, 'trim', [-61.8, 30.48, 89.05], [61.8, 31.02, 92.3], steel[2]);
 }
 
@@ -230,7 +230,7 @@ function terraces(out, options) {
 }
 
 function build(out, options) {
-  abox(out, 'paving', [-62.2, 0, west], [62.2, 2.12, east], stone);
+  abox(out, 'paving', [-62.2, -0.625, west], [62.2, 2.12, east], stone);
   abox(out, 'paving', [-wallX, 29.93, west], [wallX, roofFloor, east], stone);
   abox(out, 'trim', [-wallX, 2.12, west], [wallX, roofFloor, west + 0.69], charcoal);
   const serviceBays = options.foyerCols;
@@ -263,6 +263,41 @@ function build(out, options) {
   endFoyer(out, options);
   terraces(out, options);
   conference(out, options);
+  // Three-storey rear service block. The open truss carries the east fly roof.
+  abox(out, 'paving', [-36, -0.625, -96], [47, 11.76, -72], charcoal);
+  abox(out, 'roof', [-36.5, 11.75, -96.5], [47.5, 12.1, -72], steel[3]);
+  abox(out, 'entryGlass', [-46.7, 35.75, 82], [46.4, 38.2, 84.27], glass[2]);
+  abox(out, 'trim', [-60, 38.15, 84.22], [60, 44.22, 84.3], steel[2]);
+  for (let j = 0; j < 6; j++) {
+    const x = -60 + j * 20;
+    const peak = [x + 10, 45.8, 97.2],
+      l = [x, 40.1, 97.2],
+      r = [x + 20, 40.1, 97.2];
+    quad4(out, 'roof', l, peak, [x + 10, 44.2, 84.3], [x, 39, 84.3], steel[0]);
+    quad4(out, 'roof', peak, r, [x + 20, 39, 84.3], [x + 10, 44.2, 84.3], steel[2]);
+    if (options.foyerCols < 10) continue;
+    beam(out, 'trim', l, peak, 0.48, 0.6, steel[3]);
+    beam(out, 'trim', peak, r, 0.48, 0.6, steel[3]);
+    beam(out, 'trim', [x, 30.6, 90], l, 0.44, 0.44, steel[1]);
+    if (options.rails) beam(out, 'trim', [x, 30.6, 90], peak, 0.23, 0.25, mullion);
+  }
+  if (options.foyerCols < 10) return;
+  beam(out, 'trim', [60, 30.6, 90], [60, 40.1, 97.2], 0.44, 0.44, steel[1]);
+  if (options.rails)
+    for (let y = 6.8; y < 30; y += options.rails ? 1.16 : 3.48) {
+      for (let j = 0; j < 10; j++) {
+        let z = (u) => 90.1 + 2.1 - 2.4 * Math.pow(Math.abs(u / 5 - 1), 1.5) + 0.2;
+        beam(
+          out,
+          'trim',
+          [-61.8 + 12.36 * j, y, z(j)],
+          [-61.8 + 12.36 * (j + 1), y, z(j + 1)],
+          0.155,
+          0.36,
+          mullion,
+        );
+      }
+    }
 }
 
 export const buildSkyline = layered(outward((out) => build(out, detail.skyline)));

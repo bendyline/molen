@@ -2,6 +2,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const controls = {
   anchor: [78.89679595828056, 16.086618323666798],
@@ -396,7 +397,7 @@ export function buildDamLevel(out, name) {
   station(out, d);
   structures(out, d);
 }
-export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'), { grade: -39, maxTriangles: 1000 });
-export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'), { grade: -39 });
-export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'), { grade: -39 });
-export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'), { grade: -39 });
+export const buildDamSkyline = layered(outward((out) => buildDamLevel(out, 'skyline'), { grade: -39, maxTriangles: 1000 }));
+export const buildDamDistrict = layered(outward((out) => buildDamLevel(out, 'district'), { grade: -39 }));
+export const buildDamStreet = layered(outward((out) => buildDamLevel(out, 'street'), { grade: -39 }));
+export const buildDamCloseup = layered(outward((out) => buildDamLevel(out, 'closeup'), { grade: -39 }));

@@ -6,22 +6,71 @@
     126.67424,
     45.74617
   ],
-  "heading": 0,
+  "heading": 0.11,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/340062164",
-    "names": [
-      "Dragon Tower",
-      "Heilongjiang Tower",
-      "Long Ta",
-      "龙塔",
-      "黑龙江省广播电视塔"
+    "featureIds": [
+      "way/340062164",
+      "way/340061646",
+      "way/705653038"
     ],
+    "names": [
+      "Dragon Tower, Harbin",
+      "龙塔"
+    ],
+    "maxDistance": 105,
     "wikidata": "Q129194"
   },
   "source": "https://www.openstreetmap.org/way/340062164",
-  "note": "Named 336 m OSM tower way. Neighboring OSM ways describe adjacent base structures; this model is centered on the mapped main tower and the draft requests no automatic footprint replacement."
+  "note": "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate. Discard the peak in the elevation data at the tower. The south, east and west approaches at about 100 m from the anchor read 142 to 147 m on both grids. Estimate 144 m and blend back over 54 m.",
+  "minLevel": 14,
+  "elevation": 144,
+  "buildingCutout": {
+    "outline": [
+      [
+        -125.04,
+        -98.8
+      ],
+      [
+        115.7,
+        -99.6
+      ],
+      [
+        111.33,
+        12.26
+      ],
+      [
+        59.81,
+        12.32
+      ],
+      [
+        64.77,
+        85.2
+      ],
+      [
+        -55.54,
+        85.9
+      ],
+      [
+        -62.34,
+        4.67
+      ],
+      [
+        -119.13,
+        4.9
+      ]
+    ],
+    "minimumCoverage": 0.84,
+    "basis": "The two tower ways and large layer 1 outline describe one landmark. Preserve the southern wrapping building."
+  },
+  "bounds": [
+    126.67318443,
+    45.74533013,
+    126.67529557,
+    45.74700987
+  ]
 }

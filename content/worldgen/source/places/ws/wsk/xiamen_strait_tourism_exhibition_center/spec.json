@@ -9,32 +9,31 @@
     "longitude": 118.18735,
     "latitude": 24.52915
   },
-  "visualBrief": "Low rounded white exhibition shell with horizontal wave bands, deep dark glass portals and curved roof inserts.",
+  "visualBrief": "Pale metallic bands rise and fall around darker recessed storeys below a curved roof.",
   "size": [
-    225,
-    24.30454871058464,
-    145.29999542236328
+    224.10346221923828,
+    27.899999618530273,
+    149.17592239379883
   ],
   "actualBounds": {
     "min": [
-      -112.5,
-      -0.40454909205436707,
-      -70.69999694824219
+      -114.04512786865234,
+      -4,
+      -63.08613204956055
     ],
     "max": [
-      112.5,
+      110.05833435058594,
       23.899999618530273,
-      74.5999984741211
+      86.08979034423828
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal west toward the city-facing Island Ring Road forecourt",
+    "front": "+Z faces the inland approach, away from the waterfront.",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "Fujian housing department gives 23.9 m, 89,529.49 m², completion February 2019 and published aerial roof shape. SCUT Tao Zhi Studio photographs show layered white ribbons and broad street recesses.",
-    "Operator Fliport records the same approximate floor area and 2480 Island Ring East address. It labels a separate adjacent Tourism Expo building on complex maps."
+    "The provincial project sheet gives 23.9 m height, 89,529 square meters and a 2019 completion date."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -56,34 +55,33 @@
   ],
   "referencePages": [
     "https://zjt.fujian.gov.cn/ztzl/fjsjzygzlfzzl/dbxmzs/202410/P020241008400342588146.pdf#page=1",
-    "https://www.gooood.cn/xiamen-strait-tourism-service-center-tao-zhi-studio-architectural-design-and-research-institute-of-scut.htm",
     "https://www.fliport-cec.com/cn/about.aspx",
-    "https://www.amap.com/place/B0FFK59WEE",
-    "https://mapcarta.com/W905682726",
-    "https://whc.unesco.org/en/list/1541/maps/",
-    "https://whc.unesco.org/en/list/1113/maps/"
+    "https://www.openstreetmap.org/way/905682726",
+    "https://www.openstreetmap.org/way/905682711",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/12/S2B_50RPN_20261203_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261130_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PN/2026/11/S2A_50RPN_20261110_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       118.18735,
       24.52915
     ],
-    "heading": -1.570796,
+    "heading": -2.78,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W905682726",
+    "source": "https://www.openstreetmap.org/way/905682726",
     "orientationPolicy": "approximate-visualization",
-    "note": "Use the 89,529 m² Fliport venue building mapped at Island Ring East Road 2480. The official award source and architect depict the same white stepped 2019 venue. Nominal west-facing draft. Exact grounding and signed façade orientation require native data."
+    "note": "Orient the exhibition hall along the broad roof above the seafront on OSM way 905682726. Keep the hotel to the northeast separate."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The exact roof shell sections, building widths, ribbon pattern and glazing hole positions are visual estimates.",
-    "Includes the named Fliport building only. Excludes outlet mall, nearby tower, hotel and ferry terminal. The provincial brief uses Siming for the project, while current venue address sources label Huli."
+    "Follow the vertices of OSM way 905682726. Use three bands, about five meters to a layer, rising to a barrel crown at 23.9 m. The 10 m open scenes show a white tapering roof. Approximate the curtain wall with gray green glass and leave out individual glazing patterns that cannot be resolved."
   ],
   "qaCameras": [
     {
-      "name": "white-ribbons-and-roof-glass",
+      "name": "white-ribbons-and-roof",
       "position": [
         151,
         103,
@@ -97,7 +95,7 @@
       "fov": 47
     },
     {
-      "name": "scalloped-entry-and-layers",
+      "name": "inland-glazing-and-layers",
       "position": [
         28,
         10,
@@ -111,7 +109,7 @@
       "fov": 47
     },
     {
-      "name": "rooflight-and-rounded-massing",
+      "name": "tapered-massing",
       "position": [
         -153,
         112,
@@ -148,8 +146,8 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6e8b91",
-        "name": "Dark recessed rooflights and entries",
+        "localRef": "palette:#ffffff",
+        "name": "Dark recessed glazing",
         "roughness": 0.44
       }
     },
@@ -174,8 +172,8 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8b91",
-            "name": "Dark recessed rooflights and entries",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed glazing",
             "roughness": 0.44
           }
         },
@@ -201,8 +199,8 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8b91",
-            "name": "Dark recessed rooflights and entries",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed glazing",
             "roughness": 0.44
           }
         },
@@ -214,10 +212,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5288,
-    "vertices": 10408,
+    "triangles": 11760,
+    "vertices": 23800,
     "materials": 4,
-    "bytes": 440968,
-    "sha256": "sha256:2b783f701873f028a4cbe33fa7e9e8ffde4e43bc4b44865c3aa8c96c762d3e65"
+    "bytes": 1000744,
+    "sha256": "sha256:37edd8da076ce7b2cee0691c95072ec80aaafcdd36af6eb52e483a490c35f010"
   }
 }

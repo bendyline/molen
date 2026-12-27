@@ -23,20 +23,20 @@
   },
   "actualBounds": {
     "min": [
-      -106.5999984741211,
-      0,
-      -73.5999984741211
+      -124.0009994506836,
+      -1.600000023841858,
+      -70.3759994506836
     ],
     "max": [
-      106.5999984741211,
+      86.0009994506836,
       24.030000686645508,
-      84
+      112.44000244140625
     ]
   },
   "size": [
-    213.1999969482422,
-    24.030000686645508,
-    157.5999984741211
+    210.0019989013672,
+    25.630000710487366,
+    182.81600189208984
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -68,24 +68,36 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/481892714",
+    "https://www.openstreetmap.org/relation/9571476",
+    "https://commons.wikimedia.org/wiki/File:%E8%BE%BD%E5%AE%81%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E6%96%B0%E9%A6%86.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B5%91%E5%8D%97%E6%96%B0%E5%9F%8E_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B5%91%E5%8D%97%E6%96%B0%E5%9F%8E_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%BE%BD%E5%AE%81%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%8606418.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/9/S2A_51TWG_20260911_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2B_51TWG_20261014_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2C_51TWG_20261019_0_L2A/TCI.tif",
     "https://www.mct.gov.cn/whzx/qgwhxxlb/ln/201505/t20150518_780389.htm",
-    "https://www.jshngj.com/article-6660-8684.html",
-    "https://www.bw10000.com/article/443",
-    "https://you.ctrip.com/sight/shenyang155/9238.html",
-    "https://fr.wikipedia.org/wiki/Mus%C3%A9e_provincial_du_Liaoning",
-    "https://zh.wikipedia.org/wiki/%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E7%AB%99",
-    "https://www.amap.com/place/B00181CCPS"
+    "https://www.jshngj.com/article-6660-8684.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
+    "datum": "sea-level",
+    "elevation": 45.9,
+    "bounds": [
+      123.45285044,
+      41.67470537,
+      123.45603756,
+      41.67696063
+    ],
     "anchor": [
       123.454444,
       41.675833
     ],
-    "heading": -0.77,
+    "heading": -0.004,
     "groundModelY": 0,
-    "source": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_provincial_du_Liaoning",
-    "note": "The government places the new museum on the northeast of Hunnan Central Square. Draft +Z southwest toward that public forecourt. The anchor uses the Hunnan building point near the named metro station with its museum exit, and excludes an inconsistent separate general pin."
+    "source": "https://www.openstreetmap.org/way/481892714",
+    "note": "Center the Hunnan galleries on the mapped 209 by 189 m outer way, 19 m west and 19 m south of the original anchor. The public frontage faces the square to the south. Approximate the inner light wells with one courtyard and use three overhanging tiers below the 24 m roof."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -238,64 +250,73 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Contractor roof height and count were used. The lateral scale, roof recess and entry elevations are photo-based estimates.",
-    "Original downtown museum sites and neighboring Hunnan public buildings are outside the model.",
-    "Native footprint and terrain require in-world review."
+    "Center the Hunnan galleries on the mapped 209 by 189 m outer way, 19 m west and 19 m south of the original anchor. The public frontage faces the square to the south. Approximate the inner light wells with one courtyard and use three overhanging tiers below the 24 m roof.",
+    "The Hunnan views show pale warm stone, a strong white roof edge, shaded blue grey glass and projecting horizontal shelves. The Sentinel crops show a darker roof around a bright central area."
   ],
+  "mediumFiContext": {
+    "scale": 2.8,
+    "focus": {
+      "center": [
+        -19,
+        10,
+        19
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "public-court",
       "position": [
-        113,
         94,
-        246
+        94,
+        261
       ],
       "lookAt": [
-        0,
+        -19,
         12,
-        8
+        23
       ],
       "fov": 51
     },
     {
       "name": "roof-court",
       "position": [
-        -160,
+        -179,
         205,
-        -167
+        -152
       ],
       "lookAt": [
-        0,
+        -19,
         11,
-        0
+        15
       ],
       "fov": 55
     },
     {
       "name": "stepped-entry",
       "position": [
-        39,
+        20,
         10,
-        101
+        145
       ],
       "lookAt": [
-        0,
+        -19,
         9,
-        55
+        70
       ],
       "fov": 50
     },
     {
       "name": "glazing-and-eaves",
       "position": [
-        129,
+        110,
         21,
-        -77
+        -62
       ],
       "lookAt": [
-        86,
+        67,
         13,
-        -51
+        -36
       ],
       "fov": 51
     }
@@ -307,7 +328,7 @@
     "triangles": 3508,
     "vertices": 7016,
     "materials": 5,
-    "bytes": 297916,
-    "sha256": "sha256:a7aadf67708b3af656263c9f5af3c27cbd39e967acccccf8d947f3878a117a4f"
+    "bytes": 297948,
+    "sha256": "sha256:02b6ef32a537f5724bb52c139ee96fcfc73637061fa825ee26a9b3729eba6543"
   }
 }

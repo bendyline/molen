@@ -99,19 +99,50 @@ function supports(out, detail) {
       );
     }
     const x = side * 117.3;
-    abox(out, 'wall', [x - 2.85, 1.35, -56.6], [x + 2.85, 16.37, 59.5], white[2]);
+    abox(out, 'wall', [x - 2.85, 9.24, -56.6], [x + 2.85, 14.1, 59.5], white[2]);
   }
 }
 function signSlide(s) {
   return 6.3 * s;
 }
-function make(out, detail) {
-  abox(out, 'stone', [-123.7, 0, -66], [123.7, 1.36, 68], gray);
-  abox(out, 'wall', [-117.8, 1.36, -51.7], [117.8, 11.3, 50.3], white[1]);
+
+// Fit every tier to the same mapped envelope. Transform normals by inverse transpose.
+function make(target, detail) {
+  const scale = [0.695, 0.8878504672897197, 1.85],
+    offset = [0, 0, -15.8];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
+  abox(out, 'stone', [-78, 8.2, -51], [78, 9.26, 51], gray);
+
+  // Keep the concourse above the platform canopies between the two terminal halls.
+  abox(out, 'wall', [-85, 9.25, -51.7], [85, 11.3, 50.3], white[1]);
+  for (const z of [-51.8, 39]) {
+    abox(out, 'stone', [-123.7, -1.8, z - 3], [123.7, 1.37, z + 14], gray);
+    abox(out, 'wall', [-117.8, 1.36, z], [117.8, 11.31, z + 12.9], white[1]);
+  }
   roof(out, detail);
   facade(out, 53.57, detail, false);
   facade(out, -54.7, detail, true);
   supports(out, detail);
+  for (const z of [-65.5, 53.1]) abox(out, 'stone', [-117, -1.8, z], [117, 1.35, z + 14.66], gray);
   const n = detail === 'master' ? 13 : detail === 'district' ? 8 : 5;
   for (let i = 0; i < n; i++) {
     const z = 67.74 + i * 0.77;

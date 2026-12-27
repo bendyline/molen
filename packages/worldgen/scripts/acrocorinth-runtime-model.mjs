@@ -416,11 +416,10 @@ function cap(o, p, height, color, slot) {
     );
 }
 function ruins(o, d) {
-  if (d === 0) return;
   for (const r of controls.ruins) {
+    if (d === 0 || (d === 1 && r.record !== 38 && r.record !== 123)) continue;
     const p = survey.features.find((f) => f.record === r.record).points,
       loop = simplify(p, 1.2);
-    if (d === 1 && r.record !== 38 && r.record !== 123) continue;
     for (let i = 1; i < loop.length; i++) wall(o, loop[i - 1], loop[i], r.height, 1.7, d);
   }
   const [[a, c], [b, e]] = controls.cistern.bounds,
@@ -471,8 +470,8 @@ function ridge(o, d) {
   tower(o, ...k.center, k.width, k.depth, k.height, d);
   for (let i = 1; i < controls.citadel.length; i++)
     wall(o, controls.citadel[i - 1], controls.citadel[i], 4, 2.4, d);
+  for (const [x, z] of controls.innerTowers) tower(o, x, z, 8, 8, 9, d);
   if (d >= 1) {
-    for (const [x, z] of controls.innerTowers) tower(o, x, z, 8, 8, 9, d);
     tower(o, -317, 68, 12, 12, 11, d);
     tower(o, -331, 122, 10, 10, 8, d);
   }

@@ -17,7 +17,14 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildCloseup, buildDistrict, buildSkyline, buildStreet, surfaces } from './iconsiam.mjs';
+import {
+  buildCloseup,
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './iconsiam.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const id = basename(dir);
@@ -57,7 +64,7 @@ for (const { name, fn, cap } of levels) {
 
 const authoring = createArchitecturalSurfaceAuthoring(surfaces);
 const builder = new MeshBufferBuilder();
-buildCloseup(authoring.wrap(builder));
+buildMaster(authoring.wrap(builder));
 const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));

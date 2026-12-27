@@ -30,9 +30,9 @@ const SILVER = paint([176, 181, 187], PAINTED),
   FIN = paint([30, 35, 38], PAINTED),
   PALE = paint([206, 208, 208], PAINTED),
   STONE = paint([172, 171, 166], GRANITE),
-  GLASS = paint([50, 69, 71]),
+  GLASS = paint([72, 100, 119]),
   /** Glass and fins together, for the far levels. */
-  DRUM = paint([45, 61, 63]),
+  DRUM = paint([68, 92, 108]),
   DOOR = paint([22, 28, 31]),
   TOWER = paint([78, 94, 98]),
   /** Shaded slits of the tower, for the far level. */

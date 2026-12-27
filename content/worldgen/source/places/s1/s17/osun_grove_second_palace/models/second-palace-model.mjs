@@ -109,31 +109,53 @@ function roofPoint(roof, side, u, v, lift = 0) {
   ];
 }
 
-function reliefHeight(x, y, z) {
-  let ceiling = 0;
-  for (const roof of roofs) {
-    // Recover the roof-patch coordinates for the sculptural point in plan.
-    let v = (z - roof.back) / (roof.front - roof.back);
-    let u, side;
-    for (let iteration = 0; iteration < 5; iteration++) {
-      const ridgeX = roofPoint(roof, -1, 0, v)[0];
-      const offset = x - ridgeX;
-      side = offset < 0 ? -1 : 1;
-      u = offset / (roofPoint(roof, side, 1, v)[0] - ridgeX);
-      const back = roofPoint(roof, side, u, 0)[2];
-      const front = roofPoint(roof, side, u, 1)[2];
-      v = (z - back) / (front - back);
+// The upper limit follows the triangles actually emitted for this level.
+function ceilingFor(level, posts) {
+  const tiles = [];
+  for (const roof of roofs)
+    for (const side of [-1, 1]) {
+      const h = [3, 5, 7, 10][level],
+        v = [2, 3, 5, 7][level];
+      const at = (i, j) => roofPoint(roof, side, i / h, j / v);
+      for (let i = 0; i < h; i++)
+        for (let j = 0; j < v; j++) {
+          const p = [at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j)];
+          if (side < 0) p.reverse();
+          for (const [a, b, c] of [
+            [p[0], p[1], p[2]],
+            [p[0], p[2], p[3]],
+          ]) {
+            const dx = b[0] - a[0],
+              dz = b[2] - a[2],
+              ex = c[0] - a[0],
+              ez = c[2] - a[2];
+            const det = dx * ez - dz * ex;
+            if (Math.abs(det) > 1e-9) tiles.push({ a, b, c, dx, dz, ex, ez, det });
+          }
+        }
     }
-    if (v >= 0 && v <= 1 && u >= 0 && u <= 1)
-      ceiling = Math.max(ceiling, roofPoint(roof, side, u, v)[1] - 0.19);
-  }
-  if (ceiling <= 0 || y <= ceiling * 0.7) return y;
-  const headroom = ceiling * 0.3;
-  const extra = y - ceiling * 0.7;
-  return ceiling - headroom ** 2 / (headroom + extra);
+  return (x, y, z) => {
+    let ceiling = Infinity;
+    for (const { a, b, c, dx, dz, ex, ez, det } of tiles) {
+      const u = ((x - a[0]) * ez - (z - a[2]) * ex) / det;
+      if (u < 0 || u > 1) continue;
+      const v = ((z - a[2]) * dx - (x - a[0]) * dz) / det;
+      if (v < 0 || u + v > 1) continue;
+      ceiling = Math.min(
+        ceiling,
+        a[1] + u * (b[1] - a[1]) + v * (c[1] - a[1]) - (posts ? 0 : 0.13),
+      );
+    }
+    if (posts) return Math.min(y, ceiling + 0.01);
+    // Compress only the upper portion, preserving the lower relief and post bases.
+    if (ceiling <= 0 || y <= ceiling * 0.8) return y;
+    const room = ceiling * 0.2;
+    return ceiling - room ** 2 / (room + y - ceiling * 0.8);
+  };
 }
 
-function beneathRoof(out) {
+function beneathRoof(out, level, posts = false) {
+  const reliefHeight = ceilingFor(level, posts);
   const triangle = (surface, points, color) => {
     const fitted = points.map(([x, y, z]) => [x, reliefHeight(x, y, z), z]);
     out.addTriangle(surface, palette, fitted, normalFor(...fitted), [], color);
@@ -177,8 +199,9 @@ function roofShell(out, roof, level) {
         const p = corners.map(([a, b]) => at(a, b, 0.07));
         const uv = corners.map(([a, b]) => [b * length, a * span]);
         face(out, 'roof', ...p, tint, uv);
-        const lining = corners.toReversed();
-        // The photographed palm and bamboo panels change slat direction at their battens.
+        // Keep the same quad diagonal on the twisted tiles.
+        const lining = [corners[0], corners[3], corners[2], corners[1]];
+        // The generic diagonal panels change slat direction at their battens.
         const angle = (j % 2 === 0 ? 1 : -1) * side * 0.51;
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
@@ -206,7 +229,7 @@ function roofShell(out, roof, level) {
           ? [1 / 3, 2 / 3]
           : [];
     for (const v of battens) {
-      const points = Array.from({ length: hd + 1 }, (_, i) => at(i / hd, v, -0.16));
+      const points = Array.from({ length: hd + 1 }, (_, i) => at(i / hd, v, -0.215));
       beamPath(out, 'wood', points, 0.085, 0.085, wood);
     }
     if (level >= 2) {
@@ -232,8 +255,8 @@ function roofShell(out, roof, level) {
   const rib = Array.from({ length: along + 1 }, (_, i) => roofPoint(roof, -1, 0, i / along, 0.085));
   if (level > 0) {
     beamPath(out, 'roof', rib, 0.11, 0.1, silver);
-    const underside = rib.map(([x, y, z]) => [x, y - 0.175, z]);
-    beamPath(out, 'wood', underside, 0.13, 0.16, wood);
+    const underside = rib.map(([x, y, z]) => [x, y - 0.327, z]);
+    beamPath(out, 'wood', underside, 0.075, 0.125, wood);
   }
   const top = rib.at(-1);
   // The front ridge ends in a short raised, flared timber hood.
@@ -270,7 +293,7 @@ function roofShell(out, roof, level) {
 
 function valleyCovers(out, level) {
   if (level === 0) return;
-  // Two raised sheets above the left valley read separately in the side photograph.
+  // Estimate two overlapping sheets over the valley seam.
   for (const [station, rise] of [
     [0.32, 0.32],
     [0.59, 0.26],
@@ -283,7 +306,12 @@ function valleyCovers(out, level) {
       mount(0.97, -0.061, rise),
     ];
     face(out, 'roof', ...cap, [0.47, 0.437, 0.405]);
-    face(out, 'lining', ...cap.toReversed().map(([x, y, z]) => [x, y - 0.028, z]), bamboo);
+    face(
+      out,
+      'lining',
+      ...[cap[0], cap[3], cap[2], cap[1]].map(([x, y, z]) => [x, y - 0.028, z]),
+      bamboo,
+    );
     if (level < 2) continue;
     for (const [a, b] of [
       [cap[0], cap[1]],
@@ -405,11 +433,12 @@ function supports(out, roof, level, index) {
   ];
   placements.forEach(([side, u, v], i) => {
     if (level === 0 && i % 3 === 2) return;
-    const tip = roofPoint(roof, side, u, v, -0.14);
+    const tip = roofPoint(roof, side, u, v, 0.28);
     upright(
       out,
       tip[0] + (i % 2 ? -0.17 : 0.12),
-      tip[2] + 0.15,
+      // Keep the right-hand column feet on the same plinth as the clay reliefs.
+      index === 2 ? Math.min(2.99, tip[2] + 0.15) : tip[2] + 0.15,
       tip,
       level,
       index * 6 + i,
@@ -430,7 +459,7 @@ function supports(out, roof, level, index) {
     [1, 0.75, 0.92, 4.02, 4.1, 0.52],
   ];
   for (const [i, [side, u, v, x, z, width]] of middlePosts.entries()) {
-    const tip = roofPoint(roof, side, u, v, -0.14);
+    const tip = roofPoint(roof, side, u, v, 0.28);
     upright(out, x, z, tip, level, 37 + i, width > 0.61, width);
   }
 }
@@ -801,250 +830,92 @@ function reliefs(out, level) {
   );
 }
 
-function waterlilyRelief(out, level) {
-  // The clay waterlily curls into a deep center beside the joined hands.
-  const center = [-10.05, 1.59, 2.03];
-  const bowlSegments = [0, 16, 24, 36][level];
-  const bowlProfile = [
-    [0.045, -0.088, 0.38],
-    [0.17, -0.036, 0.66],
-    [0.39, 0.063, 0.79],
-    [0.65, 0.151, 0.87],
-    [0.88, 0.267, 0.97],
-    [0.964, 0.29, 1],
-    [0.923, 0.103, 0.88],
-    [0.71, -0.116, 0.82],
-  ];
-  const bowl = bowlProfile.map(([radius, depth]) =>
-    Array.from({ length: bowlSegments }, (_, i) => {
-      const angle = (i * 2 * Math.PI) / bowlSegments;
-      const edge = radius * (1 + 0.055 * Math.sin(angle * 2 + 0.6));
-      return [
-        center[0] - 0.16 * radius * radius + edge * Math.cos(angle),
-        center[1] + 1.13 * edge * Math.sin(angle),
-        center[2] + depth,
-      ];
-    }),
-  );
-  for (let j = 1; j < bowl.length; j++) {
-    const inner = bowl[j - 1];
-    const outer = bowl[j];
-    const color = clay.map((value) => value * bowlProfile[j - 1][2]);
-    for (let i = 0; i < bowlSegments; i++) {
-      const next = (i + 1) % bowlSegments;
-      face(out, 'earth', inner[i], outer[i], outer[next], inner[next], color);
-    }
-  }
-  out.addConvexPolygon(
-    'earth',
-    palette,
-    bowl[0],
-    [0, 0, 1],
-    (point) => [point[0], point[1]],
-    [0.11, 0.051, 0.037],
-  );
-  const stations = [0, 36, 54, 78][level];
-  const profile = [
-    [-0.052, -0.125],
-    [-0.051, 0.008],
-    [-0.01, 0.063],
-    [0.059, 0.039],
-    [0.128, -0.117],
-    [0.056, -0.18],
-  ];
-  const rings = Array.from({ length: stations + 1 }, (_, i) => {
-    const t = i / stations;
-    const angle = 0.79 + t * 3.08 * 2 * Math.PI;
-    const radius = 0.07 + t * (0.83 + 0.055 * Math.sin(angle * 0.53));
-    const lean = -0.16 * t * t;
-    const depth = 0.07 + 0.55 * t + 0.041 * Math.sin(angle - 1.7) * t;
-    const taper = (0.48 + 0.69 * t) * (1 - 0.46 * Math.max(0, (t - 0.93) / 0.07));
-    return profile.map(([across, lip]) => {
-      const r = radius + across * taper;
-      return [
-        center[0] + lean + r * Math.cos(angle),
-        center[1] + 1.13 * r * Math.sin(angle),
-        center[2] + depth + lip * taper,
-      ];
-    });
-  });
-  loft(out, 'earth', rings, [0.53, 0.261, 0.188]);
-}
-
-function greetingRelief(out, level) {
-  const hand = [0.47, 0.295, 0.167];
-  const fingers = [0.526, 0.373, 0.219];
-  // The two forearms converge on a vertical pair of closed fists under the left gable.
-  branch(
-    out,
-    [
-      [-9.18, 1.12, 1.65],
-      [-9.78, 2.12, 2.52],
-      [-9.24, 2.91, 3.21],
-      [-8.59, 3.83, 3.47],
-      [-8.38, 4.11, 3.52],
-    ],
-    [0.242, 0.191, 0.141, 0.108, 0.114],
-    hand,
-    level,
-  );
-  branch(
-    out,
-    [
-      [-7.25, 1.75, 2.02],
-      [-6.84, 2.6, 3.75],
-      [-7.21, 3.27, 3.91],
-      [-7.75, 3.76, 3.79],
-      [-8.29, 4.1, 3.57],
-      [-8.37, 4.34, 3.52],
-    ],
-    [0.251, 0.176, 0.139, 0.128, 0.107, 0.101],
-    hand,
-    level,
-  );
-  for (const [y, size] of [
-    [4.1, 0.183],
-    [4.365, 0.17],
-  ]) {
-    lobe(out, [-8.41, y, 3.56], [0.194, size, 0.146], hand, level);
-    if (level >= 2)
-      for (const step of [-1, 0, 1]) {
-        const bend = y + step * 0.059;
-        branch(
-          out,
-          [
-            [-8.56, bend, 3.594],
-            [-8.48, bend + 0.013, 3.682],
-            [-8.36, bend + 0.015, 3.691],
-            [-8.275, bend, 3.619],
-          ],
-          [0.029, 0.035, 0.033, 0.02],
-          fingers,
-          level,
-        );
-      }
-  }
-}
-
-function elephantAndRisingFigure(out, level) {
-  // The trunk and pale tusks have separate silhouettes in the Trust's side view.
-  branch(
-    out,
-    [
-      [8.97, 2.33, 2.04],
-      [9.03, 1.79, 2.68],
-      [9.16, 1.78, 3.46],
-      [9.31, 2.0, 4.07],
-      [9.36, 2.48, 4.56],
-    ],
-    [0.35, 0.31, 0.23, 0.14, 0.04],
-    clay,
-    level,
-  );
-  for (const side of [-1, 1]) {
-    branch(
+// Abstract a floral rosette and two meeting arms on the west wall.
+function westRelief(out, level) {
+  const x = -9.8,
+    y = 1.55,
+    z = 2.1;
+  lobe(out, [x, y, z], [0.62, 0.62, 0.27], oxide, level);
+  for (let j = 0; j < 6; j++) {
+    const angle = (j * Math.PI) / 3;
+    lobe(
       out,
-      [
-        [8.89 + side * 0.53, 2.19, 2.02],
-        [8.94 + side * 0.66, 2.01, 2.71],
-        [9.01 + side * 0.81, 2.08, 3.45],
-        [9.12 + side * 0.84, 2.36, side < 0 ? 4.35 : 4.15],
-      ],
-      [0.17, 0.137, 0.085, 0.022],
-      pale,
-      level,
-    );
-  }
-  // Ọbàtálá rises from the forehead. The two long arms sweep into the forecourt.
-  branch(
-    out,
-    [
-      [8.83, 3.12, 1.89],
-      [8.76, 3.26, 2.48],
-      [8.62, 3.53, 3.06],
-      [8.54, 3.95, 3.81],
-      [8.58, 4.42, 4.16],
-    ],
-    [0.36, 0.36, 0.29, 0.213, 0.15],
-    accent,
-    level,
-  );
-  for (const side of [-1, 1]) {
-    const upper = side > 0 ? 0.2 : -0.05;
-    branch(
-      out,
-      [
-        [8.55 + side * 0.15, 3.92 + upper, 3.58],
-        [8.54 + side * 0.38, 3.87 + upper, 4.04],
-        [8.47 + side * 0.52, 3.91 + upper, 4.42],
-        [8.42 + side * 0.61, 4.11 + upper, 4.9],
-        [8.35 + side * 0.66, 4.28 + upper, 5.23],
-      ],
-      [0.17, 0.15, 0.12, 0.07, 0.023],
+      [x + 0.44 * Math.cos(angle), y + 0.44 * Math.sin(angle), z + 0.18],
+      [0.25, 0.25, 0.13],
       accent,
       level,
     );
   }
-  lobe(out, [8.55, 4.58, 4.23], [0.32, 0.28, 0.31], accent, level);
-  lobe(out, [8.52, 4.52, 4.43], [0.33, 0.11, 0.29], clay, level);
-  if (level > 1) {
-    lobe(out, [8.71, 4.68, 4.06], [0.22, 0.195, 0.25], clay, level);
-    lobe(out, [8.48, 4.72, 4.23], [0.215, 0.12, 0.18], accent, level);
-    // Carved folds link the rising figure to the broad mass above the elephant's ear.
-    for (const side of [-1, 1]) {
-      branch(
-        out,
-        [
-          [8.78 + side * 0.26, 3.37, 2.36],
-          [8.77 + side * 0.42, 3.59, 2.24],
-          [8.73 + side * 0.46, 3.78, 2.14],
-        ],
-        [0.16, 0.104, 0.036],
-        clay,
-        level,
-      );
-    }
+  lobe(out, [x, y, z + 0.24], [0.23, 0.23, 0.17], clay, level);
+  for (const side of [-1, 1]) {
+    const height = 3.4 + side * 0.18;
+    branch(
+      out,
+      [
+        [-8.3 + side * 0.8, 1.25, 1.45],
+        [-8.3 + side * 0.7, 2.4, 2.15],
+        [-8.3 + side * 0.25, height - 0.4, 2.38],
+        [-8.3, height, 2.5],
+      ],
+      [0.26, 0.22, 0.15, 0.13],
+      clay,
+      level,
+    );
+    lobe(out, [-8.3, height, 2.5], [0.25, 0.19, 0.24], accent, level);
   }
 }
 
-function forecourtRelief(out, level) {
-  // The fallen-looking stone outside the elephant wing remains a distinct low silhouette.
-  if (level === 0) return;
-  const mossyStone = [0.38, 0.36, 0.28];
-  const sections = [
-    [6.13, 4.85, 0.42, 0.085, 0.12],
-    [6.48, 4.76, 0.53, 0.3, 0.31],
-    [7.2, 4.69, 0.53, 0.39, 0.36],
-    [8.0, 4.66, 0.38, 0.55, 0.4],
-    [8.57, 4.72, 0.46, 0.49, 0.37],
-    [9.37, 4.55, 0.51, 0.33, 0.33],
-    [10.06, 4.39, 0.35, 0.29, 0.27],
-    [10.31, 4.34, 0.14, 0.12, 0.18],
-  ];
-  const sides = level < 2 ? 5 : 9;
-  loft(
+// The right wing has a seated figure with two raised hands above an elephant.
+function elephantAndRisingFigure(out, level) {
+  const x = 8.9;
+  branch(
     out,
-    'floor',
-    sections.map(([x, z, y, spread, rise]) =>
-      Array.from({ length: sides }, (_, i) => {
-        const angle = (i * 2 * Math.PI) / sides;
-        return [x, y - rise * Math.sin(angle), z + spread * Math.cos(angle)];
-      }),
-    ),
-    mossyStone,
+    [
+      [x, 2.5, 2],
+      [x, 1.8, 2.8],
+      [x, 1.6, 3.5],
+      [x, 2.2, 4],
+    ],
+    [0.34, 0.25, 0.17, 0.07],
+    clay,
+    level,
   );
-  sphere(out, 'floor', [8.0, 0.74, 4.76], [0.54, 0.57, 0.48], stone, level < 2 ? 6 : 10, 5);
-  if (level < 2) return;
-  // Paired carved flares wrap the rounded middle and leave a low point toward the forecourt.
-  const band = [0.49, 0.445, 0.34];
+  branch(
+    out,
+    [
+      [x, 3.1, 1.7],
+      [x, 3.5, 2.15],
+      [x, 4.1, 2.4],
+    ],
+    [0.41, 0.38, 0.27],
+    accent,
+    level,
+  );
+  lobe(out, [x, 4.35, 2.4], [0.31, 0.36, 0.29], accent, level);
   for (const side of [-1, 1]) {
-    const path = [
-      [8 + side * 0.94, 0.79, 4.68],
-      [8 + side * 0.74, 0.61, 5.04],
-      [8 + side * 0.47, 0.38, 5.27],
-      [8 + side * 0.2, 0.17, 5.3],
-    ];
-    beamPath(out, 'floor', path, 0.12, 0.085, band);
+    branch(
+      out,
+      [
+        [x + side * 0.5, 2.1, 2.06],
+        [x + side * 0.75, 1.9, 2.8],
+        [x + side * 0.9, 2.35, 3.5],
+      ],
+      [0.16, 0.1, 0.025],
+      pale,
+      level,
+    );
+    branch(
+      out,
+      [
+        [x + side * 0.15, 3.8, 2.3],
+        [x + side * 0.63, 3.64, 2.55],
+        [x + side * 1.04, 3.92, 2.7],
+      ],
+      [0.18, 0.13, 0.08],
+      clay,
+      level,
+    );
+    lobe(out, [x + side * 1.04, 3.99, 2.72], [0.12, 0.11, 0.15], accent, level);
   }
 }
 
@@ -1109,25 +980,26 @@ function build(out, level) {
   // The stone floor goes down as a plinth, because the hillside falls away under the left wing.
   box(out, 'floor', [-13.3, -1.75, -4.6], [13.3, 0.04, 3.17], stone);
   box(out, 'floor', [-4.5, -1.6, 3.0], [4.5, 0.036, 4.48], moss);
-  const sheltered = beneathRoof(out);
+  const sheltered = beneathRoof(out, level);
   entranceWall(sheltered, level);
   if (level >= 2) {
     westBay(sheltered, level);
     entranceGrille(sheltered, level);
     interior(sheltered, level);
   }
+  const posts = beneathRoof(out, level, true);
   roofs.forEach((roof, index) => {
     roofShell(out, roof, level);
-    supports(out, roof, level, index);
+    supports(posts, roof, level, index);
   });
   valleyCovers(out, level);
   reliefs(sheltered, level);
   if (level > 0) {
-    waterlilyRelief(sheltered, level);
-    greetingRelief(sheltered, level);
-    elephantAndRisingFigure(out, level);
+    westRelief(sheltered, level);
+
+    elephantAndRisingFigure(sheltered, level);
   }
-  forecourtRelief(out, level);
+
   if (level > 0) {
     for (const [x, z] of [
       [-3.3, 3.31],

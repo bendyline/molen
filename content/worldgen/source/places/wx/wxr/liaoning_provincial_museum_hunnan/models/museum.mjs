@@ -28,8 +28,8 @@ function court(out, slot, y0, y1, x, z, opening, tint) {
 }
 
 function entry(out, detail) {
-  box(out, 'paving', [-106.6, 0, -73.6], [106.6, 0.46, 76.5], paving);
-  box(out, 'paving', [-94.1, 0.08, 68.1], [93.9, 0.52, 84], paving);
+  box(out, 'paving', [-106.6, -1.6, -73.6], [106.6, 0.46, 76.5], paving);
+  box(out, 'paving', [-94.1, -1.6, 68.1], [93.9, 0.52, 84], paving);
   for (let i = 0; i < detail.steps; i++) {
     const depth = 6.2 * (1 - i / detail.steps);
     box(
@@ -103,7 +103,30 @@ function tiers(out, detail) {
   }
 }
 
-function build(out, detail) {
+// Use the same site fit for all levels. Normals use the inverse transpose.
+function build(target, detail) {
+  const scale = [0.985, 1, 1.16],
+    offset = [-19, 0, 15];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
   entry(out, detail);
   tiers(out, detail);
 }

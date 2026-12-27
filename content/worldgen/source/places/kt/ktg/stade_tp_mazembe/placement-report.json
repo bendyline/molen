@@ -1,69 +1,373 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.stade_tp_mazembe",
-  "inputHash": "sha256:bde8cc3425b63626a7968f7ce161283a56430ee4e84848917b268e28f1a4bf06",
+  "inputHash": "sha256:1e74dc1b9cba51063a88882bf39ef3343593f99addbe534a48937fb5524459bf",
   "sourceHash": "sha256:d87e41ff6ce2d5be27bbf5335a2068551f229277347df68c13e05e097cf36bd1",
   "runtimeHash": "sha256:726bcebdbca9649c7468b730b1c275fc75168cf01d3a5830db6ccb3b22dd29d7",
-  "placementHash": "sha256:8b99bda773f0d6457c95aa3b89fe7d3de59096a2efd2e93a49380483ad8eeb54",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:ceac878fda05318861e09ae5e23a70583a54193918ffb16b61aee014baf0cd16",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "stade.tp.mazembe",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "stade.tp.mazembe",
+    "title": "Stade TP Mazembe",
+    "asset": "molen.worldgen.structure.stade_tp_mazembe",
+    "anchor": [
+      27.4893323,
+      -11.6783673
+    ],
+    "heading": 0.4632,
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/267725057",
+      "names": [
+        "Stade TP Mazembe",
+        "Stade du TP Mazembe",
+        "TP Mazembe Stadium"
+      ],
+      "wikidata": "Q7596207"
+    },
+    "source": "https://www.openstreetmap.org/relation/3591454",
+    "note": "The outlines of OpenStreetMap relation 3591454 fix the place and the direction: a bowl of 116 m by 156 m round the mapped pitch, with a deeper stand on the west-southwest side (local -X). Local Z is the long axis of the pitch. The elevation of 1240.5 m is the middle value of both open terrain sets on the yards and streets just outside the walls. The wall, stands and canopy use generic proportions within the mapped outline. No open exterior photograph was found.",
+    "elevation": 1240.5,
+    "groundCutout": {
+      "outline": [
+        [
+          56.9,
+          -57.9
+        ],
+        [
+          55.97,
+          -63.77
+        ],
+        [
+          53.27,
+          -69.07
+        ],
+        [
+          49.07,
+          -73.27
+        ],
+        [
+          43.77,
+          -75.97
+        ],
+        [
+          37.9,
+          -76.9
+        ],
+        [
+          -37.9,
+          -76.9
+        ],
+        [
+          -43.77,
+          -75.97
+        ],
+        [
+          -49.07,
+          -73.27
+        ],
+        [
+          -53.27,
+          -69.07
+        ],
+        [
+          -55.97,
+          -63.77
+        ],
+        [
+          -56.9,
+          -57.9
+        ],
+        [
+          -56.9,
+          57.9
+        ],
+        [
+          -55.97,
+          63.77
+        ],
+        [
+          -53.27,
+          69.07
+        ],
+        [
+          -49.07,
+          73.27
+        ],
+        [
+          -43.77,
+          75.97
+        ],
+        [
+          -37.9,
+          76.9
+        ],
+        [
+          37.9,
+          76.9
+        ],
+        [
+          43.77,
+          75.97
+        ],
+        [
+          49.07,
+          73.27
+        ],
+        [
+          53.27,
+          69.07
+        ],
+        [
+          55.97,
+          63.77
+        ],
+        [
+          56.9,
+          57.9
+        ]
+      ],
+      "basis": "The mapped outer wall of the stadium, drawn in by one meter. Both open terrain sets carry the height of the stands into the bowl and would cover parts of the pitch; the model has its own floor, front wall and stands inside this line."
+    },
+    "bounds": [
+      27.4884218,
+      -11.6793132,
+      27.4901854,
+      -11.6774497
+    ]
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "stade.tp.mazembe",
-    "status": "draft",
+    "status": "preview",
     "datum": "sea-level",
-    "heading": 26.5,
-    "baseElevation": 1240.5,
-    "groundAtAnchor": 1236.19,
+    "headingDegrees": 26.53941,
     "siteGrades": [],
-    "planM2": 9988,
-    "footprint": {
-      "mappedIdentity": "way/267725057",
-      "overlapIoU": 0.935,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0.2,
-      "buildings": [
+    "footprintWays": [],
+    "footprintRelations": [
+      "relation/3591454"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 447,
+    "graded": {
+      "supports": {
+        "wallAndMasts": {
+          "modelHeight": -3.6,
+          "count": 3416,
+          "planet": [
+            -7.028479421952852,
+            -1.1154646421900907
+          ],
+          "regional": [
+            -7.382862905492857,
+            -0.9567947862274195
+          ]
+        }
+      },
+      "base": 1240.5,
+      "baseR": 1240.5,
+      "structure": 1240.5,
+      "modelMin": 1236.896876335144,
+      "modelMax": 1284.099998474121,
+      "planetGaps": [
+        -7.028479421952852,
+        -3.840100678946328,
+        2.1951740708473153
+      ],
+      "regionalGaps": [
+        -7.382862905492857,
+        -3.218085605782562,
+        2.307774751807756
+      ],
+      "baseVertices": 4088,
+      "footings": [
+        -7.028479421952852,
+        -4.09670583602292,
+        -1.1154646421900907
+      ],
+      "highestPoint": [
+        55.21575913879357,
+        -19.16343301322239
+      ],
+      "mappedParts": 1,
+      "nearby": 522
+    }
+  },
+  "fixtureHash": "sha256:fdf51f221b6d1af25d259d3189dd114f177ae92c5e4bb25ed7811e75a2130329",
+  "sourceTiles": [
+    {
+      "path": "hd-15-18885-17454",
+      "hash": "sha256:25d78bef9dac39e8abec5bee51d76b3af161b38e3f4f048502c0de7e84bbf492"
+    },
+    {
+      "path": "hd-15-18886-17454",
+      "hash": "sha256:86e64d2908fc8c8e3711d1faa78b37991d52e221783c504e2e40e7eb7b01b3df"
+    },
+    {
+      "path": "world-13-4721-4363",
+      "hash": "sha256:72b7dff32c1ca41fd5b8be239e624e9d088e46bc2a7a9849a222e4fc489b419f"
+    },
+    {
+      "path": "terrarium-14-9442-8727",
+      "hash": "sha256:f10caf7eb3c12dc96a0bf15949031b8ac8f1db1fce833dcd0a9484147af7ad37"
+    },
+    {
+      "path": "terrarium-14-9443-8727",
+      "hash": "sha256:007b2cf9b3a5286b06f42e3307f4f3cb55010fd620641039cea32c95c7a74678"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:62823ef3ec22740f12f5467c5b8d520ca4a06e804dcba61112972c68b8f5bb4b",
+      "camera": {
+        "eye": [
+          0,
+          2290.5,
+          0
+        ],
+        "look": [
+          0,
+          1240.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:96d53e680c159fd397f222f12e905ca4dae2ea908a6255a04337d4abad2da934",
+      "camera": {
+        "eye": [
+          -141,
+          1355.5,
+          176
+        ],
+        "look": [
+          0,
+          1251.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ff08593dbfb25a226fd8fa92fd66aab9da905254bef25e9cb67179bc76d3c362",
+      "camera": {
+        "eye": [
+          141,
+          1355.5,
+          -176
+        ],
+        "look": [
+          0,
+          1251.5,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:d8ad63515b0cbad141018074e13caae9171140f7dd0d5799d1888b4a11d0efbd",
+      "fixtureHash": "sha256:7815364382e1a538377578187c3754d24d8013b339e2ede9bc3cfcc746fc50ab",
+      "frames": [
         {
-          "osm": "relation/3591454",
-          "id": 52776561724702,
-          "areaM2": 9369,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:e72867b6081d97d8eb82bc92fc58d00704b48b45607f9a7c6e75dc32da56dd31",
+          "camera": {
+            "eye": [
+              -141,
+              1355.5,
+              176
+            ],
+            "look": [
+              0,
+              1251.5,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:5107b787cd4823117ece0fea8d933a9900ee7bbf931108d7b084ae8bff200016",
+      "fixtureHash": "sha256:7815364382e1a538377578187c3754d24d8013b339e2ede9bc3cfcc746fc50ab",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:5f59e8bbb78c0f56807101d9e4a2efa265a33c6aa31fc17d52cace6c6e81e18d",
+          "camera": {
+            "eye": [
+              -141,
+              1355.5,
+              176
+            ],
+            "look": [
+              0,
+              1251.5,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.23,
-      "gapP95": -1.14,
-      "gapMax": 36.93,
-      "zeroMin": -3.49,
-      "zeroP50": -0.63,
-      "zeroMax": 2.5,
-      "floatingRimShare": 0
+    {
+      "level": "street",
+      "variantHash": "sha256:4efaca01df737a04499ba649d76dcff8f3c956f9ec3a8b10baad4cc053cec19d",
+      "fixtureHash": "sha256:7815364382e1a538377578187c3754d24d8013b339e2ede9bc3cfcc746fc50ab",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:96d53e680c159fd397f222f12e905ca4dae2ea908a6255a04337d4abad2da934",
+          "camera": {
+            "eye": [
+              -141,
+              1355.5,
+              176
+            ],
+            "look": [
+              0,
+              1251.5,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1240.5,
-      "groundAtAnchor": 1237.88,
-      "gapP50": -3.56,
-      "gapMax": 38.22,
-      "zeroMin": -3.85,
-      "zeroP50": 0.03,
-      "zeroMax": 2.67,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:4efaca01df737a04499ba649d76dcff8f3c956f9ec3a8b10baad4cc053cec19d",
+      "fixtureHash": "sha256:7815364382e1a538377578187c3754d24d8013b339e2ede9bc3cfcc746fc50ab",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:eb7225e263273c1f17c651769f13281490bd4b61fb2e314b2c74d2fc9d829143",
+          "camera": {
+            "eye": [
+              -141,
+              1355.5,
+              176
+            ],
+            "look": [
+              0,
+              1251.5,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The record stays a draft because the appearance is unproven. The position itself is fixed: the model covers mapped relation 3591454 completely, overlap 0.935, center 0.2 m off, no road and no other building inside. The base stands in the ground along the whole wall, at least 1.1 m on the planet terrain; the opening in the terrain stays below the stands on both terrain sets. The large gap that the tool reports belongs to the lamp panel of one mast, which hangs over open ground."
+  ],
+  "notes": "The north-northwest pitch and west-southwest projection sit on both mapped outlines. The roofed blocks across the east side stay separate. The inset terrain opening clears the field. The perimeter and mast feet reach both terrain grids. High samples on gate faces and braces are attached above those footings."
 }

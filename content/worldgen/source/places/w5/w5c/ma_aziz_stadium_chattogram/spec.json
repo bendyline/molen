@@ -12,8 +12,8 @@
   "visualBrief": "The urban district stadium forms a low open concrete bowl with a field, floodlights, a two-tier stand opposing a pavilion and a separate press block.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points south. Pavilion and gallery directions are provisional within the central Chattogram stadium precinct.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z points south. The two-tier stand is placed west and the pavilion east as estimates.",
+    "origin": "Local grade at the placement anchor."
   },
   "sourceFacts": {
     "formerName": "Niaz Stadium",
@@ -27,32 +27,191 @@
       "Covered pavilion",
       "Separate press block"
     ],
-    "mappedInnerWay": 516114707,
+    "mappedInnerWay": 516114706,
     "mappedInnerFieldMeters": [
-      183.8763,
-      216.4941
+      145.43,
+      179.702
     ],
-    "outerWay": 516114708
+    "outerWay": 516114707
   },
-  "geometrySource": "Original authored geometry with the inner field ring positioned to OSM way 516114707.",
+  "geometrySource": "Original geometry fitted to OpenStreetMap outlines and the open photographs recorded in reference-rights/sources.json.",
   "referencePages": [
-    "https://sports.ndtv.com/cricket/grounds/1988-ma-aziz-stadium-chittagong-groundprofile",
-    "https://commons.wikimedia.org/wiki/File:The_Gallery,_East_Gallery,_M._A._Aziz_Stadium_(01).jpg",
-    "https://bd.geoview.info/ma_aziz_stadium,7477923r",
-    "https://www.hrpb.org.bd/public/images/interest/Protection_of_Sports_ground_Chittagong_Outer_Statdium_sports_field.pdf",
-    "https://whc.unesco.org/en/statesparties/bd/"
+    "https://www.openstreetmap.org/way/516114706/history/6",
+    "https://www.openstreetmap.org/way/516114707/history/2",
+    "https://commons.wikimedia.org/wiki/File:M._A._Aziz_Stadium_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:M._A._Aziz_Stadium_(24_May_2024)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:M._A._Aziz_Stadium_(24_May_2024)_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:M._A._Aziz_Stadium_(24_May_2024)_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:M._A._Aziz_Stadium_(24_May_2024)_07.jpg",
+    "https://sports.ndtv.com/cricket/grounds/1988-ma-aziz-stadium-chittagong-groundprofile"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       91.82442512981147,
       22.345884249855214
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/relation/7477923",
+    "source": "https://www.openstreetmap.org/relation/7477925",
     "sourceDocument": "site-reference.json",
-    "note": "OSM relation 7477923 inner way W516114707 supplies the 34-point playing-field ring and its area centroid. The outer stand geometry and level remain unresolved. Original retained Terrarium samples span 14.232–25.630 m across the field controls and do not resolve the actual pitch and entry grade."
+    "note": "OSM relation 7477925 v5 defines the stadium building, with outer way 516114707 v2 and inner way 516114706 v6. The latter also defines the pitch in relation 7480532. Retain the outer ring centre, with +Z south. The earlier draft mistook the stadium building perimeter for the pitch edge. The surrounding grounds of relation 7477923 are outside this asset.",
+    "bounds": [
+      91.82353783,
+      22.3449112,
+      91.82532566,
+      22.34685779
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.04,
+          108.219
+        ],
+        [
+          -28.029,
+          103.666
+        ],
+        [
+          -42.392,
+          94.827
+        ],
+        [
+          -57.99,
+          84.063
+        ],
+        [
+          -68.584,
+          71.695
+        ],
+        [
+          -78.077,
+          54.229
+        ],
+        [
+          -86.015,
+          32.9
+        ],
+        [
+          -91.256,
+          -5.082
+        ],
+        [
+          -91.236,
+          -30.552
+        ],
+        [
+          -86.51,
+          -47.784
+        ],
+        [
+          -81.393,
+          -62.099
+        ],
+        [
+          -72.971,
+          -74.456
+        ],
+        [
+          -58.608,
+          -88.204
+        ],
+        [
+          -45.841,
+          -96.207
+        ],
+        [
+          -33.28,
+          -102.419
+        ],
+        [
+          -17.444,
+          -106.85
+        ],
+        [
+          -4.945,
+          -108.274
+        ],
+        [
+          11.518,
+          -107.017
+        ],
+        [
+          28.311,
+          -102.007
+        ],
+        [
+          44.321,
+          -93.681
+        ],
+        [
+          48.676,
+          -89.573
+        ],
+        [
+          55.307,
+          -83.094
+        ],
+        [
+          65.448,
+          -74.189
+        ],
+        [
+          77.124,
+          -59.405
+        ],
+        [
+          83.93,
+          -43.153
+        ],
+        [
+          88.213,
+          -21.479
+        ],
+        [
+          91.003,
+          2.599
+        ],
+        [
+          92.619,
+          25.642
+        ],
+        [
+          88.583,
+          46.225
+        ],
+        [
+          75.188,
+          69.357
+        ],
+        [
+          58.684,
+          87.925
+        ],
+        [
+          40.532,
+          98.901
+        ],
+        [
+          26.097,
+          104.289
+        ],
+        [
+          8.862,
+          107.017
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the stadium outer wall on way 516114707. Keep the open pitch clear and preserve buildings outside the stadium ring."
+    },
+    "terrainReference": {
+      "anchor": [
+        91.82442512981147,
+        22.345884249855214
+      ],
+      "modelHeight": 0,
+      "basis": "Read the central datum on the graded playing surface."
+    }
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,7 +256,7 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The asset includes the inner stadium and immediate stand structure. The separately named Outer Stadium field, nearby park, adjacent roads and sports offices stay separate.",
-    "The inner edge follows OSM W516114707. Gallery width and position, outer perimeter, floodlights and terrain registration remain estimates. The original site surface is kept in the placement draft."
+    "The actual OSM field outline is about 145 by 180 m inside a 184 by 216 m building ring. The two-tier stand, covered pavilion and press box follow the published gallery types. Their angular positions and tower stations are estimates, spaced around the mapped ring with the two long stands opposite each other. The lower rake rises about 8.5 m over roughly 20 m. Mast height is approximately four times the rake. Muted greens, blues and yellows follow the open photos. Concrete bands represent the seating."
   ],
   "qaCameras": [
     {
@@ -117,9 +276,9 @@
     {
       "name": "grass-bowl-and-two-tiers",
       "position": [
-        67,
-        18,
-        63
+        45,
+        11,
+        43
       ],
       "lookAt": [
         -50,
@@ -131,14 +290,14 @@
     {
       "name": "covered-pavilion",
       "position": [
-        53,
-        16,
-        -5
+        30,
+        17,
+        -8
       ],
       "lookAt": [
-        103,
+        80,
         7,
-        1
+        0
       ],
       "fov": 63
     },
@@ -161,20 +320,20 @@
     "optimize": false
   },
   "size": [
-    224.35899353027344,
-    35.439998626708984,
-    248.2159881591797
+    183.81417083740234,
+    43.439998626708984,
+    216.38092041015625
   ],
   "actualBounds": {
     "min": [
-      -110.0689926147461,
-      0,
-      -127.30000305175781
+      -91.25375366210938,
+      -8,
+      -108.25770568847656
     ],
     "max": [
-      114.29000091552734,
+      92.56041717529297,
       35.439998626708984,
-      120.91598510742188
+      108.12321472167969
     ]
   },
   "sharedSurfaces": [
@@ -195,10 +354,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4164,
-    "vertices": 8362,
+    "triangles": 12227,
+    "vertices": 24489,
     "materials": 5,
-    "bytes": 354144,
-    "sha256": "sha256:249fbdfd41969c4c3eb2ff8a5189d4b73adf0cdbfe36662c967b0a0f160313e4"
+    "bytes": 1031484,
+    "sha256": "sha256:f97219ceb406a16c6e77acfe0c56e0678928e1a9d4692f6010be3234995f90ba"
   }
 }

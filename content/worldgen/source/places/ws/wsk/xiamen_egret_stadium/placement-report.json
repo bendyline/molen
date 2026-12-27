@@ -1,0 +1,523 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.xiamen_egret_stadium",
+  "inputHash": "sha256:e916463d68df444cbf2f441ed367bb90682c5707731c293df40d0f074d327a79",
+  "sourceHash": "sha256:44b8d3608c36290d2d4ffc36b450de89849de46f2008a2e9bd5009ebcab7576e",
+  "runtimeHash": "sha256:4ddba2f66677dd460daa2d19f56b2407a75599384dc52e418efe2d72f02b3244",
+  "placementHash": "sha256:8fa81788c678bd57869af5bf4be8261c8bf2509c5d84140de84f4e0b8dba540e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "xiamen.egret.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "xiamen.egret.stadium",
+    "title": "Xiamen Egret Stadium",
+    "asset": "molen.worldgen.structure.xiamen_egret_stadium",
+    "anchor": [
+      118.19499,
+      24.56681
+    ],
+    "heading": -0.02,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/1233039694",
+    "note": "The long axis follows the opening above pitch 1394914280. The white canopy follows relation 19248811. The higher west wing faces inland.",
+    "elevation": 7.8,
+    "mapIdentity": {
+      "names": [
+        "Xiamen Egret Stadium"
+      ],
+      "osmFeature": "way/1233039694"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -168.3,
+          24.5
+        ],
+        [
+          -160,
+          -10.8
+        ],
+        [
+          -147.3,
+          -41.2
+        ],
+        [
+          -112.7,
+          -95.8
+        ],
+        [
+          -54.6,
+          -153.8
+        ],
+        [
+          -38.5,
+          -167
+        ],
+        [
+          -18.2,
+          -179.2
+        ],
+        [
+          -2,
+          -182.2
+        ],
+        [
+          12.1,
+          -182.2
+        ],
+        [
+          24.2,
+          -179.2
+        ],
+        [
+          38.5,
+          -172
+        ],
+        [
+          66.8,
+          -153.8
+        ],
+        [
+          91.1,
+          -133.6
+        ],
+        [
+          120.4,
+          -104.2
+        ],
+        [
+          146.7,
+          -73.8
+        ],
+        [
+          162.9,
+          -50.6
+        ],
+        [
+          168,
+          -41.5
+        ],
+        [
+          176.1,
+          -26.4
+        ],
+        [
+          181.2,
+          -10.1
+        ],
+        [
+          181.2,
+          7.1
+        ],
+        [
+          179.2,
+          22.2
+        ],
+        [
+          171,
+          39.5
+        ],
+        [
+          159.9,
+          58.7
+        ],
+        [
+          137.7,
+          89.1
+        ],
+        [
+          112.3,
+          116.4
+        ],
+        [
+          72.8,
+          154.8
+        ],
+        [
+          47.6,
+          172
+        ],
+        [
+          44.3,
+          174.3
+        ],
+        [
+          31.4,
+          180.2
+        ],
+        [
+          5.7,
+          189.8
+        ],
+        [
+          -31.5,
+          180.7
+        ],
+        [
+          -64,
+          161
+        ],
+        [
+          -107.1,
+          130
+        ],
+        [
+          -136.4,
+          97.1
+        ],
+        [
+          -157.1,
+          65.1
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Cover both archived stadium fragments and obsolete footprints within the pitch. Enclose the mapped roof and earlier bowl, which is offset west of relation 19248811. Retain the separate west building."
+    },
+    "bounds": [
+      118.193178847,
+      24.565086348,
+      118.196801153,
+      24.568533652
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1233039694",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. The long axis follows the opening above pitch 1394914280. The white canopy follows relation 19248811. The higher west wing faces inland."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:8531c8ccec748ea7589bcd503e29bba988fa00b1f626fa1347b23a4c1876a580",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:b519b2a9d3a596b84e402f7992b4e00e8cedc84b8664554d5282c1c91fb1c2a6",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b4c6b268d4d25abcb8c809b2ff46d9666dc7c1d1f4d7db58a4ade7a1709287ed",
+          "camera": {
+            "eye": [
+              276.1332644745057,
+              130.16398499965666,
+              354.9904721072714
+            ],
+            "look": [
+              13.022312705850181,
+              42.90239503383636,
+              0.2604809858413057
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:492898ef96e107623ef3f28c008c0cb76ba9e1c70c502e8fc33b5bbf35c467e2",
+          "camera": {
+            "eye": [
+              0,
+              1057.8,
+              0
+            ],
+            "look": [
+              0,
+              7.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a3697b80496b72e0c69f0d29bf55a058e00c883d5a4dee13d9529fd1bb239636",
+          "camera": {
+            "eye": [
+              276.1332644745057,
+              132.1490899658203,
+              354.9904721072714
+            ],
+            "look": [
+              13.022312705850181,
+              44.887499999999996,
+              0.2604809858413057
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0a25937a1b2af21b043ef63e72c64a69f16d5671270eceb6a65aedb025253be1",
+          "camera": {
+            "eye": [
+              -238.27619994214882,
+              130.37439331054688,
+              -404.67177608359646
+            ],
+            "look": [
+              13.022312705850181,
+              33.675,
+              0.2604809858413057
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:480754b73ee1fe8094c70c9b984a5cfedd13b9fae226a8e42b26931d0d94f46a",
+          "camera": {
+            "eye": [
+              6.693820344926923,
+              12.8,
+              315.3969447683187
+            ],
+            "look": [
+              -1.575894935434647,
+              20.8,
+              78.78424052532634
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9d8a5d85f72f3fadd6b937bc335f1a84615557000784676fdfbec745826dac64",
+          "camera": {
+            "eye": [
+              -263.40083817524834,
+              15.8,
+              -182.6041851891042
+            ],
+            "look": [
+              -105.59671951041452,
+              17.8,
+              -61.22403799684271
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:22327755c1c7c9fbf2f289b3affd0c0909b005c05c53e9bac0a366fab0e3eefe",
+          "camera": {
+            "eye": [
+              92.92193793191203,
+              431.34999999999997,
+              -195.18071997760916
+            ],
+            "look": [
+              0,
+              15.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:b5d853a87f09097212ab39c3758b2025c22b5b6c8e965b0b8d9cf6a404f2273b",
+          "camera": {
+            "eye": [
+              219.6188905995312,
+              16.8,
+              146.26133628485402
+            ],
+            "look": [
+              105.79370637734385,
+              20.8,
+              51.37600793117692
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      52776577382059,
+      4749190080693529,
+      52776577382059,
+      4749190080693529,
+      8875970821680139
+    ],
+    "bottomRanges": [
+      [
+        -4.233538854904623,
+        -4.000027775764465,
+        -4.000027775764465
+      ],
+      [
+        -4.319346194354125,
+        -4.000027775764465,
+        -4.000027775764465
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        124.6,
+        0,
+        0,
+        0
+      ],
+      [
+        -124.6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        137.89999999999998,
+        0,
+        0
+      ],
+      [
+        0,
+        -137.89999999999998,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.125
+      ],
+      [
+        124.6,
+        0,
+        6.331,
+        6.913
+      ],
+      [
+        -124.6,
+        0,
+        -0.453,
+        0.094
+      ],
+      [
+        0,
+        137.89999999999998,
+        -4.721,
+        -4.506
+      ],
+      [
+        0,
+        -137.89999999999998,
+        13.408,
+        13.307
+      ]
+    ],
+    "headingRadians": -0.02,
+    "base": 7.8,
+    "baseR": 7.8,
+    "structure": 7.799999952316284,
+    "baseVertices": 1110,
+    "planetGaps": [
+      -4.233538854904623,
+      -4.000027775764465,
+      -4.000027775764465
+    ],
+    "regionalGaps": [
+      -4.319346194354125,
+      -4.000027775764465,
+      -4.000027775764465
+    ],
+    "waterSamples": [
+      -0.9640123451540603,
+      6.709820735965195,
+      8.698922834763152
+    ],
+    "grades": [
+      {
+        "name": "Xiamen Egret Stadium entrance grade",
+        "hash": "sha256:d102bedaf2a04e499f62e89cadcbf29980528fc23215585239edad7ccb7782aa"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6785-3519",
+      "hash": "sha256:d9336c16e809fd2873ecfa9de74af27e5dae6704f8646abdee693c2784046c6c"
+    },
+    {
+      "path": "world-13-6785-3518",
+      "hash": "sha256:e5c8b2a4d736482e2eae747a150502667bb8c6d467c081995b3c2e5a76a6230a"
+    },
+    {
+      "path": "hd-15-27142-14075",
+      "hash": "sha256:5d5163f28c921885dc12a32c52d79859195b65038e8ce7f8d2b9c43f2ed93c04"
+    },
+    {
+      "path": "hd-15-27142-14076",
+      "hash": "sha256:9648d9a0eba38a4898dea0896b27c415ee57fcd1c4a511213273413781accb31"
+    },
+    {
+      "path": "14-13571-7037.png",
+      "hash": "sha256:c9207b1fab72d151013ee37571065d2c93d761e010857d67b156e65cc49ea763"
+    },
+    {
+      "path": "14-13571-7038.png",
+      "hash": "sha256:b5579c5c207fa170335334d67fc750a06c7c4e0f0259dc05f1660d0be1ae6280"
+    },
+    {
+      "path": "prior-xiamen_egret_stadium-terrain.json",
+      "hash": "sha256:c0789a09bff3b5c397734815f81211eb1a7ac005fc5e6f630b462373e3aedfe0"
+    },
+    {
+      "path": "vis-xiamen_egret_stadium-terrain.json",
+      "hash": "sha256:55d69a3680b01e80f7e14c0478f0178215eb25e0ffd666e23b2c25ef0f5c8cb0"
+    },
+    {
+      "path": "vis-xiamen_egret_stadium.json",
+      "hash": "sha256:34c085058c5d74dbdd72399ef30e04a54a6b5eeaed399df965ea72a59724d9f7"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The corrected mask includes both archived bowl fragments and two obsolete structures inside the pitch. It preserves the separate west hall. Five controls agree and the foundation is seated on both grids. Terrain changes reach 12.7 m on the older surface. Peak slope near the outer tie-in remains close to the native 25 percent. Water samples are unchanged."
+}

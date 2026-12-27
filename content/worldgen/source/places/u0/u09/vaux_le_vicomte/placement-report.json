@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.vaux_le_vicomte",
   "inputHash": "sha256:b5a6f7b4c60dd3b7ae31c56ad874a949df23624dc0659080b00f812ff0eb132b",
+  "sourceHash": "sha256:13cd83d384120e6f70e11ca514c0ed077bc3d4b65a36da6b00e2678df4d48ee0",
+  "runtimeHash": "sha256:fac68d924537580650734c39dc592055271a19bdaa9ec6e51326ee139488684e",
   "placementHash": "sha256:0edc235fbfe2434372a81e38e841db3b97f5d1bf52e30dcfac2d7452fe82a5c0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "vaux.le.vicomte",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "vaux.le.vicomte",
     "title": "Château de Vaux-le-Vicomte",
@@ -349,5 +357,201 @@
     "source": "https://www.openstreetmap.org/way/197235251",
     "note": "+Z runs to the garden (south), -Z to the entrance court. Y = 0 is 66.0 m in reality and stands at 67.6 m here: the whole site is raised 1.6 m, with its graded ground, to meet the moat's water as the world draws it. The house and the platform stand in the moat; their walls run down to y = -5. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e585a929abf4ffdcaa1b7116f297060eb64b97a8c50ea1d39336ad2805013b11",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:5072bdc6b9b768fd249f5773f3201bb144e3187713fb0d088e9c444bba0c2ae4",
+          "camera": {
+            "eye": [
+              221.5497531208601,
+              265.1128,
+              398.33390125964166
+            ],
+            "look": [
+              0,
+              84.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:0b4ed2e2c100de3710e453f8281335b0c5ed001c01147d9ec9a0090458fa00b9",
+          "camera": {
+            "eye": [
+              0,
+              867.6,
+              0
+            ],
+            "look": [
+              0,
+              84.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b6f18f1a426dce02ffa0eb6a378eb9b40a1d634a2cbe5de490476c71e4e3b0aa",
+          "camera": {
+            "eye": [
+              221.5497531208601,
+              265.1128,
+              398.33390125964166
+            ],
+            "look": [
+              0,
+              84.08,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:97da51c12d642b474147edca4830d996565abf8092fa8ffb98d68ac7ef82e34e",
+          "camera": {
+            "eye": [
+              -221.5497531208601,
+              265.1128,
+              -398.33390125964166
+            ],
+            "look": [
+              0,
+              84.08,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:a7d534d4825c5abf160d5376135a4dda83e832aa9a3e43c9df38425b2cc6ba84",
+    "supportBasis": "House and retaining walls run down to −5 m. All 131 probes below −4.9 m are founded. The shallow points reaching −0.2 m around [±6.4,37.6] trace raised stairs and spans over the moat.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:246218b040dba3fa27fdb16d8e78bc3f16a4e60331ccb5af1abe1712d0b6d25f",
+      "datumLimit": -4.9,
+      "contacts": [
+        {
+          "maxGap": -2.1012899221602765,
+          "half": -1,
+          "probes": 66,
+          "below": 66,
+          "maxEmbed": 5.35150763366596,
+          "minY": 62.599998474121094
+        },
+        {
+          "maxGap": -2.0999642610549927,
+          "half": 1,
+          "probes": 65,
+          "below": 65,
+          "maxEmbed": 5.724530101900427,
+          "minY": 62.599998474121094
+        }
+      ],
+      "reportHash": "sha256:a8a806d0a93c39d1e68fc220233a191a25f7769005fd0a01d098331c3fb12cf0"
+    },
+    "base": 67.6,
+    "baseR": 67.6,
+    "structure": 67.6,
+    "contacts": [
+      {
+        "maxGap": 2.582607355646587,
+        "half": -1,
+        "probes": 186,
+        "below": 101,
+        "maxEmbed": 5.35150763366596,
+        "minY": 62.599998474121094
+      },
+      {
+        "maxGap": 2.552869844764473,
+        "half": 1,
+        "probes": 186,
+        "below": 98,
+        "maxEmbed": 5.724530101900427,
+        "minY": 62.599998474121094
+      }
+    ],
+    "planetGaps": [
+      -5.724530101900427,
+      0.8544054543356197,
+      2.682605829767681
+    ],
+    "regionalGaps": [
+      -5.724530101900427,
+      0.8544054543356197,
+      2.682605829767681
+    ],
+    "grades": [
+      {
+        "name": "vaux-le-vicomte-moat-and-banks",
+        "hash": "sha256:bf82aff6178e3c1333902eca944ed3d3ad6887bf00767bcf7d11de50a54136d3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16630-11312",
+      "hash": "sha256:b34bef38e62968094ee401d78b478cd6bfdf2fb4039134c50cf9b35817ee3556"
+    },
+    {
+      "path": "hd-15-16630-11313",
+      "hash": "sha256:731aee2cb216b3b3541614a2436e5a373def211f78fd7c7a7acd4a987167227b"
+    },
+    {
+      "path": "hd-15-16631-11312",
+      "hash": "sha256:08dbbd242a1622687fd541802cf81608941c5cac49312338c7fbd20d3a2c5481"
+    },
+    {
+      "path": "hd-15-16631-11313",
+      "hash": "sha256:5aa750636cbfdc278b64e53c77c60fc1c235a727c15c7bebcdf745c15bc20207"
+    },
+    {
+      "path": "world-13-4157-2828",
+      "hash": "sha256:d2e4faa6c45337f0c65c56b981721cf6d186925656122eb747e8164dc3b04200"
+    },
+    {
+      "path": "terrarium-14-8315-5656",
+      "hash": "sha256:3945072c8346da12566a95385b65aa8253a5db7fe26205b965707fe6111eaa87"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Château de Vaux-le-Vicomte. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The court approach runs over the moat toward the house. The garden side faces south. The graded banks and raised datum leave the bridges above the water and the perimeter founded. The three sections of the mapped moat use automatic stages near 66 m."
 }

@@ -1,7 +1,5 @@
 # Guizhou Provincial Museum
 
-A stepped bronze angular museum with dark horizontal cladding, a multicolored inset panel and tall broad forecourt.
+Dark bronze folded wings wrap around a recessed hall with narrow colored panels. The lighter lines of the facade continue around the corners.
 
-Institutional and current press sources document the 2017 gallery complex. Public photos establish the panel pattern, sill edges and stair context.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

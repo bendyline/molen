@@ -9,9 +9,9 @@ export const surfaces = {
   stair: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.93 },
   glass: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.4 },
 };
-const cyan = rgb('8caeb8'),
-  blue = rgb('7697a8'),
-  pale = rgb('b5c5c3');
+const lightPlaster = rgb('cfbea8'),
+  plaster = rgb('bfaa91'),
+  pale = rgb('ded2bd');
 const concrete = rgb('a4a7a1'),
   roof = rgb('626f6c'),
   glass = rgb('526861');
@@ -26,13 +26,18 @@ function pagoda(out, tier) {
     [x, y, mid - z],
     [-x, y, mid - z],
   ];
-  loft(out, 'painted', [ring(8.6, 2.85, 3.45), ring(11.3, 2.85, 3.45)], cyan);
+  loft(out, 'painted', [ring(8.6, 2.85, 3.45), ring(11.3, 2.85, 3.45)], lightPlaster);
   loft(out, 'trim', [ring(11.22, 3.9, 4.5), ring(11.42, 3.9, 4.5)], pale);
   // The slope steepens toward the top, as on the pagodas of the valley.
   loft(
     out,
     'roof',
-    [ring(11.42, 3.84, 4.44), ring(11.95, 2.75, 3.3), ring(12.75, 1.55, 1.95), ring(13.75, 0.3, 0.42)],
+    [
+      ring(11.42, 3.84, 4.44),
+      ring(11.95, 2.75, 3.3),
+      ring(12.75, 1.55, 1.95),
+      ring(13.75, 0.3, 0.42),
+    ],
     roof,
   );
   loft(out, 'trim', [ring(13.7, 0.2, 0.2), ring(14.35, 0.05, 0.05)], pale);
@@ -50,14 +55,14 @@ function pagoda(out, tier) {
 function mass(out, tier) {
   // Continue the gallery plinth below grade on the downhill side of the site.
   box(out, 'stair', [-7.73, -3.65, -12.84], [7.73, 0.61, front + 0.2], concrete);
-  box(out, 'painted', [-7.49, 0.61, -12.65], [7.49, 8.28, front], blue);
+  box(out, 'painted', [-7.49, 0.61, -12.65], [7.49, 8.28, front], plaster);
   box(out, 'trim', [-7.64, 8.21, -12.83], [7.64, 8.68, front + 0.19], pale);
   for (const x of [-7.47, 7.47])
-    box(out, 'painted', [x - 0.12, 8.69, -12.72], [x + 0.12, 9.38, front + 0.18], cyan);
+    box(out, 'painted', [x - 0.12, 8.69, -12.72], [x + 0.12, 9.38, front + 0.18], lightPlaster);
   for (const z of [-12.69, front + 0.12])
-    box(out, 'painted', [-7.54, 8.68, z - 0.13], [7.54, 9.38, z + 0.13], cyan);
+    box(out, 'painted', [-7.54, 8.68, z - 0.13], [7.54, 9.38, z + 0.13], lightPlaster);
   pagoda(out, tier);
-  box(out, 'painted', [-4.37, 2.79, 12.4], [4.37, 3.93, 13.43], cyan);
+  box(out, 'painted', [-4.37, 2.79, 12.4], [4.37, 3.93, 13.43], lightPlaster);
   box(out, 'glass', [-2.8, 0.61, front + 0.014], [2.8, 2.78, front + 0.066], glass);
   const count = tier === 2 ? 6 : tier === 1 ? 4 : 3;
   for (let i = 0; i < count; i++) {

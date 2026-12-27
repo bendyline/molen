@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
@@ -857,9 +858,12 @@ function translated(out, baked = false) {
 export const buildBranReviewedMaster = outward((o) => buildBranRuntime(translated(o), 'closeup'), {
   grade: -4,
 });
-export const buildBranReviewedCloseup = outward((o) => buildBranRuntime(translated(o), 'closeup'), {
-  grade: -4,
-});
+export const buildBranReviewedCloseup = layered(
+  outward((o) => buildBranRuntime(translated(o), 'closeup'), {
+    grade: -4,
+  }),
+  { grade: -4, over: ['tile'] },
+);
 export const buildBranReviewedStreet = outward((o) => buildBranRuntime(translated(o), 'street'), {
   grade: -4,
 });

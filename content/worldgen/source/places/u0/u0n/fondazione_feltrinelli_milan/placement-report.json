@@ -1,0 +1,291 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fondazione_feltrinelli_milan",
+  "inputHash": "sha256:cb34a02b86e4cc2fa73fbd68c7cf65291105edb871e564cdfbe2c4d355409898",
+  "sourceHash": "sha256:8719a83ed993d3a5df35ada7e798bd9c328c44bd56646fb843c23cfbe7d2111b",
+  "runtimeHash": "sha256:a620a66e350b3cffa778f5c4280dcfeeaba83ccdb8792216ed1c1a35ad87f4e9",
+  "placementHash": "sha256:6fc2f6533d5f2528988fe901205ddc1fdd997986ceee85b552290abe98029ebf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fondazione.feltrinelli.milan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "fondazione.feltrinelli.milan",
+    "title": "Fondazione Giangiacomo Feltrinelli",
+    "asset": "molen.worldgen.structure.fondazione_feltrinelli_milan",
+    "anchor": [
+      9.1835297,
+      45.4816208
+    ],
+    "heading": -0.3585,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/459404449",
+    "note": "Ways 459404449 and 459404450 give both outlines. The anchor is the middle of the pair; +X runs along Viale Pasubio to the east-southeast and +Z faces the square.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Fondazione Giangiacomo Feltrinelli",
+        "Feltrinelli Porta Volta",
+        "Microsoft House"
+      ],
+      "maxDistance": 110
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          85.54,
+          -8.99
+        ],
+        [
+          104.39,
+          8.48
+        ],
+        [
+          44.62,
+          8.8
+        ],
+        [
+          26.03,
+          -8.69
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            85.54,
+            -8.99
+          ],
+          [
+            104.39,
+            8.48
+          ],
+          [
+            44.62,
+            8.8
+          ],
+          [
+            26.03,
+            -8.69
+          ]
+        ],
+        [
+          [
+            41.81,
+            8.55
+          ],
+          [
+            -85.37,
+            8.95
+          ],
+          [
+            -104.42,
+            -8.5
+          ],
+          [
+            23.05,
+            -8.92
+          ]
+        ]
+      ],
+      "basis": "Ways 459404449 and 459404450, each grown by one metre. The passage between them stays open."
+    },
+    "bounds": [
+      9.182305578761442,
+      45.481202987862225,
+      9.184755020989957,
+      45.482038296448394
+    ],
+    "terrainReference": {
+      "anchor": [
+        9.1835297,
+        45.4816208
+      ],
+      "modelHeight": 0,
+      "basis": "Ground at the middle of both mapped outlines, read from open terrain."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:52815a4da9646ef0b194d5736c9919918f54b98117ac01f32afab082f6dd9151",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d676cc1734a4b93e876f27a2d23511ad4a4b701282d9721bc58295f528a25581",
+          "camera": {
+            "eye": [
+              17.570351341826584,
+              321.0796221651077,
+              448.81894032881985
+            ],
+            "look": [
+              0,
+              142.68322216510774,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:f72cc9de3aa3ed998e9fcf31186f1445b6fd907457fcbe832c24a26230c3a4c7",
+          "camera": {
+            "eye": [
+              0,
+              925.9999871253967,
+              0
+            ],
+            "look": [
+              0,
+              142.23998712539674,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e49f86a92eaa003916e2f8950faf3a338a6e9a38615c36c0c4e87878f4a2310e",
+          "camera": {
+            "eye": [
+              17.570351341826584,
+              320.6363871253967,
+              448.81894032881985
+            ],
+            "look": [
+              0,
+              142.23998712539674,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5927265facfbe36c7d21d2f1ceb044766cf2f12952166530b39e5ea17cf8b9ed",
+          "camera": {
+            "eye": [
+              -17.570351341826584,
+              320.6363871253967,
+              -448.81894032881985
+            ],
+            "look": [
+              0,
+              142.23998712539674,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "base": 125.99998712539673,
+    "baseR": 125.99998712539673,
+    "structure": 125.99998712539673,
+    "contacts": [
+      {
+        "maxGap": -0.000002384185791015625,
+        "half": -1,
+        "probes": 386,
+        "below": 386,
+        "maxEmbed": 2.000002384185791,
+        "minY": 123.99998474121094
+      },
+      {
+        "maxGap": -0.000002384185791015625,
+        "half": 1,
+        "probes": 379,
+        "below": 379,
+        "maxEmbed": 2.000002384185791,
+        "minY": 123.99998474121094
+      }
+    ],
+    "planetGaps": [
+      -2.000002384185791,
+      -2.000002384185791,
+      -0.000002384185791015625
+    ],
+    "regionalGaps": [
+      -2.000002384185791,
+      -2.000002384185791,
+      -0.000002384185791015625
+    ],
+    "grades": [
+      {
+        "name": "Fondazione Giangiacomo Feltrinelli",
+        "hash": "sha256:de97442b06208f82cff27702e0e2d7049ce571bd7ac853dd00db134e1e61aabc"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-17219-11724",
+      "hash": "sha256:839e448a23e3f0995ac5960f46cda0d3d3f0796e6440b00938e67bdbffabe39f"
+    },
+    {
+      "path": "hd-15-17219-11725",
+      "hash": "sha256:2f2592d903cd9478d8183ba3d827f41f63bdb9c0799f65c1698afea030591d6b"
+    },
+    {
+      "path": "hd-15-17220-11724",
+      "hash": "sha256:0752075a4b96aa8fc6ebd1c6e9f587a290f1a1a0d004522d02acbbc63ef17be6"
+    },
+    {
+      "path": "hd-15-17220-11725",
+      "hash": "sha256:a02c516739b0eea99a896ce66753d98c45e4a0cba0a1569a886ce04975354fbf"
+    },
+    {
+      "path": "world-13-4304-2931",
+      "hash": "sha256:2ee24778316d31ccbebf83235353c95fb05066a6fffca2d3db779bd7852e9640"
+    },
+    {
+      "path": "world-13-4305-2931",
+      "hash": "sha256:aeb7df8f3adabc33aaacbef25e6200c749b23858525cddf69a1a92321cc50833"
+    },
+    {
+      "path": "terrarium-14-8609-5862",
+      "hash": "sha256:cd24818ca3d80da0a9ada9f1a97be6abd4388b74133471d23668e266d6b0d9ae"
+    },
+    {
+      "path": "terrarium-14-8610-5862",
+      "hash": "sha256:07a2fb93aa1ccf2669d2e760e7cb29601aff557893cdc391c009c3688ef99e55"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Fondazione Giangiacomo Feltrinelli. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The two ranges align with ways 459404449 and 459404450 along Viale Pasubio. The grade keeps both ends and the gap on the same datum. All 765 probes engage the surface. The rear neighbours are separate."
+}

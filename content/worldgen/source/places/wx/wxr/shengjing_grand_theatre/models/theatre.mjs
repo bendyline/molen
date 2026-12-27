@@ -1,5 +1,8 @@
 /** Shenyang's faceted glass theatre with steel seams above a low stone base. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  beam,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -22,7 +25,7 @@ const uv = [
 ];
 
 function base(out, detail) {
-  box(out, 'stone', [-82, 0, -62.4], [84, 0.48, 62.4], stone);
+  box(out, 'stone', [-82, -1.6, -62.4], [84, 0.48, 62.4], stone);
   box(out, 'stone', [-77.4, 0.43, -58.4], [78.6, 1.3, 59.1], pale);
   box(out, 'glass', [-71.9, 1.25, -50], [72.7, 5.65, 51.9], glazedBase);
   box(out, 'stone', [-74.2, 5.42, -51.7], [75.1, 6.5, 53.05], pale);
@@ -111,9 +114,73 @@ function shell(out, detail) {
   for (let i = 0; i < 16; i++) facet(out, [apex, top[i], top[(i + 1) % 16]], i + 64, detail.roof);
 }
 
-function build(out, detail) {
+// Use the same site fit for all levels. Normals use the inverse transpose.
+function build(target, detail) {
+  const scale = [1, 1, 0.76],
+    offset = [0, 0, 0];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
   base(out, detail);
   shell(out, detail);
+  // The separate eastern shelter is open underneath. Carry its frame on branching posts.
+  const arc = [
+    [-61, 49],
+    [-42, 52],
+    [-21, 51],
+    [1, 56],
+    [19, 64],
+    [35, 77],
+    [48, 91],
+    [68, 92],
+  ];
+  const width = [9, 10, 9, 8, 11, 16, 14, 13];
+  for (const [j, [x, z]] of arc.entries()) {
+    const y = 14.6 + 0.8 * Math.cos(j * 0.84),
+      w = width[j];
+    if (j % 2 === 0 || j === 7 || detail.grid > 1) {
+      box(target, 'trim', [x - 0.68, -1.6, z - 0.68], [x + 0.68, 10.17, z + 0.68], pale);
+      for (const side of [-1, 1])
+        beam(target, 'trim', [x, 9.6, z], [x, y, z + w * side], 0.72, 0.69, pale);
+    }
+    beam(target, 'trim', [x, y, z - w], [x, y, z + w], 0.72, 0.61, pale);
+    if (j === 0) continue;
+    const [X, Z] = arc[j - 1],
+      Y = 14.6 + 0.8 * Math.cos((j - 1) * 0.84),
+      W = width[j - 1];
+    const n = detail.grid === 1 ? 2 : detail.grid === 4 ? 4 : 8;
+    for (let k = 0; k <= n; k++) {
+      const t = (k * 2) / n - 1;
+      beam(
+        target,
+        'trim',
+        [X, Y, Z + W * t],
+        [x, y, z + w * t],
+        k === 0 || k === n ? 0.73 : 0.32,
+        0.53,
+        pale,
+      );
+      if (k < n && detail.grid > 1)
+        beam(target, 'trim', [X, Y, Z + W * t], [x, y, z + w * (t + 2 / n)], 0.28, 0.26, seams);
+    }
+  }
 }
 
 export const buildSkyline = (out) => build(out, { grid: 1, roof: 1, steps: 2 });

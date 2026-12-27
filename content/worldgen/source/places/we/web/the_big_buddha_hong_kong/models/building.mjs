@@ -148,7 +148,7 @@ export const surfaces = {
   bronze: { slot: 'roof', graph: 'metal_bronze_cast', roughness: 0.55, metallic: 0.35 },
   granite: { slot: 'trim', graph: 'stone_granite', roughness: 0.85 },
   rubble: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.95 },
-  dark: { slot: 'window', graph: 'metal_painted', roughness: 0.5 },
+  dark: { slot: 'window', localRef: 'palette:#ffffff', name: 'Painted recesses', roughness: 0.7 },
 };
 
 const ROBE = rgb('6b635a'),

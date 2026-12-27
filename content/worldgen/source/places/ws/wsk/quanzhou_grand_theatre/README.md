@@ -1,5 +1,5 @@
 # Quanzhou Grand Theatre
 
-Quanzhou Grand Theatre's rounded metal and glass envelope, modeled as continuous rising wave bands over the enclosed opera and concert venues.
+Two auditoria share a tapered metallic screen with a rounded glazed northern lobby. Pale perforation strips follow the floor bands.
 
-Run `node content/worldgen/source/places/ws/wsk/quanzhou_grand_theatre/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+See [the site review](review.md), [design data](design-and-placement.json) and [source credits](reference-rights/sources.json).

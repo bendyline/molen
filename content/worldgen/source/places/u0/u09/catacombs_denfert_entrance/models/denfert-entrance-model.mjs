@@ -18,7 +18,15 @@ function build(out, name, romans, joinery) {
   box(out, 'ashlar', [-11.76, -0.47, -7.34], [-x + 0.05, 4.03, 5.01], stone);
   box(out, 'slate', [-11.83, 4.03, -7.41], [-x + 0.08, 4.17, 5.1], zinc);
   box(out, 'ashlar', [x + 5.52, -0.44, -0.98], [15.59, 4.15, 5.17], stone);
-  box(out, 'foundation', [x + 0.02, -0.47, -0.94], [15.59, 0.031, 5.41], weathered);
+  // Leave the underground placement's landing pad and spiral clear.
+  const [left, back, right, front] = site.entrance.landingPad;
+  for (const [a, b, c, d] of [
+    [x + 0.02, -0.94, left, 5.41],
+    [left, -0.94, right, back],
+    [left, front, right, 5.41],
+    [right, -0.94, 15.59, 5.41],
+  ])
+    box(out, 'foundation', [a, -0.47, b], [c, 0, d], weathered);
   box(out, 'slate', [x + 5.76, 4.15, -1.02], [15.66, 4.3, 5.26], zinc);
   if (joinery) {
     for (const y of [0.43, 1.27, 2.1, 2.94, 3.77]) {

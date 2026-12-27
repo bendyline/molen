@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -911,10 +912,20 @@ function build(target, d) {
     cap(face, plans.outer, 8.15, 'trim', [inner]);
   }
 }
+const LAYERS = { grade: 0, over: ['roof', 'dome', 'trim', 'door', 'glass', 'accent'] };
 export const buildAleppoSkyline = outward((o) => build(o, 0)),
-  buildAleppoDistrict = outward((o) => build(o, 1)),
-  buildAleppoStreet = outward((o) => build(o, 2)),
-  buildAleppoCloseup = outward((o) => build(o, 3));
+  buildAleppoDistrict = layered(
+    outward((o) => build(o, 1)),
+    LAYERS,
+  ),
+  buildAleppoStreet = layered(
+    outward((o) => build(o, 2)),
+    LAYERS,
+  ),
+  buildAleppoCloseup = layered(
+    outward((o) => build(o, 3)),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const aleppoStudy = {
   id: 'great_mosque_of_aleppo',

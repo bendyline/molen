@@ -4,59 +4,398 @@
   "inputHash": "sha256:da3d3be36a37798149f4e90cd0d7b4f916857d24e1b307c91f4635735977cfad",
   "sourceHash": "sha256:8445f1c1a7f4680d4a27ff1cfccf1694cb0f27a4bbf94ccb41d7c1e1a5ca6004",
   "runtimeHash": "sha256:4e61edea1f290c19fdfba08732863d147506632baf53712ada2d2a54eeb70dae",
-  "placementHash": "sha256:0c15d144cb9c08c5c14b9222b8c526ce27c4de4f4d4cf3772324494cecc1bb52",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:a00c0f09342453a764d43aa6e9541696b2274fb4cef2ebd3bd59bbc213184a3a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "abu-mena-double-bath-ruins",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "abu-mena-double-bath-ruins",
+    "title": "Double Bath Ruins at Abu Mena",
+    "asset": "molen.worldgen.structure.abu_mena_double_bath_ruins",
+    "anchor": [
+      29.662382348,
+      30.842371757
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 38.0575131527097,
+    "bounds": [
+      29.662152169739052,
+      30.84209327926192,
+      29.66261252626095,
+      30.842650234738077
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Double Bath Ruins at Abu Mena",
+        "Abu Mena Double Baths",
+        "Double Bath at Abu Mina",
+        "Doppelbad Abū Mīnā"
+      ],
+      "maxDistance": 30
+    },
+    "source": "https://www.openstreetmap.org/node/6565629885",
+    "note": "Approximate placement. Set the two north and south bath suites on the open ground 95 m west and 145 m north of OSM node 6565629885. That puts them west of the published winery coordinate and on the feature visible in three Sentinel-2 scenes. This is a block estimate with at least 15 m uncertainty. Carry the verified open elevation profile beneath the surviving walls."
+  },
+  "method": "World Explorer landmark library with the three church placements together and the bath separately. Planetary and regional elevations on 257 by 257 sample grids with current Earth site grades and HD building outlines. The plan marks native footprints before clipping and obliques show planetary terrain. No streaming or road grading. Compare runtime vertices against each original relief grid transformed with the model. Foot samples cover vertices deeper than 1.32 m for the bath, 1.1 m for the basilica and 0.18 m for the two smaller ruins relative to local relief, on both terrains. Positive embed denotes soil cover. Profile errors are graded height minus intended local ground. Raw datum gaps also include above-ground courses on sloping sites. Cut pairs give the native detector ID and covered fraction per polygon. Nearby distances and overlaps use main-mesh vertices. The frame before grading uses the corrected placement. This supersedes prior placement inferences.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
+    "terrainFit": {
+      "cut": [],
+      "retainedPolygons": 2,
+      "levels": [
+        {
+          "level": "main",
+          "profileErrorM": [
+            -0.0071,
+            0.0056
+          ],
+          "embeddedFootingsM": [
+            1.3932,
+            1.4049
+          ],
+          "footSamples": 1304,
+          "overlaps": {},
+          "nearestPreserved": [
+            [
+              "7435337844924786",
+              28.332
+            ],
+            [
+              "5129811641853340",
+              60.6999
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "profileErrorM": [
+            -0.0055,
+            0.0046
+          ],
+          "embeddedFootingsM": [
+            1.3945,
+            1.4046
+          ],
+          "footSamples": 616
+        },
+        {
+          "level": "district",
+          "profileErrorM": [
+            -0.003,
+            0.0047
+          ],
+          "embeddedFootingsM": [
+            1.397,
+            1.4047
+          ],
+          "footSamples": 1088
+        },
+        {
+          "level": "street",
+          "profileErrorM": [
+            -0.0046,
+            0.0052
+          ],
+          "embeddedFootingsM": [
+            1.3954,
+            1.4049
+          ],
+          "footSamples": 1184
+        },
+        {
+          "level": "closeup",
+          "profileErrorM": [
+            -0.0071,
+            0.0056
+          ],
+          "embeddedFootingsM": [
+            1.3932,
+            1.4049
+          ],
+          "footSamples": 1304
+        }
+      ],
+      "localOffsetFromChurchPointM": [
+        -95,
+        -145
+      ],
+      "collocation": [
+        "abu-mena-double-bath-ruins"
+      ]
+    },
     "placement": "abu-mena-double-bath-ruins",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 38.06,
-    "groundAtAnchor": 37.95,
-    "siteGrades": [],
-    "planM2": 113,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "abu-mena-double-bath",
+        "elevation": 38.0575131527097,
+        "gradeHash": "sha256:7d2112193ce81b8eeda5930bc9f8387e644df8bbe9dcbe16ce59c6ac1286085c",
+        "basis": "Carry the local terrain profile to which the masonry is fitted with this approximate placement. Its retained height samples agree with the regional grid at their original location to within 0.2 m. Preserve the changing relief under the exposed walls."
+      }
+    ],
+    "footprintWays": [],
+    "mappedControls": [
+      "node/6565629885 v3"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 200,
+    "ungraded": {
+      "supports": {},
+      "base": 38.0575131527097,
+      "baseR": 38.0575131527097,
+      "structure": 38.0575131527097,
+      "modelMin": 34.32320022583008,
+      "modelMax": 42.4843635559082,
+      "planetGaps": [
+        -2.4325474432553165,
+        -0.33023540480712654,
+        0.9270964924653526
+      ],
+      "regionalGaps": [
+        -2.366579727387034,
+        -0.5140057831574723,
+        0.41647968549068537
+      ],
+      "baseVertices": 49284,
+      "footings": [
+        -1.8313598881707094,
+        -1.8229110851923451,
+        -1.8229110851923451
+      ],
+      "highestPoint": [
+        4.684532165527344,
+        -20.388519287109375
+      ],
+      "mappedParts": 0,
+      "nearby": 2
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.62,
-      "gapP95": -1.06,
-      "gapMax": -0.45,
-      "zeroMin": -2.86,
-      "zeroP50": -0.06,
-      "zeroMax": 2.45,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 38.06,
-      "groundAtAnchor": 38.15,
-      "gapP50": -1.78,
-      "gapMax": -1.4,
-      "zeroMin": -3.92,
-      "zeroP50": -0.22,
-      "zeroMax": 2.32,
-      "floatingRimShare": 0
+    "graded": {
+      "supports": {},
+      "base": 38.0575131527097,
+      "baseR": 38.0575131527097,
+      "structure": 38.0575131527097,
+      "modelMin": 34.32320022583008,
+      "modelMax": 42.4843635559082,
+      "planetGaps": [
+        -1.4048752286987565,
+        0.2691781463474854,
+        1.2455356537309399
+      ],
+      "regionalGaps": [
+        -1.4048752286987565,
+        0.2691781463474854,
+        1.2455356537309399
+      ],
+      "baseVertices": 49284,
+      "footings": [
+        -1.3995883101381423,
+        -1.3995876174676596,
+        -1.3995876174676596
+      ],
+      "highestPoint": [
+        12.699073791503906,
+        3.2200851440429688
+      ],
+      "mappedParts": 0,
+      "nearby": 2
     }
   },
-  "notes": "The map shows no wall of the bath, only a single point for the church ruins (node 6565629885) and the site boundary. The bath is set 92.4 m west and 148.7 m north of that point by a published excavation plan whose licence is not settled, and open data cannot confirm the place. No mapped path or building is near. The planet terrain lies about 1 m lower at the south-west corner, where the former walls hung up to 0.59 m above it. The wall cores and column blocks now go 1.4 m down, so every foot is at least 0.45 m in the planet terrain and 1.40 m in the regional one."
+  "fixtureHash": "sha256:2d2e60a3b0c579473ffa290da922ff897a96643cf9d1495b0ee95c89105581e4",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19083-13430",
+      "hash": "sha256:4cd84e7799e4b6c99040775801fa5450f2ec693badbd45b38ca80d5a030f4ebf"
+    },
+    {
+      "path": "hd-15-19084-13430",
+      "hash": "sha256:d66691edb958f39d09c1a40afb208c41bed5da7769750564513e836a700cd869"
+    },
+    {
+      "path": "world-13-4770-3357",
+      "hash": "sha256:fd0840d40e2e68152c2f3948e8c5be6cd6a145a3ae6ac4587263b42fac11d252"
+    },
+    {
+      "path": "world-13-4771-3357",
+      "hash": "sha256:7bfbb1d2bc439aa51a96fff7af648b6d63e1123633d2f89f38eff3acc21e7122"
+    },
+    {
+      "path": "terrarium-14-9541-6715",
+      "hash": "sha256:22e6345dcaa1adafedcc9ad193177f7d37f47a65ccfbe5bf9cb0fafcd244705e"
+    },
+    {
+      "path": "terrarium-14-9542-6715",
+      "hash": "sha256:c5eb38e92ad362689ea6a121894fed03d34b439f79712c08ff96e89eddd8f3f8"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:76dc94729609ecf53e45d7185b2505dc9ce9dc94f114d28b3ad8b0b719819a2f",
+      "camera": {
+        "eye": [
+          29.6,
+          80.97751315270969,
+          61.419999999999995
+        ],
+        "look": [
+          0,
+          39.0575131527097,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:76ad452190faf69aa68cd788ec0033e29457260f7054d780026910b72517ff10",
+      "camera": {
+        "eye": [
+          0,
+          1088.0575131527098,
+          0
+        ],
+        "look": [
+          0,
+          38.0575131527097,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:af78558a17387865439f23e2c641ddebe0a0e7fc00855466e3302b3a545ef963",
+      "camera": {
+        "eye": [
+          29.6,
+          80.97751315270969,
+          61.419999999999995
+        ],
+        "look": [
+          0,
+          39.0575131527097,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:38759569aa5baff9c11b93c38f3479ce94ea2936d9871856ead1f8968abe52ad",
+      "camera": {
+        "eye": [
+          -29.6,
+          57.297513152709705,
+          -61.419999999999995
+        ],
+        "look": [
+          0,
+          39.0575131527097,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:4012388b26711a78511d55e4a431f0af38785a930dbe3eac51b114040a5dc036",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:d5b72b01bd27cccc269019c10e7aa58725993321ab581989ec94afc8e9b708f1",
+          "camera": {
+            "eye": [
+              29.6,
+              80.97751315270969,
+              61.419999999999995
+            ],
+            "look": [
+              0,
+              39.0575131527097,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:36429b10cab20a196f1a28fda0b08d5334659d89d046c8d6dc4968f10a67c455",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:2653cbf16b7f411ce447f404f19340fe581dbfbc164cb69ae065f8e427115245",
+          "camera": {
+            "eye": [
+              29.6,
+              80.97751315270969,
+              61.419999999999995
+            ],
+            "look": [
+              0,
+              39.0575131527097,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:815c0a026c0adc72eff9d241e4d9df4318c1fab4768705ca76222241bc6d16fb",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:70cc33a6e2a880e7c5da1484c0cb8c7fcacfa57f585b6f3428e93082f65c6e3a",
+          "camera": {
+            "eye": [
+              29.6,
+              80.97751315270969,
+              61.419999999999995
+            ],
+            "look": [
+              0,
+              39.0575131527097,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:abd8aca412c38b1ad6fe1797a6b5d6edd12a807c4efa31eda4de98cb27ec27ab",
+      "fixtureHash": "sha256:86ed30ce0b2694dc9c31d8fde17e6bcf08af5103e355245954bf53d5806dcc8c",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:af78558a17387865439f23e2c641ddebe0a0e7fc00855466e3302b3a545ef963",
+          "camera": {
+            "eye": [
+              29.6,
+              80.97751315270969,
+              61.419999999999995
+            ],
+            "look": [
+              0,
+              39.0575131527097,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Approximate placement. Set the two north and south bath suites on the open ground 95 m west and 145 m north of OSM node 6565629885. That puts them west of the published winery coordinate and on the feature visible in three Sentinel-2 scenes. This is a block estimate with at least 15 m uncertainty. Carry the verified open elevation profile beneath the surviving walls. On stock ground the north pool perimeter and short cross walls disappear. The graded views expose the pale masonry, red central brick and circular baths at the same level across the detail range. The closest detector outline is 28 m away. North and south suites follow the published route description. The nearby winery coordinate and the 10 m Sentinel-2 contrast constrain the block only."
 }

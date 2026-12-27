@@ -3,14 +3,14 @@
   "title": "Hunan Museum",
   "asset": "molen.worldgen.structure.hunan_provincial_museum",
   "anchor": [
-    112.98824,
-    28.21531
+    112.9882414,
+    28.2153133
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/269856520",
     "names": [
@@ -21,5 +21,50 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/269856520",
-  "note": "The named provincial museum building is the current central Changsha exhibition venue. Changsha City Museum and Mawangdui archaeological contexts are separate physical sites."
+  "note": "Align the museum with the main outline, preserving the offset east wing and the stepped southern approach.",
+  "elevation": 60,
+  "buildingCutout": {
+    "outline": [
+      [
+        -140,
+        -23
+      ],
+      [
+        -91,
+        -56
+      ],
+      [
+        47,
+        -66
+      ],
+      [
+        91,
+        -44
+      ],
+      [
+        93,
+        74
+      ],
+      [
+        44,
+        79
+      ],
+      [
+        -87,
+        79
+      ],
+      [
+        -140,
+        49
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Include the earlier westward projection in archived way 269856520 and the central roof, leaving the other exhibition buildings intact."
+  },
+  "bounds": [
+    112.986793782,
+    28.214585665,
+    112.989689018,
+    28.216040935
+  ]
 }

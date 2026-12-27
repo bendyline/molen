@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { ShapeUtils, Vector2 } from 'three';
 import {
   beam,
@@ -18,7 +19,7 @@ export const surfaces = {
   silhouette: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.9, metallic: 0 },
 };
 const t = {
-  ash: rgb('9b9b91'),
+  ash: rgb('a7a8a3'),
   ashDark: rgb('777971'),
   pale: rgb('bfbdb2'),
   warm: rgb('a6a297'),
@@ -26,9 +27,9 @@ const t = {
   beige: rgb('a29e91'),
   base: rgb('9d9b8d'),
   cool: rgb('999c96'),
-  annex: rgb('a5a59d'),
-  glass: rgb('596d70'),
-  darkGlass: rgb('484e4c'),
+  annex: rgb('a1a19d'),
+  glass: rgb('505c62'),
+  darkGlass: rgb('373d41'),
   asphalt: rgb('777b76'),
   roof: rgb('868885'),
   seam: rgb('8a918e'),
@@ -546,7 +547,8 @@ function skylineShape(out, detail) {
   }
 }
 
-export const buildSkyline = (out) =>
+export const { buildSkyline, buildDistrict, buildStreet, buildMaster } = outwardLevels({
+buildSkyline: (out) =>
   skylineShape(
     {
       addTriangle: (_slot, ...args) => out.addTriangle('silhouette', ...args),
@@ -554,7 +556,8 @@ export const buildSkyline = (out) =>
       addConvexPolygon: (_slot, ...args) => out.addConvexPolygon('silhouette', ...args),
     },
     0,
-  );
-export const buildDistrict = (out) => skylineShape(out, 1);
-export const buildStreet = (out) => skylineShape(out, 2);
-export const buildMaster = (out) => skylineShape(out, 3);
+  ),
+buildDistrict: (out) => skylineShape(out, 1),
+buildStreet: (out) => skylineShape(out, 2),
+buildMaster: (out) => skylineShape(out, 3),
+});

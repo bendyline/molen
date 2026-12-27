@@ -1,7 +1,5 @@
-import {
-  beam,
-  loft,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   quad4,
@@ -70,21 +68,26 @@ function tierRoof(out, x, z, y, up, detail) {
   abox(
     out,
     'roof',
-    [-0.487 * x, y + up - 0.13, -0.069 * z],
+    [-0.487 * x, y + up - 0.58, -0.069 * z],
     [0.487 * x, y + up + 0.27, 0.069 * z],
     slate[2],
   );
 }
-function pillaredDeck(out, w, d, y, Y, detail) {
+function pillaredDeck(out, w, d, y, Y, detail, roofX, roofZ, rise) {
+  if (y > 5) abox(out, 'red', [-w + 0.21, y - 2, -d + 0.21], [w - 0.21, y, d - 0.21], red[1]);
   abox(out, 'balustrade', [-w, y, -d], [w, y + 0.44, d], ivory);
-  abox(out, 'red', [-w * 0.72, y + 0.44, -d * 0.7], [w * 0.72, Y, d * 0.7], red[0]);
+  abox(out, 'red', [-w * 0.72, y + 0.44, -d * 0.7], [w * 0.72, Y + 1, d * 0.7], red[0]);
   const n = detail === 'master' ? 6 : detail === 'district' ? 4 : 2;
   for (const sign of [-1, 1]) {
     for (let i = 0; i <= n; i++) {
       const x = -0.91 * w + (1.82 * w * i) / n,
         z = sign * 0.86 * d;
-      if (detail !== 'skyline')
-        beam(out, 'red', [x, y + 0.48, z], [x, Y + 0.22, z], 0.37, 0.45, red[(i + 2) % 4]);
+      if (detail !== 'skyline') {
+        const v = (1 - Math.abs(z) / roofZ) / 0.95;
+        const t = (1 + x / (roofX * (1 - 0.52 * v))) / 2;
+        const cap = roofPoint(roofX, roofZ, Y - 0.33, rise, 0, t, v, -0.16);
+        beam(out, 'red', [x, y + 0.42, z], [x, cap[1], z], 0.37, 0.45, red[(i + 2) % 4]);
+      }
       if (i === n || detail === 'skyline') continue;
       const next = x + (1.82 * w) / n,
         z1 = sign * (d * 0.7 + 0.042);
@@ -120,82 +123,28 @@ function railing(out, w, d, level, detail, frontOpen) {
       beam(out, 'balustrade', P(i, level), P(i, level + height), 0.11, 0.14, ivory);
   }
 }
-function terrace(out, detail) {
-  const rings = [
-    [
-      [-18, 24],
-      [18, 24],
-      [21, 20],
-      [21, -17],
-      [17, -21],
-      [-17, -21],
-      [-21, -17],
-      [-21, 20],
-    ],
-    [
-      [-17.5, 23.1],
-      [17.5, 23.1],
-      [20.5, 19.5],
-      [20.5, -16.4],
-      [16.9, -20.5],
-      [-16.9, -20.5],
-      [-20.5, -16.4],
-      [-20.5, 19.5],
-    ],
-  ];
-  loft(
-    out,
-    'stone',
-    rings.map((pts, i) => pts.map(([x, z]) => [x, 4.46 * i, z])),
-    gray,
-  );
-  const count = detail === 'master' ? 19 : detail === 'district' ? 11 : 6;
-  for (let i = 0; i < count; i++) {
-    const z = 35.4 - (i * 11.32) / count;
+function make(out, detail) {
+  abox(out, 'stone', [-17.5, -5, -14.5], [17.5, 4.5, 14.5], gray);
+  const n = detail === 'master' ? 23 : detail === 'district' ? 11 : 6;
+  for (let i = 0; i < n; i++)
     abox(
       out,
       'stone',
-      [-7.6, 0, z - 11.32 / count - 0.1],
-      [7.6, (4.46 * (i + 1)) / count, z],
+      [-7, -4, 14.5 + (9 * i) / n],
+      [7, 4.5 - (4 * i) / n, 14.5 + (9 * (i + 1)) / n],
       gray,
     );
-  }
-  for (const sign of [-1, 1]) {
-    beam(out, 'balustrade', [sign * 8.1, 0.33, 35.35], [sign * 8.1, 4.69, 24.1], 0.71, 0.49, ivory);
-    beam(
-      out,
-      'balustrade',
-      [sign * 8.15, 4.75, 23.3],
-      [sign * 17.3, 4.75, 23.3],
-      0.17,
-      0.22,
-      ivory,
-    );
-  }
-  railing(out, 19.35, 21.6, 4.45, detail, true);
-}
-function make(out, detail) {
-  terrace(out, detail);
   const decks = [
-    [13.65, 11.1, 4.46, 11.25, 16.15, 13.6, 3.69],
-    [11.2, 9.53, 10.29, 17.4, 14.6, 11.9, 3.62],
-    [9.1, 7.78, 16.17, 23.2, 12.15, 10.13, 3.54],
-    [7.5, 6.2, 22.14, 28.0, 10.4, 8.42, 4.93],
+    [15.5, 12.5, 4.5, 12.5, 17.5, 14, 4.5],
+    [12.5, 10, 14, 21, 15, 12.8, 4.5],
+    [10, 8, 22, 29, 13, 10.7, 6],
   ];
   for (const [w, d, y, Y, x, z, h] of decks) {
-    pillaredDeck(out, w, d, y, Y, detail);
+    pillaredDeck(out, w, d, y, Y, detail, x, z, h);
     tierRoof(out, x, z, Y - 0.33, h, detail);
+    railing(out, w - 0.2, d - 0.2, y + 0.43, detail, y === 4.5);
   }
-  railing(out, 12.2, 9.9, 4.85, detail, true);
-  if (detail !== 'skyline') {
-    for (const [w, d, y] of [
-      [9.9, 8.2, 10.68],
-      [7.91, 6.9, 16.56],
-    ])
-      railing(out, w, d, y, detail, false);
-  }
-  beam(out, 'face', [0, 32.45, 0], [0, 34.0, 0], 0.21, 0.21, trim);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

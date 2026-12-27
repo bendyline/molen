@@ -1,0 +1,375 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nanning_hibiscus_hall",
+  "inputHash": "sha256:2d4c99cbd33f7d1d27b66887a7174d67d2706559b2a1fafc1925f88bbcf9e45c",
+  "sourceHash": "sha256:ffe1f2991fa077379a873363578b92c6697b5181e3cf3007640597500c3fc2ab",
+  "runtimeHash": "sha256:f424f1257efe855298f259b440afbd440cafa87b0cc0844a729aa0e7cf7ec2d5",
+  "placementHash": "sha256:6f354f14da7e597ea32bd13ced98ad029785082afc2a26e93d3060ce45a2b8bc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "nanning.hibiscus.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "nanning.hibiscus.hall",
+    "title": "Nanning International Convention Center Hibiscus Hall",
+    "asset": "molen.worldgen.structure.nanning_hibiscus_hall",
+    "anchor": [
+      108.37594302,
+      22.81214072
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Nanning International Convention and Exhibition Center",
+        "Chinese Hibiscus Hall",
+        "南宁国际会展中心",
+        "朱槿花厅"
+      ],
+      "osmFeature": "way/993728167"
+    },
+    "source": "https://www.openstreetmap.org/way/993728167",
+    "note": "Use the named Hibiscus Hall on OSM way 993728167 and the ring of twelve petals in relation 13334926, centered in the hole of the main exhibition building. Preserve the rest of that building. Match the roof to the entrance structure in the open Copernicus scene.",
+    "elevation": 97,
+    "buildingCutout": {
+      "outline": [
+        [
+          -39,
+          -39
+        ],
+        [
+          39,
+          -39
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          -39,
+          39
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/993728167 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      108.375543457,
+      22.811772411,
+      108.376342583,
+      22.812509029
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/993728167",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the named Hibiscus Hall on OSM way 993728167 and the ring of twelve petals in relation 13334926, centered in the hole of the main exhibition building. Preserve the rest of that building. Match the roof to the entrance structure in the open Copernicus scene."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:8e708d3fb8d4fa9fe623b0e96a1ff40ba5f6f33cfdd7e67ef8e19756d93c109d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:634a0b63695a4ed10666ceaadc0669c44b593deda34fdcf30879aae639870035",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:5464c59eb04cc34779f269b7d7895e7739ed756cf6d0c8e9d8cb606d969295e5",
+          "camera": {
+            "eye": [
+              114,
+              160.79900109767914,
+              172
+            ],
+            "look": [
+              0,
+              130.79900109767914,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:9e09ebb07e2c03521d4521670a7f721edf5f00a6be7b728dbe97a4ad377331dc",
+          "camera": {
+            "eye": [
+              0,
+              1147,
+              0
+            ],
+            "look": [
+              0,
+              97,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bb93a20dbcf14764485eed439c5a42d2bcb74e1723b1501c997444ef74cfab2c",
+          "camera": {
+            "eye": [
+              114,
+              161,
+              172
+            ],
+            "look": [
+              0,
+              131,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:fc88def215e7692f68d7b981a75486f2ea8e370d732f3ea47f962e56c6507864",
+          "camera": {
+            "eye": [
+              -134,
+              150,
+              -168
+            ],
+            "look": [
+              0,
+              131,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:dc24008f4bf6b1e68b5fe73c28770c69377d5e1b8ad355d8658adffd65157dc6",
+          "camera": {
+            "eye": [
+              0,
+              103,
+              -75
+            ],
+            "look": [
+              0,
+              118,
+              0
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:2524f4be4b164908371694b304bec630480c696c72904b661d9da44755fc74bb",
+          "camera": {
+            "eye": [
+              66,
+              104,
+              31
+            ],
+            "look": [
+              0,
+              114,
+              0
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:852650a4aac8ea472fd517ba9feed2946789d94cf30f664a5d2e096a03252d35",
+          "camera": {
+            "eye": [
+              46,
+              251,
+              86
+            ],
+            "look": [
+              0,
+              139,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:5d410b1917ae074975f8276ec4e2f493d7a9a8e9125788a53b69ce784c8ffcf7",
+          "camera": {
+            "eye": [
+              -39,
+              106,
+              -137
+            ],
+            "look": [
+              0,
+              133,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185365816999,
+      52776571468174
+    ],
+    "bottomRanges": [
+      [
+        -5.004150835479095,
+        -5.000017762184143,
+        -4.99977825327619
+      ],
+      [
+        -5.000017762184143,
+        -5.000017762184143,
+        -5.000017762184143
+      ]
+    ],
+    "controls": [
+      [
+        -30,
+        0,
+        0.016,
+        0
+      ],
+      [
+        30,
+        0,
+        0.006,
+        0
+      ],
+      [
+        0,
+        -30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0.002,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -30,
+        0,
+        7.266,
+        9.275
+      ],
+      [
+        30,
+        0,
+        2.778,
+        -0.054
+      ],
+      [
+        0,
+        -30,
+        -2.976,
+        -2.646
+      ],
+      [
+        0,
+        30,
+        4.964,
+        3.656
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 97,
+    "baseR": 97,
+    "structure": 97,
+    "baseVertices": 288,
+    "planetGaps": [
+      -5.004150835479095,
+      -5.000017762184143,
+      -4.99977825327619
+    ],
+    "regionalGaps": [
+      -5.000017762184143,
+      -5.000017762184143,
+      -5.000017762184143
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Nanning International Convention Center Hibiscus Hall entrance grade",
+        "hash": "sha256:2ba5852ed26681cdea2cc8437e8ec60ebf65610d539c9fe14e984be5953d8d38"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6562-3562",
+      "hash": "sha256:629569e43be6d660e2059d26ef0258c86f2fd7acccf4d47117e77029d0768458"
+    },
+    {
+      "path": "hd-15-26248-14250",
+      "hash": "sha256:2e9d536cebc997a32256b4cb530701015b25331d43730ab9d0fa5ac1c91b4aec"
+    },
+    {
+      "path": "14-13124-7125.png",
+      "hash": "sha256:075019fc088a4bc50b72bc2e8fa5655d1959c157fe2112612d7ca87cdc2b5cb2"
+    },
+    {
+      "path": "prior-nanning_hibiscus_hall-terrain.json",
+      "hash": "sha256:9ada112423ab5317ca1f72fd336b395bf6ed4d74e38932d5fefe4057a462d56a"
+    },
+    {
+      "path": "vis-nanning_hibiscus_hall-terrain.json",
+      "hash": "sha256:e50ad2f72416a8185be91cc512196b0dc08f420d1aef4fe3180d6ef643368301"
+    },
+    {
+      "path": "vis-nanning_hibiscus_hall.json",
+      "hash": "sha256:fe3735c370036e02a0ee25e9a98bf36566041cb44e48c9246cb5e95098a33d6b"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Moved roughly 500 m northwest to named way 993728167 at the entrance of the convention center. The twelve tips align with relation 13334926. The cutout leaves the main hall relation 13340053 intact. All four controls are within 16 mm of grade on both grids. The southwest slope outside the hall remains steep. No road or water impact recorded."
+}

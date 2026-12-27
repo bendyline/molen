@@ -142,7 +142,7 @@ const scene = {
   seed: id,
   tickRate: 30,
   physics: { engine: 'none' },
-  camera: { mode: 'fixed', ...camera },
+  camera: { mode: 'fixed', position: camera.position, lookAt: camera.lookAt, fov: camera.fov },
   entities: [
     {
       id: 'exchange',

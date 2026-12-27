@@ -1,22 +1,19 @@
-# Vietnam National Convention Center geometry review
+# Vietnam National Convention Center review
 
-The water-plaza and rear oblique cameras check the wave profile from the low eaves to the high central crest. The entry view inspects the soffit, glazing rhythm and shelter beneath the broad roof.
+Reviewed 2026-12-26.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+The side view matches the silhouette of low rolling metal edges rising toward a much taller central roof and a short return behind it. The entrance has a deep projecting eave on dark columns above a broad stair and glazed grid. Light walls and dark vertical openings line the sides. Panel joints, ribbing and the supports are simplified.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 6,822 triangles. Byte-exact regeneration passed. `sha256:5999e36a7da16bb7e6e8c1f69038c10f296955941d2562c349a16666d120a929`. |
-| Imported model | Molen hash verification passed. `sha256:a1dd67297dddec45f6ff6110018c1d29752e7ba75a46c7c5147a4480a767743c`. |
-| Skyline | 646 triangles. File hash and budget verified. `sha256:f0064894c6055fa66dc44ca2d3ce4cd31355907373c4ce0c58fd342d6e9f27cd`. |
-| District | 3,198 triangles. File hash and budget verified. `sha256:1a706d3255b39af8e20753b6c9062330f4b5373f3ca3aeae6fc231dc66807464`. |
-| Street | 6,822 triangles. File hash and budget verified. `sha256:8ba8910c2e4e9c5e3f9627545191484873b79f1fd08184ca50c4a2312927ba2e`. |
-| Closeup | 6,822 triangles. File hash and budget verified. `sha256:8ba8910c2e4e9c5e3f9627545191484873b79f1fd08184ca50c4a2312927ba2e`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:9049ea0d94161ea8beb512c170208f7301711694942884a3224efbb975470f38`. |
+The photographs show silver roofing, pale stone piers, blue-gray glass and darker steel supports. The shared metal approaches white in direct light. The shaded glass and stone surfaces remain distinct, and the folds still read against the skyline.
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+At district and skyline distance the wave count and tall crown remain discernible. The skyline approximates the curves with fewer chords. The automatic street view frames mostly the roof skin, so the steps-and-canopy view and low terrain approach provided the entrance check.
 
-OpenStreetMap W208251764 identifies the exact convention building rather than the much larger convention precinct. The working 0.670 radian heading follows the line from the named building center to the published Gate 1 location. Confirm the roof, arrival axis, pool geometry and grade independently against the live scene.
+The long axis of way 208251764 runs southeast along the hall. The two narrow projections span about 250 m overall and the main roof spans 155 m across. The original draft placed the short dimension on that long axis, and a hill obscured the entry. Reorienting the roof and using the local 7.89 m grade brings the steps, side piers and column bases within 4 mm of both grids. Both tile fragments of the same building are suppressed. The surrounding campus paths and steep terrain east of the service road remain separate. The blend reaches no other anchors and the water samples are unchanged.
 
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+## Limits
+
+The roof folds and raised auditorium are estimated from the visible profile scaled to the mapped height and width. The glazing, stone slots and structure below the eaves are simplified.
+
+The approach is limited to the stairs. Reflecting pools, covered walkways, grounds and other buildings remain separate.
+
+See the image credits and observations in [qa.json](qa.json).

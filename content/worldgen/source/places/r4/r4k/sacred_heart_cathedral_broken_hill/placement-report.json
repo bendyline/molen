@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sacred_heart_cathedral_broken_hill",
   "inputHash": "sha256:c377e9083f17f89ab6b75069f22d57f391a8e1fec5936d086851efa36da1dddd",
+  "sourceHash": "sha256:1f007db7fba4ed16c18a5cc80f16f0808d284daee54c64686067c06d59ead2f3",
+  "runtimeHash": "sha256:ae906c43238b162a31bc52f4fc9f38b6640d33531b1e5d11c17d2bd9e6ab8aa6",
   "placementHash": "sha256:c139bf04f68d2a6f09645289199a4b66c983361a8e5910344e546ed7a5bff6c7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sacred.heart.cathedral.broken.hill",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sacred.heart.cathedral.broken.hill",
     "title": "Sacred Heart Cathedral, Broken Hill",
@@ -93,5 +101,229 @@
     "source": "https://www.openstreetmap.org/way/1418574125",
     "note": "Entrance gable towards Lane Street (south-east), tower at the corner with Sulphide Street, as in the mapped outline. The photographs give a length of about 38.5 m from the tower's front to the back; the mapped outline has 38.1 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "sacred.heart.cathedral.broken.hill",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 35.40003,
+    "siteGrades": [
+      {
+        "name": "sacred-heart-cathedral-broken-hill-ground",
+        "elevation": 324.94,
+        "gradeHash": "sha256:49b7d9407cdf9afc258c8304a52833b213bc31c58b8e04561fd3784e7c839103",
+        "basis": "The photographs show the front, the porch steps and the tower standing on the lowest ground of the plot, by the street corner. The tiles hold 324.9 m at that corner."
+      },
+      {
+        "name": "sacred-heart-cathedral-broken-hill-ground-2",
+        "elevation": 326,
+        "gradeHash": "sha256:bbe5c276ffb40d0b74defef18fd9b825ef508b8d1fe946c7562f32f28cbdf0d0",
+        "basis": "The photograph from Sulphide Street shows the pavement and the ground beside the church rising about 3 m towards the back. The tiles hold 326 m on the street there, but fall to 323 m under the back of the church."
+      }
+    ],
+    "footprintWays": [
+      "way/1418574125"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/1418574125/history/3"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 143,
+    "graded": {
+      "supports": {},
+      "base": 324.94,
+      "baseR": 324.94,
+      "structure": 324.94,
+      "modelMin": 322.24798583984375,
+      "modelMax": 353.6400146484375,
+      "planetGaps": [
+        -3.7519595623016357,
+        -2.692039966583252,
+        0.07303571701049805
+      ],
+      "regionalGaps": [
+        -3.7519595623016357,
+        -2.692039966583252,
+        0.07303571701049805
+      ],
+      "baseVertices": 1857,
+      "footings": [
+        -3.7519595623016357,
+        -2.873186564908792,
+        -2.692039966583252
+      ],
+      "highestPoint": [
+        9.854682922363281,
+        19.128562927246094
+      ],
+      "mappedParts": 1,
+      "nearby": 15
+    }
+  },
+  "fixtureHash": "sha256:98602bbca58ffd59768e63d754aeea62ec25540b1ec3fcbdaa4143e294b6a8ed",
+  "sourceTiles": [
+    {
+      "path": "hd-15-29259-19456",
+      "hash": "sha256:59a8c575e69402bf672165a278b88e734d706a451d1108fe044e8f077f73117e"
+    },
+    {
+      "path": "world-13-7314-4864",
+      "hash": "sha256:34ddb02d7f60174f8f75dc7fc779d3eaa7af824856d61bb8f98434ad44dbd4d2"
+    },
+    {
+      "path": "terrarium-14-14629-9728",
+      "hash": "sha256:16f30ab76084340633093e0a21d1e6112a0f2c0dea1e96bd0602c66b27cecb5c"
+    },
+    {
+      "path": "sacred_heart_cathedral_broken_hill-bbox.json",
+      "hash": "sha256:49df04f91538d8ef80d8abd129af407ade2e8780a0286790faf91614d495f0d6"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d3d2feb5d56ec3beece56923345bf2e3693e11f81f924cca0c92b1bdad017b06",
+      "camera": {
+        "eye": [
+          0,
+          1374.94,
+          0
+        ],
+        "look": [
+          0,
+          324.94,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3c6541da2e0d23e0c8d13ccc142e5b3b51f36ecdcb716b7d86d80d53643928ea",
+      "camera": {
+        "eye": [
+          -41,
+          347.94,
+          54
+        ],
+        "look": [
+          0,
+          334.94,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:89641aca12ceb984bdba57dc70c7103094a7e947d8b1121f772b2a72fe639f31",
+      "camera": {
+        "eye": [
+          41,
+          347.94,
+          -54
+        ],
+        "look": [
+          0,
+          334.94,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:8171c1714c961eada634847a3cbc5b44dbf7430aa154fca839fd4f45db2862f6",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:e7fb2b7156c987fccc7653a8505685c9b910a79615df0671ea7d6b5ea2ecdff6",
+          "camera": {
+            "eye": [
+              -41,
+              347.94,
+              54
+            ],
+            "look": [
+              0,
+              334.94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:efe09bb7d71d6c620ac80e3c00be62b3ab0c8ec00b72f9b2b624bfd7518357d2",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:923d586efae19102e9f435c7b2796670175d9f3e889231af26f3fb3dd3f33a9f",
+          "camera": {
+            "eye": [
+              -41,
+              347.94,
+              54
+            ],
+            "look": [
+              0,
+              334.94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:1162ac0ba75ea144e66861ad3e4747e43825591de20d967ebde97e50b302632b",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:0935ab5d0810f0f641bbf69f01e37165972e462227045f3a6e3d5460f74f9838",
+          "camera": {
+            "eye": [
+              -41,
+              347.94,
+              54
+            ],
+            "look": [
+              0,
+              334.94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:10bea5f4fd00230aefd93a57a9b2c8a47bb4bc7be50f485ed97d1564ad768a7f",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:3c6541da2e0d23e0c8d13ccc142e5b3b51f36ecdcb716b7d86d80d53643928ea",
+          "camera": {
+            "eye": [
+              -41,
+              347.94,
+              54
+            ],
+            "look": [
+              0,
+              334.94,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OSM way 1418574125 v3 matches the nave and cross wing within about a metre in length. The tower occupies the corner and the front faces Lane Street. Both grids meet the deep supports at the two terrace levels. The ground rise is approximate, with both front stairs still visible."
 }

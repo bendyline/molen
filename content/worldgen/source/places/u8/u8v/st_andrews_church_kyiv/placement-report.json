@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_andrews_church_kyiv",
   "inputHash": "sha256:d4326b129ffa073242069a06b5b7ad98d17e338708b7436dc528a34f4c9b4ff5",
+  "sourceHash": "sha256:47b284ee6d6f42f37a77f295e620876214f713bf7c5f71990e7ff832117f9770",
+  "runtimeHash": "sha256:7aaad31e48f7a0a93401430db1c2c6eab4a4beeeb3bfaf53d72d4cc552d09883",
   "placementHash": "sha256:a5c13466de07b9d4b0402c51262a894629145d28a063e39b98653dcdc86b2be2",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.andrews.church.kyiv",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "st.andrews.church.kyiv",
     "title": "St Andrew's Church, Kyiv",
@@ -81,5 +89,190 @@
     "source": "https://www.openstreetmap.org/way/63112440",
     "note": "The dome stands at the anchor; +Z is the front toward the street. Y = 0 is the street at the foot of the stairs (179.5 m); the terrace is 9 m above. The hill behind the podium is raised to 186 m in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:608bb469ed1e22abfcb45f01498c2b7fcc9289a42030efa007e494aae3a07f8a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:c6ed7bb9bd79496daf90f5879990275457df7db9c7fbcfdf6cbfe872aa3dec61",
+          "camera": {
+            "eye": [
+              -83.56161425320525,
+              260.0392,
+              166.01674570006043
+            ],
+            "look": [
+              0,
+              186.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:c55fa985f17ab5b0728d581f4f68887de4cecc5db8660dce41b473c617f3bedc",
+          "camera": {
+            "eye": [
+              0,
+              979.5,
+              0
+            ],
+            "look": [
+              0,
+              186.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a4020fc9406efbd8e83d785060ca1fed1fc73ba6873de5439a5dbee862740c09",
+          "camera": {
+            "eye": [
+              -83.56161425320525,
+              260.0392,
+              166.01674570006043
+            ],
+            "look": [
+              0,
+              186.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ceb5e981ebb453cb917bfd7fafe5fcbbe7485cd00489b826c8e8ff1062552d36",
+          "camera": {
+            "eye": [
+              83.56161425320525,
+              260.0392,
+              -166.01674570006043
+            ],
+            "look": [
+              0,
+              186.22,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:844c15f71e71759be73512c3d044dd62bf68eb8071d543e790a92ed59f0724ee",
+    "supportBasis": "The projecting quoins and joints at −3 to −2.6 m sit above the downslope ground on a continuous podium wall. All five foundation vertices of the podium at −6.5 m reach both grids.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -6.5
+      ],
+      "readingHash": "sha256:78a13403389607c59cb702361bd268d907522c27407212f01d0e08368eb55432",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 2,
+          "below": 2,
+          "maxGap": -2.7114532740217783,
+          "maxEmbed": 13.000034213066101
+        },
+        {
+          "half": 1,
+          "probes": 3,
+          "below": 3,
+          "maxGap": -6.11780322579034,
+          "maxEmbed": 13.000034213066101
+        }
+      ],
+      "reportHash": "sha256:3510dfa6d8c2049f276a558152b82d70ef6a735a501c2c7643ed807034110f34"
+    },
+    "base": 179.5,
+    "baseR": 179.5,
+    "structure": 179.5,
+    "contacts": [
+      {
+        "maxGap": 1.183914800243656,
+        "half": -1,
+        "probes": 13,
+        "below": 7,
+        "maxEmbed": 13.000034213066101,
+        "minY": 173
+      },
+      {
+        "maxGap": -0.7645837068557739,
+        "half": 1,
+        "probes": 56,
+        "below": 56,
+        "maxEmbed": 13.000034213066101,
+        "minY": 173
+      }
+    ],
+    "planetGaps": [
+      -13.000034213066101,
+      -1.2074481623396878,
+      2.572467459884365
+    ],
+    "regionalGaps": [
+      -13.000034213066101,
+      -0.9927937583033781,
+      3.9393536456157108
+    ],
+    "grades": [
+      {
+        "name": "St Andrews Church hill",
+        "hash": "sha256:4270829bf69adc0849adbf21c9dcbf11191a939aa3f369d247058b238531fc6d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19161-11047",
+      "hash": "sha256:478c3c3c1c153701070b2831c199d57ef674466e0046af6b64e8033b56e290bc"
+    },
+    {
+      "path": "world-13-4790-2761",
+      "hash": "sha256:f2e4deb82b11a975b03774e502d1a732899fb9d9760dbd0e64fef5fceece5a06"
+    },
+    {
+      "path": "terrarium-14-9580-5523",
+      "hash": "sha256:30d5882e5fa0c51c85610706dff0e5482f98addf3a2778d2896433e4d95c959a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of St Andrew's Church, Kyiv. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The dome and four spires coincide with the detailed OSM building parts. The entrance stair runs diagonally to the southern street. The retaining podium meets the hill on the other side."
 }

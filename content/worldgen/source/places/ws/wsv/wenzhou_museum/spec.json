@@ -6,37 +6,37 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.69407,
-    "latitude": 27.99177
+    "longitude": 120.6940742,
+    "latitude": 27.9917693
   },
-  "visualBrief": "A low modern public museum with horizontally layered pale blocks, a raised center and long glazed vestibules.",
+  "visualBrief": "A broad museum with a high stone wall beside the raised, glazed entrance and a low curved wing behind.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the draft visitor side. Check the public stairs, polygon axis and shoulder wings against the current site."
+    "note": "Fit the stepped entry to the inside of the two mapped wings."
   },
   "sourceFacts": {
     "modelScope": "main public museum exterior"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://wzmuseum.cn/",
     "https://www.wzmuseum.cn/Col/Col66/Index.aspx",
-    "https://mapcarta.com/W276856058",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/276856058",
+    "https://commons.wikimedia.org/wiki/File:Wenzhou_Museum_2016.5.11.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.69407,
-      27.99177
+      120.6940742,
+      27.9917693
     ],
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/276856058",
     "sourceDocument": "site-reference.json",
-    "note": "Exact mapped museum footprint is the civic museum described by its own visitor office. Exclude unrelated cultural facilities along the square."
+    "note": "Align the curved south wing with the museum footprint. Keep the water to its north outside the entry terrace."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -78,10 +78,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use OSM way 276856058 to locate the broad north block and arc of the south wing. Estimate the portal wall at about a fifth of the 123 m overall width. Use the open plaza view for the horizontal limestone bands, projecting entry and stair rhythm. Exact rear service spaces are omitted."
   ],
   "qaCameras": [
     {
@@ -101,14 +100,14 @@
     {
       "name": "entry-glazing-and-steps",
       "position": [
-        39,
-        9,
-        67
+        -9,
+        7,
+        93
       ],
       "lookAt": [
-        0,
-        13,
-        8
+        4,
+        9,
+        56
       ],
       "fov": 54
     },
@@ -131,20 +130,20 @@
     "optimize": false
   },
   "size": [
-    136.3000030517578,
-    26.040000915527344,
-    83.13000106811523
+    123.4000015258789,
+    29,
+    116.70999908447266
   ],
   "actualBounds": {
     "min": [
-      -68.4000015258789,
-      0,
-      -50.33000183105469
+      -61.70000076293945,
+      -4,
+      -55.29999923706055
     ],
     "max": [
-      67.9000015258789,
-      26.040000915527344,
-      32.79999923706055
+      61.70000076293945,
+      25,
+      61.40999984741211
     ]
   },
   "sharedSurfaces": [
@@ -170,10 +169,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3140,
-    "vertices": 6192,
+    "triangles": 2004,
+    "vertices": 4138,
     "materials": 5,
-    "bytes": 263840,
-    "sha256": "sha256:863067c96fecce9d8e948859db74db78f139923191e3148a8258425bd3e7ef29"
+    "bytes": 176252,
+    "sha256": "sha256:333ec5b7b4befbd7d7fbb094158ce4c4d3c561cf2c89e926bd8236577f5f736b"
   }
 }

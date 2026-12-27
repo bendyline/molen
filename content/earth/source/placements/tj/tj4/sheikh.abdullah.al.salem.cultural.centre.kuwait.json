@@ -3,20 +3,76 @@
   "title": "Sheikh Abdullah Al Salem Cultural Centre",
   "asset": "molen.worldgen.structure.sheikh_abdullah_al_salem_cultural_centre_kuwait",
   "anchor": [
-    48.04022,
-    29.34263
+    48.04097271101122,
+    29.343775975600497
   ],
-  "heading": 0.36,
+  "heading": -0.52,
   "orientation": "fixed",
-  "datum": "terrain",
-  "status": "draft",
-  "replaceFootprint": false,
-  "source": "https://mapcarta.com/N7251459291",
+  "datum": "sea-level",
+  "status": "preview",
+  "replaceFootprint": true,
+  "source": "https://www.openstreetmap.org/way/923824637",
   "mapIdentity": {
     "osmFeature": "node/7251459291",
     "names": [
       "Sheikh Abdullah Al Salem Cultural Centre"
+    ],
+    "featureIds": [
+      "way/923824637"
     ]
   },
-  "note": "The mapped attraction anchors the south arrival area. Local +Z faces toward that public approach. The named museum point farther north provides an independent campus axis control. Building order and canopy extent require native confirmation. Pending native viewer footprint, terrain contact and overlap review."
+  "note": "The museum precinct is mapped as one oversize OSM building on way 923824637 including the car park. The attraction node sits at the south arrival loop, outside the main halls. +Z points toward that loop. Use the long east side and footpaths to orient the six main halls, two smaller blocks and covered walk within the bright roof bands seen on Sentinel-2. Hall use, detailed shapes and roof heights are estimates. Leave the car park, lane, paths, fountain and neighboring buildings intact.",
+  "buildingCutout": {
+    "outline": [
+      [
+        -142.963,
+        -170.027
+      ],
+      [
+        -144.276,
+        -63.795
+      ],
+      [
+        -194.302,
+        -61.782
+      ],
+      [
+        -186.18,
+        233.294
+      ],
+      [
+        -104.06,
+        235.366
+      ],
+      [
+        -33.859,
+        166.45
+      ],
+      [
+        12.514,
+        168.094
+      ],
+      [
+        80.084,
+        235.938
+      ],
+      [
+        151.911,
+        235.539
+      ],
+      [
+        151.915,
+        -156.623
+      ]
+    ],
+    "minimumCoverage": 0.8,
+    "basis": "Replace only the named museum perimeter on OSM way 923824637. The polygon currently generates a solid block covering the halls, walk, service loop and parking. Preserve adjacent buildings."
+  },
+  "bounds": [
+    48.03811207,
+    29.34126081,
+    48.04313432,
+    29.34574048
+  ],
+  "elevation": 3.4
 }

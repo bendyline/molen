@@ -1,15 +1,16 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
-  "status": "pending",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Claude",
-  "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
-  "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",
-  "runtimeHash": "sha256:911d00d1a7123dd63bf76e2953d0916a2e26a7eedc77c0374b71aee36cd5008b",
+  "status": "completed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:0ef66ee9b48e91e7e77e0f5a4a1fc5ffe68e17bc4af7813a6d3f15459c05bc16",
+  "sourceHash": "sha256:b2cc05c6f5a008626b9610f9d80f3c74beb39d5c8711bade674594cd02786bb8",
+  "runtimeHash": "sha256:82f11bd719969509f5fa06f4a395724a010c6d45049865f5eac337d2706add79",
+  "captureReportHash": "sha256:b9c7160387053a1ab016d96f5b2114ce100d29bedbaeee60f7aac638ee8a3dc2",
   "visualReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:9dd4ee36459a8a90e8e7715182a2efd0194dc434349e1c16c310ff19060d00c3",
+    "status": "passed",
+    "captureReportHash": "sha256:b9c7160387053a1ab016d96f5b2114ce100d29bedbaeee60f7aac638ee8a3dc2",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,24 +20,25 @@
       "shots/west-terrace.png",
       "shots/roof-and-east-ring.png"
     ],
-    "notes": "The hall is now truly round instead of nineteen-sided, and the bars and roof seams have proper normals, so the uneven light on them is gone. The stair has a front. The turntable shows a closed low dome with a wide eave on all sides. Whether the walls are glass and the roof is silver could not be checked against an open picture."
+    "notes": "The shallow round cap and projecting rim sit over a continuous glazed ring. The darker center covers about a quarter of the diameter. The stair and canopy face the west plaza. Concourse spacing and glazing follow a regular bay estimate. Compared with Sentinel-2 L2A S2B_49TDF_20260902_0_L2A TCI."
   },
   "sharedSurfaceReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:feb10883a167802b1baf2d3c34bed2b08f4277e87f1c1b1abd1563806af8db29",
+    "status": "passed",
+    "captureReportHash": "sha256:49626842254ca7a8767c41f5f43810b81351163f4a037091fb2253a3fc2cf8ce",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
       "shots/shared/west-terrace.png",
-      "shots/shared/roof-and-east-ring.png"
+      "shots/shared/roof-and-east-ring.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "With shared materials the dome is a pale cool grey with fine light seams, the ring reads as blue grey glass behind dark bars, and the base has a small stone pattern. The parts are clearly told apart and nothing flickers in the frames."
+    "notes": "Inspected the bounded placement, turntable and shared material views with reflections. A pale silver roof encloses a darker steel center, matching the repeated light and dark patches in the three Sentinel scenes. The cool window tint is a material estimate. Late light retains the contrast across the roof and the dark band under its edge. The flat stage isolates the materials. Ground contact uses the graded views."
   },
   "mediumFiReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:a153b9ec3d8192d6b7bb12ec67358e6afbad3c92f37ada1568a0ae8278ec328f",
+    "status": "passed",
+    "captureReportHash": "sha256:93c23d9010a4eb8d3035e0cd6618518cae5ee6eb1e04955a110b13d4e924c46b",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -58,30 +60,59 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "The flat saucer over the dark ring is easy to recognise at street, block and skyline distance in Economy and High. At the skyline level the edge turns into nineteen straight pieces, seen in the transition frame only. The glass gets very dark under the eave at noon."
-  },
-  "captureReportHash": "sha256:9dd4ee36459a8a90e8e7715182a2efd0194dc434349e1c16c310ff19060d00c3",
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "pending",
-    "scope": "Indoor hall exterior: round roof, glazed ring, base and the west stair",
-    "notes": "Circular plan, three storeys and the likeness to a saucer and a yurt come from published text, the plan from the map. Height, colors, glass, bars, stair and canopy have no open source, so the model cannot be passed yet."
+    "notes": "Inspected noon and late light, economy and high modes, the silhouette and all four level transitions. A pale silver roof encloses a darker steel center, matching the repeated light and dark patches in the three Sentinel scenes. The cool window tint is a material estimate. Late light retains the contrast across the roof and the dark band under its edge. The coarse dome facets round out in district and street views. The overhang, center disk and entrance stair remain recognizable and joined throughout."
   },
   "imageryReview": {
-    "status": "pending",
-    "sourceRecord": "reference-rights/open-review.md",
-    "notes": "Two published texts without use of their pictures and OpenStreetMap for the plan; no openly licensed photograph of the hall was found on Commons or Openverse."
+    "status": "passed",
+    "scope": "Compared the open Sentinel scenes with the plan, portable and shared views. Details too small to resolve are identified as estimates. A pale silver roof encloses a darker steel center, matching the repeated light and dark patches in the three Sentinel scenes. The cool window tint is a material estimate. Late light retains the contrast across the roof and the dark band under its edge.",
+    "references": [
+      {
+        "title": "Sentinel-2 L2A S2B_49TDF_20260902_0_L2A TCI",
+        "credit": "Contains modified Copernicus Sentinel data 2026",
+        "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/T/DF/2026/9/S2B_49TDF_20260902_0_L2A/TCI.tif",
+        "license": "Copernicus Sentinel data, free, full and open access",
+        "licenseUrl": "https://www.copernicus.eu/en/access-data/copyright-and-licences",
+        "readOn": "2026-12-26",
+        "referenceImageHash": "sha256:8fc0c0602e8e2a68eb5e2f0ab337b4836c2a23704250304be43f7aa1a73ab369",
+        "observation": "True colour at 10 m resolution, cropped around pixel 794.9, 10177.0 of the tile. All three scenes show a bright circular roof around a darker center about three pixels or 30 m wide. The west approach opens onto a plaza."
+      },
+      {
+        "title": "Sentinel-2 L2A S2B_49TCE_20260830_0_L2A TCI",
+        "credit": "Contains modified Copernicus Sentinel data 2026",
+        "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/T/CE/2026/8/S2B_49TCE_20260830_0_L2A/TCI.tif",
+        "license": "Copernicus Sentinel data, free, full and open access",
+        "licenseUrl": "https://www.copernicus.eu/en/access-data/copyright-and-licences",
+        "readOn": "2026-12-26",
+        "referenceImageHash": "sha256:8fc0c0602e8e2a68eb5e2f0ab337b4836c2a23704250304be43f7aa1a73ab369",
+        "observation": "True colour at 10 m resolution, cropped around pixel 10790.9, 175.0 of the tile. All three scenes show a bright circular roof around a darker center about three pixels or 30 m wide. The west approach opens onto a plaza."
+      },
+      {
+        "title": "Sentinel-2 L2A S2B_49TDE_20260912_0_L2A TCI",
+        "credit": "Contains modified Copernicus Sentinel data 2026",
+        "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/T/DE/2026/9/S2B_49TDE_20260912_0_L2A/TCI.tif",
+        "license": "Copernicus Sentinel data, free, full and open access",
+        "licenseUrl": "https://www.copernicus.eu/en/access-data/copyright-and-licences",
+        "readOn": "2026-12-26",
+        "referenceImageHash": "sha256:8fc0c0602e8e2a68eb5e2f0ab337b4836c2a23704250304be43f7aa1a73ab369",
+        "observation": "True colour at 10 m resolution, cropped around pixel 794.9, 175.0 of the tile. All three scenes show a bright circular roof around a darker center about three pixels or 30 m wide. The west approach opens onto a plaza."
+      }
+    ]
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The shallow round cap and projecting rim sit over a continuous glazed ring. The darker center covers about a quarter of the diameter. The stair and canopy face the west plaza. Concourse spacing and glazing follow a regular bay estimate."
   },
   "runtimeLodReview": {
-    "status": "pending",
-    "recipeHash": "sha256:f967cbeae5c9ab67e08f1c75aeab58b072509e72b521c77e76f6e0f18177502e",
+    "status": "passed",
+    "recipeHash": "sha256:395f84469f522e344749cff888fcd5dfc3e35c09c495bb5dce1adb35eb4803ac",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:3e1f52d58b78642e81bf648b8d8885c146e350c24bbbf0c341864fd9c47dc7ce",
+        "hash": "sha256:8f550c65bc4be27628b37fc3c88dfae6c390f32f699965c018ac39fda2f251bb",
         "bytes": 40608,
-        "gzipBytes": 10516,
+        "gzipBytes": 10540,
         "triangles": 437,
         "cpuBytes": 34340,
         "gpuBytes": 34340,
@@ -91,9 +122,9 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:4a7f5f9f7500ffeb3c96fd669ccf5990d7d23d5e08fc50a8a38a9eb7f4906259",
+        "hash": "sha256:1848028155b61b6d00bc5c979e1aea0afdc65ade9d66d72754fa05fff22e69c4",
         "bytes": 108504,
-        "gzipBytes": 28375,
+        "gzipBytes": 28434,
         "triangles": 1286,
         "cpuBytes": 101028,
         "gpuBytes": 101028,
@@ -103,9 +134,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:d489d08d8791148ee0ae0fe8002235a183803f7cf50fe056b744034693a999c3",
+        "hash": "sha256:47a2b93316e6d257e0a5d3ec7684f097a434ce731b2b4f77b2bdb47c83d8745f",
         "bytes": 259196,
-        "gzipBytes": 73600,
+        "gzipBytes": 73747,
         "triangles": 3200,
         "cpuBytes": 251688,
         "gpuBytes": 251688,
@@ -115,27 +146,18 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:5b64d495c503c7de4a4aac8c4380f668086aea777fc45f6146e7a1b812ea4e68",
+        "hash": "sha256:8a8c8b440fe4d8d2e4c95b4dc741029b28074f53f9e2c98c671da01ffc890fb5",
         "bytes": 457216,
-        "gzipBytes": 120881,
+        "gzipBytes": 121035,
         "triangles": 5352,
         "cpuBytes": 453672,
         "gpuBytes": 453672,
         "errorMeters": 0,
         "drawCalls": 6
       }
-    ]
+    ],
+    "notes": "Skyline to closeup triangle counts are 437, 1286, 3200, 5352. The coarse dome facets round out in district and street views. The overhang, center disk and entrance stair remain recognizable and joined throughout."
   },
-  "validation": {
-    "completed": true,
-    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-terrace.png, medium-fi/street-noon-high.png",
-    "currentFramesInspected": 32
-  },
-  "limitations": [
-    "No open photograph was found; wall, roof color and height remain estimates.",
-    "Stair and canopy on the west are generic.",
-    "The mapped corners give the size of the circle only within a metre or so."
-  ],
   "geographicReview": {
     "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
     "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",

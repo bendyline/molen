@@ -9,35 +9,111 @@
     "longitude": 23.58783,
     "latitude": -6.12235
   },
-  "visualBrief": "Preserve the horizontally layered, low cream and brick entrance building with a stepped roof profile, central dark glazed doors and a pale cantilevered roof with the narrow sign band above. Use actual photos from the office and published reports. Exterior width and depth are proportional estimates.",
+  "visualBrief": "Low office block with a long transverse roof, a narrow return wing and a small extension at the rear. A covered entry faces the service drive.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is the photographed entry facing Place de la Coopération. The mapped office node lies by the building. Its exact outline and signed approach bearing need native registration."
+    "front": "+Z toward the north-northwestern service drive",
+    "origin": "Foundation datum 3.6 m below the approach"
   },
   "sourceFacts": {
     "officialAddress": "4 Place de la Coopération, Kanshi, Mbuji-Mayi",
-    "observedFront": "Low white pavilion, central large glass entry and lettering band"
+    "osmFeature": "node/4688848853",
+    "building": 5994458215970597
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Connected T-shaped Qualla HD building containing the MIBA office node. The long straight wall and return fix the heading and lengths. No architectural photograph is used.",
   "referencePages": [
+    "https://www.openstreetmap.org/node/4688848853/history/1",
+    "https://www.openstreetmap.org/way/404314823",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
     "https://mibardc.net/contacts/",
-    "https://mapcarta.com/N4688848853",
-    "https://mibardc.net/wp-content/uploads/2025/03/CHAHIER_DE_CHARGE_MIBA_SA.pdf#page=1",
-    "https://administration.ouragan.cd/wp-content/uploads/2023/10/JOURNAL-OURAGAN-_-109-du-Mercredi-6_12_2023.pdf#page=9"
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "miba.headquarters.mbuji.mayi",
+    "title": "Direction Générale de la MIBA",
+    "asset": "molen.worldgen.structure.miba_headquarters_mbuji_mayi",
     "anchor": [
       23.58783,
       -6.12235
     ],
-    "heading": -0.38,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/N4688848853",
-    "sourceDocument": "site-reference.json",
-    "note": "Model +Z is the photographed entry facing Place de la Coopération. The mapped office node lies by the building. Its exact outline and signed approach bearing need native registration. Pending native viewer footprint, terrain contact and overlap review."
+    "heading": -2.755592653589793,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/node/4688848853",
+    "mapIdentity": {
+      "osmFeature": "node/4688848853",
+      "names": [
+        "Direction Générale de la MIBA",
+        "Minière de Bakwanga",
+        "MIBA"
+      ]
+    },
+    "note": "The OSM office node 4688848853 falls within the transverse range of the HD T-shaped building. The long wall fixes its axis. Local +Z faces north-northwest toward the paved service approach 404314823, the inferred public side. The rear wing follows the narrow return on the west side of the site. Neighboring roofs behind and to the east remain native. Frontage details, heights and grade are estimates.",
+    "elevation": 665.8,
+    "buildingCutout": {
+      "outline": [
+        [
+          20.125,
+          -23.958
+        ],
+        [
+          19.976,
+          3.22
+        ],
+        [
+          31.167,
+          3.281
+        ],
+        [
+          30.994,
+          14.747
+        ],
+        [
+          -25.185,
+          14.99
+        ],
+        [
+          -25.148,
+          -1.659
+        ],
+        [
+          3.74,
+          -1.776
+        ],
+        [
+          3.751,
+          -23.883
+        ],
+        [
+          7.061,
+          -24.14
+        ],
+        [
+          7.302,
+          -27.888
+        ],
+        [
+          12.373,
+          -27.75
+        ],
+        [
+          12.407,
+          -23.89
+        ]
+      ],
+      "minimumCoverage": 0.82,
+      "basis": "Only the T-shaped roof containing the MIBA office node. The outline uses the full polygon from the eastern HD tile, including its rear wing, without adding any touching footprint."
+    },
+    "bounds": [
+      23.58750635,
+      -6.12268493,
+      23.58813438,
+      -6.12210751
+    ],
+    "groundModelY": 3.6,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -132,8 +208,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The office node and building are mapped, the signed entrance and covered steps are inferred. No storey count or elevation is surveyed.",
+    "The colors and lettering represent a generic office and its name. Sentinel-2 supports only the broad light roof and site context."
   ],
   "qaCameras": [
     {
@@ -167,33 +243,33 @@
     {
       "name": "close-detail",
       "position": [
-        11,
-        9,
-        47
+        10,
+        7,
+        37
       ],
       "lookAt": [
-        0,
-        4,
-        12
+        -1,
+        6.43,
+        17
       ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "size": [
-    56.79999923706055,
-    7.659999847412109,
-    33.19999980926514
+    55.94999885559082,
+    9.970000267028809,
+    46.43000030517578
   ],
   "actualBounds": {
     "min": [
-      -28.399999618530273,
+      -25.049999237060547,
       0,
-      -15.300000190734863
+      -27.579999923706055
     ],
     "max": [
-      28.399999618530273,
-      7.659999847412109,
-      17.899999618530273
+      30.899999618530273,
+      9.970000267028809,
+      18.850000381469727
     ]
   },
   "sharedSurfaces": [
@@ -224,10 +300,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1732,
-    "vertices": 3464,
+    "triangles": 1232,
+    "vertices": 2464,
     "materials": 6,
-    "bytes": 149224,
-    "sha256": "sha256:4a8c460aba8eafdd78766a767d983e048eddde0bda5f6c57f9c510a7cc4dca08"
+    "bytes": 107220,
+    "sha256": "sha256:f181d1646a1d8f663964c7d283bc94143040349795c81f9eac2437a0e922355d"
   }
 }

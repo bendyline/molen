@@ -21,12 +21,14 @@ const trim = rgb('969d97');
 const shade = rgb('929488');
 const glass = rgb('56696c');
 const dome = ['6e8f97', '71949a', '66868a', '7c9ba0', '739396'].map(rgb);
+// Fit the circular glazing to the approximately 63 m diameter of OSM way 805407248.
+const domeScale = 31.5 / 39.8;
 function ring(out, slot, profile, sides, color) {
   lathe(
     out,
     slot,
-    [0, -18],
-    profile.map(([y, r]) => [y, r, r]),
+    [1.5, 0],
+    profile.map(([y, r]) => [y, r * domeScale, r * domeScale]),
     sides,
     color,
   );
@@ -64,9 +66,9 @@ function rotunda(out, detail) {
           [37.9, 0],
         ];
   const coord = ([y, r], i) => [
-    r * Math.cos((i * 2 * Math.PI) / n),
+    1.5 + r * domeScale * Math.cos((i * 2 * Math.PI) / n),
     y,
-    -18 + r * Math.sin((i * 2 * Math.PI) / n),
+    r * domeScale * Math.sin((i * 2 * Math.PI) / n),
   ];
   for (let j = 0; j < bands.length - 1; j++)
     for (let i = 0; i < n; i++) {
@@ -83,34 +85,37 @@ function rotunda(out, detail) {
       }
     }
 }
+// OSM way 534728934 is a 135 m square. Leave the porch on the south edge.
 function build(out, detail) {
-  abox(out, 'footing', [-101, 0, -67], [101, 1.12, 72], stone);
-  abox(out, 'masonry', [-89, 0.94, -67], [89, 21.68, 42], stone);
-  abox(out, 'masonry', [-90.2, 20.2, -67.9], [90.2, 23.65, 53.7], pale);
-  abox(out, 'roof', [-87.7, 23.57, -65.3], [87.7, 24.57, 50.2], border);
-  abox(out, 'window', [-70, 3.24, 41.8], [70, 19.33, 42.5], glass);
-  abox(out, 'trim', [-42, 17.96, 42.61], [42, 19.72, 42.75], trim);
+  const box = (target, slot, [x, y, z], [u, v, w], color) =>
+    abox(target, slot, [x * 0.73, y, z], [u * 0.73, v, w], color);
+  box(out, 'footing', [-93, 0, -67], [93, 1.12, 72], stone);
+  box(out, 'masonry', [-89, 0.94, -67], [89, 21.68, 42], stone);
+  box(out, 'masonry', [-90.2, 20.2, -67.9], [90.2, 23.65, 53.7], pale);
+  box(out, 'roof', [-87.7, 23.57, -65.3], [87.7, 24.57, 50.2], border);
+  box(out, 'window', [-70, 3.24, 41.8], [70, 19.33, 42.5], glass);
+  box(out, 'trim', [-42, 17.96, 42.61], [42, 19.72, 42.75], trim);
   for (const y of [2.45, 7.33, 13.95, 19.55]) {
-    abox(out, 'masonry', [-89.7, y, 42.42], [89.7, y + 0.31, 42.91], pale);
+    box(out, 'masonry', [-89.7, y, 42.42], [89.7, y + 0.31, 42.91], pale);
   }
   for (const z of [-51.9, -39.9, -27.9, -15.9, -3.9, 8.1, 20.1, 32.1]) {
     if (detail === 'skyline' && z % 2 > 0.2) continue;
     for (const side of [-1, 1]) {
       const x = side * 89.05;
-      abox(out, 'window', [x - 0.14, 6.42, z], [x + 0.14, 17.74, z + 6.7], glass);
+      box(out, 'window', [x - 0.14, 6.42, z], [x + 0.14, 17.74, z + 6.7], glass);
     }
   }
   const cols = detail === 'skyline' ? 12 : 20;
   for (let i = 0; i < cols; i++) {
     const x = -82 + (164 * i) / (cols - 1);
-    abox(out, 'masonry', [x - 0.85, 1.18, 49.1], [x + 0.85, 20.93, 51.15], i % 4 ? stone : shade);
+    box(out, 'masonry', [x - 0.85, 1.11, 49.1], [x + 0.85, 20.93, 51.15], i % 4 ? stone : shade);
     if (detail === 'master') {
-      abox(out, 'masonry', [x - 1.12, 1.18, 48.86], [x + 1.12, 1.63, 51.34], pale);
-      abox(out, 'masonry', [x - 0.72, 2, 50.96], [x - 0.58, 20.2, 51.36], pale);
+      box(out, 'masonry', [x - 1.12, 1.11, 48.86], [x + 1.12, 1.63, 51.34], pale);
+      box(out, 'masonry', [x - 0.72, 2, 50.96], [x - 0.58, 20.2, 51.36], pale);
     }
   }
   for (let j = 0; j < 5; j++) {
-    abox(
+    box(
       out,
       'footing',
       [-55 + j * 1.75, j * 0.22, 55 - j * 1.6],

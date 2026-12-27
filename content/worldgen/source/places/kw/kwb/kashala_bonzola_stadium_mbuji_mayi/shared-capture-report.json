@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-  "inputHash": "sha256:94f713549b5b76b2f505a09d99cb2ccf825fdda5dcb196dee3bddd1d3b57747b",
+  "inputHash": "sha256:2f7c5fcb40ec46bfcc1e5e04fbd801fde3aefd7e568599096cb1685582dcc904",
   "sourceHash": "sha256:ee761c10d7a91153025ca261e1c7a80f6e2c782af0f23022a06a4fe8ecaa3c27",
   "runtimeHash": "sha256:3af33517bcd528ad3e404083ba8d7e7d2cfe2322957097792642d23c31b83121",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": null,
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:7891c6f559cff85b7de8569f890920308cbb36ccde9d0da769a7ac7e2e43689b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -30,50 +31,70 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:7ac26c98741ce88a18c41df3debc168a0135109f8ab869a69d43a687ea8c037d",
+      "hash": "sha256:d3ed25c36e991c79edffb48998198264b0cc5ec796df9a98d4963e6c5058b818",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -81,55 +102,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8301cc695f47c01e5207a4d3e36b2cb8642d1116942c4f69931f3caf626cfaa9",
+      "hash": "sha256:6768182a01bee0fb2497dd476711f380b4c32947fc7d6d975099c0a9c94eeee3",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -137,55 +178,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:33c5e25fda2a458cd7c99c08eaee85579b26abe7ac9a56a1b2711e5e6764cf5d",
+      "hash": "sha256:bc9414ef8271ee6b49602925a7897917fae98d76eb44b114ebf8b2462fa1551e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -193,55 +254,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0da452402245aa4d990eb822e9723b2d1a0030016aa999703505a16a45719620",
+      "hash": "sha256:aa1cf858cf52a85f5ed12958889dc5aa75c5fee7054104b9be44bb21584281d9",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -249,12 +330,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/oval-from-the-southeast.png",
-      "hash": "sha256:5583f6315fd8f1db359b0ce0adf4e3acbbd0d7cd8f3f91e31a2e926bc9da494a",
+      "hash": "sha256:b1a3637c60f2727538d54b35bff6a20a01a47b08fd214755f11173865cebf93a",
       "camera": {
         "name": "oval-from-the-southeast",
         "position": [
@@ -271,43 +352,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -315,12 +416,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/central-stand-from-outside.png",
-      "hash": "sha256:69c3829cd55f6450c459940032d5f0512e571cab6b2b60f760728f1a887378ba",
+      "hash": "sha256:7238d671a58a59bad495fbb08ed22c0015ee717c7e2b4e61f802ac1e4b467506",
       "camera": {
         "name": "central-stand-from-outside",
         "position": [
@@ -337,43 +438,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -381,12 +502,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/field-and-central-stand.png",
-      "hash": "sha256:c84436a7c9aebef109a8484c10126338614ee3c4b3dced93014a0391beae7b65",
+      "hash": "sha256:9b25e6bac34792efff6219cdfaaa58d5c892a8dd4ce40aee0556c9d47feb60bd",
       "camera": {
         "name": "field-and-central-stand",
         "position": [
@@ -403,43 +524,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -447,12 +588,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
       }
     },
     {
       "path": "shots/shared/outer-wall-and-gate.png",
-      "hash": "sha256:8006e860ef9c50dbd7445cabfae4a1182c5605ec7942d80d28ee3fec193a7197",
+      "hash": "sha256:baee544e0145bcfa41c039b96c5fea0c399d8a4cb16d31ae6f3e6bb72c647a79",
       "camera": {
         "name": "outer-wall-and-gate",
         "position": [
@@ -469,43 +610,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
         "position": [
           0,
-          0,
+          618,
           0
         ],
-        "heading": 0,
+        "heading": 0.195,
         "meshes": 7,
         "triangles": 6088,
         "bounds": {
           "min": [
-            -78.59648249907282,
-            -3.8031251010348477,
-            -95.39848327636719
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
           ],
           "max": [
-            63.09648249907282,
-            14.923125225012509,
-            95.39848327636719
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "332951ff-6e44-4d00-8f4f-586747c9fe9d",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0835f9be-ffad-41e2-b138-4e9e547591bc",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99210897-7189-42f7-81e4-779343c8a359",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9243f86d-685c-4b5d-a420-f4a0f8c4dcb8"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
         ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -513,7 +674,83 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 6090
+        "renderedTriangles": 6140
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:90ce2c095b4076976be93ace3f13729d78a302d453e8bd708f75cfd0551682d6",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kashala.bonzola.stadium.mbuji.mayi",
+        "position": [
+          0,
+          618,
+          0
+        ],
+        "heading": 0.195,
+        "meshes": 7,
+        "triangles": 6088,
+        "bounds": {
+          "min": [
+            -80.96332744027677,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -80.96332744027679,
+            614.1968748989651,
+            -95.43272658724374
+          ],
+          "max": [
+            73.10176280579495,
+            632.9231252250125,
+            95.43208542889641
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
+        },
+        "loads": [
+          "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi"
+        ],
+        "selectionBounds": [
+          23.603988511095288,
+          -6.146330743197646,
+          23.606301488904712,
+          -6.14403105612923
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kashala.bonzola.stadium.mbuji.mayi"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 8,
+        "renderedTriangles": 6140
       }
     }
   ],
@@ -523,8 +760,11 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
-    "unchanged": true
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": true,
+    "visibleCapped": false,
+    "unchanged": false
   },
   "errors": [],
   "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."

@@ -19,3 +19,9 @@ No open drawing or survey of this piece was found. What the laser does not show 
 - The level run at 12.4 m on the first 1100 m.
 - The slopes of the bank behind the landing, one to two. The shore road passes so close to the end of the decks that the first 10 m behind them lie lower than the asphalt, by 2.5 to 3.6 m in the middle of the lanes and up to 7.7 m at the outer edges.
 - Thirty piers under each deck, one every 47 m.
+
+## Placement correction, 2026-12-26
+
+This update supersedes the earlier fit estimates above. The underlying controls are [Qualla HD](https://qualla.com/_data/tiles/hd/20261127/archive-set.json), OpenStreetMap contributors via Protomaps, ODbL 1.0, and the open terrain and laser profiles listed in the parent reference-observations.json. Reviewed 2026-12-26.
+
+Way 840318681 passes obliquely beneath the end of the deck and way 687403775 continues at the deck ends. The finely graded bank at the landing keeps the lower road clear. The 10.5 m seats beneath the approaches extend to the level embankment. Their depth and width are estimates based on the deck edge, road width and distance to the bank.

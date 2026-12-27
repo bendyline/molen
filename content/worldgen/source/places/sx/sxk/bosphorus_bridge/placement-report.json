@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bosphorus_bridge",
-  "inputHash": "sha256:8761e726949c0c132e35617160f7b5ec906c44e8f2c0e3ea80d3f8d7fe00f9b3",
+  "inputHash": "sha256:803b8c962fdbf56a93d13c91917129116c4265795528d2a3c1f5583f68f0e10a",
+  "sourceHash": "sha256:b5a0310819bceb4555fc8caf40c379bf1c2e38a99b2b376eee65bb3b3a311d04",
+  "runtimeHash": "sha256:18f714b0750c36ddcc8717ae45f04f72ea9c1ac0f1e0371a8289c58be628d9b0",
   "placementHash": "sha256:c4e0ddadaac406f8ad3547ab3284d3e0102687a02a496069d23dc1c875f2163a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bosphorus.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "bosphorus.bridge",
     "title": "Bosphorus Bridge",
@@ -351,5 +359,489 @@
     "source": "https://www.openstreetmap.org/way/403255158",
     "note": "Origin at the middle between the towers, +X to Beylerbeyi (Asia). replaceRoads takes both carriageways off between the start of the inland viaduct at Ortaköy and 10 m short of the end of the mapped bridge at Beylerbeyi and hands the road's heights, 53.6 m and 52.5 m, to the mapped roads beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the shared placement against the north-up Qualla HD outline, two obliques and both approaches. Combined the native zoom 15 Qualla terrain and water stages with the Earth grades and compared foundation engagement against Terrarium zoom 14. The road report counts retained connection hints from withoutStructureRoads and sums removed line length in metres. End readings give deck, graded terrain and regional terrain before any road lift, in metres. The positive minimum and maximum are footing depths at the lower terrain sample. The generic vertex count includes elevated decks and decorative parts below the model datum. These local views omit final road grading and planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d2641ed1fb67e3a2b47fb467be4d11543470a6dae19f447a9d5be2475cacfb95",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:b696e918739136d41ca8aee4504edf5c6e5a41997440e1913060271894a7fb00",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3c0dd8ea2e64891b7817b684f1d62ab17f79d52177a11e08f433a8a4764ddb89",
+          "camera": {
+            "eye": [
+              0,
+              800,
+              0
+            ],
+            "look": [
+              0,
+              125.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e5a775fac11ce159c2f49110bb14c577446e3c3e7574b8d33fc39e71e71a4912",
+          "camera": {
+            "eye": [
+              -1556.1754386486705,
+              415.10783999999995,
+              1218.8833856290837
+            ],
+            "look": [
+              0,
+              125.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:226bc15ad703bcc9c965552232544e014b0be26355f260b68cb4a43e573e1e1f",
+          "camera": {
+            "eye": [
+              1556.1754386486705,
+              415.10783999999995,
+              -1218.8833856290837
+            ],
+            "look": [
+              0,
+              125.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "first.png",
+          "hash": "sha256:d0548d145c57444e149f4d24d413837ec633ea4a5e3131e9915126e67da6055f",
+          "camera": {
+            "eye": [
+              -541.6164253584268,
+              113,
+              -472.5596764240044
+            ],
+            "look": [
+              -466.96945417063205,
+              53.6,
+              -596.1902539220026
+            ]
+          }
+        },
+        {
+          "path": "last.png",
+          "hash": "sha256:d4894d36c600fda8416eec2e0a52e3f2c7f97ed330e8722e91d15f15a88bb1ec",
+          "camera": {
+            "eye": [
+              347.3705838556235,
+              111.9,
+              662.4297453102505
+            ],
+            "look": [
+              485.2831908520896,
+              52.5,
+              619.5718075222713
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadReport": {
+      "joins": [
+        [
+          35184376564985,
+          -472.15,
+          -592.13,
+          53.6
+        ],
+        [
+          35184376564985,
+          -472.61,
+          -592.71,
+          53.6
+        ],
+        [
+          35184376564985,
+          -462.82,
+          -599.44,
+          53.6
+        ],
+        [
+          35184376564985,
+          -463.38,
+          -600.14,
+          53.6
+        ],
+        [
+          35184376564985,
+          481.63,
+          622.43,
+          52.5
+        ],
+        [
+          35184376564985,
+          488.03,
+          630.73,
+          52.5
+        ],
+        [
+          35184376564985,
+          491.52,
+          614.68,
+          52.5
+        ],
+        [
+          35184376564985,
+          498.17,
+          623.3,
+          52.5
+        ],
+        [
+          35184395133178,
+          488.03,
+          630.73,
+          52.5
+        ],
+        [
+          35184395133178,
+          498.17,
+          623.3,
+          52.5
+        ]
+      ],
+      "removed": 3255.0940163322375,
+      "deckIds": [
+        35184376564985
+      ]
+    },
+    "ends": [
+      [
+        53.6,
+        41.4,
+        41.36
+      ],
+      [
+        52.5,
+        32.62,
+        31.61
+      ]
+    ],
+    "footingDepths": [
+      {
+        "half": -1,
+        "probes": 16,
+        "minimum": 16.773486539923283,
+        "maximum": 22.10669721469833
+      },
+      {
+        "half": 1,
+        "probes": 16,
+        "minimum": 1.1989017843043257,
+        "maximum": 5.358304794381411
+      }
+    ],
+    "footingProbesHash": "sha256:a8736b95bd339b064bddec42bdf9a2557173a6dc3f2ac81758b2cc25360c1b7e",
+    "footprintHash": "sha256:4805d4de1f1453d06148a2830618e7f03f3d739cbed87fca1d7c65b5001d9684",
+    "waterHash": "sha256:afa9e0accdee0606c342528f9c34f41139acad824b158fb7fcc3cd2621073fd5",
+    "waterLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "automaticLevels": [
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ],
+      [
+        1,
+        2.15
+      ]
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -16.773486539923283,
+        "half": -1,
+        "probes": 16,
+        "below": 16,
+        "maxEmbed": 22.10669721469833,
+        "minY": -6
+      },
+      {
+        "maxGap": -1.1989017843043257,
+        "half": 1,
+        "probes": 16,
+        "below": 16,
+        "maxEmbed": 5.358304794381411,
+        "minY": -6
+      }
+    ],
+    "planetGaps": [
+      -22.10669721469833,
+      -9.664288360480214,
+      -1.7599891304695348
+    ],
+    "regionalGaps": [
+      -23.613221969704796,
+      -5.766060012371554,
+      -1.1989017843043257
+    ],
+    "grades": [
+      {
+        "name": "Çırağan Palace historic waterfront court",
+        "hash": "sha256:3b137b005bf0543c94344daa0ecee20fd6a5a5ba52592848d6db40e823a65f93"
+      },
+      {
+        "name": "Çırağan Palace mapped Bosphorus edge",
+        "hash": "sha256:39be43f31e19ca100efcb6abf875023c650ff84131037c999ad01d117b01bdf0"
+      },
+      {
+        "name": "Dolmabahçe Palace waterfront court",
+        "hash": "sha256:6cb3d0ca50c31209f889345d0ea22ecfef85aa7592f92cebca8af1778ba827fe"
+      },
+      {
+        "name": "Dolmabahçe Palace inland harem court",
+        "hash": "sha256:5a3fc50624e7149f51f0c90946b76967fa2e7b189b7fe9e71bd475f88d9377f3"
+      },
+      {
+        "name": "Dolmabahçe Palace marine edge",
+        "hash": "sha256:419faf612251200c78b27bff502654540ecf9ec3728508c22ae1097f309f06d8"
+      },
+      {
+        "name": "mihrimah-sultan-mosque-uskudar-ground",
+        "hash": "sha256:dc5a1588d2b4a69920096d17c4c9dbb55333973bb1a23bb6a381da380ae44ae1"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19025-12278",
+      "hash": "sha256:bda3e9d4f3ca7ad0621115320dddf53298932ad5b6944cdc246411e6e30a5e32"
+    },
+    {
+      "path": "hd-15-19025-12279",
+      "hash": "sha256:6534df54eb36b74f534d8cce19f3900a364cd3c28b34c7115afa5195fbacf595"
+    },
+    {
+      "path": "hd-15-19025-12280",
+      "hash": "sha256:3f6bfcb82525156d170294cee3ccddebdba16a4c148c17c661e31970964346ca"
+    },
+    {
+      "path": "hd-15-19025-12281",
+      "hash": "sha256:63caee54042c6d5604476bba76d1e37a1d380177833de719af72f1c2e03bf855"
+    },
+    {
+      "path": "hd-15-19026-12278",
+      "hash": "sha256:c230f219da802761c66791f4df51edb744a914e1350ddb0c55657568e0a60d6e"
+    },
+    {
+      "path": "hd-15-19026-12279",
+      "hash": "sha256:c2f890a20ce3a4230ead8c08ffc0e3f66afbabeef44ede5f34846c2301eea972"
+    },
+    {
+      "path": "hd-15-19026-12280",
+      "hash": "sha256:a12d361ea2e298e75caab70e92aa8f7d419d639950dcb6589f0061ee9962086f"
+    },
+    {
+      "path": "hd-15-19026-12281",
+      "hash": "sha256:202c5cfe952777b6f68259f77a9f630e24056f95dc7da867eb7a08fd918bae30"
+    },
+    {
+      "path": "hd-15-19027-12278",
+      "hash": "sha256:93e4262ea549999f55beeb468a1bbb22bc0ba8642284edef64d1368ff584a232"
+    },
+    {
+      "path": "hd-15-19027-12279",
+      "hash": "sha256:f9f52eaa657f4a439651bc9ee9e62e97ff94a3a3be5b4bc5992854cb3ad4dbd8"
+    },
+    {
+      "path": "hd-15-19027-12280",
+      "hash": "sha256:385d61ddd4eaa0076ab906e97ef14cb0f95e287d09c87afe5be82079daa62ced"
+    },
+    {
+      "path": "hd-15-19027-12281",
+      "hash": "sha256:4774f50a8c335016a02ce852513248bc9de360660f67f1b8629fb14206553474"
+    },
+    {
+      "path": "hd-15-19028-12278",
+      "hash": "sha256:8e80748e04188e6d003b89e3ae0baebe373f47cf7918401bb8954ff458cb4933"
+    },
+    {
+      "path": "hd-15-19028-12279",
+      "hash": "sha256:f2d7decad54be8757e46a85f10e602aecf017bb0fc21596597ad925546f7d300"
+    },
+    {
+      "path": "hd-15-19028-12280",
+      "hash": "sha256:fd61055548ccfb1241eded21476a00bd762ce9c9c27b0b21aff8d1222b45697d"
+    },
+    {
+      "path": "hd-15-19028-12281",
+      "hash": "sha256:d2f6b1ae90a24e8db3d2451abf125cb8ba28417d8d177c36d3eb09b25e84eb60"
+    },
+    {
+      "path": "world-13-4756-3069",
+      "hash": "sha256:986bba27e048484b7549fdf0c4749bb9176e28daab003fd73538a51a9be01a40"
+    },
+    {
+      "path": "world-13-4757-3069",
+      "hash": "sha256:73a5920f429d061454030a82511763541161a1887b0b8451be1016c03f4c593c"
+    },
+    {
+      "path": "world-13-4756-3070",
+      "hash": "sha256:ace9b0f3116b8e2fbf755ea11dcd61fc1d20113160cd50124f8df37afdf6f456"
+    },
+    {
+      "path": "world-13-4757-3070",
+      "hash": "sha256:687980afd9f0d668f58a9c9d1fdce7497d72e3c244f036f3f8d64488845a7734"
+    },
+    {
+      "path": "terrarium-14-9512-6139",
+      "hash": "sha256:4200a08d5045dc864b33254f9862c5e6e47b950469ece4e3a6015753958d3987"
+    },
+    {
+      "path": "terrarium-14-9513-6139",
+      "hash": "sha256:f4a5ee79cebf3623e1633141db1276e42dbbad233f7586c9e02dc278ae1ed6f0"
+    },
+    {
+      "path": "terrarium-14-9514-6139",
+      "hash": "sha256:b26d61c87620beef2a2bac3703b91694791461b2a41fd4a7e1c8bd147d6ae766"
+    },
+    {
+      "path": "terrarium-14-9512-6140",
+      "hash": "sha256:7c592a6f24deb3878d3f4d08354a8614969a15e2757ebe7697e2308069acc9a7"
+    },
+    {
+      "path": "terrarium-14-9513-6140",
+      "hash": "sha256:0e8833ecad44b5f6974e34f1517a5b73ebc3b56caaea7c4cd60460b3fc670d19"
+    },
+    {
+      "path": "terrarium-14-9514-6140",
+      "hash": "sha256:986b4fcdc41ea062f68b4b910adbe8b65cb1ddd44c545a2859d7b3c54d6dee87"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Bosphorus Bridge. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The portal bases coincide with opposite margins of the strait. Deck ends feed both carriageways at 53.6 and 52.5 m on the elevated approaches above the bank streets. The deep western footing disappears into the steep Ortaköy slope."
 }

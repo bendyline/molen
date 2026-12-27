@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hagia_irene",
-  "inputHash": "sha256:91d36407248a4cf6800fd83b606e928b72d2cf71630cdb44e7b71187275dabf0",
+  "inputHash": "sha256:5593b14e0c34abbd545e50a2ec1be3d63d93ac8dc5edfce3f50a1626348a0f68",
+  "sourceHash": "sha256:d9db40d5dd5490a18d34d15c58e9d6f06e96581c6c9a118f1c29a4ada6a961b2",
+  "runtimeHash": "sha256:ad890714cf2db961085b564ea9a15151cb34de2dcfd08f6d42eeeda7caf095fb",
   "placementHash": "sha256:69d879476a035256360c24f3601a64e1be203d9a55838a4cb14ec80696cf84d5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hagia.irene",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "hagia.irene",
     "title": "Hagia Irene",
@@ -101,5 +109,178 @@
     "source": "https://www.openstreetmap.org/relation/4742554",
     "note": "The anchor lies on the axis of the church 7.5 m west of the middle of the dome; +Z looks along the axis to the apse. The ground falls from 48 m at the apse to 41 m behind the atrium; the walls run down to -9 m there. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:cecf0827d1210015b8de2c082890c1525b0f5147d1c2720af548d088a3a92e6c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4320e4ae37a879a57ae53f6b4ea22bd64ec2517764305c084350c0b80f21dc0e",
+          "camera": {
+            "eye": [
+              0,
+              846.9,
+              0
+            ],
+            "look": [
+              0,
+              58.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f74f72f7746e1b3fc7689f524029db3de17eb95c0b2c7509269346c05d2d9086",
+          "camera": {
+            "eye": [
+              296.34233515164937,
+              182.0908,
+              97.53335918703664
+            ],
+            "look": [
+              0,
+              58.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0cfe10aad429e1e515768b1b37f22f5b2eb424950b659cd20e397168a2a120ca",
+          "camera": {
+            "eye": [
+              -296.34233515164937,
+              182.0908,
+              -97.53335918703664
+            ],
+            "look": [
+              0,
+              58.18,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:94d7d5f68731ebe4a5bc9dafb2005dc86ead7ba19bac9ad66c08ea4f23469bad",
+    "supportBasis": "All 126 probes on the −4.2 m church foundation and −9 m atrium footing engage the grids. The blind arcade and masonry courses stand above the wall base on the descending ground.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -4.2,
+        -9
+      ],
+      "readingHash": "sha256:6099f1471cc3c2db40cbbd9db7dd5684bdeee6e839bbc1a9ef81bca4f4bd278c",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 75,
+          "below": 75,
+          "maxGap": -0.49247160765139597,
+          "maxEmbed": 4.931516422087043
+        },
+        {
+          "half": 1,
+          "probes": 51,
+          "below": 51,
+          "maxGap": -1.553351925933157,
+          "maxEmbed": 5.510572997444797
+        }
+      ],
+      "reportHash": "sha256:b3f0c02a7abaa1b82c9a2300df7044d537b95d6eddf4da1aefe732e9536ab065"
+    },
+    "base": 46.9,
+    "baseR": 46.9,
+    "structure": 46.9,
+    "contacts": [
+      {
+        "maxGap": 7.08452602162901,
+        "half": -1,
+        "probes": 454,
+        "below": 134,
+        "maxEmbed": 4.93151642208705,
+        "minY": 37.900001525878906
+      },
+      {
+        "maxGap": 6.659191571067815,
+        "half": 1,
+        "probes": 469,
+        "below": 188,
+        "maxEmbed": 5.510572997444804,
+        "minY": 37.900001525878906
+      }
+    ],
+    "planetGaps": [
+      -6.668189230533017,
+      2.8783166471391723,
+      6.758952554634334
+    ],
+    "regionalGaps": [
+      -5.510572997444797,
+      3.797279399812851,
+      7.386581258454498
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19021-12284",
+      "hash": "sha256:dbe1d66241d126bca5cc0bb7d32674165eac963a121ff8f389ab23552f4d6747"
+    },
+    {
+      "path": "hd-15-19022-12284",
+      "hash": "sha256:f0e4ae0bbde281265df99eb52c41d65ba5fccea3838fbd5bd9a23de467558ef1"
+    },
+    {
+      "path": "world-13-4755-3071",
+      "hash": "sha256:a2d4515147cfa346ca42c04f323acc71435746703b58a0b5a72bd0b24672d83a"
+    },
+    {
+      "path": "terrarium-14-9510-6142",
+      "hash": "sha256:6aedf1480d3b11da0b8fea35eb1fe62b9bff7dc2be19468887fca04682ed3c65"
+    },
+    {
+      "path": "terrarium-14-9511-6142",
+      "hash": "sha256:3314915f6309ce1311c003d4104de31f0cb3635bd9f0b52be3bd82166d99333e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Hagia Irene. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The east apse and twin roof volumes align with the mapped church. The open court lies uphill from the west retaining edge. The two foundation depths engage the slope without a platform."
 }

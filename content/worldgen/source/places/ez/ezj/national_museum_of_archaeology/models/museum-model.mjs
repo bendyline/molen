@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 /** The Palacio de Biblioteca y Museos Nacionales, with its Serrano and Recoletos façades. */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -1469,6 +1470,6 @@ export function buildMuseumLevel(out, level) {
 }
 export const buildSkyline = outward((out) => buildMuseumLevel(out, 'skyline'), { grade: -8 });
 export const buildDistrict = outward((out) => buildMuseumLevel(out, 'district'), { grade: -8, maxTriangles: 4000 });
-export const buildStreet = outward((out) => buildMuseumLevel(out, 'street'), { grade: -8, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => buildMuseumLevel(out, 'closeup'), { grade: -8 });
+export const buildStreet = layered(outward((out) => buildMuseumLevel(out, 'street'), { grade: -8, maxTriangles: 16000 }), { grade: -8, over: ['brick', 'stone'] });
+export const buildCloseup = layered(outward((out) => buildMuseumLevel(out, 'closeup'), { grade: -8 }), { grade: -8, over: ['brick', 'stone'] });
 export const buildMaster = outward((out) => buildMuseumLevel(out, 'master'), { grade: -8 });

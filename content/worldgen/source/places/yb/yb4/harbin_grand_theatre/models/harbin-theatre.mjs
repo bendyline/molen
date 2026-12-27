@@ -15,42 +15,66 @@ export const surfaces = {
 };
 const pale = ['c9cfcb', 'ced2ce', 'c8ceca', 'd2d5ce'].map(rgb);
 const silver = rgb('aab3b0');
-const glass = ['85979a', '92a4a4', '6c8089', '758b8c'].map(rgb);
+const glass = ['607985', '718a95', '566e7d', '64818a'].map(rgb);
 const stone = rgb('a7afaa');
 const white = rgb('d0d4cd');
+
+// Sections across the two mapped lobes. Order each row as station, axis, half width, crown.
 const main = [
-  [-86, -9, 3, 8],
-  [-73, -14, 25, 18],
-  [-55, -17, 44, 34],
-  [-27, -21, 53, 48],
-  [2, -19, 57, 56.48],
-  [25, -15, 51, 51],
-  [44, -10, 34, 36],
-  [57, -7, 17, 19],
-  [62, -1, 3, 7.5],
+  [-119, 9, 3, 7],
+  [-108, 6, 27, 15],
+  [-88, 3, 44, 32],
+  [-63, 0, 54, 48],
+  [-43, -2, 53, 56.48],
+  [-18, -9, 43, 49],
+  [5, -19, 29, 37],
+  [22, -24, 22, 24],
+  [42, -25, 6, 8],
 ];
 const small = [
-  [45, -33, 3, 6],
-  [52, -30, 16, 12],
-  [66, -25, 23, 20],
-  [77, -21, 26, 24],
-  [88, -17, 24, 22],
-  [103, -16, 17, 15],
-  [112, -14, 5, 7],
+  [35, -22, 3, 7],
+  [45, -14, 14, 12],
+  [54, 2, 23, 18],
+  [66, 16, 31, 24],
+  [77, 21, 30, 22],
+  [93, 23, 21, 15],
+  [100, 24, 6, 7],
 ];
 function smooth(rows, pos) {
   const index = Math.min(rows.length - 2, Math.floor(pos));
   const t = pos - index;
-  const eased = t * t * (3 - 2 * t);
+  const eased = t;
   const a = rows[index],
     b = rows[index + 1];
-  return [a[0] + (b[0] - a[0]) * t, ...a.slice(1).map((v, i) => v + (b[i + 1] - v) * eased)];
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    ...a.slice(1).map((v, i) => {
+      const j = i + 1,
+        next = b[j],
+        before = rows[Math.max(0, index - 1)][j],
+        after = rows[Math.min(rows.length - 1, index + 2)][j];
+      // Cubic Hermite, with flat tangents at the local extrema.
+      const slope = (u, v) => (u * v > 0 ? (2 * u * v) / (u + v) : 0);
+      const t = eased;
+      return (
+        v +
+        (next - v) * t * t * (3 - 2 * t) +
+        t * (1 - t) * ((1 - t) * slope(v - before, next - v) - t * slope(next - v, after - next))
+      );
+    }),
+  ];
 }
 function envelopePoint(rows, length, angle) {
   const [x, middle, ridgeWidth, high] = smooth(rows, length);
   const radial = Math.sin(angle);
   const broad = angle > 0.5 * Math.PI ? 0.9 : 1.0;
-  const z = middle + ridgeWidth * Math.cos(angle) * (1 - 0.08 * radial);
+
+  // Draw the glass into the entry and let the crest project over the lobby.
+  const lobby = Math.sin((Math.PI * length) / (rows.length - 1));
+  const recess = angle < 1.25 ? Math.sin((angle * Math.PI) / 1.25) * lobby * 0.24 : 0;
+  const z =
+    middle +
+    ridgeWidth * (Math.cos(angle) * (1 - 0.08 * radial) - recess + 0.22 * radial ** 2 * lobby);
   const y = 4.6 + (high - 4.6) * Math.pow(Math.max(0, radial), broad);
   return [x, y, z];
 }
@@ -58,7 +82,20 @@ function envelope(out, rows, detail, mainHall) {
   const divs = detail === 'master' ? 32 : detail === 'district' ? 18 : 8;
   const segment = detail === 'master' ? 6 : detail === 'district' ? 2 : 1;
   const strips = (rows.length - 1) * segment;
-  const sample = (i, j) => envelopePoint(rows, i / segment, (Math.PI * j) / divs);
+
+  // Keep both edges of the rear reveal on explicit rows so the line sweeps continuously.
+  const seam = Math.round(0.68 * divs);
+  const sample = (i, j) => {
+    const center = 0.586 + (0.208 * i) / strips,
+      half = 0.008;
+    const t =
+      j <= divs / 2
+        ? j / divs
+        : j <= seam
+          ? 0.5 + ((center - half - 0.5) * (j - divs / 2)) / (seam - divs / 2)
+          : center + half + ((1 - center - half) * (j - seam - 1)) / (divs - seam - 1);
+    return envelopePoint(rows, i / segment, Math.PI * t);
+  };
   for (let i = 0; i < strips; i++) {
     for (let j = 0; j < divs; j++) {
       const a = sample(i, j),
@@ -67,10 +104,11 @@ function envelope(out, rows, detail, mainHall) {
         d = sample(i, j + 1);
       const x = (a[0] + c[0]) * 0.5;
       const transparent = mainHall
-        ? j / divs > 0.055 && j / divs < 0.31 && x > -48 && x < 23
-        : j / divs > 0.05 && j / divs < 0.34 && x > 63 && x < 95;
-      const slot = transparent ? 'glass' : 'shell';
-      const palette = transparent ? glass : pale;
+        ? j / divs > 0.055 && j / divs < 0.31 && x > -85 && x < -10
+        : j / divs > 0.05 && j / divs < 0.34 && x > 52 && x < 93;
+      const reveal = j === seam;
+      const slot = transparent ? 'glass' : reveal ? 'trim' : 'shell';
+      const palette = transparent ? glass : reveal ? [rgb('697575')] : pale;
       tri(out, slot, a, b, d, palette[(i + 2 * j) % palette.length]);
       tri(out, slot, b, c, d, palette[(i + 2 * j + 1) % palette.length]);
       if (transparent && detail === 'master') {
@@ -137,11 +175,11 @@ function build(out, detail) {
   lathe(
     out,
     'plinth',
-    [8, 5],
+    [-11, 1],
     [
-      [0, 116, 78],
-      [0.24, 116, 78],
-      [0.57, 111, 75],
+      [-1.5, 116, 77],
+      [0.24, 116, 77],
+      [0.57, 115.6, 76.6],
     ],
     s,
     stone,

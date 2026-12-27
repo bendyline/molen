@@ -273,7 +273,7 @@ export function buildDenfertEntrance(pavilion, detail) {
   // The museum's 2018 surface entrance is the low black-framed glass wing.
   const x = xf + 2.58,
     z = zf - 0.35;
-  box(pavilion, 'ashlar', [xf - 0.09, 0, z - 5.64], [xf + 0.31, 4.19, z + 0.04], ashlar);
+  box(pavilion, 'ashlar', [xf - 0.09, 0, z - 5.64], [xf + 0.31, 4.09, z + 0.04], ashlar);
   box(pavilion, 'ashlar', [xf + 5.3, 0, z - 5.64], [xf + 5.64, 4.12, z + 0.18], ashlar);
   box(pavilion, 'ashlar', [xf - 0.09, 0, z - 5.66], [xf + 5.64, 4.14, z - 5.25], ashlar);
   box(pavilion, 'iron', [xf - 0.12, 4.0, z - 5.78], [xf + 5.8, 4.19, z + 0.16], roof);

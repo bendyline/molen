@@ -22,26 +22,38 @@
     "opened": 2025,
     "grossProjectAreaSquareMeters": 251196
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Fit the rounded roof to the mapped 249 by 296 m outline, centered 18.5 m south of the label. Maintain the north-south 105 m pitch and the 63.9 m high rim. The roof cross section and raking seats are approximate.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/1285970599",
+    "https://www.openstreetmap.org/way/1285970600",
+    "https://www.openstreetmap.org/relation/17629911",
+    "https://commons.wikimedia.org/wiki/File:Xi%27an_International_Football_Center_(Under_Construction),_Apr_25_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Xian_International_Football_Center_3_September_2025.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/BU/2026/10/S2A_49SBU_20261006_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/BT/2026/10/S2A_49SBT_20261006_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/BT/2026/7/S2B_49SBT_20260721_0_L2A/TCI.tif",
     "https://www.istructe.org/structural-awards/projects/2026/xi-an-international-football-center/",
-    "https://www.archdaily.com/1036201/xian-international-football-centre-zaha-hadid-architects-plus-idea-plus-aisa",
-    "https://www.ccmsa.net.cn/upload/jianzhu/file/20241011/1728609034806068.pdf#page=1",
-    "https://assets.the-afc.com/migration/h/o/hotel-procurement-for-the-afc-asian-cup-china-2023#page=13",
-    "https://en.wikipedia.org/wiki/Xi%27an_International_Football_Center",
-    "https://whc.unesco.org/en/list/1442/maps/"
+    "https://www.ccmsa.net.cn/upload/jianzhu/file/20241011/1728609034806068.pdf#page=1"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       108.76882,
       34.28338
     ],
-    "heading": 0,
+    "heading": 0.003,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Xi%27an_International_Football_Center",
+    "source": "https://www.openstreetmap.org/way/1285970599",
     "sourceDocument": "site-reference.json",
-    "note": "AFC’s site listing and the named venue page agree within approximately 11 m on the Fengdong stadium site. The architects describe open south terraces and the urban grid. The nearby named metro station is separate. The draft excludes the distinct Olympic stadium east of the city."
+    "note": "Fit the rounded roof to the mapped 249 by 296 m outline, centered 18.5 m south of the label. Maintain the north-south 105 m pitch and the 63.9 m high rim. The roof cross section and raking seats are approximate. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 383.15,
+    "datum": "sea-level",
+    "bounds": [
+      108.76741194,
+      34.28184041,
+      108.77022806,
+      34.28491959
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,8 +109,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Fit the rounded roof to the mapped 249 by 296 m outline, centered 18.5 m south of the label. Maintain the north-south 105 m pitch and the 63.9 m high rim. The roof cross section and raking seats are approximate.",
+    "The daylight roof and outer edge read almost white against the recessed dark concourse. Keep cool light grey framing and subdued red seats. Omit colored floodlighting.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -148,20 +161,20 @@
     "optimize": false
   },
   "size": [
-    315,
-    63.900001525878906,
-    289.8935852050781
+    249,
+    65.4000015258789,
+    295.8913879394531
   ],
   "actualBounds": {
     "min": [
-      -157.5,
-      0,
-      -144.94679260253906
+      -124.87999725341797,
+      -1.5,
+      -129.44569396972656
     ],
     "max": [
-      157.5,
+      124.12000274658203,
       63.900001525878906,
-      144.94679260253906
+      166.44569396972656
     ]
   },
   "sharedSurfaces": [
@@ -195,7 +208,17 @@
     "triangles": 10004,
     "vertices": 20008,
     "materials": 6,
-    "bytes": 844068,
-    "sha256": "sha256:78642599dd416ad1cf3cd8dfc9111ba62b66e816576e3c983a0d1e0a399b6394"
+    "bytes": 844096,
+    "sha256": "sha256:73af8f5eb88a3fc53fb50fb64170ca383313c81b1d7c4d50df404ae14bbceec5"
+  },
+  "mediumFiContext": {
+    "scale": 3.4,
+    "focus": {
+      "center": [
+        0,
+        28,
+        18.5
+      ]
+    }
   }
 }

@@ -6,35 +6,35 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 118.06666666666666,
-    "latitude": 24.496944444444445
+    "longitude": 118.06856,
+    "latitude": 24.497078
   },
   "visualBrief": "Two pale tapered portal towers, a straight box-girder roadway, paired main cables and regular steel hangers across a 648 m central span.",
   "size": [
-    52.2400016784668,
-    138.11999988555908,
-    1138.0999755859375
+    1138.0999755859375,
+    144,
+    52.2400016784668
   ],
   "actualBounds": {
     "min": [
-      -26.1200008392334,
-      -3.119999885559082,
-      -569.0499877929688
+      -569.0499877929688,
+      -9,
+      -26.1200008392334
     ],
     "max": [
-      26.1200008392334,
+      569.0499877929688,
       135,
-      569.0499877929688
+      26.1200008392334
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z east along the main shipping-channel crossing toward Dongdu",
-    "origin": "Center of the three-span suspension corridor at provisional nominal ocean level"
+    "front": "+X along the paired roads toward Dongdu",
+    "origin": "Middle of the suspension span at viewer sea level"
   },
   "sourceFacts": [
-    "Tongji engineering records identify the east-channel three-span bridge as 230 + 648 + 230 m and six-lane deck width 32 m. A later anchorage figure records cable saddle design elevations around 132 to 134 m.",
-    "Fujian maritime guide locates the east-west bridge axis. Published 2026 transportation coverage documents the maintained crossing."
+    "Tongji engineering publications give east-channel spans of 230, 648 and 230 m, a 32 m roadway and saddle elevations around 132 to 134 m.",
+    "The paired three-lane roads share the trunk bridge in the archived map. Their west and east continuations diverge outside the suspension crossing."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,75 +50,108 @@
     }
   ],
   "referencePages": [
-    "https://img-oss.54seaman.com/Editor/Picture/20230225/324202ef986a51ba16711097fce98889.pdf#page=14",
-    "https://ptmc.tongji.edu.cn/yyljs/article/pdf/200403001",
     "https://ptmc.tongji.edu.cn/yyljs/article/pdf/199901003",
     "https://ptmc.tongji.edu.cn/yyljsen/article/pdf/HVM200204004#page=2",
-    "https://www.bridgemeister.com/bridge.php?bid=963",
-    "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202604/t20260420_7129362.htm",
-    "https://whc.unesco.org/en/list/1541/maps/",
-    "https://whc.unesco.org/en/list/1113/maps/"
+    "https://www.openstreetmap.org/way/68757189",
+    "https://www.openstreetmap.org/way/129252344",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/NN/2026/12/S2B_50RNN_20261203_0_L2A/TCI.tif",
+    "https://commons.wikimedia.org/wiki/File:Haicang_Bridge_in_Xiamen-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haicang_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haicang_Bridge_from_shipyard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haicang_Bridge_20260101.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      118.06666666666666,
-      24.496944444444445
+      118.06856,
+      24.497078
     ],
-    "heading": 1.570796,
+    "heading": -0.023,
     "groundModelY": 0,
-    "source": "https://img-oss.54seaman.com/Editor/Picture/20230225/324202ef986a51ba16711097fce98889.pdf#page=14",
+    "source": "https://www.openstreetmap.org/way/68757189",
     "orientationPolicy": "approximate-visualization",
-    "note": "Centers the modeled east-channel 230 + 648 + 230 m suspension crossing on the Fujian Maritime Safety Administration corridor midpoint. Individual tower seats and host road/water linkage still require native verification."
+    "note": "Use the east channel midpoint between the two tower positions in the open 3 December 2026 Sentinel-2 image. Fit the centerline to the two mapped trunk roads, OSM ways 68757189 and 129252344. Both directions share a single archived road identifier."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Approximate deck heights and twin concrete portals follow photographs. Model Y=0 is a provisional viewer ocean level. This is an exterior scale model without navigational or engineering operational claims.",
-    "Only the east-channel suspension superstructure and immediate base forms are modeled. Excludes separate western continuous bridge, extended roads, port and shipping traffic."
+    "The grade is approximate. Set the 135 m towers just above the mean saddle height and estimate the roadway crest at 60 m, a little below mid-height in the open shipyard view. Ease to 53 m at each road joint. Interior construction, precise anchorage dimensions and ship clearance are outside scope.",
+    "Model only the east-channel crossing. The curved approaches continue on mapped viaducts."
   ],
   "qaCameras": [
     {
       "name": "paired-portals-and-suspended-span",
       "position": [
-        688,
-        309,
-        814
+        631,
+        359,
+        1025
       ],
       "lookAt": [
         0,
-        49,
+        60,
         0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
       "name": "pylon-and-cable-assembly",
       "position": [
-        88,
-        65,
-        -202
+        -243,
+        83,
+        144
       ],
       "lookAt": [
-        0,
+        -324,
         76,
-        -324
+        0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
       "name": "deck-and-side-spans",
       "position": [
-        -580,
-        269,
-        -617
+        490,
+        66,
+        -8
+      ],
+      "lookAt": [
+        307,
+        62,
+        -3
+      ],
+      "fov": 48
+    }
+  ],
+  "qaLodCameras": [
+    {
+      "name": "whole-skyline",
+      "position": [
+        146,
+        370,
+        1390
       ],
       "lookAt": [
         0,
-        54,
+        63,
         0
       ],
-      "fov": 47
+      "fov": 47,
+      "reviewLod": "skyline"
+    },
+    {
+      "name": "whole-district",
+      "position": [
+        146,
+        370,
+        1390
+      ],
+      "lookAt": [
+        0,
+        63,
+        0
+      ],
+      "fov": 47,
+      "reviewLod": "district"
     }
   ],
   "runtimeLodOverlay": {
@@ -219,10 +252,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9280,
-    "vertices": 20928,
+    "triangles": 8464,
+    "vertices": 19296,
     "materials": 4,
-    "bytes": 867468,
-    "sha256": "sha256:1932f446fbebe3e453eebab22dc441f1ac4c82a7ca7a39dc85f8ab2cee2c8318"
+    "bytes": 798908,
+    "sha256": "sha256:cad94ec1429c5fe79736d1234c635b8747c3815ba6194d777f9fed4484274eb1"
   }
 }

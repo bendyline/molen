@@ -1,0 +1,392 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.quanzhou_grand_theatre",
+  "inputHash": "sha256:26a5b60fc0daf1375d0172c9a709b79070000290a0b449de21bc8b4a17c3dd4f",
+  "sourceHash": "sha256:92a293afb0f7093d60f61026829f809cb9b8444ced81fc47c94f9f6d881c6e7c",
+  "runtimeHash": "sha256:32132492c1ba800add60e2a06980e5a26740e66ee54860328497347af7fee9f0",
+  "placementHash": "sha256:ad98529f6f1f72a425460d7e66c07a61e3ac5dad205e0a71e86683067dd082a9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "quanzhou.grand.theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "quanzhou.grand.theatre",
+    "title": "Quanzhou Grand Theatre",
+    "asset": "molen.worldgen.structure.quanzhou_grand_theatre",
+    "anchor": [
+      118.67495,
+      24.86874
+    ],
+    "heading": 3.602,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/705652320",
+    "note": "Align the main hall with the northeast and southwest long walls of the named theatre. The rounded end faces the northern approach.",
+    "elevation": 2,
+    "mapIdentity": {
+      "names": [
+        "Quanzhou Grand Theatre"
+      ],
+      "osmFeature": "way/705652320"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -48,
+          -82
+        ],
+        [
+          48,
+          -82
+        ],
+        [
+          48,
+          82
+        ],
+        [
+          -48,
+          82
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/705652320 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      118.674143686,
+      24.867870534,
+      118.675756314,
+      24.869609466
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/705652320",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Align the main hall with the northeast and southwest long walls of the named theatre. The rounded end faces the northern approach."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f791dd24a825d083a2c8084dfbcd0a94eaed4b76cf1c60341952954a7bf78f11",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3b055bf4ba17ff293bf7c66af4d944bfdef7d95203c52647e0bd3d1a7136619e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:33fde56ba873f97a33b15c195e3337126a1fab017887ac6245fde91edfce2fec",
+          "camera": {
+            "eye": [
+              -163.8772952508291,
+              53.560043339729305,
+              -86.91622263101618
+            ],
+            "look": [
+              1.974904204884079,
+              17.183644032478334,
+              -6.348540619177726
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:6e5a0d10cf32b6818932d2da631afe1fee00a48685876cbef6093db99d43308e",
+          "camera": {
+            "eye": [
+              0,
+              1052,
+              0
+            ],
+            "look": [
+              0,
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5b28f2450855b56fdcc7ff91e5344ddbb881b39d795eca1446cac05d1ed8285a",
+          "camera": {
+            "eye": [
+              -163.8772952508291,
+              53.77039897918701,
+              -86.91622263101618
+            ],
+            "look": [
+              1.974904204884079,
+              17.393999671936037,
+              -6.348540619177726
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:20e7fdfcb133862128e9aa0673a789139decfdf97eb3639603834a01e3ec1e8e",
+          "camera": {
+            "eye": [
+              173.13968051342738,
+              52.98159896850586,
+              95.08457861426007
+            ],
+            "look": [
+              1.974904204884079,
+              12.739999771118164,
+              -6.348540619177726
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:b40077e54c8f6890ef0bf195687f565ad143f5f8f465ae8d91c757db41025692",
+          "camera": {
+            "eye": [
+              -69.94020586730973,
+              7,
+              -111.76228166621482
+            ],
+            "look": [
+              -14.573468823633046,
+              15,
+              -29.384587906700272
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:bf0ab86390e00bb5dff4447af900eabe78091a95decaa0481877ea638c0cdf52",
+          "camera": {
+            "eye": [
+              97.29305879471153,
+              10,
+              34.124781469905514
+            ],
+            "look": [
+              36.73120319433965,
+              12,
+              9.242224401957161
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:5d191dc05e8e6166950225f1eb7763d1b9075c114313976f79fa6fd8ae1d57a3",
+          "camera": {
+            "eye": [
+              14.93275407857022,
+              178.29999999999998,
+              84.1249835401407
+            ],
+            "look": [
+              0,
+              10,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:1742acf9fe514cbb9c636dc5a21823a9ab48658a31837d805771b9905c5d35d1",
+          "camera": {
+            "eye": [
+              -79.98453883382047,
+              11,
+              -26.233473798585404
+            ],
+            "look": [
+              -34.90951959138552,
+              15,
+              -5.569150913619628
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185077741152,
+      35185077741152
+    ],
+    "bottomRanges": [
+      [
+        -2.093804483419376,
+        -2.0270186796967664,
+        -1.999974250793457
+      ],
+      [
+        -2.111197088271979,
+        -2.0250735323423896,
+        -1.9999476797630678
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        33.599999999999994,
+        0,
+        0,
+        0
+      ],
+      [
+        -33.599999999999994,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        57.4,
+        0,
+        0
+      ],
+      [
+        0,
+        -57.4,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -0.07
+      ],
+      [
+        33.599999999999994,
+        0,
+        1.355,
+        1.828
+      ],
+      [
+        -33.599999999999994,
+        0,
+        0.27,
+        -0.186
+      ],
+      [
+        0,
+        57.4,
+        -0.161,
+        0.624
+      ],
+      [
+        0,
+        -57.4,
+        -0.726,
+        -0.331
+      ]
+    ],
+    "headingRadians": 3.602,
+    "base": 2,
+    "baseR": 2,
+    "structure": 2,
+    "baseVertices": 228,
+    "planetGaps": [
+      -2.093804483419376,
+      -2.0005487231910593,
+      -1.999974250793457
+    ],
+    "regionalGaps": [
+      -2.111197088271979,
+      -1.999974250793457,
+      -1.9999476797630678
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Quanzhou Grand Theatre entrance grade",
+        "hash": "sha256:818fc02ed74bd0431fc25b88c5bbb7e78bf295a937c153205b0940e75313d307"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6796-3511",
+      "hash": "sha256:932d744857ec457537075c06aa35fee4a6114c992fada2d18fc041a921f3bece"
+    },
+    {
+      "path": "hd-15-27185-14045",
+      "hash": "sha256:8bbe1c6a4f0ebba07027ccfae0e66aada92087d76cb9f2f2be00706ddca5761e"
+    },
+    {
+      "path": "hd-15-27186-14045",
+      "hash": "sha256:958b04db223574631b82adf3b83315960a9eff8ffb8d4a8944222ca8d090223e"
+    },
+    {
+      "path": "14-13592-7022.png",
+      "hash": "sha256:7e9ffb49e487f05639d666efe3d43281bed06498a29b07378866cc569e3d3bc7"
+    },
+    {
+      "path": "14-13593-7022.png",
+      "hash": "sha256:aa508722d51987f59018421d5d9c271a7058880852deb0194ed9565062f6fb36"
+    },
+    {
+      "path": "prior-quanzhou_grand_theatre-terrain.json",
+      "hash": "sha256:5828cefa13b807ca021a04ee8defce2fcbb9eb48eefec24d5ea91b5bdc4832fc"
+    },
+    {
+      "path": "vis-quanzhou_grand_theatre-terrain.json",
+      "hash": "sha256:117984d18b8e8c1fca8f470eb43f6c68e8fb60a24ee70bbbc007f24a4c92ac5b"
+    },
+    {
+      "path": "vis-quanzhou_grand_theatre.json",
+      "hash": "sha256:5c93e04c4aa1f7a20e5464ed61f52d262d6b107060680ca20aad12a9d3233b11"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The north entrance projects to the steps beyond the taper on way 705652320. The same archived feature appears in two tile fragments. Five controls agree on both surfaces. The blend steepens a short outer bank while reducing the two adjoining footpath slopes. No other anchor or water changed."
+}

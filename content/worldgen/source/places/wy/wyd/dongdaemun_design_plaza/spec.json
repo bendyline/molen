@@ -9,7 +9,7 @@
     "longitude": 127.00947,
     "latitude": 37.56744
   },
-  "visualBrief": "One silver shell covers three exhibition buildings and the low Oullim Square crossing. Planted roof panels trace the scalloped southern return and the long tapered Art Hall.",
+  "visualBrief": "Cool pale aluminium curves over a grey, shadowed footway. Small panel joints at the return are warmer than the crown. The green roof lawns should remain darker than the silver rim.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -21,15 +21,19 @@
     "facadePanels": 45133,
     "opened": 2014
   },
-  "geometrySource": "Original meter-scale model constructed from the retained roof outline, public architectural sections and exterior references.",
+  "geometrySource": "Preserve the mapped boundary. Fit a smooth hill and saddle to each roof with a broad silver edge and a simplified planted inset. Let the pedestrian ramp descend by about two meters below the base and follow the approach levels at either end. Use a shallow curb under the ramp.",
   "referencePages": [
-    "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
-    "https://www.samoo.com/home/works/view.do?cntntsSn=38",
+    "https://www.openstreetmap.org/relation/10647068",
+    "https://www.openstreetmap.org/way/768497980",
+    "https://www.openstreetmap.org/way/1385817987",
     "https://news.samsungcnt.com/en/features/engineering-construction/2024-10-ddp-the-worlds-largest-3d-amorphous-structure-and-a-cultural-landmark/",
-    "https://culture.seoul.go.kr/culture/cmmn/file/fileDown.do?atchFileId=9d570b840a9c422197e73375d99b9199&bbsId=&fileSn=2&menuNo=200050#page=6",
-    "https://applied.group/projects/dongdaemun-design-plaza",
-    "https://mapcarta.com/Dongdaemun_Design_Plaza_R10647068",
-    "https://whc.unesco.org/en/statesparties/kr/"
+    "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
+    "https://commons.wikimedia.org/wiki/File:DongDaemun_Design_Plaza_(%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90_(DDP)),_Seoul,_South_Korea_(Unsplash_aNSniQXO424).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_(58619444).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_grass.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240601_144028_Dongdaemun_Design_Plaza,_Seoul_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_%26_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_-_DDP2376.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -168,7 +172,8 @@
   "fidelityStatus": "review-in-geometry-review.md",
   "limitations": [
     "Visible roof and approach geometry follows the mapped plan with medium-fi paneling, retaining walls and levels. The terrain and plaza grades approximate the documented public routes.",
-    "The exterior scope covers the above-grade halls, roof gardens and the Oullim Square crossing. Underground rooms, subway connections and separate heritage buildings are outside the model."
+    "The exterior scope covers the above-grade halls, roof gardens and the Oullim Square crossing. Underground rooms, subway connections and separate heritage buildings are outside the model.",
+    "The outer walls extend to 9.2 m below datum. This gives the southeast wall one meter of cover where the regional terrain drops furthest."
   ],
   "qaCameras": [
     {
@@ -188,14 +193,14 @@
     {
       "name": "under-the-fold",
       "position": [
-        11,
-        4.5,
-        101
+        20,
+        6,
+        61
       ],
       "lookAt": [
-        4,
-        8,
-        -6
+        27,
+        7,
+        8
       ],
       "fov": 63
     },
@@ -212,6 +217,34 @@
         -5
       ],
       "fov": 49
+    },
+    {
+      "name": "through-the-passage",
+      "position": [
+        45,
+        1,
+        -24
+      ],
+      "lookAt": [
+        54,
+        1,
+        -60
+      ],
+      "fov": 66
+    },
+    {
+      "name": "east-landing",
+      "position": [
+        30,
+        7,
+        43
+      ],
+      "lookAt": [
+        36,
+        3,
+        12
+      ],
+      "fov": 56
     }
   ],
   "importOptions": {
@@ -219,13 +252,13 @@
   },
   "size": [
     275.718994140625,
-    35.220093727111816,
+    38.220093727111816,
     185.5479965209961
   ],
   "actualBounds": {
     "min": [
       -96.2969970703125,
-      -6.199999809265137,
+      -9.199999809265137,
       -110.64399719238281
     ],
     "max": [
@@ -247,10 +280,13 @@
     }
   ],
   "mesh": {
-    "triangles": 15265,
-    "vertices": 41347,
+    "triangles": 15325,
+    "vertices": 41473,
     "materials": 5,
-    "bytes": 1674740,
-    "sha256": "sha256:94a14861d84acc6935af315e555528d576026f2811622087eb102f6279354b89"
+    "bytes": 1679996,
+    "sha256": "sha256:7b4b2613a55b8b1ac99ae138b339cd88e3522c47c6788db17426c1e033c2a714"
+  },
+  "mediumFiContext": {
+    "scale": 1.8
   }
 }

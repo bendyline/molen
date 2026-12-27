@@ -74,16 +74,40 @@ function lattice(out, detail) {
     }
   }
 }
-function build(out, detail) {
+
+// Fit every tier to the same mapped envelope. Transform normals by inverse transpose.
+function build(target, detail) {
+  const scale = [1, 1, 1],
+    offset = [-1, 0, 7];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
   const s = detail === 'master' ? 32 : detail === 'district' ? 16 : 8;
   ring(
     out,
     'podium',
     [
-      [0, 31],
-      [0.8, 31],
-      [1.05, 30.2],
-      [3.05, 29.9],
+      [-1.5, 34],
+      [0.8, 34],
+      [1.05, 32],
+      [3.05, 30.5],
     ],
     s,
     gray,

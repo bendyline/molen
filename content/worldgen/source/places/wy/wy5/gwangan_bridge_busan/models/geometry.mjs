@@ -19,12 +19,12 @@ export const surfaces = {
   support: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.87 },
 };
 
-const steel = rgb('b5b9b2'),
-  pylon = rgb('d1d3c9'),
+const steel = rgb('a9b6bf'),
+  pylon = rgb('e6e3d7'),
   concrete = rgb('aaa99d');
 const deck = rgb('565e60'),
-  dark = rgb('7e8583'),
-  cable = rgb('a5aeac');
+  dark = rgb('6b7882'),
+  cable = rgb('cdd3d3');
 const ends = 810,
   towers = 250,
   anchors = 450;
@@ -185,6 +185,12 @@ function decks(out, detail) {
 function build(out, detail) {
   decks(out, detail);
   pylons(out, detail);
+  if (detail >= 2) {
+    // Short transverse beams connect the two side trusses below the lower roadway.
+    const pitch = detail === 2 ? 60 : 24;
+    for (let x = -800; x < 810; x += pitch)
+      box(out, 'frame', [x - 0.42, 40.32, -11.16], [x + 0.42, 41.25, 11.16], steel);
+  }
   hangers(out, detail);
 }
 export const buildSkyline = (out) => build(out, 0);

@@ -9,7 +9,7 @@ Rebuild with `node content/worldgen/source/places/u0/u0p/verona_scaliger_bridge/
 - [Way 116634447](https://www.openstreetmap.org/way/116634447), © OpenStreetMap contributors, Open Database License (ODbL) 1.0: outline, piers and direction.
 - [Terrain model of the Veneto region](https://idt2.regione.veneto.it/idt/download/layerDownload/downloadDtmLidar5?dataDtmLidarId=3119), Regione del Veneto, L.R. n. 28/76, Formazione della Carta Tecnica Regionale, Italian Open Data License 2.0: river at 54.2 to 54.4 m, path at the north landing at 62.2 to 62.4 m, castle court at 59.3 to 59.6 m.
 
-The deck stands at 64.5 m in the middle and falls to 62.4 m at the north landing. The terrain of the map lies near 57 m there, so the landings wait for corrected ground. Older measurements stand in [terrain-placement-review.json](terrain-placement-review.json).
+The deck stands at 64.5 m in the middle and falls to 62.4 m at the north landing. Two short site grades connect the deck to the path and the castle passage. The Adige retains its local map stage. Earlier measurements appear in [terrain-placement-review.json](terrain-placement-review.json).
 
 ## Published facts
 
@@ -17,7 +17,7 @@ Spans of 48.70, 29.15 and 24.11 m, piers of 12.10 by 19.40 m and 6.30 by 17.30 m
 
 ## Estimates
 
-- The bridge is shown as rebuilt from 1949 to 1951. The castle, its keep, the river walls and the passage into the court stay with the map.
+- The bridge is shown as rebuilt from 1949 to 1951. The small gate follows [way 138834903](https://www.openstreetmap.org/way/138834903), © OpenStreetMap contributors, ODbL 1.0. The castle keep and adjacent walls stay with the map.
 - Heights of the walls, merlons and rings are read from photographs against the mapped pier widths; no survey was used.
 - Platforms and stairs behind the merlons are simplified: every bay has one level floor.
-- Deck and river heights come from the Veneto terrain model. The terrain of the map is several metres too low at both landings.
+- The entrance opening is about one third of the gate width with a semicircular head. The passage descends from the deck to the measured court height along the mapped centreline. Its exact floor profile is unknown.

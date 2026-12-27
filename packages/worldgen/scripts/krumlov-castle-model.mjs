@@ -1,3 +1,4 @@
+import { layered } from './layered-faces.mjs';
 /** Český Krumlov: courtyard plans, decorated tower, theater and stacked Cloak Bridge. */
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
@@ -838,19 +839,31 @@ function build(out, d) {
   tower(out, d);
   bridge(out, d);
 }
-export const buildKrumlovSkyline = outward((out) => build(out, 0), {
-  grade: -12,
-  maxTriangles: 1000,
-});
-export const buildKrumlovDistrict = outward((out) => build(out, 1), {
-  grade: -12,
-  maxTriangles: 4000,
-});
-export const buildKrumlovStreet = outward((out) => build(out, 2), {
-  grade: -12,
-  maxTriangles: 16000,
-});
-export const buildKrumlovCloseup = outward((out) => build(out, 3), { grade: -12 });
+export const buildKrumlovSkyline = layered(
+  outward((out) => build(out, 0), {
+    grade: -12,
+    maxTriangles: 1000,
+  }),
+  { grade: -12, over: ['stone', 'plaster', 'accent', 'tile'] },
+);
+export const buildKrumlovDistrict = layered(
+  outward((out) => build(out, 1), {
+    grade: -12,
+    maxTriangles: 4000,
+  }),
+  { grade: -12, over: ['stone', 'plaster', 'accent', 'tile'] },
+);
+export const buildKrumlovStreet = layered(
+  outward((out) => build(out, 2), {
+    grade: -12,
+    maxTriangles: 16000,
+  }),
+  { grade: -12, over: ['stone', 'plaster', 'accent', 'tile'] },
+);
+export const buildKrumlovCloseup = layered(
+  outward((out) => build(out, 3), { grade: -12 }),
+  { grade: -12, over: ['stone', 'plaster', 'accent', 'tile'] },
+);
 export const krumlovStudy = {
   id: 'cesky_krumlov_castle',
   key: 'cesky_krumlov_castle',

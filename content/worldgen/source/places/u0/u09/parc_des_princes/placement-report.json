@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.parc_des_princes",
-  "inputHash": "sha256:a66057bd9beb073c48169fd4883cd7ca7c00e9e5281208983cab809d9a08c6d7",
+  "inputHash": "sha256:7b73fa96265702761688825a46d320c4a2e9959be20fc6d884d1f8fd1e8d1d79",
+  "sourceHash": "sha256:165ea18fe877024b7d313f721f076223fa1f99a5741b1e26e9eb61b5d58301ad",
+  "runtimeHash": "sha256:138cae1810e2ac3e5bb80c114d97e1eb99e519627edc3857be649911bdad0aaa",
   "placementHash": "sha256:1e67fa2dca3e8721d016f1f9c2cf478718c3002b078cd80a65a677a87750436d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "parc.des.princes",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "parc.des.princes",
     "title": "Parc des Princes",
@@ -510,5 +518,177 @@
     "source": "https://www.openstreetmap.org/relation/152838",
     "note": "The origin is the middle of the pitch; +X runs along it to the northeast, -Z to the club building. The elevation data bulges to 45 m over the southeast stand; the site is graded to the street. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b1b0cc162cbb68e57f6691c5260429d83e5e37d392fb486fd16b928c700147f0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:47a202e3abf618f987ef8bea8edec201bdffc9357c4759634d56b8b9f9b11a3a",
+          "camera": {
+            "eye": [
+              536.0173158722101,
+              276.203,
+              112.151872249871
+            ],
+            "look": [
+              0,
+              58.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:846389ab56007060dc5280ae9ed54f3b070597cbdf677692cdbe01e7b296cf15",
+          "camera": {
+            "eye": [
+              0,
+              838.9,
+              0
+            ],
+            "look": [
+              0,
+              58.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:dcc9077bf065d1c24206ab6c3779a8b547544ad180516ec5ebf772fd9cdbe744",
+          "camera": {
+            "eye": [
+              536.0173158722101,
+              276.203,
+              112.151872249871
+            ],
+            "look": [
+              0,
+              58.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:77512ae3acd49136aeed17fd78c8bcdb7595bc27076e2d31308ab5d15ebb1b33",
+          "camera": {
+            "eye": [
+              -536.0173158722101,
+              276.203,
+              -112.151872249871
+            ],
+            "look": [
+              0,
+              58.7,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:e562db639402c90bfcd9896de63ee736fac0f8b190982f47138e6a4487bb02de",
+    "base": 38.9,
+    "baseR": 38.9,
+    "structure": 38.9,
+    "contacts": [
+      {
+        "maxGap": -0.6777955055236831,
+        "half": -1,
+        "probes": 629,
+        "below": 629,
+        "maxEmbed": 3.5000177383422866,
+        "minY": 35.4
+      },
+      {
+        "maxGap": -0.6777955055236831,
+        "half": 1,
+        "probes": 628,
+        "below": 628,
+        "maxEmbed": 3.5000177383422866,
+        "minY": 35.4
+      }
+    ],
+    "planetGaps": [
+      -3.5000177383422866,
+      -1.488906598091127,
+      -0.6777955055236831
+    ],
+    "regionalGaps": [
+      -3.5000177383422866,
+      -1.488906598091127,
+      -0.6777955055236831
+    ],
+    "grades": [
+      {
+        "name": "Parc des Princes",
+        "hash": "sha256:8af33c580765551fdf738c4803182b7b681038a8c8af2d06335df41826df1ad7"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16588-11274",
+      "hash": "sha256:abd946a20bbc3a01a7a8d8dbd9887ebb624ef868ca3e4c9cb290cc1124dc57c2"
+    },
+    {
+      "path": "hd-15-16588-11275",
+      "hash": "sha256:2ac9bd4c2239a207e2916bc9dccd6eb6203cf85ca6d2aa1c9e6bb64b4a8dcbfb"
+    },
+    {
+      "path": "hd-15-16589-11274",
+      "hash": "sha256:86d7c1a5a4e41e86e5f91eb6d8a63fa303ad2f64212323f5166b94472e3a7023"
+    },
+    {
+      "path": "hd-15-16589-11275",
+      "hash": "sha256:b26e703d393b8fc6614898299d8d1b045b5a865f8babcd649628142205aed2cb"
+    },
+    {
+      "path": "world-13-4147-2818",
+      "hash": "sha256:bc0ab3432913b3871c5b87a2c6e4c868da4eb7c63267948087625d48c7b06ea2"
+    },
+    {
+      "path": "terrarium-14-8294-5637",
+      "hash": "sha256:c095b374cd710de3e588f6adc1d2a43927d272b79e0dd46145657d84890ba7a4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Parc des Princes. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The pitch axis runs northeast beside the mapped road corridor. The site grade removes the terrain hump over the southeast stand. All 1,257 low probes meet the two grids. The oval club building remains distinct from the adjacent venue."
 }

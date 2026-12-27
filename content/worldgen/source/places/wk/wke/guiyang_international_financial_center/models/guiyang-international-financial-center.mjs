@@ -14,28 +14,22 @@ export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.93 },
 };
 const frames = ['9da8a4', 'a5aeaa', 'a2a9a5', 'a3aeaa'].map(rgb);
-const glass = ['657982', '687d85', '627580', '6b8186', '657984', '6c7f86'].map(rgb);
-const shadow = ['778886', '6d7f81', '718482'].map(rgb);
+const glass = ['446783', '486b87', '4c6680', '4c748e', '506c80', '4e6a86'].map(rgb);
+const shadow = ['395671', '35506c', '324a63'].map(rgb);
 const base = rgb('a3a49a'),
   stone = rgb('b5b1a4'),
   roof = rgb('9a9f98');
-const cuts = [
-  [13.6, 29.2, 0.0],
-  [32.9, 29.7, 0.0],
-  [104, 29.6, 0.1],
-  [157, 29.6, 0.3],
-  [212, 29.38, 0.61],
-  [254.5, 29.2, 0.64],
-  [265.4, 28.82, 0.91],
-  [303, 26.7, 1.1],
-  [339, 24.8, 1.5],
-  [371, 22.75, 1.78],
-  [390, 21.21, 2.17],
-];
+// The larger mapped footprint is 50.5 by 46.2 m. Hold the shaft nearly
+// straight through the upper storeys, with a shallow folded corner.
+const cuts = [13.6, 46, 86, 126, 166, 206, 246, 286, 326, 366, 390].map((y) => [
+  y,
+  y < 286 ? 34 : 34 - (y - 286) / 80,
+  0,
+]);
 function profile(side, section, u) {
   const [y, r, shift] = section;
   const x = (u * 2 - 1) * r * 0.88,
-    z = r * (0.97 + 0.095 * (1 - Math.pow(Math.abs(u * 2 - 1), 1.65)));
+    z = r * (0.97 + 0.04 * (1 - Math.pow(Math.abs(u * 2 - 1), 1.65)));
   const a = (side * Math.PI) / 2;
   return [
     Math.cos(a) * x + Math.sin(a) * z + shift,
@@ -103,24 +97,24 @@ function crest(out, detail) {
         b = profile(side, cuts.at(-1), U);
       const y = 399.1 + 1.9 * Math.sin(u * Math.PI),
         Y = 399.1 + 1.9 * Math.sin(U * Math.PI);
-      const c = profile(side, [Y, 19.2, 2.25], U),
-        d = profile(side, [y, 19.2, 2.25], u);
+      const c = profile(side, [Y, 32, 0], U),
+        d = profile(side, [y, 32, 0], u);
       tri(out, 'screen', a, b, c, frames[(i + side) % 4]);
       tri(out, 'screen', a, c, d, frames[(i + side) % 4]);
-      tri(out, 'roof', d, c, [2.25, 398.9, 0.855], roof);
+      tri(out, 'roof', d, c, [0, 398.9, 0], roof);
       if (detail !== 'skyline')
         beam(out, 'screen', a, [d[0], d[1] - 0.14, d[2]], 0.23, 0.24, frames[2]);
     }
     const a = profile(side, cuts.at(-1), 1),
       b = profile((side + 1) % 4, cuts.at(-1), 0);
-    const d = profile(side, [399.1, 19.2, 2.25], 1),
-      c = profile((side + 1) % 4, [399.1, 19.2, 2.25], 0);
+    const d = profile(side, [399.1, 32, 0], 1),
+      c = profile((side + 1) % 4, [399.1, 32, 0], 0);
     quad4(out, 'screen', a, b, c, d, frames[0]);
-    tri(out, 'roof', d, c, [2.25, 398.9, 0.855], roof);
+    tri(out, 'roof', d, c, [0, 398.9, 0], roof);
   }
 }
 function podium(out, detail) {
-  abox(out, 'base', [-38, 0, -37], [38, 0.89, 39.3], base);
+  abox(out, 'base', [-38, -1.5, -38], [38, 0.89, 38], base);
   abox(out, 'lobby', [-36.4, 0.88, -36], [36.4, 13.61, 35.97], stone);
   abox(out, 'roof', [-36.5, 13.53, -36.21], [36.6, 14.17, 36.15], roof);
   const n = detail === 'master' ? 16 : detail === 'district' ? 10 : 6;
@@ -141,7 +135,26 @@ function podium(out, detail) {
   }
   abox(out, 'lobby', [-21, 8.98, 35.91], [21, 10.02, 40.16], stone);
 }
-function make(out, detail) {
+function make(target, detail) {
+  const sx = 50.5 / 76,
+    sz = 46.2 / 76;
+  const transfer = (op) => (slot, ref, pts, normal, uv, color) => {
+    const n = [normal[0] / sx, normal[1], normal[2] / sz],
+      len = Math.hypot(...n);
+    target[op](
+      slot,
+      ref,
+      pts.map(([x, y, z]) => [x * sx, y, z * sz]),
+      n.map((q) => q / len),
+      uv,
+      color,
+    );
+  };
+  const out = {
+    addTriangle: transfer('addTriangle'),
+    addQuad: transfer('addQuad'),
+    addConvexPolygon: transfer('addConvexPolygon'),
+  };
   podium(out, detail);
   wallPixels(out, detail);
   crest(out, detail);

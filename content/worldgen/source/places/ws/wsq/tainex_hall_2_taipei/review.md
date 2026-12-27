@@ -1,9 +1,7 @@
-# Taipei Nangang Exhibition Center, Hall 2 review
+# Taipei Nangang Exhibition Center, Hall 2
 
-Inspected the public east foyer, the jade side louvers, the folded metal roof and the planted roof terraces. The western oblique view verifies the glazed service strips. The close eastern view checks the awning, brace rods, paired foyer piers and door modules without the separate Hall 1 building.
+The open triangular canopy now projects beyond the fascia in front of the folded upper roof. Horizontal fins cross the glazed foyer. The rear service wing and roof terrace are separate in the high views. All twelve foundation samples reach both grids.
 
-Skyline, district, street and closeup contain 646, 1,288, 4,352 and 8,016 triangles. All four passed mesh validation and were rendered and visually inspected. The skyline keeps the roof's uneven folds and the glass wings. The closer tiers resolve glazed strips and terrace planting. The offline renderer visualizes authored colors and geometry. Native grades, live material appearance and transitions need Earth review.
+Blue green glass is broken up by pale horizontal sunshades and white frames. Deep shade under the folded silver canopy outlines alternating open triangles.
 
-The generator reproduced source SHA-256 `9b5e855e152c941a4f8e74d0a47c4dfe82e126b0093c915e5736c98b82068838`. Canonical import verified runtime master SHA-256 `e5854a06cc2feaffdce67dabeda1ac8d4f81327adac55e639302cc81c0e6ec79` and preserved stainless-steel, concrete and painted-metal bindings. The isolated preview passed scene validation and 30 deterministic ticks with state hash `c1d5a9891e571e2fdabeab9f5034e0c6a905a96437fff5c4cd12f54da55a3e60`.
-
-The schema-checked placement uses the east façade edge of Hall 2 way 558011740 and the architect's foyer direction toward Hall 1. Terrarium tile z15/27453/14026 was unavailable locally. Actual elevation, delivery apron and street connections remain draft.
+Use the east foyer chord on 558011740 rather than the angled delivery side to align the entrance with Jingmao Road and Hall 1. Include the twelve mapped parts. Round the mean of 19.85 m on the world grid and 20.32 m on the regional grid to a decimeter. Use the published hall dimensions and roof height. Approximate the front rhythm with six triangular bays across the long glazed opening. Set the lower service appendage to three 4 m levels.

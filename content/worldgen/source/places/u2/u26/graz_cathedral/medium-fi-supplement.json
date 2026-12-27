@@ -1,0 +1,974 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.graz_cathedral",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.graz_cathedral",
+    "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0"
+  },
+  "sourceHash": "sha256:6dd87699eae680d4e7b8ea64a241f36a28b486b775a1adf33f1739eaff771998",
+  "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 13320,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+      "bytes": 91516,
+      "gzipBytes": 17165,
+      "triangles": 1000,
+      "cpuBytes": 90096,
+      "gpuBytes": 90096,
+      "errorMeters": 0.9,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+      "bytes": 250368,
+      "gzipBytes": 59339,
+      "triangles": 2944,
+      "cpuBytes": 241916,
+      "gpuBytes": 241916,
+      "errorMeters": 0.4,
+      "drawCalls": 7
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:fcab1cc7a7838c3052722d19e861d07c03d22b2c6bce78b59f33c2f5b87ecc23",
+      "bytes": 577104,
+      "gzipBytes": 128215,
+      "triangles": 6813,
+      "cpuBytes": 568644,
+      "gpuBytes": 568644,
+      "errorMeters": 0.15,
+      "drawCalls": 7
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+      "bytes": 908564,
+      "gzipBytes": 203702,
+      "triangles": 10729,
+      "cpuBytes": 900084,
+      "gpuBytes": 900084,
+      "errorMeters": 0.05,
+      "drawCalls": 7
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:84605ddd663e4367e5589af42a01949dc5d2a2e3764d5ef968563885035e3e95"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:3d0db3e15b9cd96aa825f09a896be1bf4ee7642e9316598ca64fc585bf3bc857"
+    }
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:500c311e86d7d646682fbdf86eed9429142812d06e64dc34f4e3de42eb239585",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 44851,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          54.614999999999995,
+          49.5271,
+          96.16499999999999
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:aec91b14cce604de043663c2b733da64ac6e379f5c6a229e685f10274568fd2d",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44851,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          54.614999999999995,
+          49.5271,
+          96.16499999999999
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:12659c5c61193ea4b08051f74901e13df9608e629e3209ff60c0cb36c854b46d",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 44851,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          54.614999999999995,
+          49.5271,
+          96.16499999999999
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:85207718098060f1d0bad6022ae1838312c967c3b525d58a7fc936e13808da25",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44851,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          54.614999999999995,
+          49.5271,
+          96.16499999999999
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:9fd693b68facf08c48cc8f1d686b555e8adc564e60d57d7eb2170cd5ef01a457",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 37066,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:8c9687b31bf7856f538ccc860f81fb31b9dec2130269629bdcfcc47ef3276761",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 37066,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:78b10e5ad0c16fff129afe01ea63b3a4d10c020391537b67c513d4a034d26832",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 37066,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:fedd454f1983ba5575cac824ee1b03879febcc06c3b6e3c8bae22ee957298ce4",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 37066,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:673dbf983f2882126e880c09f8c989c0ae8c113d33c55ce3ff606482849d4873",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 35122,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          222.515,
+          134.62709999999998,
+          387.11499999999995
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:8ac6c21aca5d0c0f9161c2d55be6cd11bfae9b38cb3fb5f8c9d29b5d4b23d125",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 35122,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          222.515,
+          134.62709999999998,
+          387.11499999999995
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:0a0d3763ee243de891452f4a3c655b5f1f4aba1746e60da4e3e9f6f1353b64e5",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 35122,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          222.515,
+          134.62709999999998,
+          387.11499999999995
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:c594a1395ed9ea0ae802dbeb76d215c6f2ef07f660ee5f773c83a018dd647341",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 35122,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          222.515,
+          134.62709999999998,
+          387.11499999999995
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:543051777fa2e7e913cd78adbc6581cc456ea1b80c25ca0795aa63a8d88da657",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 21802,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          222.515,
+          134.62709999999998,
+          387.11499999999995
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:cfd75692de6dbbdd0b9056eeadd0d9d40a6b76669e3e24159b3b46e3bd8f7320",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:6898a1dfa42cc3882e24d3240f7ce0b24d042b23920a72b0fe173733e3849e4b",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 35122,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:8c9687b31bf7856f538ccc860f81fb31b9dec2130269629bdcfcc47ef3276761",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:4727435ac0f32dc31afcd971027aa2e26c405df29922ec5a7dfe31ba303f37ea",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 37066,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:7561ca99b3118262b83fc20d2f09cba05276bf3b4073ed6ac343a28e7ada135a",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:fcab1cc7a7838c3052722d19e861d07c03d22b2c6bce78b59f33c2f5b87ecc23",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 40935,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:f4247238258484a120073457387d07073660a994fe5cee37ad59a8285547ad0f",
+      "state": {
+        "assetId": "molen.worldgen.structure.graz_cathedral",
+        "runtimeHash": "sha256:4d8e16ac7264287183c46b1d50eb6a7c14bdcc1f0a005060e1c3c9a1767a1eb0",
+        "lodHash": "sha256:42593083e5664f3e5ba490dce27365c7590d97f4e5cdc1c1310512d11c9bf3c6",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44851,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u26/graz_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          110.965,
+          90.9271,
+          193.915
+        ],
+        "lookAt": [
+          -0.585,
+          32.2771,
+          0.715
+        ],
+        "graphReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.austrian_inn",
+        "contextScale": 1.15,
+        "reviewCenter": [
+          -0.585,
+          19.6271,
+          0.715
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    }
+  ],
+  "errors": []
+}

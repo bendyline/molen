@@ -6,39 +6,40 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.6445339,
-    "latitude": 26.6509489
+    "longitude": 106.64453565,
+    "latitude": 26.65110395
   },
-  "visualBrief": "A blue-gray supertall tower with four softly curved curtain walls, inverted corner channels and upper setbacks around a layered crown.",
+  "visualBrief": "The 401 m tower has a blue-gray glass envelope, slim vertical fins and a modest taper above the upper service level.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The local origin sits below the principal high tower. Published complex center is a preliminary placement, so extract the T1 footprint before reviewing offsets."
+    "note": "Local +Z faces the long southern edge of the mapped rectangle."
   },
   "sourceFacts": {
     "modelScope": "tower T1 only",
     "architecturalHeightMeters": 401
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
     "https://www.skyscrapercenter.com/building/guiyang-international-financial-center-t1/13896",
-    "https://www.pinsupinsheji.com/h-nd-2684.html",
-    "https://www.sohu.com/a/898850843_791225",
     "https://zh.wikipedia.org/wiki/%E8%B4%B5%E9%98%B3%E5%9B%BD%E9%99%85%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/671094566",
+    "https://www.openstreetmap.org/way/671094567",
+    "https://commons.wikimedia.org/wiki/File:Guiyang_International_Financial_Center.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guizhou_Financial_City_District.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      106.6445339,
-      26.6509489
+      106.64453565,
+      26.65110395
     ],
-    "heading": 0,
+    "heading": 0.0212,
     "groundModelY": 0,
-    "source": "https://zh.wikipedia.org/wiki/%E8%B4%B5%E9%98%B3%E5%9B%BD%E9%99%85%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83",
+    "source": "https://www.openstreetmap.org/way/671094566",
     "sourceDocument": "site-reference.json",
-    "note": "CTBUH verifies the named taller tower in a twin complex. Its source geometry covers T1 alone. The published WGS84 complex anchor requires refinement to the exact tower footprint."
+    "note": "Estimate T1 as the larger eastern member of the two adjacent commercial rectangles, nearest the published location and consistent with the wider tower in open photographs. Follow the long south edge of OSM way 671094566. Preserve the western companion on way 671094567."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -80,10 +81,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. The larger eastern rectangle measures about 50.5 by 46.2 m. Its western companion measures about 48 by 41 m. Both commercial outlines are unnamed. The larger footprint is closest to the published complex position and consistent with the wider of the two towers in the photographs. Keep the shaft nearly straight, taper the final quarter by about four percent and represent the top as a simple glazed screen. The available open views show construction of the crown. The finished roof, canopy and curtain-wall subdivisions are estimates."
   ],
   "qaCameras": [
     {
@@ -115,7 +115,7 @@
       "fov": 55
     },
     {
-      "name": "curved-crown-and-setbacks",
+      "name": "upper-glazing-and-crown",
       "position": [
         -168,
         353,
@@ -133,20 +133,20 @@
     "optimize": false
   },
   "size": [
-    76,
-    401,
-    77.15999984741211
+    50.5,
+    402.5,
+    47.51305389404297
   ],
   "actualBounds": {
     "min": [
-      -38,
-      0,
-      -37
+      -25.25,
+      -1.5,
+      -23.100000381469727
     ],
     "max": [
-      38,
+      25.25,
       401,
-      40.15999984741211
+      24.413053512573242
     ]
   },
   "sharedSurfaces": [
@@ -175,7 +175,7 @@
     "triangles": 12340,
     "vertices": 30164,
     "materials": 5,
-    "bytes": 1237216,
-    "sha256": "sha256:69b737edc37fc39580c6a73ac38e0fbffd3b495d102330d4b7a2ea8e75f9d461"
+    "bytes": 1237244,
+    "sha256": "sha256:b4ba1d99f4e23ea4ddf9a8e78969b5e93a1b812a95076cd93ddecb9bd98ac64b"
   }
 }

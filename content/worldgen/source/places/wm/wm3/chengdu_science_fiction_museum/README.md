@@ -1,5 +1,5 @@
 # Chengdu Science Fiction Museum
 
-Original medium-fi model of the folded star-cloud roof above the Jingrong Lake galleries. The authored roof, dark atrium cut, inclined glass wall and wharf have separate shared or palette surface bindings.
+An asymmetric silver canopy stretches beyond glazed galleries on the shore of Jingrong Lake. The longest wing reaches northwest.
 
-The named museum building anchors the draft. Roof alignment with the lake, inlet grading and the full approach footprint await native review.
+See [geometry](geometry-review.md), [authoring details](authoring.json) and [open sources](reference-rights/sources.json).

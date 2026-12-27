@@ -4409,7 +4409,7 @@ function clipAtX(ring, x, keepGreater) {
 
 function panel(o, c, poly, y, s, N = [0, 1, 0], bands) {
   const rs = poly.map((r) =>
-      c === cfg.skyline || (c === cfg.district && r.length > 8) ? simplify(r) : openRing(r),
+      c === cfg.skyline ? simplify(r) : openRing(r),
     ),
     a = rs.flat(),
     holes = rs.slice(1).map((_, i) => rs.slice(0, i + 1).reduce((n, r) => n + r.length, 0)),
@@ -4814,9 +4814,9 @@ function forecourt(o, c) {
 }
 
 function platform(o, c, centre, sections) {
-  if (!c.fine) return;
+  if (!c.fine && c !== cfg.district) return;
   const color = lin('a6a59e');
-  const step = c.near ? 1 : 2;
+  const step = c === cfg.district ? 5 : c.near ? 1 : 2;
   for (let i = 0; i < sections.length - 1; i += step) {
     const a = sections[i];
     const end = Math.min(sections.length - 1, i + step);
@@ -4877,7 +4877,7 @@ function canopy(o, c, level) {
           xs = a.map((p) => p[0]),
           x0 = Math.min(...xs),
           x1 = Math.max(...xs),
-          spacing = c.master ? 22 : c.near ? 34 : c.fine ? 90 : 180;
+          spacing = c.master ? 22 : c.near ? 34 : c.fine ? 90 : 330;
         for (let x = x0 + 9; x < x1 - 3; x += spacing) {
           if (!insideRoof(x, q.z, a) || (bridgeOpening && x > -25.28 && x < 2.94)) continue;
           const underside = baseY(x);

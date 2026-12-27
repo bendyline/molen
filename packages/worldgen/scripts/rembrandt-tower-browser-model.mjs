@@ -7,6 +7,8 @@ import {
   radialRing,
   torus as sourceTorus,
 } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube as sourceTube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -674,10 +676,10 @@ function detail(out, mode) {
   crown(out);
   entrance(out);
 }
-export function buildRembrandtStreet(o) {
+function drawStreet(o) {
   detail(o, 'street');
 }
-export function buildRembrandtCloseup(o) {
+function drawCloseup(o) {
   detail(o, 'closeup');
 }
 function farModel(out, mode) {
@@ -946,7 +948,7 @@ function farModel(out, mode) {
     [0.4, 0.42, 0.4],
   );
 }
-export function buildRembrandtDistrict(o) {
+function drawDistrict(o) {
   farModel(o, 'district');
 }
 export function buildRembrandtSkyline(out) {
@@ -964,3 +966,11 @@ export function buildRembrandtSkyline(out) {
   };
   farModel(sink, 'skyline');
 }
+
+const layers = { over: ['stone', 'cladding', 'glass', 'metal', 'stainless'] };
+export const buildRembrandtDistrict = layered(
+  outward(drawDistrict, { maxTriangles: 4000 }),
+  layers,
+);
+export const buildRembrandtStreet = layered(drawStreet, layers);
+export const buildRembrandtCloseup = layered(drawCloseup, layers);

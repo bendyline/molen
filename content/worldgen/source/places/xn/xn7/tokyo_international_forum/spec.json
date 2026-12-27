@@ -9,7 +9,7 @@
     "longitude": 139.7643191,
     "latitude": 35.67661175
   },
-  "visualBrief": "Long glass lens beside a curved granite rear wing. Translucent curtain, two columns and suspension ribs reveal the shape of a ship above the atrium.",
+  "visualBrief": "Pale steel ribs and a white keel below the curved transparent roof. The long rail side has a lower warm grey stone band and dark slot windows. The plaza side is mainly blue-grey glass with fine horizontal and vertical framing. The mapped atrium and lower body supply transverse sections. Use the 60 m apex and about half that height for the granite base. Model repeated paired ribs as a simplified fishbone supported at two stations, with a representative sloping walkway behind the glazing.",
   "size": [
     228,
     60.69999998807907,
@@ -63,17 +63,20 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/144508541",
+    "https://www.openstreetmap.org/way/287732855",
     "https://www.t-i-forum.co.jp/en/mt_images/downlode_file/forumguide_en.pdf",
     "https://www.t-i-forum.co.jp/about/?tab=3",
     "https://www.rvapc.com/works/tokyo-international-forum/",
-    "https://www.zenitaka.co.jp/works/achievements/02-62.html",
     "https://www.jstage.jst.go.jp/article/coj1975/34/4/34_31/_article",
-    "https://en.wikipedia.org/wiki/Tokyo_International_Forum",
-    "https://whc.unesco.org/en/list/1321/",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29105/12903.png",
-    "https://www.openstreetmap.org/way/144508541",
-    "https://www.openstreetmap.org/way/287732855",
-    "https://maps.gsi.go.jp/development/index.html"
+    "https://maps.gsi.go.jp/development/index.html",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum_Au%C3%9Fen_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum_Innen_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum,_Tokyo;_April_2021_(59).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo-International-Forum_Square.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum_and_Shinkansen_300.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tokyo_International_Forum_10.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -84,7 +87,7 @@
     "heading": -2.146479506390957,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/144508541",
-    "note": "The mapped Glass Building sets the midpoint and signed axis between the auditorium plaza and railway. The separate 60 m atrium part sets the glazed lens. Official GSI ground elevations near both doors support a common 2.60 m site datum."
+    "note": "The lens formed by the two mapped contours faces the hall plaza on one side and the railway on the other. Only the Glass Building and atrium are in the mask. The parallel auditorium buildings remain separate."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
@@ -135,6 +138,48 @@
         0
       ],
       "fov": 47
+    },
+    {
+      "name": "keel",
+      "position": [
+        -67,
+        19,
+        6
+      ],
+      "lookAt": [
+        5,
+        49,
+        6
+      ],
+      "fov": 64
+    },
+    {
+      "name": "ribs",
+      "position": [
+        0,
+        14,
+        8
+      ],
+      "lookAt": [
+        19,
+        49,
+        7
+      ],
+      "fov": 64
+    },
+    {
+      "name": "rail-wall",
+      "position": [
+        45,
+        12,
+        -111
+      ],
+      "lookAt": [
+        1,
+        27,
+        0
+      ],
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -178,7 +223,7 @@
           1,
           1,
           1,
-          0.29
+          0.23
         ],
         "doubleSided": true
       },
@@ -230,7 +275,7 @@
               1,
               1,
               1,
-              0.29
+              0.23
             ],
             "doubleSided": true
           },
@@ -249,10 +294,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15198,
-    "vertices": 41302,
+    "triangles": 14076,
+    "vertices": 37936,
     "materials": 6,
-    "bytes": 1672896,
-    "sha256": "sha256:fb6426ec5fa92bce76cb9b4311208b360af6218c1ef972d16947c6950bf1aa52"
+    "bytes": 1538256,
+    "sha256": "sha256:0febc6192548dd51df7a653abe7b7cfeeeef71381a60afbb0687aaf41f2b23f8"
   }
 }

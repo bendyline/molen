@@ -1,75 +1,201 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.apollon_theater_syros",
-  "inputHash": "sha256:1ee7c15f6a329cbaeca015ebb3b0f7a90418e66f510ae09d1b5d86c24e575ad2",
-  "sourceHash": "sha256:b94d4d9655db796ad922eebcb5305211d813eb4167a6d76951278dda55638967",
-  "runtimeHash": "sha256:dc30c7906c74fecf420c8e95a8accbdee3d9f7ab1fc2aa7512f86e8de8cd29ad",
-  "placementHash": "sha256:8eb235c1d8ab8d69f3e9bc283ff2a12cacc8fbe4b161e5bd2b6aa786d4799a3d",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:e139a461500eacd54a221f96c5692b40c387ca2ff943fc1659a2d90d3ef6c2d9",
+  "sourceHash": "sha256:98e07853fb2f50839c4f4a35af652d9475446131b2b4c7a7b641f967506965c2",
+  "runtimeHash": "sha256:9adf898ce449aa565c4a239e0264e77d3f301ce4adeaa4f49a825351ab78ce9b",
+  "placementHash": "sha256:38aa64d8bfab2e7561be90497b3b4bacd1e4890566ccd79d38cdfd9115b05dbf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "apollon-theater-syros",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "apollon-theater-syros",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "apollon-theater-syros",
+    "title": "Apollon Municipal Theater, Syros",
+    "asset": "molen.worldgen.structure.apollon_theater_syros",
+    "anchor": [
+      24.94375395,
+      37.4457045
+    ],
     "heading": 0,
-    "baseElevation": 20.4,
-    "groundAtAnchor": 22.95,
-    "siteGrades": [],
-    "planM2": 767,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.942,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0,
-      "buildings": [
-        {
-          "osm": "way/173785893",
-          "id": 35184545874725,
-          "areaM2": 721,
-          "covered": 1
-        },
-        {
-          "osm": "way/292551171",
-          "id": 35184664640003,
-          "areaM2": 276,
-          "covered": 1
-        }
-      ]
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        24.943688550790295,
+        37.44553687513474
+      ],
+      "modelHeight": -0.3,
+      "basis": "The paving 3 m before the middle door, at the foot of the front steps, is 0.75 m below the landing: five risers in the open photographs."
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "bounds": [
+      24.943570470141076,
+      37.445503916097735,
+      24.943933605476076,
+      37.44588052407474
+    ],
+    "minLevel": 16,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap contributors",
+      "way": 173785893,
+      "wikidata": "Q16327379",
+      "aliases": [
+        "Apollon Municipal Theater",
+        "Apollon Theatre Syros",
+        "Δημοτικό Θέατρο Απόλλων"
+      ],
+      "scope": "The whole mapped theatre, way 173785893, with its marble front on the south side, on the square. The neighbouring hotel and houses are not part of it."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.53,
-      "gapP95": -0.22,
-      "gapMax": -0.09,
-      "zeroMin": -5.36,
-      "zeroP50": -2.53,
-      "zeroMax": -0.09,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 21.62,
-      "groundAtAnchor": 24.18,
-      "gapP50": -2.5,
-      "gapMax": 0.2,
-      "zeroMin": -5.48,
-      "zeroP50": -2.5,
-      "zeroMax": 0.2,
-      "floatingRimShare": 0
-    }
+    "source": "https://www.openstreetmap.org/way/173785893",
+    "note": "The marble front with the three doors stands on the straight south side of the outline, on the square, where OpenStreetMap maps the main entrance (node 3519066260). The height is set at the foot of the front steps: the landing before the doors lies 0.75 m above the paving there, five risers in the open photographs. The square falls to the east by about 1.2 m along the front, so more steps show at the east end than at the west. Behind the theatre the hill rises about 5 m and covers the lower storey of the rear and most of the side walls. The foundation goes 1.5 m below zero."
   },
-  "notes": "The mapped theatre goes (way/173785893, 721 m², and its higher stage part way/292551171); the model fills the outline exactly, with the side recess open (overlap 94 %), clear of the streets on all sides. No neighbor is touched. The height is wrong for the front. The floor is taken from the lowest corner, south-west (20.4 m), but the entrance front with the three arched doors is the north end, and the street there lies at 25.5 to 26 m on the planet terrain. So the front is buried by about 5 m, which hides the doors and steps completely, and the flanks by 2.5 to 4.4 m; the regional terrain says the same. Only the south end fits, to within 0.6 m. The model should stand about 5 m higher, with a deeper foundation at the south, near 25.5 m."
+  "method": "Current catalog preview in the landmark library using the registered Earth grading stages. Resample both open height fields on a local grid centred on the model. Render the planet field with available HD building geometry, nearby landmarks and a plan overlay of paths and footprints. Roads are linework only. Excludes vegetation and transport meshes.",
+  "fixtureHash": "sha256:2ed1242d036bb521c0d299da350a3975603a7de47ecb84e175ac660ac5d89f2d",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:050434842848cf18906dc95ec033b005cddfc9b62ee566536b802f54d620562c",
+      "camera": {
+        "eye": [
+          0,
+          820.9949725025494,
+          0
+        ],
+        "look": [
+          0,
+          24.987972628434502,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:76bbad75d568d0bccd0bc50ba10bb998e700541b42fc38102f461f5b4b817e90",
+      "camera": {
+        "eye": [
+          40.3261679649353,
+          74.76319645579656,
+          96.01468563079834
+        ],
+        "look": [
+          0,
+          24.987972628434502,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:779aa54100bff5ddbb8ca5955baf63c7c5b032284098f5bec623ea809a8584b0",
+      "camera": {
+        "eye": [
+          -40.3261679649353,
+          74.76319645579656,
+          -96.01468563079834
+        ],
+        "look": [
+          0,
+          24.987972628434502,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:39bf370500d33023323c53534843ea91eb20b133f097dea8de8c73a89cbe8f98",
+      "camera": {
+        "eye": [
+          0.7,
+          22.54497250254949,
+          32
+        ],
+        "look": [
+          -6,
+          22.19497250254949,
+          17
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:3b4b2e1c4481dac18853ca73697dc803ff70ddc40881c3a91b9297e0590de3c4",
+      "camera": {
+        "eye": [
+          -16,
+          22.24497250254949,
+          22
+        ],
+        "look": [
+          -6,
+          22.19497250254949,
+          17
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-18654-12703",
+      "hash": "sha256:041c035483990717d9b963dbc1e25dbe9e7991dda03f3a014101a94f8ecf700c"
+    },
+    {
+      "path": "world-13-4663-3175",
+      "hash": "sha256:356bb04b25057929d48a954485bb95f3085ee4bb267217b498e1cc8d853c9d30"
+    },
+    {
+      "path": "terrarium-14-9327-6351",
+      "hash": "sha256:2a584f7f9bd1ae2688f451f9488b13ec0b2e94ec32462173f5bc83fab23f1a4a"
+    }
+  ],
+  "gradedSettings": [],
+  "checks": {
+    "siteWidthMetres": 125,
+    "resolution": 257,
+    "planetBase": 20.99497250254949,
+    "regionalBase": 22.170099970564753,
+    "foundation": {
+      "rule": "Lowest retaining walls and step footings, nominally 1.5 m below the model datum.",
+      "probes": 22,
+      "maximumGapMetres": -0.4692225057354982,
+      "minimumGapMetres": -6.098910865839571,
+      "aboveTolerance": 0
+    },
+    "neighborFit": [],
+    "neighborFitUnits": "Placement id, lowest height relative to planet grade in metres and number of vertices within or below 1 cm of that surface. These measurements describe neighbours in the frame, outside the scope of this pass.",
+    "buildingFeatures": 77,
+    "roadFeatures": 44
+  },
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/173785893",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Mapped reference from the source bundle for the approximate position.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Zoom 15 building footprints and path approaches.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The south side with three red doors and the stone flight faces the square, following entrance node 3519066260. Two close views show the treads entering the sloping paving at either end. The rear wall sits into the uphill block while the neighbouring façades remain distinct. The terrain reference is three metres in front of the centre entrance. The exposed riser count varies with terrain resolution."
 }

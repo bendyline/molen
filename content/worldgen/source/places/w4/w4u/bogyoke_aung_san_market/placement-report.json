@@ -1,0 +1,351 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bogyoke_aung_san_market",
+  "inputHash": "sha256:1c959321191e2a5606ce6d7b8f36425155cf39098b33cb944affa19b9d011b5f",
+  "sourceHash": "sha256:3a644167c1e34ff9994cf60d1d8d31ac3ac630e001581127f5735361360c6f7d",
+  "runtimeHash": "sha256:6a1798310fb51077a52092e1e0f7763123cbbd2d5691e47303790d6b095fadf1",
+  "placementHash": "sha256:74dc540d31829372720dbf50186dba62d11ed947acff1d489e7dcfd324eb5e99",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bogyoke.aung.san.market",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "bogyoke.aung.san.market",
+    "title": "Bogyoke Aung San Market",
+    "asset": "molen.worldgen.structure.bogyoke_aung_san_market",
+    "anchor": [
+      96.1555595,
+      16.779801
+    ],
+    "heading": -0.042,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/186939487",
+    "note": "OSM way 186939487 traces the original U-shaped block along the south edge of marketplace 23395611. The 145 m frontage runs slightly south of east. The north sheds beyond its inner alley remain independent.",
+    "elevation": 21.63,
+    "minLevel": 15,
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "featureIds": [
+        "way/186939487"
+      ],
+      "names": [
+        "Bogyoke Aung San Market"
+      ],
+      "scope": "OSM way 186939487 traces the original U-shaped block along the south edge of marketplace 23395611. The 145 m frontage runs slightly south of east. The north sheds beyond its inner alley remain independent."
+    },
+    "bounds": [
+      96.154565,
+      16.778806,
+      96.156554,
+      16.780796
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          72.92,
+          -23.39
+        ],
+        [
+          72.82,
+          23.04
+        ],
+        [
+          -72.85,
+          23.19
+        ],
+        [
+          -72.29,
+          20.26
+        ],
+        [
+          -72.3,
+          14.85
+        ],
+        [
+          -72.3,
+          12.09
+        ],
+        [
+          -72.29,
+          -23.48
+        ],
+        [
+          -56.99,
+          -23.41
+        ],
+        [
+          -57.06,
+          5.54
+        ],
+        [
+          56.08,
+          5.84
+        ],
+        [
+          56.06,
+          -23.35
+        ],
+        [
+          72.92,
+          -23.39
+        ]
+      ],
+      "minimumCoverage": 0.65,
+      "basis": "Use OSM way 186939487 and replace only features with at least 65 percent of their area within its mapped footprint."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid. Oblique views omit roads and neighboring buildings. A separate water plane is included for Karaweik Palace. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/186939487",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "OSM way nodes and named feature tags from the public API. OSM way 186939487 traces the original U-shaped block along the south edge of marketplace 23395611. The 145 m frontage runs slightly south of east. The north sheds beyond its inner alley remain independent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a937d18573cfca658f4ac948b92d4fb8f863edf95ffb51874ae5c59a655b4660",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:1e9a10a87054670144db39a1dc3efc9b0661859fe394102f284778f767d21eb0",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b52be05b93bd99cf36636ac43cac8903f2680c5e15b25e2ed942d4430461ee0e",
+          "camera": {
+            "eye": [
+              106.52681092499606,
+              75.63,
+              132.58973774070955
+            ],
+            "look": [
+              -0.08397530617809572,
+              27.63,
+              1.9982362592927532
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:819b338eed591870da16af674cf19d8da1593b45b20439a39d8cc13f9ec0a3cd",
+          "camera": {
+            "eye": [
+              0,
+              1071.63,
+              0
+            ],
+            "look": [
+              0,
+              21.63,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7dc34ee6a4cf67f6b087011c9afd3e1c85fac3d2e278711c1dd64791b603ad18",
+          "camera": {
+            "eye": [
+              106.52681092499606,
+              75.63,
+              132.58973774070955
+            ],
+            "look": [
+              -0.08397530617809572,
+              27.63,
+              1.9982362592927532
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e3eb7d54d8bdb50131d128229e2c96d57ff601fa9df569e6e4bb521f42316173",
+          "camera": {
+            "eye": [
+              -102.03507211383274,
+              66.63,
+              -120.3903819195078
+            ],
+            "look": [
+              -0.04198765308904786,
+              27.63,
+              0.9991181296463766
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:747d5f112d47cafbc0411e3b03cebbfcd5c372dd52070e045ac632440f9f08ba",
+          "camera": {
+            "eye": [
+              4.684505987627004,
+              25.63,
+              55.24541070217405
+            ],
+            "look": [
+              -0.9237283679590529,
+              31.63,
+              21.980598852220286
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:33ad05f5000fb0bcb5488da502ca0130f6489c2fe3cd2c68594d219550eef6b6",
+          "camera": {
+            "eye": [
+              -29.377131201653857,
+              26.63,
+              -39.268106172322796
+            ],
+            "look": [
+              -36.262166238892895,
+              26.63,
+              5.482271396318914
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:0135f84e1bd9dd5dc660eddf3681f3d8d6296b70aae25dfc0bb18ac6fff7f17b",
+          "camera": {
+            "eye": [
+              2.8294037765829385,
+              137.63,
+              4.12243547785265
+            ],
+            "look": [
+              -0.16795061235619144,
+              24.63,
+              3.9964725185855063
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:6bc8f49b0772aca08c967149b4a41a029d810b22022410d636adfe642ce5ad8a",
+          "camera": {
+            "eye": [
+              82.95162132475677,
+              26.63,
+              50.52750260594877
+            ],
+            "look": [
+              49.03217811435978,
+              28.63,
+              24.07998150667268
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184559028319
+    ],
+    "headingRadians": -0.042,
+    "base": 21.63,
+    "baseR": 21.63,
+    "structure": 21.6299991607666,
+    "baseVertices": 54,
+    "planetGaps": [
+      -0.000020567666297210963,
+      -0.000019788742065429688,
+      -0.000019788742065429688
+    ],
+    "regionalGaps": [
+      -0.000019788742065429688,
+      -0.000019788742065429688,
+      -0.000019788742065429688
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Bogyoke Aung San Market — original street arcade",
+        "hash": "sha256:ea11c1c5618e2507d7d73c80424f0a34ef6d4016db79daba89e42c28217bd61a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6284-3708",
+      "hash": "sha256:573428af0b576ce9f50d0eb32a81295225ea35712d17e2c168e82733d671a90f"
+    },
+    {
+      "path": "hd-15-25136-14834",
+      "hash": "sha256:2908befb151b289b268b119168c60e80eb8497ef61c42d8871849d313d32ef6c"
+    },
+    {
+      "path": "14-12568-7417.png",
+      "hash": "sha256:63eeb8a48c9f9f79a7432ac59db429e4928754252117494fcbae7b55fc529dd2"
+    },
+    {
+      "path": "osm7-186939487.json",
+      "hash": "sha256:0f22f3baeccd3c45831e434bc19f8d972f381eb1fa24c9b978c91426ba440ad5"
+    },
+    {
+      "path": "osm7-23395611.json",
+      "hash": "sha256:195f69c9d5fbe9d9c9a946d3f2b617a1bf6ac1246623bc1c582b953957a69bf7"
+    },
+    {
+      "path": "prior-bogyoke_aung_san_market-terrain.json",
+      "hash": "sha256:c3e0f9fa3f39090896bc072a8125240bbba6f4d058921b49a1435ee80e8cfd2d"
+    },
+    {
+      "path": "vis-bogyoke_aung_san_market-terrain.json",
+      "hash": "sha256:3f71e70b087b69438859918872f8c3c5038cce57d6c40e83562f50a241225fb5"
+    },
+    {
+      "path": "vis-bogyoke_aung_san_market.json",
+      "hash": "sha256:41088471b179c6ef5bcc36133abd3fd95174d9b99941707d80b6779d68122650"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The street block sits about 60 m south of the previous marketplace anchor. The front edge of way 186939487 gives a heading of −0.042 radians. The cutout takes this U-shaped hall alone, leaving the separate sheds and lanes behind it. Earlier ground hid the front openings or left a gap under the corners. A short blend at 21.63 m now meets the base on both grids within 0.1 mm. Service lanes run around the returns. The west footbridge remains above the adjacent lane and outside the block."
+}

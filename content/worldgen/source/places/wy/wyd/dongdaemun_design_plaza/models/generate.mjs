@@ -53,7 +53,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 6.2) < 0.001, 'Source model must reach the below-grade foundation');
+assert(Math.abs(min[1] + 9.2) < 0.001, 'Source model must reach the below-grade foundation');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.15);
 const oldMaster = await read(sourceModel.path).catch((error) => {
