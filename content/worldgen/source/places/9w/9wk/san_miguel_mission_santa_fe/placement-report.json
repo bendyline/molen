@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.san_miguel_mission_santa_fe",
   "inputHash": "sha256:99de1b674a52d635c52652d8cdfeca4a371803f646ef591db20c1d0fcf92b816",
+  "sourceHash": "sha256:79befd49d2da69dba7105c87c4fe2ecbe61f413092800cccaefa2f809a2ce9a5",
+  "runtimeHash": "sha256:97b9584948c052054217332fb5c4c9e984241a45f1b7aed4e75f7f9e472c6627",
   "placementHash": "sha256:41393ccfceae0c8c94daee565e7cf178b99d979af4d194b2c3ee12f0b3e517ac",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "san.miguel.mission.santa.fe",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "san.miguel.mission.santa.fe",
     "title": "San Miguel Chapel",
@@ -89,5 +97,168 @@
     "source": "https://www.openstreetmap.org/ (buildings 35184833817989 and 35184833818000 in the zoom-15 tiles)",
     "note": "+Z looks west-northwest out of the tower to Old Santa Fe Trail; +X is the convento's side. The outline takes in both mapped buildings and the brick forecourt. The ground is levelled at 2136.55 m, 0.3 m below the entrance floor and paving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (buildings 35184833817989 and 35184833818000 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:ad9f03b0aec8e902925d8255ad0b421bef36c4d3ad14da1cbe3574a0c52b2487",
+  "fixtureHash": "sha256:0545a365188b1503c782c0a08129d8070962afa7bc97f7c411cd1ff7a0e7347f",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:072bd94a087984289f7aeb4e490e6551fd883b7b228af0de1dd34dcc35b70915",
+      "camera": {
+        "eye": [
+          0,
+          3186.85,
+          0
+        ],
+        "look": [
+          0,
+          2136.85,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e31856ef4be0a185dacffc3bbb4da193b1cec5ba0273a5c984d512867100c0d3",
+      "camera": {
+        "eye": [
+          -54.75284133134957,
+          2154.2132032966615,
+          19.07150482075626
+        ],
+        "look": [
+          -5.675665384784017,
+          2142.913000164032,
+          1.8743030313857345
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:31a0163a643ece44c36ecca1752587a1ab4a662761ff430d42f0027ef2f75f10",
+      "camera": {
+        "eye": [
+          48.634042685434906,
+          2154.911469039917,
+          -12.241346056309412
+        ],
+        "look": [
+          -5.675665384784017,
+          2141.0800001144407,
+          1.8743030313857345
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:a17f81ba26c21837a327840eb68d5cf4b1e34533cff9a98f0c75ddaf669e030f",
+      "camera": {
+        "eye": [
+          -32.57550393062509,
+          2139.0499999999997,
+          -6.62091713177483
+        ],
+        "look": [
+          -8.064481548484013,
+          2142.35,
+          -1.1018790106726377
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:bc3f04380906550769f0b3ab1eb9ace5e3a875663a7771ba1500076028374aae",
+      "camera": {
+        "eye": [
+          -20.88491469311242,
+          2139.85,
+          -22.755666069386255
+        ],
+        "look": [
+          -6.008905020970355,
+          2141.85,
+          -0.9450187558759183
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 95,
+    "resolution": 137,
+    "buildingPieces": 15,
+    "removedBuildingIds": [
+      35184833817989,
+      35184833818000
+    ],
+    "identifiedFeatures": [
+      35184833817989,
+      35184833818000
+    ],
+    "bottomRanges": [
+      [
+        -1.3773708570952294,
+        -1.3160820554121528,
+        -1.2365739170077177
+      ],
+      [
+        -1.2998900413513184,
+        -1.2998900413513184,
+        -1.2998900413513184
+      ]
+    ],
+    "baseVertices": 1263,
+    "modelMin": 2135.25,
+    "modelMax": 2150.949951171875,
+    "grades": [
+      {
+        "name": "san-miguel-chapel-yard",
+        "hash": "sha256:41615076ebba5682fa249141cb46ca97f59ca0f209a02c24945e86fb2dea8a1c"
+      },
+      {
+        "name": "palace-of-the-governors-santa-fe-yard",
+        "hash": "sha256:7bde9e6bc997778223b65cd656c1c6e4ee4be899b9cb0f0d878695890ce84620"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1685-3225",
+      "hash": "sha256:ad95175d0e39125be560877279d2594afb7c9176f175fe6a7706f4545b734790"
+    },
+    {
+      "path": "hd-15-6741-12903",
+      "hash": "sha256:57a3460383c533686051c8a8c62ad1b040a0255cc0f0024bd8bc4b1ec356129a"
+    },
+    {
+      "path": "14-3370-6451.png",
+      "hash": "sha256:57596e849a1dea6b4222e23e79c53a5ba421ea8844aa64c2b0afa951b20ad544"
+    }
+  ],
+  "notes": "The tower and forecourt face west-northwest toward Old Santa Fe Trail. The two mapped buildings clear under one ensemble and the buttresses and paving meet the graded ground."
 }

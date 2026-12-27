@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.walkway_over_the_hudson",
   "inputHash": "sha256:fd2c74e3c979d5b09f80814f3f7ada9d82f746e53fe033447557b300ebefa728",
+  "sourceHash": "sha256:d95c0922a6684fac2a1fbe80348dc19a72ebeb4e4b297ad3e65ea20b34f7a418",
+  "runtimeHash": "sha256:78ae9f218ebd072dd735055d3b4a8f69c20b44e11e1e7801f9c2be9db37a7e16",
   "placementHash": "sha256:af11c2a767bbfbc7dfe481bf192f67e257b716b1e2881f5f97038e9ab6925198",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "walkway.over.the.hudson",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "walkway.over.the.hudson",
     "title": "Walkway Over the Hudson",
@@ -474,5 +482,365 @@
     "source": "https://www.openstreetmap.org/way/24185107",
     "note": "Origin under the middle of the river, +X along the bridge to Poughkeepsie. replaceRoads takes the mapped path off between the ends of the model and hands its heights to the rail trails beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded fixture at the catalog transform using a resampled local planet grid and regional comparison. Includes site grades, staged water from the published polygons, HD road meshes with deck replacement and mapped linework on the plan. The extent is restricted to the sampled corridor on longer spans. No traffic or vegetation. Any supplementary low view outside the primary series is a dry ground check.",
+  "fixtureHash": "sha256:f11f8c81aeebd7058d80becf85e3aa3f786f4f133a647cb4a7672c27bf9a2469",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:59cba8e56ea6d2916fbc6127d49857d8e8d3cef0055ec82e33ed566df7d363d5",
+      "camera": {
+        "eye": [
+          0,
+          2855,
+          0
+        ],
+        "look": [
+          0,
+          36,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:c506376b136323fc43c560555b0560f426e8758e3c81143390bf8e4586110c1c",
+      "camera": {
+        "eye": [
+          -33.48944509784227,
+          725.63904,
+          3455.261708878654
+        ],
+        "look": [
+          0,
+          36,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:98583c7b2e64f2bdc215a396394685e893bb84b8a22d2ed25cd774741e8f9bab",
+      "camera": {
+        "eye": [
+          33.48944509784227,
+          725.63904,
+          -3455.261708878654
+        ],
+        "look": [
+          0,
+          36,
+          0
+        ]
+      }
+    },
+    {
+      "path": "mid.png",
+      "hash": "sha256:5f51da2a906240c9e0f4f636aae124592de40558aadee4496e82f1ac64509cb8",
+      "camera": {
+        "eye": [
+          -4.3613317190680565,
+          103.5,
+          449.9788648210449
+        ],
+        "look": [
+          0,
+          33.75,
+          0
+        ]
+      }
+    },
+    {
+      "path": "first.png",
+      "hash": "sha256:692cad8fdfadb27af12c343f7a05a4fc28a037af9291f2559c601ec41362b41e",
+      "camera": {
+        "eye": [
+          -752.9718344331782,
+          128.32,
+          127.5783032115353
+        ],
+        "look": [
+          -802.9610255070569,
+          68.92,
+          -7.912548050751967
+        ]
+      }
+    },
+    {
+      "path": "last.png",
+      "hash": "sha256:ba6f05e7920d3bd250a5c075b4d6fb3a9816207815c6e62d815af9b0e59b1b03",
+      "camera": {
+        "eye": [
+          1197.7512167677353,
+          114.68,
+          111.95368118739566
+        ],
+        "look": [
+          1250.3572068730548,
+          55.28,
+          -22.542786442944042
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9651-12198",
+      "hash": "sha256:ec17ff653acb6b5ae4c775b0d8785e8031b8e8c136bbc7ed6c917b5cf2d8e61c"
+    },
+    {
+      "path": "hd-15-9651-12199",
+      "hash": "sha256:fd53fd84597a8ee5b9e35642964c45f34c02a0de87b324c73c8407782c0c4523"
+    },
+    {
+      "path": "hd-15-9652-12198",
+      "hash": "sha256:dabba47feb84c711b4765d5b023da8680b2890228833655f70cd8e9f0dfe7bbc"
+    },
+    {
+      "path": "hd-15-9652-12199",
+      "hash": "sha256:93faeeb18b84889d7755bd980af82a8e62886e49f38d55a4f42f2d0d12138169"
+    },
+    {
+      "path": "hd-15-9653-12198",
+      "hash": "sha256:a6885f0fff1a5fceb50aa3dc0446c09dd592708fcdfbad2507d184ea37ff4c34"
+    },
+    {
+      "path": "hd-15-9653-12199",
+      "hash": "sha256:4b130af6987c8e4f97af1f006875e8c8fb9c22865e291ff9a98aa4a029248463"
+    },
+    {
+      "path": "hd-15-9654-12198",
+      "hash": "sha256:fb6de731c0ce88bece7097954e5d891385c2012f2938a49a80c72dd6d16fcbe8"
+    },
+    {
+      "path": "hd-15-9654-12199",
+      "hash": "sha256:5a3584140e8b33ba943d5a44540e7441f0a29d6fb98c5fde639c25b8b6bbcb54"
+    },
+    {
+      "path": "world-13-2412-3049",
+      "hash": "sha256:32fa9df63e97b3e757607994b85f39897cef1320bf06a647fbeb2628e4631c0f"
+    },
+    {
+      "path": "world-13-2413-3049",
+      "hash": "sha256:4780e52cda34c3dda754294ad35c9d79a99f7072f0e2e649513eeb024c555ae7"
+    },
+    {
+      "path": "world-13-2412-3050",
+      "hash": "sha256:9b86d97af559bab69ae8c81a3107cfd958bb13c843273454491f8c15f7ba1f01"
+    },
+    {
+      "path": "world-13-2413-3050",
+      "hash": "sha256:dd520de955ddcec51dfa780b9dad74a1fc5e5f9b52570de9378c77bfcd104d89"
+    },
+    {
+      "path": "terrarium-14-4825-6098",
+      "hash": "sha256:66ee5eb6885a83ea18eaeeb438a479ce8393bb4a56a76ee70b380cad2712dad1"
+    },
+    {
+      "path": "terrarium-14-4826-6098",
+      "hash": "sha256:496d74c482a030942cf0d66a2b68b4b500f22797e0c2d73253b35d74ec1c21c9"
+    },
+    {
+      "path": "terrarium-14-4827-6098",
+      "hash": "sha256:4c296bbf4ff0db4c44190d256e980a57901928399522d8cd90b083e2ed13a5f7"
+    },
+    {
+      "path": "terrarium-14-4825-6099",
+      "hash": "sha256:df6d33191160962b3cea32f33c2eab083a77574cc02550f46acdba4d74ecb913"
+    },
+    {
+      "path": "terrarium-14-4826-6099",
+      "hash": "sha256:85d25287cf450bd302d1a4277776d5647cce295e56db17e383d4c97e9e6ed5c3"
+    },
+    {
+      "path": "terrarium-14-4827-6099",
+      "hash": "sha256:4597f72788f7854ab169ce01769c85207c944d8b8ce420e544b44cdcead246c9"
+    },
+    {
+      "path": "terrarium-14-4825-6100",
+      "hash": "sha256:f61db62c6008e039b2f812c65b490317f2b5ab2f35f15da07f658748f0397ee8"
+    },
+    {
+      "path": "terrarium-14-4826-6100",
+      "hash": "sha256:52edf5f5910169ec1e4cfc28254e86dd226fdc5366f48add07e996771c6e280a"
+    },
+    {
+      "path": "terrarium-14-4827-6100",
+      "hash": "sha256:106f584d48a0a0e0e7dd1b075cc4a2211f1cab74cc43acbbdc43905faf5cd903"
+    }
+  ],
+  "gradedSettings": [],
+  "checks": {
+    "siteWidthMetres": 2855,
+    "resolution": 257,
+    "planetBase": 0,
+    "regionalBase": 0,
+    "deepestCourse": {
+      "samples": 32,
+      "planetMaxGap": 346.16,
+      "regionalMaxGap": -4.057
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views. Where underwater, this is a bed comparison only. Support there is judged against the water plane.",
+    "cutoutAtAnchor": false,
+    "deckApproaches": [
+      [
+        68.92,
+        59.19,
+        65.27
+      ],
+      [
+        55.28,
+        50.92,
+        49.98
+      ]
+    ],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 1254,
+    "bridgeLineFeatures": 800,
+    "roads": {
+      "joins": [
+        [
+          35184396273939,
+          -802.96,
+          -7.76,
+          68.92
+        ],
+        [
+          35184396273939,
+          -811.62,
+          -7.84,
+          68.92
+        ],
+        [
+          35184401002555,
+          -811.62,
+          -7.84,
+          68.92
+        ],
+        [
+          35184396273939,
+          1250.49,
+          -22.12,
+          55.28
+        ],
+        [
+          35184396273939,
+          1258.41,
+          -24.55,
+          55.28
+        ],
+        [
+          35184400991805,
+          1258.41,
+          -24.55,
+          55.28
+        ]
+      ],
+      "removed": 2113.846265739441,
+      "deckIds": [
+        35184396273939
+      ]
+    },
+    "roadUnits": "Joins list feature ID, local X and Z and deck height in metres. Removed length in metres is summed across replaced line segments and lanes.",
+    "approachUnits": "Deck elevation, staged planet height and regional ground elevation in metres at the two principal approaches. Raised connections are checked against their road joins."
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dr7.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr7.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "readOn": "2026-12-26",
+      "used": "Water outlines and stage probes using the published planet terrain."
+    }
+  ],
+  "notes": "The crossing runs toward Poughkeepsie along positive X. The replacement follows the mapped trail through both banks and clears the Hudson. The path meets its western and eastern joins at 68.92 and 55.28 m, within 0.15 and 0.44 m in plan. River piers pass below the 2.15 m surface. Isolated planet samples fall to about −354 m beneath the river, visible as spikes below the cut edge of the fixture. The regional field and water view confirm immersion without resolving bed depth.",
+  "water": {
+    "snapshotHash": "sha256:85dff69e22e45565891e991d93d81260c0d6d6778f29c7042004f789a313459b",
+    "tiles": [
+      {
+        "level": 15,
+        "x": 9651,
+        "z": 12198
+      },
+      {
+        "level": 15,
+        "x": 9651,
+        "z": 12199
+      },
+      {
+        "level": 15,
+        "x": 9652,
+        "z": 12198
+      },
+      {
+        "level": 15,
+        "x": 9652,
+        "z": 12199
+      },
+      {
+        "level": 15,
+        "x": 9653,
+        "z": 12198
+      },
+      {
+        "level": 15,
+        "x": 9653,
+        "z": 12199
+      },
+      {
+        "level": 15,
+        "x": 9654,
+        "z": 12198
+      },
+      {
+        "level": 15,
+        "x": 9654,
+        "z": 12199
+      }
+    ],
+    "heights": [
+      [
+        4184128842,
+        77.7080917596792
+      ],
+      [
+        4184128842,
+        100.36769154073696
+      ],
+      [
+        40573903,
+        2.15
+      ],
+      [
+        40573903,
+        2.15
+      ],
+      [
+        40573903,
+        2.15
+      ],
+      [
+        3347732702,
+        51.63842746680475
+      ]
+    ],
+    "units": "Water feature ID and surface elevation in metres. Repeated IDs can refer to separate polygons or tile parts."
+  }
 }

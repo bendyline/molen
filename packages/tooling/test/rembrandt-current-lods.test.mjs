@@ -6,6 +6,7 @@ import { MeshBufferBuilder } from '../../worldgen/dist/kernel.mjs';
 import { cross as meshCross, normalize } from '../../worldgen/scripts/authored-structure-mesh.mjs';
 import { rembrandtStudy } from '../../worldgen/scripts/rembrandt-tower-model.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../worldgen/scripts/standard-materials.mjs';
+import { expectLayeredTowerGround } from './fixtures/layered-tower-ground.mjs';
 import { runtimeLodFixture } from './fixtures/runtime-lod-fixture.mjs';
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { buildModelLandmarkLods } from '../scripts/source-runtime-lods.mjs';
@@ -117,7 +118,7 @@ it('retains full beacon, four corner pods, open crown galleries, four canopy col
       ts = geometry(bytes),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
     expect(Math.max(...ps.map((p) => p.max[1])), `${name} full beacon`).toBe(150);
-    expect(Math.min(...ps.map((p) => p.min[1])), `${name} ground`).toBe(0);
+    expectLayeredTowerGround(name, ts, ps);
     for (const x of [-6.2, -1.8, 1.8, 6.2]) {
       const d = nearest(ts, [x + 0.36, 2, 35], [0, 0, -1]);
       expect(d, `${name} canopy column`).toBeGreaterThan(6.4);

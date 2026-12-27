@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.illinois_state_capitol",
   "inputHash": "sha256:368a20f012f469f6399488d788db4e66497fa8595b0510440a130beb962d3f0f",
+  "sourceHash": "sha256:057e6d643ad87ab6a5b92fbeb385b96ac9b718a19ff60df9d7bcca054091ecb6",
+  "runtimeHash": "sha256:ffea98497c5a48b5abb7ecd9b3c89ae963fe567ee30af909f827ca7c1ac5ed7d",
   "placementHash": "sha256:985988b074a07c5261c8cb78e59c0bcac4e3d95eef8dc9d593aa375522b70583",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "illinois.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "illinois.state.capitol",
     "title": "Illinois State Capitol",
@@ -117,5 +125,477 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the mapped capitol and its seven parts. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_pano.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "East and south sides in snow: portico, belfries, mansards, porches of the drum."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_(7167050199).jpg",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "West and south sides, drum, dome ribs, lantern and staff; colours in sunlight."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:6T4A9446-HDR-3.jpg",
+      "author": "Lensofeli",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "North portico and west front at dusk: orders, windows, dormers, rusticated ground floor."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "illinois_state_capitol",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:ffea98497c5a48b5abb7ecd9b3c89ae963fe567ee30af909f827ca7c1ac5ed7d",
+          "deepest": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "deepestPointXZMax": [
+            13,
+            -66.1,
+            -0.794
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "open": 0,
+          "underCount": 146,
+          "modes": [
+            [
+              0.9,
+              247
+            ],
+            [
+              0.62,
+              238
+            ],
+            [
+              -1.2,
+              146
+            ],
+            [
+              0.12,
+              10
+            ],
+            [
+              0.4,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:6a2ce1b2b48019f676f46f49c4d8470ef0f6c2c67b025372bd374b0a11b5631b",
+          "deepest": [
+            -1.502,
+            -1.065,
+            -0.832,
+            -0.802
+          ],
+          "deepestPointXZMax": [
+            15.2,
+            -63,
+            -0.802
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.502,
+            -1.065,
+            -0.832,
+            -0.802
+          ],
+          "open": 0,
+          "underCount": 32,
+          "modes": [
+            [
+              -1.2,
+              32
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:282070b7f7076060677749a52b8b172dd689c5e571e88b29dfcec83410399af4",
+          "deepest": [
+            -1.494,
+            -1.057,
+            -0.817,
+            -0.794
+          ],
+          "deepestPointXZMax": [
+            13,
+            -66.1,
+            -0.794
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.494,
+            -1.057,
+            -0.817,
+            -0.794
+          ],
+          "open": 0,
+          "underCount": 48,
+          "modes": [
+            [
+              0.9,
+              158
+            ],
+            [
+              -1.2,
+              48
+            ],
+            [
+              0.2,
+              20
+            ],
+            [
+              0.4,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:78776273d1839c541d4fd31006013e6d435f7027f5478632d0fc26094ee9702e",
+          "deepest": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "deepestPointXZMax": [
+            13,
+            -66.1,
+            -0.794
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "open": 0,
+          "underCount": 146,
+          "modes": [
+            [
+              0.9,
+              244
+            ],
+            [
+              -1.2,
+              146
+            ],
+            [
+              0.4,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:1fbaf9d1de81c1641db7cb0f955b12e26b3a8e034d9828963e38dfe815e47e0e",
+          "deepest": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "deepestPointXZMax": [
+            13,
+            -66.1,
+            -0.794
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.495,
+            -0.945,
+            -0.821,
+            -0.794
+          ],
+          "open": 0,
+          "underCount": 146,
+          "modes": [
+            [
+              0.9,
+              247
+            ],
+            [
+              0.62,
+              238
+            ],
+            [
+              -1.2,
+              146
+            ],
+            [
+              0.12,
+              10
+            ],
+            [
+              0.4,
+              6
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "illinois.state.capitol",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -1.10002,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/416628799",
+        "version": 1
+      },
+      {
+        "id": "way/416628803",
+        "version": 1
+      },
+      {
+        "id": "way/416628805",
+        "version": 6
+      },
+      {
+        "id": "way/416628804",
+        "version": 3
+      },
+      {
+        "id": "way/416628802",
+        "version": 1
+      },
+      {
+        "id": "way/416628800",
+        "version": 1
+      },
+      {
+        "id": "way/416628801",
+        "version": 2
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 243,
+    "graded": {
+      "supports": {},
+      "base": 180.4,
+      "baseR": 180.4,
+      "structure": 180.4,
+      "modelMin": 179.1999969482422,
+      "modelMax": 297.29998779296875,
+      "planetGaps": [
+        -1.495389845669024,
+        -0.9327795505523682,
+        0.3432544446359316
+      ],
+      "regionalGaps": [
+        -1.4663311235958645,
+        -0.9251745286437654,
+        0.3696228364169656
+      ],
+      "baseVertices": 927,
+      "footings": [
+        -1.495389845669024,
+        -1.0209991137703582,
+        -0.8154064757447941
+      ],
+      "highestPoint": [
+        14.241622924804688,
+        -64.53849029541016
+      ],
+      "mappedParts": 7,
+      "nearby": 7
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8223-12429",
+      "hash": "sha256:75545f66874816c15735361b8d99d24e51f8fcf39c283a0b9be447224f6952d0"
+    },
+    {
+      "path": "world-13-2055-3107",
+      "hash": "sha256:b354d6dc9a9030de20ade54b0f17eb24894722681388a52ba2d1c594d6bdf9d0"
+    },
+    {
+      "path": "terrarium-14-4111-6214",
+      "hash": "sha256:aea0617e0a93eb51558c93ee52fc045f793b3549d2c98344ce7a325518e6640d"
+    },
+    {
+      "path": "illinois_state_capitol-bbox.json",
+      "hash": "sha256:9f88f82359cee3ec1d9f711ba48f56ce7accf17da1b73e5c82ce5b9d89a5da1f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:5717ae4347b92791b775a0619432fe6187f3c726595a7086f4ff3c2fdaddb393",
+      "camera": {
+        "eye": [
+          0,
+          717.8000000000001,
+          0
+        ],
+        "look": [
+          0,
+          180.4,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:94e9bd6b055418c635139bc4cffe21e455fd8d5bf9c066924c169570e5912bc1",
+      "camera": {
+        "eye": [
+          121.12975381675022,
+          210.4,
+          -57.68520382466794
+        ],
+        "look": [
+          9.998157048605613,
+          220.4,
+          0.1919782055804782
+        ],
+        "view": "east-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:10c84e474f81017e9f4b5c4da93a806c9861675116aeffb66d13445e40894680",
+      "camera": {
+        "eye": [
+          -94.10820800992448,
+          275.63600021362305,
+          133.66142213579562
+        ],
+        "look": [
+          -1.1277877815388413,
+          208.74400037765503,
+          -3.7723462925435367
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:6a2ce1b2b48019f676f46f49c4d8470ef0f6c2c67b025372bd374b0a11b5631b",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:db93d5a954afa92e9ef56ab0503392a27ce1b11a94618d3ee46fda915e131482",
+          "camera": {
+            "eye": [
+              121.12975381675022,
+              210.4,
+              -57.68520382466794
+            ],
+            "look": [
+              9.998157048605613,
+              220.4,
+              0.1919782055804782
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:282070b7f7076060677749a52b8b172dd689c5e571e88b29dfcec83410399af4",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:fddf5b1dab6d54262bdcb23a0cdd1b36611a0a8e918c72789685c1ce285abdd7",
+          "camera": {
+            "eye": [
+              121.12975381675022,
+              210.4,
+              -57.68520382466794
+            ],
+            "look": [
+              9.998157048605613,
+              220.4,
+              0.1919782055804782
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:78776273d1839c541d4fd31006013e6d435f7027f5478632d0fc26094ee9702e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:dba4166a1adef0d2874c9786a1654974440fe7f6202dad85f239c559105bec82",
+          "camera": {
+            "eye": [
+              121.12975381675022,
+              210.4,
+              -57.68520382466794
+            ],
+            "look": [
+              9.998157048605613,
+              220.4,
+              0.1919782055804782
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:1fbaf9d1de81c1641db7cb0f955b12e26b3a8e034d9828963e38dfe815e47e0e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:94e9bd6b055418c635139bc4cffe21e455fd8d5bf9c066924c169570e5912bc1",
+          "camera": {
+            "eye": [
+              121.12975381675022,
+              210.4,
+              -57.68520382466794
+            ],
+            "look": [
+              9.998157048605613,
+              220.4,
+              0.1919782055804782
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The drum centers on the mapped crossing and the north and south wings share the long block axis. The entry bases and side walls meet the lawn on both sides. No extra dome or second roof intersects the mapped parts."
 }

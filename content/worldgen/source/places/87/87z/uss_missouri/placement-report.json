@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.uss_missouri",
   "inputHash": "sha256:c53d27b3179a17c01c4a06c731249d6b4443a6aceb5489a45bfab16800710d02",
+  "sourceHash": "sha256:9165379b15761baab311b6205f4226ec26c5151fc1a203c6b23a0d5a321ac70c",
+  "runtimeHash": "sha256:59c36e55b909ddcc2e91a3c8895543bb27369f1e20abd1a9afd90a654d8b8c6a",
   "placementHash": "sha256:cacda14c18528d6a26530bf6fb1fba44897b5e471982237dac0384bedecc643e",
   "entry": {
     "id": "uss.missouri",
@@ -165,5 +167,233 @@
     "source": "https://www.openstreetmap.org/way/165627410",
     "note": "Afloat: Y = 0 is the World's water level at 2.1 m. Replaces the ship's outline, which the map holds as a building; the sheds on the pier stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.66497,
+    "anchor": [
+      -157.953376,
+      21.362121
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -126,
+          0,
+          -3,
+          -0.9,
+          -6.73
+        ],
+        [
+          -125.62,
+          0.16,
+          -3,
+          -0.9,
+          -6.73
+        ],
+        [
+          -125.24,
+          0.33,
+          -3,
+          -0.9,
+          -6.74
+        ],
+        [
+          -124.6,
+          0.61,
+          -3,
+          -0.9,
+          -6.74
+        ],
+        [
+          -123.97,
+          0.89,
+          -3,
+          -0.9,
+          -6.75
+        ],
+        [
+          -122.95,
+          1.35,
+          -3,
+          -0.9,
+          -6.76
+        ],
+        [
+          -121.94,
+          1.81,
+          -3,
+          -0.9,
+          -6.78
+        ],
+        [
+          -120.16,
+          2.58,
+          -3,
+          -0.9,
+          -6.8
+        ],
+        [
+          -118.38,
+          3.27,
+          -3,
+          -0.9,
+          -6.83
+        ],
+        [
+          -115.84,
+          4.13,
+          -3,
+          -0.9,
+          -6.87
+        ],
+        [
+          -113.3,
+          4.95,
+          -3,
+          -0.9,
+          -6.9
+        ],
+        [
+          -110.13,
+          5.91,
+          -3,
+          -0.9,
+          -6.91
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.9000148773193359,
+          "half": -1,
+          "probes": 51,
+          "below": 51,
+          "maxEmbed": 0.9000148773193359,
+          "minY": -0.8999999761581421
+        },
+        {
+          "maxGap": -0.9000148773193359,
+          "half": 1,
+          "probes": 51,
+          "below": 51,
+          "maxEmbed": 0.9000148773193359,
+          "minY": -0.8999999761581421
+        }
+      ],
+      "base": 2.1,
+      "baseR": 2.1,
+      "structure": 2.1,
+      "modelMin": -0.8999999761581421,
+      "modelMax": 55.099998474121094,
+      "planetGaps": [
+        -0.9000148773193359,
+        2.0999850034713745,
+        2.0999850034713745
+      ],
+      "regionalGaps": [
+        -16.427926784889223,
+        -6.011797452382325,
+        -1.020269317600082
+      ],
+      "baseVertices": 1242,
+      "mappedParts": 1,
+      "nearby": 16
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 2006,
+          "z": 14392
+        },
+        {
+          "level": 15,
+          "x": 2006,
+          "z": 14393
+        }
+      ],
+      "gridHash": "sha256:7b7859953665a2f174c12daedeb74c67cd2e42d9cfba0b079781ac3fd0bd0deb",
+      "withinFiveCentimetresOrBelow": 65,
+      "count": 65,
+      "largestSignedDeltaMetres": -0.9
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-2006-14392",
+      "hash": "sha256:bbdfabde5920ebd1d3ca591d41dbd759b126277d36d1bb90b72f41a4e1b3efd7"
+    },
+    {
+      "path": "hd-15-2006-14393",
+      "hash": "sha256:91cdb101d4be463ad587bba265567c71aab0a0bed4045dc6166dc2d3a4acc420"
+    },
+    {
+      "path": "world-13-501-3598",
+      "hash": "sha256:e326177ea3e368c4aefb5ddaf6bba655352ab5cc61a65a0426d727ebb622bbcb"
+    },
+    {
+      "path": "terrarium-14-1003-7196",
+      "hash": "sha256:64d4899479e7d2311bae5834fdaf31143942d1f71900cfe41ca5da2c478ae14e"
+    },
+    {
+      "path": "uss_missouri-stage.json",
+      "hash": "sha256:277e75f24a797740903a75962faf2c1c655e24fc8f11858173f6df26afea7bb9"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:eb0806f2b5024ac866a426166a2ae45d139e241ac443c9eeb22bec35977bf267",
+      "camera": {
+        "eye": [
+          0,
+          802.1,
+          0
+        ],
+        "look": [
+          0,
+          19.700000000000003,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:33982bd9dabb88a328e85ebdca3b96436a1517a7497f0c910e9204ba12fbb414",
+      "camera": {
+        "eye": [
+          425.2596992543181,
+          213.036,
+          236.86783278049163
+        ],
+        "look": [
+          0,
+          19.700000000000003,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f3e89ca638a2edb7708c1feef0d7a538604da1f036f9dfbc326b8acba00dc6c8",
+      "camera": {
+        "eye": [
+          -425.2596992543181,
+          213.036,
+          -236.86783278049163
+        ],
+        "look": [
+          0,
+          19.700000000000003,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The ship sits lengthwise beside Ford Island with its bow towards the northeast. The mapped sheds stay separate. Contact here means immersion at the harbour surface. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The water edge is illustrative at the recorded level."
 }

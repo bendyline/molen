@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.monadnock_building",
   "inputHash": "sha256:b9bd55df4557fba63da11521311bf18e4e94e75f525a7a4b8c46b6cef2024505",
+  "sourceHash": "sha256:a0c8ba2d86602156ef36123063a63f4192b28b9c655994a288a064bebf994f11",
+  "runtimeHash": "sha256:ed7739ac28fe9bc2882503d9cee73385f15bafe5354198a4a5f5620fc92e2765",
   "placementHash": "sha256:c08b4c1f8a7ed691fa5bb9edefde600457a658d4682ebf5554b290017a25b130",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "monadnock.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "monadnock.building",
     "title": "Monadnock Building",
@@ -53,5 +61,506 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the one mapped building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Monadnock.jpg",
+      "author": "David K. Staub",
+      "license": "CC BY-SA 2.5",
+      "accessed": "2026-12-26",
+      "observation": "North-east corner, granite entrance, colours."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Monadnock_Building_South_Facade.jpg",
+      "author": "Zol87",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "South front: pairs of windows, bay, arcade, attic, cornice."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Monadnock_Building_Elevated_East.jpg",
+      "author": "Zol87",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Southern half on Dearborn Street: order of bays, base, entablature."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "monadnock_building",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:ed7739ac28fe9bc2882503d9cee73385f15bafe5354198a4a5f5620fc92e2765",
+          "deepest": [
+            -1.306,
+            -1.173,
+            -1.15,
+            -1.1
+          ],
+          "deepestPointXZMax": [
+            -10.42,
+            -61.32,
+            -1.1
+          ],
+          "datum": [
+            -0.052,
+            0.023,
+            0.085,
+            0.097
+          ],
+          "belowAndAtDatum": [
+            -1.306,
+            -1.153,
+            0.047,
+            0.097
+          ],
+          "open": 5,
+          "underCount": 148,
+          "modes": [
+            [
+              -1.2,
+              104
+            ],
+            [
+              0.1,
+              49
+            ],
+            [
+              0,
+              36
+            ],
+            [
+              0.4,
+              30
+            ],
+            [
+              0.5,
+              29
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:524fb2423bfca01a1d1b262f611a961bc162f98ebd400016d492082ec26b8c51",
+          "deepest": [
+            -1.306,
+            -1.172,
+            -1.153,
+            -1.101
+          ],
+          "deepestPointXZMax": [
+            -10.1,
+            -61,
+            -1.101
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.306,
+            -1.172,
+            -1.153,
+            -1.101
+          ],
+          "open": 0,
+          "underCount": 8,
+          "modes": [
+            [
+              -1.2,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:e8d754102a716d91b3eba764ddf6f77eff3c8158b900ec4fe504da2572e4f7a6",
+          "deepest": [
+            -1.306,
+            -1.173,
+            -1.153,
+            -1.1
+          ],
+          "deepestPointXZMax": [
+            -10.42,
+            -61.32,
+            -1.1
+          ],
+          "datum": [
+            -0.033,
+            0.042,
+            0.056,
+            0.097
+          ],
+          "belowAndAtDatum": [
+            -1.306,
+            -0.018,
+            0.051,
+            0.097
+          ],
+          "open": 1,
+          "underCount": 22,
+          "modes": [
+            [
+              0.5,
+              56
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              -1.2,
+              8
+            ],
+            [
+              0.4,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:c66d6242d5416733c7d91a64fd011438611a984f465062dc3f49057b4d1ad36f",
+          "deepest": [
+            -1.306,
+            -1.173,
+            -1.15,
+            -1.1
+          ],
+          "deepestPointXZMax": [
+            -10.42,
+            -61.32,
+            -1.1
+          ],
+          "datum": [
+            -0.052,
+            0.026,
+            0.086,
+            0.097
+          ],
+          "belowAndAtDatum": [
+            -1.306,
+            -1.155,
+            0.047,
+            0.097
+          ],
+          "open": 5,
+          "underCount": 138,
+          "modes": [
+            [
+              -1.2,
+              104
+            ],
+            [
+              0.5,
+              27
+            ],
+            [
+              0,
+              26
+            ],
+            [
+              1.4,
+              16
+            ],
+            [
+              -0.2,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:e29c21372466455a86468226cb3eedfc7130f334b4208887dc286f5f9fc8bd84",
+          "deepest": [
+            -1.306,
+            -1.173,
+            -1.15,
+            -1.1
+          ],
+          "deepestPointXZMax": [
+            -10.42,
+            -61.32,
+            -1.1
+          ],
+          "datum": [
+            -0.052,
+            0.023,
+            0.085,
+            0.097
+          ],
+          "belowAndAtDatum": [
+            -1.306,
+            -1.153,
+            0.047,
+            0.097
+          ],
+          "open": 5,
+          "underCount": 148,
+          "modes": [
+            [
+              -1.2,
+              104
+            ],
+            [
+              0.1,
+              49
+            ],
+            [
+              0,
+              36
+            ],
+            [
+              0.4,
+              30
+            ],
+            [
+              0.5,
+              29
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "monadnock.building",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0.93003,
+    "siteGrades": [
+      {
+        "name": "art-institute-of-chicago-front",
+        "elevation": 181.5,
+        "gradeHash": "sha256:ef8ba84824c534349ab4a9f573369a6511ef345b613a0bb8ced53c84ea182671",
+        "basis": "Sidewalk of Michigan Avenue before the steps; the elevation data sink under the building toward the railway."
+      },
+      {
+        "name": "art-institute-of-chicago-modern-wing",
+        "elevation": 183.4,
+        "gradeHash": "sha256:31d9d19c3ecd7292359ec954aa7ff74db7d8c544d63d70739ab4ed6abf44a5d2",
+        "basis": "Monroe Street and Columbus Drive at the Modern Wing; the elevation data smooth the railway trench into its site."
+      },
+      {
+        "name": "art-institute-of-chicago-court",
+        "elevation": 178.6,
+        "gradeHash": "sha256:9338f57738c6b1b7c304261f34f2403e736dbe14cd98d9ac98fc8df15ca99f3e",
+        "basis": "Floor of McKinlock Court, a storey below the streets."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/73671128",
+        "version": 13,
+        "name": "Monadnock Building",
+        "classification": "office"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 188,
+    "graded": {
+      "supports": {},
+      "base": 181.4,
+      "baseR": 181.4,
+      "structure": 181.4,
+      "modelMin": 180.1999969482422,
+      "modelMax": 250.9199981689453,
+      "planetGaps": [
+        -1.3060705661773682,
+        -1.1534826755523682,
+        0.046514272689819336
+      ],
+      "regionalGaps": [
+        -1.2754811931704353,
+        -1.1623718932933116,
+        0.09687263680802971
+      ],
+      "baseVertices": 397,
+      "footings": [
+        -1.3060705661773682,
+        -1.1534826755523682,
+        -1.1534826755523682
+      ],
+      "highestPoint": [
+        6.403076171875,
+        -61.47203063964844
+      ],
+      "mappedParts": 2,
+      "nearby": 41
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8407-12178",
+      "hash": "sha256:b6720f350faeaab2ad52e5d46f27f85474321f2f1b730b427b7724d739efb5b8"
+    },
+    {
+      "path": "hd-15-8407-12179",
+      "hash": "sha256:7c047cb48825c0d3dcdc4c9e5d36284613767576a39762bcd6a3a2756850afe8"
+    },
+    {
+      "path": "world-13-2101-3044",
+      "hash": "sha256:3f828c6de355d63b14747135319c4fef1cade22ebd5241a72f648dd1dc527be6"
+    },
+    {
+      "path": "terrarium-14-4203-6089",
+      "hash": "sha256:f1f17f993ecd33ad3012d1c2e77b72741eedd1ee8adc2b389810b0cf841c2503"
+    },
+    {
+      "path": "monadnock_building-bbox.json",
+      "hash": "sha256:19cab6b628ae92e1d2f4d0cd7a9e9e96e76ad9a47186f8b091ced5a914543efe"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:99a770875ae7829fd02eddceda5c5a0d49d726baf3301d989f680558af1a7510",
+      "camera": {
+        "eye": [
+          0,
+          619.8000000000001,
+          0
+        ],
+        "look": [
+          0,
+          181.4,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3b9f2896e12fb5002d2768e77946409b2b102acd23885449c797ded6da985fd2",
+      "camera": {
+        "eye": [
+          46.305622800802674,
+          236.4,
+          -104.76540124024623
+        ],
+        "look": [
+          1.28555989054278,
+          209.4,
+          -44.026666189570015
+        ],
+        "view": "jackson-corner"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f29cb67d9a22e8e931b4234f19541f9b0661d7def7849a3ac3d193c3fc501b05",
+      "camera": {
+        "eye": [
+          -23.482926893389504,
+          249.15779869079591,
+          164.54961294366794
+        ],
+        "look": [
+          0.0044635977921191556,
+          198.37279920578004,
+          0.2749633911751637
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:524fb2423bfca01a1d1b262f611a961bc162f98ebd400016d492082ec26b8c51",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:6e0452caccf6d0190575daf10b9c88b0fe84e3ba030d327a2450b01a002c715c",
+          "camera": {
+            "eye": [
+              46.305622800802674,
+              236.4,
+              -104.76540124024623
+            ],
+            "look": [
+              1.28555989054278,
+              209.4,
+              -44.026666189570015
+            ],
+            "view": "jackson-corner"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:e8d754102a716d91b3eba764ddf6f77eff3c8158b900ec4fe504da2572e4f7a6",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:bf9ea03b081b39349fcdfbd7aaa7da8e1d2cedbb720a262f245b21dd2f9d3f51",
+          "camera": {
+            "eye": [
+              46.305622800802674,
+              236.4,
+              -104.76540124024623
+            ],
+            "look": [
+              1.28555989054278,
+              209.4,
+              -44.026666189570015
+            ],
+            "view": "jackson-corner"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c66d6242d5416733c7d91a64fd011438611a984f465062dc3f49057b4d1ad36f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:e4848b7dc71ac5f541eb694997cb7b092eec6e8fcdc77cbeb497f4c39cc00492",
+          "camera": {
+            "eye": [
+              46.305622800802674,
+              236.4,
+              -104.76540124024623
+            ],
+            "look": [
+              1.28555989054278,
+              209.4,
+              -44.026666189570015
+            ],
+            "view": "jackson-corner"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e29c21372466455a86468226cb3eedfc7130f334b4208887dc286f5f9fc8bd84",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:3b9f2896e12fb5002d2768e77946409b2b102acd23885449c797ded6da985fd2",
+          "camera": {
+            "eye": [
+              46.305622800802674,
+              236.4,
+              -104.76540124024623
+            ],
+            "look": [
+              1.28555989054278,
+              209.4,
+              -44.026666189570015
+            ],
+            "view": "jackson-corner"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The footprint fills a narrow north to south strip of the Loop. Small offsets at the wall datum are backed by a buried plinth, with over a metre of embedment at the lowest samples."
 }

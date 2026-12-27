@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.basilica_saint_louis_king_of_france",
   "inputHash": "sha256:6e30e56508b96a6936fdd68d78315f294e5d356162a88191e61baa0b7c011618",
+  "sourceHash": "sha256:15f96e5eaae39e3e19dbee918b00aeedab7864f641f8adf9c521fac2209d8eaf",
+  "runtimeHash": "sha256:2477ac1b1c5e63b0a35ab79fcd79092b73a6753db80ef96189b415f29923ec5d",
   "placementHash": "sha256:f81ffc4da684ab3cf759e211972957db2c1052a81cb55c19cd6e8cb491678f17",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "basilica.saint.louis.king.of.france",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "basilica.saint.louis.king.of.france",
     "title": "Basilica of Saint Louis, King of France",
@@ -85,5 +93,172 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin inside the nave, +Z the portico on Walnut Street, +X toward the Arch grounds. The outline runs 1.5 m or more outside the mapped church and museum wing. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:a76c3c524baefcee17e81ece977c4c32b98bae22b65d2cf2af35167779ff3b2e",
+  "fixtureHash": "sha256:62bf17a1048863b92812fdc9007f593cb9cbeea35dc1c8527f2920f5f256f4ab",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:80ade96181991b1e23659f205bad3106ef0caf57f60a977236e6dbaa8157c94a",
+      "camera": {
+        "eye": [
+          0,
+          1186.45,
+          0
+        ],
+        "look": [
+          0,
+          136.45,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:905f79b8ab203c8b42387d4d0cc669bf378a8688c7632580cc9ab7b518bca119",
+      "camera": {
+        "eye": [
+          31.695825264976982,
+          170.25100105285642,
+          58.39871041845545
+        ],
+        "look": [
+          8.279914223991895,
+          151.45700065612792,
+          -3.533587376157912
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:18d75a5545e3661b6b1f85b1c8a8f791118b1e1704eef067939f01d4d5331a6f",
+      "camera": {
+        "eye": [
+          -11.376452841129119,
+          175.03800140380858,
+          -72.22190686208816
+        ],
+        "look": [
+          8.279914223991895,
+          146.92000045776365,
+          -3.533587376157912
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:54f992d46da2f74831c6ed74904b1ea341f899cbc028da49ce0de956cbc4aec9",
+      "camera": {
+        "eye": [
+          -15.41651217100422,
+          141.45,
+          53.845437619925406
+        ],
+        "look": [
+          -2.945638532130214,
+          150.45,
+          13.739112549143403
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:895991a1fbdb8096cb1a0fb65d65756713775375e73644cfb3dc7b6f3a35bb1b",
+      "camera": {
+        "eye": [
+          -50.37342349828462,
+          145.45,
+          34.792502138570974
+        ],
+        "look": [
+          -1.754230384181374,
+          149.45,
+          5.737828488131626
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 105,
+    "resolution": 137,
+    "buildingPieces": 4,
+    "removedBuildingIds": [
+      35184414734624,
+      35185499419395
+    ],
+    "identifiedFeatures": [
+      35185499419395,
+      35184414734624
+    ],
+    "bottomRanges": [
+      [
+        -5.681836853304276,
+        -4.975015952716831,
+        -4.937953505631867
+      ],
+      [
+        -5.679571563924128,
+        -4.9749967393149745,
+        -4.937985022478188
+      ]
+    ],
+    "baseVertices": 618,
+    "modelMin": 131.4499969482422,
+    "modelMax": 171.35000610351562,
+    "grades": [
+      {
+        "name": "basilica-saint-louis-king-of-france-expressway-cut",
+        "hash": "sha256:f34a7e500fd2247a994cf9d35d0d8da747179a2dde6c3dbb1c798587d98b21bf"
+      },
+      {
+        "name": "basilica-saint-louis-king-of-france-forecourt",
+        "hash": "sha256:956db365ac4625cc8a161ab1deacab26ab544d1851d11e6a2d46e47aa77717bf"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2043-3141",
+      "hash": "sha256:9990e40e7d55cce8004b19f0c9eb3eea6393aa3896649fbeb6e469bcecd4e0c9"
+    },
+    {
+      "path": "hd-15-8174-12567",
+      "hash": "sha256:63d15ad756cd4b3bc2fe327ae8d1710f2dce18a498f31359096dc03e4b827314"
+    },
+    {
+      "path": "hd-15-8175-12567",
+      "hash": "sha256:90b30442e8e17de3af096ae86d1e353f4a27ab29e5bfac23f11c65000d6415fa"
+    },
+    {
+      "path": "14-4087-6283.png",
+      "hash": "sha256:f5ab7048240299d2f64a885d412e95825571d9bbef8c942cf32e58e8d287e9db"
+    }
+  ],
+  "notes": "The front colonnade opens toward Walnut Street with the lower wing on the Arch side. Both mapped pieces clear. The graded lawn meets the entry and covers the deep exposed walls of the flat preview."
 }

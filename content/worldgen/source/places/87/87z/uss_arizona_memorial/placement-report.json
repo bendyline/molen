@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.uss_arizona_memorial",
   "inputHash": "sha256:4e00af18e0fe6ea41b1790360b735737046bfeb0d3a230ee20f2bb505e2c2152",
+  "sourceHash": "sha256:2d09eed97ea6ca5fe0b50630427b5f15b10763067da4b64d59383d5728296fce",
+  "runtimeHash": "sha256:64d893c35b7e9d9ceac06ec65fcbbb5b433258f0eaf7ae3efcc28f38c047159e",
   "placementHash": "sha256:4f8fb9e4886622efa6bf0e08c7b2fcb82373314373beb2886f4b4b1c145ffeca",
   "entry": {
     "id": "uss.arizona.memorial",
@@ -91,5 +93,233 @@
     "source": "https://www.openstreetmap.org/way/51804371",
     "note": "Stands in the water of Pearl Harbor: Y = 0 is the World's water level at 2.1 m. The hall and the mapped turret ring are replaced; landing, gangway and quays are not buildings in the map. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.178171,
+    "anchor": [
+      -157.9500124,
+      21.364882
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          5.6,
+          19.8,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          5.54,
+          20.5,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          5.38,
+          21.19,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          5.11,
+          21.84,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          4.74,
+          22.45,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          4.28,
+          22.98,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          3.75,
+          23.44,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          3.14,
+          23.81,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          2.49,
+          24.08,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          1.8,
+          24.24,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          1.1,
+          24.3,
+          -0.6,
+          1.5,
+          0.5
+        ],
+        [
+          0.4,
+          24.24,
+          -0.6,
+          1.5,
+          0.5
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 1.4999850988388062,
+          "half": -1,
+          "probes": 66,
+          "below": 12,
+          "maxEmbed": 0.9000148773193359,
+          "minY": -0.8999999761581421
+        },
+        {
+          "maxGap": 1.4999850988388062,
+          "half": 1,
+          "probes": 70,
+          "below": 16,
+          "maxEmbed": 0.9000148773193359,
+          "minY": -0.8999999761581421
+        }
+      ],
+      "base": 2.1,
+      "baseR": 2.1,
+      "structure": 2.1,
+      "modelMin": -0.8999999761581421,
+      "modelMax": 22.700000762939453,
+      "planetGaps": [
+        -0.9000148773193359,
+        0.09998510032892227,
+        1.4999850988388062
+      ],
+      "regionalGaps": [
+        -6.170477437371574,
+        -0.9000318273901939,
+        0.49996817111968994
+      ],
+      "baseVertices": 528,
+      "mappedParts": 2,
+      "nearby": 1
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 2006,
+          "z": 14392
+        },
+        {
+          "level": 15,
+          "x": 2007,
+          "z": 14392
+        }
+      ],
+      "gridHash": "sha256:544775542b7299f19951b38e8487da4efc6c2dcbe6826d9a0ad59161ac2ab33c",
+      "withinFiveCentimetresOrBelow": 28,
+      "count": 28,
+      "largestSignedDeltaMetres": -0.9
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-2006-14392",
+      "hash": "sha256:bbdfabde5920ebd1d3ca591d41dbd759b126277d36d1bb90b72f41a4e1b3efd7"
+    },
+    {
+      "path": "hd-15-2007-14392",
+      "hash": "sha256:18203c0cb06f40c2a52ab20fbfaa7c24f86a379d7450745feca4e2a0ba92ca4a"
+    },
+    {
+      "path": "world-13-501-3598",
+      "hash": "sha256:e326177ea3e368c4aefb5ddaf6bba655352ab5cc61a65a0426d727ebb622bbcb"
+    },
+    {
+      "path": "terrarium-14-1003-7196",
+      "hash": "sha256:64d4899479e7d2311bae5834fdaf31143942d1f71900cfe41ca5da2c478ae14e"
+    },
+    {
+      "path": "uss_arizona_memorial-stage.json",
+      "hash": "sha256:3ba9e6650102f5239b13d3b198c7db11d238573715512e6270de12e95de07c85"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d786815d49804a47c26b4b70451218defbd17b976f306275e1707570bb6d37e0",
+      "camera": {
+        "eye": [
+          0,
+          802.1,
+          0
+        ],
+        "look": [
+          0,
+          10.9,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4d8d9ddbd3020d736a3baec9043443264f906b427a1e11cfd14cfa8e4703d4a3",
+      "camera": {
+        "eye": [
+          130.47725098971367,
+          107.568,
+          -205.45980745188893
+        ],
+        "look": [
+          0,
+          10.9,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:434367436b1756b78ce4686daa57d8184b939163bd7b3006fa8086174ca3e21d",
+      "camera": {
+        "eye": [
+          -130.47725098971367,
+          107.568,
+          205.45980745188893
+        ],
+        "look": [
+          0,
+          10.9,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The hall and turret ring follow separate outlines, clear of land at the harbour surface near 2.15 m. Synthetic houses in the lighting test are excluded from the harbour check. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The water edge is illustrative at the recorded level."
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.our_lady_of_the_pillar_mother_church_ouro_preto",
   "inputHash": "sha256:ec914872cb98b3d08c75ececc997096a3864bd49de6efb508e2e45588c00d1d7",
+  "sourceHash": "sha256:c8ea18989852e0e557879cffa62ad4f5ee58a23eb1fa7210afb736fd3dcd4e44",
+  "runtimeHash": "sha256:364ab5d2a548b8e55b719fa8f1cb56d357a8944e76f6700bc709bac10b6618c3",
   "placementHash": "sha256:5e29d5037fed2f3fba5b3a9a84e93b6237c1a77c87000b0b787ef46f730953e1",
   "entry": {
     "id": "our.lady.of.the.pillar.mother.church.ouro.preto",
@@ -53,5 +55,222 @@
     "source": "https://www.openstreetmap.org/way/193045630",
     "note": "Y = 0 is the square at the doors, graded level at 1079.5 m; the walls run down into the slope behind. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -2.025106,
+    "anchor": [
+      -43.507506,
+      -20.3868025
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -7.18,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          7.18,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -7.18,
+          27.52,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -6.38,
+          27.52,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -6.38,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -6.28,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -7.42,
+          27.3,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -4.11,
+          27.52,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -3.21,
+          27.64,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -3.21,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -4.11,
+          27.25,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -7.54,
+          24.3,
+          -1.4,
+          -1.4,
+          -1.4
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.399984359741211,
+          "half": -1,
+          "probes": 45,
+          "below": 45,
+          "maxEmbed": 4.999959945678711,
+          "minY": 1074.5
+        },
+        {
+          "maxGap": -1.399984359741211,
+          "half": 1,
+          "probes": 45,
+          "below": 45,
+          "maxEmbed": 4.999959945678711,
+          "minY": 1074.5
+        }
+      ],
+      "base": 1079.5,
+      "baseR": 1079.5,
+      "structure": 1079.5,
+      "modelMin": 1074.5,
+      "modelMax": 1100.0999755859375,
+      "planetGaps": [
+        -4.999959945678711,
+        -1.399984359741211,
+        1.418017082134611
+      ],
+      "regionalGaps": [
+        -5.549204760113753,
+        -1.399984359741211,
+        0.18658593087047848
+      ],
+      "baseVertices": 540,
+      "mappedParts": 1,
+      "nearby": 12
+    },
+    "siteGrades": [
+      "our-lady-of-the-pillar-mother-church-ouro-preto-front"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 12423,
+          "z": 18280
+        }
+      ],
+      "gridHash": "sha256:6f31aee814b720cad5f3bd230ba26c3c547c09786a08ddde3adf283e08442c77",
+      "withinFiveCentimetresOrBelow": 7,
+      "count": 7,
+      "largestSignedDeltaMetres": -3.06
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-12423-18280",
+      "hash": "sha256:3a8e645b49fe840bc5d62c1b42874991beebee1a8cbb60643c9fdd8c09a97f9c"
+    },
+    {
+      "path": "world-13-3105-4570",
+      "hash": "sha256:363ca096cea16d078598ad20a7be4ad58871515b45237290b817e15c384681d9"
+    },
+    {
+      "path": "terrarium-14-6211-9140",
+      "hash": "sha256:e10a0c4a390142d89050bad1974ce2adff26fa28f436e23a56dfdfe67c8f4c06"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:2f0442518a15e09f4600966209bc55ceca2f9a3682170c0bc1f9ed90e3921aa3",
+      "camera": {
+        "eye": [
+          0,
+          1879.5,
+          0
+        ],
+        "look": [
+          0,
+          1083.34,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:71bad92f2f2f48bd1d5348b1b0150947df1ab9e083c4cabd08ee207c51c3dcde",
+      "camera": {
+        "eye": [
+          -106.03540154303926,
+          1125.5224,
+          -6.016709779142175
+        ],
+        "look": [
+          0,
+          1083.34,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:5e6bdbfe51cdcc332a375b7f2b520b71d0edbca66be98fa6f77ace827e7e7156",
+      "camera": {
+        "eye": [
+          106.03540154303926,
+          1125.5224,
+          6.016709779142175
+        ],
+        "look": [
+          0,
+          1083.34,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The towers face the open square at the short end. Rear walls extend into the sloping grade. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

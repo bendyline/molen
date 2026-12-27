@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.casa_loma",
   "inputHash": "sha256:38a714b032eaae2f305bc70bd99706e4f11ebc8a13bf11377d8491943af32fdc",
+  "sourceHash": "sha256:930bc439003e667d20de7c894d50f32784a28c5fbef4becce7cff295fea14659",
+  "runtimeHash": "sha256:54796475cb7e5da505c4c6df91e125f02016a526eb0a23c81b6f36084167d134",
   "placementHash": "sha256:9ee109e5e1175f97918d972d8d249914767b8e3cfc24702adb313947e247806e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "casa.loma",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "casa.loma",
     "title": "Casa Loma",
@@ -236,5 +244,527 @@
     "source": "https://www.openstreetmap.org/way/198471666",
     "note": "Origin in the middle of the mapped building, +Z south-south-east over the garden, +X east along it (heading 18.7 degrees, along the mapped walls). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_Loma_overview_(14136863784).jpg",
+      "author": "Navjot Singh",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "From the south-west: Norman tower with stepped battlements and chimney, corner turret with a stone cone, balcony, crown of the stair turret, square turret, Scottish tower."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_Loma_From_Gardens_(9159951775).jpg",
+      "author": "Richie Diesterheft",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "The whole garden front: bays of the hall, square turret with the red pyramid, stepped gable, Scottish tower with its arcaded stage, porch, terrace wall and stair."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_Loma_From_Gardens_3_(9159953027).jpg",
+      "author": "Richie Diesterheft",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "The east half of the garden front from nearer: windows of the turret and gable, porch arches, brackets of the tower."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "casa_loma",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:54796475cb7e5da505c4c6df91e125f02016a526eb0a23c81b6f36084167d134",
+          "deepest": [
+            -6.185,
+            -5.65,
+            -5.354,
+            -5.318
+          ],
+          "deepestPointXZMax": [
+            35.5,
+            52,
+            -5.318
+          ],
+          "datum": [
+            -0.286,
+            0.106,
+            2.046,
+            2.636
+          ],
+          "belowAndAtDatum": [
+            -9.366,
+            -1.55,
+            2.228,
+            4.477
+          ],
+          "open": 246,
+          "underCount": 798,
+          "modes": [
+            [
+              -1.6,
+              420
+            ],
+            [
+              0.5,
+              100
+            ],
+            [
+              -7,
+              40
+            ],
+            [
+              -7.5,
+              37
+            ],
+            [
+              0.7,
+              33
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:2d0c961fc17ef2f98c15aa3697584f9eb3413f94095c87edc4d2190ceda073e7",
+          "deepest": [
+            -6.185,
+            -5.65,
+            -5.354,
+            -5.318
+          ],
+          "deepestPointXZMax": [
+            35.5,
+            52,
+            -5.318
+          ],
+          "datum": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "belowAndAtDatum": [
+            -9.366,
+            -1.55,
+            1.153,
+            2.228
+          ],
+          "open": 25,
+          "underCount": 151,
+          "modes": [
+            [
+              -1.6,
+              108
+            ],
+            [
+              -7.5,
+              11
+            ],
+            [
+              -5,
+              8
+            ],
+            [
+              -9,
+              8
+            ],
+            [
+              -10,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:994cb4aa744f858eecc3a2462324818d41a4c012440dcc8f75efc6d8f01e65b4",
+          "deepest": [
+            -6.185,
+            -5.65,
+            -5.354,
+            -5.318
+          ],
+          "deepestPointXZMax": [
+            35.5,
+            52,
+            -5.318
+          ],
+          "datum": [
+            0.034,
+            0.05,
+            1.076,
+            1.076
+          ],
+          "belowAndAtDatum": [
+            -9.366,
+            -1.55,
+            1.848,
+            4.477
+          ],
+          "open": 76,
+          "underCount": 310,
+          "modes": [
+            [
+              -1.6,
+              135
+            ],
+            [
+              0.5,
+              29
+            ],
+            [
+              -7.5,
+              21
+            ],
+            [
+              0.3,
+              18
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:bcddc6121647325876c2147f22b282871f4ed8bfafdad85eca1e94e18585feb4",
+          "deepest": [
+            -6.185,
+            -5.65,
+            -5.354,
+            -5.318
+          ],
+          "deepestPointXZMax": [
+            35.5,
+            52,
+            -5.318
+          ],
+          "datum": [
+            0.034,
+            0.05,
+            1.088,
+            1.088
+          ],
+          "belowAndAtDatum": [
+            -9.366,
+            -1.55,
+            2.228,
+            4.477
+          ],
+          "open": 165,
+          "underCount": 635,
+          "modes": [
+            [
+              -1.6,
+              358
+            ],
+            [
+              0.5,
+              77
+            ],
+            [
+              -7.5,
+              33
+            ],
+            [
+              -3.1,
+              29
+            ],
+            [
+              0.3,
+              24
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:244c1a735c8f8b99fef7bbdaa191463cee13437f5b3d5bacb79c4df5290e0d06",
+          "deepest": [
+            -6.185,
+            -5.65,
+            -5.354,
+            -5.318
+          ],
+          "deepestPointXZMax": [
+            35.5,
+            52,
+            -5.318
+          ],
+          "datum": [
+            -0.286,
+            0.106,
+            2.046,
+            2.636
+          ],
+          "belowAndAtDatum": [
+            -9.366,
+            -1.55,
+            2.228,
+            4.477
+          ],
+          "open": 246,
+          "underCount": 798,
+          "modes": [
+            [
+              -1.6,
+              420
+            ],
+            [
+              0.5,
+              100
+            ],
+            [
+              -7,
+              40
+            ],
+            [
+              -7.5,
+              37
+            ],
+            [
+              0.7,
+              33
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "casa.loma",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 18.70002,
+    "siteGrades": [
+      {
+        "name": "casa-loma-court-and-garden",
+        "elevation": 149.5,
+        "gradeHash": "sha256:bdfb457df883dc99bed6768bd9b7b000cfe1a2d56601127ee7d3bbe73586d4cf",
+        "basis": "Survey of 2023: entrance court at 149.5 to 149.8 m, garden under the terrace wall at 145.9 m. The World surface holds part of the building (150.8 m at the north-east) and has no terrace step; the ground is set just under the model paving."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/198471666",
+        "version": 21,
+        "name": "Casa Loma",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 302,
+    "graded": {
+      "supports": {},
+      "base": 149.55,
+      "baseR": 149.55,
+      "structure": 149.55,
+      "modelMin": 139.5500030517578,
+      "modelMax": 191.0500030517578,
+      "planetGaps": [
+        -9.3663556485983,
+        -0.27502088878145514,
+        4.61773936455711
+      ],
+      "regionalGaps": [
+        -9.35818395785509,
+        -0.49554726881592615,
+        4.250012636184692
+      ],
+      "baseVertices": 5665,
+      "footings": [
+        -5.649981260299683,
+        -5.35404247290171,
+        -5.317621775117686
+      ],
+      "highestPoint": [
+        -71.23530578613281,
+        64.01852416992188
+      ],
+      "mappedParts": 2,
+      "nearby": 281
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9155-11955",
+      "hash": "sha256:2a28914ad31ef4743ec1a37215a75e196d43c7bca9f88f48040ef5f00f2929a4"
+    },
+    {
+      "path": "hd-15-9156-11955",
+      "hash": "sha256:e711781be0f9c4c9ef856c14593cf7ed3f5b3bbbb0cafaf38cdbd7efc0d4b031"
+    },
+    {
+      "path": "world-13-2288-2988",
+      "hash": "sha256:a0d16a642ff9aa633b5d3251035e8efacff663e290c5bf824832e69153b79ae8"
+    },
+    {
+      "path": "world-13-2289-2988",
+      "hash": "sha256:226115ee9313184418d89c9ea8339df1b9f6f4e2e6a76bcec3811f4a3876f673"
+    },
+    {
+      "path": "terrarium-14-4577-5977",
+      "hash": "sha256:6a09125e96c894a26bc5dd1b139b23b298936259cb66f3f3fe8c45a6d60aa8fc"
+    },
+    {
+      "path": "terrarium-14-4578-5977",
+      "hash": "sha256:e9662844b38dab4da059f644436fc525bbe09c5f910817dec4f97340322ad78c"
+    },
+    {
+      "path": "casa_loma-bbox.json",
+      "hash": "sha256:0f8ef622034cde4d8189618952b447c550719d137dfd0ed87a5c5ca46a33e9eb"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:889adfda468808429efe1d9f71aa8d6eea646d3909aa564de4abc317b931f7f6",
+      "camera": {
+        "eye": [
+          0,
+          793.1500000000001,
+          0
+        ],
+        "look": [
+          0,
+          149.55,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0f6dbf588838acf738f35bd7f7960f28c8dbefe5fe2cc70897551d717e8df4df",
+      "camera": {
+        "eye": [
+          4.169221947751108,
+          171.55,
+          80.93588566482973
+        ],
+        "look": [
+          3.206133977696164,
+          162.55,
+          9.472101399217713
+        ],
+        "view": "garden-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9882eb243909aa29fdc3ee08be5bfcf99c1ee72e73a883f792189d41cc953ea1",
+      "camera": {
+        "eye": [
+          -108.92359994863389,
+          206.75199966430665,
+          -168.48376482866374
+        ],
+        "look": [
+          -11.21521178732685,
+          161.91000000000003,
+          6.477703212220856
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:2d0c961fc17ef2f98c15aa3697584f9eb3413f94095c87edc4d2190ceda073e7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:613581c5727e4543d98146521f2aa54ee36467fc3d163010a0d883e3b0989bb3",
+          "camera": {
+            "eye": [
+              4.169221947751108,
+              171.55,
+              80.93588566482973
+            ],
+            "look": [
+              3.206133977696164,
+              162.55,
+              9.472101399217713
+            ],
+            "view": "garden-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:994cb4aa744f858eecc3a2462324818d41a4c012440dcc8f75efc6d8f01e65b4",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:1a1d83b45b19c3466934f4d6ad9156a9d9e57fd115dd7fd878194f8491c7ea45",
+          "camera": {
+            "eye": [
+              4.169221947751108,
+              171.55,
+              80.93588566482973
+            ],
+            "look": [
+              3.206133977696164,
+              162.55,
+              9.472101399217713
+            ],
+            "view": "garden-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:bcddc6121647325876c2147f22b282871f4ed8bfafdad85eca1e94e18585feb4",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:edec58f64aeb5e4c9c14a081658faebe306ab6f2355d26e8fcd7d5d4a57174b7",
+          "camera": {
+            "eye": [
+              4.169221947751108,
+              171.55,
+              80.93588566482973
+            ],
+            "look": [
+              3.206133977696164,
+              162.55,
+              9.472101399217713
+            ],
+            "view": "garden-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:244c1a735c8f8b99fef7bbdaa191463cee13437f5b3d5bacb79c4df5290e0d06",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:0f6dbf588838acf738f35bd7f7960f28c8dbefe5fe2cc70897551d717e8df4df",
+          "camera": {
+            "eye": [
+              4.169221947751108,
+              171.55,
+              80.93588566482973
+            ],
+            "look": [
+              3.206133977696164,
+              162.55,
+              9.472101399217713
+            ],
+            "view": "garden-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The garden faces downhill to the south southeast. The tall steps in the grade correspond to the terrace wall, stair and raised western parking deck. The court and lower basin remain visible in their respective views."
 }

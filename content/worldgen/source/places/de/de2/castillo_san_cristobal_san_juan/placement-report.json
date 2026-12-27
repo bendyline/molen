@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.castillo_san_cristobal_san_juan",
   "inputHash": "sha256:f777ed8633c24a34dc904db83f3b3124041c732ae9ec090ed8fffc286229c304",
+  "sourceHash": "sha256:a117e4ebeb26d07d135fe0efab129def44bee5b439acaafe927ecaa58ded48d1",
+  "runtimeHash": "sha256:ac42efff9e536ee3e5c00316ece7051e3e9f35a11d5a1568962561e76e572b56",
   "placementHash": "sha256:9ab69f81a6aef9fac594a49143787c9bbfe2eb6e9613db1b83bbb198fef48591",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "castillo.san.cristobal.san.juan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "castillo.san.cristobal.san.juan",
     "title": "Castillo San Cristóbal, San Juan",
@@ -1739,5 +1747,555 @@
     "source": "https://www.openstreetmap.org/way/142863669",
     "note": "Y = 0 is mean sea level. The open ground east of the moat and south of it is graded to 28.4 m, the bastion and street by the entrance to 27.5 m (terrain/site-grades.json). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The fixture stages HD ocean polygons with createTerrainWaterStages before terrain grading. It approximates the renderer’s cut under the sea with a raster mask and draws that water plane 2.15 m above datum. It omits shoreline skirts. The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_San_Cristobal_SJU_06_2019_6225.jpg",
+      "author": "Mario Roberto Durán Ortiz",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The west side from the city wall: dark weathered walls over the grass slope, the cavalier with its lookout, flags, the curved wall of the entrance."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_San_Cristobal_SJU_06_2019_7581.jpg",
+      "author": "Mario Roberto Durán Ortiz",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "South-west corner: officers' quarters, cavalier, the stepped bastion and the grass banks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Fortaleza_San_Cristobal_SJU_06_2019_8391.jpg",
+      "author": "Mario Roberto Durán Ortiz",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "West side with ramp, gate, pale front of the officers' quarters and the three flags."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "castillo_san_cristobal_san_juan",
+      "levels": [
+        {
+          "level": "main",
+          "minY": -2,
+          "assetHash": "sha256:ac42efff9e536ee3e5c00316ece7051e3e9f35a11d5a1568962561e76e572b56",
+          "deepest": [
+            -9.467,
+            -8.12,
+            -7.338,
+            -3.301
+          ],
+          "deepestPointXZMax": [
+            85.104,
+            -146.213,
+            -3.301
+          ],
+          "datum": [
+            -21.553,
+            -9.765,
+            -4.6,
+            -4.591
+          ],
+          "belowAndAtDatum": [
+            -21.553,
+            -9.467,
+            -4.591,
+            -3.301
+          ],
+          "open": 0,
+          "underCount": 9,
+          "modes": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "minY": -2,
+          "assetHash": "sha256:f42322183506880e9d9f7442533b82d6863bfdbfb52080c04b72dd9e8e776704",
+          "deepest": [
+            -9.566,
+            -8.182,
+            -7.39,
+            -3.33
+          ],
+          "deepestPointXZMax": [
+            85.14,
+            -146.342,
+            -3.33
+          ],
+          "datum": [
+            -21.553,
+            -9.765,
+            -4.6,
+            -4.591
+          ],
+          "belowAndAtDatum": [
+            -21.553,
+            -9.514,
+            -4.591,
+            -3.33
+          ],
+          "open": 0,
+          "underCount": 9,
+          "modes": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "minY": -2,
+          "assetHash": "sha256:559c5d137929ac1c7b0e23e1bf9cdf37db3b053f6ad200c4290999825c77d673",
+          "deepest": [
+            -9.467,
+            -8.12,
+            -7.338,
+            -3.301
+          ],
+          "deepestPointXZMax": [
+            85.104,
+            -146.213,
+            -3.301
+          ],
+          "datum": [
+            -21.553,
+            -9.765,
+            -4.6,
+            -4.591
+          ],
+          "belowAndAtDatum": [
+            -21.553,
+            -9.467,
+            -4.591,
+            -3.301
+          ],
+          "open": 0,
+          "underCount": 9,
+          "modes": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "minY": -2,
+          "assetHash": "sha256:b8c08d6d64c7482f373d1102caa8ae73bba8e4f0ca709efbe21ee56b0f3790e5",
+          "deepest": [
+            -9.467,
+            -8.12,
+            -7.338,
+            -3.301
+          ],
+          "deepestPointXZMax": [
+            85.104,
+            -146.213,
+            -3.301
+          ],
+          "datum": [
+            -21.553,
+            -9.765,
+            -4.6,
+            -4.591
+          ],
+          "belowAndAtDatum": [
+            -21.553,
+            -9.467,
+            -4.591,
+            -3.301
+          ],
+          "open": 0,
+          "underCount": 9,
+          "modes": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "minY": -2,
+          "assetHash": "sha256:c3dc7a2bfdaf77efd85d3cbef5ee34eef2b998d82b678e1d274e9c058252b579",
+          "deepest": [
+            -9.467,
+            -8.12,
+            -7.338,
+            -3.301
+          ],
+          "deepestPointXZMax": [
+            85.104,
+            -146.213,
+            -3.301
+          ],
+          "datum": [
+            -21.553,
+            -9.765,
+            -4.6,
+            -4.591
+          ],
+          "belowAndAtDatum": [
+            -21.553,
+            -9.467,
+            -4.591,
+            -3.301
+          ],
+          "open": 0,
+          "underCount": 9,
+          "modes": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              -2,
+              3
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "castillo.san.cristobal.san.juan",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "castillo-san-cristobal-san-juan-open-ground",
+        "elevation": 28.4,
+        "gradeHash": "sha256:2d3045b9ecd884fea1a350d4890ba8e5f5d5de866a3a06a4e5a9e1c2d83b936c",
+        "basis": "The open ground east of the moat, 28-30 m in the lidar survey; the raw surface lies about 2 m lower and would show a step at the coping."
+      },
+      {
+        "name": "castillo-san-cristobal-san-juan-covered-way",
+        "elevation": 28.4,
+        "gradeHash": "sha256:88dc43fdeaa8a496f6b6b9299e7ac3f9b37ef39dfa0f41c2c2a91226a0a000fc",
+        "basis": "The covered way between the moat and the wall over the avenue, 28-30 m in the lidar survey."
+      },
+      {
+        "name": "castillo-san-cristobal-san-juan-entrance",
+        "elevation": 27.5,
+        "gradeHash": "sha256:e479f987a47d460c8a503e19e9fff511a6f5f31adf914f805806fa08df03a669",
+        "basis": "The bastion with its lawn and the street where the ramp to the gate begins, 27-28 m in the lidar survey; the raw surface lies about 7 m lower."
+      },
+      {
+        "name": "castillo-san-cristobal-san-juan-garita",
+        "elevation": 4,
+        "gradeHash": "sha256:c1402cc7b6ecf70d708f9ea05f14da1ae11eb72fd598748225d44266bc8005bb",
+        "basis": "PR_PRVI_E_2018 survey as recorded in the fort recipe and the Devil’s sentry box on OpenStreetMap way 561590374. The source platform stands at 5.6 m and the ramp climbs from 6.4 to 12 to 27 m. Both preview grids bury the foot of this link. Estimate the bank below the platform at 4 m, then follow the ramp less about 3 m. The short blend ends inland."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/142863669",
+        "version": 19,
+        "name": "Castillo San Cristóbal",
+        "classification": "castle"
+      },
+      {
+        "id": "way/561590374",
+        "name": "La Garita del Diablo",
+        "version": 3,
+        "classification": "castle"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 960,
+    "ungraded": {
+      "supports": {},
+      "base": 0,
+      "baseR": 0,
+      "structure": 0,
+      "modelMin": -2,
+      "modelMax": 56.599998474121094,
+      "planetGaps": [
+        -22.46512225139918,
+        -14.481714367866516,
+        -3.3005120200546116
+      ],
+      "regionalGaps": [
+        -19.487917770842728,
+        -10.477080941200256,
+        -6.786233852936789
+      ],
+      "baseVertices": 88,
+      "footings": [
+        -13.066950344933957,
+        -12.359309848083853,
+        -3.3005120200546116
+      ],
+      "highestPoint": [
+        85.10448455810547,
+        -146.2134552001953
+      ],
+      "mappedParts": 2,
+      "nearby": 723
+    },
+    "graded": {
+      "supports": {},
+      "base": 0,
+      "baseR": 0,
+      "structure": 0,
+      "modelMin": -2,
+      "modelMax": 56.599998474121094,
+      "planetGaps": [
+        -21.552523306030025,
+        -9.764571856918337,
+        -3.3005120200546116
+      ],
+      "regionalGaps": [
+        -19.763016340344507,
+        -9.51370497544599,
+        -4.590732852617975
+      ],
+      "baseVertices": 88,
+      "footings": [
+        -9.46686834252614,
+        -8.860429437367202,
+        -3.3005120200546116
+      ],
+      "highestPoint": [
+        85.10448455810547,
+        -146.2134552001953
+      ],
+      "mappedParts": 2,
+      "nearby": 723
+    }
+  },
+  "fixtureHash": "sha256:fe86e48c516734376b73783831324c2ef13089c94fb2eb75c28b4e60bc91662e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-10366-14672",
+      "hash": "sha256:847cb31920785c2b655d4ed90751fd239da1a05026bb9d9321cd544d957a7197"
+    },
+    {
+      "path": "hd-15-10366-14673",
+      "hash": "sha256:a4b27ada3c23d49f7f9c3e66d36aa3920c41ff40eb261e2fa260d0e80ed680d4"
+    },
+    {
+      "path": "world-13-2591-3668",
+      "hash": "sha256:2a58eddb8d7cb363fb35da3eaf644d17545d288d64664dd20410874b415a0b90"
+    },
+    {
+      "path": "terrarium-14-5183-7336",
+      "hash": "sha256:ba6c85a16d33c079fea2594f033103da1b82e3cc74059d41116f1b21a0082703"
+    },
+    {
+      "path": "castillo_san_cristobal_san_juan-bbox.json",
+      "hash": "sha256:fc0fe101b91fadf7aa5d6fcfbcc31bed8ceeb063967530cee6b10872d6fcbb15"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:58999b6c01fa64087e09d03bf715dbf45434a9726fdf4a0f7571d92cb6d5a193",
+      "camera": {
+        "eye": [
+          118,
+          58,
+          -190
+        ],
+        "look": [
+          79,
+          19,
+          -113
+        ],
+        "view": "garita"
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:7be459c9f0f8c91c4f05c3dec1ae506147028207015aaf16cf37d00382f80dd3",
+      "camera": {
+        "eye": [
+          0,
+          1828,
+          0
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e9a72cafd58ad20b9de5bee716b5e6331aa1c1222c428cb62d810afa04c2fde7",
+      "camera": {
+        "eye": [
+          118,
+          58,
+          -190
+        ],
+        "look": [
+          79,
+          19,
+          -113
+        ],
+        "view": "garita"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:354f165e9e6bd7f1fd21b1699df175fb5a6a0adcaa879d6ecce7c982f0112948",
+      "camera": {
+        "eye": [
+          -96,
+          91,
+          -7
+        ],
+        "look": [
+          10,
+          21,
+          -40
+        ],
+        "view": "entrance"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:f42322183506880e9d9f7442533b82d6863bfdbfb52080c04b72dd9e8e776704",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:48f8eece0df8479199b427656679b765c345944c571154920f8d76b76d2a3154",
+          "camera": {
+            "eye": [
+              118,
+              58,
+              -190
+            ],
+            "look": [
+              79,
+              19,
+              -113
+            ],
+            "view": "garita"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:559c5d137929ac1c7b0e23e1bf9cdf37db3b053f6ad200c4290999825c77d673",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:a22ec0465f2458f029eedff9cec28972034ca984972fa9c9bfb29efc670eed7e",
+          "camera": {
+            "eye": [
+              118,
+              58,
+              -190
+            ],
+            "look": [
+              79,
+              19,
+              -113
+            ],
+            "view": "garita"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:b8c08d6d64c7482f373d1102caa8ae73bba8e4f0ca709efbe21ee56b0f3790e5",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:83f76b21f125379fbbc0bc5d2a5236254399362773f75ee17f0d039aea80c265",
+          "camera": {
+            "eye": [
+              118,
+              58,
+              -190
+            ],
+            "look": [
+              79,
+              19,
+              -113
+            ],
+            "view": "garita"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:c3dc7a2bfdaf77efd85d3cbef5ee34eef2b998d82b678e1d274e9c058252b579",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:cda3c41254becba77ac962662acb4fd922441a771802afe2fb72e99751af0343",
+          "camera": {
+            "eye": [
+              118,
+              58,
+              -190
+            ],
+            "look": [
+              79,
+              19,
+              -113
+            ],
+            "view": "garita"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The fort fits the north shore and the western gate faces the town. Both grids buried the link to La Garita del Diablo. A local slope using the recorded survey heights exposes the 5.6 m platform and ramp through all four levels. Its 7.6 m transition ends inland, with other buildings more than 62 m from the core. The oblique retains the court, flags, western ramp and open ground."
 }

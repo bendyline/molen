@@ -2,7 +2,7 @@
  * Baluarte Bridge (Puente Baluarte Bicentenario, 2008-2013): the cable-stayed bridge that carries the
  * Durango-Mazatlan motorway over the gorge of the Baluarte river, 403 m above the water.
  *
- * Drawn as it stands: a main span of 520 m between two concrete pylons, 169 and 157 m tall, whose legs
+ * Drawn as it stands: a main span of 520 m between two concrete pylons, whose legs
  * spread like a V under the road and lean together above it into twin shafts; 152 stays in two fans on each
  * side; a deck of green steel in the middle and of concrete beside the pylons; tall two-legged piers on both
  * slopes; the mouth of the tunnel at the eastern end; and the twin viaducts on hammerhead piers that take
@@ -105,7 +105,7 @@ function pull(out, slot, list, profile, color, colors = {}) {
 }
 
 const HALF = 9.88,
-  STEEL = 216,
+  STEEL = 210,
   P5 = 260,
   P6 = -260;
 /** The two-legged piers: place, height of the lowest visible foot, number of cross-beams. */
@@ -191,8 +191,8 @@ function mainDeck(out, detail) {
   }
   for (const m of [-4.45, 4.45]) lanes(out, all, m, detail, m < 0 ? [3.75, 3.45] : [3.45, 3.75]);
   if (detail < 2) return;
-  // Cross-girders under the slab: every 4 m in steel, 8 m apart in concrete.
-  const step = detail === 3 ? 4 : 12;
+  // Cross-girders under the slab: every 4.2 m in steel, 8 m apart in concrete.
+  const step = detail === 3 ? 4.2 : 12;
   for (const i of range(Math.round((2 * STEEL) / step) + 1)) {
     const x = -STEEL + i * step,
       y = deck(x);
@@ -258,7 +258,7 @@ function leg(out, x0, y0, s, stations, detail, step) {
   }
 }
 
-const TOP = 101.26,
+const TOP = 100,
   KNEE = 42;
 
 function pylon(out, x, foot, solid, detail) {
@@ -276,21 +276,21 @@ function pylon(out, x, foot, solid, detail) {
   const n = detail === 3 ? Math.round((solid - base) / 5) : 1;
   for (const i of range(n)) wall(out, 'concrete', r(lerp(base, solid, i / n), 9, lerp(4.35, 4, i / n)), r(lerp(base, solid, (i + 1) / n), 9, lerp(4.35, 4, (i + 1) / n)), lift(CONCRETE, i + 2));
   for (const s of [-1, 1]) {
-    leg(out, x, y, s, [[solid, 0.4, 9, 4], [-3, 10.2, 13.75, 2.9], [0.5, 10.4, 13.9, 2.75], [KNEE, 1.5, 4, 2.05], [97.6, 1.5, 4, 2.05]], detail, 4.6);
+    leg(out, x, y, s, [[solid, 0.4, 9, 4], [-3, 10.2, 13.75, 2.9], [0.5, 10.4, 13.9, 2.75], [KNEE, 1.5, 4, 2.05], [96.5, 1.5, 4, 2.05]], detail, 4.6);
     // The slanting top of a shaft, high on the outside.
     const [a, b] = [1.5 * s, 4 * s];
-    const q = [[x - 2.05, y + 97.6, b], [x + 2.05, y + 97.6, b], [x + 2.05, y + TOP, b], [x - 2.05, y + TOP, b]];
+    const q = [[x - 2.05, y + 96.5, b], [x + 2.05, y + 96.5, b], [x + 2.05, y + TOP, b], [x - 2.05, y + TOP, b]];
     quad4(out, 'concrete', ...(s > 0 ? q : q.slice().reverse()), PALER);
-    const t = [[x - 2.05, y + 97.6, a], [x + 2.05, y + 97.6, a], [x + 2.05, y + TOP, b], [x - 2.05, y + TOP, b]];
+    const t = [[x - 2.05, y + 96.5, a], [x + 2.05, y + 96.5, a], [x + 2.05, y + TOP, b], [x - 2.05, y + TOP, b]];
     quad4(out, 'concrete', ...(s > 0 ? t.slice().reverse() : t), SHADED);
     for (const u of [-2.05, 2.05]) {
-      const c = [[x + u, y + 97.6, a], [x + u, y + 97.6, b], [x + u, y + TOP, b]];
+      const c = [[x + u, y + 96.5, a], [x + u, y + 96.5, b], [x + u, y + TOP, b]];
       tri(out, 'concrete', ...(u * s > 0 ? c.reverse() : c), PALER);
     }
   }
   // The floor of the V, the beam under the road, and the pieces that tie the shafts together.
   quad4(out, 'concrete', [x - 3.99, y + solid + 0.02, 0.5], [x + 3.99, y + solid + 0.02, 0.5], [x + 3.99, y + solid + 0.02, -0.5], [x - 3.99, y + solid + 0.02, -0.5], SHADED);
-  abox(out, 'concrete', [x - 2.3, y - 5.43, -11.2], [x + 2.3, y - 2.78, 11.2], CONCRETE, { bottom: true });
+  abox(out, 'concrete', [x - 2.3, y - 5.5, -11.2], [x + 2.3, y - 2.78, 11.2], CONCRETE, { bottom: true });
   const tie = (h0, h1, rise) => {
     // A block between the shafts with a round soffit.
     const z = 1.52,
@@ -359,7 +359,7 @@ function frame(out, x, foot, detail, { cap = false } = {}) {
     return at;
   };
   for (const s of [-1, 1]) {
-    const [t0, t1] = s > 0 ? [6.7, 9.75] : [-9.75, -6.7];
+    const [t0, t1] = s > 0 ? [6.5, 9.5] : [-9.5, -6.5];
     const at = box(2.1, t0, t1, foot, top, CONCRETE, 0.5);
     fan(out, 'concrete', at(top, 0), SHADED);
     fan(out, 'concrete', at(foot, 0.5).reverse(), SHADED);
@@ -367,7 +367,7 @@ function frame(out, x, foot, detail, { cap = false } = {}) {
   if (detail === 0) return;
   const deep = 3.4;
   const beam = (y) => {
-    const at = box(1.45, -6.72, 6.72, y - deep, y, PALER);
+    const at = box(1.45, -6.52, 6.52, y - deep, y, PALER);
     fan(out, 'concrete', at(y, 0), PALER);
     fan(out, 'concrete', at(y - deep, 0).reverse(), SHADED);
   };
@@ -466,8 +466,8 @@ function build(out, detail) {
   mainDeck(out, detail);
   viaduct(out, SOUTHERN, 1, detail);
   viaduct(out, NORTHERN, -1, detail);
-  pylon(out, P5, 68.8, -36.8, detail);
-  pylon(out, P6, 62, -36.8, detail);
+  pylon(out, P5, 68.8, -35, detail);
+  pylon(out, P6, 62, -35, detail);
   for (const [x, foot] of PIERS) frame(out, x, foot, detail);
   frame(out, LAST, 28, detail, { cap: true });
   for (const [line, list] of HAMMERS) for (const [x, foot] of detail ? list : list.filter((_, i) => i % 2)) hammer(out, line, x, foot - 5, detail);

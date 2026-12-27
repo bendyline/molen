@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.slater_mill",
   "inputHash": "sha256:e50532614521b19157cc95092458d2a1c9eb3a8877c5718a632bd0d66af05168",
+  "sourceHash": "sha256:4981baebed1a6c1a0c55b893e1ea19ca8a981533b78ce3741127080ba29f398f",
+  "runtimeHash": "sha256:f582399f1afa9d5252bb919c7da793183427b4dec6f3499c16acb23cf75b6ff7",
   "placementHash": "sha256:e38cb1a6323f48ad85e7fcd69cc3d4a9b0139a02fae4ac0bc77507bea33585fd",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "slater.mill",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "slater.mill",
     "title": "Slater Mill",
@@ -101,5 +109,193 @@
     "source": "https://www.openstreetmap.org/way/234668886",
     "note": "The anchor lies in the middle of the mill, +X runs to the dam and +Z faces the raceway. The three mapped buildings of the site are replaced together. The ground falls from Roosevelt Avenue to the river; the yard at the north end of the mill is levelled at its door and the walls below follow the slope down to the water. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded fixture at the catalog transform using a resampled local planet grid and regional comparison. Includes site grades, staged water from the published polygons, HD road meshes with deck replacement and mapped linework on the plan. The extent is restricted to the sampled corridor on longer spans. No traffic or vegetation. Any supplementary low view outside the primary series is a dry ground check.",
+  "fixtureHash": "sha256:f11f8c81aeebd7058d80becf85e3aa3f786f4f133a647cb4a7672c27bf9a2469",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:22af6e8969530458534500ef06669b7fe9ab6140bb3458837456fbe86973df41",
+      "camera": {
+        "eye": [
+          0,
+          808.15,
+          0
+        ],
+        "look": [
+          0,
+          13.670000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:59296dbfebcdf406bf6ff344aacdf749914d23118e7b61a58ac99a568592268f",
+      "camera": {
+        "eye": [
+          -113.50359477888716,
+          74.3072,
+          102.10480586588554
+        ],
+        "look": [
+          0,
+          13.670000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e7bfa68c577ae5e268def05e6e089b041b12ce952ed6ee493f195b9ea97380db",
+      "camera": {
+        "eye": [
+          113.50359477888716,
+          74.3072,
+          -102.10480586588554
+        ],
+        "look": [
+          0,
+          13.670000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "mid.png",
+      "hash": "sha256:461c048f74e9c3c7f92f924d195ec4db9155f3e961e0f90daa6d5d13749d8fe0",
+      "camera": {
+        "eye": [
+          -70.8319733072386,
+          25.4,
+          24.654240150583373
+        ],
+        "look": [
+          0,
+          13.775,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9886-12178",
+      "hash": "sha256:a4a9acab87182e2689ff9d022bf5169c1f5f6d543cb81655f6257c060dacd6a8"
+    },
+    {
+      "path": "hd-15-9886-12179",
+      "hash": "sha256:6db282a94f9d61741fdf1ef5ac34f30a20420eb212df17b3e26a37e1d3b75ce7"
+    },
+    {
+      "path": "world-13-2471-3044",
+      "hash": "sha256:022ee03f3e380645f1eb12d83e62e2f2a77b46d65094aee965fc055f0b420d9a"
+    },
+    {
+      "path": "terrarium-14-4943-6089",
+      "hash": "sha256:d5a753f642e403616eb8ff1adf46265c8ec44cc03f558f0d0f9863d0825e20a9"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "slater-mill-yard",
+      "hash": "sha256:ee60b01d5735dc87d6621af182c56d8ecc3c60aa0603041c29668e07e72c6c08"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 138,
+    "resolution": 257,
+    "planetBase": 8.15,
+    "regionalBase": 8.15,
+    "deepestCourse": {
+      "samples": 58,
+      "planetMaxGap": -3.356,
+      "regionalMaxGap": -2.854
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views. Where underwater, this is a bed comparison only. Support there is judged against the water plane.",
+    "cutoutAtAnchor": false,
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 6,
+    "bridgeLineFeatures": 14,
+    "roads": {
+      "joins": [],
+      "removed": 0,
+      "deckIds": []
+    },
+    "roadUnits": "Joins list feature ID, local X and Z and deck height in metres. Removed length in metres is summed across replaced line segments and lanes."
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/drm.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/drm.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "readOn": "2026-12-26",
+      "used": "Water outlines and stage probes using the published planet terrain."
+    }
+  ],
+  "notes": "The main mill runs toward the dam with the projecting tower facing the raceway. The three roofs occupy the corresponding mapped structures on the same bank. The upper yard holds the doorway at 8.15 m. Deep masonry follows the grade toward the river and remains visible below the yellow siding. The two local water parts stage at about 7.75 and 2.15 m, with generalized banks. The narrow raceway and dam are outside the model detail.",
+  "edgeViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:cafce1d5ef277e7be7036fa47addc15e848485191627969e11a238839c4dedba",
+        "camera": {
+          "eye": [
+            26.496126316776135,
+            9.15,
+            42.66093400531033
+          ],
+          "look": [
+            9.694722879192735,
+            7.15,
+            15.68478078570615
+          ]
+        }
+      }
+    ]
+  },
+  "water": {
+    "snapshotHash": "sha256:a7fbacacaa608c97d46347dc5bdf38bda0b5e69b6f8c313a9f352a019a61e0bf",
+    "tiles": [
+      {
+        "level": 15,
+        "x": 9886,
+        "z": 12178
+      },
+      {
+        "level": 15,
+        "x": 9886,
+        "z": 12179
+      }
+    ],
+    "heights": [
+      [
+        88468283,
+        7.745426321029663
+      ],
+      [
+        88468283,
+        2.15
+      ]
+    ],
+    "units": "Water feature ID and surface elevation in metres. Repeated IDs can refer to separate polygons or tile parts."
+  }
 }

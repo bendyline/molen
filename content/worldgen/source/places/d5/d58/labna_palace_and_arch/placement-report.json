@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.labna_palace_and_arch",
   "inputHash": "sha256:86711bc36bc60da9eaf067e00d96ac56ad5a74ed9cc40bd882d8b1a33b688a6c",
+  "sourceHash": "sha256:6ec17d692a4fe9b0af73f26740853e4a2079884ab6bf16ab9bc379af1e4fb581",
+  "runtimeHash": "sha256:d56c17eaeddfb01cf8efb6a9df9899a675b27646a7cfd35b99cf58aed498a743",
   "placementHash": "sha256:b64a03cb7d7dde38b708108a5859ffc01ceabe815df437e36b107273793a4613",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "labna.palace.and.arch",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "labna.palace.and.arch",
     "title": "Labná",
@@ -188,5 +196,522 @@
     "source": "https://www.openstreetmap.org/way/161070537",
     "note": "Y = 0 is the lawn at 69 m, set by terrain/site-grades.json. One outline clears the Palace and its lawn, one the causeway, the Arch and El Mirador, one the Temple of the Columns; the forest between them stays. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Labná_plan.png",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Plan of the Palace with its wings, second storey and terrace, the causeway, the court of the Arch, El Mirador and the L-shaped building; doors of every room."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Labna_arco_W.jpg",
+      "author": "HJPD",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The Arch from the western court: steps, doors, zigzag moulding, trellis panels and stone huts, the vault, the pierced crest."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Labna_03.jpg",
+      "author": "Pavel Vorobiev",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The court of the Arch with the standing range beside it and heaps of fallen stone."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "labna_palace_and_arch",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:d56c17eaeddfb01cf8efb6a9df9899a675b27646a7cfd35b99cf58aed498a743",
+          "deepest": [
+            -3,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -72.9,
+            -112.9,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -3,
+            -2,
+            -0.35,
+            -0.1
+          ],
+          "open": 0,
+          "underCount": 536,
+          "modes": [
+            [
+              -3,
+              194
+            ],
+            [
+              1.25,
+              167
+            ],
+            [
+              -2,
+              164
+            ],
+            [
+              1.65,
+              100
+            ],
+            [
+              -1.6,
+              84
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:2cc869888aecc4a920b23ba9e14ef52c123f0f27c216fd62a678e872e1a80d4f",
+          "deepest": [
+            -3,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -72.9,
+            -112.9,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -3,
+            -3,
+            -0.35,
+            -0.35
+          ],
+          "open": 0,
+          "underCount": 46,
+          "modes": [
+            [
+              1.25,
+              27
+            ],
+            [
+              -3,
+              26
+            ],
+            [
+              -2,
+              8
+            ],
+            [
+              0.5,
+              8
+            ],
+            [
+              -0.35,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:876406c4054caf6eb2f69412bec14ab71ba3444db2060899386702a75412667f",
+          "deepest": [
+            -3,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -72.9,
+            -112.9,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -3,
+            -2,
+            -0.35,
+            -0.1
+          ],
+          "open": 0,
+          "underCount": 107,
+          "modes": [
+            [
+              1.8,
+              52
+            ],
+            [
+              -2,
+              44
+            ],
+            [
+              1.25,
+              27
+            ],
+            [
+              -3,
+              26
+            ],
+            [
+              1.3,
+              18
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:c8134681e43b3dc63a72854add2dde75383b4e8de19998edab1c4215e8280ec9",
+          "deepest": [
+            -3,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -72.9,
+            -112.9,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -3,
+            -2,
+            -0.35,
+            -0.1
+          ],
+          "open": 0,
+          "underCount": 230,
+          "modes": [
+            [
+              -3,
+              84
+            ],
+            [
+              1.8,
+              77
+            ],
+            [
+              -2,
+              76
+            ],
+            [
+              0.6,
+              60
+            ],
+            [
+              1.6,
+              59
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:f8bf8c208ec7f081599eb7cbf5afb572d67ce923689f215d5f4fbd637e5cbd2e",
+          "deepest": [
+            -3,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -72.9,
+            -112.9,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -3,
+            -2,
+            -0.35,
+            -0.1
+          ],
+          "open": 0,
+          "underCount": 536,
+          "modes": [
+            [
+              -3,
+              194
+            ],
+            [
+              1.25,
+              167
+            ],
+            [
+              -2,
+              164
+            ],
+            [
+              1.65,
+              100
+            ],
+            [
+              -1.6,
+              84
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "labna.palace.and.arch",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "labna-palace-and-arch-lawn",
+        "elevation": 69,
+        "gradeHash": "sha256:6eb617a4f2ae6bb91a1155caaead36de08dcd903c2e3b0b2c7a0676dba0b85cb",
+        "basis": "The clearing of Labna level at 69 m, the height of the open ground between the Palace and the Arch in the elevation data; the surface around it carries the forest canopy."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/161070537",
+        "version": 1,
+        "name": "Palacio",
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070531",
+        "version": 1,
+        "name": "El Arco Labná",
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070536",
+        "version": 2,
+        "name": "Mirador",
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070530",
+        "version": 1,
+        "name": "Edificio de las Columnas",
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070534",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070532",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/161070533",
+        "version": 1,
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 611,
+    "graded": {
+      "supports": {},
+      "base": 69,
+      "baseR": 69,
+      "structure": 69,
+      "modelMin": 66,
+      "modelMax": 90.4000015258789,
+      "planetGaps": [
+        -2.9999908208847046,
+        -1.9999908208847046,
+        -0.09998929500579834
+      ],
+      "regionalGaps": [
+        -2.9999908208847046,
+        -1.9999908208847046,
+        -0.09998929500579834
+      ],
+      "baseVertices": 1614,
+      "footings": [
+        -2.9999908208847046,
+        -2.9999908208847046,
+        -2.9999908208847046
+      ],
+      "highestPoint": [
+        -21.002777099609375,
+        74.88796997070312
+      ],
+      "mappedParts": 7,
+      "nearby": 1
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8230-14508",
+      "hash": "sha256:54677e898af68238bef687ec2509bd25b1ef578677a9546afc9bb98d5169eb1c"
+    },
+    {
+      "path": "world-13-2057-3627",
+      "hash": "sha256:6c7e6f98e9ee8c04a39add56a766ae7558d337d2af502729cd6a535f51604c81"
+    },
+    {
+      "path": "terrarium-14-4115-7254",
+      "hash": "sha256:e0dccc14f979b9c93c56225e711cf64f54b2becee2fd2eeb92d688bf8ec1352e"
+    },
+    {
+      "path": "labna_palace_and_arch-bbox.json",
+      "hash": "sha256:0f3cacf5e72541e328d8860c53b652b8fd2b83ee60eefb7f20a4aee727fe8d36"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:50d54e81d9b77fede43d5cf6b905c65cbe525f5d46c833af80a18f631162a2cb",
+      "camera": {
+        "eye": [
+          0,
+          1268.8,
+          0
+        ],
+        "look": [
+          0,
+          69,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:50e189a8618a59b9e1a9762d2e7b5c0a115d3a19e05cf1421365724e13a9b643",
+      "camera": {
+        "eye": [
+          2,
+          93,
+          28
+        ],
+        "look": [
+          -6,
+          72,
+          -70
+        ],
+        "view": "palace"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:02686d89b51c11b09acfe142b88296258fa1392a95d705c5084b9656354994ef",
+      "camera": {
+        "eye": [
+          -193.5290011778532,
+          145.14838253021242,
+          -305.2861761634226
+        ],
+        "look": [
+          16.861087799072266,
+          74.85599990844726,
+          17.744590759277344
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:2cc869888aecc4a920b23ba9e14ef52c123f0f27c216fd62a678e872e1a80d4f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:2dba1beb37fd61234ae9699a766c530257fc2fffd985861606304c10039cebe9",
+          "camera": {
+            "eye": [
+              2,
+              93,
+              28
+            ],
+            "look": [
+              -6,
+              72,
+              -70
+            ],
+            "view": "palace"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:876406c4054caf6eb2f69412bec14ab71ba3444db2060899386702a75412667f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:521e54cc99d99aeba7c568098c53a20a3e7d62b20aa5d60b041beb80eeac06d2",
+          "camera": {
+            "eye": [
+              2,
+              93,
+              28
+            ],
+            "look": [
+              -6,
+              72,
+              -70
+            ],
+            "view": "palace"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c8134681e43b3dc63a72854add2dde75383b4e8de19998edab1c4215e8280ec9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:7f80251fd00471fb06dee9e329337b296e1df5f2f7b80c890e95f35dc2c24a86",
+          "camera": {
+            "eye": [
+              2,
+              93,
+              28
+            ],
+            "look": [
+              -6,
+              72,
+              -70
+            ],
+            "view": "palace"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:f8bf8c208ec7f081599eb7cbf5afb572d67ce923689f215d5f4fbd637e5cbd2e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:50e189a8618a59b9e1a9762d2e7b5c0a115d3a19e05cf1421365724e13a9b643",
+          "camera": {
+            "eye": [
+              2,
+              93,
+              28
+            ],
+            "look": [
+              -6,
+              72,
+              -70
+            ],
+            "view": "palace"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The palace lawn, isolated eastern building and southern group coincide with the mapped Palace, Temple of the Columns, arch and mirador. The causeway joins the lawns at 69 m without a raised foundation edge. Fine distinctions in the palace wings remain estimated."
 }

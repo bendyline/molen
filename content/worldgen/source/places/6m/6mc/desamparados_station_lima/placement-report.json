@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.desamparados_station_lima",
   "inputHash": "sha256:6b2642c0bae1b3d5ac82e470bf08601a2b9bfad1d6bd01912ba1f7c73e12b1ed",
+  "sourceHash": "sha256:10d98b39459d856627b20c8de796209d81c6b9236f4db24c8aa93b94ae93679f",
+  "runtimeHash": "sha256:15c95d12a0876996bbeceb577db771dd6cfdcd95a84293e1a864bc1ec2d46dab",
   "placementHash": "sha256:979c4a9e8b310b479d525681a6ca5d34f3d8bf962fccb5320d5ae32e89b2959e",
   "entry": {
     "id": "desamparados.station.lima",
@@ -57,5 +59,222 @@
     "source": "https://www.openstreetmap.org/way/264964242",
     "note": "Y = 0 is the street in front at 159.9-160.0 m. The ground is not graded: the street in front is level, the foundations go 4 m down where the ground falls to the river. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.536514,
+    "anchor": [
+      -77.0287506,
+      -12.0443728
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -16.26,
+          31.58,
+          -1.2,
+          -1.86,
+          -1.42
+        ],
+        [
+          -16.26,
+          30.91,
+          -1.2,
+          -1.98,
+          -1.5
+        ],
+        [
+          -16.26,
+          30.25,
+          -1.2,
+          -2.09,
+          -1.57
+        ],
+        [
+          -17.16,
+          29.98,
+          -1.2,
+          -2.1,
+          -1.56
+        ],
+        [
+          -16.26,
+          29.58,
+          -1.2,
+          -2.2,
+          -1.63
+        ],
+        [
+          -14.86,
+          29.98,
+          -1.2,
+          -2.2,
+          -1.65
+        ],
+        [
+          -14.86,
+          29.53,
+          -1.2,
+          -2.27,
+          -1.69
+        ],
+        [
+          -12.46,
+          29.98,
+          -1.2,
+          -2.3,
+          -1.75
+        ],
+        [
+          -16.93,
+          -30.02,
+          -4,
+          -2.37,
+          -0.7
+        ],
+        [
+          -12.46,
+          29.53,
+          -1.2,
+          -2.37,
+          -1.79
+        ],
+        [
+          -16.94,
+          -30.16,
+          -4,
+          -2.37,
+          -0.69
+        ],
+        [
+          -16.88,
+          -30.03,
+          -4,
+          -2.38,
+          -0.71
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.6941436240977055,
+          "half": -1,
+          "probes": 28,
+          "below": 28,
+          "maxEmbed": 4.394752661343773,
+          "minY": 155.9499969482422
+        },
+        {
+          "maxGap": -2.543004864424347,
+          "half": 1,
+          "probes": 19,
+          "below": 19,
+          "maxEmbed": 6.717825010612614,
+          "minY": 155.9499969482422
+        }
+      ],
+      "base": 159.95,
+      "baseR": 159.95,
+      "structure": 159.95,
+      "modelMin": 155.9499969482422,
+      "modelMax": 179.75,
+      "planetGaps": [
+        -7.034284878515109,
+        -3.6895912279633194,
+        -1.8600687498260413
+      ],
+      "regionalGaps": [
+        -6.717825010612614,
+        -3.1201748738847073,
+        -0.6809044624942544
+      ],
+      "baseVertices": 222,
+      "mappedParts": 1,
+      "nearby": 15
+    },
+    "siteGrades": [
+      "government-palace-of-peru-floor"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9372,
+          "z": 17488
+        }
+      ],
+      "gridHash": "sha256:ac19fb488b605c59590608b6a0cb67e8bc3c0148305e44861f2093a70446e4ff",
+      "withinFiveCentimetresOrBelow": 9,
+      "count": 9,
+      "largestSignedDeltaMetres": -1.68
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9372-17488",
+      "hash": "sha256:c630d61d1464dabdcbfd3e08fe26ed6d21513b9ceeeeb97dad525aabfac36c4f"
+    },
+    {
+      "path": "world-13-2343-4372",
+      "hash": "sha256:014190e0d2bf4ab443271a32d7ba2e2f09beee1c4c471ff487d5784c0e62ea05"
+    },
+    {
+      "path": "terrarium-14-4686-8744",
+      "hash": "sha256:96bffec51158da1f4306e474904b687d6c41e9109ee60f1eccb01d2f25e33ea2"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6e74b2b8539d7b3a9dc64e5d10717097420937c7ee31dfbe8329e128f25a93dd",
+      "camera": {
+        "eye": [
+          0,
+          959.95,
+          0
+        ],
+        "look": [
+          0,
+          164.19,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:fc48827cd165e3d5b3391f85c12207afaaee839179416f9fbf7fe14d2fddb502",
+      "camera": {
+        "eye": [
+          -16.23472494320446,
+          210.76639999999998,
+          116.13988347754831
+        ],
+        "look": [
+          0,
+          164.19,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0757aacc7a9c352a0f042c112df9d4018bfa5e9585516d1b8b429f9944e0a06d",
+      "camera": {
+        "eye": [
+          16.23472494320446,
+          210.76639999999998,
+          -116.13988347754831
+        ],
+        "look": [
+          0,
+          164.19,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The clock front addresses the short street edge. The longer wings run back towards the river on deeper footings. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

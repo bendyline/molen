@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.don_cesar",
   "inputHash": "sha256:e5c7d22819dcafc515908fa888893c60d3e36923b87af98f6b9b609bf56aa6c1",
+  "sourceHash": "sha256:f6e4dff11c33c9667ecd706db9a8c3f2608b2b6e82623103c97a8956df1a31ad",
+  "runtimeHash": "sha256:7a3dabaf9e5ece0764daa4c659188125b62424cc0e18906a92b33bb43406c20a",
   "placementHash": "sha256:d4d5409ca09f2d0e77ca4a8689f812c044d86b8e970452a31bb27a7b0b5bcd83",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "don.cesar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "don.cesar",
     "title": "The Don CeSar",
@@ -480,5 +488,521 @@
     "source": "https://www.openstreetmap.org/way/523253223",
     "note": "The anchor lies in the back range; +X runs to the street. The deck stands clear over Gulf Boulevard, which stays the map's own road; the ramp and the turning loop are replaced by the model's deck. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Pete_Beach_FL_Don_Ce_Sar07.jpg",
+      "author": "Ebyabe",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Whole street front on the axis: storeys, belfries, wing towers, ramp."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Don_Cesar.jpg",
+      "author": "porkfork6 from Saint Petersburg, FL, USA",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Beach side: penthouse windows, bell tower, wing towers, roof color."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Pete_Beach_FL_Don_Ce_Sar01.jpg",
+      "author": "Ebyabe",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Wing: balconies, hanging pilasters, arcade with tiled lean-to."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "don_cesar",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:7a3dabaf9e5ece0764daa4c659188125b62424cc0e18906a92b33bb43406c20a",
+          "deepest": [
+            -2.341,
+            -1.626,
+            -1.353,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            96,
+            0.55,
+            -0.977
+          ],
+          "datum": [
+            -0.072,
+            0,
+            0.058,
+            0.1
+          ],
+          "belowAndAtDatum": [
+            -2.341,
+            -1.4,
+            0.038,
+            0.1
+          ],
+          "open": 9,
+          "underCount": 290,
+          "modes": [
+            [
+              -1.4,
+              179
+            ],
+            [
+              0,
+              111
+            ],
+            [
+              0.4,
+              37
+            ],
+            [
+              0.3,
+              34
+            ],
+            [
+              1.4,
+              34
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:b8ad609d89e52f741ed65a26ba1ccfd00a06870afb88b24881a7077b849ecc7f",
+          "deepest": [
+            -2.341,
+            -1.605,
+            -1.393,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            96,
+            0.55,
+            -0.977
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.341,
+            -1.605,
+            -1.393,
+            -0.977
+          ],
+          "open": 0,
+          "underCount": 111,
+          "modes": [
+            [
+              -1.4,
+              111
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:8c350373a8ed3535f9d1c397618283fe078a14d923f4d2972d459725d89caeb9",
+          "deepest": [
+            -2.341,
+            -1.605,
+            -1.394,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            96,
+            0.55,
+            -0.977
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.341,
+            -1.605,
+            -1.394,
+            -0.977
+          ],
+          "open": 0,
+          "underCount": 143,
+          "modes": [
+            [
+              -1.4,
+              143
+            ],
+            [
+              0.1,
+              44
+            ],
+            [
+              0.4,
+              34
+            ],
+            [
+              1.4,
+              32
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:6c0d3bccffc2b8635c44edf9b0cd8361a8861d6d438e47df50793288418fd2f5",
+          "deepest": [
+            -2.341,
+            -1.626,
+            -1.353,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            96,
+            0.55,
+            -0.977
+          ],
+          "datum": [
+            -0.072,
+            0,
+            0.077,
+            0.1
+          ],
+          "belowAndAtDatum": [
+            -2.341,
+            -1.4,
+            0.038,
+            0.1
+          ],
+          "open": 9,
+          "underCount": 269,
+          "modes": [
+            [
+              -1.4,
+              179
+            ],
+            [
+              0,
+              90
+            ],
+            [
+              3.357,
+              54
+            ],
+            [
+              3.28,
+              47
+            ],
+            [
+              2.35,
+              43
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:f38d78d38d54ae3f507dc798a1985665110faf202be03621f46e646c36867f38",
+          "deepest": [
+            -2.341,
+            -1.626,
+            -1.353,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            96,
+            0.55,
+            -0.977
+          ],
+          "datum": [
+            -0.072,
+            0,
+            0.058,
+            0.1
+          ],
+          "belowAndAtDatum": [
+            -2.341,
+            -1.4,
+            0.038,
+            0.1
+          ],
+          "open": 9,
+          "underCount": 290,
+          "modes": [
+            [
+              -1.4,
+              179
+            ],
+            [
+              0,
+              111
+            ],
+            [
+              0.4,
+              37
+            ],
+            [
+              0.3,
+              34
+            ],
+            [
+              1.4,
+              34
+            ]
+          ]
+        }
+      ],
+      "roadChecks": [
+        [
+          [
+            33,
+            6.5,
+            7.37,
+            5.82,
+            5.82
+          ],
+          [
+            96,
+            6.5,
+            2.67,
+            1.512,
+            1.357
+          ]
+        ]
+      ]
+    },
+    "placement": "don.cesar",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 11.50001,
+    "siteGrades": [
+      {
+        "name": "don-cesar-street",
+        "elevation": 1.55,
+        "gradeHash": "sha256:09b24aa7fc61aec2f186123f015db25fc795addd640104efb1bd1514e3d90d32",
+        "basis": "USGS 3DEP FL_Peninsular_Pinellas_2018: arcade front and Gulf Boulevard at 1.45-1.6 m over the sea"
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/523253223",
+        "version": 6,
+        "name": "The Don CeSar",
+        "classification": "yes"
+      },
+      {
+        "id": "way/523253011",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/190358967",
+        "version": 2,
+        "classification": "service"
+      },
+      {
+        "id": "way/190358968",
+        "version": 1,
+        "classification": "service"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 344,
+    "graded": {
+      "supports": {},
+      "base": 1.55,
+      "baseR": 1.55,
+      "structure": 1.55,
+      "modelMin": 0.15000002086162567,
+      "modelMax": 49.75,
+      "planetGaps": [
+        -2.1479996609332375,
+        0.06881630420684814,
+        0.16909253566382176
+      ],
+      "regionalGaps": [
+        -2.3407207277841735,
+        0.05861662139921009,
+        0.11641236750483586
+      ],
+      "baseVertices": 3234,
+      "footings": [
+        -2.1479996609332375,
+        -1.604773939954498,
+        -0.9768511337385917
+      ],
+      "highestPoint": [
+        26.67010498046875,
+        55.90696716308594
+      ],
+      "mappedParts": 4,
+      "nearby": 51
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8852-13757",
+      "hash": "sha256:cbedf2a6f634d7700ba0e5779372bd935fd63e2f1303de10fc918c7871816376"
+    },
+    {
+      "path": "hd-15-8853-13757",
+      "hash": "sha256:7399000821f29130678ea86204f8d324dc6f1e06e29e077866da360c749c2c6d"
+    },
+    {
+      "path": "world-13-2213-3439",
+      "hash": "sha256:b33c44516e318529eb81f489e4194cdba72cbb9922f9db946ac921cbb251471b"
+    },
+    {
+      "path": "terrarium-14-4426-6878",
+      "hash": "sha256:aa3fa548bc08ccee3596e0fa633d53ee8776c1eca0da60590829453e21e15392"
+    },
+    {
+      "path": "don_cesar-bbox.json",
+      "hash": "sha256:1de89316bb07d44654851749eb79f9784dad628a570084b1280cda84aaa58b62"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:4876bea85e28a623347f7e1ade2d1008df56fa0bb61ea4916a2d1ad43f809295",
+      "camera": {
+        "eye": [
+          0,
+          720.75,
+          0
+        ],
+        "look": [
+          0,
+          1.55,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f2e1d65337f04b4960bfc00e3d829ca8848cf674d19d96306ebdb01326fd1e25",
+      "camera": {
+        "eye": [
+          131.3775694294902,
+          13.55,
+          -6.319355251881767
+        ],
+        "look": [
+          15.695710501075926,
+          19.55,
+          1.9091023719054299
+        ],
+        "view": "street"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b9ac9a6a660ed85edb40bdf6390e1e819484c0ba7283a505ec7fce36e85bcc71",
+      "camera": {
+        "eye": [
+          -169.15327320703457,
+          65.49800010681152,
+          116.90709869697758
+        ],
+        "look": [
+          14.493098488459005,
+          13.454000177383422,
+          0.010754477398226658
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:b8ad609d89e52f741ed65a26ba1ccfd00a06870afb88b24881a7077b849ecc7f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:b5a0b9b0ca2b00b725aae0e37d976f67f0120a640457f79f5d5de249c52344a7",
+          "camera": {
+            "eye": [
+              131.3775694294902,
+              13.55,
+              -6.319355251881767
+            ],
+            "look": [
+              15.695710501075926,
+              19.55,
+              1.9091023719054299
+            ],
+            "view": "street"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:8c350373a8ed3535f9d1c397618283fe078a14d923f4d2972d459725d89caeb9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:3167959e7a7377f93a7a3fd593ce639d85966b099186307d6df71cddb1899534",
+          "camera": {
+            "eye": [
+              131.3775694294902,
+              13.55,
+              -6.319355251881767
+            ],
+            "look": [
+              15.695710501075926,
+              19.55,
+              1.9091023719054299
+            ],
+            "view": "street"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:6c0d3bccffc2b8635c44edf9b0cd8361a8861d6d438e47df50793288418fd2f5",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:c69efb9a731116c7827efbd3ab95acceeb06764adb1fd77cea879cac59fceef8",
+          "camera": {
+            "eye": [
+              131.3775694294902,
+              13.55,
+              -6.319355251881767
+            ],
+            "look": [
+              15.695710501075926,
+              19.55,
+              1.9091023719054299
+            ],
+            "view": "street"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:f38d78d38d54ae3f507dc798a1985665110faf202be03621f46e646c36867f38",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:f2e1d65337f04b4960bfc00e3d829ca8848cf674d19d96306ebdb01326fd1e25",
+          "camera": {
+            "eye": [
+              131.3775694294902,
+              13.55,
+              -6.319355251881767
+            ],
+            "look": [
+              15.695710501075926,
+              19.55,
+              1.9091023719054299
+            ],
+            "view": "street"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The hotel follows the three mapped beach fingers and the ramp points inland over Gulf Boulevard. Both ends rest on the lot. The road remains visible across the frontage. The small beach structure stays separate. On the regional grid some arcade details at z ≈ 60 m sit up to 0.10 m above grade. The main walls and ramp foot remain embedded."
 }

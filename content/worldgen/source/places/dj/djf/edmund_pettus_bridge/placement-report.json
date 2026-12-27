@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.edmund_pettus_bridge",
   "inputHash": "sha256:47be67381adfa76d97888e6e0166738010a5073361ec9c2985d11d2eb1fb7851",
+  "sourceHash": "sha256:03e4d7b030269f42fa9456dfa70368ef857169aa4bb25372bf380c3ad5b62e26",
+  "runtimeHash": "sha256:76392c65dab86f7a9f069f6d12eb64a3a026aa2f0f2c526644b77bd8d1bffa31",
   "placementHash": "sha256:ebe526193a7df627658a7672bca94fe9aedc918b6960dfb6a076fdea4cf32dc5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "edmund.pettus.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "edmund.pettus.bridge",
     "title": "Edmund Pettus Bridge",
@@ -186,5 +194,566 @@
     "source": "https://www.openstreetmap.org/way/7641327",
     "note": "Origin at the middle of the bridge, +X to the south-east. replaceRoads takes both carriageways off between the model's ends and hands the road's heights to the mapped roads beyond, which stand on graded ground at both ends. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edmund_Pettus_Bridge,_Selma_AL,_North_view_20160713_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "From the Selma bank: concrete piers and arches, scalloped brackets, railing, steel legs with their bracing, colors."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edmund_Pettus_Bridge_-_Selma_-_Alabama_-_USA_-_01_(33594657054).jpg",
+      "author": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Portal, name, clearance board, bumpers, walk and road."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edmund_Pettus_Bridge_over_Alabama_River.jpg",
+      "author": "Redditaddict69",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "From the downstream walk toward Selma: railing, lamp, walk."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "edmund_pettus_bridge",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:76392c65dab86f7a9f069f6d12eb64a3a026aa2f0f2c526644b77bd8d1bffa31",
+          "deepest": [
+            -13.19,
+            -10.706,
+            -7.887,
+            -7.574
+          ],
+          "deepestPointXZMax": [
+            -11.741,
+            -6.629,
+            -7.574
+          ],
+          "datum": [
+            -12.491,
+            -11.891,
+            -7.137,
+            -7.137
+          ],
+          "belowAndAtDatum": [
+            -13.19,
+            -5.184,
+            -2.591,
+            -2.573
+          ],
+          "open": 0,
+          "underCount": 114,
+          "modes": [
+            [
+              6.562,
+              154
+            ],
+            [
+              5.952,
+              62
+            ],
+            [
+              -5.63,
+              42
+            ],
+            [
+              13.31,
+              42
+            ],
+            [
+              -3.192,
+              36
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:6c302a05ec35f17f0ee87922e99a531ce7fa326aca18989b7597142c614a1b0b",
+          "deepest": [
+            -13.158,
+            -10.745,
+            -7.877,
+            -7.585
+          ],
+          "deepestPointXZMax": [
+            -11.741,
+            -6.279,
+            -7.585
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.158,
+            -5.145,
+            -4.643,
+            -4.479
+          ],
+          "open": 0,
+          "underCount": 32,
+          "modes": [
+            [
+              6.562,
+              40
+            ],
+            [
+              -5.63,
+              16
+            ],
+            [
+              5.952,
+              16
+            ],
+            [
+              11.744,
+              12
+            ],
+            [
+              -3.192,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:425a3cb224dfa36ffd27ff73da73ba849d580318eadb1c2fa3affa76892d394c",
+          "deepest": [
+            -13.19,
+            -10.706,
+            -7.887,
+            -7.574
+          ],
+          "deepestPointXZMax": [
+            -11.741,
+            -6.629,
+            -7.574
+          ],
+          "datum": [
+            -12.491,
+            -11.891,
+            -7.137,
+            -7.137
+          ],
+          "belowAndAtDatum": [
+            -13.19,
+            -7.327,
+            -4.636,
+            -4.441
+          ],
+          "open": 0,
+          "underCount": 48,
+          "modes": [
+            [
+              6.562,
+              112
+            ],
+            [
+              5.952,
+              42
+            ],
+            [
+              4.733,
+              32
+            ],
+            [
+              12.81,
+              20
+            ],
+            [
+              -5.63,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:387cc2f6f23c460221acc342ef360c7fe465b37e4abf8e491c00be65ef109be0",
+          "deepest": [
+            -13.19,
+            -10.706,
+            -7.887,
+            -7.574
+          ],
+          "deepestPointXZMax": [
+            -11.741,
+            -6.629,
+            -7.574
+          ],
+          "datum": [
+            -12.491,
+            -11.891,
+            -7.137,
+            -7.137
+          ],
+          "belowAndAtDatum": [
+            -13.19,
+            -5.183,
+            -2.577,
+            -2.573
+          ],
+          "open": 0,
+          "underCount": 96,
+          "modes": [
+            [
+              6.562,
+              136
+            ],
+            [
+              5.952,
+              54
+            ],
+            [
+              -3.192,
+              32
+            ],
+            [
+              -5.63,
+              32
+            ],
+            [
+              4.733,
+              28
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:e1d6f3141a3f2412357a0593fb9c93c65b4355bc29942ec7b68c37125ffa0179",
+          "deepest": [
+            -13.19,
+            -10.706,
+            -7.887,
+            -7.574
+          ],
+          "deepestPointXZMax": [
+            -11.741,
+            -6.629,
+            -7.574
+          ],
+          "datum": [
+            -12.491,
+            -11.891,
+            -7.137,
+            -7.137
+          ],
+          "belowAndAtDatum": [
+            -13.19,
+            -5.184,
+            -2.591,
+            -2.573
+          ],
+          "open": 0,
+          "underCount": 114,
+          "modes": [
+            [
+              6.562,
+              154
+            ],
+            [
+              5.952,
+              62
+            ],
+            [
+              -5.63,
+              42
+            ],
+            [
+              13.31,
+              42
+            ],
+            [
+              -3.192,
+              36
+            ]
+          ]
+        }
+      ],
+      "roadChecks": [
+        [
+          [
+            -190.4,
+            0,
+            42.08,
+            0.386,
+            0.386
+          ],
+          [
+            190.2,
+            0,
+            39.2,
+            0.335,
+            0.335
+          ]
+        ]
+      ]
+    },
+    "placement": "edmund.pettus.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -63.586,
+    "siteGrades": [
+      {
+        "name": "edmund-pettus-bridge-north",
+        "elevation": 41.4,
+        "gradeHash": "sha256:5e1ce1440eceb2209cc6f694b96d77dc87ce87451b1615bdfcdd73df1b597373",
+        "basis": "USGS 3DEP AL_ADECA_B2_2016: Broad Street at 41.1-42.1 m over the sea up to the bridge and the bluff under its first bents, joined to the World's river bank"
+      },
+      {
+        "name": "edmund-pettus-bridge-south",
+        "elevation": 37,
+        "gradeHash": "sha256:c503f3f4022d3aba4286bcb68f07c9203ff49615734bf803766a53072b60caa2",
+        "basis": "USGS 3DEP AL_ADECA_B2_2016: the highway at 39.2 m over the sea at the bridge's end and 38 m at 220 m; from there a bank down to the World's plain, which lies 4 m lower than the surveyed one"
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/129383706",
+        "version": 5,
+        "classification": "yes"
+      },
+      {
+        "id": "way/7641327",
+        "version": 14,
+        "name": "Edmund Pettus Bridge",
+        "classification": "primary"
+      },
+      {
+        "id": "way/7641328",
+        "version": 13,
+        "name": "Edmund Pettus Bridge",
+        "classification": "primary"
+      },
+      {
+        "id": "way/7631433",
+        "version": 10,
+        "name": "Broad Street",
+        "classification": "primary"
+      },
+      {
+        "id": "way/7631435",
+        "version": 9,
+        "name": "Broad Street",
+        "classification": "primary"
+      },
+      {
+        "id": "way/7643384",
+        "version": 15,
+        "classification": "primary"
+      },
+      {
+        "id": "way/51948423",
+        "version": 11,
+        "classification": "primary"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 563,
+    "graded": {
+      "supports": {},
+      "base": 20.87,
+      "baseR": 20.87,
+      "structure": 20.87,
+      "modelMin": 14.020800590515137,
+      "modelMax": 58.226524353027344,
+      "planetGaps": [
+        -13.190302360860414,
+        -5.202759426881585,
+        -2.622739464822075
+      ],
+      "regionalGaps": [
+        -12.49146267373635,
+        -5.041157726077699,
+        -2.5731652027764085
+      ],
+      "baseVertices": 348,
+      "footings": [
+        -13.190302360860414,
+        -11.833148161141253,
+        -10.705635184415314
+      ],
+      "highestPoint": [
+        -65.73944091796875,
+        -114.65882873535156
+      ],
+      "mappedParts": 1,
+      "nearby": 40
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8463-13263",
+      "hash": "sha256:2b7d6a71bdad26d0e7b2ed890785a3f90288724f633029d8e5c47173ed43cf61"
+    },
+    {
+      "path": "world-13-2115-3315",
+      "hash": "sha256:f519dc03d307bf77e2bd9666fea498405406cdc3aa450eeb1d9fb3607fb74fdb"
+    },
+    {
+      "path": "terrarium-14-4231-6631",
+      "hash": "sha256:604cf585c5710215af05e3b7cec7e53b53db1c1373a1636eb25c86c1f9956336"
+    },
+    {
+      "path": "edmund_pettus_bridge-bbox.json",
+      "hash": "sha256:858b36e03d3667d3bd23c99017f10953d2e69543e5c25e85cee813bb4bc9356f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:31f27a7cd6b746a1e2d52298fe3bfcf0c704d86f1bf0ba8a9802868205087ff5",
+      "camera": {
+        "eye": [
+          0,
+          1134.27,
+          0
+        ],
+        "look": [
+          0,
+          20.87,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:2a34d52cd58fcc22a9ef06cc21aa1820b57b37f54a491c077dff542fb60c1426",
+      "camera": {
+        "eye": [
+          -132.04229193970633,
+          44.870000000000005,
+          -126.4627737293049
+        ],
+        "look": [
+          -40.03686735123646,
+          40.870000000000005,
+          -80.60427564775641
+        ],
+        "view": "from-selma-bank"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:dc8b8c0095b3c2179acb87870f0be502bfcaa46e1cd8b20aa8f2182f96eaeb2e",
+      "camera": {
+        "eye": [
+          256.49962310754984,
+          118.97666932373048,
+          -268.833049565509
+        ],
+        "look": [
+          -0.044484729374580916,
+          45.15174152374268,
+          -0.08955893969346307
+        ],
+        "view": "full-span"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:6c302a05ec35f17f0ee87922e99a531ce7fa326aca18989b7597142c614a1b0b",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:4e9d9a3e7454ccd6f6e216b6d8bd5381f63bd632d1bd7d5575cba26dc24bba1e",
+          "camera": {
+            "eye": [
+              -132.04229193970633,
+              44.870000000000005,
+              -126.4627737293049
+            ],
+            "look": [
+              -40.03686735123646,
+              40.870000000000005,
+              -80.60427564775641
+            ],
+            "view": "from-selma-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:425a3cb224dfa36ffd27ff73da73ba849d580318eadb1c2fa3affa76892d394c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:bd35f5b73de381864e5ceed2012bdad09bea94fac48aff19e8f385e70e7bae65",
+          "camera": {
+            "eye": [
+              -132.04229193970633,
+              44.870000000000005,
+              -126.4627737293049
+            ],
+            "look": [
+              -40.03686735123646,
+              40.870000000000005,
+              -80.60427564775641
+            ],
+            "view": "from-selma-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:387cc2f6f23c460221acc342ef360c7fe465b37e4abf8e491c00be65ef109be0",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:7101362914d8bb6bdbd9001f1ac1e49981b5a8a2084bc1f09a2ca46cc288054a",
+          "camera": {
+            "eye": [
+              -132.04229193970633,
+              44.870000000000005,
+              -126.4627737293049
+            ],
+            "look": [
+              -40.03686735123646,
+              40.870000000000005,
+              -80.60427564775641
+            ],
+            "view": "from-selma-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e1d6f3141a3f2412357a0593fb9c93c65b4355bc29942ec7b68c37125ffa0179",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:2a34d52cd58fcc22a9ef06cc21aa1820b57b37f54a491c077dff542fb60c1426",
+          "camera": {
+            "eye": [
+              -132.04229193970633,
+              44.870000000000005,
+              -126.4627737293049
+            ],
+            "look": [
+              -40.03686735123646,
+              40.870000000000005,
+              -80.60427564775641
+            ],
+            "view": "from-selma-bank"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The carriageway traces pass through the deck with both replacement ends on the approaches, Broad Street at the north and the longer descent southeast. Deck contacts are 0.39 and 0.34 m over the graded bare banks before the road connections. The main piers cross the river outline, with shorter approach arches on land. River stage varies in the source survey."
 }

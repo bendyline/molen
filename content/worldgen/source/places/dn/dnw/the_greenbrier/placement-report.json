@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.the_greenbrier",
   "inputHash": "sha256:70bef17d661c08c680179a46b22ff51cb37d79349af6416368bd8e370b2a1ced",
+  "sourceHash": "sha256:f115ec87169a0ed21e4f7dacb1029d7ed56ab8bdf70a5cff61e1a64274c9d58c",
+  "runtimeHash": "sha256:ba283cc1a10b897fbdc11a09cdcf199953139c8dd87e5769afb86267d0f0cdbc",
   "placementHash": "sha256:764ccfbd4cb1f6016a88c3e6c8a7e952aee705d1f0cb3ca8e025d7fbe115adb9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.greenbrier",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "the.greenbrier",
     "title": "The Greenbrier",
@@ -161,5 +169,491 @@
     "source": "https://www.openstreetmap.org/way/44817967",
     "note": "+X runs south-east along the middle block, -Z to the front entrance's garden, -X to the North Entrance. No level grade: the hotel steps with its hill. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenbrier_Hotel.2.jpg",
+      "author": "Peter Christian Riemann",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "North Entrance: three arches, pedestals, four Tuscan columns, tall doors with small pediments, lunette in the pediment, balustrade and attic storey."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenbrier_Hotel.1.3.jpg",
+      "author": "Peter Christian Riemann",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The colonnade beside the porch, three columns to a side, and the wings with an attic storey over the cornice."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenbrier_Hotel.4.jpg",
+      "author": "Peter Christian Riemann",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Front entrance: covered drive, arched storey, portico with an oval in its pediment, attic storey of the middle block."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "the_greenbrier",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:ba283cc1a10b897fbdc11a09cdcf199953139c8dd87e5769afb86267d0f0cdbc",
+          "deepest": [
+            -10.691,
+            -5.624,
+            -3.619,
+            -1.673
+          ],
+          "deepestPointXZMax": [
+            -132.4,
+            -90.6,
+            -1.673
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.299,
+            -5.115,
+            1.827,
+            4.018
+          ],
+          "open": 138,
+          "underCount": 1277,
+          "modes": [
+            [
+              -8,
+              500
+            ],
+            [
+              -3,
+              353
+            ],
+            [
+              -2,
+              100
+            ],
+            [
+              -4,
+              96
+            ],
+            [
+              0.6,
+              86
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:2198be4915d0a703a0b4fa427c00475782742c9a450937b77c74921ba1cbfa53",
+          "deepest": [
+            -10.691,
+            -5.516,
+            -4.114,
+            -1.673
+          ],
+          "deepestPointXZMax": [
+            -132.4,
+            -90.6,
+            -1.673
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.299,
+            -5.371,
+            -3.278,
+            -1.673
+          ],
+          "open": 0,
+          "underCount": 96,
+          "modes": [
+            [
+              -8,
+              46
+            ],
+            [
+              -3,
+              34
+            ],
+            [
+              0.2,
+              30
+            ],
+            [
+              -4,
+              11
+            ],
+            [
+              -2,
+              5
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:28b9990c543f6ec658268cdd284993674fe30c9e24eb6b16f6dc21666d46bd10",
+          "deepest": [
+            -10.691,
+            -5.568,
+            -4.163,
+            -1.673
+          ],
+          "deepestPointXZMax": [
+            -132.4,
+            -90.6,
+            -1.673
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.299,
+            -4.448,
+            2.56,
+            4.219
+          ],
+          "open": 64,
+          "underCount": 218,
+          "modes": [
+            [
+              -8,
+              68
+            ],
+            [
+              -2.1,
+              40
+            ],
+            [
+              -3,
+              36
+            ],
+            [
+              0.6,
+              36
+            ],
+            [
+              0.2,
+              27
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:a2b5b8a44d303432613dd0891ff9d8b843af844c240cc482d1ce10ef782a15a9",
+          "deepest": [
+            -10.691,
+            -5.226,
+            -4.163,
+            -1.673
+          ],
+          "deepestPointXZMax": [
+            -132.4,
+            -90.6,
+            -1.673
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.299,
+            -1.574,
+            2.649,
+            4.219
+          ],
+          "open": 249,
+          "underCount": 621,
+          "modes": [
+            [
+              -1.7,
+              178
+            ],
+            [
+              -2.1,
+              127
+            ],
+            [
+              -8,
+              108
+            ],
+            [
+              0.6,
+              105
+            ],
+            [
+              1,
+              72
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:90494ff4fa68e65d92805d5bdd71dba92d2d878483e02967038d83853242a9c7",
+          "deepest": [
+            -10.691,
+            -5.624,
+            -3.619,
+            -1.673
+          ],
+          "deepestPointXZMax": [
+            -132.4,
+            -90.6,
+            -1.673
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -13.299,
+            -5.115,
+            1.827,
+            4.018
+          ],
+          "open": 138,
+          "underCount": 1277,
+          "modes": [
+            [
+              -8,
+              500
+            ],
+            [
+              -3,
+              353
+            ],
+            [
+              -2,
+              100
+            ],
+            [
+              -4,
+              96
+            ],
+            [
+              0.6,
+              86
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "the.greenbrier",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -48.09998,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/44817967",
+        "version": 11,
+        "name": "The Greenbrier",
+        "classification": "hotel"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 571,
+    "graded": {
+      "supports": {},
+      "base": 588,
+      "baseR": 588,
+      "structure": 588,
+      "modelMin": 580,
+      "modelMax": 616.5999755859375,
+      "planetGaps": [
+        -13.306820850831173,
+        -1.7789780298924143,
+        5.292860625037065
+      ],
+      "regionalGaps": [
+        -13.125744348931676,
+        -1.4751121670105931,
+        5.803046773879714
+      ],
+      "baseVertices": 13929,
+      "footings": [
+        -10.551076388761658,
+        -5.884260987361586,
+        -2.1335081244569665
+      ],
+      "highestPoint": [
+        -20.109375,
+        -158.07494354248047
+      ],
+      "mappedParts": 1,
+      "nearby": 46
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9073-12664",
+      "hash": "sha256:11ab6c12b84b8e9570caf3935ec15a22594c831ab138938e41c97d7c9cc90e6b"
+    },
+    {
+      "path": "hd-15-9074-12664",
+      "hash": "sha256:6973b25b4edd30b4196ac72f8aceb8f7d5f16a3c7539ccd4765f0947c9118962"
+    },
+    {
+      "path": "world-13-2268-3166",
+      "hash": "sha256:eb6159b3b2a3ee0a09ec21f02f2b236eaeca22daeabf535eaf2a33baea7856d0"
+    },
+    {
+      "path": "terrarium-14-4536-6332",
+      "hash": "sha256:3762005fa647bed636d52ad6dbedc798b26c75f19ac94b681c371e54719a5a87"
+    },
+    {
+      "path": "terrarium-14-4537-6332",
+      "hash": "sha256:ff6ce6b2d236a141b0b8943b11265baea6aeb18411d77597047f04535a70d1d2"
+    },
+    {
+      "path": "the_greenbrier-bbox.json",
+      "hash": "sha256:2043582285497b293806245a892a55528c6e89ee7396198df9824dd9909568f2"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b735a432bf8400794e9379e8776726e095379a89f5e6f7dbf1c825b745bd633f",
+      "camera": {
+        "eye": [
+          0,
+          1715.8,
+          0
+        ],
+        "look": [
+          0,
+          588,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4131a2f8610f3f3e2c8ca5a4b1455d47a7b66be62964d584d4c0efdd8a2ffd7f",
+      "camera": {
+        "eye": [
+          -87.61316936420403,
+          592.8,
+          -160.53639012373267
+        ],
+        "look": [
+          -42.333020409928736,
+          595.5,
+          -120.55254200128903
+        ],
+        "view": "north-entrance"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:62c073901300829ea7ab925dec8504f0d7f21b8c1a47bc5ce43ddcb0da616f79",
+      "camera": {
+        "eye": [
+          298.09702178059126,
+          652.4380002212524,
+          18.220725545656393
+        ],
+        "look": [
+          16.139791150936517,
+          596.7840000915527,
+          -47.06187110663457
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:2198be4915d0a703a0b4fa427c00475782742c9a450937b77c74921ba1cbfa53",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:4142b63b26cc428abe0b842783995b70bf08e279e445399840fda24322af86f5",
+          "camera": {
+            "eye": [
+              -87.61316936420403,
+              592.8,
+              -160.53639012373267
+            ],
+            "look": [
+              -42.333020409928736,
+              595.5,
+              -120.55254200128903
+            ],
+            "view": "north-entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:28b9990c543f6ec658268cdd284993674fe30c9e24eb6b16f6dc21666d46bd10",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:63481085484755186db68f936117e604eabab31052a1c094279106fcc784496c",
+          "camera": {
+            "eye": [
+              -87.61316936420403,
+              592.8,
+              -160.53639012373267
+            ],
+            "look": [
+              -42.333020409928736,
+              595.5,
+              -120.55254200128903
+            ],
+            "view": "north-entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:a2b5b8a44d303432613dd0891ff9d8b843af844c240cc482d1ce10ef782a15a9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:079bd85a11aa7839bc54c8dc1bf27175b392e366d3059c2d7e725adef96dfe38",
+          "camera": {
+            "eye": [
+              -87.61316936420403,
+              592.8,
+              -160.53639012373267
+            ],
+            "look": [
+              -42.333020409928736,
+              595.5,
+              -120.55254200128903
+            ],
+            "view": "north-entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:90494ff4fa68e65d92805d5bdd71dba92d2d878483e02967038d83853242a9c7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:4348ab2c4dc0674b9b954b643aed35b7cd0bec1f7fbdb1fd8622e06e02add7e8",
+          "camera": {
+            "eye": [
+              -87.61316936420403,
+              592.8,
+              -160.53639012373267
+            ],
+            "look": [
+              -42.333020409928736,
+              595.5,
+              -120.55254200128903
+            ],
+            "view": "north-entrance"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The north portico closes the garden approach and aligns with the mapped entrance. The wings descend with the hillside and the photographed lower arches are visible at ground level in the placed view. The rear site retains the surrounding halls as separate buildings."
 }

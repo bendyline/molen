@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_library_of_argentina",
   "inputHash": "sha256:12058ca9b8b40fda4b45033a8888bc2e46ec783a7343ba4e5142940b35d35138",
+  "sourceHash": "sha256:a01b53021b349568895e8824ad14fac696b17cc76c98a2cc93ac264605126773",
+  "runtimeHash": "sha256:277e3b6120b9bf6629224bda3279d4dce33968fe7a9452cb341f6e39515b44f2",
   "placementHash": "sha256:ad65c02abd1bb8ccd1dc6eb6db5964752e8bfd4b1b0291ba8e42248efddf86ed",
   "entry": {
     "id": "national.library.of.argentina",
@@ -113,5 +115,223 @@
     "source": "https://www.openstreetmap.org/way/18514760",
     "note": "Y = 0 is the terrace, at 25 m; the streets round it are graded two to four metres lower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.7662,
+    "anchor": [
+      -58.3979663,
+      -34.5843925
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          40.1,
+          -26.93,
+          -0.1,
+          3.08,
+          3.08
+        ],
+        [
+          39.65,
+          -26.9,
+          -0.1,
+          3.06,
+          3.06
+        ],
+        [
+          40,
+          -26.55,
+          -0.1,
+          3.06,
+          3.06
+        ],
+        [
+          40,
+          27.25,
+          -0.1,
+          2.9,
+          2.9
+        ],
+        [
+          40.03,
+          27.7,
+          -0.1,
+          2.9,
+          2.9
+        ],
+        [
+          39.65,
+          -13.4,
+          -0.1,
+          2.89,
+          2.89
+        ],
+        [
+          60.3,
+          24.6,
+          -0.8,
+          2.83,
+          2.83
+        ],
+        [
+          60.3,
+          -8.2,
+          -0.8,
+          2.82,
+          2.82
+        ],
+        [
+          60.3,
+          -8.23,
+          -0.8,
+          2.82,
+          2.82
+        ],
+        [
+          59.8,
+          -8.2,
+          -0.8,
+          2.8,
+          2.8
+        ],
+        [
+          59.8,
+          24.6,
+          -0.8,
+          2.8,
+          2.8
+        ],
+        [
+          39.9,
+          24.6,
+          -0.45,
+          2.55,
+          2.55
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 1.8242805627787675,
+          "half": -1,
+          "probes": 179,
+          "below": 30,
+          "maxEmbed": 4.990015710850571,
+          "minY": 19
+        },
+        {
+          "maxGap": 3.0768258972572085,
+          "half": 1,
+          "probes": 205,
+          "below": 42,
+          "maxEmbed": 4.004717420740235,
+          "minY": 18
+        }
+      ],
+      "base": 25,
+      "baseR": 25,
+      "structure": 25,
+      "modelMin": 18,
+      "modelMax": 73,
+      "planetGaps": [
+        -4.990015710850571,
+        1.3009462648586805,
+        3.2267257741129924
+      ],
+      "regionalGaps": [
+        -4.990015710850571,
+        1.3009462648586805,
+        3.2267257741129924
+      ],
+      "baseVertices": 2220,
+      "mappedParts": 4,
+      "nearby": 49
+    },
+    "siteGrades": [
+      "Palacio Errázuriz Alvear, Buenos Aires, grounds and Avenida del Libertador",
+      "national-library-of-argentina-terraces"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11068,
+          "z": 19742
+        }
+      ],
+      "gridHash": "sha256:8ced6062cb6dcedc39e50bc387b298ce93184567ca2f3b87c73b631c5bee0d8b",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -3.36
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11068-19742",
+      "hash": "sha256:fcd215debc2b1629f7c85bd9a97ee350e27559165fd34ee616a487c2f636da3b"
+    },
+    {
+      "path": "world-13-2767-4935",
+      "hash": "sha256:f414d0b707e987b033dee44dc7fda2680a730828bfc80a551aeb77f075e71607"
+    },
+    {
+      "path": "terrarium-14-5534-9871",
+      "hash": "sha256:40ce37449ef4eb97d8eeb13aba3cb9c834a5e868904defa8879e70fa7e0ab431"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:c45928c06a0d7b6d1dbf5f01f28a00c70638f1fbd8f841abe31c1caff96fb611",
+      "camera": {
+        "eye": [
+          0,
+          825,
+          0
+        ],
+        "look": [
+          0,
+          32.88,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1fefca2c68bd66a3cb3b104ca934621e569c8e4a0c7a025d650b03773472bcdf",
+      "camera": {
+        "eye": [
+          200.142969876825,
+          119.4418,
+          86.26794002365148
+        ],
+        "look": [
+          0,
+          32.88,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7b2ffe434b7ec9b76347e8309c0bd8810ec52584076b015cc6f38e2d15e2b7bb",
+      "camera": {
+        "eye": [
+          -200.142969876825,
+          119.4418,
+          -86.26794002365148
+        ],
+        "look": [
+          0,
+          32.88,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The mapped slab runs diagonally across the terrace. Lower terraces and street walls step down outside the supporting cores. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.montpelier_orange_virginia",
   "inputHash": "sha256:2d03b2800f50e0e868cc5543849966a6365c495dbc436584203ea4d2bc465c55",
+  "sourceHash": "sha256:e3976c0ae9b47cc87d08f2e3d737c0f7b2cfb9f60349aa11ab0ef9fa3526ecce",
+  "runtimeHash": "sha256:a4f1d01bf20e7471c7f3c7d2ad6bd263e8351dbf2e13108112cc12bef1d26024",
   "placementHash": "sha256:1e18f83e2865734a577c083600240d967e4550cb6aae9e083d4af01d80cd4f6c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "montpelier.orange.virginia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "montpelier.orange.virginia",
     "title": "Montpelier",
@@ -117,5 +125,147 @@
     "source": "https://www.openstreetmap.org/way/324370463",
     "note": "The anchor lies in the middle of the house; +Z runs northwest out of the portico. The list's coordinates point 134 m northwest of the house, on the lawn; the model stands on the mapped house. The model replaces the mapped house; the visitors' buildings and the temple stay as mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1f4ae31a76ec0d341e47896d396d0f8b9045560d037be8968f9085dbc3ca73bc",
+      "camera": {
+        "eye": [
+          0,
+          976.6,
+          0
+        ],
+        "look": [
+          0,
+          181.03849993705748,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7265fe6c20a020360e574cb15afda551d79f0f9d30dda2ecb542c8a1f2728b62",
+      "camera": {
+        "eye": [
+          -104.17288267995387,
+          235.25775946807863,
+          -45.33372917245498
+        ],
+        "look": [
+          0,
+          181.03849993705748,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:64d3a7f035b20bbe2a7091965c862573051a62d4f92f3a4597cf0ba1d20a7147",
+      "camera": {
+        "eye": [
+          104.17288267995387,
+          235.25775946807863,
+          45.33372917245498
+        ],
+        "look": [
+          0,
+          181.03849993705748,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:296ee52a78fd304e6e56b472ae7465d8b96ffe36ae7369ea2181b07d4150df99",
+      "camera": {
+        "eye": [
+          -76.30977430049633,
+          193.48051184692383,
+          -33.20832209259353
+        ],
+        "look": [
+          0,
+          181.03849993705748,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:aad11d62685808fbedbaa2a064c47a71c270895983949467caff2b4318b4c290",
+      "camera": {
+        "eye": [
+          73.54856536199152,
+          231.3253675037384,
+          32.006705174769415
+        ],
+        "look": [
+          0,
+          181.03849993705748,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9268-12614",
+      "hash": "sha256:2e25aaf12a4e58e6da8bed040242f761df52cd76c6d47a5a68e10ba7bee7239b"
+    },
+    {
+      "path": "world-13-2317-3153",
+      "hash": "sha256:c76e27067949fff2e373c2d63997b49a8e560247be31eee550e3aaf7f0549db5"
+    },
+    {
+      "path": "terrarium-14-4634-6307",
+      "hash": "sha256:2edb94608e174898e28d4acbf393dbbb7695f3851face6f07bbf29d29ad1acd5"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "montpelier-orange-virginia-house",
+      "hash": "sha256:45b046077f8cb291316c6d7605f1101c1f837bee0617d53f4922fcd17da19cc8"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 80,
+    "resolution": 257,
+    "planetBase": 176.6,
+    "regionalBase": 176.6,
+    "deepestCourse": {
+      "samples": 8,
+      "planetMaxGap": -1.6,
+      "regionalMaxGap": -1.6
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 2,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqb.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqb.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "Plan and oblique views align the long northeast to southwest axis, projecting entrance and the opposed garden gallery with the mapped mansion. Both wing ends and entrance stairs meet the levelled lawn. The mapped side structure remains clear."
 }

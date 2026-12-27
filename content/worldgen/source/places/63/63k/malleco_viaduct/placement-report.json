@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.malleco_viaduct",
   "inputHash": "sha256:466cb2dafcf7db713642426db5f8f9a314a1ea030ec07a974f3c7be87cc069b5",
+  "sourceHash": "sha256:33b84b87805e9611b6eab452c61224063220ae3c16acc8f7d99041f8e6caa97c",
+  "runtimeHash": "sha256:9d28097e3eebaddfdb60cbc6a8cc49a39cfb7fd6325b769cda92a320b8433388",
   "placementHash": "sha256:b9820cdc07a97c5819cc16035724d66f7ce51288d3cde30beb1c6a4363b1295f",
   "entry": {
     "id": "malleco.viaduct",
@@ -89,5 +91,254 @@
     "source": "https://www.openstreetmap.org/way/85651966",
     "note": "Y = 0 lies at 157 m, 3 m over the bed of the river, rails at Y = 83 (240 m). The bridge replaces the mapped railway bridge way 85651966; grades malleco-viaduct-gorge, -river-below and the two banks shape the ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 1.287355,
+    "anchor": [
+      -72.4386214,
+      -37.9630755
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          16.8,
+          -7.8,
+          -0.26,
+          2.92,
+          2.92
+        ],
+        [
+          16.8,
+          -7.19,
+          -0.31,
+          2.88,
+          2.88
+        ],
+        [
+          17.05,
+          -7.49,
+          -0.3,
+          2.87,
+          2.87
+        ],
+        [
+          17.11,
+          -7.55,
+          -0.3,
+          2.87,
+          2.87
+        ],
+        [
+          17.42,
+          -7.8,
+          -0.29,
+          2.86,
+          2.86
+        ],
+        [
+          16.99,
+          -0.17,
+          -0.29,
+          2.84,
+          2.84
+        ],
+        [
+          16.99,
+          0.17,
+          -0.29,
+          2.84,
+          2.84
+        ],
+        [
+          17.41,
+          -7.19,
+          -0.34,
+          2.82,
+          2.82
+        ],
+        [
+          17.23,
+          0.17,
+          -0.31,
+          2.81,
+          2.81
+        ],
+        [
+          17.23,
+          -0.17,
+          -0.31,
+          2.81,
+          2.81
+        ],
+        [
+          17.05,
+          7.55,
+          -0.22,
+          2.79,
+          2.79
+        ],
+        [
+          17.17,
+          -7.45,
+          -0.39,
+          2.78,
+          2.78
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -5.0694625516446195,
+          "half": -1,
+          "probes": 4,
+          "below": 4,
+          "maxEmbed": 11.516011453776173,
+          "minY": 150.6999969482422
+        },
+        {
+          "maxGap": 2.9183943378311596,
+          "half": 1,
+          "probes": 51,
+          "below": 5,
+          "maxEmbed": 13.679882088844579,
+          "minY": 142.6999969482422
+        }
+      ],
+      "ends": [
+        [
+          239.8,
+          239.7,
+          239.7
+        ],
+        [
+          239.8,
+          239.7,
+          239.7
+        ]
+      ],
+      "base": 157,
+      "baseR": 157,
+      "structure": 157,
+      "modelMin": 142.6999969482422,
+      "modelMax": 247.0449981689453,
+      "planetGaps": [
+        -13.679882088844579,
+        2.013634499353202,
+        2.953002874941376
+      ],
+      "regionalGaps": [
+        -13.679882088844579,
+        2.013634499353202,
+        2.953002874941376
+      ],
+      "baseVertices": 261,
+      "mappedParts": 0,
+      "nearby": 83
+    },
+    "siteGrades": [
+      "malleco-viaduct-gorge",
+      "malleco-viaduct-river-below",
+      "malleco-viaduct-south-bank",
+      "malleco-viaduct-north-bank"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9790,
+          "z": 20123
+        },
+        {
+          "level": 15,
+          "x": 9790,
+          "z": 20124
+        }
+      ],
+      "gridHash": "sha256:c903dd069d8189de1b97613173fa41f26cb4444b5bed6443e0eb3e0e811f71fa",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -11.1
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9790-20123",
+      "hash": "sha256:65052d2c58482161ebe6a327205989abfc36008d346c8ea163df4e0535ef3553"
+    },
+    {
+      "path": "hd-15-9790-20124",
+      "hash": "sha256:bb59c40a39ef346f12cff3d04c52a78bbf1dd2c4c39486d27372b61add6b31cd"
+    },
+    {
+      "path": "world-13-2447-5030",
+      "hash": "sha256:7c7fb2676f29e351057eb3cebb42d91730cf2148f49b912b1713cda4b7d27e62"
+    },
+    {
+      "path": "world-13-2447-5031",
+      "hash": "sha256:92987570cfe70700dde8ee7316e97c1ad7eb396fb44428c302d6cbe84bf00f09"
+    },
+    {
+      "path": "terrarium-14-4895-10061",
+      "hash": "sha256:f05a3c85054e0e3bea1f3660b0f50cb96131c06faca3019b2722eda5e2cb783a"
+    },
+    {
+      "path": "terrarium-14-4895-10062",
+      "hash": "sha256:b86a866e8819abeefda51eec7a9ab3f118b9cc6f0c1efd07baed19b158a320c1"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:fdc4d47d51ea1d975a83ed3f0ccc3f9909cdcaeb4c3747ad38aef507407ff0ca",
+      "camera": {
+        "eye": [
+          0,
+          957,
+          0
+        ],
+        "look": [
+          0,
+          183.28,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e64a040bafda3c54d55071c23a2b4e11b3e32bd5e8a436390ce762923efb9a09",
+      "camera": {
+        "eye": [
+          839.7503448664501,
+          340.67650000000003,
+          244.6057660740612
+        ],
+        "look": [
+          0,
+          183.28,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:2cabddd4c9119ac523b318a80ff12771cd27b73b70672eb3e1b67ec48e0b9dfd",
+      "camera": {
+        "eye": [
+          -839.7503448664501,
+          340.67650000000003,
+          -244.6057660740612
+        ],
+        "look": [
+          0,
+          183.28,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The railway runs along the long axis between the two masonry approaches. Both rail ends sit 0.1 m above the graded banks. The central bracing clears the ravine while the masonry descends into it. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. Bridge ends use the mapped transport alignment."
 }

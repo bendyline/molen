@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gunston_hall",
   "inputHash": "sha256:b960a2410f51e8c58e00596c7451dd23ee59160f65d60ffd5191da89b5d9302f",
+  "sourceHash": "sha256:97b2a6a58245450c82541942661b39c1a73ca16629dcaa974800677aeafb75b4",
+  "runtimeHash": "sha256:b572b62e229e961b7b44320960efc3fb7964fcfaa242ea0302fb9ba09027830d",
   "placementHash": "sha256:4e970fd66632416429e94794945ac8158c9489b1a03c744d5f5e6b3f71443b77",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gunston.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gunston.hall",
     "title": "Gunston Hall",
@@ -93,5 +101,147 @@
     "source": "https://www.openstreetmap.org/way/180143812",
     "note": "The anchor lies in the middle of the house; +Z runs northwest to the land front and the drive. The outline covers the house, both porches with their steps, the side door steps and the cellar hood; the yard buildings stay as mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e7d3ff05e4d7a87766237e9c034b7b7bc239e7f08c6aa550ffe666e5b752f44f",
+      "camera": {
+        "eye": [
+          0,
+          836.2,
+          0
+        ],
+        "look": [
+          0,
+          39.592999944686895,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d26dd4063472eacbaa8c25956753e907785a85d238e56b219e859d1c86c498c9",
+      "camera": {
+        "eye": [
+          -49.544785241306876,
+          63.39079955673218,
+          -17.854431314830045
+        ],
+        "look": [
+          0,
+          39.592999944686895,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0efbb87d5470535771a0356d0c4410046a34b44f4dea54af21b70ce0fa0ccd9c",
+      "camera": {
+        "eye": [
+          49.544785241306876,
+          63.39079955673218,
+          17.854431314830045
+        ],
+        "look": [
+          0,
+          39.592999944686895,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:d374672505fefac391c62261c1865e449bfcd771ed902e79912646ee4f7aaad1",
+      "camera": {
+        "eye": [
+          -36.29304750206576,
+          44.024959872436526,
+          -13.078908722188757
+        ],
+        "look": [
+          0,
+          39.592999944686895,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:d18e05529e4f7c76bac1258243c92d57a956678334c9f2c0c5e0a01d8e7b251d",
+      "camera": {
+        "eye": [
+          34.97981223060943,
+          61.567939586448674,
+          12.60565873553061
+        ],
+        "look": [
+          0,
+          39.592999944686895,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9360-12562",
+      "hash": "sha256:77d6e4d4e75d392f40ab9544abbba05ef562d3934b956ad894bff00c2735170f"
+    },
+    {
+      "path": "world-13-2340-3140",
+      "hash": "sha256:6fd82c841b45372f58ad47b200b8d59bda75cc0eb8eb18b32d9973d5f1d427c7"
+    },
+    {
+      "path": "terrarium-14-4680-6281",
+      "hash": "sha256:9685b7f6cf9ea8232fe004a4ad226e45d8b8c51f148611bc79957d23eda0fbb4"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "gunston-hall-house",
+      "hash": "sha256:99e94e319d9b6abcf7f34fe3e0d36197afe0535b2d678b52ac77c407184ee9f1"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 39,
+    "resolution": 257,
+    "planetBase": 36.2,
+    "regionalBase": 36.2,
+    "deepestCourse": {
+      "samples": 6,
+      "planetMaxGap": -1.43,
+      "regionalMaxGap": -1.43
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 1,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqc.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqc.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The mapped long axis runs northeast to southwest. The pedimented porch faces the northwest drive, opposite the projecting garden bay. Both stoops meet the graded yard. The two fields support all sampled low vertices."
 }

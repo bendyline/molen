@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.price_tower",
   "inputHash": "sha256:d2ba2c5f5f1f75e905809a17e0f3235f74247c9e99a3d304cd87375765193c35",
+  "sourceHash": "sha256:b8cc8de227e256280b1345d959b7048c1fa16e10a93f78199ed83f4d23860a5d",
+  "runtimeHash": "sha256:b304ac2e0fda0099e18f84fe1cacdca804503e56fc32b26474d7e4269654bd86",
   "placementHash": "sha256:2f59680d11ee1926b3297c6b84639ea83de05b1d4ac18c854bc79a381bc9cfcf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "price.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "price.tower",
     "title": "Price Tower",
@@ -101,5 +109,191 @@
     "source": "https://www.openstreetmap.org/ (buildings 35184455076732, 35185734999342, 35185734999405 and 35185734999406 in the zoom-15 tiles)",
     "note": "+X runs along Sixth Street to the east; the plot is levelled at 213.85 m. The cutout also takes a small mapped block on the south plaza (6210968182482229) that no picture shows. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (buildings 35184455076732, 35185734999342, 35185734999405 and 35185734999406 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:9b85656630f7243fbb86367d5120ee538cf61100d7c61fc31cf94f2ac5df2613",
+  "fixtureHash": "sha256:b04580ce89e5ebaa159351b291a2785b9476f7e55239b512a57d3160f18fac7e",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:ecf2499d5d7b3e7ed87e4e5610133205469325240d64d317c97be3ed927999e3",
+      "camera": {
+        "eye": [
+          0,
+          1263.85,
+          0
+        ],
+        "look": [
+          0,
+          213.85,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:b53516a61838f4d634e6b67772c9c9f84b093d282edc0a8c93352fb7886e99f2",
+      "camera": {
+        "eye": [
+          68.72418018547512,
+          277.0180029296875,
+          103.08980204220003
+        ],
+        "look": [
+          12.261823079799912,
+          242.14400131225585,
+          -3.950659160944054
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:252b68eedcc96221ca5251899c94b0c7412eb4e0a8905af22bbe31d24743674d",
+      "camera": {
+        "eye": [
+          -38.90790346363728,
+          286.2300033569336,
+          -124.09427743618294
+        ],
+        "look": [
+          12.261823079799912,
+          233.59000091552733,
+          -3.950659160944054
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:4ee5f5955787fdee1553e0c8333b02e5c28a2d1e399da8a22eb87dfa320e80ab",
+      "camera": {
+        "eye": [
+          -46.476707992254205,
+          219.85,
+          -71.04868481684044
+        ],
+        "look": [
+          1.9702185133726002,
+          239.85,
+          0.3438589966306839
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:5904c5185d134898f08aff25637ffa65f99ba99c982e3b7f1af878f07a5dadc7",
+      "camera": {
+        "eye": [
+          -40.37089465994788,
+          215.85,
+          33.558767324730375
+        ],
+        "look": [
+          -1.9702185133726002,
+          239.85,
+          -0.3438589966306839
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 198,
+    "resolution": 137,
+    "buildingPieces": 30,
+    "removedBuildingIds": [
+      35184455076732,
+      35185734999343,
+      35185734999405,
+      6210968182482229,
+      35185734999342,
+      35185734999344,
+      35185734999406
+    ],
+    "identifiedFeatures": [
+      35184455076732,
+      35185734999342,
+      35185734999405,
+      35185734999406
+    ],
+    "bottomRanges": [
+      [
+        -1.4000095129013062,
+        -1.4000095129013062,
+        -1.3998195632209445
+      ],
+      [
+        -1.4000095129013062,
+        -1.4000095129013062,
+        -1.4000095129013062
+      ]
+    ],
+    "baseVertices": 777,
+    "modelMin": 212.4499969482422,
+    "modelMax": 279.6499938964844,
+    "grades": [
+      {
+        "name": "price-tower-plot",
+        "hash": "sha256:b20d01779f3aa78231879ee97253878acb47dff1672f5f9513a4026e9794907a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1912-3195",
+      "hash": "sha256:c779919e3f371d794541e04f52b9922bb346b209d18e5359a52125a1a511398b"
+    },
+    {
+      "path": "world-13-1911-3195",
+      "hash": "sha256:c8896a1535514ee7189b7f96a7144a8229ef66bb35e73c3ee4c2bc0e181bd02b"
+    },
+    {
+      "path": "hd-15-7647-12782",
+      "hash": "sha256:f270757bcbb81353327781f42cac593b03b1f0016376fd0b98225cbad0b2a742"
+    },
+    {
+      "path": "hd-15-7647-12783",
+      "hash": "sha256:4cad4d9b2894c60874718e179735e81c2207bef069c115add5124b778c60ae3e"
+    },
+    {
+      "path": "hd-15-7648-12782",
+      "hash": "sha256:71cff1f1560989cc726f3c89da39aee24545204370bd3abe429b36ba2d8fb64f"
+    },
+    {
+      "path": "hd-15-7648-12783",
+      "hash": "sha256:9b99b1c3587a6a4efb83cf93f7e907ca29edf2dd05df47b3e4a12238fad22ff4"
+    },
+    {
+      "path": "14-3823-6391.png",
+      "hash": "sha256:3a8cacd072f0ea1fbb16fcb506527d19d189e2f6294138cec8788fd04f4482f8"
+    },
+    {
+      "path": "14-3824-6391.png",
+      "hash": "sha256:6cee34d8ddf0d18ec99b1326f18bb20ce19b151a1adc389ad341d12655e04840"
+    }
+  ],
+  "notes": "The low canopy and tower align to Sixth Street. The cutout includes mapped building parts and the small southern plaza piece. Both tower and podium meet the level terrain, with nearby buildings outside the outline."
 }

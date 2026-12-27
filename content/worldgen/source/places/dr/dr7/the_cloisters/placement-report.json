@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.the_cloisters",
   "inputHash": "sha256:ff97a69604c023bd42800fd1e41af2d91821863fc3b1932492fe27db8d5e18ed",
+  "sourceHash": "sha256:3437feb94bd1b3db2f344362ae75412a80bf1db0a8e8914f1c07d4dfbec2fed1",
+  "runtimeHash": "sha256:0420ba104c96ffddaefb317afbe998f84d0881e7307467c1857694750b21cd9d",
   "placementHash": "sha256:d9a839545c37facd7ac347ed7c271a85bb97fa49c60ab6696767077a7ffbc79b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.cloisters",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "the.cloisters",
     "title": "The Cloisters",
@@ -145,5 +153,168 @@
     "source": "https://www.openstreetmap.org/#map=18/40.86489/-73.93187",
     "note": "The origin lies in the Cuxa Cloister; +X runs up the island. The hill falls from about 61 m under the upper court to 48 m at the south-west corner: the court is levelled a little below its paving, everywhere else walls go down to 47 m. The outline takes in the ramparts, terraces and court as well as both mapped parts. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:7d9294868c05559ad91afe60696524afc767e21c32ac10cd4cef499981323e73",
+      "camera": {
+        "eye": [
+          0,
+          858,
+          0
+        ],
+        "look": [
+          0,
+          69.08799949645996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:2506e0ef503010487b96865a94b658c2ce8a8535713a0a92ad1b0a30f598d766",
+      "camera": {
+        "eye": [
+          339.9430112278043,
+          233.69439645385745,
+          -15.332181046515363
+        ],
+        "look": [
+          0,
+          69.08799949645996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:85c71476771fd271be28ea085c94fdfcd7c705bb669377ce3237f3ae896fe1d4",
+      "camera": {
+        "eye": [
+          -339.9430112278043,
+          233.69439645385745,
+          15.332181046515363
+        ],
+        "look": [
+          0,
+          69.08799949645996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:b7eb91d27321b2080ec6554a76820d78d5b84080ee71bae6629a78b46e725014",
+      "camera": {
+        "eye": [
+          249.01849497169275,
+          108.56127897949219,
+          -11.231284429254625
+        ],
+        "look": [
+          0,
+          69.08799949645996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:d43cbcc1d22e9e1e5c13e236ba58e0cee28ad4ab4d0cb8c78b60565ee9243661",
+      "camera": {
+        "eye": [
+          -240.00795732469075,
+          221.91591669158936,
+          10.824889268985546
+        ],
+        "look": [
+          0,
+          69.08799949645996,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9654-12301",
+      "hash": "sha256:ef2cfadf8a924ef60f800a8169fa659a51a03667b3dca1617c48bee38438c621"
+    },
+    {
+      "path": "world-13-2413-3075",
+      "hash": "sha256:f616a4d6297c80267c3d77d37e4cd6556e4339ab6ff561944110df20b95a3a35"
+    },
+    {
+      "path": "terrarium-14-4827-6150",
+      "hash": "sha256:eb46d5b70813c3411740123a5b7fc2f19c2a31f968a15221fd1b3d98c16158f2"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "the-cloisters-upper-court",
+      "hash": "sha256:54f5885171302d92123daae640101a65be5781d62719c5b013b273f9056e65ac"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 239,
+    "resolution": 257,
+    "planetBase": 58,
+    "regionalBase": 58,
+    "deepestCourse": {
+      "samples": 69,
+      "planetMaxGap": -1.927,
+      "regionalMaxGap": -3.98
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 2,
+    "bridgeLineFeatures": 1
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dr7.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr7.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The Cuxa court sits at the anchor and the long axis runs up the island. The plan keeps the successive courts inside the hilltop perimeter. The upper court sits on the graded shelf at 58 m. The deep stepped masonry follows the hill down to the southwest, with a continuous base below the south apses in the low view.",
+  "edgeViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:2785e8b838da006739204cef18b4ce0391b3dd7157733855643a7d9861e72f7b",
+        "camera": {
+          "eye": [
+            -0.1153397678268,
+            58,
+            75.61075781089592
+          ],
+          "look": [
+            2.9304583870556105,
+            57,
+            38.37202644690185
+          ]
+        }
+      }
+    ]
+  }
 }

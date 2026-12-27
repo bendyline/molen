@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.astoria_column",
   "inputHash": "sha256:d75ad801ea9b59f4e2ef3689542fe9da0ad20ce95de01b3e955492430646d138",
+  "sourceHash": "sha256:f2622fa85ea4410531a37ffec18c9871212f646b12866af3efc7df697ff61d2f",
+  "runtimeHash": "sha256:6da387a518b320937ecc9406776839f67d3750e695af84af6d3be743edca20d7",
   "placementHash": "sha256:59adf1fff394169e8735df4956bce886905ac9ce9e1725589cd2abf1f584b328",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "astoria.column",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "astoria.column",
     "title": "Astoria Column",
@@ -251,5 +259,169 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Origin in the middle of the plinth, +Z out through the door (west-south-west) along the front walk. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:55f07a8a80c6a8a4f5921746ee5c8ff179e5ea680b986883cc981fa69c27bd3c",
+  "fixtureHash": "sha256:62bf17a1048863b92812fdc9007f593cb9cbeea35dc1c8527f2920f5f256f4ab",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:010dadf6a93040632a0dddc34f796ae74b328a8b027856672211fa726e7c95d1",
+      "camera": {
+        "eye": [
+          0,
+          1232.1,
+          0
+        ],
+        "look": [
+          0,
+          182.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f07c588aeb81c3c80c1eaccbbcedba625d18148b34f0aa62d6aace2fd20a398a",
+      "camera": {
+        "eye": [
+          -94.52474151854878,
+          232.09845428466798,
+          147.33124407067626
+        ],
+        "look": [
+          -12.581458795754079,
+          198.48299934387205,
+          8.157941120954213
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:6701487168bd2af5bc9ee8b9d4f2a96ba172e0318d358c840d7e7b4b78f7ac08",
+      "camera": {
+        "eye": [
+          87.95123051081762,
+          232.958302154541,
+          -134.19464945087554
+        ],
+        "look": [
+          -12.581458795754079,
+          193.5299995422363,
+          8.157941120954213
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:c0975af25246f346fcf7ce0f83272a756d84278fbce148805df95d59e6c335d7",
+      "camera": {
+        "eye": [
+          -20.798194186752063,
+          184.5,
+          12.626761998634198
+        ],
+        "look": [
+          0,
+          195.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:6f4e9ea5664cb64814c47a133ab7eb1022f9283dee8a24c16a5d1943fbd9c898",
+      "camera": {
+        "eye": [
+          -46.42510910294253,
+          196.1,
+          50.87935971275467
+        ],
+        "look": [
+          0,
+          199.1,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 242,
+    "resolution": 137,
+    "buildingPieces": 4,
+    "removedBuildingIds": [
+      35184737473068,
+      35184759553526,
+      35184934997929,
+      35185387204142
+    ],
+    "identifiedFeatures": [
+      35184759553526
+    ],
+    "bottomRanges": [
+      [
+        -2.467630961637724,
+        -1.817401068191657,
+        -1.3996568664715596
+      ],
+      [
+        -2.4208122590951007,
+        -1.8382894053393102,
+        -1.4833605855988026
+      ]
+    ],
+    "baseVertices": 1488,
+    "modelMin": 176.60000610351562,
+    "modelMax": 220.1999969482422,
+    "grades": [
+      {
+        "name": "astoria-column-hilltop",
+        "hash": "sha256:6350ff92352929b725c86a6e11e4ade0c15249c0b6dec7dfc08b74f025b8539a"
+      },
+      {
+        "name": "astoria-column-lawn",
+        "hash": "sha256:c5db28a82123968e0dc0bc14ae8da3207367d38a4f1c6376ca906d167c10fd60"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1278-2908",
+      "hash": "sha256:675fb38871248bc0abad752e0cae7b48f3ef58003371c59aa24b59659b5896be"
+    },
+    {
+      "path": "hd-15-5113-11633",
+      "hash": "sha256:f75d66e7113638d9a39e30e42f96b7d3ddc2b0b8e5ca6470d3cd931984467a69"
+    },
+    {
+      "path": "14-2556-5816.png",
+      "hash": "sha256:f8157d069893962104c8000bae23e026b10fc6fed3a07d07c8f173004f24fc7f"
+    }
+  ],
+  "notes": "The west-southwest walk points at the entrance and the column sits on the square plinth. The four cleared footprints include the park buildings around the oval lawn. The plaza edge and low buildings sit into the hilltop grade."
 }

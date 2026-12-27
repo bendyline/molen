@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.john_a_roebling_suspension_bridge",
   "inputHash": "sha256:f62dc1638428799a5d50f929bd08ad7debe747da15af523e4f1b38976721a8e6",
+  "sourceHash": "sha256:37babd2cef096e0815fc4fd5848cf342c5288b43bb50a8b9f3e911bf6c01f682",
+  "runtimeHash": "sha256:507faf0fcfeba1be9b62b2eccb2be8a9c597b8152737a83205f54baf47d43358",
   "placementHash": "sha256:9d430599cd6568fa72c368bdbfc385e9277f316dbaf5a1edde9b348a28d8330d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "john.a.roebling.suspension.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "john.a.roebling.suspension.bridge",
     "title": "John A. Roebling Suspension Bridge",
@@ -477,5 +485,1011 @@
     "source": "https://www.openstreetmap.org/way/567780747",
     "note": "Origin half way between the towers, +X north to Cincinnati, +Z upstream. replaceRoads takes the road and both footways off from the end of the anchorage in Covington to 13 m short of the mapped bridge's end in Cincinnati. The mapped outlines of both towers and the four anchor houses are cut out. Paths on both banks pass under the bridge and stay the map's own. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Closeup_Roebling_Bridge_Tower.jpg",
+      "author": "EEJCC",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "Tower head: cornice, balustrade, brick turrets, copper roofs, gilt balls and crosses, coursed panel over the arch."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2008-10-05_02_The_John_Roebling_Bridge.jpg",
+      "author": "Adam Sofen",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Tower from the bank: recess between the legs, slot between the buttresses, bracketed footway."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Covington_and_Cincinnati_Suspension_Bridge_2.jpg",
+      "author": "Niagara66",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Footway, both cables with hangers and stays, the bowed truss."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "john_a_roebling_suspension_bridge",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:507faf0fcfeba1be9b62b2eccb2be8a9c597b8152737a83205f54baf47d43358",
+          "deepest": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "deepestPointXZMax": [
+            -168.5,
+            12.6,
+            -9.151
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "open": 0,
+          "underCount": 60,
+          "modes": [
+            [
+              51.85,
+              292
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              20.6,
+              74
+            ],
+            [
+              -9,
+              60
+            ],
+            [
+              17.536,
+              40
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:f77741dba5ef8a90a29a223121e0a3e7d47b66282e40fc36b11e50f683773a5e",
+          "deepest": [
+            -10.236,
+            -9.613,
+            -9.349,
+            -9.153
+          ],
+          "deepestPointXZMax": [
+            -168.2,
+            12.3,
+            -9.153
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -10.236,
+            -9.613,
+            -9.349,
+            -9.153
+          ],
+          "open": 0,
+          "underCount": 24,
+          "modes": [
+            [
+              20.1,
+              32
+            ],
+            [
+              -9,
+              24
+            ],
+            [
+              51.6,
+              16
+            ],
+            [
+              55,
+              16
+            ],
+            [
+              58.4,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:56349cb845677429f0d9de9b35dbe58749a5ac440a6a3946479cb4e3861cb2b7",
+          "deepest": [
+            -10.245,
+            -9.612,
+            -9.352,
+            -9.151
+          ],
+          "deepestPointXZMax": [
+            -168.5,
+            12.6,
+            -9.151
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -10.245,
+            -9.612,
+            -9.352,
+            -9.151
+          ],
+          "open": 0,
+          "underCount": 24,
+          "modes": [
+            [
+              -9,
+              24
+            ],
+            [
+              51.8,
+              24
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              8.5,
+              16
+            ],
+            [
+              11,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:4fc601ba70821fe1f0a14d90cfeccb5e8308957029b795e65dd16aada3803a1b",
+          "deepest": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "deepestPointXZMax": [
+            -168.5,
+            12.6,
+            -9.151
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "open": 0,
+          "underCount": 60,
+          "modes": [
+            [
+              51.85,
+              84
+            ],
+            [
+              4,
+              64
+            ],
+            [
+              -9,
+              60
+            ],
+            [
+              8.5,
+              40
+            ],
+            [
+              11,
+              32
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:9f9a010851d5c0509134ec3aa2e160f3548e6d3db8403386179fbbdf236909b3",
+          "deepest": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "deepestPointXZMax": [
+            -168.5,
+            12.6,
+            -9.151
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -10.245,
+            -9.677,
+            -9.284,
+            -9.151
+          ],
+          "open": 0,
+          "underCount": 60,
+          "modes": [
+            [
+              51.85,
+              292
+            ],
+            [
+              4,
+              85
+            ],
+            [
+              20.6,
+              74
+            ],
+            [
+              -9,
+              60
+            ],
+            [
+              17.536,
+              40
+            ]
+          ]
+        }
+      ],
+      "roadChecks": [
+        [
+          [
+            -290,
+            0,
+            155.63,
+            1.335,
+            1.42
+          ],
+          [
+            358,
+            0,
+            154.7,
+            6.107,
+            5.822
+          ]
+        ]
+      ]
+    },
+    "placement": "john.a.roebling.suspension.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 101.17999,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "relation/20068556",
+        "version": 1,
+        "name": "John A. Roebling Bridge",
+        "classification": "yes"
+      },
+      {
+        "id": "way/1460640572",
+        "version": 1
+      },
+      {
+        "id": "way/1460404711",
+        "version": 2
+      },
+      {
+        "id": "way/1460404712",
+        "version": 1
+      },
+      {
+        "id": "way/1460404715",
+        "version": 1
+      },
+      {
+        "id": "way/1460404716",
+        "version": 2
+      },
+      {
+        "id": "way/1460404717",
+        "version": 2
+      },
+      {
+        "id": "way/1460399542",
+        "version": 3
+      },
+      {
+        "id": "way/1460399543",
+        "version": 3
+      },
+      {
+        "id": "way/1460399544",
+        "version": 1
+      },
+      {
+        "id": "way/1460399545",
+        "version": 3
+      },
+      {
+        "id": "way/1460400591",
+        "version": 2
+      },
+      {
+        "id": "way/1460403551",
+        "version": 1
+      },
+      {
+        "id": "way/871746519",
+        "version": 4
+      },
+      {
+        "id": "way/871746520",
+        "version": 4
+      },
+      {
+        "id": "way/871746501",
+        "version": 5
+      },
+      {
+        "id": "way/871746502",
+        "version": 5
+      },
+      {
+        "id": "way/567780747",
+        "version": 21,
+        "name": "John A. Roebling Suspension Bridge",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746500",
+        "version": 7,
+        "name": "John A. Roebling Suspension Bridge",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746507",
+        "version": 8,
+        "name": "John A. Roebling Suspension Bridge",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746508",
+        "version": 8,
+        "name": "John A. Roebling Suspension Bridge",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746509",
+        "version": 7,
+        "name": "John A. Roebling Suspension Bridge",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746510",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746511",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746512",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746513",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746514",
+        "version": 4,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746515",
+        "version": 3,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746516",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746517",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/109661027",
+        "version": 14,
+        "name": "Roebling Way",
+        "classification": "secondary"
+      },
+      {
+        "id": "way/1589075459",
+        "version": 1,
+        "classification": "secondary"
+      },
+      {
+        "id": "way/871746518",
+        "version": 2,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746521",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746522",
+        "version": 1,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746523",
+        "version": 2,
+        "classification": "footway"
+      },
+      {
+        "id": "way/871746525",
+        "version": 2,
+        "classification": "footway"
+      },
+      {
+        "id": "way/246685146",
+        "version": 5,
+        "classification": "steps"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 1058,
+    "graded": {
+      "supports": {},
+      "base": 139,
+      "baseR": 139,
+      "structure": 139,
+      "modelMin": 130,
+      "modelMax": 205.1999969482422,
+      "planetGaps": [
+        -10.245173513489135,
+        -9.545335444118336,
+        -9.151063165804544
+      ],
+      "regionalGaps": [
+        -10.029193770711345,
+        -9.685890320678482,
+        -9.5162773767222
+      ],
+      "baseVertices": 180,
+      "footings": [
+        -10.245173513489135,
+        -9.545335444118336,
+        -9.151063165804544
+      ],
+      "highestPoint": [
+        45.03167724609375,
+        162.85931396484375
+      ],
+      "mappedParts": 17,
+      "nearby": 480
+    },
+    "cincinnatiApproach": [
+      {
+        "scope": "combined HD tile buffers",
+        "fixtureHash": "sha256:950fe90ef90f0eb4ae62581012b94bf1abddbe2de74de40d2bcd3ffd5a67e323",
+        "frameHash": "sha256:8fc9c22f5d61cb224f974a1d241f5de847a2a73a30df2f790f1ec108a15b78af",
+        "axis": "Bridge local X in metres along Z=0. Vertical ray returns in descending height above datum with object and parent names.",
+        "samples": [
+          [
+            352.8,
+            [
+              [
+                154.833,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            352.9,
+            [
+              [
+                155.609,
+                "surfaces:approach-supports",
+                "semantic:surfaces"
+              ],
+              [
+                154.83,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ],
+              [
+                154.409,
+                "surface:edges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            353,
+            [
+              [
+                154.828,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ],
+              [
+                154.409,
+                "surface:edges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            357.9,
+            [
+              [
+                154.703,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            358,
+            [
+              [
+                154.698,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            358.1,
+            [
+              [
+                154.7,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                154.698,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            364,
+            [
+              [
+                154.745,
+                "surface:markings",
+                "semantic:surfaces"
+              ],
+              [
+                154.7,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            371.6,
+            [
+              [
+                154.694,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "scope": "owning HD road tile 15/8691/12511 with road grading",
+        "fixtureHash": "sha256:950fe90ef90f0eb4ae62581012b94bf1abddbe2de74de40d2bcd3ffd5a67e323",
+        "frameHash": "sha256:0777b662c1b4cb7420b35327fd4043db1529cdeb9065ab67d76bb9c8fc7a6a3f",
+        "axis": "Bridge local X in metres along Z=0. Vertical ray returns in descending height above datum with object and parent names.",
+        "samples": [
+          [
+            352.8,
+            [
+              [
+                154.833,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            352.9,
+            [
+              [
+                154.83,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            353,
+            [
+              [
+                154.828,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            357.9,
+            [
+              [
+                154.703,
+                "worldgen_2",
+                "structure:john.a.roebling.suspension.bridge"
+              ]
+            ]
+          ],
+          [
+            358,
+            []
+          ],
+          [
+            358.1,
+            [
+              [
+                154.7,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            364,
+            [
+              [
+                154.745,
+                "surface:markings",
+                "semantic:surfaces"
+              ],
+              [
+                154.7,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ],
+              [
+                153.6,
+                "surfaces:bridges",
+                "semantic:surfaces"
+              ]
+            ]
+          ],
+          [
+            371.6,
+            [
+              [
+                154.694,
+                "semantic:transportation",
+                "semantic:surfaces"
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "fixtureHash": "sha256:5cb01f0afc1b542d835b0c9f54ce57b5530a51f96e6c363c75115a21e3efc52d",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8691-12511",
+      "hash": "sha256:67715d2848ece7b1fb12990b624f114d630877680777fba5cdd9d0a28db72d7a"
+    },
+    {
+      "path": "hd-15-8691-12512",
+      "hash": "sha256:6bf2fbdd7dc22d3ad6bd20bfa9dcb1773990e9d84c14fa639148c3100d53abe0"
+    },
+    {
+      "path": "hd-15-8692-12511",
+      "hash": "sha256:71967bd527d17212157a13bfeff9276619fa8e55fbd1420e81ae75640c66e981"
+    },
+    {
+      "path": "hd-15-8692-12512",
+      "hash": "sha256:3ad2afb211725f8f57205368afc8ac8ade78a236892fc7001768ba32c016d74b"
+    },
+    {
+      "path": "world-13-2172-3127",
+      "hash": "sha256:c064e594ccc781c41d00f74dbac90aa1248a37ce73c75340d6b474cea5ba56d4"
+    },
+    {
+      "path": "world-13-2173-3127",
+      "hash": "sha256:9a60289d1e149fad3399a1991b5d4283c2d94f1105049010a7d5e8c6f4bc128d"
+    },
+    {
+      "path": "world-13-2172-3128",
+      "hash": "sha256:7b2274f423c2b075faff3035723803a6124b9b63d799f08dbabf88808792530a"
+    },
+    {
+      "path": "world-13-2173-3128",
+      "hash": "sha256:c9eb2d2342121afd53d06f6ed58085dc46d4ebead05e0167a5f72ab6dfaf3ed5"
+    },
+    {
+      "path": "terrarium-14-4345-6255",
+      "hash": "sha256:a29fe5f92e871976922395cbb29e787678221ba11f3271933e19d2d8fa41a3df"
+    },
+    {
+      "path": "terrarium-14-4346-6255",
+      "hash": "sha256:a3a9aacca17c49dabd51ef7889e9f250c16fa567e1ffe0181f391a76a8ac19b3"
+    },
+    {
+      "path": "terrarium-14-4345-6256",
+      "hash": "sha256:07981d08ee006cf894b837983c934b4060129ddc275ed10f784c78f9c2f14479"
+    },
+    {
+      "path": "terrarium-14-4346-6256",
+      "hash": "sha256:cd125985df60648e89a68683bb5b639f8edffcde6e1179c55e8a98dd7bf81f3b"
+    },
+    {
+      "path": "john_a_roebling_suspension_bridge-bbox.json",
+      "hash": "sha256:958d69ec21517aa662c302e836949cdb806a6d83a3d5b02a82d86df661547c4f"
+    },
+    {
+      "path": "osm-871746500.json",
+      "hash": "sha256:0df2b39248319c025fe2a95949dba125f6b03dd1518366e224eaf5788dda2136"
+    },
+    {
+      "path": "osm-871746511.json",
+      "hash": "sha256:adea7e91c6cbc1cc6eacb067c0ce329cc24959d877d751a4d9a361ea7a9b85ef"
+    },
+    {
+      "path": "osm-871746513.json",
+      "hash": "sha256:97b469303d55572f782b7a9888b794b632daad0fba660e9f96e588a0c13fbbb8"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6f699097e5ef9f46650cd7c5e0ed29db76dc0e993c9a8f0ed139f4d4ca0174f8",
+      "camera": {
+        "eye": [
+          0,
+          2143.4,
+          0
+        ],
+        "look": [
+          0,
+          139,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f40f940ed6933e2a2c1d77c381927de6bf4712cc21110f72745ad8f0d1390adf",
+      "camera": {
+        "eye": [
+          195.62638513469184,
+          155,
+          216.17196265735578
+        ],
+        "look": [
+          11.6335072129903,
+          169,
+          58.86137536555957
+        ],
+        "view": "covington-bank"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:117788ea740398bf9b278a5317febdbcf3eb8ed68b902a7d9dc25582839fdf70",
+      "camera": {
+        "eye": [
+          -549.5689050586383,
+          308.67346280517575,
+          293.8377945834002
+        ],
+        "look": [
+          -7.684512428842945,
+          182.0299980163574,
+          -33.00131005700497
+        ],
+        "view": "full-span"
+      }
+    },
+    {
+      "path": "west.png",
+      "hash": "sha256:7bbbb068a8b709a6b7ab9ad22836ad532f95ffb692765f7e3d2128c6d397f0f0",
+      "camera": {
+        "eye": [
+          59.090739045993494,
+          203.63,
+          319.60801704431367
+        ],
+        "look": [
+          56.22861819611979,
+          155.63,
+          284.4966476002046
+        ],
+        "view": "west"
+      }
+    },
+    {
+      "path": "east.png",
+      "hash": "sha256:cbd82d021898bea881c1763e1f808959d147a0839ae2ab9d498cc2ac3de21bfd",
+      "camera": {
+        "eye": [
+          -80.12356393612377,
+          202.7,
+          -384.76644149688246
+        ],
+        "look": [
+          -69.41325970417546,
+          154.7,
+          -351.20620634783876
+        ],
+        "view": "east"
+      }
+    },
+    {
+      "path": "crossing.png",
+      "hash": "sha256:8fc9c22f5d61cb224f974a1d241f5de847a2a73a30df2f790f1ec108a15b78af",
+      "camera": {
+        "eye": [
+          -61.92414153365207,
+          157.6,
+          -324.14473726303225
+        ],
+        "look": [
+          -68.52571347835467,
+          155,
+          -353.4203115163055
+        ],
+        "view": "crossing"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:f77741dba5ef8a90a29a223121e0a3e7d47b66282e40fc36b11e50f683773a5e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:a1d95df8749e0d6fe3bc60de6b8fd17088a777ae33e1cd2aba7d8ef4dc41b666",
+          "camera": {
+            "eye": [
+              195.62638513469184,
+              155,
+              216.17196265735578
+            ],
+            "look": [
+              11.6335072129903,
+              169,
+              58.86137536555957
+            ],
+            "view": "covington-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:56349cb845677429f0d9de9b35dbe58749a5ac440a6a3946479cb4e3861cb2b7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:e301f7a3f1b8c14077dea7781c461cc43c9117f95710db0e73538cfe36ad09fb",
+          "camera": {
+            "eye": [
+              195.62638513469184,
+              155,
+              216.17196265735578
+            ],
+            "look": [
+              11.6335072129903,
+              169,
+              58.86137536555957
+            ],
+            "view": "covington-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:4fc601ba70821fe1f0a14d90cfeccb5e8308957029b795e65dd16aada3803a1b",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:bd92738fb9ef3a14f72d08084b6b1bd033ce31860587be0d4f301b4af548e58b",
+          "camera": {
+            "eye": [
+              195.62638513469184,
+              155,
+              216.17196265735578
+            ],
+            "look": [
+              11.6335072129903,
+              169,
+              58.86137536555957
+            ],
+            "view": "covington-bank"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:9f9a010851d5c0509134ec3aa2e160f3548e6d3db8403386179fbbdf236909b3",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1c320893773d780c0b3f67e4a044eb05131b07dd8cfaee7b5c6ac17f584c5a51",
+          "camera": {
+            "eye": [
+              195.62638513469184,
+              155,
+              216.17196265735578
+            ],
+            "look": [
+              11.6335072129903,
+              169,
+              58.86137536555957
+            ],
+            "view": "covington-bank"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The span follows the mapped carriageway and parallel walks from Covington toward Cincinnati. Both tower bases penetrate the river bed on both relief grids. The abutments meet the raised approaches at 155.63 and 154.70 m. Bare ground falls below these connections. A white strip at X=352.9 m in the combined fixture came from an overlapping tile buffer for path 35184939869362. Its generated guardrail projected 0.78 m above the road. On the owning road tile 15/8691/12511 that ray meets only the deck at 154.83 m. Just either side of the material change at X=358 m the surface reads 154.703 and 154.700 m at 0.1 m offsets. The exact joint ray can miss the common edge. No step or open gap is visible."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.xunantunich_el_castillo",
   "inputHash": "sha256:2ab82a2cd991f4f67b7d690f5af1ae5d2f82d4fbad65d20ce82bc65514186160",
+  "sourceHash": "sha256:ed3044472c97b6ad47bf12586625a6c6bfb5d1ddfd29a6b07e9625888f71b6e5",
+  "runtimeHash": "sha256:c2fa69226e4975a3e9263d9ccb48059c29a566c98265d025c3e243df56ef970f",
   "placementHash": "sha256:f7e32f3dc0fc664e30efbc5ae4bb10b622902277dd9af427a46a6add9b49323f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "xunantunich.el.castillo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "xunantunich.el.castillo",
     "title": "Xunantunich",
@@ -212,5 +220,533 @@
     "source": "https://www.openstreetmap.org/way/503599494",
     "note": "Y = 0 is the lawn of plaza A-I at 176 m, levelled by terrain/site-grades.json; the earth stands 10 m high round the sides and back of El Castillo. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Xunantunich_Belize_1_19.jpg",
+      "author": "Denis Barthel",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The whole front from the plaza: lower flight between cheek blocks, broad main flight, five side terraces, row of ruined rooms, body in three stages, five doorways below and two open ones above, five piers of the roof comb."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Xunantunich_El_Castillo.PNG",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The front with people for scale."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Xunantunich_frieze1.jpg",
+      "author": "Mielcita",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The eastern end: frieze over the full width with three masks, framed panels, rubble slope and the stump of the roof comb above."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "xunantunich_el_castillo",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:c2fa69226e4975a3e9263d9ccb48059c29a566c98265d025c3e243df56ef970f",
+          "deepest": [
+            -5,
+            -5,
+            -5,
+            -5
+          ],
+          "deepestPointXZMax": [
+            -43.517,
+            62.613,
+            -5
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -12.925,
+            -2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 248,
+          "modes": [
+            [
+              -1.2,
+              110
+            ],
+            [
+              -3,
+              56
+            ],
+            [
+              1.4,
+              44
+            ],
+            [
+              -4,
+              38
+            ],
+            [
+              -2,
+              28
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:c18f51497f31aa909b3a94bfdf6b8b55a5fc168018ce08ecce0ac46cab1314fd",
+          "deepest": [
+            -5,
+            -5,
+            -5,
+            -5
+          ],
+          "deepestPointXZMax": [
+            -43.6,
+            62.7,
+            -5
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -12.912,
+            -4,
+            -0.745,
+            -0.745
+          ],
+          "open": 0,
+          "underCount": 30,
+          "modes": [
+            [
+              -3,
+              12
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              -1,
+              4
+            ],
+            [
+              -5,
+              4
+            ],
+            [
+              -0.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:b66705fce4c9dc89dd835cd923d296563afa83c23fc68c7a31ad1135a9d71b78",
+          "deepest": [
+            -5,
+            -5,
+            -5,
+            -5
+          ],
+          "deepestPointXZMax": [
+            -43.6,
+            62.7,
+            -5
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -12.912,
+            -1.723,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 76,
+          "modes": [
+            [
+              -1.2,
+              48
+            ],
+            [
+              -3,
+              12
+            ],
+            [
+              1.4,
+              10
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              -2,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:4bba24288b9c1444d0f54e3e34b9f541241f0b67efa106ab4e8da8945008be8d",
+          "deepest": [
+            -5,
+            -5,
+            -5,
+            -5
+          ],
+          "deepestPointXZMax": [
+            -43.548,
+            62.645,
+            -5
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -12.912,
+            -1.664,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 126,
+          "modes": [
+            [
+              -1.2,
+              72
+            ],
+            [
+              0.1,
+              32
+            ],
+            [
+              -3,
+              18
+            ],
+            [
+              1.4,
+              18
+            ],
+            [
+              -4,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:1716d4bfb1a3370166f71be253b29379295cc6881656849060959df9b9d4a174",
+          "deepest": [
+            -5,
+            -5,
+            -5,
+            -5
+          ],
+          "deepestPointXZMax": [
+            -43.517,
+            62.613,
+            -5
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -12.925,
+            -2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 248,
+          "modes": [
+            [
+              -1.2,
+              110
+            ],
+            [
+              -3,
+              56
+            ],
+            [
+              1.4,
+              44
+            ],
+            [
+              -4,
+              38
+            ],
+            [
+              -2,
+              28
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "xunantunich.el.castillo",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -170.49998,
+    "siteGrades": [
+      {
+        "name": "xunantunich-el-castillo-plaza",
+        "elevation": 176,
+        "gradeHash": "sha256:f368f87f98c72bcc5dbedabef246cbbeba2872639bda2efbe5a27c58767ff60b",
+        "basis": "Lawns of the two plazas level in front of El Castillo, and the earth 10 m high round its sides and back; the surface model slopes 10 m across the plaza with the canopy on its western side."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/503599494",
+        "version": 1,
+        "name": "El Castillo",
+        "classification": "monument"
+      },
+      {
+        "id": "way/503599495",
+        "version": 2,
+        "name": "Structure A1",
+        "classification": "monument"
+      },
+      {
+        "id": "way/503599496",
+        "version": 1,
+        "name": "Structure A4",
+        "classification": "monument"
+      },
+      {
+        "id": "way/503599497",
+        "version": 2,
+        "name": "Structure A11",
+        "classification": "monument"
+      },
+      {
+        "id": "way/503599498",
+        "version": 2,
+        "name": "Structure A13",
+        "classification": "monument"
+      },
+      {
+        "id": "way/590566152",
+        "version": 1
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 675,
+    "graded": {
+      "supports": {},
+      "base": 176,
+      "baseR": 176,
+      "structure": 176,
+      "modelMin": 171,
+      "modelMax": 216.39999389648438,
+      "planetGaps": [
+        -12.925335274465397,
+        -2.0000139474868774,
+        -1.200010895729065
+      ],
+      "regionalGaps": [
+        -12.925335274465397,
+        -2.0000139474868774,
+        -1.200010895729065
+      ],
+      "baseVertices": 801,
+      "footings": [
+        -5.000013947486877,
+        -5.000013947486877,
+        -5.000013947486877
+      ],
+      "highestPoint": [
+        -22.5550537109375,
+        -74.19488525390625
+      ],
+      "mappedParts": 0,
+      "nearby": 13
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8269-14804",
+      "hash": "sha256:7439ad47b59dcb5ead7d1ba1a81065c588e8a89150e731a6d9a3058113ac795f"
+    },
+    {
+      "path": "hd-15-8269-14805",
+      "hash": "sha256:5fa177f0383627a5c73bfb3e4fabdf9ca6c5cb0db1081c225e423826946f6bce"
+    },
+    {
+      "path": "hd-15-8270-14804",
+      "hash": "sha256:bd9c540ac4353d3f8c3008d7f0a3cd64cb81d8a637939d3c80e5ea37b94429ce"
+    },
+    {
+      "path": "hd-15-8270-14805",
+      "hash": "sha256:a5168825666592ff4a37bd8e6ba315e323520b4895eeed4b0247ac2b069f80ad"
+    },
+    {
+      "path": "world-13-2067-3701",
+      "hash": "sha256:290ca3e9a986372327bda31b322cd32dfaa368565ee46a232082e4b1dac7abd1"
+    },
+    {
+      "path": "terrarium-14-4134-7402",
+      "hash": "sha256:9bd5c79aac7aecb9946d6d287a3d2817463d9f0b27581a5ae0c5d1035ea7531a"
+    },
+    {
+      "path": "terrarium-14-4135-7402",
+      "hash": "sha256:a7286ab75124746dd3427cbe6f3203c15f021128a72c637d5c8d3db52460b715"
+    },
+    {
+      "path": "xunantunich_el_castillo-bbox.json",
+      "hash": "sha256:e50505a8fd69c2169e4a4839a79b3599177d3cef061030c906406c6747ff07c3"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:9deb80156e48d02f38632ce0f9043dfbb52aa82eba68bfe169f54bebe3fbf4e1",
+      "camera": {
+        "eye": [
+          0,
+          1491,
+          0
+        ],
+        "look": [
+          0,
+          176,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:aef85bf62dffc00a27f099f9d7f45ff14dcbc1b906a701c2fbca3b4466cd6fc7",
+      "camera": {
+        "eye": [
+          -21.762318874009978,
+          190,
+          -93.69312395915674
+        ],
+        "look": [
+          0,
+          192,
+          0
+        ],
+        "view": "from-the-plaza"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e5b60f970a5834e21a87997ff3edeab54725112f4270bef7271f1fbb8e0a3199",
+      "camera": {
+        "eye": [
+          213.34761671879093,
+          255.71966773986816,
+          159.34328442940966
+        ],
+        "look": [
+          -12.178160870741948,
+          186.89600036621093,
+          -95.69534107135394
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:c18f51497f31aa909b3a94bfdf6b8b55a5fc168018ce08ecce0ac46cab1314fd",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:7ef8cb11f1866adce47c48253555939b7b9cfa944854393bcf69065f365c568f",
+          "camera": {
+            "eye": [
+              -21.762318874009978,
+              190,
+              -93.69312395915674
+            ],
+            "look": [
+              0,
+              192,
+              0
+            ],
+            "view": "from-the-plaza"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:b66705fce4c9dc89dd835cd923d296563afa83c23fc68c7a31ad1135a9d71b78",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4af1c8d0e8676c4c04d8a97f5a3d81398d6d68f06b5f86443c4bf00930be1c6c",
+          "camera": {
+            "eye": [
+              -21.762318874009978,
+              190,
+              -93.69312395915674
+            ],
+            "look": [
+              0,
+              192,
+              0
+            ],
+            "view": "from-the-plaza"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:4bba24288b9c1444d0f54e3e34b9f541241f0b67efa106ab4e8da8945008be8d",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:c25d6071b01d3818e1d6f46a8b1af5c43b254f0fda7ea31d08304a3b346a99d8",
+          "camera": {
+            "eye": [
+              -21.762318874009978,
+              190,
+              -93.69312395915674
+            ],
+            "look": [
+              0,
+              192,
+              0
+            ],
+            "view": "from-the-plaza"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:1716d4bfb1a3370166f71be253b29379295cc6881656849060959df9b9d4a174",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:aef85bf62dffc00a27f099f9d7f45ff14dcbc1b906a701c2fbca3b4466cd6fc7",
+          "camera": {
+            "eye": [
+              -21.762318874009978,
+              190,
+              -93.69312395915674
+            ],
+            "look": [
+              0,
+              192,
+              0
+            ],
+            "view": "from-the-plaza"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "El Castillo closes the mapped sequence of plazas and faces along their axis past the intervening structures. The 176 m lawn meets the foot of the stair. Earth wraps around both flanks and the back. The rear angle shows the smaller mounds seated along the ridge."
 }

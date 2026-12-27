@@ -11,13 +11,15 @@ José María Villa's suspension bridge of 1887-1895 over the Cauca near Santa Fe
 
 ## References
 
+The following Commons links and captions, checked on 2026-12-26, supersede the original reference notes in spec.json and reference-observations.json. The numbered filenames use lowercase “occidente”. The photograph by Kamilokardona labelled “Bases” shows steps beneath the anchorage and looks toward the towers. The views by Javadumper from the footpath and hillside show the anchorage facade.
+
 - https://commons.wikimedia.org/wiki/File:Puente_de_Occidente-top.jpg: Swedish Colombian, CC BY 2.0. View along the bridge from the terrace of the anchorage: roofs and saddles of the near towers, four cables, hangers in two planes on each side, roadway of planks between trusses, open gaps with cross-beams, footpaths outside, far towers and gatehouse.
-- https://commons.wikimedia.org/wiki/File:Puente_de_Occidente_(7).JPG: Javadumper, CC BY-SA 3.0. View along a footpath to the western towers and the anchorage: front with four niches and two more on the slanting sides, parapet, statue on a pedestal; bases with arches for the footpath.
-- https://commons.wikimedia.org/wiki/File:Puente_de_Occidente_(5).JPG: Javadumper, CC BY-SA 3.0. The bridge, both pairs of towers and the anchorage from a hill in the east.
-- https://commons.wikimedia.org/wiki/File:Puente_de_Occidente_(8).JPG: Javadumper, CC BY-SA 3.0. Behind the eastern towers: each cable opens from a collar into about ten strands that spread over the square; saddle boxes and rafters under the roofs.
+- https://commons.wikimedia.org/wiki/File:Puente_de_occidente_(7).JPG: Javadumper, CC BY-SA 3.0. View along a footpath to the western towers and the anchorage: front with four niches and two more on the slanting sides, parapet, statue on a pedestal; bases with arches for the footpath.
+- https://commons.wikimedia.org/wiki/File:Puente_de_occidente_(5).JPG: Javadumper, CC BY-SA 3.0. The bridge, both pairs of towers and the anchorage from a hill in the east.
+- https://commons.wikimedia.org/wiki/File:Puente_de_occidente_(8).JPG: Javadumper, CC BY-SA 3.0. Behind the eastern towers: each cable opens from a collar into about ten strands that spread over the square; saddle boxes and rafters under the roofs.
 - https://commons.wikimedia.org/wiki/File:Puente_de_occidente_en_santa_fe_de_antioquia.JPG: Kamilokardona, CC BY-SA 4.0. The deck from the side: trusses, white ends of the cross-beams, hangers, cables with clamps, eastern towers.
 - https://commons.wikimedia.org/wiki/File:Puente_de_Oc.jpg: Amdalex20, CC BY-SA 3.0. Eastern towers obliquely: octagonal brick bases on stepped plinths, windows and doors, pyramids, low walls round the square.
-- https://commons.wikimedia.org/wiki/File:Bases_del_Puente_de_Occidente_Puente_Colgante_José_Maria_Villa._Santa_Fe_de_Antioquia._Colombia.JPG: Kamilokardona, CC BY-SA 3.0. Front of the anchorage from below: stepped piers between arched niches, string courses, cornice and parapet, tunnel for the cables, rock in front.
+- https://commons.wikimedia.org/wiki/File:Bases_del_Puente_de_Occidente_Puente_Colgante_José_Maria_Villa._Santa_Fe_de_Antioquia._Colombia.JPG: Kamilokardona, CC BY-SA 3.0. Steps under a shaded arch looking along the deck toward the pale towers and brickwork.
 - https://en.wikipedia.org/wiki/Puente_de_Occidente: Wikipedia contributors, CC BY-SA 4.0. Span, dates, engineer, material.
 - https://es.wikipedia.org/wiki/Puente_de_Occidente: Wikipedia contributors, CC BY-SA 4.0. History and description of the towers and cables.
 - https://www.openstreetmap.org/copyright: OpenStreetMap contributors, ODbL 1.0. Line of the bridge, roads at both ends, gatehouse.

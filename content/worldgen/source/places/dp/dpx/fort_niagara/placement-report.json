@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fort_niagara",
   "inputHash": "sha256:699efa9b66f3ebb888c2977b2d11e1f99280256bb5ec7d90cad4b54f5fb0a501",
+  "sourceHash": "sha256:ba281c01e84abeb80f258d7bffc9eea38af113dde2176032dd825bc9e4286514",
+  "runtimeHash": "sha256:0faa9a165a4f51deff51207aeb840255c021cf677d6fec8be90a57bcb5593d98",
   "placementHash": "sha256:196609fcf6834029ab1c01f70896a52bb4344417954a8573ad0dbb98121cc004",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fort.niagara",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "fort.niagara",
     "title": "Fort Niagara",
@@ -161,5 +169,574 @@
     "source": "https://www.openstreetmap.org/way/117216451",
     "note": "The anchor lies on the parade, +X runs to the land front and +Z about south. The nine mapped buildings inside the walls are replaced together; the officers' club and other buildings outside stay. The World's ground is graded to public lidar heights over the whole fort, with each drop moved behind its wall. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:French_castle_at_Fort_Niagara_2.JPG",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Castle from the parade: nine bays, doors, gun-deck dormers, chimneys, colours."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_French_Castle_at_Fort_Niagara.jpg",
+      "author": "Adithyavr",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Square-on front: spacing of the openings, eaves and ridge heights, arms over the door."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Niagara_castle_3.jpg",
+      "author": "Omegatron",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Castle, bakehouse and store together."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "fort_niagara",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:0faa9a165a4f51deff51207aeb840255c021cf677d6fec8be90a57bcb5593d98",
+          "deepest": [
+            -4.938,
+            -2.404,
+            -2.042,
+            -2.042
+          ],
+          "deepestPointXZMax": [
+            -86.16,
+            -62.002,
+            -2.042
+          ],
+          "datum": [
+            -1.864,
+            3.22,
+            3.377,
+            3.377
+          ],
+          "belowAndAtDatum": [
+            -8.544,
+            -0.75,
+            8.003,
+            8.938
+          ],
+          "open": 233,
+          "underCount": 550,
+          "modes": [
+            [
+              0.8,
+              84
+            ],
+            [
+              -1.6,
+              54
+            ],
+            [
+              -1.7,
+              50
+            ],
+            [
+              1.25,
+              38
+            ],
+            [
+              -2.1,
+              28
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:a1ca593ddbf0bff98043d5b0575228d4689e4ba51b6c187acb657c084d1444d6",
+          "deepest": [
+            -4.938,
+            -2.404,
+            -2.042,
+            -2.042
+          ],
+          "deepestPointXZMax": [
+            -86.16,
+            -62.002,
+            -2.042
+          ],
+          "datum": [
+            -1.864,
+            0.443,
+            2.01,
+            2.01
+          ],
+          "belowAndAtDatum": [
+            -8.544,
+            -1.243,
+            7.702,
+            8.938
+          ],
+          "open": 49,
+          "underCount": 140,
+          "modes": [
+            [
+              0.8,
+              16
+            ],
+            [
+              -9,
+              14
+            ],
+            [
+              -1.6,
+              10
+            ],
+            [
+              -4.2,
+              9
+            ],
+            [
+              -11.5,
+              9
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:ffb0383c211b7944f24be1075243d3e9e7a2bbf7e6e58abbfc41dbc4cc75cbe2",
+          "deepest": [
+            -4.938,
+            -2.404,
+            -2.042,
+            -2.042
+          ],
+          "deepestPointXZMax": [
+            -86.16,
+            -62.002,
+            -2.042
+          ],
+          "datum": [
+            -1.864,
+            -0.051,
+            2.01,
+            2.01
+          ],
+          "belowAndAtDatum": [
+            -8.544,
+            -1.006,
+            7.609,
+            8.938
+          ],
+          "open": 51,
+          "underCount": 160,
+          "modes": [
+            [
+              0.8,
+              52
+            ],
+            [
+              1.25,
+              24
+            ],
+            [
+              -9,
+              14
+            ],
+            [
+              1.2,
+              13
+            ],
+            [
+              -0.1,
+              12
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:430c9a922e0def60c593673cd673cf4c0a2bc5f7702a39db571b048e3778abcd",
+          "deepest": [
+            -4.938,
+            -2.404,
+            -2.042,
+            -2.042
+          ],
+          "deepestPointXZMax": [
+            -86.16,
+            -62.002,
+            -2.042
+          ],
+          "datum": [
+            -1.864,
+            2.01,
+            3.377,
+            3.377
+          ],
+          "belowAndAtDatum": [
+            -8.544,
+            -1.481,
+            3.377,
+            8.938
+          ],
+          "open": 121,
+          "underCount": 438,
+          "modes": [
+            [
+              -1.6,
+              54
+            ],
+            [
+              0.8,
+              54
+            ],
+            [
+              -1.7,
+              50
+            ],
+            [
+              -2.1,
+              28
+            ],
+            [
+              1.4,
+              26
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:283de4e7bb711a592c2c41db1fd9428791dda049b47edcaaf087a38df9007c8e",
+          "deepest": [
+            -4.938,
+            -2.404,
+            -2.042,
+            -2.042
+          ],
+          "deepestPointXZMax": [
+            -86.16,
+            -62.002,
+            -2.042
+          ],
+          "datum": [
+            -1.864,
+            3.22,
+            3.377,
+            3.377
+          ],
+          "belowAndAtDatum": [
+            -8.544,
+            -0.75,
+            8.003,
+            8.938
+          ],
+          "open": 233,
+          "underCount": 550,
+          "modes": [
+            [
+              0.8,
+              84
+            ],
+            [
+              -1.6,
+              54
+            ],
+            [
+              -1.7,
+              50
+            ],
+            [
+              1.25,
+              38
+            ],
+            [
+              -2.1,
+              28
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "fort.niagara",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 4.84997,
+    "siteGrades": [
+      {
+        "name": "fort-niagara-ground",
+        "elevation": 83.3,
+        "gradeHash": "sha256:21c5bd5a58def32cd3c366f511e9bd93de6e2d1e62cd8c394fde2613d552ddb0",
+        "basis": "USGS 3DEP bare-earth heights (public domain) every 4 m: the land-front ramparts, ditch and ravelin, the parade and the bluff, which the World elevation smooths into one low hump 10 to 20 m west of the real crest. Next to a wall of the model the sample takes the height outside it."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/117216451",
+        "version": 4,
+        "name": "French Castle",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216427",
+        "version": 2,
+        "name": "Bakehouse",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216449",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216445",
+        "version": 3,
+        "name": "South redoubt",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216415",
+        "version": 3,
+        "name": "North redoubt",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216430",
+        "version": 2,
+        "name": "Provision storehouse",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216412",
+        "version": 2,
+        "name": "Log cabin",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216459",
+        "version": 2,
+        "name": "Powder magazine",
+        "classification": "yes"
+      },
+      {
+        "id": "way/117216454",
+        "version": 2,
+        "name": "Porte des Cinq Nations",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 529,
+    "graded": {
+      "supports": {},
+      "base": 83.5,
+      "baseR": 83.5,
+      "structure": 83.5,
+      "modelMin": 72,
+      "modelMax": 103.5,
+      "planetGaps": [
+        -8.543739836828081,
+        1.985412996313471,
+        9.414736242160188
+      ],
+      "regionalGaps": [
+        -8.543739836828081,
+        1.985412996313471,
+        9.414736242160188
+      ],
+      "baseVertices": 5746,
+      "footings": [
+        -4.938339768175638,
+        -2.4039720891291836,
+        -2.042145310413389
+      ],
+      "highestPoint": [
+        -12.399765014648438,
+        -107.56686401367188
+      ],
+      "mappedParts": 9,
+      "nearby": 24
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9187-12007",
+      "hash": "sha256:c137213f6aff33970507636ccfffe9e17f45d6c392751a6d52ce036508c8367f"
+    },
+    {
+      "path": "hd-15-9187-12008",
+      "hash": "sha256:01b58df84d6d652f35ac68d98699e6ad5b24f3b731185f78d1d2a3a7623708b0"
+    },
+    {
+      "path": "world-13-2296-3001",
+      "hash": "sha256:492c638d8d9cf6367b2c7c60291fc545caaf716ed844ec14942265be968bcae9"
+    },
+    {
+      "path": "world-13-2296-3002",
+      "hash": "sha256:bce85225c80fe067b512881aef0f73635db7cf2b757b2b2e50a09853b5b8710f"
+    },
+    {
+      "path": "terrarium-14-4593-6003",
+      "hash": "sha256:f9d7fee5247bb620b3dafff1e8e239ab7f622b155609f52f4539df92351bb562"
+    },
+    {
+      "path": "terrarium-14-4593-6004",
+      "hash": "sha256:02547ff0d703b0dde8f4c31e0cb9cc34c574438420ffd1313d7d886050e97258"
+    },
+    {
+      "path": "fort_niagara-bbox.json",
+      "hash": "sha256:e13012d1dd0035d213347da46f6948e55a1de39ae63a9365a22251c5f21d9597"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e1e67f6f867582197e204b4e31b72b97ccae3f5f3c402c8ec1abf6fc79882b8b",
+      "camera": {
+        "eye": [
+          0,
+          1135.7,
+          0
+        ],
+        "look": [
+          0,
+          83.5,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e6f1c9141afb3793a65a8ccd0ee5a054ae7214356809cadfd7ad07b08e1c3414",
+      "camera": {
+        "eye": [
+          -30.568960489807843,
+          95.5,
+          -5.434947522521915
+        ],
+        "look": [
+          -74.14580608904005,
+          87.5,
+          -45.89552744447404
+        ],
+        "view": "castle"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e40cee67331e1da37bc5f88239a02fa9cd94b39ab3545f6547211512ff99c3f3",
+      "camera": {
+        "eye": [
+          -300.1968059800119,
+          147.01128707885744,
+          -103.8706937640811
+        ],
+        "look": [
+          3.8278695847168236,
+          91.06,
+          -25.43147301706812
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:a1ca593ddbf0bff98043d5b0575228d4689e4ba51b6c187acb657c084d1444d6",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:e338ce35e29c70005e786f5af81fe0b8dfeea1eeb8a0c218fde6d68eff019ab1",
+          "camera": {
+            "eye": [
+              -30.568960489807843,
+              95.5,
+              -5.434947522521915
+            ],
+            "look": [
+              -74.14580608904005,
+              87.5,
+              -45.89552744447404
+            ],
+            "view": "castle"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:ffb0383c211b7944f24be1075243d3e9e7a2bbf7e6e58abbfc41dbc4cc75cbe2",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:de0d02b40ffa3c3bb64afb72c680d079ed8b744058e924f963d9400834c57397",
+          "camera": {
+            "eye": [
+              -30.568960489807843,
+              95.5,
+              -5.434947522521915
+            ],
+            "look": [
+              -74.14580608904005,
+              87.5,
+              -45.89552744447404
+            ],
+            "view": "castle"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:430c9a922e0def60c593673cd673cf4c0a2bc5f7702a39db571b048e3778abcd",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:17474247335e806f277f70d7f8ad327004b98bc21def0061e9ae88e5149930cd",
+          "camera": {
+            "eye": [
+              -30.568960489807843,
+              95.5,
+              -5.434947522521915
+            ],
+            "look": [
+              -74.14580608904005,
+              87.5,
+              -45.89552744447404
+            ],
+            "view": "castle"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:283de4e7bb711a592c2c41db1fd9428791dda049b47edcaaf087a38df9007c8e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:e6f1c9141afb3793a65a8ccd0ee5a054ae7214356809cadfd7ad07b08e1c3414",
+          "camera": {
+            "eye": [
+              -30.568960489807843,
+              95.5,
+              -5.434947522521915
+            ],
+            "look": [
+              -74.14580608904005,
+              87.5,
+              -45.89552744447404
+            ],
+            "view": "castle"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The castle stands inside the wall on the lake bluff. The high samples along the water side pick up the top and shoulder of the retaining work above the steep grade. The river face extends down to the bank. The terrain softens the inland ramparts."
 }

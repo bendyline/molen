@@ -15,12 +15,11 @@ Downtown Los Angeles' arena by NBBJ, opened in 1999 as Staples Center: a gray me
 - https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json: U.S. Geological Survey, Public domain (U.S. Geological Survey), 2016. The tilted plane of the roof, its rim, the blade's edges and heights, rows of solar panels, screens, terraces, the gaps on the north-west, the wing with its oval end.
 - https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3411862_se_11_060_20240506: USDA, Public domain (USDA NAIP), 2024-05-06. Blue blade with white name, white roof with seams, solar panels, terraces.
 - https://commons.wikimedia.org/wiki/File:Staples_Center_2012.jpg: Prayitno, CC BY 2.0, 2012-07-07. South front: glass curtain with nine or so bars, dark band over it, white screens on a darker base either side, bowl of level metal bands leaning out.
-- https://commons.wikimedia.org/wiki/File:Staples_Center,_LA,_CA,_jjron_22.03.2012.jpg: jjron, GFDL 1.2, 2012-03-22. South-west side: the bowl's lean, white screen, glass at the corner.
 - https://commons.wikimedia.org/wiki/File:Exterior_Crypto.com_arena_July_2022.jpg: Andrek02, CC0, 2022-07-22. The glass from near: dark band, transoms, blue sign over the doors, light truss on the roof's edge.
 - https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_365.jpg: Another Believer, CC BY-SA 4.0, 2022-09-09. Star Plaza: gallery on slanting columns, dark upper wall, blue sign, wing with bands of glass.
 - https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_-_Star_Plaza_entrance.jpg: Troutfarm27, CC BY-SA 4.0, 2022-11-11. The tip of the blade over the plaza and its closed underside.
 - https://commons.wikimedia.org/wiki/File:Crypto.com_arena_drone_shot_early_2023.jpg: InvadingInvader, CC BY-SA 4.0, 2023-03-17. The roof from above: blade, name, solar panels, oval end of the wing.
-- https://commons.wikimedia.org/wiki/File:Staples_Center_from_Pico_Boulevard.JPG: Cbl62, CC BY-SA 3.0, 2008-03. The arena from the south with the wing to the right.
+- https://commons.wikimedia.org/wiki/File:Staples_Center_from_Pico_Boulevard.JPG: Cbl62, CC BY-SA 3.0, 2008-03. The arena from the south with the wing to the right. The upper wall leans out above white panels on either side of a sloping glass entrance. Continue the screen and glazing around the southwest corner by symmetry.
 
 ## Limitations
 

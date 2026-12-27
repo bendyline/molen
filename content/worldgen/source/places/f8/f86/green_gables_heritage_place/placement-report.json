@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.green_gables_heritage_place",
   "inputHash": "sha256:0509de22169ecedd2b6149e01f60cc64cffd14cb467c4c68f805b753d4b9ee7d",
+  "sourceHash": "sha256:cec58e83a6ee714f1818858867db499edc137cd296c02cb23a6cefd727592893",
+  "runtimeHash": "sha256:0f104ca999e7cbfb555b466b831770623f3b5c990d27bd4ad7f5f7528fdffc88",
   "placementHash": "sha256:82cc31d50dff7382945b773fab5858511d83f164b3c26680dc68ec423adb4f78",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "green.gables.heritage.place",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "green.gables.heritage.place",
     "title": "Green Gables Heritage Place",
@@ -133,5 +141,168 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Origin 46.488155 N, 63.38217 W, +X east. The survey puts the buildings about 4 m east of their mapped outlines. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:cd3c4dcf2e9a9f2cf26be83c4ae0addae437a947008b1d0314bdb41fa7934531",
+      "camera": {
+        "eye": [
+          0,
+          813.9,
+          0
+        ],
+        "look": [
+          0,
+          17.39800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7b18eb735ce4feba2c3cf1585f3eff5525a1ad0a1a5dcf517e4fac65edf782f2",
+      "camera": {
+        "eye": [
+          144.669,
+          206.79200000000006,
+          344.45000000000005
+        ],
+        "look": [
+          0,
+          17.39800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c7b6158ac6876f63fbb72ae76c267aad3e3df85c3f704ea12c16eb3a9d5bea73",
+      "camera": {
+        "eye": [
+          -144.669,
+          206.79200000000006,
+          -344.45000000000005
+        ],
+        "look": [
+          0,
+          17.39800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:16df12d5c133111cef933b5bc01a83c9b7eb66c80971982fa47f543677bee2a0",
+      "camera": {
+        "eye": [
+          105.97439999999999,
+          69.4104,
+          252.32
+        ],
+        "look": [
+          0,
+          17.39800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:8888cb21a9ee79dffd3a856f049e6c686a7326ab14754dfe82a05ae1fa63cf80",
+      "camera": {
+        "eye": [
+          -102.13980000000001,
+          193.86060000000003,
+          -243.19000000000003
+        ],
+        "look": [
+          0,
+          17.39800012588501,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-10614-11593",
+      "hash": "sha256:a1f8aafc2fd269acef33cb3a7efb52987a1a181a454ebdcd313188fa36a8127a"
+    },
+    {
+      "path": "world-13-2653-2898",
+      "hash": "sha256:868f660bc3fbca60874826b437dac8798b6d53e73cfa1d1b8d224756f4baead9"
+    },
+    {
+      "path": "terrarium-14-5307-5796",
+      "hash": "sha256:42f38afbf1cbf94bd5fdc597ec9977d1900b918195bd1f9fb2b5bb6a2ccf9b8e"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "green-gables-heritage-place-site",
+      "hash": "sha256:cd14f3abefb8c71c5382d1e36afccb0789ea1786599a0af50adcb441d5390e12"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 262,
+    "resolution": 257,
+    "planetBase": 13.9,
+    "regionalBase": 13.9,
+    "deepestCourse": {
+      "samples": 1,
+      "planetMaxGap": -0.689,
+      "regionalMaxGap": -0.689
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 14,
+    "bridgeLineFeatures": 1
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The eastern axis, farmyard and longer visitor wing follow the surveyed layout. The small eastward shift against mapped outlines is consistent with the documented roughly 4 m survey offset. The custom lawn follows the graded site, with the farmhouse steps and visitor wing seated on their respective levels. The close view confirms the front path and porch contact.",
+  "detailViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:24c9e562facd2d60af597dd1dae182b20d262dfe6951cf8c51e259fb48ef11c2",
+        "camera": {
+          "eye": [
+            24,
+            18.9,
+            35
+          ],
+          "look": [
+            -2,
+            17.9,
+            6
+          ]
+        }
+      }
+    ]
+  }
 }

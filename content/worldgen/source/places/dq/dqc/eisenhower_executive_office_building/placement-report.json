@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eisenhower_executive_office_building",
   "inputHash": "sha256:74615126dc614bf71bafd7d33a3d8b632946f0577c3212d76f75fb874ab8017d",
+  "sourceHash": "sha256:ba07ea3a27f297f306aa0f09338b888e41806340611283eaa1ba0ecb7d76f8ff",
+  "runtimeHash": "sha256:ff408df5cfe4dacdc62c77eeb4e6aee65f37c0758978a4facdf6654519365cd9",
   "placementHash": "sha256:c8827228a93d7eeecd84dd316aba0e9590cf4a512b1b56290e68b63c821955e1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "eisenhower.executive.office.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "eisenhower.executive.office.building",
     "title": "Eisenhower Executive Office Building",
@@ -133,5 +141,151 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+X runs east, +Z south; the anchor is near the middle of the block. Y = 0 is the levelled ground at 15 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:c5590b3f2e291377cd3bcc382d15dd23374e37ec64ab33d076074e35da1e7022",
+      "camera": {
+        "eye": [
+          0,
+          815,
+          0
+        ],
+        "look": [
+          0,
+          31.335,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:85102fd4b2d783c8e28d8bbc0d20dc387cd77122d9289bd49c288cacf915586e",
+      "camera": {
+        "eye": [
+          151.641,
+          217.18800000000002,
+          361.05
+        ],
+        "look": [
+          0,
+          31.335,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:85f92e5252f34242a9fa6374a1274ae37047f4be72465a16c81a17a5b5958ecb",
+      "camera": {
+        "eye": [
+          -151.641,
+          217.18800000000002,
+          -361.05
+        ],
+        "look": [
+          0,
+          31.335,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:b85e10ecc5d02b729b46bf9ca3aee2e15bac7f727d2adc2f301d69c32ec3cfb4",
+      "camera": {
+        "eye": [
+          111.08160000000001,
+          73.1856,
+          264.48
+        ],
+        "look": [
+          0,
+          31.335,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:c98f92c65c97fbbd230091dea5f278baf43effae62ccdfb11a4c300ed69eddb4",
+      "camera": {
+        "eye": [
+          -107.0622,
+          203.63340000000002,
+          -254.91000000000003
+        ],
+        "look": [
+          0,
+          31.335,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9371-12535",
+      "hash": "sha256:824822a8519392213aef99c3f0c303c0b1087a193259c001b787d9eaff8617e6"
+    },
+    {
+      "path": "world-13-2342-3133",
+      "hash": "sha256:f244c38519a956ba51d0a07718f1625e6eb77266bd42fb81a16f5ab86555a9de"
+    },
+    {
+      "path": "terrarium-14-4685-6267",
+      "hash": "sha256:b0b0e8fad7164c3f17093ff995f1ea1a86e529135c4f17da0f904630228556ff"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "eisenhower-executive-office-building-floor",
+      "hash": "sha256:5e8cfd9c9a8162a14fbce79c3710b2ad24b340f87fe7071c2c7d8703f900b282"
+    },
+    {
+      "name": "renwick-gallery-floor",
+      "hash": "sha256:7c0cbdc7673cbdf0bef16b0d5b313ba6e1afbc6410a80ec2c34b4c26abaf26bb"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 275,
+    "resolution": 257,
+    "planetBase": 15,
+    "regionalBase": 15,
+    "deepestCourse": {
+      "samples": 224,
+      "planetMaxGap": -1.443,
+      "regionalMaxGap": -1.461
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 58,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqc.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqc.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The north and west entrance projections align with their mapped outlines. The compound follows the long north to south block without extending onto either neighbouring complex. The stepped doors and wall bases have continuous grade contact. Both courts remain open in plan."
 }

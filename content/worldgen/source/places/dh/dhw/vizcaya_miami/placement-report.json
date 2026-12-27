@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.vizcaya_miami",
   "inputHash": "sha256:79f0cdd238c2e38de3354d0e47892d4bcb4a7cbdeb9b66addeb6eb8f1a5542cc",
+  "sourceHash": "sha256:00c87f932f4854770b251a3bb3a8aff2b65733288b6bb349b270b927b54f8656",
+  "runtimeHash": "sha256:1103364f36145d2cae642dd0abb1374498a0cc89a73796db12edd7ad24ecd55f",
   "placementHash": "sha256:274d5be69e11bc2e16a4552e5385c7714bc4688927e22d8418bd57df2fde3108",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "vizcaya.miami",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "vizcaya.miami",
     "title": "Vizcaya Museum and Gardens",
@@ -243,5 +251,545 @@
     "source": "https://www.openstreetmap.org/way/301895039",
     "note": "The anchor lies in the court; +X runs to the bay, +Z down the garden. Y 0 is the leveled garden and quay at 2.7 m, 0.55 m over the World's bay, which stands at 2.15 m here; the barge's deck runs 1.5 m over that water from end to end, barge and quay wall go down below it. The casino stands 4.4 m higher on its mound, which the World's ground is raised to meet. The walled bay terrace, the quay, the garden's paving and the oak rows are the model's own; paths outside it are the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The fixture stages HD ocean polygons with createTerrainWaterStages before terrain grading. It approximates the renderer’s cut under the sea with a raster mask and draws that water plane 2.15 m above datum. It omits shoreline skirts. The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Residence_of_Mr._Deering.jpg",
+      "author": "Msaadsadiq",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "House from the south-east: tower windows by storey, balcony, corner stones, center loggia, gable with oval windows and weathervane, chimneys, red panels and balustrade of the terrace wall."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Coco_Grove_FL_Vizcaya_mansion_and_barge_pano01.jpg",
+      "author": "Ebyabe",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "House and barge from the north pier: proportions of the bay front, obelisks and balustrade of the barge."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ship_Dock_for_guests.jpg",
+      "author": "Msaadsadiq",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Barge from the quay: raised ends, low waist, four obelisks, carved prow."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "vizcaya_miami",
+      "levels": [
+        {
+          "level": "main",
+          "minY": -3.6,
+          "assetHash": "sha256:1103364f36145d2cae642dd0abb1374498a0cc89a73796db12edd7ad24ecd55f",
+          "deepest": [
+            -4.092,
+            -3.869,
+            -3.371,
+            -3.28
+          ],
+          "deepestPointXZMax": [
+            81.992,
+            -29.428,
+            -3.28
+          ],
+          "datum": [
+            -0.492,
+            0,
+            0.003,
+            0.012
+          ],
+          "belowAndAtDatum": [
+            -5.391,
+            -1.2,
+            0,
+            0.189
+          ],
+          "open": 2,
+          "underCount": 387,
+          "modes": [
+            [
+              0.25,
+              832
+            ],
+            [
+              0.3,
+              160
+            ],
+            [
+              -1.2,
+              141
+            ],
+            [
+              0.8,
+              56
+            ],
+            [
+              0,
+              49
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "minY": -3.6,
+          "assetHash": "sha256:b9ec207e8aa8f0a0c2352fb8f0b5ce304049d917b22ef22890c165b402b5665b",
+          "deepest": [
+            -4.092,
+            -3.869,
+            -3.467,
+            -3.333
+          ],
+          "deepestPointXZMax": [
+            82.2,
+            -28.2,
+            -3.333
+          ],
+          "datum": [
+            -0.492,
+            -0.269,
+            0,
+            0.001
+          ],
+          "belowAndAtDatum": [
+            -5.391,
+            -1.2,
+            -0.229,
+            0.189
+          ],
+          "open": 2,
+          "underCount": 118,
+          "modes": [
+            [
+              -1.2,
+              72
+            ],
+            [
+              -3.6,
+              16
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0.3,
+              14
+            ],
+            [
+              -0.9,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "minY": -3.6,
+          "assetHash": "sha256:46c72298d82708b30709776cfa755612ed2f56f771f7032fd879ffdc6d50620b",
+          "deepest": [
+            -4.092,
+            -3.869,
+            -3.467,
+            -3.333
+          ],
+          "deepestPointXZMax": [
+            82.2,
+            -28.2,
+            -3.333
+          ],
+          "datum": [
+            -0.492,
+            0,
+            0,
+            0.001
+          ],
+          "belowAndAtDatum": [
+            -5.391,
+            -1.2,
+            0,
+            0.189
+          ],
+          "open": 2,
+          "underCount": 183,
+          "modes": [
+            [
+              -1.2,
+              113
+            ],
+            [
+              0.25,
+              112
+            ],
+            [
+              0.55,
+              38
+            ],
+            [
+              0,
+              30
+            ],
+            [
+              0.3,
+              26
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "minY": -3.6,
+          "assetHash": "sha256:a2961c80aa6d790f0f219ad2fe032bbd2e88a358f6cfcae9aa5ecbd2d57814c8",
+          "deepest": [
+            -4.092,
+            -3.869,
+            -3.371,
+            -3.288
+          ],
+          "deepestPointXZMax": [
+            81.3,
+            -29.786,
+            -3.288
+          ],
+          "datum": [
+            -0.492,
+            0,
+            0.003,
+            0.012
+          ],
+          "belowAndAtDatum": [
+            -5.391,
+            -1.2,
+            0,
+            0.189
+          ],
+          "open": 2,
+          "underCount": 336,
+          "modes": [
+            [
+              0.25,
+              498
+            ],
+            [
+              0.3,
+              159
+            ],
+            [
+              -1.2,
+              138
+            ],
+            [
+              0,
+              49
+            ],
+            [
+              0.9,
+              47
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "minY": -3.6,
+          "assetHash": "sha256:93b97e69f6124bcaa931a75ba66d715ba312cc7e3d3dc44182bf118a2a325ae0",
+          "deepest": [
+            -4.092,
+            -3.869,
+            -3.371,
+            -3.28
+          ],
+          "deepestPointXZMax": [
+            81.992,
+            -29.428,
+            -3.28
+          ],
+          "datum": [
+            -0.492,
+            0,
+            0.003,
+            0.012
+          ],
+          "belowAndAtDatum": [
+            -5.391,
+            -1.2,
+            0,
+            0.189
+          ],
+          "open": 2,
+          "underCount": 387,
+          "modes": [
+            [
+              0.25,
+              832
+            ],
+            [
+              0.3,
+              160
+            ],
+            [
+              -1.2,
+              141
+            ],
+            [
+              0.8,
+              56
+            ],
+            [
+              0,
+              49
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "vizcaya.miami",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -53.00003,
+    "siteGrades": [
+      {
+        "name": "vizcaya-miami-casino",
+        "elevation": 6.9,
+        "gradeHash": "sha256:8dcf6f616bcbd2995d3bfc4dae686603588a75dc7bf2f44878b83cdfb70ff59b",
+        "basis": "Top of the garden mound the casino stands on, about 4 m over the garden in photographs; raised 1.4 m so that the quay clears the World's bay, which stands at 2.15 m here."
+      },
+      {
+        "name": "vizcaya-miami-garden",
+        "elevation": 2.7,
+        "gradeHash": "sha256:73a8ab82b1b3cde94c420938b4e3e99d754adc47b2d5f8ef805553933d05078e",
+        "basis": "Level of the quay and the formal garden, a little over a meter above the bay in photographs; the elevation data has the tree tops there; raised 1.4 m so that the quay clears the World's bay, which stands at 2.15 m here."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/301895039",
+        "version": 9,
+        "name": "Villa Vizcaya",
+        "classification": "yes"
+      },
+      {
+        "id": "way/435807548",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/435845901",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/435516833",
+        "version": 1,
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 605,
+    "graded": {
+      "supports": {},
+      "base": 2.7,
+      "baseR": 2.7,
+      "structure": 2.7,
+      "modelMin": -0.8999999165534973,
+      "modelMax": 26.25,
+      "planetGaps": [
+        -5.3910371652710865,
+        -0.6312308311462402,
+        0.18853874365663614
+      ],
+      "regionalGaps": [
+        -5.3912838364299205,
+        -0.7300817929515233,
+        0.15733215814213963
+      ],
+      "baseVertices": 2697,
+      "footings": [
+        -3.868549644947052,
+        -3.834245359263491,
+        -3.2803131297600885
+      ],
+      "highestPoint": [
+        -118.09776306152344,
+        45.168212890625
+      ],
+      "mappedParts": 4,
+      "nearby": 56
+    }
+  },
+  "fixtureHash": "sha256:fe86e48c516734376b73783831324c2ef13089c94fb2eb75c28b4e60bc91662e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9082-13957",
+      "hash": "sha256:c52f14e31ee78f79c12cd3168426a9a12d0f21dfb8b6f89bf81fc483377516d6"
+    },
+    {
+      "path": "hd-15-9083-13957",
+      "hash": "sha256:d034166cd1a1e6c30da3603ff1d235c8f6e84f3de2b2b270791b8b8c970c4eff"
+    },
+    {
+      "path": "world-13-2270-3489",
+      "hash": "sha256:2a095698f55912cf0c27bc03cf4104732d41d0fe62d5701b83036c999fb85cdf"
+    },
+    {
+      "path": "terrarium-14-4541-6978",
+      "hash": "sha256:f1ad64164308ac2aa36a1223d357d05ddeb3eedc183b1f6b13c61b4f1b04e9c1"
+    },
+    {
+      "path": "vizcaya_miami-bbox.json",
+      "hash": "sha256:097ea4daa810bfc0a64f7326b8a9f18b8ca6b971158aa097a6002d95c5714290"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:69c28041e7f9928b914e68ee62f93af9c952d94a0cad95d5d84aada7d60e13a0",
+      "camera": {
+        "eye": [
+          0,
+          1191.7,
+          0
+        ],
+        "look": [
+          0,
+          2.7,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d9fd7a71cb0b497adf7dc1e20f691734c40f448dcaa4d96aca96c65c67e244d6",
+      "camera": {
+        "eye": [
+          25.885527209522586,
+          32.7,
+          125.74155828955304
+        ],
+        "look": [
+          19.859882680273724,
+          8.7,
+          26.354981690863756
+        ],
+        "view": "bay-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:fb438655e6e44c1245fceb5a200988f792f46e004bb09d69ec90d18262e59fa0",
+      "camera": {
+        "eye": [
+          -222.07969644416391,
+          67.0498902130127,
+          -185.01070451050862
+        ],
+        "look": [
+          -41.642122889734175,
+          9.215999794006347,
+          62.870759878997305
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:b9ec207e8aa8f0a0c2352fb8f0b5ce304049d917b22ef22890c165b402b5665b",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:c374cb5e7a4fe680667036eac5fec251454c5a62b11feca0c6d42d7bc2bcb8c1",
+          "camera": {
+            "eye": [
+              25.885527209522586,
+              32.7,
+              125.74155828955304
+            ],
+            "look": [
+              19.859882680273724,
+              8.7,
+              26.354981690863756
+            ],
+            "view": "bay-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:46c72298d82708b30709776cfa755612ed2f56f771f7032fd879ffdc6d50620b",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:7496a77be0411791547d044dd7f1573d1f216fe76a7817a3a52954820dacdbc6",
+          "camera": {
+            "eye": [
+              25.885527209522586,
+              32.7,
+              125.74155828955304
+            ],
+            "look": [
+              19.859882680273724,
+              8.7,
+              26.354981690863756
+            ],
+            "view": "bay-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:a2961c80aa6d790f0f219ad2fe032bbd2e88a358f6cfcae9aa5ecbd2d57814c8",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a5692b5b4e365220e30eed6951572bf554a5d27962bb6f0e362d2190e3ead05e",
+          "camera": {
+            "eye": [
+              25.885527209522586,
+              32.7,
+              125.74155828955304
+            ],
+            "look": [
+              19.859882680273724,
+              8.7,
+              26.354981690863756
+            ],
+            "view": "bay-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:93b97e69f6124bcaa931a75ba66d715ba312cc7e3d3dc44182bf118a2a325ae0",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:d9fd7a71cb0b497adf7dc1e20f691734c40f448dcaa4d96aca96c65c67e244d6",
+          "camera": {
+            "eye": [
+              25.885527209522586,
+              32.7,
+              125.74155828955304
+            ],
+            "look": [
+              19.859882680273724,
+              8.7,
+              26.354981690863756
+            ],
+            "view": "bay-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The bay terrace faces the mapped shore and the long garden axis runs toward the raised casino. A preliminary draped water mask buried most of the barge in elevation fill. I applied the ocean staging step and the mapped sea opening at 2.15 m. The stone hull now enters the water, the central deck and obelisks clear it and the quay stays dry in all four placed levels."
 }

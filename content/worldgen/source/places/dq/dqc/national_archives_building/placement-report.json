@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_archives_building",
   "inputHash": "sha256:6c134eff6b0ba5972e13252cf4174adc1d2e375f4ef3ba7e4e0dd090192139d7",
+  "sourceHash": "sha256:630624d279c8db37967e07f2870229409dae2436c947865341345ada6a17dc97",
+  "runtimeHash": "sha256:d1db2bcd6eddc98d9a8c604d62591afa68ea7b5869fe95bbf33d870fc0a51af9",
   "placementHash": "sha256:0962d0d688b265fd5538242cb331fc6a42febbb85626be9652e11b4f49c5c66b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.archives.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.archives.building",
     "title": "National Archives Building",
@@ -53,5 +61,147 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+X runs east, +Z south; the main front looks south to Constitution Avenue. Y = 0 is the levelled ground at 3.6 m, between Pennsylvania Avenue (4 m) and Constitution Avenue (3 m). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:7784aebefc04c47559e70569594e8aa789c35276ff932dda121eefa2f14fd892",
+      "camera": {
+        "eye": [
+          0,
+          803.6,
+          0
+        ],
+        "look": [
+          0,
+          19.57200050354004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:26703b96706a2b0f17377d5e9014d9dd97f66bf02f000e0d52c959ccbec3d365",
+      "camera": {
+        "eye": [
+          115.42146212768556,
+          157.49528283691407,
+          274.813005065918
+        ],
+        "look": [
+          0,
+          19.57200050354004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:015acb3d9ea1222342c36d0e7b1f74f4d6c8f10f63eae474d8f6084fdacefe13",
+      "camera": {
+        "eye": [
+          -115.42146212768556,
+          157.49528283691407,
+          -274.813005065918
+        ],
+        "look": [
+          0,
+          19.57200050354004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:c83c60eceda0b543e1ac2a7f867af30fae5afd259ed28e4d96dad72546b03889",
+      "camera": {
+        "eye": [
+          84.54969755859375,
+          47.88793681640625,
+          201.3088037109375
+        ],
+        "look": [
+          0,
+          19.57200050354004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:16c1ac449e487df591f860dc14dbd892c72a1e26e537a90982107a6df6d5338c",
+      "camera": {
+        "eye": [
+          -81.49033350219726,
+          147.1782066467285,
+          -194.02460357666016
+        ],
+        "look": [
+          0,
+          19.57200050354004,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9373-12535",
+      "hash": "sha256:e62ecf0312d6dcee7e7836e2fb6b5195a301b93607a050c05586c060206ac7ba"
+    },
+    {
+      "path": "world-13-2343-3133",
+      "hash": "sha256:42976f79fd9735ebc8267218ffcef68db6bc8950ee6b2be12d4d164d0cae62b7"
+    },
+    {
+      "path": "terrarium-14-4686-6267",
+      "hash": "sha256:ceae179fa848622953ac6fe1b21b7afb894f6de5e54e499dbc44f35d6079b70d"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "national-archives-building-floor",
+      "hash": "sha256:56f644f1a7639c7ff3eec454bb7180e0a25b1a68f3656d5f6fc3092cfb9e03a7"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 209,
+    "resolution": 257,
+    "planetBase": 3.6,
+    "regionalBase": 3.6,
+    "deepestCourse": {
+      "samples": 54,
+      "planetMaxGap": -1.8,
+      "regionalMaxGap": -1.8
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 11,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqc.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqc.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "Plan and facing views put the broad stair toward Constitution Avenue to the south and the secondary entrance to the north, within the mapped projections. The foundation and stairs reach the same graded apron on both terrain fields."
 }

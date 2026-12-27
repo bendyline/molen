@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_colombia",
   "inputHash": "sha256:584be3ef759676fd53b67dd81ff7439012326a39291e3a7336920c929f122926",
+  "sourceHash": "sha256:272d55d284dc255a62635f1406327410e76d4fefc6f8b8e7787d1014b8240a15",
+  "runtimeHash": "sha256:abda10b047d92327835a37b197119be93de3f6c00ae1420cf9a4fc9d2c1a6cf5",
   "placementHash": "sha256:d1788e629d8620aab210b67945eafe0c143ddfce364d2ceaff4a1f13edc778bc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.museum.of.colombia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.museum.of.colombia",
     "title": "National Museum of Colombia",
@@ -254,5 +262,209 @@
     "source": "https://www.openstreetmap.org/way/24518462",
     "note": "Y = 0 is the lawn before the front, 2605.5 m above the sea; the courts lie 3.2 m higher (terrain/site-grades.json). +Z is the way the front faces, to Carrera 7. The university buildings behind and the shed in the north-eastern court stay with the World. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/24518462",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:0641f6e68a1fc1f2e61bcf7225606ac0e8be01db021d62381f756ced4c0b46ec",
+  "fixtureHash": "sha256:7cd3f2511dbcbce8dd8d4c4a471f70c1a93b25ec16a7fe2b01997251bc7add6b",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:dd670f91d97a4352c45917491357b4c5f582c8dae264ae903fd6147f63de0814",
+      "camera": {
+        "eye": [
+          0,
+          3655.5,
+          0
+        ],
+        "look": [
+          0,
+          2605.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:30db82acfe5ce33080465827cee13766e75da9f457bc410017f5aa8a547c7723",
+      "camera": {
+        "eye": [
+          -159.16913422244318,
+          2646.05100025177,
+          33.265051354236725
+        ],
+        "look": [
+          -2.83876412736514,
+          2616.121000328064,
+          -1.4242324484230136
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c1b39ee36d70996b5e5ba2d5a8a89ea302820626fbc9e225ac7f3602df56db13",
+      "camera": {
+        "eye": [
+          168.36726373657618,
+          2643.8960005187987,
+          -24.7834598622916
+        ],
+        "look": [
+          -2.83876412736514,
+          2612.910000228882,
+          -1.4242324484230136
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:7ebdca65e7c609f3782145d45d8f125e4fa0bc3aeccebae7b1f916d9efa0b095",
+      "camera": {
+        "eye": [
+          -76.51641790187747,
+          2611.5,
+          -34.67964520385474
+        ],
+        "look": [
+          -41.22815790235779,
+          2612.5,
+          -18.074263359214758
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:330676e4ca2fb65bcb8680526bbfe69af5f93bfa2f4148c819e9886bd6e0af96",
+      "camera": {
+        "eye": [
+          -109.64239985444846,
+          2625.5,
+          16.92761513495749
+        ],
+        "look": [
+          -29.273710492533088,
+          2613.5,
+          -8.249234752348745
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 197,
+    "resolution": 137,
+    "buildingPieces": 66,
+    "removedBuildingIds": [
+      35184396607294,
+      35185446376341,
+      6277129005577046,
+      8232662214251578
+    ],
+    "identifiedFeatures": [
+      35184396607294
+    ],
+    "bottomRanges": [
+      [
+        -4.700037002563477,
+        -1.7896287604207828,
+        -1.0729115116168941
+      ],
+      [
+        -4.700037002563477,
+        -1.9486505454242433,
+        -1.0731614112360148
+      ]
+    ],
+    "baseVertices": 387,
+    "modelMin": 2604,
+    "modelMax": 2630.199951171875,
+    "grades": [
+      {
+        "name": "BD Bacatá street and podium ground",
+        "hash": "sha256:ef581f48ec3c582a497da4877591da4d282f8ccd51f2105289039ae6460c8eb7"
+      },
+      {
+        "name": "BD Bacatá Calle 19 sidewalk and gallery",
+        "hash": "sha256:da15c039d3e813c56a61720f1de86a72a64863913c236f74a44f497211ac97c4"
+      },
+      {
+        "name": "BD Bacatá lower rear court",
+        "hash": "sha256:e0eff317c621975e038ad9ee789ab1e28b33d36afe05a5d1bc9e1769530115cd"
+      },
+      {
+        "name": "ATRIO North Tower main plaza",
+        "hash": "sha256:6cb5a28528781633766d2a634071ab359508525439a9979c7865c2abe63e52c6"
+      },
+      {
+        "name": "ATRIO North Tower Calle 28 canopy",
+        "hash": "sha256:16e9b1bcf3c67843b7076008536626da5818b0ac9a7c50e4aab71ac2262ea58e"
+      },
+      {
+        "name": "ATRIO North Tower south entrance",
+        "hash": "sha256:e113d7059204c9dabf973798ec3ff9f9a7bea3304e5b59e586a1f9f1a2e97c0e"
+      },
+      {
+        "name": "ATRIO North Tower east pavilion frontage",
+        "hash": "sha256:97bfa7f7c97fb485f952bfdcbd998530483946257fec87928a02a67a4c133385"
+      },
+      {
+        "name": "ATRIO North Tower main plaza paving grade",
+        "hash": "sha256:70a00d606b1715fb7b3e8fa0d2891219f0cef97bc3ca202ae02d97b2aca08027"
+      },
+      {
+        "name": "ATRIO North Tower Calle 28 covered walk grade",
+        "hash": "sha256:c2bad6aae417360ca2c13392dc2cd68f617a71fd23ca97ec030646425909d6b1"
+      },
+      {
+        "name": "ATRIO North Tower southern forecourt paving grade",
+        "hash": "sha256:e588669816e1fa0e926e019057d3d3d62274267422b3f1d847bf7c784d580d2a"
+      },
+      {
+        "name": "ATRIO North Tower east pavilion apron grade",
+        "hash": "sha256:88db51910b754519b20800a81a4333dda78dfd7a0884e1ab0db6450a77bc560e"
+      },
+      {
+        "name": "national-museum-of-colombia-block",
+        "hash": "sha256:4f53bb133f76dc01a95323dc7197d6a1e2f3d87c061f55afffd9ad204fe5bce5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2410-3990",
+      "hash": "sha256:00b8c66332186836ba925719a8e440d99af610ab09b7626a06e9a6e46bed85fd"
+    },
+    {
+      "path": "hd-15-9642-15963",
+      "hash": "sha256:67ba34daf27cdc39a0f4f544c293e9becf4a2c4b182cc1421a9fa3c25a315b30"
+    },
+    {
+      "path": "14-4821-7981.png",
+      "hash": "sha256:81a9b45590343ff78da3166e42192c3ea2bd107375efcd5b68826ba1ae5c8722"
+    }
+  ],
+  "notes": "The front stair descends west-northwest toward Carrera 7. The four cleared pieces include the museum, its smaller wing and two court intrusions. The graded lawn reaches the lower steps, with the rear ranges stepping up to the higher courts."
 }

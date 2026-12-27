@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gare_du_palais_quebec",
   "inputHash": "sha256:6a1688ff3ec982ceb02ab16a35fe53db31c78e02410c982211bde4bae2cf823b",
+  "sourceHash": "sha256:b2d3a11051ece1967f0f0b0b428bb8235c2bec29aeb864f721b7265d19b64023",
+  "runtimeHash": "sha256:1750ff88ab6cbf8d3bc6222bb7145b86edb97e76faf7ddef47da35d0c9e0ad3f",
   "placementHash": "sha256:1da54ef89bef58811951865274be3e4c2f60b641ff14bc60cc94ee4b6871d00e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gare.du.palais.quebec",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gare.du.palais.quebec",
     "title": "Gare du Palais",
@@ -93,5 +101,150 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the mapped station; the modern Gare du Palais block to the north and the green-roofed building to the east stay. The World holds the ground at 6.9 m before the doors and 6.0 m at the end of the concourse; foundations go 2.6 m down. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:fdf875b7bb1e95688fee7de5ae1f2e49e7e3eaa5557578e9247454f0890ec07e",
+      "camera": {
+        "eye": [
+          0,
+          806.9,
+          0
+        ],
+        "look": [
+          0,
+          15.79350025177002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:94b541a6b3a84fee15630eb7c2dbe2eb1960b8ce65b714262458a76ed3bef42c",
+      "camera": {
+        "eye": [
+          158.23987296124122,
+          121.54081430053714,
+          155.76052823790448
+        ],
+        "look": [
+          0,
+          15.79350025177002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f2634c74b732221ec33c6a3ce03c61157e950565caec837eb5af6f93b01b25c7",
+      "camera": {
+        "eye": [
+          -158.23987296124122,
+          121.54081430053714,
+          -155.76052823790448
+        ],
+        "look": [
+          0,
+          15.79350025177002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:1a201f641566768181859b4aab4784a09dff2aaca7e48314408e6054ab871e29",
+      "camera": {
+        "eye": [
+          115.91547320534295,
+          39.89129802246094,
+          114.09927851644085
+        ],
+        "look": [
+          0,
+          15.79350025177002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:8752629f75d500a35650bf2e750297b340274e14feee7c6589a5ef415c4e9026",
+      "camera": {
+        "eye": [
+          -111.7211633196233,
+          113.85534146575928,
+          -109.97068620170121
+        ],
+        "look": [
+          0,
+          15.79350025177002,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9901-11549",
+      "hash": "sha256:3c8c9263411eb36217a900fd117346f5ea8ca3333ce29854e52187a0523357fd"
+    },
+    {
+      "path": "hd-15-9902-11549",
+      "hash": "sha256:ca6ab916bcfb7764f668636fba958a2e61fb006e1620ed59e6876348918fb330"
+    },
+    {
+      "path": "world-13-2475-2887",
+      "hash": "sha256:4d679ab5863e525537b0bbe5833bfd4fbc47d798e811dfedc867eaeba3fdf4e1"
+    },
+    {
+      "path": "terrarium-14-4950-5774",
+      "hash": "sha256:29aadb75ba8f780a4e5c3d5085a966d48009718bc3deeb3ef1007ddea1318e26"
+    },
+    {
+      "path": "terrarium-14-4951-5774",
+      "hash": "sha256:28e421b7bc8957d3327442242d85a0f6c838bc23fd5eda59bbfba729929b2c50"
+    }
+  ],
+  "gradedSettings": [],
+  "checks": {
+    "siteWidthMetres": 156,
+    "resolution": 257,
+    "planetBase": 6.9,
+    "regionalBase": 6.9,
+    "deepestCourse": {
+      "samples": 49,
+      "planetMaxGap": -1.668,
+      "regionalMaxGap": -1.136
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 5,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/f2m.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/f2m.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The central gable faces the forecourt. The two wings follow the mapped corner, with the newer northern block and green-roofed neighbour remaining separate. The front pavement holds at about 6.9 m and the deeper base remains embedded below the rear concourse. The adjacent roof clears the station."
 }

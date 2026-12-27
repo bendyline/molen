@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_augustine_light",
-  "inputHash": "sha256:ac51fd149d155db95ce64fa78d95753bb80d87e7e984a0803205ae7a602874fb",
-  "placementHash": "sha256:effbded953460d6020552ebc95f850f650a92e3aef1a6e0c409bde51f0270902",
+  "inputHash": "sha256:3bd6756876a3f77242381151daed8daeb10a062057c2b2e8e9e97bdf03a175a7",
+  "sourceHash": "sha256:3d672bd006c51786d6dfb022be397dc115a55189ced84e78bf1e660ac1ef39a9",
+  "runtimeHash": "sha256:5fa760b43c2917c875558eff4e5683f620d8d495a26a687f8bb8fdc3761f7ff9",
+  "placementHash": "sha256:0b1694f33408bc5ff49e5f15407d4d28f6305963dbfc2e09c7a9bc7987c3cc3a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.augustine.light",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "st.augustine.light",
     "title": "St. Augustine Light",
@@ -104,8 +112,520 @@
     ],
     "minLevel": 12,
     "status": "preview",
-    "source": "https://www.openstreetmap.org/way/323078496",
+    "source": "https://www.openstreetmap.org/way/1135361496",
     "note": "The anchor lies in the tower; +X runs to the keepers' house. The model follows the laser survey, which puts the houses 2-3 m east of the mapped outlines. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Augustine_Lighthouse_3.JPG",
+      "author": "“Jon Zander (Digon3)”",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Keepers' house from the tower: roof, chimneys, verandas, kitchens."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Augustine_Lighthouse_1.jpg",
+      "author": "“Jon Zander(digon3)”",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Tower on the axis of the oil house: bands, windows, gallery; front of the oil house."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Augustine_light.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Watch room, brackets, rail, lantern glazing."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "st_augustine_light",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:5fa760b43c2917c875558eff4e5683f620d8d495a26a687f8bb8fdc3761f7ff9",
+          "deepest": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "deepestPointXZMax": [
+            5.95,
+            2.309,
+            -1.2
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 148,
+          "modes": [
+            [
+              -1.2,
+              148
+            ],
+            [
+              0.3,
+              143
+            ],
+            [
+              1.35,
+              79
+            ],
+            [
+              3.2,
+              49
+            ],
+            [
+              1.38,
+              12
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:ab67313017dfb52df784d864f50a1d7dc2ba1016c2a2cb0c60bc3e224e7b090c",
+          "deepest": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "deepestPointXZMax": [
+            5.95,
+            2.309,
+            -1.2
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 34,
+          "modes": [
+            [
+              -1.2,
+              34
+            ],
+            [
+              3.2,
+              12
+            ],
+            [
+              3.3,
+              5
+            ],
+            [
+              2.2,
+              4
+            ],
+            [
+              0.5,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:785c99d9d530c215e78c2984d7f84f9ded255357869867424c36dad228378f5e",
+          "deepest": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "deepestPointXZMax": [
+            5.95,
+            2.309,
+            -1.2
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 128,
+          "modes": [
+            [
+              -1.2,
+              128
+            ],
+            [
+              1.35,
+              26
+            ],
+            [
+              3.2,
+              18
+            ],
+            [
+              1.5,
+              12
+            ],
+            [
+              1.17,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:ec42b4499f7aae8110d45af797a6bf34603f38e738ee6b69a54ace6debabbc17",
+          "deepest": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "deepestPointXZMax": [
+            5.95,
+            2.309,
+            -1.2
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 148,
+          "modes": [
+            [
+              -1.2,
+              148
+            ],
+            [
+              1.35,
+              62
+            ],
+            [
+              3.2,
+              34
+            ],
+            [
+              1.38,
+              12
+            ],
+            [
+              3.25,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:19101dd52f616ff5b46f7c043c6ddd7988a231032108c1acac9a932f7b4af5f8",
+          "deepest": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "deepestPointXZMax": [
+            5.95,
+            2.309,
+            -1.2
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.2,
+            -1.2,
+            -1.2,
+            -1.2
+          ],
+          "open": 0,
+          "underCount": 148,
+          "modes": [
+            [
+              -1.2,
+              148
+            ],
+            [
+              0.3,
+              143
+            ],
+            [
+              1.35,
+              79
+            ],
+            [
+              3.2,
+              49
+            ],
+            [
+              1.38,
+              12
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "st.augustine.light",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 7.20002,
+    "siteGrades": [
+      {
+        "name": "st-augustine-light-yard",
+        "elevation": 4.2,
+        "gradeHash": "sha256:903f75b84a4691304515b89656124f3c6b6865885226e4adfd96aa94a47531d5",
+        "basis": "USGS 3DEP FL_Peninsular_FDEM_StJohns_2018: the yard between tower and keepers house at 4.2-4.3 m over the sea"
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/1135361496",
+        "version": 3,
+        "name": "Saint Augustine Lighthouse",
+        "classification": "yes"
+      },
+      {
+        "id": "way/229239012",
+        "version": 4,
+        "name": "Keeper's Office",
+        "classification": "yes"
+      },
+      {
+        "id": "way/229238959",
+        "version": 4,
+        "name": "Keeper's House",
+        "classification": "yes"
+      },
+      {
+        "id": "way/1135361495",
+        "version": 1,
+        "name": "Outdoor Kitchens",
+        "classification": "yes"
+      },
+      {
+        "id": "way/1135361494",
+        "version": 1,
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 144,
+    "graded": {
+      "supports": {},
+      "base": 4.2,
+      "baseR": 4.2,
+      "structure": 4.2,
+      "modelMin": 3,
+      "modelMax": 54.79999923706055,
+      "planetGaps": [
+        -1.199981689453125,
+        -1.199981689453125,
+        -1.199981689453125
+      ],
+      "regionalGaps": [
+        -1.199981689453125,
+        -1.199981689453125,
+        -1.199981689453125
+      ],
+      "baseVertices": 598,
+      "footings": [
+        -1.199981689453125,
+        -1.199981689453125,
+        -1.199981689453125
+      ],
+      "highestPoint": [
+        6.1928558349609375,
+        1.5450973510742188
+      ],
+      "mappedParts": 5,
+      "nearby": 10
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8984-13531",
+      "hash": "sha256:dd1990ca50f7c3bcea9d7969efd1d962a69ec52559e6bd13fe2143b2c00e19a4"
+    },
+    {
+      "path": "hd-15-8985-13531",
+      "hash": "sha256:9e0b0a12e4d1f7748134518667dd653604d52c80ac7ca5988d37d89f0bef83f6"
+    },
+    {
+      "path": "world-13-2246-3382",
+      "hash": "sha256:97eb49a9a2af5cba2d96a5f906be0c5ba1ba1b3b6630a6120434cbc952aa12be"
+    },
+    {
+      "path": "terrarium-14-4492-6765",
+      "hash": "sha256:654ddb7c583a9956b74cb4396f30d8e8c854c48cd170a8b4a1c1736cae8d549b"
+    },
+    {
+      "path": "st_augustine_light-bbox.json",
+      "hash": "sha256:4e891acbcf44fd35661ff71a99dda2dd8c9987ad466d831f6b2bc49df3c9454c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:7969e40c2c4cd8250e1b4b279e012a8e64387a38feedd34f44e5c1ca5de340ce",
+      "camera": {
+        "eye": [
+          0,
+          363.4,
+          0
+        ],
+        "look": [
+          0,
+          4.2,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:86e8ef434f35bebaed1a816e83a2a26062b57d15a694b49fb9de2b6f44e48739",
+      "camera": {
+        "eye": [
+          83.13973244820777,
+          28.2,
+          27.799008767228162
+        ],
+        "look": [
+          13.889605302782456,
+          24.2,
+          -1.7546693514498617
+        ],
+        "view": "walk"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0edc66bc12a5c8e0510ccdb055f4f025dd68500e40a93a15169ed4a52183cb4e",
+      "camera": {
+        "eye": [
+          -47.84256635707753,
+          44.750002698898314,
+          7.27835009661849
+        ],
+        "look": [
+          20.391462450236748,
+          16.631999645233154,
+          -2.4752516794129256
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:ab67313017dfb52df784d864f50a1d7dc2ba1016c2a2cb0c60bc3e224e7b090c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:06ce880b06c934be44976438160ff688964d371709a379a4f8eaa2c04edc5bf2",
+          "camera": {
+            "eye": [
+              83.13973244820777,
+              28.2,
+              27.799008767228162
+            ],
+            "look": [
+              13.889605302782456,
+              24.2,
+              -1.7546693514498617
+            ],
+            "view": "walk"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:785c99d9d530c215e78c2984d7f84f9ded255357869867424c36dad228378f5e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:55b7967de0f34f34632d8f57b2b49abeed03c4ddacd6b95c6444bd89ddf32848",
+          "camera": {
+            "eye": [
+              83.13973244820777,
+              28.2,
+              27.799008767228162
+            ],
+            "look": [
+              13.889605302782456,
+              24.2,
+              -1.7546693514498617
+            ],
+            "view": "walk"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:ec42b4499f7aae8110d45af797a6bf34603f38e738ee6b69a54ace6debabbc17",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:f13ecf0d4847aa8ba5c48cf1067e8b5c3a7867ae2715a37a1cd976a9bbd01a55",
+          "camera": {
+            "eye": [
+              83.13973244820777,
+              28.2,
+              27.799008767228162
+            ],
+            "look": [
+              13.889605302782456,
+              24.2,
+              -1.7546693514498617
+            ],
+            "view": "walk"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:19101dd52f616ff5b46f7c043c6ddd7988a231032108c1acac9a932f7b4af5f8",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:86e8ef434f35bebaed1a816e83a2a26062b57d15a694b49fb9de2b6f44e48739",
+          "camera": {
+            "eye": [
+              83.13973244820777,
+              28.2,
+              27.799008767228162
+            ],
+            "look": [
+              13.889605302782456,
+              24.2,
+              -1.7546693514498617
+            ],
+            "view": "walk"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The corrected lighthouse source centers the shaft. The oil house and keepers’ range sit to its east, offset about 2–3 m from the generalized outlines as recorded in the survey. The yard meets the octagonal base and the house steps without a duplicate footprint."
 }

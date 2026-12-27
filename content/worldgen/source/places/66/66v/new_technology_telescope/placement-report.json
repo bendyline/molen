@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.new_technology_telescope",
   "inputHash": "sha256:5731a698aea2bd98f6c9bed139bf1821ccf76ef3ee7c9718ecb9388978f3feb3",
+  "sourceHash": "sha256:c67ef61d5d54003ace05ce99e60b2ca2c28e958a28bed65392d24acbd792695c",
+  "runtimeHash": "sha256:a101ea79e43b401f9439375dc97d424f3ea459447609f1e4312719aab6e30e6d",
   "placementHash": "sha256:afd57d47bf51e64dd3bfd200ea112ab1a64691987e9a13b8b426ef0f7d52b334",
   "entry": {
     "id": "new.technology.telescope",
@@ -355,5 +357,226 @@
     "source": "https://www.openstreetmap.org/way/677880465",
     "note": "Y = 0 is the platform; a grade of its own levels it and gives the ramp an even slope. The deck and the ramp are not mapped as buildings. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 3.263766,
+    "anchor": [
+      -70.733758,
+      -29.258886
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -74.89,
+          -79.41,
+          -0.28,
+          9.82,
+          9.82
+        ],
+        [
+          -74.68,
+          -79.91,
+          -0.28,
+          9.82,
+          9.82
+        ],
+        [
+          -74.42,
+          -80.39,
+          -0.28,
+          9.82,
+          9.82
+        ],
+        [
+          -69.76,
+          -72.97,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -70.3,
+          -72.93,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -70.84,
+          -72.97,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -71.38,
+          -73.06,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -75.13,
+          -78.34,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -75.04,
+          -78.88,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -74.1,
+          -80.83,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -73.74,
+          -81.24,
+          -0.28,
+          9.81,
+          9.81
+        ],
+        [
+          -71.91,
+          -73.21,
+          -0.28,
+          9.8,
+          9.8
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 9.819111616475311,
+          "half": -1,
+          "probes": 494,
+          "below": 115,
+          "maxEmbed": 8.169033779109668,
+          "minY": 2359.39990234375
+        },
+        {
+          "maxGap": 0.7003727728183549,
+          "half": 1,
+          "probes": 132,
+          "below": 104,
+          "maxEmbed": 8.13658625937569,
+          "minY": 2365.5
+        }
+      ],
+      "base": 2374.5,
+      "baseR": 2374.5,
+      "structure": 2374.5,
+      "modelMin": 2359.39990234375,
+      "modelMax": 2395.080078125,
+      "planetGaps": [
+        -8.169048934275907,
+        6.145120748516547,
+        10.127559641606695
+      ],
+      "regionalGaps": [
+        -8.169048934275907,
+        6.145120748516547,
+        10.127559641606695
+      ],
+      "baseVertices": 9765,
+      "mappedParts": 0,
+      "nearby": 13
+    },
+    "siteGrades": [
+      "la-silla-observatory-schmidt",
+      "la-silla-observatory-mpg",
+      "la-silla-observatory-large",
+      "eso-3-6-m-telescope-summit",
+      "new-technology-telescope-platform"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9945,
+          "z": 19171
+        }
+      ],
+      "gridHash": "sha256:0177d3ab3df55fdb5d0ce32397a53cb8fb03e8399bb451135e34d68e34b6d073",
+      "withinFiveCentimetresOrBelow": 15,
+      "count": 15,
+      "largestSignedDeltaMetres": -4.95
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9945-19171",
+      "hash": "sha256:e7b541b7cb4e9e2d1ce27c3bad25243a83d453a63b076aae5f1612a4c1f2b4f5"
+    },
+    {
+      "path": "world-13-2486-4792",
+      "hash": "sha256:cc215ab1169d7f399c29a04f42d583b16ed99a6156a709cc40eea2f8aa693321"
+    },
+    {
+      "path": "terrarium-14-4972-9585",
+      "hash": "sha256:29c9a88393b000fe5c1d3f693fbb08a797de1815d238feec5ac16e25b7aa3629"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:12fa70707717e3617c53b23226398e448d50b2fda6893ea9a11144f269af061a",
+      "camera": {
+        "eye": [
+          0,
+          3174.5,
+          0
+        ],
+        "look": [
+          0,
+          2385.02,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:397adf708cd746fa48df97ce511002cd9ccf49836c40e9eff21f058947f9e051",
+      "camera": {
+        "eye": [
+          -144.52212637875874,
+          2500.5822,
+          -252.52946603436612
+        ],
+        "look": [
+          0,
+          2385.02,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3c5bad7e211e443a80ee15bf1aab1f7cf944b515d3178ac7e253d9a14e512094",
+      "camera": {
+        "eye": [
+          144.52212637875874,
+          2500.5822,
+          252.52946603436612
+        ],
+        "look": [
+          0,
+          2385.02,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The main platform, ramp and lower Swiss enclosure follow different levels. Rotation of the movable house is illustrative. The isolated stage sits below the service buildings for inspection. Use the terrain views for the ramp and foundation heights. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

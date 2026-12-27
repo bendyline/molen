@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.little_rock_central_high_school",
   "inputHash": "sha256:ea4aa0a931a1148e6c33bf598c7a6e849f6443ee55592b3e52e75dd2831206b4",
+  "sourceHash": "sha256:5211938ca2715ee26f095105dda1bf9bef23b40e4c8bb8ec8dd9783ede7298b5",
+  "runtimeHash": "sha256:96fb328aaf9807316f6de9a8e390ddd1ec2c4612022f648c66f89e31d078fba3",
   "placementHash": "sha256:be09c6f1a35da6de7d589a41a094039735a0a58977522f1a7113253f5d6ff5ae",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "little.rock.central.high.school",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "little.rock.central.high.school",
     "title": "Little Rock Central High School",
@@ -245,5 +253,162 @@
     "source": "https://www.openstreetmap.org/ (building 35184410642130 in the zoom-15 tiles)",
     "note": "The axis of the front doors stands at the anchor; +Z faces Park Street (east). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184410642130 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:550a1e428ae77747f5b796feb2251ad9fab2805bb357adc9bd43bae80a370ce3",
+  "fixtureHash": "sha256:97c12f4c3ec03cffc75e46409aa5aaea9620eb5320c490a2d5aaac3ca0d86d4a",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6c40d480823e279301f4399e57cd856340ecbefb59b882a1147d24a0daa9e822",
+      "camera": {
+        "eye": [
+          0,
+          1161,
+          0
+        ],
+        "look": [
+          0,
+          111,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:99a20e748300eb30e2f2bbb8fa3838b272419864bd46c97e11651692e9531db4",
+      "camera": {
+        "eye": [
+          174.25272905939983,
+          162.3491990661621,
+          -127.4516139679753
+        ],
+        "look": [
+          -4.225272476947742,
+          123.03999999999999,
+          -1.9636919192688904
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e0bb9982ef59d9f26e4f7d0eada2c87652996789d6f4aae42dbcb74a0d95b1fd",
+      "camera": {
+        "eye": [
+          -207.34707334866832,
+          158.1127993774414,
+          117.06146676778675
+        ],
+        "look": [
+          -4.225272476947742,
+          119.4,
+          -1.9636919192688904
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:9cf07c501778ecaf9aaa853ad477c26153e6bc9dbde7579d83a332dea8945d7d",
+      "camera": {
+        "eye": [
+          112.15688153187295,
+          118,
+          -0.9131949657190983
+        ],
+        "look": [
+          9.989705803946014,
+          120,
+          0.4536275461293312
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:5a15535a3093a84ba6bb88e693647a7c537ed59b7722714749f2b2cf423df3b4",
+      "camera": {
+        "eye": [
+          49.313450455149,
+          115,
+          16.253725856171076
+        ],
+        "look": [
+          5.993823482367608,
+          121,
+          0.2721765276775987
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 273,
+    "resolution": 137,
+    "buildingPieces": 47,
+    "removedBuildingIds": [
+      35184410642130
+    ],
+    "identifiedFeatures": [
+      35184410642130
+    ],
+    "bottomRanges": [
+      [
+        -6.928532603007625,
+        -5.427953350568487,
+        -1.5317551311668467
+      ],
+      [
+        -6.825381761490007,
+        -5.267031734401598,
+        -1.2938950466486858
+      ]
+    ],
+    "baseVertices": 4059,
+    "modelMin": 106.5,
+    "modelMax": 139,
+    "grades": [
+      {
+        "name": "little-rock-central-high-school-court",
+        "hash": "sha256:56f55503e39efc9520abdae88975ab1cb220119cbec26ddb7207f36cfbf429d0"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1995-3252",
+      "hash": "sha256:ea885ea384191445b8bc113644172a943cc265d882026a36c62a37f3eaec31ad"
+    },
+    {
+      "path": "hd-15-7982-13008",
+      "hash": "sha256:d8cd5251dd7f8f79047dc19e257c40c2634cdcc40ba984e194fbeef89d5adbf0"
+    },
+    {
+      "path": "14-3991-6504.png",
+      "hash": "sha256:fb7aab6230fe9aadac8ab35f5c3f94a523469b46ba50b8dd75d12afd4946cd60"
+    }
+  ],
+  "notes": "The entrance opens east across the terrace toward Park Street. The mapped wings and rear ranges fall under the replacement. The terrain hides the deep base and leaves the approach steps exposed."
 }

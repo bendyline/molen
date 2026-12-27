@@ -16,10 +16,9 @@ Rafael Moneo's cathedral of 2002 on the edge of the Hollywood Freeway: a folded 
 - https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3411863_sw_11_060_20240506: USDA, Public domain (USDA NAIP), 2024-05-06. Ridges and valleys of the roof, the lantern, paving, planting, the round fountain in the lower court.
 - https://commons.wikimedia.org/wiki/File:Exterior_of_Cathedral_of_Our_Lady_of_the_Angels_dllu.jpg: Daniel L. Lu, CC BY-SA 4.0. The front from the plaza: flat wall at the left with the deep corner window, the fold, canopy, lantern with the cross, the low wing with small windows.
 - https://commons.wikimedia.org/wiki/File:Cathedral_of_Our_Lady_of_Angels_(from_plaza),_Los_Angeles.JPG: CC BY-SA 4.0, 2008-04. Underside of the canopy, lantern from below, lit slit in the west tower, portal under it.
-- https://commons.wikimedia.org/wiki/File:Our_Lady_of_Angels,_LA,_CA,_jjron_22.03.2012.jpg: jjron, GFDL 1.2, 2012-03-22. The corner of Grand Avenue and Temple Street: gable, sunscreen of dark slats, low corner block with its window, boarded lines of the concrete.
 - https://commons.wikimedia.org/wiki/File:Cathedral_of_Our_Lady_of_the_Angels_July_2023.JPG: CC0, 2023-07. The campanile beside the church: tall opening, sloping top, cross.
 - https://commons.wikimedia.org/wiki/File:LA_Cathedral_exterior_bells.jpg: Andreas Praefcke, CC BY 3.0, 2008-10. The wall of bells: three rows in one opening, the cross cut below, gates with lattices.
-- https://commons.wikimedia.org/wiki/File:OLA_Cathedral_(35608216395).jpg: Prayitno, CC BY 2.0, 2017-06-25. From over the freeway: glazed walk along the edge, campanile.
+- https://commons.wikimedia.org/wiki/File:OLA_Cathedral_(35608216395).jpg: Prayitno, CC BY 2.0, 2017-06-25. From over the freeway: glazed walk along the edge, campanile. The freeway view also shows the sharp gable, dark slatted sunscreen and horizontal courses. Repeat those courses on the Grand Avenue return and use a simple recessed opening for the low corner.
 
 ## Limitations
 

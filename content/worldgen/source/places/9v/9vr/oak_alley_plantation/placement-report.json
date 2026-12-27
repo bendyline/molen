@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.oak_alley_plantation",
   "inputHash": "sha256:f6cf017c7ebb230068ede142917a48bef70e619f5c17a73d524f88354384207f",
+  "sourceHash": "sha256:987d7194b582ccd1c181ab23bcc010e2bf8e132d1ee7409e18de51f3ad8d5eea",
+  "runtimeHash": "sha256:7f755620316aaddbc3150418f9e2667bcf82cc497141e4b60726900d234fabbb",
   "placementHash": "sha256:fa902b9834b63df28e1f7294115280be259de9081d7926d060b525ff1389e9a4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "oak.alley.plantation",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "oak.alley.plantation",
     "title": "Oak Alley Plantation",
@@ -53,5 +61,157 @@
     "source": "https://www.openstreetmap.org/ (building 35184833486971 in the zoom-15 tiles)",
     "note": "The middle of the house stands at the anchor; +Z looks down the oak alley to the river. The ground is level to a few centimetres, so nothing is graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184833486971 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:bc0321b20c194d12146fdf0e1c03b0b5470f0a5cd840ab805acb99df9a556cc8",
+  "fixtureHash": "sha256:50215805d939de52c3d899a89bc8182f2fe8d6988b59ce5e19e3d6d03a52cbd6",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d7817737959df444fb5f82df7617988bf05d2ac0ae9251df0beb4c53f2c3292a",
+      "camera": {
+        "eye": [
+          0,
+          1055.87,
+          0
+        ],
+        "look": [
+          0,
+          5.87,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:a5828d03a3f8b3ea5beff5d70dddc0833ce55b01c0c7501b48b7c03da4788227",
+      "camera": {
+        "eye": [
+          -21.819306905403753,
+          20.457200078964235,
+          -19.74528415009012
+        ],
+        "look": [
+          0,
+          12.268400049209594,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:77fd131cca958071887e490f47e19cb87e965644f5dbe20bf8fa07b67de62af2",
+      "camera": {
+        "eye": [
+          21.70242840856669,
+          22.439600105285646,
+          23.179572929004483
+        ],
+        "look": [
+          0,
+          10.334000034332275,
+          0
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:aa6e135e13cc57c3fe1aacb6d95d10624215149d03d23e234fa55553a64c92de",
+      "camera": {
+        "eye": [
+          -9.999079886725719,
+          8.870000000000001,
+          -38.846086050191424
+        ],
+        "look": [
+          0,
+          12.370000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:45a18dff3e8b28f08284ad9378faa87c5206063802b324e9f6583e6115294035",
+      "camera": {
+        "eye": [
+          20.66125511401303,
+          9.870000000000001,
+          -32.14206802795474
+        ],
+        "look": [
+          0,
+          11.870000000000001,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 95,
+    "resolution": 137,
+    "buildingPieces": 1,
+    "removedBuildingIds": [
+      35184833486971
+    ],
+    "identifiedFeatures": [
+      35184833486971
+    ],
+    "bottomRanges": [
+      [
+        -1.230468559040105,
+        -1.185781322142475,
+        -1.1616240111115985
+      ],
+      [
+        -1.2281763930003535,
+        -1.1392678899283055,
+        -1.1389242651374616
+      ]
+    ],
+    "baseVertices": 24,
+    "modelMin": 4.670000076293945,
+    "modelMax": 20.75,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2030-3379",
+      "hash": "sha256:56329f490d13dd738c4fa8ebd6293f69118f22e3adf946ad1ca8b9d2a5fed4b0"
+    },
+    {
+      "path": "hd-15-8121-13518",
+      "hash": "sha256:77353d076dde08eaf44797d3ee1e7a3be9a6de6d412145337ff03dc05ce921a5"
+    },
+    {
+      "path": "14-4060-6759.png",
+      "hash": "sha256:d82ac3c5d00b0f0af0f187e4c66a6d036906e93e796c050c8b6388146c03cc56"
+    }
+  ],
+  "notes": "The front is aligned along the avenue toward the river with the main block centered on the square footprint. Its brick terrace meets the ungraded lawn and the original footprint clears."
 }

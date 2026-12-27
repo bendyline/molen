@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.la_silla_observatory",
   "inputHash": "sha256:0d68d47a72df04813fe5975055b516677c2f7f9300361b3aa936c9543329eec9",
+  "sourceHash": "sha256:3e800051a4242b8b41a30927b0deb767eca93b764fedeca4a82f28122216e728",
+  "runtimeHash": "sha256:fa637fb3308fd8a968a60d79ab960f534a19f492501e13c2acf12cf3f69029ad",
   "placementHash": "sha256:193b67dfe7ff163e9e266d6aff33d61c8e456a946f4473806150ee2e94ee96ef",
   "entry": {
     "id": "la.silla.observatory",
@@ -343,5 +345,252 @@
     "source": "https://www.openstreetmap.org/way/136106924",
     "note": "Y = 0 is 2,340 m; every dome stands on its own ground. The ESO 3.6 m telescope, the NTT with the Swiss telescope and the SEST are models of their own. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -70.737665,
+      -29.25633
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -190.74,
+          -126.17,
+          -0.22,
+          8.37,
+          10.66
+        ],
+        [
+          -190.68,
+          -126.33,
+          -0.22,
+          8.37,
+          10.67
+        ],
+        [
+          -190.4,
+          -126.32,
+          -0.15,
+          8.37,
+          10.68
+        ],
+        [
+          -190.54,
+          -126.54,
+          -0.22,
+          8.36,
+          10.66
+        ],
+        [
+          -190.51,
+          -125.94,
+          -0.15,
+          8.36,
+          10.67
+        ],
+        [
+          -190.75,
+          -125.91,
+          -0.22,
+          8.35,
+          10.64
+        ],
+        [
+          -190.27,
+          -126.43,
+          -0.15,
+          8.35,
+          10.66
+        ],
+        [
+          -190.23,
+          -126.11,
+          -0.11,
+          8.35,
+          10.67
+        ],
+        [
+          -190.94,
+          -126.33,
+          -0.32,
+          8.34,
+          10.62
+        ],
+        [
+          -190.9,
+          -126.43,
+          -0.32,
+          8.34,
+          10.62
+        ],
+        [
+          -190.84,
+          -126.53,
+          -0.32,
+          8.34,
+          10.62
+        ],
+        [
+          -191,
+          -126,
+          -0.32,
+          8.33,
+          10.6
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 10.678259776087543,
+          "half": -1,
+          "probes": 2487,
+          "below": 509,
+          "maxEmbed": 9.702368313724946,
+          "minY": 2312.60009765625
+        },
+        {
+          "maxGap": 5.260216714181297,
+          "half": 1,
+          "probes": 241,
+          "below": 240,
+          "maxEmbed": 8.300401597126893,
+          "minY": 2329
+        }
+      ],
+      "base": 2340,
+      "baseR": 2340,
+      "structure": 2340,
+      "modelMin": 2312.60009765625,
+      "modelMax": 2363.986572265625,
+      "planetGaps": [
+        -9.702368313724946,
+        5.093650066088685,
+        8.500841957664306
+      ],
+      "regionalGaps": [
+        -12.22672791321338,
+        6.71648797554144,
+        10.806841828221877
+      ],
+      "baseVertices": 35814,
+      "mappedParts": 0,
+      "nearby": 52
+    },
+    "siteGrades": [
+      "la-silla-observatory-schmidt",
+      "la-silla-observatory-mpg",
+      "la-silla-observatory-large",
+      "new-technology-telescope-platform"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9944,
+          "z": 19170
+        },
+        {
+          "level": 15,
+          "x": 9944,
+          "z": 19171
+        },
+        {
+          "level": 15,
+          "x": 9945,
+          "z": 19170
+        },
+        {
+          "level": 15,
+          "x": 9945,
+          "z": 19171
+        }
+      ],
+      "gridHash": "sha256:97522b8c98ba253a0d628d15b90ef5ab8cfb3e5841f0fbb44746c6cedc133e11",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -5.47
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9944-19170",
+      "hash": "sha256:ce300fc0305690853c18c95aec8226889b845ce397e0f52ad871f43a162cf481"
+    },
+    {
+      "path": "hd-15-9944-19171",
+      "hash": "sha256:d908b72fb833507890017f282ddc46ba13eda2bb01e3ceb0a1e977c8ab63a18e"
+    },
+    {
+      "path": "hd-15-9945-19170",
+      "hash": "sha256:733e6447303a126971b5578c1e3f73f2099e0bbdf14ead0cd25f078038f382bd"
+    },
+    {
+      "path": "hd-15-9945-19171",
+      "hash": "sha256:e7b541b7cb4e9e2d1ce27c3bad25243a83d453a63b076aae5f1612a4c1f2b4f5"
+    },
+    {
+      "path": "world-13-2486-4792",
+      "hash": "sha256:cc215ab1169d7f399c29a04f42d583b16ed99a6156a709cc40eea2f8aa693321"
+    },
+    {
+      "path": "terrarium-14-4972-9585",
+      "hash": "sha256:29c9a88393b000fe5c1d3f693fbb08a797de1815d238feec5ac16e25b7aa3629"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:9de78eed771504bde7ba88042292cfc93178d49347a50fbc2c0768c3e0e9cbca",
+      "camera": {
+        "eye": [
+          0,
+          3140,
+          0
+        ],
+        "look": [
+          0,
+          2365.84,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:bf3b644ccb5c94b2086e7a8745bb8121b309088cb22ebf8e777efa8cc984a20a",
+      "camera": {
+        "eye": [
+          276.7464,
+          2649.6924,
+          658.92
+        ],
+        "look": [
+          0,
+          2365.84,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9f52c7a662dce71636a9b014b535716850bc421bc1e20210c8be9c671fff5774",
+      "camera": {
+        "eye": [
+          -276.7464,
+          2649.6924,
+          -658.92
+        ],
+        "look": [
+          0,
+          2365.84,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "Domes step along the NW ridge. The three independent telescope placements are excluded from this group. The isolated stage is lowered to show the outbuildings. Its flat backdrop leaves the uphill domes suspended. The opposing hillside views show the domes on the actual sloping terrain. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

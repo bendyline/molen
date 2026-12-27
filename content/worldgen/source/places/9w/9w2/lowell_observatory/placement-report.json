@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lowell_observatory",
   "inputHash": "sha256:b10a5d99636dd95505fe1496565b4a1eaa9977e88f3009f41e66e283212c0fc5",
+  "sourceHash": "sha256:9cf8fa0af98811ede5b21c71fa6257ee09425ce491be4c945c1e5f0b383d7890",
+  "runtimeHash": "sha256:178700c4b3ed5cca01c6fab86accd1e672b2972942cc8b2b87759eee5980a145",
   "placementHash": "sha256:cbd953824fce32d43152410473e7203ef54e8e431bb9a538f3d887c7fd0e333d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lowell.observatory",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "lowell.observatory",
     "title": "Lowell Observatory",
@@ -199,5 +207,171 @@
     "source": "https://www.openstreetmap.org/ (ways 203323366 and 203324567, buildings 35184575412198 and 35184575413399 in the zoom-15 tiles)",
     "note": "+X looks east along the Slipher Building, +Z south out of its rotunda. Two cut-outs, one for each building; the ground between them stays as it is. Not levelled: the hill falls about 2.6 m from the west end of the Slipher Building to its north-east corner as in the survey drawings, and the Clark dome stands 3.25 m higher on its crest. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (ways 203323366 and 203324567, buildings 35184575412198 and 35184575413399 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:ca6792cbc0edef754f5223613511c39099f38d93eb0c9ebd21fa03f6093fde6a",
+  "fixtureHash": "sha256:0545a365188b1503c782c0a08129d8070962afa7bc97f7c411cd1ff7a0e7347f",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:099c59048addad46178e31746489605f4b0c9f79ada07198941ab639ad442fb6",
+      "camera": {
+        "eye": [
+          0,
+          3255.4,
+          0
+        ],
+        "look": [
+          0,
+          2205.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:67f86885491a7d87ee7529ed34fef39274830aa0172d871c4604e1e69faab00a",
+      "camera": {
+        "eye": [
+          66.41347937044631,
+          2233.495000228882,
+          105.16457557786045
+        ],
+        "look": [
+          2.708229462578281,
+          2212.434800262451,
+          10.042458077417042
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c62eab86f94dea8a23f350dcfe1b208afd0b42f71fc0c91a75847acd80d6aead",
+      "camera": {
+        "eye": [
+          -57.31332273194133,
+          2231.6556004333497,
+          -97.93067041507462
+        ],
+        "look": [
+          2.708229462578281,
+          2210.3080001831054,
+          10.042458077417042
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:4fc0a26ff4b797e53cb6f4bd49b2ad4418e676fdec56dce9674e7331c645f33a",
+      "camera": {
+        "eye": [
+          -8.276083415974664,
+          2207.7000000000003,
+          18.47989294589742
+        ],
+        "look": [
+          -20.30296811084178,
+          2210.4,
+          -12.409652931897082
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:8fa1e0ec247b35601cdb399bd31c4cd9fcf5b6eceb30be7133c43ca61bbdfb96",
+      "camera": {
+        "eye": [
+          13.763533403725658,
+          2209.4,
+          3.945269096592523
+        ],
+        "look": [
+          -10.815948575142583,
+          2209.9,
+          -17.776817949787052
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 170,
+    "resolution": 137,
+    "buildingPieces": 10,
+    "removedBuildingIds": [
+      35184575412198,
+      35184575413399
+    ],
+    "identifiedFeatures": [
+      35184575412198,
+      35184575413399
+    ],
+    "bottomRanges": [
+      [
+        -3.7712470479314106,
+        -3.142804946133765,
+        -0.4151266197914083
+      ],
+      [
+        -3.734485555270112,
+        -2.520869387845323,
+        -0.944893905963454
+      ]
+    ],
+    "baseVertices": 2091,
+    "modelMin": 2202.199951171875,
+    "modelMax": 2221.760009765625,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1555-3239",
+      "hash": "sha256:d78230425298bf9a561d88cc66e673b6887d918928d8965b4257a92188a7c9e2"
+    },
+    {
+      "path": "world-13-1554-3239",
+      "hash": "sha256:444e8263bacabeb3437156fdf7873b2a0c6206a4f940912ecb2be2309231a314"
+    },
+    {
+      "path": "hd-15-6219-12956",
+      "hash": "sha256:57164b1c3b2b4fab12d1c8aa9bbe8b8f8b6f122d6b77f8d2722b60343667a3e1"
+    },
+    {
+      "path": "hd-15-6220-12956",
+      "hash": "sha256:7374df79abe4181ab2b3c35c7764130a52ff3ba43ad56eb236175789cde07835"
+    },
+    {
+      "path": "14-3109-6478.png",
+      "hash": "sha256:62ddc90f9d989703807a0bbd3d02e3983ffe733aab5ad323a94787640eab314d"
+    },
+    {
+      "path": "14-3110-6478.png",
+      "hash": "sha256:0a10bda8e5f37d7e7ca774c494a4193184e66f917750d125c4b38049a014f645"
+    }
+  ],
+  "notes": "Clark stands southeast of the Slipher block on the higher crest. Both mapped buildings clear separately. The hill between them remains open and the deep lower walls meet the changing grade."
 }

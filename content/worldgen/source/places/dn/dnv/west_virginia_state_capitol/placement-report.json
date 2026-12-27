@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.west_virginia_state_capitol",
   "inputHash": "sha256:e164ed452e38ff96918034d732e7864daab6492961f95e790705340a59e7a12e",
+  "sourceHash": "sha256:0e7684462a757ecf18c35375c99d19f44b094fe70719525e553176466e9dfe37",
+  "runtimeHash": "sha256:c47a6d60bc1b937e6c5587c334848bca9acb0e5a051eefd28f2c8c356f25f48a",
   "placementHash": "sha256:1f8b3819256f22dca11aaeda0b9f37501e3c1c70ccb04ce58d52e140e2a9a66c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "west.virginia.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "west.virginia.state.capitol",
     "title": "West Virginia State Capitol",
@@ -149,5 +157,508 @@
     "source": "https://www.openstreetmap.org/#map=18/38.33631/-81.61228",
     "note": "The dome's axis stands at the anchor and the heading follows the mapped wings; the river front looks south-south-west. The ground is nearly level (185.2-185.8 m), so nothing is graded. The outline takes in both grand stairs, which the map does not carry. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:West_Virginia_State_Capitol_building.jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "accessed": "2026-12-26",
+      "observation": "River front from the air, square on: eight bays of 3.8 m in each wing, pavilions of five windows with two columns, storey heights, stair with cheek walls, gilded portico roof, octagonal base, urns, 14 niches, 28 columns (two to a dome panel), dome profile and trophies, skylights and flagstaffs."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_West_Virginia_State_Capitol_Building_in_Charleston,_WV.jpg",
+      "author": "O Palsson",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "From across the river: heights of the portico (columns 6.6-19.5 m), cornices, drum, attic, dome and lantern scaled to the published 89 m."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_West_Virginia_State_Capitol_building_-_Dome.jpg",
+      "author": "Daniel G Rego",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Portico cornice, palmettes, second row of columns, drum windows with bronze grilles, balustrade and dome from below."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "west_virginia_state_capitol",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:c47a6d60bc1b937e6c5587c334848bca9acb0e5a051eefd28f2c8c356f25f48a",
+          "deepest": [
+            -2.473,
+            -1.774,
+            -1.412,
+            -1.154
+          ],
+          "deepestPointXZMax": [
+            14.45,
+            45.5,
+            -1.154
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.473,
+            -1.774,
+            -1.412,
+            -1.154
+          ],
+          "open": 0,
+          "underCount": 315,
+          "modes": [
+            [
+              -1.6,
+              315
+            ],
+            [
+              2.1,
+              182
+            ],
+            [
+              3.36,
+              4
+            ],
+            [
+              3.09,
+              4
+            ],
+            [
+              2.82,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:aff295c20094f12defaee0059855df7b7a87e282eecc6baa74ede9db3634d491",
+          "deepest": [
+            -1.999,
+            -1.787,
+            -1.548,
+            -1.276
+          ],
+          "deepestPointXZMax": [
+            78,
+            -18.9,
+            -1.276
+          ],
+          "datum": [
+            -0.712,
+            0.151,
+            0.218,
+            0.391
+          ],
+          "belowAndAtDatum": [
+            -1.999,
+            -1.775,
+            0.151,
+            0.391
+          ],
+          "open": 3,
+          "underCount": 40,
+          "modes": [
+            [
+              -1.6,
+              36
+            ],
+            [
+              2.1,
+              16
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:89371905ac23960511bdea11994848434a7fe5eda78bfef141b0aef226e575f7",
+          "deepest": [
+            -2.473,
+            -1.749,
+            -1.362,
+            -1.197
+          ],
+          "deepestPointXZMax": [
+            13.5,
+            45.3,
+            -1.197
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.473,
+            -1.749,
+            -1.362,
+            -1.197
+          ],
+          "open": 0,
+          "underCount": 96,
+          "modes": [
+            [
+              2.1,
+              132
+            ],
+            [
+              -1.6,
+              96
+            ],
+            [
+              0.9,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:41b5eb7262538203bf8bf490de7f702f15cde7176709df5c8358a54d91dc92ab",
+          "deepest": [
+            -2.473,
+            -1.754,
+            -1.359,
+            -1.154
+          ],
+          "deepestPointXZMax": [
+            14.45,
+            45.5,
+            -1.154
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.473,
+            -1.754,
+            -1.359,
+            -1.154
+          ],
+          "open": 0,
+          "underCount": 183,
+          "modes": [
+            [
+              -1.6,
+              183
+            ],
+            [
+              2.1,
+              136
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2.55,
+              4
+            ],
+            [
+              1.65,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:566694703245e6179b1483fa878f17b11e60efc58009fd45c515ca106fce8ce4",
+          "deepest": [
+            -2.473,
+            -1.774,
+            -1.412,
+            -1.154
+          ],
+          "deepestPointXZMax": [
+            14.45,
+            45.5,
+            -1.154
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.473,
+            -1.774,
+            -1.412,
+            -1.154
+          ],
+          "open": 0,
+          "underCount": 315,
+          "modes": [
+            [
+              -1.6,
+              315
+            ],
+            [
+              2.1,
+              182
+            ],
+            [
+              3.36,
+              4
+            ],
+            [
+              3.09,
+              4
+            ],
+            [
+              2.82,
+              4
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "west.virginia.state.capitol",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -20.00001,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/113058175",
+        "version": 13,
+        "name": "West Virginia State Capitol",
+        "classification": "yes"
+      },
+      {
+        "id": "way/334099997",
+        "version": 3
+      },
+      {
+        "id": "way/334100001",
+        "version": 3
+      },
+      {
+        "id": "way/334099974",
+        "version": 5
+      },
+      {
+        "id": "way/334099976",
+        "version": 8
+      },
+      {
+        "id": "way/334100016",
+        "version": 5
+      },
+      {
+        "id": "way/334099993",
+        "version": 3
+      },
+      {
+        "id": "way/334099987",
+        "version": 3
+      },
+      {
+        "id": "way/399155330",
+        "version": 3
+      },
+      {
+        "id": "way/399155331",
+        "version": 3
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 286,
+    "graded": {
+      "supports": {},
+      "base": 185.4,
+      "baseR": 185.4,
+      "structure": 185.4,
+      "modelMin": 183.8000030517578,
+      "modelMax": 274.3999938964844,
+      "planetGaps": [
+        -2.031324149806551,
+        -1.766322520345284,
+        -1.154016517961054
+      ],
+      "regionalGaps": [
+        -2.47345302379631,
+        -1.7818745592878713,
+        -1.3586878028499996
+      ],
+      "baseVertices": 1578,
+      "footings": [
+        -2.031324149806551,
+        -1.766322520345284,
+        -1.154016517961054
+      ],
+      "highestPoint": [
+        -1.983367919921875,
+        47.698211669921875
+      ],
+      "mappedParts": 10,
+      "nearby": 6
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8955-12600",
+      "hash": "sha256:03f5a9a050afb14a35de25d9b69a7436e819f7a785d0e2abe8341592411e7aff"
+    },
+    {
+      "path": "world-13-2238-3150",
+      "hash": "sha256:c5af8b0aa92c74009ca682ad828f0a9e71fa7f44eeefce75d7bd0b2d428a3789"
+    },
+    {
+      "path": "terrarium-14-4477-6300",
+      "hash": "sha256:8cac8aa163b1a9a02b1215eafc308fa05d6a8a0b378089363f2fc77393d6c4bb"
+    },
+    {
+      "path": "west_virginia_state_capitol-bbox.json",
+      "hash": "sha256:1fcb66407865dcd87762433034c7b4d413ad7801a477d4f9cab69ca970819708"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:06083c1c3e594068fac2841b63c4acfa0472e0f366aa0944023432b4101e0b13",
+      "camera": {
+        "eye": [
+          0,
+          800.2,
+          0
+        ],
+        "look": [
+          0,
+          185.4,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:8f573649ebac4e10a146fd6b1e3eb1690a4a934d49575e3051bbae14502db225",
+      "camera": {
+        "eye": [
+          -36.79307685332296,
+          230.4,
+          188.80219674480875
+        ],
+        "look": [
+          0,
+          217.4,
+          0
+        ],
+        "view": "river-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:70be8a9d3c7caeb4d907236bfb0f7fab70322d07696d37e9bb2b9bde27b40b13",
+      "camera": {
+        "eye": [
+          -67.89622083844773,
+          274.5960006713867,
+          -216.89618008855467
+        ],
+        "look": [
+          0,
+          207.14400000572206,
+          0
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:aff295c20094f12defaee0059855df7b7a87e282eecc6baa74ede9db3634d491",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:71578b7c8d08911636d1643bcab9244ad05c02d896ddd92b7eb5c41b0453e542",
+          "camera": {
+            "eye": [
+              -36.79307685332296,
+              230.4,
+              188.80219674480875
+            ],
+            "look": [
+              0,
+              217.4,
+              0
+            ],
+            "view": "river-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:89371905ac23960511bdea11994848434a7fe5eda78bfef141b0aef226e575f7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4ec230c4397642e8029aadf39000ade6a5961a79b4cfecae8826f23aba02a987",
+          "camera": {
+            "eye": [
+              -36.79307685332296,
+              230.4,
+              188.80219674480875
+            ],
+            "look": [
+              0,
+              217.4,
+              0
+            ],
+            "view": "river-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:41b5eb7262538203bf8bf490de7f702f15cde7176709df5c8358a54d91dc92ab",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:0f46e28fcd0c4739902ae5211fb0fbe544eb613885a3b34374df03e35695a889",
+          "camera": {
+            "eye": [
+              -36.79307685332296,
+              230.4,
+              188.80219674480875
+            ],
+            "look": [
+              0,
+              217.4,
+              0
+            ],
+            "view": "river-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:566694703245e6179b1483fa878f17b11e60efc58009fd45c515ca106fce8ce4",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:8f573649ebac4e10a146fd6b1e3eb1690a4a934d49575e3051bbae14502db225",
+          "camera": {
+            "eye": [
+              -36.79307685332296,
+              230.4,
+              188.80219674480875
+            ],
+            "look": [
+              0,
+              217.4,
+              0
+            ],
+            "view": "river-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The dome is centered between the two mapped end pavilions. The south-southwest portico faces the river side. Both grand stairs extend beyond the simplified mapped walls onto nearly level ground. The rear approach and neighboring footprints stay clear."
 }

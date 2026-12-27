@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hotel_galvez",
   "inputHash": "sha256:3ebfd48e1ccb2809cff6beca01d2bd31265dfc018fa789f69c1652e2ee2e2265",
+  "sourceHash": "sha256:4aca7dbf56961fa7689f69fdd413752e8558bc94a681872db9789d6defee14e6",
+  "runtimeHash": "sha256:b05f23f97b4d6ea2a36839e51697c651029cb70d12547e78e090bb4f1380a75d",
   "placementHash": "sha256:4f01cff29ed0e25de4c54e4de529f26117ec8453ecfcdbd46cf199d0d99048c4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hotel.galvez",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "hotel.galvez",
     "title": "Hotel Galvez",
@@ -165,5 +173,157 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the hotel's mapped outline, with its ballroom, porches and pergola. The ground falls 2.5 m from the entrance court to the street behind, as in reality, so the site is not levelled; the walls go down 3.6-4 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:50a9813abf39c312b2d1b04812611cf99da3fe89856195e2b487253eb5797c61",
+  "fixtureHash": "sha256:fa21e0d92108be23a1d78c53a4f57afdc2e6e13888de1275380163e968118940",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a387c3a3aaa779102a1c138a968b269fb47e5e4bf55cf1044307ab4cd3e924c2",
+      "camera": {
+        "eye": [
+          0,
+          1055.6,
+          0
+        ],
+        "look": [
+          0,
+          5.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:fa3479f19f9e9cf6bf4bf37b2f49aa3623e9b7c6a28ad2f2ede149f8fef2a0a5",
+      "camera": {
+        "eye": [
+          151.4636549847974,
+          55.16899826049804,
+          108.63293284004487
+        ],
+        "look": [
+          14.590276131519182,
+          21.12299934387207,
+          11.252281836405311
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:bca53fe58c3fd2483b5faaf90f1b8c6f88aa42c206d0c9466913dc7a7a41913e",
+      "camera": {
+        "eye": [
+          -123.9120827167626,
+          55.25199813842774,
+          -105.67602638616269
+        ],
+        "look": [
+          14.590276131519182,
+          16.429999542236327,
+          11.252281836405311
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:5b071f58537ece223a664b0c6cc7dfc9b893ba110b4aac5ce9d7c41a72e33da4",
+      "camera": {
+        "eye": [
+          30.972840264596346,
+          19.6,
+          116.00294464341755
+        ],
+        "look": [
+          -3.8280971132496453,
+          19.6,
+          1.1600312459281996
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:6cd19bd9cb6253b2d81508d25a24a4e9fd94b6c61dca34bcb9534755df2850b2",
+      "camera": {
+        "eye": [
+          -59.85748032700001,
+          21.6,
+          105.91072678866294
+        ],
+        "look": [
+          -25.23063461158774,
+          18.6,
+          20.184525684210435
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 238,
+    "resolution": 137,
+    "buildingPieces": 45,
+    "removedBuildingIds": [
+      35185707144011
+    ],
+    "identifiedFeatures": [
+      35185707144011
+    ],
+    "bottomRanges": [
+      [
+        -3.1283923230960227,
+        -2.206989168745281,
+        -1.9166469951622958
+      ],
+      [
+        -2.5765204561713517,
+        -1.9514435091830364,
+        -1.6354166194762456
+      ]
+    ],
+    "baseVertices": 2001,
+    "modelMin": 1.600000023841858,
+    "modelMax": 41.69999694824219,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1939-3398",
+      "hash": "sha256:189d4acf0afa742a51b3626e87e9805e6f0216b8eea2daf41849245a99bfbd07"
+    },
+    {
+      "path": "hd-15-7756-13593",
+      "hash": "sha256:149f4523e3dfd050459c456ff1758ef63a04df1df212b14b4280d68ea5bc561b"
+    },
+    {
+      "path": "14-3878-6796.png",
+      "hash": "sha256:80c72329b6f26f683747478be49d073894334381b906b4c0f38a7459221b86f1"
+    }
+  ],
+  "notes": "The open court faces the Gulf side, slightly east of south. The outline clears the hotel with its ballroom. The slope exposes more of the rear wall without lifting the foundations."
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.government_palace_of_peru",
   "inputHash": "sha256:ae1bdc0c68a46fa37b90dfdacfb7e40735b08e918678bd9759362a15d239310a",
+  "sourceHash": "sha256:6e4f66e74afe48d82b1a15c02e8cf9bd4aad4d37ee76d7645c72c02bba5d7bc5",
+  "runtimeHash": "sha256:0e90c814067f7c93d39103d94500e034de86d3fdda67c31c2b2724e744feec3c",
   "placementHash": "sha256:9946d16fd2a1b5d35f651448e35358d2234d8e2e68a649efbb2a830b094f9a10",
   "entry": {
     "id": "government.palace.of.peru",
@@ -89,5 +91,222 @@
     "source": "https://www.openstreetmap.org/relation/8052132",
     "note": "Y = 0 is the paving of the forecourt at 159.5 m, over ground graded level at 159.1 m (terrain/site-grades.json). The outline follows the mapped palace with its forecourt. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.575959,
+    "anchor": [
+      -77.0297993,
+      -12.0448644
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          28.4,
+          24.72,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          35,
+          24.72,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          35,
+          24,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          28.4,
+          24,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          -40.7,
+          24.72,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          -28.4,
+          24.72,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          -28.4,
+          24,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          -40.7,
+          24,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          35,
+          28.12,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          40.5,
+          28.12,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          40.5,
+          27.4,
+          -1.2,
+          -0.8,
+          -0.8
+        ],
+        [
+          35,
+          27.4,
+          -1.2,
+          -0.8,
+          -0.8
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.8000079393386841,
+          "half": -1,
+          "probes": 171,
+          "below": 171,
+          "maxEmbed": 8.610617095331008,
+          "minY": 150.5
+        },
+        {
+          "maxGap": -0.8000079393386841,
+          "half": 1,
+          "probes": 178,
+          "below": 178,
+          "maxEmbed": 8.610130539915644,
+          "minY": 150.5
+        }
+      ],
+      "base": 159.5,
+      "baseR": 159.5,
+      "structure": 159.5,
+      "modelMin": 150.5,
+      "modelMax": 193.5,
+      "planetGaps": [
+        -8.78415102822919,
+        -0.8000079393386841,
+        0.4199932813644409
+      ],
+      "regionalGaps": [
+        -8.610617095331008,
+        -0.8000079393386841,
+        0.4199932813644409
+      ],
+      "baseVertices": 1374,
+      "mappedParts": 1,
+      "nearby": 91
+    },
+    "siteGrades": [
+      "government-palace-of-peru-floor"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9372,
+          "z": 17488
+        }
+      ],
+      "gridHash": "sha256:d805a92f3aa4f197f11a6cdabab74b048134a98f413e52468fa259de7e3bfd0b",
+      "withinFiveCentimetresOrBelow": 10,
+      "count": 10,
+      "largestSignedDeltaMetres": -7.8
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9372-17488",
+      "hash": "sha256:c630d61d1464dabdcbfd3e08fe26ed6d21513b9ceeeeb97dad525aabfac36c4f"
+    },
+    {
+      "path": "world-13-2343-4372",
+      "hash": "sha256:014190e0d2bf4ab443271a32d7ba2e2f09beee1c4c471ff487d5784c0e62ea05"
+    },
+    {
+      "path": "terrarium-14-4686-8744",
+      "hash": "sha256:96bffec51158da1f4306e474904b687d6c41e9109ee60f1eccb01d2f25e33ea2"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b7763fca3dc2d175f66e0cfc75a8064c10b15461d9dfc8d80dc823c5ba7e9cc1",
+      "camera": {
+        "eye": [
+          0,
+          959.5,
+          0
+        ],
+        "look": [
+          0,
+          168.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e90825a3ea1fead37cab34805b2aa11ba14e0328fcc99f3ba8bbce7b24527414",
+      "camera": {
+        "eye": [
+          -45.13651606864762,
+          269.762,
+          250.4164729828785
+        ],
+        "look": [
+          0,
+          168.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d5099877fcb00901942ef03ff0a841aac5cc20be8c94910d78b944f190f2ff4a",
+      "camera": {
+        "eye": [
+          45.13651606864762,
+          269.762,
+          -250.4164729828785
+        ],
+        "look": [
+          0,
+          168.7,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The forecourt faces the square. The return wings and inner courts occupy the mapped palace envelope. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

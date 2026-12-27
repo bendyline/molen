@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.obelisco_de_buenos_aires",
   "inputHash": "sha256:ea26da661f9d2db638a746d13e07828bd26e439930dc5337025acb25af25e6c3",
+  "sourceHash": "sha256:8ad41af2ca6c3cb3e1ac7674f199759ac79f472157f781ea96e709de7b468061",
+  "runtimeHash": "sha256:619a8aeede6bc0ae0be1dbb63bb052c7c4cc1b0f898d29fab14d91adcd007276",
   "placementHash": "sha256:5dbf8d9e9aa75b85372f2961fccafec13008fab6c46e836fb954bad8bfba4583",
   "entry": {
     "id": "obelisco.de.buenos.aires",
@@ -53,5 +55,236 @@
     "source": "https://www.openstreetmap.org/way/1332861812",
     "note": "Y = 0 is the avenue, graded level at 27.5 m (the retained elevation data rises 8 m across it). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -58.3816293,
+      -34.6037091
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -3.43,
+          3.43,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          3.43,
+          3.43,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          3.43,
+          -3.43,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -3.43,
+          -3.43,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          8.6,
+          -3.9,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          8.5,
+          -4.68,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          8.2,
+          -5.4,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          7.72,
+          -6.02,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          7.1,
+          -6.5,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          6.38,
+          -6.8,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          5.6,
+          -6.9,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -5.6,
+          -6.9,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.2000341415405273,
+          "half": -1,
+          "probes": 16,
+          "below": 16,
+          "maxEmbed": 1.2000341415405273,
+          "minY": 26.299999237060547
+        },
+        {
+          "maxGap": -1.2000341415405273,
+          "half": 1,
+          "probes": 16,
+          "below": 16,
+          "maxEmbed": 1.2000341415405273,
+          "minY": 26.299999237060547
+        }
+      ],
+      "base": 27.5,
+      "baseR": 27.5,
+      "structure": 27.5,
+      "modelMin": 26.299999237060547,
+      "modelMax": 96.5999984741211,
+      "planetGaps": [
+        -1.2000341415405273,
+        -1.2000341415405273,
+        0.049965858459472656
+      ],
+      "regionalGaps": [
+        -1.2000341415405273,
+        -1.2000341415405273,
+        0.049965858459472656
+      ],
+      "baseVertices": 120,
+      "mappedParts": 1,
+      "nearby": 59
+    },
+    "siteGrades": [
+      "teatro-colon-ground",
+      "obelisco-de-buenos-aires-plaza"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11069,
+          "z": 19744
+        },
+        {
+          "level": 15,
+          "x": 11070,
+          "z": 19744
+        }
+      ],
+      "gridHash": "sha256:142dbe94611c7cfa5e2aee06ad1e0eab834fb6866ab78c03038103043c1adec6",
+      "withinFiveCentimetresOrBelow": 20,
+      "count": 20,
+      "largestSignedDeltaMetres": -1.2
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11069-19744",
+      "hash": "sha256:543a7cbb85ecffa1318335abb141fbbcd68d59eaa63b44714971bd47823e92e3"
+    },
+    {
+      "path": "hd-15-11070-19744",
+      "hash": "sha256:c66d3a5aca8498772f69d6c36f58706afa7b6a185ad88ea0b0a1bb10cac6bb2f"
+    },
+    {
+      "path": "world-13-2767-4936",
+      "hash": "sha256:cf33a7c4ec2a4ced192540b338a9c70533a5693641a2c41e74a9fa3663565412"
+    },
+    {
+      "path": "terrarium-14-5534-9872",
+      "hash": "sha256:459e4deda97ad43eb76a0051d65e5ae8e074e56e087b52988ede68bd0e7f0379"
+    },
+    {
+      "path": "terrarium-14-5535-9872",
+      "hash": "sha256:50026444d084436d1517a2d521048ceb4e69eb6a2ff09adb155b460cff014b9c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3194c0d4ea13613265d13e10e3397e93778007a8e65e9a32a327ec4f03b8dea3",
+      "camera": {
+        "eye": [
+          0,
+          827.5,
+          0
+        ],
+        "look": [
+          0,
+          36.22,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:39c53607034cfcf1e5a7d1e299c302e697d7b9b9dc9b87fb3a2ddcf178835752",
+      "camera": {
+        "eye": [
+          93.3912,
+          132.00920000000002,
+          222.36
+        ],
+        "look": [
+          0,
+          36.22,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ba27c981a3ce34cc01c7f2e2190c0dc3593e070e712cc861ed2a06f3f92a119b",
+      "camera": {
+        "eye": [
+          -93.3912,
+          132.00920000000002,
+          -222.36
+        ],
+        "look": [
+          0,
+          36.22,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The narrow shaft sits within the mapped island between the opposing rows of buildings. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

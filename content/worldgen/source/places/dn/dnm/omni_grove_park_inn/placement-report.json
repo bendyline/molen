@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.omni_grove_park_inn",
   "inputHash": "sha256:e42498a858c6c6e6e64b7cd3802f49819a2811bd8b6b8930771d6d75c5598ff4",
+  "sourceHash": "sha256:d38d4dcc7141c1ce1aa688f79ae92d03b4e3a6c5f30032328d3ccf44426fc902",
+  "runtimeHash": "sha256:d1d3dbc4818436a63f2141d0072a4f40ce83492ba4bd4e7076b81c1117b930e5",
   "placementHash": "sha256:63d16fa57baed877d4858717bbdca00b8286249e895d5c42f269ba6e0d793b5c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "omni.grove.park.inn",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "omni.grove.park.inn",
     "title": "The Omni Grove Park Inn",
@@ -189,5 +197,518 @@
     "source": "https://www.openstreetmap.org/#map=18/35.6206/-82.5422",
     "note": "+X runs south-east along the old inn, -Z to the entrance side, +Z to the garden and the golf course. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Park_Inn_(15558488709).jpg",
+      "author": "Sandra Cohen-Rose and Colin Rose",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Entrance side: covered drive with a low rolled roof, paired sash windows in four storeys, two rows of eyebrow windows, stepped side blocks, chimneys."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Park_Inn_2.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Sunset Terrace: hipped maroon porch roof with an eyebrow on boulder piers, terraces and retaining walls."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Back_of_Grove_Park_Inn.jpg",
+      "author": "Urban Versis 32",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Garden face of the middle block: four pairs of windows, boulder lintels, steps from the porch."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "omni_grove_park_inn",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:d1d3dbc4818436a63f2141d0072a4f40ce83492ba4bd4e7076b81c1117b930e5",
+          "deepest": [
+            -17.199,
+            -6.789,
+            -4.756,
+            -4.028
+          ],
+          "deepestPointXZMax": [
+            -126,
+            109.5,
+            -4.028
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -26.691,
+            0.076,
+            18.955,
+            26.294
+          ],
+          "open": 898,
+          "underCount": 1726,
+          "modes": [
+            [
+              -11,
+              250
+            ],
+            [
+              -3.7,
+              248
+            ],
+            [
+              -10.6,
+              198
+            ],
+            [
+              -26,
+              121
+            ],
+            [
+              -14,
+              117
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:a30d3d16c9c7b6ccda34ec0a11caf1ea7a572de721e50443b8ef4de6a8c9c61c",
+          "deepest": [
+            -17.199,
+            -8.513,
+            -4.707,
+            -4.028
+          ],
+          "deepestPointXZMax": [
+            -126,
+            109.5,
+            -4.028
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -26.691,
+            0.934,
+            17.667,
+            18.988
+          ],
+          "open": 79,
+          "underCount": 144,
+          "modes": [
+            [
+              -10.6,
+              78
+            ],
+            [
+              -11.8,
+              14
+            ],
+            [
+              -4,
+              12
+            ],
+            [
+              -14,
+              11
+            ],
+            [
+              -9,
+              10
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:a460afddc2368de4fec6073c6f8a31eb1215927ff15aa2717dbebbccd31a6609",
+          "deepest": [
+            -17.199,
+            -8.513,
+            -4.707,
+            -4.028
+          ],
+          "deepestPointXZMax": [
+            -126,
+            109.5,
+            -4.028
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -26.691,
+            -0.111,
+            17.946,
+            26.294
+          ],
+          "open": 329,
+          "underCount": 623,
+          "modes": [
+            [
+              -10.6,
+              178
+            ],
+            [
+              -17.25,
+              84
+            ],
+            [
+              -2.6,
+              58
+            ],
+            [
+              -29.45,
+              56
+            ],
+            [
+              -3.7,
+              53
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:6042619ac1efd451fd9517175c0eb806bdb018e372c27103bb91d30f57351591",
+          "deepest": [
+            -17.199,
+            -8.513,
+            -4.707,
+            -4.028
+          ],
+          "deepestPointXZMax": [
+            -126,
+            109.5,
+            -4.028
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -26.691,
+            1.631,
+            17.704,
+            26.294
+          ],
+          "open": 551,
+          "underCount": 906,
+          "modes": [
+            [
+              -10.6,
+              200
+            ],
+            [
+              -11,
+              160
+            ],
+            [
+              -17.25,
+              84
+            ],
+            [
+              -2.6,
+              58
+            ],
+            [
+              -2,
+              56
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:b5702adaa91b396601440ca9f19410682327b68bf69e75767bb2f71fdc577ea3",
+          "deepest": [
+            -17.199,
+            -6.789,
+            -4.756,
+            -4.028
+          ],
+          "deepestPointXZMax": [
+            -126,
+            109.5,
+            -4.028
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -26.691,
+            0.076,
+            18.955,
+            26.294
+          ],
+          "open": 898,
+          "underCount": 1726,
+          "modes": [
+            [
+              -11,
+              250
+            ],
+            [
+              -3.7,
+              248
+            ],
+            [
+              -10.6,
+              198
+            ],
+            [
+              -26,
+              121
+            ],
+            [
+              -14,
+              117
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "omni.grove.park.inn",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -48,
+    "siteGrades": [
+      {
+        "name": "omni-grove-park-inn-forecourt",
+        "elevation": 713,
+        "gradeHash": "sha256:b1c7c8362c424dffb5f302c12cdb8f1bac72c3161a1ac699085bdf6cf906c1fd",
+        "basis": "The brick forecourt and the car park before the entrance are level in the aerial photograph; the elevation model lets the hill behind run down over them."
+      },
+      {
+        "name": "omni-grove-park-inn-drive-north",
+        "elevation": 713.5,
+        "gradeHash": "sha256:c9d9b656bdd8eef5008cf8edec975460d931b5938557593bea276cbe13873de7",
+        "basis": "The drive and its parking beside the Sammons Wing are level in the aerial photograph; the elevation model runs the bank above it into the wing's roof."
+      },
+      {
+        "name": "omni-grove-park-inn-drive-south",
+        "elevation": 713.5,
+        "gradeHash": "sha256:df6b4d0518861f3d52acd0eeb60d65f791b72f724219ada9bb32e24da4ead2d2",
+        "basis": "The drive and its parking beside the Sammons Wing are level in the aerial photograph; the elevation model runs the bank above it into the wing's roof."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/456113421",
+        "version": 4,
+        "name": "The Omni Grove Park Inn",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 539,
+    "graded": {
+      "supports": {},
+      "base": 713,
+      "baseR": 713,
+      "structure": 713,
+      "modelMin": 679,
+      "modelMax": 740.4000244140625,
+      "planetGaps": [
+        -26.691290953002408,
+        3.0891700109575595,
+        28.733451119052006
+      ],
+      "regionalGaps": [
+        -26.496799157456508,
+        4.376690209557182,
+        29.394176505863697
+      ],
+      "baseVertices": 31103,
+      "footings": [
+        -17.19852225673435,
+        -7.2422234036803275,
+        -4.70728050436378
+      ],
+      "highestPoint": [
+        -165.6177520751953,
+        -19.61944580078125
+      ],
+      "mappedParts": 1,
+      "nearby": 33
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8870-12909",
+      "hash": "sha256:4309ad2ae6deb9968a997bf0e8945359a0846885920c384cedabdc789e108f4f"
+    },
+    {
+      "path": "hd-15-8870-12910",
+      "hash": "sha256:243b7dad7838e209d7c6730b5f70c6f2d19acb512c33a241a7dc85eed3b58b1b"
+    },
+    {
+      "path": "hd-15-8871-12909",
+      "hash": "sha256:169c617a9dd846c7f6eeb344a73bea58cf84e281560152abf7ed53f0a44dad9c"
+    },
+    {
+      "path": "hd-15-8871-12910",
+      "hash": "sha256:45377cf9bd210fd6edf5aac2cba61a0a8e9fc5b4a9d007b2f2aa445b53015ec1"
+    },
+    {
+      "path": "world-13-2217-3227",
+      "hash": "sha256:afd1db6c949168bf2b40125efb1974783c52db7256f9ee5f16a4c0dea7fea386"
+    },
+    {
+      "path": "terrarium-14-4435-6454",
+      "hash": "sha256:d78bceeaeacaa02a1f3c3e51ccf259bb3f33d75528f4335e07e18077cfd90633"
+    },
+    {
+      "path": "terrarium-14-4435-6455",
+      "hash": "sha256:d66279a5089735a196bf25e9e37c552aa0bca9eed14c33e9c10ca38324194389"
+    },
+    {
+      "path": "omni_grove_park_inn-bbox.json",
+      "hash": "sha256:163befec2e5c0768a21a1172eb992cb918767275a77d5e38c1e24ac564d53e5e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:7d23bdf1c8f564dac6cd11cbd7c1821987686254e188b4067b81d168c837e4bc",
+      "camera": {
+        "eye": [
+          0,
+          1783.2,
+          0
+        ],
+        "look": [
+          0,
+          713,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:be63f225a21a2b783d33656480b85e7b05deb08a76a23b7c1f77eca3a4e6ecd9",
+      "camera": {
+        "eye": [
+          14.25276355933282,
+          733.4,
+          -82.80615152826363
+        ],
+        "look": [
+          -4.908960126714907,
+          722,
+          -14.418810993779035
+        ],
+        "view": "entrance"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:978817d0217dd74b684c3b8363fb50c228c11a5e9f9b624490e9c25dc9e00da3",
+      "camera": {
+        "eye": [
+          52.793388247550524,
+          790.906090965271,
+          398.86740793972274
+        ],
+        "look": [
+          -30.030636921349,
+          727.7359999084473,
+          33.03972097195952
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:a30d3d16c9c7b6ccda34ec0a11caf1ea7a572de721e50443b8ef4de6a8c9c61c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:5bfcae85b8065591515417cc8fa9f74e99fcd1c7cb9501f0c236b77ec3cc8969",
+          "camera": {
+            "eye": [
+              14.25276355933282,
+              733.4,
+              -82.80615152826363
+            ],
+            "look": [
+              -4.908960126714907,
+              722,
+              -14.418810993779035
+            ],
+            "view": "entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:a460afddc2368de4fec6073c6f8a31eb1215927ff15aa2717dbebbccd31a6609",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:f4599166365d69d24dddc03d2657d9692188b1b8875ed97e6ed7a2f18bfdd02f",
+          "camera": {
+            "eye": [
+              14.25276355933282,
+              733.4,
+              -82.80615152826363
+            ],
+            "look": [
+              -4.908960126714907,
+              722,
+              -14.418810993779035
+            ],
+            "view": "entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:6042619ac1efd451fd9517175c0eb806bdb018e372c27103bb91d30f57351591",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:7d7eb3c062a1a96be50a7153802138c697224928cee1b5cae537d06108f2c2c4",
+          "camera": {
+            "eye": [
+              14.25276355933282,
+              733.4,
+              -82.80615152826363
+            ],
+            "look": [
+              -4.908960126714907,
+              722,
+              -14.418810993779035
+            ],
+            "view": "entrance"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:b5702adaa91b396601440ca9f19410682327b68bf69e75767bb2f71fdc577ea3",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:be63f225a21a2b783d33656480b85e7b05deb08a76a23b7c1f77eca3a4e6ecd9",
+          "camera": {
+            "eye": [
+              14.25276355933282,
+              733.4,
+              -82.80615152826363
+            ],
+            "look": [
+              -4.908960126714907,
+              722,
+              -14.418810993779035
+            ],
+            "view": "entrance"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The entrance porch rests on the graded forecourt. Both wings project downhill along the mapped outlines. The large positive offsets on their outer faces include the upper glazing well above the lower floors. The opposite view confirms continuous walls down to the lower slope, with the separate car park building retained."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rideau_hall",
   "inputHash": "sha256:0a8a6561d084c60b10e83ebb5ac8f3e664412594e67a3bebc785354dca602977",
+  "sourceHash": "sha256:180e574c939f171325d9d3d9c26c527c1a02a5876b52e0056f3d7eacf320981b",
+  "runtimeHash": "sha256:d604246f069ff5fd33ffb89c13a1c3a4b5f4e006b74c6243b87e4cc60c60fb6b",
   "placementHash": "sha256:ac8c409ee634a1d36a023a04396ca42e1ee0a53a0d0576a28d398d89c3775b1b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rideau.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rideau.hall",
     "title": "Rideau Hall",
@@ -224,5 +232,200 @@
     "source": "https://www.openstreetmap.org/#map=18/45.44434/-75.68513",
     "note": "Origin in the middle of the mapped house, +Z to the front (west, 16.6 degrees north of west), +X south along it (heading 253.4 degrees, along the mapped front). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:56a8f5fd322d83e2bcbca9af9a5a1bb21af92c9d21430b49ed2190d741f2853e",
+      "camera": {
+        "eye": [
+          0,
+          870,
+          0
+        ],
+        "look": [
+          0,
+          79.04199987411499,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:93b09fb6e49cd292e2724dcd13b8cdc3f1ad8de92641e3815735a315ccf7dc71",
+      "camera": {
+        "eye": [
+          -467.63682250969964,
+          312.85800000000006,
+          50.65631698299501
+        ],
+        "look": [
+          0,
+          79.04199987411499,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f02f227f0999d191776ac70e7366b7fea4a3fc5d9930487ca379615cf1beabd4",
+      "camera": {
+        "eye": [
+          467.63682250969964,
+          312.85800000000006,
+          -50.65631698299501
+        ],
+        "look": [
+          0,
+          79.04199987411499,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:46ed5ba81d81ad272312877b78bd1710ce8627e72ca37da5019d06ec8040db39",
+      "camera": {
+        "eye": [
+          -342.55805793481613,
+          139.8896,
+          37.10727798272406
+        ],
+        "look": [
+          0,
+          79.04199987411499,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:cbe288769f30312fc3d2411b8cf6080183ba3fa46654dd6ec7357b44f153fcf7",
+      "camera": {
+        "eye": [
+          330.16286504901683,
+          296.5769,
+          -35.76458042413864
+        ],
+        "look": [
+          0,
+          79.04199987411499,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9494-11729",
+      "hash": "sha256:032edf9a4f8d2b11a792b1dafab2ec06622c0670c44c7cd756a5e0abaddc4145"
+    },
+    {
+      "path": "hd-15-9494-11730",
+      "hash": "sha256:c0f965962d5803544b947fa2b58b8b4f1ac3a6e784b6ebfab12fad4c085f31cb"
+    },
+    {
+      "path": "hd-15-9495-11729",
+      "hash": "sha256:94fab0df4c10958e5c1e4fa34bc22b17267667ec1fb00dad4cf419f40cc0558c"
+    },
+    {
+      "path": "hd-15-9495-11730",
+      "hash": "sha256:1ca5986d93a0bfeb624efb391cf31133988f1dea7ebff0c688f12dbe7c3d2a28"
+    },
+    {
+      "path": "world-13-2373-2932",
+      "hash": "sha256:f369b8c7be4e0eb9ce60bad65c9cacd14effef6bf2595660a2762676784b0fe6"
+    },
+    {
+      "path": "terrarium-14-4747-5864",
+      "hash": "sha256:1d9333afdb381c38b4604c9405c3cf3c198273b382dee2263881bd4a07c71746"
+    },
+    {
+      "path": "terrarium-14-4747-5865",
+      "hash": "sha256:497fad861febda3b143ad91535409666ca0e42b06258db4584996a8d1a96dc47"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "rideau-hall-forecourt",
+      "hash": "sha256:3345ed3a4c11a37e5886d2562136980cc62bd29b7ba96622f3d465d0468bd7ea"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 330,
+    "resolution": 257,
+    "planetBase": 70,
+    "regionalBase": 70,
+    "deepestCourse": {
+      "samples": 410,
+      "planetMaxGap": -1.099,
+      "regionalMaxGap": -1.122
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 71,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/f24.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/f24.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The front faces west and slightly north. The forecourt is centred on the projecting entrance and the long service ranges extend east on the mapped plan. The graded 70 m forecourt seats the fountain and entrance. Deep walls follow the ground at the rear. The additional eastern view shows the low attached ranges, whose glazing is approximate.",
+  "detailViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:f362ad0d7cbfd98dc854550a4d9985f6dca3251c652728f06b2838c102636eb8",
+        "camera": {
+          "eye": [
+            -131.64097008719574,
+            78,
+            -20.46106044422022
+          ],
+          "look": [
+            -78.85005521522811,
+            77,
+            -12.027834075820836
+          ]
+        }
+      },
+      {
+        "path": "1.png",
+        "hash": "sha256:1c133723e46ae92fdfa29994c51fc22112119a3dcfcb5d3b924429d62f0bbd92",
+        "camera": {
+          "eye": [
+            106.4099729505855,
+            92,
+            52.591992324456214
+          ],
+          "look": [
+            79.35634230191226,
+            79,
+            27.83111453861896
+          ]
+        }
+      }
+    ]
+  }
 }

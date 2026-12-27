@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_pauls_chapel_new_york",
   "inputHash": "sha256:56d14c6fbf582789b8b3b16ab4c58ca2614984fb52bad0481713c965ecd98b02",
+  "sourceHash": "sha256:4053a789dab3c640441d601a8eefec255826d80f31d0fb669a25d8baa37c53ed",
+  "runtimeHash": "sha256:f768595941d1e131dec05f4ca71b83ff34cda3fb64d9c44d4aacd2983d202d3c",
   "placementHash": "sha256:df8b25153ead33aae506527ca432c1720d3ef84623232cb26c9efe0cbcd03465",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.pauls.chapel.new.york",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "st.pauls.chapel.new.york",
     "title": "St. Paul's Chapel",
@@ -85,5 +93,188 @@
     "source": "https://www.openstreetmap.org/#map=19/40.7113/-74.00921",
     "note": "The origin lies in the nave; +X runs to Broadway along the mapped side walls. The churchyard is level within 0.5 m here, so the ground is left as it is. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e5ccad204382fb8191edabd82fea5e305ee34faee6bff6a3e338f2984852421d",
+      "camera": {
+        "eye": [
+          0,
+          810.7,
+          0
+        ],
+        "look": [
+          0,
+          19.31300022125244,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0c116ff72afa3b019242913d091c1e292a1f870388934f14c38148586791f15d",
+      "camera": {
+        "eye": [
+          -23.876320111438503,
+          79.72280177307131,
+          131.53535617287818
+        ],
+        "look": [
+          0,
+          19.31300022125244,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:66870f91436cb5059a22e3324d71c72c78c02cde1885641fc1df3570ce659588",
+      "camera": {
+        "eye": [
+          23.876320111438503,
+          79.72280177307131,
+          -131.53535617287818
+        ],
+        "look": [
+          0,
+          19.31300022125244,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:7162fc0c129cc7f885a2df95e02ef72769bc121cff4fe6c1adf026f785a82326",
+      "camera": {
+        "eye": [
+          -17.490123647897118,
+          30.563360510253908,
+          96.35361030495172
+        ],
+        "look": [
+          0,
+          19.31300022125244,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:a0252a15fc496312f95ecf5ccc22990d13e06b969f084dc19dade2019c4f761f",
+      "camera": {
+        "eye": [
+          23.281421836859455,
+          99.63616204376221,
+          -128.25804392089935
+        ],
+        "look": [
+          0,
+          19.31300022125244,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9647-12320",
+      "hash": "sha256:e5150020e266355c69bf20609734b5d32b79928ec00d3f06828f8046106d2700"
+    },
+    {
+      "path": "world-13-2411-3080",
+      "hash": "sha256:da7afd79786dce9bf91b05e4903f9d06f10d0bdf574a5289a77d32094b40a4c5"
+    },
+    {
+      "path": "terrarium-14-4823-6160",
+      "hash": "sha256:04df0707cd7cff5a1c515e6862f8237c62ed7ea6d5c49f09f2105619096b205a"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "World Trade Center, New York, ground round One World Trade Center",
+      "hash": "sha256:ac46e66d243e3797afa08dbe6b4fe6635a2c1e081e152199d172943e0ec75bd5"
+    },
+    {
+      "name": "Brooklyn Bridge, Prospect Street and Cadman Plaza East under the Brooklyn end",
+      "hash": "sha256:52fdafe854d49676588c3793d7f9d45de5cd22806ac3b54f72cacc056d9ee10b"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 210,
+    "resolution": 257,
+    "planetBase": 10.7,
+    "regionalBase": 10.7,
+    "deepestCourse": {
+      "samples": 32,
+      "planetMaxGap": -0.851,
+      "regionalMaxGap": -1.071
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 122,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dr5.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr5.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The nave follows the mapped churchyard axis with the pediment facing Broadway. The steeple occupies the narrower rear extension. The entire sampled base engages both height fields on the graded churchyard.",
+  "detailViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:0306b23ca1edcb6e9b67585a9150dfe67f108ef1b6e15dea36f29afcaf0f6fc4",
+        "camera": {
+          "eye": [
+            27.731870281086618,
+            15.7,
+            25.217917652196917
+          ],
+          "look": [
+            6.4506312412319895,
+            19.7,
+            6.587059783366311
+          ]
+        }
+      },
+      {
+        "path": "1.png",
+        "hash": "sha256:d52996fb15ed4a5a6a6191553c966f5eb5d4f17c7e7611fc63b0f758af1497c6",
+        "camera": {
+          "eye": [
+            19.76113901177144,
+            75.7,
+            31.96087271895817
+          ],
+          "look": [
+            0,
+            30.7,
+            0
+          ]
+        }
+      }
+    ]
+  }
 }

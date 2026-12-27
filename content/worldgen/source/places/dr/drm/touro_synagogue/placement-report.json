@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.touro_synagogue",
   "inputHash": "sha256:a2db71e218d4f31a951cdab7104bb3dbfafa85d3e3effb39782b6733d5d77198",
+  "sourceHash": "sha256:fc13fb6b6f0b0537952ec73722e304e2901a450b962db487d93cdd41e5ce0450",
+  "runtimeHash": "sha256:16a985f22057c3571340e377a60fb2b9027ffbcc23824a3e09460dc5e7868ce8",
   "placementHash": "sha256:6a6db775300b499be1160f6b046a0c4d6b652f24cc479b434df24f0078d7cf91",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "touro.synagogue",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "touro.synagogue",
     "title": "Touro Synagogue",
@@ -69,5 +77,172 @@
     "source": "https://www.openstreetmap.org/way/909198177",
     "note": "The middle of the hall stands at the anchor and +Z faces west. Mapped walls follow the eaves; the model uses the measured plan inside them. The ground falls from north-east to south-west, so the yard is graded level at 14.0 m; the fence and the park wall step down to the street outside it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3df70c3a48d417de7b3964cc65ca185ec6551e00c8df368a688ceb3b98b91113",
+      "camera": {
+        "eye": [
+          0,
+          814,
+          0
+        ],
+        "look": [
+          0,
+          18.355999937057497,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7b157dff1121620427fbda099bc5631f4df1265a276cb7f23d4dfb637717b910",
+      "camera": {
+        "eye": [
+          -96.0326258332643,
+          68.1132935333252,
+          41.980969501628046
+        ],
+        "look": [
+          0,
+          18.355999937057497,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e7d41f8b00c9533d3efea358b7b13322aff5f2443b288364d92fb0b914d7664b",
+      "camera": {
+        "eye": [
+          96.0326258332643,
+          68.1132935333252,
+          -41.980969501628046
+        ],
+        "look": [
+          0,
+          18.355999937057497,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:7a155ab503888e4d91e3c7988759f3d824dc66796fea0dd0013fa088691e8e2e",
+      "camera": {
+        "eye": [
+          -70.34679097183698,
+          29.57270684814453,
+          30.752324646975723
+        ],
+        "look": [
+          0,
+          18.355999937057497,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:e6b4245c7ddf911326298ad2000e03bb40dfacb0d5164b3a77a622de82356924",
+      "camera": {
+        "eye": [
+          67.80134787746131,
+          64.48556068801881,
+          -29.639576057775948
+        ],
+        "look": [
+          0,
+          18.355999937057497,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9892-12226",
+      "hash": "sha256:1a4c3a8d9c28920ecadf1abcf9fb4d0c9f0ba6655c41ff8bdfb5bb577e1277bb"
+    },
+    {
+      "path": "hd-15-9893-12226",
+      "hash": "sha256:4208d29e31412f466de3b27c977f690ee8df8bbd52daeb561f779f94d4dbbc45"
+    },
+    {
+      "path": "world-13-2473-3056",
+      "hash": "sha256:69526ae297b925927f14c193fbfb5f724a73a99aca1714e6162055168703475b"
+    },
+    {
+      "path": "terrarium-14-4946-6113",
+      "hash": "sha256:04af00429796b4bafad099038de53c40e165b0d032b39e495633e50d02049323"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "touro-synagogue-yard",
+      "hash": "sha256:e52cb2f4d46b55224c5b7cd2b11218bbc37220b789493bab06e63b8430c01be3"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 74,
+    "resolution": 257,
+    "planetBase": 14,
+    "regionalBase": 14,
+    "deepestCourse": {
+      "samples": 79,
+      "planetMaxGap": -1.62,
+      "regionalMaxGap": -0.885
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 18,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/drm.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/drm.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The west entrance opens into the fenced yard. The smaller wing sits to the left in the street view. The eaves account for the slight inset within the mapped outline. The 14 m yard holds the porch steps. The walls step down along the street. A foreground building blocks the low side view, so the unobstructed front supplies the gate and base check.",
+  "edgeViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:43ad9e0e2810b1b0cc7f338b3f1b9411e220ba37e12edc8e18e55fba2ce73a5f",
+        "camera": {
+          "eye": [
+            -34.749981156322555,
+            15,
+            17.50539372979733
+          ],
+          "look": [
+            -21.968708417134557,
+            14,
+            2.3185880364828244
+          ]
+        }
+      }
+    ]
+  }
 }

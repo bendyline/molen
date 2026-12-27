@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.carew_tower",
   "inputHash": "sha256:1505b34d8340044015a60b621c7fe60cf0521d34a24b7e2d3335ac140d379dd7",
+  "sourceHash": "sha256:a44970fe7a3576859060ef6d9db57626a03975e439437144586abecfd3bc924e",
+  "runtimeHash": "sha256:d2313379797d2c200b22dd0b2d5081370966a10ad0a7559b2e7cab27a02aebd1",
   "placementHash": "sha256:e571aa96cac742048d1c3d3baf10de265a2013defa00a40f24148dc6b240c20d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "carew.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "carew.tower",
     "title": "Carew Tower",
@@ -57,5 +65,546 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the mapped tower, hotel and their parts. Stands on its slope: Y = 0 is the pavement at the anchor. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Carew_Tower_from_Fountain_Square,_Cincinnati,_OH_(27226901857).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "East and north sides: window columns, brown stripes, setbacks, hotel slab behind."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Carew_Tower,_Cincinnati,_OH_(46497021764).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "Vine Street arcade entrance: bronze frame with medallions, fluted piers, tall windows, eagle over the frieze."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Netherland_Plaza_Hotel,_Cincinnati,_OH_(46497024004)_(cropped).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "Hotel front: tall windows with gilt heads, octagons, urns, canopy, black granite."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "carew_tower",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:d2313379797d2c200b22dd0b2d5081370966a10ad0a7559b2e7cab27a02aebd1",
+          "deepest": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "deepestPointXZMax": [
+            -98.9,
+            29.4,
+            -1.663
+          ],
+          "datum": [
+            -0.49,
+            0.166,
+            0.45,
+            0.464
+          ],
+          "belowAndAtDatum": [
+            -2.869,
+            -0.382,
+            0.45,
+            0.464
+          ],
+          "open": 8,
+          "underCount": 17,
+          "modes": [
+            [
+              0.7,
+              126
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              -2.5,
+              5
+            ],
+            [
+              0.28,
+              4
+            ],
+            [
+              0.374,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:8b0afe5d7dac65b3ae3df76650f33adf087102762894eb8a19c16a08f416433c",
+          "deepest": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "deepestPointXZMax": [
+            -98.9,
+            29.4,
+            -1.663
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "open": 0,
+          "underCount": 5,
+          "modes": [
+            [
+              -2.5,
+              5
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:74e0907fc3577567b86c10199eab93bbbc89f0fc1a3375ab3ecdcdfdf18b0018",
+          "deepest": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "deepestPointXZMax": [
+            -98.9,
+            29.4,
+            -1.663
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "open": 0,
+          "underCount": 5,
+          "modes": [
+            [
+              0.7,
+              76
+            ],
+            [
+              -2.5,
+              5
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:af1c72ea5897160a3d365cfadd1b4c85e12b0b2954d071ed8304ee4386757770",
+          "deepest": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "deepestPointXZMax": [
+            -98.9,
+            29.4,
+            -1.663
+          ],
+          "datum": [
+            -0.49,
+            0.166,
+            0.45,
+            0.464
+          ],
+          "belowAndAtDatum": [
+            -2.869,
+            -0.382,
+            0.45,
+            0.464
+          ],
+          "open": 8,
+          "underCount": 17,
+          "modes": [
+            [
+              0.7,
+              72
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              -2.5,
+              5
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:92af9b7eb9224ee0bc9e11761abcd7bfda92df9846a70323e24d9f95a89564b2",
+          "deepest": [
+            -2.869,
+            -2.469,
+            -1.666,
+            -1.663
+          ],
+          "deepestPointXZMax": [
+            -98.9,
+            29.4,
+            -1.663
+          ],
+          "datum": [
+            -0.49,
+            0.166,
+            0.45,
+            0.464
+          ],
+          "belowAndAtDatum": [
+            -2.869,
+            -0.382,
+            0.45,
+            0.464
+          ],
+          "open": 8,
+          "underCount": 17,
+          "modes": [
+            [
+              0.7,
+              126
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              -2.5,
+              5
+            ],
+            [
+              0.28,
+              4
+            ],
+            [
+              0.374,
+              2
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "carew.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 11.20001,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/100146895",
+        "version": 11,
+        "name": "Carew Tower",
+        "classification": "office"
+      },
+      {
+        "id": "way/91327377",
+        "version": 12,
+        "name": "Hilton Cincinnati Netherland Plaza",
+        "classification": "yes"
+      },
+      {
+        "id": "way/91292276",
+        "version": 19,
+        "name": "Carew Tower"
+      },
+      {
+        "id": "way/270852302",
+        "version": 5
+      },
+      {
+        "id": "way/271093037",
+        "version": 4
+      },
+      {
+        "id": "way/270852301",
+        "version": 5
+      },
+      {
+        "id": "way/270851577",
+        "version": 7
+      },
+      {
+        "id": "way/272007531",
+        "version": 3
+      },
+      {
+        "id": "way/272007532",
+        "version": 5
+      },
+      {
+        "id": "way/272007533",
+        "version": 3
+      },
+      {
+        "id": "way/46127036",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/737159788",
+        "version": 2,
+        "name": "Herschede Building",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 321,
+    "graded": {
+      "supports": {},
+      "base": 166.96,
+      "baseR": 166.96,
+      "structure": 166.96,
+      "modelMin": 164.4600067138672,
+      "modelMax": 356.9599914550781,
+      "planetGaps": [
+        -2.7070760029073426,
+        -0.38012336308656813,
+        0.4638296225068643
+      ],
+      "regionalGaps": [
+        -2.868788722760428,
+        -0.4864479570403546,
+        0.2424168278430443
+      ],
+      "baseVertices": 69,
+      "footings": [
+        -2.7070760029073426,
+        -2.468743353419768,
+        -1.6632532281976182
+      ],
+      "highestPoint": [
+        24.635940551757812,
+        3.175323486328125
+      ],
+      "mappedParts": 12,
+      "nearby": 85
+    }
+  },
+  "fixtureHash": "sha256:de7adefd145d650e97182a75f23b042771371c3f019f1cc169b2476408748d26",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8691-12511",
+      "hash": "sha256:67715d2848ece7b1fb12990b624f114d630877680777fba5cdd9d0a28db72d7a"
+    },
+    {
+      "path": "world-13-2172-3127",
+      "hash": "sha256:c064e594ccc781c41d00f74dbac90aa1248a37ce73c75340d6b474cea5ba56d4"
+    },
+    {
+      "path": "terrarium-14-4345-6255",
+      "hash": "sha256:a29fe5f92e871976922395cbb29e787678221ba11f3271933e19d2d8fa41a3df"
+    },
+    {
+      "path": "carew_tower-bbox.json",
+      "hash": "sha256:e8a3dcca894d6c4b481f16a0d5bb3f647ee4eccd7e428638afec6c18ae8b41fc"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:272127ba8c145dd8b543dba40b336a9fc0c6e58280791a80acae250b20623321",
+      "camera": {
+        "eye": [
+          0,
+          844.7600000000001,
+          0
+        ],
+        "look": [
+          0,
+          166.96,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d88dc8b29b4262f6d4333560a705a6a22e788f711ea3050431e13485b80400ac",
+      "camera": {
+        "eye": [
+          118.00809880023164,
+          287.96000000000004,
+          -176.27844059202127
+        ],
+        "look": [
+          -14.714326969612644,
+          241.96,
+          2.913517089589482
+        ],
+        "view": "north-east"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:52579068f10151febfbd80bcca70736473c9691d057f46fbe4ef3d18895b47ac",
+      "camera": {
+        "eye": [
+          -74.34293322323663,
+          311.81,
+          257.19262800805643
+        ],
+        "look": [
+          -38.1760957163788,
+          213.16,
+          3.6088428025299364
+        ],
+        "view": "opposite"
+      }
+    },
+    {
+      "path": "west.png",
+      "hash": "sha256:2db99561dbec3328c19ebeece62e1fe5897970cfc0b76c9e990e5c9dab650726",
+      "camera": {
+        "eye": [
+          36.47000879479512,
+          169.96,
+          3.992299902007148
+        ],
+        "look": [
+          23.533140383269217,
+          170.66,
+          0.43738278583367585
+        ],
+        "view": "corner"
+      }
+    },
+    {
+      "path": "east.png",
+      "hash": "sha256:5a96faa2d32b88a10aec61a5973658b1728d878c25d18b8943bc9299a206d723",
+      "camera": {
+        "eye": [
+          -3.447306666952299,
+          169.96,
+          -43.15224300941941
+        ],
+        "look": [
+          -2.097448126588224,
+          170.96,
+          -31.186546961089995
+        ],
+        "view": "pavement"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:8b0afe5d7dac65b3ae3df76650f33adf087102762894eb8a19c16a08f416433c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:2ccc0eac8a8d201f4f8812dbdaee2e2a7fe4dd65fc5cac8a44b27fd5a6073df6",
+          "camera": {
+            "eye": [
+              118.00809880023164,
+              287.96000000000004,
+              -176.27844059202127
+            ],
+            "look": [
+              -14.714326969612644,
+              241.96,
+              2.913517089589482
+            ],
+            "view": "north-east"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:74e0907fc3577567b86c10199eab93bbbc89f0fc1a3375ab3ecdcdfdf18b0018",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:9ea3882c3fd90179b1a733e778653161d07729b1aa38e703d8b861fb9559a428",
+          "camera": {
+            "eye": [
+              118.00809880023164,
+              287.96000000000004,
+              -176.27844059202127
+            ],
+            "look": [
+              -14.714326969612644,
+              241.96,
+              2.913517089589482
+            ],
+            "view": "north-east"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:af1c72ea5897160a3d365cfadd1b4c85e12b0b2954d071ed8304ee4386757770",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:16d338262e751e160ebe86faefacdb1c57916097479001969d1f1f0d2d43d978",
+          "camera": {
+            "eye": [
+              118.00809880023164,
+              287.96000000000004,
+              -176.27844059202127
+            ],
+            "look": [
+              -14.714326969612644,
+              241.96,
+              2.913517089589482
+            ],
+            "view": "north-east"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:92af9b7eb9224ee0bc9e11761abcd7bfda92df9846a70323e24d9f95a89564b2",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:e537bbc3e6fb0af1c6d99895392e4fd2790206cdc63106164ea9ed57fde4ad91",
+          "camera": {
+            "eye": [
+              118.00809880023164,
+              287.96000000000004,
+              -176.27844059202127
+            ],
+            "look": [
+              -14.714326969612644,
+              241.96,
+              2.913517089589482
+            ],
+            "view": "north-east"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The tower and hotel occupy the two mapped masses on the same base. Both additional door views show continuous dark stone meeting the sloped pavement. One gold surround ends on an exposed plinth up to 0.46 m above the coarse surface. The wall itself continues below it."
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.forte_dos_reis_magos",
   "inputHash": "sha256:34134a35cf7145dfda898dac0b2eac6e46e54fac3611008d206c19d5e6adceee",
+  "sourceHash": "sha256:4a71f884a79fb566a37a14ff5e26cbdb121ec78112ec2f1d50609f2311cd3e22",
+  "runtimeHash": "sha256:e72b963ede85b28b99fa92b0354e33b65d06c55e9eef2c2ef0aa9c37e027e5ad",
   "placementHash": "sha256:8a22e33e6bc10fd8c5be628f818525ae207df201660dad9a43a243ffc9bd6236",
   "entry": {
     "id": "forte.dos.reis.magos",
@@ -81,5 +83,228 @@
     "source": "https://www.openstreetmap.org/relation/7479873",
     "note": "Y = 0 is the reef, graded level at 2.6 m, about a metre above the drawn water. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.445059,
+    "anchor": [
+      -35.1948803,
+      -5.7562978
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -2.59,
+          33.42,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.41,
+          33.38,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.41,
+          32.88,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2.59,
+          32.92,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2.58,
+          33.92,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.42,
+          33.88,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2.57,
+          34.42,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.43,
+          34.38,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2.57,
+          34.92,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.43,
+          34.88,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2.56,
+          35.42,
+          -2,
+          -2,
+          -2
+        ],
+        [
+          0.44,
+          35.38,
+          -2,
+          -2,
+          -2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.999969482421875,
+          "half": -1,
+          "probes": 14,
+          "below": 14,
+          "maxEmbed": 2.9999695122241974,
+          "minY": -0.4000000059604645
+        },
+        {
+          "maxGap": -1.999969482421875,
+          "half": 1,
+          "probes": 12,
+          "below": 12,
+          "maxEmbed": 2.9999695122241974,
+          "minY": -0.4000000059604645
+        }
+      ],
+      "base": 2.6,
+      "baseR": 2.6,
+      "structure": 2.6,
+      "modelMin": -0.4000000059604645,
+      "modelMax": 14.850000381469727,
+      "planetGaps": [
+        -2.9999695122241974,
+        -1.999969482421875,
+        -1.999969482421875
+      ],
+      "regionalGaps": [
+        -3.0453736276883774,
+        -1.999969482421875,
+        -1.999969482421875
+      ],
+      "baseVertices": 108,
+      "mappedParts": 3,
+      "nearby": 0
+    },
+    "siteGrades": [
+      "forte-dos-reis-magos-reef",
+      "forte-dos-reis-magos-beach",
+      "forte-dos-reis-magos-breakwater-void"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 13180,
+          "z": 16908
+        }
+      ],
+      "gridHash": "sha256:1948f6e4f01760e91a6f454c411e1b9738f17a3ba5fee0ace0c7917c74a47695",
+      "withinFiveCentimetresOrBelow": 12,
+      "count": 12,
+      "largestSignedDeltaMetres": -2.76
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-13180-16908",
+      "hash": "sha256:d9f55243618c0bfc72c31f50328878f3a3e0708ec58ec261f56e8ad9f3c0ba4c"
+    },
+    {
+      "path": "world-13-3295-4227",
+      "hash": "sha256:3c32b61b8baab95d2468399d7d4b0d4a05e524ff515531b33f8b7281ccd06648"
+    },
+    {
+      "path": "terrarium-14-6590-8454",
+      "hash": "sha256:f90a682f1b5ece747349479ba39554c5e2a1f2f887e08c3b4a5670b38e4270ca"
+    },
+    {
+      "path": "forte_dos_reis_magos-stage.json",
+      "hash": "sha256:ec69b3ed861f0cab03856a38dba6df13d90a9c8678be3a93a29e40c943ded90f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8fee28a8df3e11e64f5f5333873dbbcf39c40a1fcaf44d5c2c1f0fd36266b232",
+      "camera": {
+        "eye": [
+          0,
+          802.6,
+          0
+        ],
+        "look": [
+          0,
+          7.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:cfa56bdd365bb8d0ed63f19ea852a858d378ee6b8ce2ec316b76515a7ffc165f",
+      "camera": {
+        "eye": [
+          -6.556728493880828,
+          62.525,
+          138.13349272156094
+        ],
+        "look": [
+          0,
+          7.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:dca93cc2689fb3145774a2c9079e16ce1b61dae3e14940853c7f58c0d9c1a3c5",
+      "camera": {
+        "eye": [
+          6.556728493880828,
+          62.525,
+          -138.13349272156094
+        ],
+        "look": [
+          0,
+          7.6,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The points follow the mapped fort. The graded reef leaves the gate accessible. The apparent reef width varies with shoreline resolution. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The water edge is illustrative at the recorded level."
 }

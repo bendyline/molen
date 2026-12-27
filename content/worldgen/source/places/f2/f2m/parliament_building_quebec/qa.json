@@ -1,0 +1,187 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.parliament_building_quebec",
+  "imageryReview": {
+    "status": "passed",
+    "scope": "Open daylight references compared to the current portable, shared, street, block and skyline views. Light grey stone, dark slate-grey roofs and pale trim match the broad daylight values. The flag is a small blue accent.",
+    "references": [
+      {
+        "title": "Assemblée nationale du Québec, Canada.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_nationale_du_Qu%C3%A9bec,_Canada.jpg",
+        "credit": "Wilfredor",
+        "license": "CC0",
+        "readOn": "2026-12-26"
+      },
+      {
+        "title": "Hôtel du Parlement du Québec - Vue aérienne 11-2024 (4).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hôtel_du_Parlement_du_Québec_-_Vue_aérienne_11-2024_(4).jpg",
+        "credit": "Gabriel Picard",
+        "license": "CC BY-SA 4.0",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "Visible structure at the authored target scale.",
+    "notes": "The tall clock tower, lower corner pavilions and quadrangle match both the front and aerial views. The projecting rear connection remains visible behind the court. The sunken forecourt of the 2019 visitor entrance in front of the tower, its ramps, the Fontaine des Abénaquis and the monuments in the gardens are not modelled."
+  },
+  "limitations": [
+    "The sunken forecourt of the 2019 visitor entrance in front of the tower, its ramps, the Fontaine des Abénaquis and the monuments in the gardens are not modelled.",
+    "The back and the north-western side are drawn like the south-eastern one, whose photographs were the best; the walls round the court are plain rows of windows.",
+    "Bronze figures are simple standing figures in the right places; the reliefs, trophies and arms on the walls are left out.",
+    "The buildings in the courtyard are plain blocks at their surveyed heights.",
+    "A crane hides part of the tower in the elevation survey; its upper storeys were scaled from the photograph."
+  ],
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6ce2c43070188a650fbb62d273481937c78da3b01b2e466d458670470a76a6cf",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/south-corner.png",
+      "shots/from-above-the-west.png",
+      "shots/tower.png"
+    ],
+    "notes": "The tall clock tower, lower corner pavilions and quadrangle match both the front and aerial views. The projecting rear connection remains visible behind the court. Checked the turntable, preview and detail cameras against Assemblée nationale du Québec, Canada.jpg and Hôtel du Parlement du Québec - Vue aérienne 11-2024 (4).jpg."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5e148fa067693b8a29bc8960fcf50d5b5c8b88af0a5aed9f29e19882b394b441",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/south-corner.png",
+      "shots/shared/from-above-the-west.png",
+      "shots/shared/tower.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "Light grey stone, dark slate-grey roofs and pale trim match the broad daylight values. The flag is a small blue accent. Checked the reflected shared material views and plan. The flat material stage isolates the structure. See the graded placement views for support."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:152130399e96d7b0fbc59773a27c0d633394f122148cd8c724cd29babea128de",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/south-corner.png",
+      "medium-fi/from-above-the-west.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Checked the paired noon and late views in both quality modes, silhouette and all four transitions. The clock tower and corner roof caps give a consistent skyline. At distance the repeated windows merge into bands and the courtyard blocks remain plain. Light grey stone, dark slate-grey roofs and pale trim match the broad daylight values. The flag is a small blue accent."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e10a1becf8dc583c01365cc82c5db4d44092904cd261b6c1d9653c5e04ba86a5",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b4b03a33302f28dac6412055cf08971e57ce174e9112278855303a7791df79e0",
+        "bytes": 78612,
+        "gzipBytes": 14458,
+        "triangles": 945,
+        "cpuBytes": 73748,
+        "gpuBytes": 73748,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:47637848d7efc4f721ed9bf2fe6865bf26c8ffbecd7966ed750c17c28bedae7f",
+        "bytes": 282208,
+        "gzipBytes": 45418,
+        "triangles": 3624,
+        "cpuBytes": 277276,
+        "gpuBytes": 277276,
+        "errorMeters": 0.8,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:cb243ef049d2f34871d25d24d912835f5bbbaffd7b2614faa35ed8374764f29c",
+        "bytes": 1120476,
+        "gzipBytes": 214939,
+        "triangles": 15830,
+        "cpuBytes": 1115512,
+        "gpuBytes": 1115512,
+        "errorMeters": 0.25,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:f63a50c16e91d398b92d1876e0f8dc51ddac978574da79f7f92518da3fa83adf",
+        "bytes": 3607692,
+        "gzipBytes": 733276,
+        "triangles": 49784,
+        "cpuBytes": 3602716,
+        "gpuBytes": 3602716,
+        "errorMeters": 0.05,
+        "drawCalls": 4
+      }
+    ],
+    "notes": "The clock tower and corner roof caps give a consistent skyline. At distance the repeated windows merge into bands and the courtyard blocks remain plain."
+  },
+  "captureReportHash": "sha256:6ce2c43070188a650fbb62d273481937c78da3b01b2e466d458670470a76a6cf",
+  "inputHash": "sha256:a49f7e86b31918cc87f480f3dc2d8d3d0d4c6d66a6e7aa400b8711ddcedab316",
+  "sourceHash": "sha256:76a7ab080e7d133944d8ff28ddd6a3bb01e13c230de6edaddbbee73864f453f5",
+  "runtimeHash": "sha256:cf8a5e7cc7b2ee7933694cd47bd10f9051e7dbb231f1507a053a2bba8f7a7da8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "completed",
+  "validation": {
+    "completed": true,
+    "exactSourceRegeneration": true,
+    "assetInspectVerified": true,
+    "mediumFiAudit": "passed without findings",
+    "currentFramesInspected": 39,
+    "activePlacement": "parliament.building.quebec",
+    "sceneValidation": true,
+    "simulationTicks": 30,
+    "stateHash": "sha256:5e23ced1d02eee9d11e4a3f5f80be676159470813f49463119f9d7cbed171c05",
+    "sharedCaptureScope": "Target at its catalog transform, bounded flat stage, adaptive clipping and sky reflections. Nearby buildings and open terrain reviewed separately in placement report.",
+    "freshContextFrames": 21
+  },
+  "geographicReview": {
+    "inputHash": "sha256:a49f7e86b31918cc87f480f3dc2d8d3d0d4c6d66a6e7aa400b8711ddcedab316",
+    "sourceHash": "sha256:76a7ab080e7d133944d8ff28ddd6a3bb01e13c230de6edaddbbee73864f453f5",
+    "runtimeHash": "sha256:cf8a5e7cc7b2ee7933694cd47bd10f9051e7dbb231f1507a053a2bba8f7a7da8",
+    "placementHash": "sha256:d2b52d0129e57c4c7c03f80cc282fbb29db54330958961156a14b07f59f83214",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "status": "passed",
+    "placementId": "parliament.building.quebec",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ebe09878878457c62e9ad950feebc59697195a03ef64bb512b84919fb0db92f2",
+    "notes": "The tower opens toward the front square and the rear link points to the retained Pamphile-Le May building. The central court fits inside the mapped perimeter. The graded site holds the front and the deeper rear bases remain seated. The steep host terrain differs from the survey. The sunken visitor approach is outside the model."
+  }
+}

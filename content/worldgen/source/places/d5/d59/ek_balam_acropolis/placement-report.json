@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ek_balam_acropolis",
   "inputHash": "sha256:9bab491807011bf0603813a1009e18e778d3c58b18ff15f2a6626044fef218a9",
+  "sourceHash": "sha256:b2bcccda2a77479801bb9d5e8906fa7597123fbed2e576da328982c19413da8c",
+  "runtimeHash": "sha256:781f7a83cbb596071a6e8af531ae56580a4ccdf99b1b4cfe684448966938ddf5",
   "placementHash": "sha256:3973ccefc4edc90e365c46fd4806a22d0e566aa9872eac344d39ac36d093a0a1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ek.balam.acropolis",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "ek.balam.acropolis",
     "title": "Ekʼ Balam",
@@ -180,5 +188,553 @@
     "source": "https://www.openstreetmap.org/way/161295121",
     "note": "Y = 0 is the level of the plazas at 25 m, set by terrain/site-grades.json. The trees of the northern plaza stay between the outlines. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ek_Balam1.jpg",
+      "license": "CC BY 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The whole front, straight on: lower flights, narrow stair between cheek walls, doorways and small windows of the second level, thatch over the stucco facade in two heights, rooms on the right."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ek-Balam_pano1.jpg",
+      "license": "CC BY 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The front with the present thatch roofs beside the stair, over the facade and at both sides; people for scale; doors of the right-hand range."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Acropolis_-_Ek_Balam_Archaeological_Site_-_Near_Valladolid_-_Yucatan_-_Mexico_-_01.jpg",
+      "author": "Adam Jones, Ph.D.",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The left-hand range, plinth, doors, cornice and rubble upper zone; levels above."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "ek_balam_acropolis",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:781f7a83cbb596071a6e8af531ae56580a4ccdf99b1b4cfe684448966938ddf5",
+          "deepest": [
+            -3.102,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            77,
+            -4.6,
+            -3
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.102,
+            -3,
+            -1,
+            0
+          ],
+          "open": 0,
+          "underCount": 312,
+          "modes": [
+            [
+              1.2,
+              182
+            ],
+            [
+              -3,
+              156
+            ],
+            [
+              -1.2,
+              127
+            ],
+            [
+              1.3,
+              50
+            ],
+            [
+              1.1,
+              44
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:4339be3d97dc3a00598a9217b051efd5aec9bdd9b55b49b1cea9b75153f6967c",
+          "deepest": [
+            -3.102,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            77,
+            -4.6,
+            -3
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.102,
+            -3,
+            0,
+            0
+          ],
+          "open": 0,
+          "underCount": 57,
+          "modes": [
+            [
+              -3,
+              36
+            ],
+            [
+              1.2,
+              28
+            ],
+            [
+              -0.5,
+              8
+            ],
+            [
+              -2,
+              5
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:2e7fca820e5f34c89e49306c5f6914dd1f9caeec6c13aa635b8bd965ca2a6285",
+          "deepest": [
+            -3.102,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            77,
+            -4.6,
+            -3
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.102,
+            -1.2,
+            -1,
+            0
+          ],
+          "open": 0,
+          "underCount": 125,
+          "modes": [
+            [
+              -1.2,
+              50
+            ],
+            [
+              -3,
+              40
+            ],
+            [
+              1.2,
+              32
+            ],
+            [
+              -1,
+              26
+            ],
+            [
+              0.1,
+              20
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:045cf8b79df9fc2cf6e13d4937869a2725f3c780c28d850b9a02543e0a52880f",
+          "deepest": [
+            -3.102,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            77,
+            -4.6,
+            -3
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.102,
+            -1.2,
+            -1,
+            0
+          ],
+          "open": 0,
+          "underCount": 167,
+          "modes": [
+            [
+              -3,
+              70
+            ],
+            [
+              1.2,
+              70
+            ],
+            [
+              -1.2,
+              66
+            ],
+            [
+              1.3,
+              53
+            ],
+            [
+              0.1,
+              40
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:978171b6164dc9a571f6eff9433570413793cd49abf3821a0599c2c629bf9bee",
+          "deepest": [
+            -3.102,
+            -3,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            77,
+            -4.6,
+            -3
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.102,
+            -3,
+            -1,
+            0
+          ],
+          "open": 0,
+          "underCount": 312,
+          "modes": [
+            [
+              1.2,
+              182
+            ],
+            [
+              -3,
+              156
+            ],
+            [
+              -1.2,
+              127
+            ],
+            [
+              1.3,
+              50
+            ],
+            [
+              1.1,
+              44
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "ek.balam.acropolis",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "ek-balam-acropolis-plaza",
+        "elevation": 25,
+        "gradeHash": "sha256:8f96a358a5f9e3c1b9bbd9bcbc99acac06978ad2c2a2cb245c62561e82c68d94",
+        "basis": "The plazas of Ek Balam level at 25 m; the two uncleared pyramids beside the northern plaza stay as wooded mounds 12 m high. The surface model carries the trees and smears the Acropolis into a dome 6 m high."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/161295121",
+        "version": 1,
+        "name": "Acrópolis",
+        "classification": "yes"
+      },
+      {
+        "id": "way/161295127",
+        "version": 2,
+        "name": "Estructura 10",
+        "classification": "yes"
+      },
+      {
+        "id": "way/322447388",
+        "version": 1,
+        "name": "Arco",
+        "classification": "yes"
+      },
+      {
+        "id": "way/322447389",
+        "version": 3,
+        "name": "Juego de Pelota",
+        "classification": "yes"
+      },
+      {
+        "id": "way/322447390",
+        "version": 3,
+        "name": "Juego de Pelota",
+        "classification": "yes"
+      },
+      {
+        "id": "way/322456304",
+        "version": 3,
+        "name": "Las Pirámides Gemelas",
+        "classification": "yes"
+      },
+      {
+        "id": "way/322456305",
+        "version": 2,
+        "name": "Palacio ovale",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 581,
+    "graded": {
+      "supports": {},
+      "base": 25,
+      "baseR": 25,
+      "structure": 25,
+      "modelMin": 22,
+      "modelMax": 56.05999755859375,
+      "planetGaps": [
+        -3.1015851580066283,
+        -1.1999918222427368,
+        0.000008940696716308594
+      ],
+      "regionalGaps": [
+        -3.1015851580066283,
+        -1.1999918222427368,
+        0.000008940696716308594
+      ],
+      "baseVertices": 1053,
+      "footings": [
+        -3.1015851580066283,
+        -2.9999910593032837,
+        -2.9999910593032837
+      ],
+      "highestPoint": [
+        -12,
+        -7.899993896484375
+      ],
+      "mappedParts": 7,
+      "nearby": 3
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8361-14438",
+      "hash": "sha256:9ac5d17998849a0b855038e7244ec9cb298e3daabac0ba16d1f2061715ccb01e"
+    },
+    {
+      "path": "hd-15-8361-14439",
+      "hash": "sha256:38bc779662b2e9d29e69c767cf85a997b98a9648f910d4422c70c529762a27d0"
+    },
+    {
+      "path": "world-13-2090-3609",
+      "hash": "sha256:87009466676687c7d3838a36b95003e86ab0f3a9ec381d42c21c05eecc6fca6f"
+    },
+    {
+      "path": "terrarium-14-4180-7219",
+      "hash": "sha256:39d7c9a84a311b882548d2822a1e083abe2bb43295cc8a410ba3d7af8b23ff39"
+    },
+    {
+      "path": "ek_balam_acropolis-bbox.json",
+      "hash": "sha256:b2b0b9d0c8444194f315ffed1cc529406b5362343256c0fd7c78980b4b4f8411"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:df6fd7f550b8991e11ad64054ee694cd6e5808d7ac4cd673af17c88ed09953c7",
+      "camera": {
+        "eye": [
+          0,
+          1170.8,
+          0
+        ],
+        "look": [
+          0,
+          25,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:a1a097df01c96f4a4308384b491102e8d84402e8dfa59ac78c2b8abb29277068",
+      "camera": {
+        "eye": [
+          -26,
+          32,
+          62
+        ],
+        "look": [
+          0,
+          38,
+          -22
+        ],
+        "view": "front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:6e1c76f5fd547a5b90c5748b85d3d7d150297b981d48e5b97fb0cb732cd4ddeb",
+      "camera": {
+        "eye": [
+          -67.07911154889733,
+          98.57016742706298,
+          -276.3473077440545
+        ],
+        "look": [
+          -1.75,
+          33.17439987182617,
+          53.26219940185547
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:4339be3d97dc3a00598a9217b051efd5aec9bdd9b55b49b1cea9b75153f6967c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:b353aa89c176ad65d099d7227949e50d138a3f342745d42ddaaddac501a2c91f",
+          "camera": {
+            "eye": [
+              -26,
+              32,
+              62
+            ],
+            "look": [
+              0,
+              38,
+              -22
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:2e7fca820e5f34c89e49306c5f6914dd1f9caeec6c13aa635b8bd965ca2a6285",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:798fef9948cfab02da4d168f45fe893dd15c712b8b852c149723e946d7f115cd",
+          "camera": {
+            "eye": [
+              -26,
+              32,
+              62
+            ],
+            "look": [
+              0,
+              38,
+              -22
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:045cf8b79df9fc2cf6e13d4937869a2725f3c780c28d850b9a02543e0a52880f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:e28e2d64e37810005c61b4c4053a319064694c3050eafcededbb9cfc17bc9f1c",
+          "camera": {
+            "eye": [
+              -26,
+              32,
+              62
+            ],
+            "look": [
+              0,
+              38,
+              -22
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:978171b6164dc9a571f6eff9433570413793cd49abf3821a0599c2c629bf9bee",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:a1a097df01c96f4a4308384b491102e8d84402e8dfa59ac78c2b8abb29277068",
+          "camera": {
+            "eye": [
+              -26,
+              32,
+              62
+            ],
+            "look": [
+              0,
+              38,
+              -22
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The front stair faces south from the mapped Acropolis into the open northern plaza. The lawn meets its foot, with the ball court and smaller stepped groups visible farther south. The surrounding outlines remain separated on the 25 m surface."
 }

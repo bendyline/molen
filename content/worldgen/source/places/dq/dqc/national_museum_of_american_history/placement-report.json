@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_american_history",
   "inputHash": "sha256:8a71665e0a54a46068306f913d91c2856d569b804e4649e37fa6afbcd1544008",
+  "sourceHash": "sha256:56035dde2c8e9af21b2f1e6e6eea6d4f2adaa3308835c015107f7577c2e90362",
+  "runtimeHash": "sha256:106fd97638e1dc35f825983575b365568283878dfb0649dac076d3ae0d3c74fa",
   "placementHash": "sha256:1adee867be09044dfc1d09e7d4e8d18759afdf5ec88d00651927465bf20797b7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.museum.of.american.history",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.museum.of.american.history",
     "title": "National Museum of American History",
@@ -53,5 +61,228 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+X runs along the building, 0.9 degrees north of east; +Z toward the Mall. Y = 0 is the terrace and Mall side at 9.2 m; Constitution Avenue lies about 6 m lower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e40fedc19430bd6b36e12b89a36f0c7231ce6c4c61e9b52a9b04ac1107bcf088",
+      "camera": {
+        "eye": [
+          0,
+          809.2,
+          0
+        ],
+        "look": [
+          0,
+          18.30800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:52c58b81652dada6adf94fc7c687b8f2d4647481b767efa7e87aab364d802a30",
+      "camera": {
+        "eye": [
+          160.36697682782037,
+          215.3387929077149,
+          365.6311536729636
+        ],
+        "look": [
+          0,
+          18.30800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7cd013cb216d6ff3c2fa3dc97fc79de026a1d54c8fef3bca65c111302fdf42ee",
+      "camera": {
+        "eye": [
+          -160.36697682782037,
+          215.3387929077149,
+          -365.6311536729636
+        ],
+        "look": [
+          0,
+          18.30800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:2f3c29e6068cae12ce9978b529af4cb2827e91aeb52db5563c4a9a5ab66a1c6c",
+      "camera": {
+        "eye": [
+          117.47364085700573,
+          68.52255795898436,
+          267.8358330520022
+        ],
+        "look": [
+          0,
+          18.30800012588501,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:98607eb7541516b03cd2e245d8ac55e9a3d85363d9719905ff0dbdee7ad1b282",
+      "camera": {
+        "eye": [
+          -113.22294990494305,
+          201.51933338317872,
+          -258.14440488235743
+        ],
+        "look": [
+          0,
+          18.30800012588501,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9372-12535",
+      "hash": "sha256:2aa7755959bf6c42018b93632d02dc57c0035a5bbe7df43010dfc019b265b797"
+    },
+    {
+      "path": "hd-15-9372-12536",
+      "hash": "sha256:aa8579befa6a604101eeeee0703cb0c2f92db65febbbb850530f7860c1201ffe"
+    },
+    {
+      "path": "world-13-2343-3133",
+      "hash": "sha256:42976f79fd9735ebc8267218ffcef68db6bc8950ee6b2be12d4d164d0cae62b7"
+    },
+    {
+      "path": "world-13-2343-3134",
+      "hash": "sha256:37d3aa90ca260ee86ee65a7b356af4e5c3aaa85f828ca9f6fe0a5dff8e78682f"
+    },
+    {
+      "path": "terrarium-14-4686-6267",
+      "hash": "sha256:ceae179fa848622953ac6fe1b21b7afb894f6de5e54e499dbc44f35d6079b70d"
+    },
+    {
+      "path": "terrarium-14-4686-6268",
+      "hash": "sha256:9195dfa19e277708f53fca1c690ce485a6fd5f573b75dadb230e868fa92fcedf"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "nmaahc-museum-plot",
+      "hash": "sha256:529d5f8b93f0e503f5cb716b45fda1f26aa71fb11765fcf1a1d582959608a23c"
+    },
+    {
+      "name": "old-post-office-washington-d-c-floor",
+      "hash": "sha256:0c370891f6da0f022830951fdddd57eb0c64db36cce82c0dfbd915edd92e525e"
+    },
+    {
+      "name": "national-museum-of-american-history-west-verge",
+      "hash": "sha256:b180dc3fcb9c195223b83a083cf3275bc18a3b8c4c3af0180ee7e8d77a1f9b20"
+    },
+    {
+      "name": "national-museum-of-american-history-floor-north",
+      "hash": "sha256:eea1eab09abf0662f60dd16015ad5817bd7aaa034e1e322425b7ebf4dfd73a9b"
+    },
+    {
+      "name": "national-museum-of-american-history-floor",
+      "hash": "sha256:cff711414dee3f43c6e8f7944a70d324e2bb5fb2a57f40acb37e53b1a657c4b6"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 280,
+    "resolution": 257,
+    "planetBase": 9.2,
+    "regionalBase": 9.2,
+    "deepestCourse": {
+      "samples": 34,
+      "planetMaxGap": -2.912,
+      "regionalMaxGap": -3.043
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 15,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqc.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqc.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long axis aligns nearly east to west, with the terrace on the south and the lower entrance on Constitution Avenue to the north. The north and west low views show the granite terrace enclosing the change in level. The 9 m retaining faces extend below grade on both fields. Higher vertices above the lower apron are supported by the terrace.",
+  "edgeViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:593fa70852d7b73fff71bb5d69217026818d015b4e2f9d0d63ed8773162d0640",
+        "camera": {
+          "eye": [
+            -105.36402284693744,
+            6.199999999999999,
+            -22.347766991582034
+          ],
+          "look": [
+            -72.27384986984637,
+            8.2,
+            -16.86684988345207
+          ]
+        }
+      },
+      {
+        "path": "1.png",
+        "hash": "sha256:57c3b17cddfcc6bbdde120e79b37b9eb263d825e3ad4c307ad7ec21142bd8b5f",
+        "camera": {
+          "eye": [
+            -34.048321573490824,
+            6.199999999999999,
+            -66.47339165431653
+          ],
+          "look": [
+            -20.610119445628225,
+            4.199999999999999,
+            -38.681041563496414
+          ]
+        }
+      },
+      {
+        "path": "2.png",
+        "hash": "sha256:702d818a7e151b42f003bc1b4081d5c18d1b9eb9780d580cb3c74ee607ad13b6",
+        "camera": {
+          "eye": [
+            98.13958944044072,
+            6.199999999999999,
+            -55.54836617274836
+          ],
+          "look": [
+            69.4258994879126,
+            7.199999999999999,
+            -37.09507353132293
+          ]
+        }
+      }
+    ]
+  }
 }

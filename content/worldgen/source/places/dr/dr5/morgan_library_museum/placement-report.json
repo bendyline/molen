@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.morgan_library_museum",
   "inputHash": "sha256:2bd40090793c44827f91c0603eab04c6a0fddc1518141e51de91026bf9b1408f",
+  "sourceHash": "sha256:2cdd1530b93f34be59f0414317307e20ebbe8ddb2efac93c1b62c31f9e80bfd1",
+  "runtimeHash": "sha256:4b382a5983d30bf185c318ee69e80780c312fa10ed0f28f730659ffcf862ed6c",
   "placementHash": "sha256:6ab8fa99be79cd195f0e7a524a7259132768a0e760052c0b64c49dd462f63e4d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "morgan.library.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "morgan.library.museum",
     "title": "Morgan Library & Museum",
@@ -69,5 +77,187 @@
     "source": "https://www.openstreetmap.org/#map=19/40.74905/-73.98155",
     "note": "+X runs along 36th Street towards Park Avenue. The ground rises from 21.4 m at 36th Street to 23 m at 37th Street: no grade, walls go 1.6 m below the origin and the lawn and terrace stand on their own kerb. The outline takes in the library, annex, house and pavilions; the apartment houses to the east stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1fc11232a1a4f0ca197db652bf96e71e1dcdc37aab36bef263519d9e1389ebb9",
+      "camera": {
+        "eye": [
+          0,
+          822.15,
+          0
+        ],
+        "look": [
+          0,
+          28.651000251770018,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0b62db5b86da8604ed3380b81ecee927ee75c834411140462ebc7c7b257789e4",
+      "camera": {
+        "eye": [
+          -24.52022682301594,
+          149.22632070922853,
+          244.8996186872113
+        ],
+        "look": [
+          0,
+          28.651000251770018,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a9e0efde73ad01f34c37290fd18c5bdfed4d295088b7aabad6263d9a9622e514",
+      "camera": {
+        "eye": [
+          24.52022682301594,
+          149.22632070922853,
+          -244.8996186872113
+        ],
+        "look": [
+          0,
+          28.651000251770018,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:a9fdd5c7c7110e6973125062292662359daf2c6b72a4baebb5c3e31d2a76f315",
+      "camera": {
+        "eye": [
+          -17.961804708908062,
+          58.719984204101564,
+          179.39634718292103
+        ],
+        "look": [
+          0,
+          28.651000251770018,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:77c30870d8286d454d8ef888d77c3f07f9293f7b4f4e6033f08cd194098dc92e",
+      "camera": {
+        "eye": [
+          17.311870985888365,
+          140.70717666168213,
+          -172.9050319888022
+        ],
+        "look": [
+          0,
+          28.651000251770018,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9649-12315",
+      "hash": "sha256:922242376c9f94c8fd5d0c066e5f2d645e3f7402ad6b27346f0bf714fee10ca7"
+    },
+    {
+      "path": "hd-15-9650-12315",
+      "hash": "sha256:42649c9849aadd7176eeedce781735fb18de9667a6be151535d2ece62a4eab09"
+    },
+    {
+      "path": "world-13-2412-3078",
+      "hash": "sha256:f17c861540896ec41638d68dda95bfd27b02135b8035d2773042793c02b7fe6a"
+    },
+    {
+      "path": "terrarium-14-4824-6157",
+      "hash": "sha256:53ea69d686c9c031a9b9d220d14de99b6eca21b1e997c5560721dc894d1802c5"
+    },
+    {
+      "path": "terrarium-14-4825-6157",
+      "hash": "sha256:37015b996ba64bdda126b33b5d54fcca8a419e47301b8ba634eed733c7f26f36"
+    }
+  ],
+  "gradedSettings": [],
+  "checks": {
+    "siteWidthMetres": 173,
+    "resolution": 257,
+    "planetBase": 22.15,
+    "regionalBase": 22.15,
+    "deepestCourse": {
+      "samples": 274,
+      "planetMaxGap": -1.118,
+      "regionalMaxGap": -1.242
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 57,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dr5.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr5.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The original library lies along 36th Street, with its long axis toward Park Avenue. The stepped footprint follows the block between taller neighbours. Both fields support the lower wall course on the gentle cross slope. Nearby towers obscure the more distant ground views.",
+  "detailViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:cd7253fad4fead215dd2f4c1ba1491c2d577e3e096c63e90df7a48851487d61c",
+        "camera": {
+          "eye": [
+            -11.928972591659969,
+            28.15,
+            21.9704258699604
+          ],
+          "look": [
+            0.8033162622640345,
+            28.15,
+            2.7119518769296294
+          ]
+        }
+      },
+      {
+        "path": "1.png",
+        "hash": "sha256:ec24c0a0d9204f1386fe90117938dac8ba458cbc0b9048ae28ba99e8e7eda6d4",
+        "camera": {
+          "eye": [
+            2.382756551177941,
+            81.15,
+            35.430530213614055
+          ],
+          "look": [
+            20.81679798063862,
+            32.15,
+            -6.903689001778675
+          ]
+        }
+      }
+    ]
+  }
 }

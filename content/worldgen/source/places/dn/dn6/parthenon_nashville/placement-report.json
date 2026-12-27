@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.parthenon_nashville",
   "inputHash": "sha256:6bb274ea4ca55f52258b4c28d6afb7fb05da80616740cedeecce7ed66e75d49b",
+  "sourceHash": "sha256:ca2917a21371c4e8eddf410f33f4a1efa2820a53c536d0300cff85b0559ecb25",
+  "runtimeHash": "sha256:9bb20d80858b5a8a1f3120cb1c17c0f4490fdf0ab75f052126edd6ca597e6ad3",
   "placementHash": "sha256:8e0eb814a76328d0497392a431f6fb9f94df13708f9917c86ce95f1e45f01ecc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "parthenon.nashville",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "parthenon.nashville",
     "title": "Parthenon (Nashville)",
@@ -53,5 +61,516 @@
     "source": "https://www.openstreetmap.org/ (building 35184503002187 in the zoom-15 tiles)",
     "note": "The temple's middle stands at the anchor, measured from the mapped west steps; +Z is the east front. The site is graded level at the lowest step. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nashville_Parthenon_004.JPG",
+      "license": "Public domain",
+      "accessed": "2026-12-26",
+      "observation": "East front square on: entrance block, two flights each side, pediment, metopes, railings."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_Nashville_-_Tennessee.jpg",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "West front and corner: steps, capitals, painted frieze, griffins, inner porch."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Centennial_Park,_Parthenon_back.JPG",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "West pediment with two chariots, the glazed west door, the path to the steps."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "parthenon_nashville",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:9bb20d80858b5a8a1f3120cb1c17c0f4490fdf0ab75f052126edd6ca597e6ad3",
+          "deepest": [
+            -3.201,
+            -3.024,
+            -1.828,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            -14.1,
+            47.25,
+            -0.977
+          ],
+          "datum": [
+            -0.03,
+            -0.03,
+            -0.029,
+            -0.027
+          ],
+          "belowAndAtDatum": [
+            -3.201,
+            -2.835,
+            -0.03,
+            0.182
+          ],
+          "open": 2,
+          "underCount": 98,
+          "modes": [
+            [
+              1.58,
+              710
+            ],
+            [
+              -3.2,
+              80
+            ],
+            [
+              -0.03,
+              8
+            ],
+            [
+              -0.4,
+              8
+            ],
+            [
+              1.18,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:3d7591ae0038d17cb77fae39abd6edcb68d2afadf8844e18c21e0838cec5589f",
+          "deepest": [
+            -3.2,
+            -3.2,
+            -1.776,
+            -1.495
+          ],
+          "deepestPointXZMax": [
+            -13.4,
+            44.15,
+            -1.495
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.2,
+            -3.2,
+            0,
+            0
+          ],
+          "open": 0,
+          "underCount": 20,
+          "modes": [
+            [
+              1.58,
+              230
+            ],
+            [
+              -3.2,
+              16
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1.55,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:18396d31f66cfbac584511f5052737ae39cf4f4b7a9cec0624b4b5f24e37ade5",
+          "deepest": [
+            -3.2,
+            -3.045,
+            -1.551,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            -14.1,
+            47.25,
+            -0.977
+          ],
+          "datum": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "belowAndAtDatum": [
+            -3.2,
+            -2.966,
+            0,
+            0.182
+          ],
+          "open": 2,
+          "underCount": 50,
+          "modes": [
+            [
+              1.58,
+              276
+            ],
+            [
+              -3.2,
+              44
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1.55,
+              4
+            ],
+            [
+              -1.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:b0d292953ddd1d84c8ea8c9862ab178c37eb0592b1e394b04eb093a8a684ec9b",
+          "deepest": [
+            -3.201,
+            -3.024,
+            -1.828,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            -14.1,
+            47.25,
+            -0.977
+          ],
+          "datum": [
+            -0.03,
+            -0.03,
+            -0.029,
+            -0.027
+          ],
+          "belowAndAtDatum": [
+            -3.201,
+            -2.828,
+            -0.03,
+            0.182
+          ],
+          "open": 2,
+          "underCount": 82,
+          "modes": [
+            [
+              1.58,
+              522
+            ],
+            [
+              -3.2,
+              64
+            ],
+            [
+              -0.03,
+              8
+            ],
+            [
+              -0.4,
+              8
+            ],
+            [
+              0.5,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:257c47a026e70320547568c6d13ab24882a5bc3c29b32b06a92b9575b3449b28",
+          "deepest": [
+            -3.201,
+            -3.024,
+            -1.828,
+            -0.977
+          ],
+          "deepestPointXZMax": [
+            -14.1,
+            47.25,
+            -0.977
+          ],
+          "datum": [
+            -0.03,
+            -0.03,
+            -0.029,
+            -0.027
+          ],
+          "belowAndAtDatum": [
+            -3.201,
+            -2.835,
+            -0.03,
+            0.182
+          ],
+          "open": 2,
+          "underCount": 98,
+          "modes": [
+            [
+              1.58,
+              710
+            ],
+            [
+              -3.2,
+              80
+            ],
+            [
+              -0.03,
+              8
+            ],
+            [
+              -0.4,
+              8
+            ],
+            [
+              1.18,
+              6
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "parthenon.nashville",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 123.69001,
+    "siteGrades": [
+      {
+        "name": "parthenon-nashville-site",
+        "elevation": 164.2,
+        "gradeHash": "sha256:acb333219f37303d490c73acfafc255fd2ed7f6c94f063fa453da92f22d1f36a",
+        "basis": "The lawn meets the lowest step of the temple at one level all round; the elevation data tilts 2 m across it. The ground falls again to the entrance court on the east."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/130913355",
+        "version": 8,
+        "name": "Parthenon",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 148,
+    "graded": {
+      "supports": {},
+      "base": 164.2,
+      "baseR": 164.2,
+      "structure": 164.2,
+      "modelMin": 161,
+      "modelMax": 186.02999877929688,
+      "planetGaps": [
+        -3.200007915496826,
+        -1.8292541929315576,
+        0.823142886234109
+      ],
+      "regionalGaps": [
+        -3.2006376683668805,
+        -2.465185797396316,
+        0.28616006202332755
+      ],
+      "baseVertices": 705,
+      "footings": [
+        -3.200007915496826,
+        -2.850396925982068,
+        -0.9768601655237035
+      ],
+      "highestPoint": [
+        47.13566589355469,
+        -14.477630615234375
+      ],
+      "mappedParts": 2,
+      "nearby": 0
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8481-12850",
+      "hash": "sha256:d981c3f7c1d050f2bbda9cfe40c4f0e10121e2a83b3aa646c6c8878e07815e7a"
+    },
+    {
+      "path": "hd-15-8482-12850",
+      "hash": "sha256:0a77b47c44baed7c646d0492813b7cf85ac59c9ebbdda163511336a71a9ecb85"
+    },
+    {
+      "path": "world-13-2120-3212",
+      "hash": "sha256:79a8f448bd921d2634e9d78fe59617659b943ebcaa9b83a39f27bab37336f5e0"
+    },
+    {
+      "path": "terrarium-14-4240-6425",
+      "hash": "sha256:d57d9897c237fa226005392e308b41dbda45709780d84d77acd496f2bf9118b4"
+    },
+    {
+      "path": "terrarium-14-4241-6425",
+      "hash": "sha256:e1dd25e091aa2200fb9c460c8ba685dc3338dfeafa2aaa9eda7507b5b299200e"
+    },
+    {
+      "path": "parthenon_nashville-bbox.json",
+      "hash": "sha256:87ef1a891645687578362ffc827d1cfb0bf3d066c2ee85256b6a09485e4743bd"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d91d286c1dea8f8275aa16dbaaee9ff8926a192446d58dc3ec216fdd526ca106",
+      "camera": {
+        "eye": [
+          0,
+          530.6,
+          0
+        ],
+        "look": [
+          0,
+          164.2,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:2681e8c40979d512b4986648f104064673f4982a1458859fb7542240a3c6358f",
+      "camera": {
+        "eye": [
+          61.57176667829361,
+          168.2,
+          -48.25885978878669
+        ],
+        "look": [
+          16.64101620797262,
+          173.2,
+          -11.09398844266536
+        ],
+        "view": "east-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:4d30f25095c2fb03969340d1c5bb89300b393bdce11b57e6125f72113f8fd674",
+      "camera": {
+        "eye": [
+          -37.28292045939254,
+          195.2908000564575,
+          100.37980973677843
+        ],
+        "look": [
+          4.463952407347339,
+          170.20719999313354,
+          -2.9759622727843604
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:3d7591ae0038d17cb77fae39abd6edcb68d2afadf8844e18c21e0838cec5589f",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:a9253e3033378354c020f5a0b73dffddd9710a5b7b121f753bd50be1e2caab8d",
+          "camera": {
+            "eye": [
+              61.57176667829361,
+              168.2,
+              -48.25885978878669
+            ],
+            "look": [
+              16.64101620797262,
+              173.2,
+              -11.09398844266536
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:18396d31f66cfbac584511f5052737ae39cf4f4b7a9cec0624b4b5f24e37ade5",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:e7aec3dd4dd123be4813204b15422646546c2374f56830a3a9aab7d090acdbe0",
+          "camera": {
+            "eye": [
+              61.57176667829361,
+              168.2,
+              -48.25885978878669
+            ],
+            "look": [
+              16.64101620797262,
+              173.2,
+              -11.09398844266536
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:b0d292953ddd1d84c8ea8c9862ab178c37eb0592b1e394b04eb093a8a684ec9b",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:66b7bfb2c43fe7bf66cb74bbd11ebfe4f53b46c0fef319ba92d3308c4faa7d88",
+          "camera": {
+            "eye": [
+              61.57176667829361,
+              168.2,
+              -48.25885978878669
+            ],
+            "look": [
+              16.64101620797262,
+              173.2,
+              -11.09398844266536
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:257c47a026e70320547568c6d13ab24882a5bc3c29b32b06a92b9575b3449b28",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:2681e8c40979d512b4986648f104064673f4982a1458859fb7542240a3c6358f",
+          "camera": {
+            "eye": [
+              61.57176667829361,
+              168.2,
+              -48.25885978878669
+            ],
+            "look": [
+              16.64101620797262,
+              173.2,
+              -11.09398844266536
+            ],
+            "view": "east-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The long sides line up with the diagonal mapped rectangle. The terrace and east stair reach the edge of the source outline. The bottom step remains at lawn height and the column bases stay exposed along both sides."
 }

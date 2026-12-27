@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eads_bridge",
   "inputHash": "sha256:bc6342df655c2511d1d2bdc5c2978bce6349555796412f6ff2242aa7523590a8",
+  "sourceHash": "sha256:47f9c57459fe942c69d0bbdfafebc9ec0515b9e3b3ce1f321518e991ec73b926",
+  "runtimeHash": "sha256:5032b1154c4c85c8820aaf8091918d6bd115a4e7dab1280b7a5e50896e12c3b8",
   "placementHash": "sha256:3f58589c1fee3fc453f181404264bd9dd4b30ba27996713bfc6f9f5f0e6df7ea",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "eads.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "eads.bridge",
     "title": "Eads Bridge",
@@ -706,5 +714,217 @@
     "source": "https://www.openstreetmap.org/way/575157629",
     "note": "Origin over the middle of the centre span, +X to Illinois, +Z downstream. replaceRoads takes the road off from the ramp at Third Street to both carriageways in Illinois, 11 m short of the end of the mapped bridge, and MetroLink's lower deck with it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/575157629",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:e5fb0c53b1995019c40fd9cc2b2056d73a7422ccf460d0bd253947ff0eecdd24",
+  "fixtureHash": "sha256:62bf17a1048863b92812fdc9007f593cb9cbeea35dc1c8527f2920f5f256f4ab",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1c84710d9d4112140653fad5b440729aa5012ec317c718854b5643f49a4ceaaa",
+      "camera": {
+        "eye": [
+          0,
+          1167.15,
+          0
+        ],
+        "look": [
+          0,
+          117.15,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0a45e3bad924c990447fecd4dcb0fcb0cc65fe5271150a33ccfe50b9916d08fa",
+      "camera": {
+        "eye": [
+          756.1702781572046,
+          362.8144284439087,
+          1285.4934801394752
+        ],
+        "look": [
+          16.49165265526689,
+          134.95002407073974,
+          4.9038653866835595
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:543101c6958c7cc03601d4f3a0db9fc556b5df75aa71d5ba7d957509255c4786",
+      "camera": {
+        "eye": [
+          -664.7052121249867,
+          299.9681718444824,
+          -1438.1719187364033
+        ],
+        "look": [
+          16.49165265526689,
+          129.56862144470216,
+          4.9038653866835595
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:fc2abde4a0729b166ae6418fa549e1d3e48c44dc984dd1ad29ad05511cc58c63",
+      "camera": {
+        "eye": [
+          -317.39284950843614,
+          131.15,
+          108.45173618211572
+        ],
+        "look": [
+          -118.91798963183807,
+          137.15,
+          -16.07830034307275
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:01f80322346a602d41f7bc7c7605c1cf3cda7705a46fcc844baf5fdcda013728",
+      "camera": {
+        "eye": [
+          -269.0166192296389,
+          127.15,
+          34.26453820286338
+        ],
+        "look": [
+          -259.63761069617976,
+          135.15,
+          -35.1042890823755
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 1861,
+    "resolution": 225,
+    "buildingPieces": 298,
+    "removedBuildingIds": [
+      35185636947507,
+      35185636972531,
+      35185636972539
+    ],
+    "identifiedFeatures": [
+      5677394699117890,
+      35185636947507
+    ],
+    "bottomRanges": [
+      [
+        -11.105731984890781,
+        -10.056097902737292,
+        -6.352656006813049
+      ],
+      [
+        -11.987109331812462,
+        -10.12871492748468,
+        -6.400786757469177
+      ]
+    ],
+    "baseVertices": 180,
+    "modelMin": 110.1500015258789,
+    "modelMax": 158.54541015625,
+    "grades": [
+      {
+        "name": "basilica-saint-louis-king-of-france-expressway-cut",
+        "hash": "sha256:f34a7e500fd2247a994cf9d35d0d8da747179a2dde6c3dbb1c798587d98b21bf"
+      },
+      {
+        "name": "basilica-saint-louis-king-of-france-forecourt",
+        "hash": "sha256:956db365ac4625cc8a161ab1deacab26ab544d1851d11e6a2d46e47aa77717bf"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2043-3141",
+      "hash": "sha256:9990e40e7d55cce8004b19f0c9eb3eea6393aa3896649fbeb6e469bcecd4e0c9"
+    },
+    {
+      "path": "hd-15-8174-12565",
+      "hash": "sha256:8b9791931c509d4670c0fb05ced85202f908777238daea13371d76c81dd59072"
+    },
+    {
+      "path": "hd-15-8174-12566",
+      "hash": "sha256:3ce8225fae04f4fa4a11a1f6c36ac813ddfe16d054b9ad4faab9edf60a874034"
+    },
+    {
+      "path": "hd-15-8174-12567",
+      "hash": "sha256:63d15ad756cd4b3bc2fe327ae8d1710f2dce18a498f31359096dc03e4b827314"
+    },
+    {
+      "path": "hd-15-8175-12565",
+      "hash": "sha256:a831574f2b676a25a80d42620e2a8f6e480ab25c302c9c65df582176a512b25c"
+    },
+    {
+      "path": "hd-15-8175-12566",
+      "hash": "sha256:d77f9b7b5346695552a94b8be7f8662bc0b7f86ddc39118bd1290105322bf03a"
+    },
+    {
+      "path": "hd-15-8175-12567",
+      "hash": "sha256:90b30442e8e17de3af096ae86d1e353f4a27ab29e5bfac23f11c65000d6415fa"
+    },
+    {
+      "path": "hd-15-8176-12565",
+      "hash": "sha256:fa36a18b9809ec2f9064981acee8caca7324fea4b8c2db3c2de08dc081ee1f03"
+    },
+    {
+      "path": "hd-15-8176-12566",
+      "hash": "sha256:5f0cdf6bc40065e1b49ec2d31fc6964f46a95d6ea7c579946703790883a81937"
+    },
+    {
+      "path": "hd-15-8176-12567",
+      "hash": "sha256:9fb2cffea92a4b5187cba1582c47fc719764a833bee9c14b5a9fac001133bb61"
+    },
+    {
+      "path": "world-13-2044-3141",
+      "hash": "sha256:eec7bb4cc3aa149f5026680340e9d68b0578170c64b86535c97ab957eb7c0dbf"
+    },
+    {
+      "path": "14-4087-6282.png",
+      "hash": "sha256:95b9f17bec6508bbab8da9802a26c573cbf6f17f15d9fad652c14c64f872f200"
+    },
+    {
+      "path": "14-4088-6282.png",
+      "hash": "sha256:1e749a3e709361e05afaaeac77949d2d46933034832b7f8ceadc06f628f323ca"
+    },
+    {
+      "path": "14-4087-6283.png",
+      "hash": "sha256:f5ab7048240299d2f64a885d412e95825571d9bbef8c942cf32e58e8d287e9db"
+    },
+    {
+      "path": "14-4088-6283.png",
+      "hash": "sha256:7d1e292affa89521340c1a80f82a6ef0945c0728aa75b180cd706211b3e2c7f8"
+    }
+  ],
+  "notes": "The deck runs east from the St Louis bank to Illinois. The three masonry approach blocks clear through the dedicated building mask. The river supports enter the bed and the west arches meet the bank. Water, connecting road surfaces and rail operations are outside this isolated check."
 }

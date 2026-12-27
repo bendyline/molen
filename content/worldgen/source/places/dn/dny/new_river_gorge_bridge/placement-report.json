@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.new_river_gorge_bridge",
   "inputHash": "sha256:e4fed5e10e2089288375ae58c70cb80e3951741e9efe0f4c414865ca654f144a",
+  "sourceHash": "sha256:ab9112a4dfa07d10ebc5778e4b0e78f044e9e53794771f03b14c9642676c60e6",
+  "runtimeHash": "sha256:b1bbdcf6761a803df50c977ea9ee0ae7006ae6d73b19ae6b6743ebb16991b29b",
   "placementHash": "sha256:884b8a7d1f728bf9013974160eeac86b46905a986d2739fc3230613aa5d02124",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "new.river.gorge.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "new.river.gorge.bridge",
     "title": "New River Gorge Bridge",
@@ -205,5 +213,593 @@
     "source": "https://www.openstreetmap.org/way/72979835",
     "note": "Origin under the crown of the arch, +X to the north-east rim. replaceRoads takes US 19 off between the model's ends and hands the road's heights to the mapped roads beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge_straight.jpg",
+      "author": "JaGa",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The whole bridge from the old bridge in the gorge: bents, panels of the truss and of the ribs, posts and leaning diagonals of the ribs, splices on the legs, the small braces at the crown, pale parapet."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge_Overlook.jpg",
+      "author": "Gabor Eszes (UED77)",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "From the north-east overlook: two parallel ribs with struts and bracing, crossed bracing of the bents, haunched cross beams, concrete piers under the far feet."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge_-_under.jpg",
+      "author": "Jarek Tuszynski",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "A bent seen along the bridge: upright legs, crossed panels about 1.3 times as high as wide, the dark underside of the deck."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "new_river_gorge_bridge",
+      "levels": [
+        {
+          "level": "main",
+          "minY": 107.351,
+          "assetHash": "sha256:b1bbdcf6761a803df50c977ea9ee0ae7006ae6d73b19ae6b6743ebb16991b29b",
+          "deepest": [
+            -20.101,
+            -14.85,
+            -8.416,
+            -7.308
+          ],
+          "deepestPointXZMax": [
+            -255.04,
+            13.7,
+            -7.308
+          ],
+          "datum": [],
+          "belowAndAtDatum": [],
+          "open": 0,
+          "underCount": 0,
+          "modes": [
+            [
+              259.63,
+              22
+            ],
+            [
+              266.102,
+              20
+            ],
+            [
+              266.186,
+              18
+            ],
+            [
+              266.033,
+              18
+            ],
+            [
+              266.199,
+              18
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "minY": 129.928,
+          "assetHash": "sha256:e3ecd6937fe2abca8f732091969d29f6f81223d56fa53fd6f136a2aaaf2072d9",
+          "deepest": [
+            -9.18,
+            -7.804,
+            -6.047,
+            -5.522
+          ],
+          "deepestPointXZMax": [
+            -293,
+            9.75,
+            -5.522
+          ],
+          "datum": [],
+          "belowAndAtDatum": [],
+          "open": 0,
+          "underCount": 0,
+          "modes": [
+            [
+              159.504,
+              12
+            ],
+            [
+              190.288,
+              12
+            ],
+            [
+              231.391,
+              12
+            ],
+            [
+              243.344,
+              12
+            ],
+            [
+              213.944,
+              10
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "minY": 107.351,
+          "assetHash": "sha256:09eed6aa0b041add3a6ab88e559acdf263fe49dd74d9c896bd5466ebac7cc3bc",
+          "deepest": [
+            -20.101,
+            -14.85,
+            -8.416,
+            -7.308
+          ],
+          "deepestPointXZMax": [
+            -255.04,
+            13.7,
+            -7.308
+          ],
+          "datum": [],
+          "belowAndAtDatum": [],
+          "open": 0,
+          "underCount": 0,
+          "modes": [
+            [
+              131,
+              16
+            ],
+            [
+              107.351,
+              12
+            ],
+            [
+              112.1,
+              12
+            ],
+            [
+              159.504,
+              12
+            ],
+            [
+              190.288,
+              12
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "minY": 107.351,
+          "assetHash": "sha256:7fb72842ed8f8e2f6cd4e3b55076a1f076d013af5701bb55565a51eca1d2984d",
+          "deepest": [
+            -20.101,
+            -14.85,
+            -8.416,
+            -7.308
+          ],
+          "deepestPointXZMax": [
+            -255.04,
+            13.7,
+            -7.308
+          ],
+          "datum": [],
+          "belowAndAtDatum": [],
+          "open": 0,
+          "underCount": 0,
+          "modes": [
+            [
+              265.217,
+              16
+            ],
+            [
+              265.305,
+              16
+            ],
+            [
+              265.342,
+              16
+            ],
+            [
+              265.402,
+              16
+            ],
+            [
+              265.425,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "minY": 107.351,
+          "assetHash": "sha256:beb2942f643f3dccf0b4777416c642d082ed14b74d1d807481c1ea1454a7a503",
+          "deepest": [
+            -20.101,
+            -14.85,
+            -8.416,
+            -7.308
+          ],
+          "deepestPointXZMax": [
+            -255.04,
+            13.7,
+            -7.308
+          ],
+          "datum": [],
+          "belowAndAtDatum": [],
+          "open": 0,
+          "underCount": 0,
+          "modes": [
+            [
+              259.63,
+              22
+            ],
+            [
+              266.102,
+              20
+            ],
+            [
+              266.186,
+              18
+            ],
+            [
+              266.033,
+              18
+            ],
+            [
+              266.199,
+              18
+            ]
+          ]
+        }
+      ],
+      "roadChecks": [
+        [
+          [
+            -470.5,
+            0,
+            520.39,
+            9.033,
+            10.219
+          ],
+          [
+            442.5,
+            0,
+            520.7,
+            9.291,
+            8.153
+          ]
+        ]
+      ]
+    },
+    "placement": "new.river.gorge.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 33.17059,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/718431423",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/72979835",
+        "version": 13,
+        "name": "New River Gorge Bridge",
+        "classification": "trunk"
+      },
+      {
+        "id": "way/87362449",
+        "version": 7,
+        "classification": "trunk"
+      },
+      {
+        "id": "way/1309239488",
+        "version": 1,
+        "classification": "trunk"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 1390,
+    "graded": {
+      "supports": {},
+      "base": 256,
+      "baseR": 256,
+      "structure": 256,
+      "modelMin": 363.3511962890625,
+      "modelMax": 524.29443359375,
+      "planetGaps": [
+        null,
+        null,
+        null
+      ],
+      "regionalGaps": [
+        null,
+        null,
+        null
+      ],
+      "baseVertices": 0,
+      "footings": [
+        null,
+        null,
+        null
+      ],
+      "mappedParts": 1,
+      "nearby": 13
+    }
+  },
+  "fixtureHash": "sha256:957dc82579ce87486fdf38189713ec83cdb0c2254f5ff42270518042c0a71cb1",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9002-12630",
+      "hash": "sha256:05a6b3c003e584446c837b7d229dccae0f772ebc4fb685118323d7662ec61321"
+    },
+    {
+      "path": "hd-15-9002-12631",
+      "hash": "sha256:9bd6d19d4985df8d1b02b8f6ab97d6c6d730bfd564fc5f2987a9e1a8f0ebbb87"
+    },
+    {
+      "path": "hd-15-9002-12632",
+      "hash": "sha256:2bfface2689020a9914c1ce61c6bed2abac0003d835271906962d636bf7ea1f4"
+    },
+    {
+      "path": "hd-15-9003-12630",
+      "hash": "sha256:c6438aa0709cc6c5b555c3aa9c93b4478744ae072b7cb0b5869e2acc9c8928de"
+    },
+    {
+      "path": "hd-15-9003-12631",
+      "hash": "sha256:e97e9f5b2ed2583a3ad9b0fbfa774b091923aa2c7f86bc88db9ec80aea679ef7"
+    },
+    {
+      "path": "hd-15-9003-12632",
+      "hash": "sha256:200e491b732a71aac79eaba655bbe43645070923ddcc649bee62ffb706151665"
+    },
+    {
+      "path": "hd-15-9004-12630",
+      "hash": "sha256:56b4a2eb7ac24a6e8f9fbc97a60f324d965dad4ac0ded60a555cc474c970c599"
+    },
+    {
+      "path": "hd-15-9004-12631",
+      "hash": "sha256:00db4ad7d255ce2c93a57baf29707a852aae51f767035827fb16dcfd7491b500"
+    },
+    {
+      "path": "hd-15-9004-12632",
+      "hash": "sha256:ab860f28fd9833b2596d119e2bf8e24011f2f0df5eb9ed7ebe9d53bc63012dfa"
+    },
+    {
+      "path": "world-13-2250-3157",
+      "hash": "sha256:37635c6fefa31dd2838ede7737d7c0b1b10ffb364e3532e0c8d5e59464de2ac7"
+    },
+    {
+      "path": "world-13-2251-3157",
+      "hash": "sha256:8acd6ff1f0c7d5ea17d7288acbcc47b4bea251d3f56f8429c0723d659724f4ef"
+    },
+    {
+      "path": "world-13-2250-3158",
+      "hash": "sha256:97164a3098bc0950ab4899fd73d18056f569d84a3aefee291adb2c9c16f8f668"
+    },
+    {
+      "path": "world-13-2251-3158",
+      "hash": "sha256:8ea4bdf2a7e804f66d968a57c0f899cd8e28da334c0cb1e1fd6060f910732e1f"
+    },
+    {
+      "path": "terrarium-14-4501-6315",
+      "hash": "sha256:7531017c0f1069c563b345e37b07973267567d409e9d3aef0dbae51891a1f29f"
+    },
+    {
+      "path": "terrarium-14-4502-6315",
+      "hash": "sha256:4f1992b8eca8c67620146ff038c04d732178f01c3de084b1850ff634ad748bac"
+    },
+    {
+      "path": "terrarium-14-4501-6316",
+      "hash": "sha256:dc9b480892cd41dd4383929b0b6b6ed51e94958afe38f57b208df2c46193fea3"
+    },
+    {
+      "path": "terrarium-14-4502-6316",
+      "hash": "sha256:8e692a63fa7130f72a94873f1ad5cf7c265f12995fcf54c6cb0e4f28d6717b26"
+    },
+    {
+      "path": "new_river_gorge_bridge-bbox.json",
+      "hash": "sha256:0ea1d5bfd3408c2b2de8f50fa1ff1470e0f88ec0841ca9cca4426cdbe5002803"
+    },
+    {
+      "path": "osm-72979835.json",
+      "hash": "sha256:9e8ee449ae6b0c7f4be1c6dfd54da6e2622f54dc9517949f987a55a1a2703f7e"
+    },
+    {
+      "path": "osm-87362449.json",
+      "hash": "sha256:24f5d58950e01915c964681973311ace732a0dfe04f1eeea47925071388d5eb7"
+    },
+    {
+      "path": "osm-1309239488.json",
+      "hash": "sha256:1e39341d0902c017cf992b1358d32c53355508b34ab4f60091a2e79212560468"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:49f382b37d9fe062a14f4bfdc9f6012a01f52ca3f2baadfc270059c9a1c34796",
+      "camera": {
+        "eye": [
+          0,
+          2858,
+          0
+        ],
+        "look": [
+          0,
+          256,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:49d514f1457571cb3406c11d9630e06426137bfff5af1c200fd497af504facb0",
+      "camera": {
+        "eye": [
+          365.48526516896766,
+          444,
+          559.146242895693
+        ],
+        "look": [
+          0,
+          391,
+          0
+        ],
+        "view": "from-the-river"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:6f66c2f6fa45fe719e34de8c9a5861f0348e4f069e2da58b1f9ccd6d920facf7",
+      "camera": {
+        "eye": [
+          -724.9056342004714,
+          670.2087641113282,
+          -528.5102101935956
+        ],
+        "look": [
+          -11.404741855469787,
+          430.39140167236326,
+          7.454695715459857
+        ],
+        "view": "full-span"
+      }
+    },
+    {
+      "path": "west.png",
+      "hash": "sha256:c1bd2c1bebfcb6dd938e66f4e80ffad5e7c9aa8b22e2d4ef2d4a6b393b71045f",
+      "camera": {
+        "eye": [
+          -389.20839607504564,
+          558.39,
+          359.53730602635716
+        ],
+        "look": [
+          -393.8298013209934,
+          520.39,
+          257.4263731467055
+        ],
+        "view": "west"
+      }
+    },
+    {
+      "path": "east.png",
+      "hash": "sha256:e4ab676d0cc95aae965868f5d26ee0c6b2cf493e037c09c2e78a08d6a900c133",
+      "camera": {
+        "eye": [
+          462.0666473754332,
+          558.7,
+          -196.8975961844813
+        ],
+        "look": [
+          370.3925336547069,
+          520.7,
+          -242.10663149291645
+        ],
+        "view": "east"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:e3ecd6937fe2abca8f732091969d29f6f81223d56fa53fd6f136a2aaaf2072d9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:3d0564c735aaa216da66511d3340dde4e74031134c4e00d4e1657e6dccc24796",
+          "camera": {
+            "eye": [
+              365.48526516896766,
+              444,
+              559.146242895693
+            ],
+            "look": [
+              0,
+              391,
+              0
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:09eed6aa0b041add3a6ab88e559acdf263fe49dd74d9c896bd5466ebac7cc3bc",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:f6195106e5a8f791469562d8d482fb3a7752dc3e7fcf42fc4562a7e342b96281",
+          "camera": {
+            "eye": [
+              365.48526516896766,
+              444,
+              559.146242895693
+            ],
+            "look": [
+              0,
+              391,
+              0
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:7fb72842ed8f8e2f6cd4e3b55076a1f076d013af5701bb55565a51eca1d2984d",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:246164f15fb6abe338a9f6df7c31cc213cb339f650abc5d002431e50d21582d7",
+          "camera": {
+            "eye": [
+              365.48526516896766,
+              444,
+              559.146242895693
+            ],
+            "look": [
+              0,
+              391,
+              0
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:beb2942f643f3dccf0b4777416c642d082ed14b74d1d807481c1ea1454a7a503",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:9adeedcf9b14ec03a08cd6818d2668ebdd26f212a0deba7292900802d843e676",
+          "camera": {
+            "eye": [
+              365.48526516896766,
+              444,
+              559.146242895693
+            ],
+            "look": [
+              0,
+              391,
+              0
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "US 19 follows the registered deck axis. Additional views show both rim handoffs carrying the road over its bare terrain, which sits 8–10 m lower before the connections. Both arch feet are embedded on both grids, with the last panel partly in the higher northeast bank as documented. The river stays below the single open span."
 }

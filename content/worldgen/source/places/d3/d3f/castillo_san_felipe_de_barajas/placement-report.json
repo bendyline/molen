@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.castillo_san_felipe_de_barajas",
   "inputHash": "sha256:8312d0ffd454ff0553b06949d41064e378845beba9a784ef5a0ee3e9ee67246e",
+  "sourceHash": "sha256:d94c3fd408d3e01bcca2905fe9f4b19b65af79ecd3967859c90aa7c8260f6a89",
+  "runtimeHash": "sha256:fa934d1a2c9c6fe4e2dca710324e6ef7ad6a054d36f914754c75c1816f57844e",
   "placementHash": "sha256:d0701c7d52abe94790627f10c12bc8dc1cd726266507547b9bbe5884d16369b5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "castillo.san.felipe.de.barajas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "castillo.san.felipe.de.barajas",
     "title": "Castillo San Felipe de Barajas, Cartagena",
@@ -853,5 +861,180 @@
     "source": "https://www.openstreetmap.org/way/49551791",
     "note": "Y = 0 is the sea. The strips below the western and eastern scarps are graded to the height of the foot read from the photographs (terrain/site-grades.json). The outlines are the mapped fort, which also covers its lawns, enlarged by 2.5 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/49551791",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:171a418e36fd8c82b2aa7b75a1db58a4d018912ed627641a2dc4822d9bb89028",
+  "fixtureHash": "sha256:05fd601dcaa4bb0d04dcc32a6184f978354528f6d69fbd69db0b304a67ed1327",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:071f5da9f5e0c044320ac9312b5b9f87936ac6a3846563767f56920bd86f5ccd",
+      "camera": {
+        "eye": [
+          0,
+          1050,
+          0
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:fc1a1bb37c89d0dd452b33fc5be289b40f5c61c0c1d8e9fa1363c6204bfad804",
+      "camera": {
+        "eye": [
+          245.7043628692627,
+          88.33464672088621,
+          248.03151603698728
+        ],
+        "look": [
+          11.47458267211914,
+          20.016499671936035,
+          -54.90566635131836
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9ff1600c3b43c60ae5f05d0a556346672cb90cc8fa4c00190a7ead07f9712669",
+      "camera": {
+        "eye": [
+          -213.38600631713865,
+          80.30276412963866,
+          -401.56574104309084
+        ],
+        "look": [
+          11.47458267211914,
+          13.964999771118164,
+          -54.90566635131836
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:bb5bc6522257067882b49950511913eb28e3a4b9a4364dfd6e71006ee170921d",
+      "camera": {
+        "eye": [
+          -230,
+          60,
+          130
+        ],
+        "look": [
+          -10,
+          24,
+          -20
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:42abe42e8fa966998787e82615dbb28dd96096d3d7fe6aed0ea41eda45c32eed",
+      "camera": {
+        "eye": [
+          -95,
+          48,
+          55
+        ],
+        "look": [
+          -5,
+          33,
+          8
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 634,
+    "resolution": 225,
+    "buildingPieces": 349,
+    "removedBuildingIds": [
+      35184421640623,
+      35184835053344,
+      35184835053347
+    ],
+    "identifiedFeatures": [
+      35184421640623
+    ],
+    "bottomRanges": [
+      [
+        -7.484929163834977,
+        -5.6717023338931085,
+        -3.016653551691661
+      ],
+      [
+        -8.065863887879686,
+        -7.353601582584929,
+        -4.8508600433343645
+      ]
+    ],
+    "baseVertices": 0,
+    "modelMin": 3,
+    "modelMax": 46.54999923706055,
+    "grades": [
+      {
+        "name": "castillo-san-felipe-de-barajas-west-foot",
+        "hash": "sha256:564985df3cbe2e76d9ad6cb81520b9ad3a36b94fa5a0db8ca5b81f9556ecf42c"
+      },
+      {
+        "name": "castillo-san-felipe-de-barajas-east-foot",
+        "hash": "sha256:f9a256b62fbe8338ff4b8e8e705979f4f9cdd2db3fcf3ebc3c0d98bb34ec8ef2"
+      },
+      {
+        "name": "castillo-san-felipe-de-barajas-east-battery-foot",
+        "hash": "sha256:014ff3761a71a5c793da97ff489df2dcf6db41942092eb368888102d8a8bc0a9"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2377-3857",
+      "hash": "sha256:82c2093b642ef6ed712ecb4a53548e8b7099c8dae273a9c788127bf13b3e02b9"
+    },
+    {
+      "path": "hd-15-9508-15429",
+      "hash": "sha256:7f903cfbf270d99de4b645132b2fcc220ea8af2d0c81f72713c47bb553b90226"
+    },
+    {
+      "path": "hd-15-9508-15430",
+      "hash": "sha256:40cc02975f2c6308fbedc70bca1467751882121e84769cefd63b68076e818cc4"
+    },
+    {
+      "path": "14-4754-7714.png",
+      "hash": "sha256:1f1894a5149fa0e075997c919b3372aeeba9e50442967fbe1cd721ce26980b33"
+    },
+    {
+      "path": "14-4754-7715.png",
+      "hash": "sha256:4172e373a4e22d9f848cf543ab3476dc7f2e5eaa222ac0867909518f5acec69d"
+    }
+  ],
+  "notes": "The long spur projects north above the main southern bastion. The cutout clears the fort and two additional mapped pieces. The scarps meet the west and east grades and rise above the sloping terrain. The plan keeps the surrounding street blocks clear."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fairmont_hotel_vancouver",
   "inputHash": "sha256:a14c29e53266f5588c247e8d63a67ad5f61fd8d7e456f24b816822999d88f643",
+  "sourceHash": "sha256:9794676bf16e69b2e5ffec09cb6d17be58711b7afdee8341c8393015a3b6c6f6",
+  "runtimeHash": "sha256:95c91e66f0deed6d6fcf456df6a96136854cbdcdfbff64bc0406fb3c0d8efa18",
   "placementHash": "sha256:35475f74e24f1167f9fc792f56ee6c5c4246d0b1d8884939d4ff08da051c81a6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fairmont.hotel.vancouver",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "fairmont.hotel.vancouver",
     "title": "Fairmont Hotel Vancouver",
@@ -69,5 +77,185 @@
     "source": "https://www.openstreetmap.org/way/139571554",
     "note": "Replaces the outline and all building parts; 777 Hornby Street behind stays. The site is graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/139571554",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:a6c4adc944f789f7621b056f3dd3f4defca9dac141fe225250a16cfec682963f",
+  "fixtureHash": "sha256:7c842a6e58591901a14e248b052b2b96391b234160f965f5b727a06e8bd60b0b",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:9f05d026bf97d547619fa6d154a039d4e09c519a725d7f61440c22625fc841ec",
+      "camera": {
+        "eye": [
+          0,
+          1084.3,
+          0
+        ],
+        "look": [
+          0,
+          34.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:80fa93bc6b4358789a9f160934183939e67b31895a15593b0cf0a24c493a2b1d",
+      "camera": {
+        "eye": [
+          22.425889371883144,
+          139.22800292968748,
+          -200.48877028112418
+        ],
+        "look": [
+          -2.034441050323828,
+          81.29900131225585,
+          -0.9580987272236585
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1563c549136e61d76ef7013bc31eba53606b72ca4f001a82a35ad487f05bac9d",
+      "camera": {
+        "eye": [
+          -46.135863990965106,
+          154.5300033569336,
+          211.42789727621724
+        ],
+        "look": [
+          -2.034441050323828,
+          67.09000091552734,
+          -0.9580987272236585
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:c0d2c1e10d904c69d2ec21c2e87fd81b1ffb9b5baec8e3512d479d921c3eae22",
+      "camera": {
+        "eye": [
+          38.93106848266101,
+          48.3,
+          -127.48479088423983
+        ],
+        "look": [
+          7.033950425358436,
+          78.3,
+          -7.1079913768658916
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:96b6cab3254d5b7eba0763042ff276b52ed753d8794193fdc30c4e5b02d9f647",
+      "camera": {
+        "eye": [
+          20.7760710894425,
+          106.3,
+          -83.54851806038472
+        ],
+        "look": [
+          7.019142235056945,
+          112.3,
+          -9.936379737310759
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 328,
+    "resolution": 225,
+    "buildingPieces": 111,
+    "removedBuildingIds": [
+      35184511660386,
+      35184732522012,
+      35184732522013,
+      35184732522014,
+      35184732522015,
+      35184732522016,
+      35184732522017,
+      35184733736404,
+      35184733736405,
+      35184733736406,
+      35184733736407,
+      35184733736408,
+      35184733744094,
+      35184733744095,
+      35184733744096,
+      35184733744097
+    ],
+    "identifiedFeatures": [
+      35184511660386
+    ],
+    "bottomRanges": [
+      [
+        -2.0398562072909954,
+        -2.000030040740967,
+        -1.7546523750929737
+      ],
+      [
+        -2.000030040740967,
+        -2.000030040740967,
+        -2.000030040740967
+      ]
+    ],
+    "baseVertices": 391,
+    "modelMin": 32.29999923706055,
+    "modelMax": 143.60000610351562,
+    "grades": [
+      {
+        "name": "BC Place block",
+        "hash": "sha256:652f712dad5b0955e676a21c778493c70940e2af679b94b588b0dae5f668b2a8"
+      },
+      {
+        "name": "fairmont-hotel-vancouver-site",
+        "hash": "sha256:d24279ff14f5599a9e51c8f925792e5c1d1da9ae8547dfe9302563d5b26f8663"
+      },
+      {
+        "name": "marine-building-site",
+        "hash": "sha256:bcc6f0ebe800580854ae23ba4d8a8e4ffc228c10e8df5177f97477170a3c6b41"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1294-2803",
+      "hash": "sha256:3471c8861d2653c3efb6da6d3c2dc322f2fb3a8afe90eddd734205c42113a89b"
+    },
+    {
+      "path": "hd-15-5177-11213",
+      "hash": "sha256:68e12f700c131d21ea990129d9d213da8e5b1d751aab50d4aa56350792b824b5"
+    },
+    {
+      "path": "14-2588-5606.png",
+      "hash": "sha256:2a9c5750984b5510706b84c82e42e6e3540a448fe294beb308d02adc4266ef96"
+    }
+  ],
+  "notes": "The main block follows the diagonal street grid. The mask clears the mapped hotel and constituent roof pieces, leaving the neighboring lot at 777 Hornby outside it. The base meets the levelled approach on all sides."
 }

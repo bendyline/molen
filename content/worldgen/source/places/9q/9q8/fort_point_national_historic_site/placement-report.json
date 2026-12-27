@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fort_point_national_historic_site",
   "inputHash": "sha256:541a8bd33aad854c7039efee5dab848e47221e949fa565703510299833688978",
+  "sourceHash": "sha256:6585e83260d7313a59a6b7a76bcd494cc3e113019f36b6b8b0628cfc4d43e09e",
+  "runtimeHash": "sha256:63283c011cb060ca4dde96ed23cf4552316ea907a0f4c0d57e5258042a13c70e",
   "placementHash": "sha256:d49b6f35802e33ceabafc114b0098e9b4c10e8e7980bd5aa5e8907daf40e15e3",
   "entry": {
     "id": "fort.point.national.historic.site",
@@ -105,5 +107,281 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped fort only; the piers of the bridge beside it belong to the Golden Gate Bridge. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.596903,
+    "anchor": [
+      -122.47708,
+      37.81046
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          51.15,
+          -19.47,
+          -0.83,
+          0.06,
+          -0.05
+        ],
+        [
+          1.59,
+          13.62,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          2.31,
+          13.62,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          2.31,
+          13.11,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          1.59,
+          13.11,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          5.69,
+          13.62,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          6.41,
+          13.62,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          6.41,
+          13.11,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          5.69,
+          13.11,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          1.45,
+          13.2,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          6.55,
+          13.2,
+          -0.3,
+          -0.2,
+          -0.2
+        ],
+        [
+          1.45,
+          13.75,
+          -0.3,
+          -0.2,
+          -0.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 0.2044951259770187,
+          "half": -1,
+          "probes": 40,
+          "below": 38,
+          "maxEmbed": 4.399963736534119,
+          "minY": 0.5
+        },
+        {
+          "maxGap": 0.06052026179145287,
+          "half": 1,
+          "probes": 300,
+          "below": 299,
+          "maxEmbed": 6.269648363324791,
+          "minY": -3
+        }
+      ],
+      "base": 5,
+      "baseR": 5,
+      "structure": 5,
+      "modelMin": -3,
+      "modelMax": 34.400001525878906,
+      "planetGaps": [
+        -7.073749306909463,
+        -0.8512878510094879,
+        0.8513804404539087
+      ],
+      "regionalGaps": [
+        -6.269648363324791,
+        -0.8074640035629272,
+        1.0778242989533737
+      ],
+      "baseVertices": 2778,
+      "mappedParts": 1,
+      "nearby": 7
+    },
+    "siteGrades": [
+      "Golden Gate Bridge south road end",
+      "fort-point-national-historic-site-land",
+      "fort-point-national-historic-site-strait"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5235,
+          "z": 12661
+        }
+      ],
+      "gridHash": "sha256:8964574159c057b3a8ddd5f69e89328f1c57532d65a4b0f3e8a05d2bbd1c3c48",
+      "withinFiveCentimetresOrBelow": 9,
+      "count": 9,
+      "largestSignedDeltaMetres": -4.46
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5235-12661",
+      "hash": "sha256:0389f32c707cbbfc93c7c9315e05c6ec089ae745d0c8be696b72ddec88ab075c"
+    },
+    {
+      "path": "world-13-1308-3165",
+      "hash": "sha256:d9e7bafe673278d41bbc41cb0753f2128d89328cfadd5f546a17626b603a6963"
+    },
+    {
+      "path": "terrarium-14-2617-6330",
+      "hash": "sha256:107f03aee4b3cad741d6c6e0b6b1f7d20396d20996fd457a613578d194716b86"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:ab53290156c8af5eb46df7fd13eba3f085e31c6b39cc57496116fc87f96c58d5",
+      "camera": {
+        "eye": [
+          0,
+          805,
+          0
+        ],
+        "look": [
+          0,
+          13.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e3b6df571288d5d3345cffa7147293de686c13dadc9792143bf38dff482cc7ff",
+      "camera": {
+        "eye": [
+          201.2993126421453,
+          109.0298,
+          130.8130899934706
+        ],
+        "look": [
+          0,
+          13.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9fcecc5fe6ddb4784ca3869b3427934f1f73bf00b9be56577496cc5015029b0c",
+      "camera": {
+        "eye": [
+          -201.2993126421453,
+          109.0298,
+          -130.8130899934706
+        ],
+        "look": [
+          0,
+          13.68,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "A separate combined view places the western wall beneath the south bridge arch, between the piers. The hillside rises in front of the west end of the wall. The native central court samples are level at 4.9 m. The fixture omits the strait water surface. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview.",
+  "combinedCheck": {
+    "loaded": [
+      "structure:fort.point.national.historic.site",
+      "structure:golden.gate.bridge.san.francisco"
+    ],
+    "fixtureHash": "sha256:78ed8bf167c7922119cf9c2cf0f720f086fe19d7ff64d9e7abda1d39b3b99975",
+    "inspectedFrames": [
+      {
+        "path": "plan.png",
+        "hash": "sha256:9d08b6741e675a3a5258fde21d18e6eb0303828bdc821af56564c236b83f4c6a",
+        "camera": {
+          "eye": [
+            0,
+            805,
+            0
+          ],
+          "look": [
+            0,
+            24.529999999999998,
+            0
+          ]
+        }
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:91fad708ba27216b2c16d84c956aa487cead0c82fded2cd711b16ef9b051cfb1",
+        "camera": {
+          "eye": [
+            201.2993126421453,
+            64.76180000000001,
+            130.8130899934706
+          ],
+          "look": [
+            0,
+            24.529999999999998,
+            0
+          ]
+        }
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:b688354b14f449c01cf40173578789b7f47b66667a1af9aeef3c95e83ddec7d3",
+        "camera": {
+          "eye": [
+            -201.2993126421453,
+            64.76180000000001,
+            -130.8130899934706
+          ],
+          "look": [
+            0,
+            24.529999999999998,
+            0
+          ]
+        }
+      }
+    ]
+  }
 }

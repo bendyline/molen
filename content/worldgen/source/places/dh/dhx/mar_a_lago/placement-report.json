@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mar_a_lago",
   "inputHash": "sha256:ca84cbe1dd77e6ea67b23d60e0518e6321c5949c7978ced4708f1d3135cf3ff7",
+  "sourceHash": "sha256:4ad8e1f401f8091219caa4a6ba70afed86926bb48031281f6d494766b99686c1",
+  "runtimeHash": "sha256:10ed3ea41ce5fdfa5439ccc2ee74c0646b450844952b8ef7f0127ec2e352320b",
   "placementHash": "sha256:174536185807e5dcc7e6dbd30a69552e4a1409ecc1e4b195c7311f581a390d01",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mar.a.lago",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "mar.a.lago",
     "title": "Mar-a-Lago",
@@ -217,5 +225,493 @@
     "source": "https://www.openstreetmap.org/way/481158452",
     "note": "The anchor lies on the lawn north-west of the patio; +X runs to the ocean. The site is not leveled: the ground climbs from Y 0 on the lake side to Y 2.6 on the ocean front in the survey and in the World alike, and every wall goes down to Y -1.2. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mar-a-Lago,_Palm_Beach._FL,_US.jpg",
+      "author": "Jud McCranie",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Ocean front: stone doorway of the tower block, medallion and window over it, entrance under the low gable with its row of small arches, tower gallery, position of the chimneys, wall color."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mar-A-Lago,_Palm_Beach,_Florida,_United_States_-_Exterior,_March_1999.jpg",
+      "author": "J. Cook for US National Park Service",
+      "license": "Public domain",
+      "accessed": "2026-12-26",
+      "observation": "Ocean front in 1999 from the south-east: scrolled chimney gable, upper arched windows of the south part, tower shaft with paired windows, brackets under the gallery."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_One_at_Mar-a-Lago_(33638029748)_(cropped).jpg",
+      "author": "The White House from Washington, DC",
+      "license": "Public domain",
+      "accessed": "2026-12-26",
+      "observation": "Lake side: arcade and timbered loggia of the cloister, tower behind."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "mar_a_lago",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:10ed3ea41ce5fdfa5439ccc2ee74c0646b450844952b8ef7f0127ec2e352320b",
+          "deepest": [
+            -4.467,
+            -3.105,
+            -1.254,
+            -0.983
+          ],
+          "deepestPointXZMax": [
+            -37.2,
+            44.6,
+            -0.983
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.467,
+            -2.918,
+            -1.153,
+            -0.62
+          ],
+          "open": 0,
+          "underCount": 230,
+          "modes": [
+            [
+              -1.2,
+              214
+            ],
+            [
+              1.5,
+              80
+            ],
+            [
+              3.1,
+              80
+            ],
+            [
+              3.29,
+              49
+            ],
+            [
+              0.76,
+              48
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:1b45e7b350741535b9fe9548f3792e09a6734933e71ec42a82ff0891573c8dfd",
+          "deepest": [
+            -4.42,
+            -3.504,
+            -1.214,
+            -0.983
+          ],
+          "deepestPointXZMax": [
+            -37.2,
+            44.6,
+            -0.983
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.42,
+            -3.504,
+            -1.214,
+            -0.983
+          ],
+          "open": 0,
+          "underCount": 119,
+          "modes": [
+            [
+              -1.2,
+              119
+            ],
+            [
+              3.75,
+              16
+            ],
+            [
+              1.1,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:cf6831693f625fb37449fba51ac49159793848bba3b0ca1a77b83c3cdfed0d09",
+          "deepest": [
+            -4.44,
+            -3.478,
+            -1.221,
+            -0.983
+          ],
+          "deepestPointXZMax": [
+            -37.2,
+            44.6,
+            -0.983
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.44,
+            -3.478,
+            -1.221,
+            -0.983
+          ],
+          "open": 0,
+          "underCount": 129,
+          "modes": [
+            [
+              -1.2,
+              129
+            ],
+            [
+              1,
+              30
+            ],
+            [
+              1.2,
+              30
+            ],
+            [
+              3.5,
+              16
+            ],
+            [
+              3.2,
+              16
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:1a1405d2f4fc6d4c708cc80788157bd70abec9d85abf5ca60365bc3574292235",
+          "deepest": [
+            -4.459,
+            -2.939,
+            -1.253,
+            -0.983
+          ],
+          "deepestPointXZMax": [
+            -37.2,
+            44.6,
+            -0.983
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.459,
+            -2.546,
+            -1.156,
+            -0.62
+          ],
+          "open": 0,
+          "underCount": 216,
+          "modes": [
+            [
+              -1.2,
+              202
+            ],
+            [
+              3.1,
+              61
+            ],
+            [
+              1.2,
+              59
+            ],
+            [
+              1,
+              46
+            ],
+            [
+              1.4,
+              31
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:7ee2e011fc472ab584b6838cd1eadfaf4acfcf3c027850d7d8067c8ebcfef30b",
+          "deepest": [
+            -4.467,
+            -3.105,
+            -1.254,
+            -0.983
+          ],
+          "deepestPointXZMax": [
+            -37.2,
+            44.6,
+            -0.983
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.467,
+            -2.918,
+            -1.153,
+            -0.62
+          ],
+          "open": 0,
+          "underCount": 230,
+          "modes": [
+            [
+              -1.2,
+              214
+            ],
+            [
+              1.5,
+              80
+            ],
+            [
+              3.1,
+              80
+            ],
+            [
+              3.29,
+              49
+            ],
+            [
+              0.76,
+              48
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "mar.a.lago",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/481158452",
+        "version": 17,
+        "name": "Mar-A-Lago Building",
+        "classification": "yes"
+      },
+      {
+        "id": "way/1288366981",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "8417334688906628"
+      }
+    ],
+    "publishedOutlineIds": [
+      8417334688906628
+    ],
+    "siteWidthMeters": 260,
+    "graded": {
+      "supports": {},
+      "base": 1.66,
+      "baseR": 1.66,
+      "structure": 1.66,
+      "modelMin": 0.4599999487400055,
+      "modelMax": 34.060001373291016,
+      "planetGaps": [
+        -4.467375949830171,
+        -1.705214968439691,
+        -1.0458372963117881
+      ],
+      "regionalGaps": [
+        -4.402175683257838,
+        -1.3874347951903019,
+        -0.6197865138394718
+      ],
+      "baseVertices": 1302,
+      "footings": [
+        -4.467375949830171,
+        -1.6990221685342703,
+        -1.0458372963117881
+      ],
+      "highestPoint": [
+        -37.19999694824219,
+        32.19999694824219
+      ],
+      "mappedParts": 5,
+      "nearby": 28
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9098-13862",
+      "hash": "sha256:4d932326518370b290b5b1ff5e6ce348cfa6d77fa0f04ee98634110b12b84f02"
+    },
+    {
+      "path": "hd-15-9098-13863",
+      "hash": "sha256:87ec0c4380ffb2ef76c440e52cea33335dd897bcf4188de5cc488a67cb512794"
+    },
+    {
+      "path": "world-13-2274-3465",
+      "hash": "sha256:93aff92a2ff99e92279af0f9635e86a2b7edec941bce05179af1ed4643597400"
+    },
+    {
+      "path": "terrarium-14-4549-6931",
+      "hash": "sha256:8fab47cc2918b5227691ccaada9da0c845528efb72d38ca050fb2533370b5f81"
+    },
+    {
+      "path": "mar_a_lago-bbox.json",
+      "hash": "sha256:8c5857d54d419b84770aec9df25b727263e03db578f61af8a2419a4f2cbaefcf"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b36c56a817d27f4d8a4ed0d27e8fdc5295fb309e979a70d5b50d2953b5569f30",
+      "camera": {
+        "eye": [
+          0,
+          569.6600000000001,
+          0
+        ],
+        "look": [
+          0,
+          1.66,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:8148a4a0be9bbefabd9d2d4a5e08c72c44b62a93bad4bc30b24cae7be15cefdb",
+      "camera": {
+        "eye": [
+          92,
+          14.66,
+          34
+        ],
+        "look": [
+          33,
+          10.66,
+          9
+        ],
+        "view": "ocean-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ee9fda71068e0c05cb85e4f4f27d23d8829def761bd36523c1b839371d552457",
+      "camera": {
+        "eye": [
+          -143.16301792676478,
+          44.80600021362304,
+          34.229092632137096
+        ],
+        "look": [
+          3.4749984741210938,
+          9.72400037765503,
+          20.25
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:1b45e7b350741535b9fe9548f3792e09a6734933e71ec42a82ff0891573c8dfd",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:33644a99b60684096b93131822471c33f2d483a21a60cddf93ce1e36fc341057",
+          "camera": {
+            "eye": [
+              92,
+              14.66,
+              34
+            ],
+            "look": [
+              33,
+              10.66,
+              9
+            ],
+            "view": "ocean-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:cf6831693f625fb37449fba51ac49159793848bba3b0ca1a77b83c3cdfed0d09",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:7f41d6de0cbe54f7902cb78d3855e445d08978f8021e9bac02903327e38561b0",
+          "camera": {
+            "eye": [
+              92,
+              14.66,
+              34
+            ],
+            "look": [
+              33,
+              10.66,
+              9
+            ],
+            "view": "ocean-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:1a1405d2f4fc6d4c708cc80788157bd70abec9d85abf5ca60365bc3574292235",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:79110fe570f9a9226257f5cd848f76035d12f10a55142dfa6a0150172bc8c472",
+          "camera": {
+            "eye": [
+              92,
+              14.66,
+              34
+            ],
+            "look": [
+              33,
+              10.66,
+              9
+            ],
+            "view": "ocean-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:7ee2e011fc472ab584b6838cd1eadfaf4acfcf3c027850d7d8067c8ebcfef30b",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:8148a4a0be9bbefabd9d2d4a5e08c72c44b62a93bad4bc30b24cae7be15cefdb",
+          "camera": {
+            "eye": [
+              92,
+              14.66,
+              34
+            ],
+            "look": [
+              33,
+              10.66,
+              9
+            ],
+            "view": "ocean-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The court, north wing, pool and covered walk line up with the stepped plan. The walk reaches the separate southern building. The entrance steps still show on the higher ocean side, while the wall bases remain in the natural slope on both grids."
 }

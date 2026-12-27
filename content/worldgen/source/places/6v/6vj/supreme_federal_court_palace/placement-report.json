@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.supreme_federal_court_palace",
   "inputHash": "sha256:fcb3ec7952e91b489f1a7ebba267e4ffa03766f56717f6be7a61aba26108d181",
+  "sourceHash": "sha256:bd75eb35393f11f55155fb0735fa28440a85aa10a9c0748f9bcdccfbfc3d2736",
+  "runtimeHash": "sha256:549ad79b834c0fa542e3a4b27040d5503d1a1fa70d81c518b5376d79006508ec",
   "placementHash": "sha256:888a2987e892475a4990afe7a88537adab6077af684a4c344430adb9ea6cb1fd",
   "entry": {
     "id": "supreme.federal.court.palace",
@@ -117,5 +119,232 @@
     "source": "https://www.openstreetmap.org/way/45817742",
     "note": "Y = 0 is the plaza at 1055.35 m; the grade supreme-federal-court-palace-plaza levels it. The third outline removes a footprint that a data set invents on the empty paving east of the palace. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.82026,
+    "anchor": [
+      -47.8618518,
+      -15.8021878
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -15,
+          63.93,
+          -1.3,
+          -1.15,
+          -1.15
+        ],
+        [
+          11.94,
+          48,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          11.94,
+          45.7,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          12.3,
+          48,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          12.3,
+          45.7,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          12.66,
+          48,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          12.66,
+          45.7,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          18.9,
+          65.8,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          22.3,
+          65.8,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          22.3,
+          62.4,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          18.9,
+          62.4,
+          -1.4,
+          -1.25,
+          -1.25
+        ],
+        [
+          -11,
+          65.8,
+          -1.5,
+          -1.35,
+          -1.35
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.149991512298584,
+          "half": -1,
+          "probes": 23,
+          "below": 23,
+          "maxEmbed": 1.649991512298584,
+          "minY": 1053.550048828125
+        },
+        {
+          "maxGap": -1.250089168548584,
+          "half": 1,
+          "probes": 32,
+          "below": 32,
+          "maxEmbed": 1.649991512298584,
+          "minY": 1053.550048828125
+        }
+      ],
+      "base": 1055.35,
+      "baseR": 1055.35,
+      "structure": 1055.35,
+      "modelMin": 1053.550048828125,
+      "modelMax": 1067.550048828125,
+      "planetGaps": [
+        -1.649991512298584,
+        0.14993524551391602,
+        0.16995477676391602
+      ],
+      "regionalGaps": [
+        -1.649991512298584,
+        0.14993524551391602,
+        0.16995477676391602
+      ],
+      "baseVertices": 897,
+      "mappedParts": 0,
+      "nearby": 27
+    },
+    "siteGrades": [
+      "National Congress Palace, Brasilia, sunken forecourt between the avenues",
+      "supreme-federal-court-palace-plaza"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 12027,
+          "z": 17840
+        },
+        {
+          "level": 15,
+          "x": 12027,
+          "z": 17841
+        }
+      ],
+      "gridHash": "sha256:3abcf5f25928411fcc44251fbf3cee2186904fdc152b303e6754f4a644639798",
+      "withinFiveCentimetresOrBelow": 26,
+      "count": 26,
+      "largestSignedDeltaMetres": -1.45
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-12027-17840",
+      "hash": "sha256:231e772bf718f462497ed2d9c31b4f25a845a764033bec30ac38b8a340484b8e"
+    },
+    {
+      "path": "hd-15-12027-17841",
+      "hash": "sha256:992338223bb4a5dcdf3f16373b17447ed47da077810e46a72d04ff3c7cccf48e"
+    },
+    {
+      "path": "world-13-3006-4460",
+      "hash": "sha256:99a2f1c9eedcfd18e75a162e7bc6f79ccc5192dad6523c4dcdfd22fb23fc5a57"
+    },
+    {
+      "path": "terrarium-14-6013-8920",
+      "hash": "sha256:b6f4e3a1bb3c7fc5d709784efa75e4616c20f70def5f7aa16fbf104352dc8186"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a53312142bffd3c37b73b1ec22d75a2d08d0f28edee90c8f2f6a753b27ead9fb",
+      "camera": {
+        "eye": [
+          0,
+          1855.35,
+          0
+        ],
+        "look": [
+          0,
+          1063.6699999999998,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:6e07025faa1a80aee57af1533e16c92466b13b7713a8676658e807bd5352a3f1",
+      "camera": {
+        "eye": [
+          -17.539515694456604,
+          1155.0652,
+          -229.44350956399686
+        ],
+        "look": [
+          0,
+          1063.6699999999998,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1bf234472b3b16d493253f460a1153dbad0e538e4002b43c208a1f8a9c389c05",
+      "camera": {
+        "eye": [
+          17.539515694456604,
+          1155.0652,
+          229.44350956399686
+        ],
+        "look": [
+          0,
+          1063.6699999999998,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The long side follows the roof outline. The plaza remains open in front of the ramp and figure. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

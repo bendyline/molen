@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.wilshire_grand_center",
   "inputHash": "sha256:4802d5420814a9355825bb080fe50ac5fc7f7dd1b0b1f477671d6c363b3cc238",
+  "sourceHash": "sha256:4037d195fec5b3b41168d416c0f0cbb5332db3214e266171babc891e254d01aa",
+  "runtimeHash": "sha256:16d62d2bf103b20470cad470e762798f552509acba18b71dad78e4e09560a46f",
   "placementHash": "sha256:69b258ed255128f32821ae1d39c7a5e02a99123512af39d8cc83f2db393fb5c1",
   "entry": {
     "id": "wilshire.grand.center",
@@ -77,5 +79,271 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin in the middle of the ground covered, +Z south-east over Figueroa Street, +X to Wilshire Boulevard (heading 52.7 degrees). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.919789,
+    "anchor": [
+      -118.260359,
+      34.050019
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -23.1,
+          47.56,
+          -0.1,
+          2.18,
+          1.83
+        ],
+        [
+          -10.89,
+          55.54,
+          -0.1,
+          2.01,
+          1.54
+        ],
+        [
+          -23.42,
+          47.87,
+          -0.39,
+          1.91,
+          1.57
+        ],
+        [
+          -11.07,
+          55.95,
+          -0.39,
+          1.73,
+          1.28
+        ],
+        [
+          -23.74,
+          48.18,
+          -0.68,
+          1.64,
+          1.3
+        ],
+        [
+          -11.24,
+          56.36,
+          -0.68,
+          1.46,
+          1.01
+        ],
+        [
+          -24.06,
+          48.49,
+          -0.97,
+          1.38,
+          1.03
+        ],
+        [
+          -11.42,
+          56.77,
+          -0.97,
+          1.18,
+          0.74
+        ],
+        [
+          -30.4,
+          37.2,
+          -3,
+          -0.62,
+          -0.89
+        ],
+        [
+          -24.38,
+          48.8,
+          -3,
+          -0.63,
+          -0.98
+        ],
+        [
+          -29.98,
+          37.07,
+          -3,
+          -0.64,
+          -0.91
+        ],
+        [
+          -29.56,
+          36.93,
+          -3,
+          -0.65,
+          -0.92
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 2.1811030364453927,
+          "half": -1,
+          "probes": 36,
+          "below": 28,
+          "maxEmbed": 6.487568149730578,
+          "minY": 85
+        },
+        {
+          "maxGap": -1.0510009017602897,
+          "half": 1,
+          "probes": 239,
+          "below": 239,
+          "maxEmbed": 8.725232591501026,
+          "minY": 85
+        }
+      ],
+      "base": 88,
+      "baseR": 88,
+      "structure": 88,
+      "modelMin": 85,
+      "modelMax": 420.6300048828125,
+      "planetGaps": [
+        -8.792611378023366,
+        -3.0535320507988217,
+        2.228434832922403
+      ],
+      "regionalGaps": [
+        -8.725232591501026,
+        -3.990132055900631,
+        1.9565269929880742
+      ],
+      "baseVertices": 1014,
+      "mappedParts": 5,
+      "nearby": 381
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5619,
+          "z": 13083
+        },
+        {
+          "level": 15,
+          "x": 5619,
+          "z": 13084
+        },
+        {
+          "level": 15,
+          "x": 5620,
+          "z": 13083
+        },
+        {
+          "level": 15,
+          "x": 5620,
+          "z": 13084
+        }
+      ],
+      "gridHash": "sha256:1e36e8582620a52e2d20938188388a22e2dea079654f3eaf4352c6f4a162f03a",
+      "withinFiveCentimetresOrBelow": 49,
+      "count": 49,
+      "largestSignedDeltaMetres": -0.45
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5619-13083",
+      "hash": "sha256:f78e32278f3f365b75b34997ddbe4353302deec3d38a315e183116ed6bde5ed8"
+    },
+    {
+      "path": "hd-15-5619-13084",
+      "hash": "sha256:ea84763abd9ed3a49bdfeca83140ef7d92c52ba1b641e84f2d6920710a52d76a"
+    },
+    {
+      "path": "hd-15-5620-13083",
+      "hash": "sha256:252962f0ac2c1c82b8314b29b949a8e39be006f3f80f3a86928a033df8780536"
+    },
+    {
+      "path": "hd-15-5620-13084",
+      "hash": "sha256:8537bba9ca934ae996161f53c90f646b0e72dc148f1d0f87c2cb296605583c92"
+    },
+    {
+      "path": "world-13-1404-3270",
+      "hash": "sha256:48e49c26ac34c9ab984b68a671e8703676ed4caff2372ed2e4cbeeb9dfbf8906"
+    },
+    {
+      "path": "world-13-1405-3270",
+      "hash": "sha256:16c6fd8fd0d09e1270d1c2d5ecadc6417ee1845d80c4660086cd87cffbaa3e8d"
+    },
+    {
+      "path": "world-13-1404-3271",
+      "hash": "sha256:00da221958fa7b583e7eaebd1935e892866f7a6bf83e952f2ed60b7ecb3c0a98"
+    },
+    {
+      "path": "world-13-1405-3271",
+      "hash": "sha256:3464784492048a0193c6573e9c5862b783eddb2be0285afdce17a12278bb6018"
+    },
+    {
+      "path": "terrarium-14-2809-6541",
+      "hash": "sha256:dee03d5b7f106014bab9e10c6499fc4674aba1998c4864eadb77da33b85994eb"
+    },
+    {
+      "path": "terrarium-14-2810-6541",
+      "hash": "sha256:03705b6df4ebe5cbe6f1e4ec03fc1da71b39ac52c19ad56d99e66562e81936fb"
+    },
+    {
+      "path": "terrarium-14-2809-6542",
+      "hash": "sha256:8013080fd127916432f04f9363bde473b676f6be326bd1604417614b36e47ff5"
+    },
+    {
+      "path": "terrarium-14-2810-6542",
+      "hash": "sha256:9ac621c53d4d5c2d4555abdb72a08a74b4d6384dac1f68fbaee459cb3f883d68"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:f70bf9a78547cc9f0c41e5d1bb0eb40508e05141b80de7992d396d1d2c7cac26",
+      "camera": {
+        "eye": [
+          0,
+          1136,
+          0
+        ],
+        "look": [
+          0,
+          129.92000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:eda6b8cda75ef6615b70e665fca36278dbb2c07e059edc95638530a42d4decda",
+      "camera": {
+        "eye": [
+          1122.395964167822,
+          590.4112,
+          290.63849740532544
+        ],
+        "look": [
+          0,
+          129.92000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7fa0341fbd7b3a5f79526ea0f074a7504a2abf955ee4f213af4610532a43acc6",
+      "camera": {
+        "eye": [
+          -1122.395964167822,
+          590.4112,
+          -290.63849740532544
+        ],
+        "look": [
+          0,
+          129.92000000000002,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The low podium follows the diagonal block and the long face lines up with Seventh Street. The tower stands clear of adjoining high rises. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

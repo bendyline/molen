@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pampulha_art_museum",
   "inputHash": "sha256:8c8ea6b2ce51dc3a21329ead64db7349fdadd8bf05b83e2b19efbb448a9024db",
+  "sourceHash": "sha256:3d1cfe2d513a1065c977e2230eff45bdae685fd94c996267109d5e47ccc6a495",
+  "runtimeHash": "sha256:6dea6dd16f3095b159fd88ffab5ca6e10a71443013702bd52ad3d01e6a772406",
   "placementHash": "sha256:5d5d1d9c90e8b7aa0cd5b2b5ceddd34b3675ff854c78313e4793b028ae55cd23",
   "entry": {
     "id": "pampulha.art.museum",
@@ -69,5 +71,227 @@
     "source": "https://www.openstreetmap.org/way/217644870",
     "note": "Y = 0 is the top of the knoll, graded level at 804 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.464405,
+    "anchor": [
+      -43.9737289,
+      -19.8519205
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -13,
+          34.5,
+          -1.6,
+          -1.52,
+          -1.48
+        ],
+        [
+          -18,
+          30,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          16.5,
+          27,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          16.5,
+          21.55,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -15.5,
+          21.55,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          12,
+          33.5,
+          -1.6,
+          -1.83,
+          -1.93
+        ],
+        [
+          -22.3,
+          21.48,
+          -3.2,
+          -3.2,
+          -3.2
+        ],
+        [
+          22.48,
+          21.48,
+          -3.2,
+          -3.2,
+          -3.2
+        ],
+        [
+          22.48,
+          -3.2,
+          -3.2,
+          -3.2,
+          -3.2
+        ],
+        [
+          -22.3,
+          -3.2,
+          -3.2,
+          -3.2,
+          -3.2
+        ],
+        [
+          -4.83,
+          -4.45,
+          -3.2,
+          -3.2,
+          -3.2
+        ],
+        [
+          -5.01,
+          -3.03,
+          -3.2,
+          -3.2,
+          -3.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.4813846099855255,
+          "half": -1,
+          "probes": 67,
+          "below": 67,
+          "maxEmbed": 3.200002431869507,
+          "minY": 800.7999877929688
+        },
+        {
+          "maxGap": -1.5999658107757568,
+          "half": 1,
+          "probes": 28,
+          "below": 28,
+          "maxEmbed": 3.200002431869507,
+          "minY": 800.7999877929688
+        }
+      ],
+      "base": 804,
+      "baseR": 804,
+      "structure": 804,
+      "modelMin": 800.7999877929688,
+      "modelMax": 814.7000122070312,
+      "planetGaps": [
+        -3.200002431869507,
+        -3.200002431869507,
+        0.009782859174265468
+      ],
+      "regionalGaps": [
+        -3.200002431869507,
+        -3.200002431869507,
+        -0.0031701180212166946
+      ],
+      "baseVertices": 381,
+      "mappedParts": 1,
+      "nearby": 0
+    },
+    "siteGrades": [
+      "pampulha-art-museum-main-block",
+      "pampulha-art-museum-drum"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 12381,
+          "z": 18228
+        }
+      ],
+      "gridHash": "sha256:2ad9218d2ea683baf012ea6d25e57eafec39d969a98d0160ccc883fed330413c",
+      "withinFiveCentimetresOrBelow": 48,
+      "count": 48,
+      "largestSignedDeltaMetres": -3.15
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-12381-18228",
+      "hash": "sha256:b42b6c2fa5466626233f2c7af8a6840dcedfb61a7f542e9d5f27246039e784d2"
+    },
+    {
+      "path": "world-13-3095-4557",
+      "hash": "sha256:8691b9c2760668db45ca19d47f72896e2c817c716b017946d0171a4cc97311ca"
+    },
+    {
+      "path": "terrarium-14-6190-9114",
+      "hash": "sha256:2fe09d4f4e558571c0e44a24100a98630c9da9794706e068cc879e2d2ee4a7c7"
+    },
+    {
+      "path": "pampulha_art_museum-stage.json",
+      "hash": "sha256:59fec6ed6bbfb080b0ae4d2a6f164c7780b23ca0ab96b78643238c97c41aa5bb"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:70eba7eebcdcf6ad5542ebd417f22e8fc551eca8c2854a0b6bdacb39e9717daa",
+      "camera": {
+        "eye": [
+          0,
+          1604,
+          0
+        ],
+        "look": [
+          0,
+          808.36,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4504a648c9078d952fe19ff0af5b4204195d310983b1723aff9d0ef3fedeb767",
+      "camera": {
+        "eye": [
+          33.274146723901005,
+          856.2546,
+          -115.90643907547289
+        ],
+        "look": [
+          0,
+          808.36,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:34f7cabff1d22307949a8a5d2bc201d8edd65097a7cd6923456698d84bc04462",
+      "camera": {
+        "eye": [
+          -33.274146723901005,
+          856.2546,
+          115.90643907547289
+        ],
+        "look": [
+          0,
+          808.36,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The museum sits inside the point of land, clear of water on three sides. The leveled knoll supports the gallery. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The water edge is illustrative at the recorded level."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hernando_de_soto_bridge",
   "inputHash": "sha256:05058b80a624dfcf536d8bf03a152ad99bb07c49479930d0cd765de8240a8432",
+  "sourceHash": "sha256:9674c2da0beaca9c186225d21dca375073baaed41c4b4e51d12185ca56aa7435",
+  "runtimeHash": "sha256:ebe0a7a48137834b88add54a4610169cfb56324b30b1daecd6319763dcae9092",
   "placementHash": "sha256:33d470b86acaa84f32a702a19e5f7d33d62868f299d90fde383ddc9b78e892b9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hernando.de.soto.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "hernando.de.soto.bridge",
     "title": "Hernando de Soto Bridge",
@@ -3133,5 +3141,300 @@
     "source": "https://www.openstreetmap.org/#map=16/35.1531/-90.0616",
     "note": "Origin on the middle pier, +X to Memphis (due east), +Z downstream. replaceRoads takes the two carriageways of Interstate 40 and the ramps to Riverside Drive, Front Street and Jackson Avenue off between the ends of the model. No mapped building stands on the line of the bridge; low ones under the exit ramp stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid samples the open elevation tiles with site grades, excluding road and water grading. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/#map=16/35.1531/-90.0616",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:ab1ec9247b601cc0e4ba9d079ec6979ad0b2abfe4d08f023d5739da0147cf19b",
+  "fixtureHash": "sha256:97c12f4c3ec03cffc75e46409aa5aaea9620eb5320c490a2d5aaac3ca0d86d4a",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d6778f28a9fd33fad8fe694b0f576003587d60693b6f7a51d28c02529cc6ad19",
+      "camera": {
+        "eye": [
+          0,
+          1112.8,
+          0
+        ],
+        "look": [
+          0,
+          62.8,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:78fe4c634d38ed33ab1f50b0592ed2e7c2a01f6ed1f2dd9a4d5cbe22bcf5967e",
+      "camera": {
+        "eye": [
+          1859.2509155273438,
+          608.6096339416504,
+          2650.1327734375
+        ],
+        "look": [
+          -157.4996337890625,
+          101.30650131225585,
+          41.80206298828125
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c56f76839e13e547d6f3bd9b7950b9cbc76cbb55f3f0aaf7978507a6e9fa3f68",
+      "camera": {
+        "eye": [
+          -2093.5801611328125,
+          467.8660906982422,
+          -2942.9887500000004
+        ],
+        "look": [
+          -157.4996337890625,
+          89.66500091552734,
+          41.80206298828125
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:50ebb4a5341ca112d99e3f07d4000003999e1728dd08ad52e141f78fb9add7a7",
+      "camera": {
+        "eye": [
+          60,
+          71.8,
+          520
+        ],
+        "look": [
+          60,
+          102.8,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:3ecd23a8854a0323220c4c553a7a59929d7e54a6bc3e348a2a4295ba2e2c228d",
+      "camera": {
+        "eye": [
+          470,
+          86.8,
+          150
+        ],
+        "look": [
+          60,
+          110.8,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 4506,
+    "resolution": 225,
+    "buildingPieces": 3853,
+    "removedBuildingIds": [],
+    "identifiedFeatures": [
+      4720317646398311
+    ],
+    "bottomRanges": [
+      [
+        -9.130140860115489,
+        -8.533137559890747,
+        -8.533137559890747
+      ],
+      [
+        -8.66445575197963,
+        -8.485197856863351,
+        -8.467300028055433
+      ]
+    ],
+    "baseVertices": 2748,
+    "modelMin": 53.77000045776367,
+    "modelMax": 152.35000610351562,
+    "grades": [
+      {
+        "name": "memphis-pyramid-site",
+        "hash": "sha256:ebe5aadae32a1a4d640dd8fa557f87dcbb7ecb61846e658bf56d276e2b17e2d6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2046-3240",
+      "hash": "sha256:fcb735bd50cfee779f6408c4c56df8e14f57cbc53ef8bcb000c5c92325d4c711"
+    },
+    {
+      "path": "hd-15-8184-12960",
+      "hash": "sha256:f6612f1d22bcae3bfdb1f32e748079546ef067e4cc88f1b231a63168db08abae"
+    },
+    {
+      "path": "hd-15-8184-12961",
+      "hash": "sha256:7ef2779bec3ae5b2ef9e34c6fac2ebe69a3b31d92eed096312442b4772f8288c"
+    },
+    {
+      "path": "hd-15-8184-12962",
+      "hash": "sha256:b07a6c32212d81eaed639805d05cee631024fd2a299a83f52bb2bd3ff2a708d6"
+    },
+    {
+      "path": "hd-15-8184-12963",
+      "hash": "sha256:df68b220d9f9b24211cf319467e4129bc350217373ee6f0774528c1134c74fc5"
+    },
+    {
+      "path": "hd-15-8184-12964",
+      "hash": "sha256:294ae347eea550c740390991205b0ad3b2fcb253f7cc402c272192d0e59ee338"
+    },
+    {
+      "path": "hd-15-8185-12960",
+      "hash": "sha256:c6008a7c2a767cddebf9878ed5929c3d778e96fe14b2bf6c3a625319bff53ee7"
+    },
+    {
+      "path": "hd-15-8185-12961",
+      "hash": "sha256:44b27155521b991721ac85843fa619651e62887f28dfe7380963ab32f3cdd5ae"
+    },
+    {
+      "path": "hd-15-8185-12962",
+      "hash": "sha256:35a8369a0cf56efffdc39ef787c201ff364f959e695621c2a28aca718543b1dc"
+    },
+    {
+      "path": "hd-15-8185-12963",
+      "hash": "sha256:fa33279f3ba3a360d063245c8d94d0545bfac1b01ba9ca0a3e4f2a7ba2503459"
+    },
+    {
+      "path": "hd-15-8185-12964",
+      "hash": "sha256:f6e04f84ea4f7f0a8c70a410e446b597a7118c8956527e2e6eddfb18c7b0abe7"
+    },
+    {
+      "path": "hd-15-8186-12960",
+      "hash": "sha256:7fad999ac790a73d66e2a9ec9de782b35dba60476ddb4b18b81b89086a129b11"
+    },
+    {
+      "path": "hd-15-8186-12961",
+      "hash": "sha256:0ecf1fee24c6415f83aaad9dbc5bed38130752b3d14da7fea0a2bc5bf7bc711a"
+    },
+    {
+      "path": "hd-15-8186-12962",
+      "hash": "sha256:8a80f16e768577094739834df1ef8472947d0174a6bf2e65bacb90b90ae2f478"
+    },
+    {
+      "path": "hd-15-8186-12963",
+      "hash": "sha256:c00fcb2563a632239becb4901f2c8c5931fe9c7b0e6696cc5545c677a2ada352"
+    },
+    {
+      "path": "hd-15-8186-12964",
+      "hash": "sha256:ffc2287ea1c063183655a1b366fcce80a77def25fbc6dfaf3415eb9a64b4b508"
+    },
+    {
+      "path": "hd-15-8187-12960",
+      "hash": "sha256:36efaaf09e50edcce1c9a54633c40b4fa7de4602e4286f3b3c39ba149355520e"
+    },
+    {
+      "path": "hd-15-8187-12961",
+      "hash": "sha256:c63bdec84fe5b57c49843bfcd99075976f8429aca8b9191d4d53915e61cde5d4"
+    },
+    {
+      "path": "hd-15-8187-12962",
+      "hash": "sha256:07b0d375ed56c06dc96281376fbf937d1e8ebe9c21c52e648fc833d96a54d976"
+    },
+    {
+      "path": "hd-15-8187-12963",
+      "hash": "sha256:07ade77d61bf287dfa2396dfd4d7338518ed203ecfbc9faf272032e1b24a7093"
+    },
+    {
+      "path": "hd-15-8187-12964",
+      "hash": "sha256:bb169b8b0b8816207c8b957b26377f726a02486dc558587351d9d363309a5ce4"
+    },
+    {
+      "path": "hd-15-8188-12960",
+      "hash": "sha256:af45794d261d27c6fb360cd176fe1b6bfa8ec8246a841f369e01d8da683cc201"
+    },
+    {
+      "path": "hd-15-8188-12961",
+      "hash": "sha256:c11f5d7638aeb3b3b843a4abaa5545ffc10a89724b4df2cdce6e85e845f4564a"
+    },
+    {
+      "path": "hd-15-8188-12962",
+      "hash": "sha256:0924221bdf7274554c74a201f9e275b1a14c4bbddacd2ef2c36911048947e5a8"
+    },
+    {
+      "path": "hd-15-8188-12963",
+      "hash": "sha256:5bfeac11ae13efb938a3e8426233620b4e90622ec9edba8dc224346282e2a1cb"
+    },
+    {
+      "path": "hd-15-8188-12964",
+      "hash": "sha256:d902b4f7e55eb8d6b92e11a8c42794eef515123ad946a84c6ede1fdf3bfd2da2"
+    },
+    {
+      "path": "world-13-2047-3240",
+      "hash": "sha256:d1476aab37788e92e97117e0dc67ee31c420a352d952f88e5e96ef2faf4e181b"
+    },
+    {
+      "path": "world-13-2046-3241",
+      "hash": "sha256:733b60c4161defeaaf777f8897de9653982611f2e1286b60aca117f90e2e4c1e"
+    },
+    {
+      "path": "world-13-2047-3241",
+      "hash": "sha256:f72159a49dcf43865d3193526a6b12cc2f46f0a1ef1a20091d047bae12aa96ad"
+    },
+    {
+      "path": "14-4092-6480.png",
+      "hash": "sha256:3387eaf23e46e8098c5e12cdf42239d5483ca00ce21907e6d480f8dfb42e4048"
+    },
+    {
+      "path": "14-4093-6480.png",
+      "hash": "sha256:3b9e9092e3cb2c8f65f4aa102390249c5751ed36bac072bcede4407f81f2e103"
+    },
+    {
+      "path": "14-4094-6480.png",
+      "hash": "sha256:2772d69b243a9868807f7ff4b170928abb0fa9ecb0475bdc675a30f5f5fccc80"
+    },
+    {
+      "path": "14-4092-6481.png",
+      "hash": "sha256:ffd279442818e72f329d4d83d11b5be1a5b82167fedd26fb553af9db7b99785b"
+    },
+    {
+      "path": "14-4093-6481.png",
+      "hash": "sha256:b1c0db7b135e96dc33c42abd26f31b20b8f6a7c6f38b023e690e0f4494dcafb4"
+    },
+    {
+      "path": "14-4094-6481.png",
+      "hash": "sha256:7627c3ce25b2941a5a11cbc7c11c5122265babec1b6ab23bf39ca587a535397c"
+    },
+    {
+      "path": "14-4092-6482.png",
+      "hash": "sha256:ec138d1b0a53c9c247b494115f22866bffb67b14b3845cb67370e43451b43b0c"
+    },
+    {
+      "path": "14-4093-6482.png",
+      "hash": "sha256:ba2c6367f050d53cac9abd6781d6c05138cac5ebc8a2ed1695add32d536ba62c"
+    },
+    {
+      "path": "14-4094-6482.png",
+      "hash": "sha256:89b3c15e6652abc53847787a31d5537238060cef527e17e4b51f6bacd160f0cd"
+    }
+  ],
+  "notes": "The arches cross the mapped channel west to east, with the ramps spreading into Memphis on the east side. The middle support enters the terrain and no building replacement is required. The city-side buildings remain. This isolated preview leaves out water, surface roads and ramp traffic connections."
 }

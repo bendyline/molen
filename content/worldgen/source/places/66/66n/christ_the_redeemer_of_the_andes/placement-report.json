@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.christ_the_redeemer_of_the_andes",
   "inputHash": "sha256:28f039d0849228970cccd903966c26c874a9fbabdb02fd23da0775c61fb551f1",
-  "placementHash": "sha256:b9634bd41d375ca329729e4223ba561bcd05d187685106b9ca482eb65b7bce5e",
+  "sourceHash": "sha256:94da94ba2eb58c656fff45d104c896a211b44a7afa689266a1b180a7d2d9b5dc",
+  "runtimeHash": "sha256:137a96699ead359427bcac429dfb4f974c797ee8fe64aecd207a22414be050f8",
+  "placementHash": "sha256:10f9b5e63b582af420ac98892943a9839c390bf44e96cbdcc90a212e94567bf5",
   "entry": {
     "id": "christ.the.redeemer.of.the.andes",
     "title": "Christ the Redeemer of the Andes",
@@ -19,11 +21,269 @@
       "wikidata": "Q69992",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/1377591094",
-    "note": "Y = 0 is the forecourt at 3,833.5 m; the grade christ-the-redeemer-of-the-andes-terrace levels it. +Z is the front, north-west along the border. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Y = 0 is the forecourt at 3,833.5 m; the grade christ-the-redeemer-of-the-andes-terrace levels it. +Z is the front, north-west along the border. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Replaces the generic box over the pedestal, leaving the flagpoles and nearby buildings independent.",
+    "buildingCutout": {
+      "outline": [
+        [
+          3.1,
+          3.8
+        ],
+        [
+          -3.6,
+          3.9
+        ],
+        [
+          -3.4,
+          -3
+        ],
+        [
+          3.2,
+          -3
+        ]
+      ],
+      "minimumCoverage": 0.85,
+      "basis": "Only the mapped pedestal under the statue. OSM via Protomaps HD 20261127 z15, polygon 4731563541689241 in local metres rounded to 0.1 m. The separate building 28 m ahead is outside."
+    },
+    "bounds": [
+      -70.0708542,
+      -32.8253932,
+      -70.0706638,
+      -32.8252046
+    ]
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 4.10676,
+    "anchor": [
+      -70.0707538,
+      -32.8252965
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          0.34,
+          2.95,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -0.82,
+          3.42,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          0.34,
+          3.42,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -0.82,
+          2.95,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -3.4,
+          3.4,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          3.4,
+          3.4,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          3.4,
+          -3.4,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -3.4,
+          -3.4,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -9.35,
+          -0.05,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -8.25,
+          -0.05,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -8.25,
+          -1.15,
+          -1.4,
+          -1.4,
+          -1.4
+        ],
+        [
+          -9.35,
+          -1.15,
+          -1.4,
+          -1.4,
+          -1.4
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.10018491744995117,
+          "half": -1,
+          "probes": 8,
+          "below": 8,
+          "maxEmbed": 1.3999896049499512,
+          "minY": 3832.10009765625
+        },
+        {
+          "maxGap": -0.10018491744995117,
+          "half": 1,
+          "probes": 8,
+          "below": 8,
+          "maxEmbed": 1.3999896049499512,
+          "minY": 3832.10009765625
+        }
+      ],
+      "base": 3833.5,
+      "baseR": 3833.5,
+      "structure": 3833.5,
+      "modelMin": 3832.10009765625,
+      "modelMax": 3847.60009765625,
+      "planetGaps": [
+        -1.3999896049499512,
+        -1.3999896049499512,
+        0.06192445755004883
+      ],
+      "regionalGaps": [
+        -1.3999896049499512,
+        -1.3999896049499512,
+        0.06192445755004883
+      ],
+      "baseVertices": 63,
+      "mappedParts": 0,
+      "nearby": 3
+    },
+    "siteGrades": [
+      "christ-the-redeemer-of-the-andes-terrace"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 10005,
+          "z": 19550
+        },
+        {
+          "level": 15,
+          "x": 10006,
+          "z": 19550
+        }
+      ],
+      "gridHash": "sha256:c2e0e7c26b9619ac84dba8d29132365b7bbfea0c867c554182f9ba2d41da2079",
+      "withinFiveCentimetresOrBelow": 12,
+      "count": 12,
+      "largestSignedDeltaMetres": -1.4
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-10005-19550",
+      "hash": "sha256:838db615edc85a7ce4d7fe2161df97b3cd136342fc2db0c6bb44f8d7bc03a67a"
+    },
+    {
+      "path": "hd-15-10006-19550",
+      "hash": "sha256:edad15757670db81a2a24bbead5510102cc380b6520e3c2982e2efcb70787e19"
+    },
+    {
+      "path": "world-13-2501-4887",
+      "hash": "sha256:b3bde67c4493f7514b0b506c53cf084406b58d1ccd508fd9ea67594e37b46d2e"
+    },
+    {
+      "path": "terrarium-14-5002-9775",
+      "hash": "sha256:76d55aa565c5408cb0cf686627affbe756d2e98828464a47d403810d7dd8803c"
+    },
+    {
+      "path": "terrarium-14-5003-9775",
+      "hash": "sha256:0d7eefb39830493677bb45a4626010a8075bb1e81f701315bf2bb0f02b92870a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8bde39d8003333accd86a7e8e12e55d5127231c693e85e05b9565e074fc07cd2",
+      "camera": {
+        "eye": [
+          0,
+          4633.5,
+          0
+        ],
+        "look": [
+          0,
+          3835.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:56766d64f2432991cdf4efaee7ae240013507674fe283982d5405905bb892d9a",
+      "camera": {
+        "eye": [
+          -48.71098491237047,
+          3855.073,
+          -10.28062414772641
+        ],
+        "look": [
+          0,
+          3835.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c19b8837970c54ecf13ee7640ab4c4ad6c53249deb190e93cfd79be9a8e2591b",
+      "camera": {
+        "eye": [
+          48.71098491237047,
+          3855.073,
+          10.28062414772641
+        ],
+        "look": [
+          0,
+          3835.3,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The mapped pedestal had a procedural roof across the plaques. Only its roughly seven metre square now yields to the statue. The NW-facing front and flag bases meet the terrace. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mission_san_xavier_del_bac",
   "inputHash": "sha256:fcdc4616aa2e44764718ecc0152ce7c5c083bb56d59449b12df8aa8b89c4330f",
+  "sourceHash": "sha256:d8ad852c7b1427aa76a2f01bb405cb25cf4bd0eb4c79dd8a982b552fb0e9409c",
+  "runtimeHash": "sha256:4fce92c4a6138d16011eb67b0b43f41ebc39a39c73f400b5fdf1ae9ec2738a55",
   "placementHash": "sha256:944845a45f66d90269d65b67eba4e7b82af77f821582f377203e5085d6c993e9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mission.san.xavier.del.bac",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "mission.san.xavier.del.bac",
     "title": "Mission San Xavier del Bac",
@@ -129,5 +137,168 @@
     "source": "https://www.openstreetmap.org/ (buildings 35184593644855 and 35184593644856 in the zoom-15 tiles)",
     "note": "+Z looks south out of the church. The outline takes in both courts, the forecourt and the garden of the mortuary chapel. The ground is levelled at 766.9 m, 0.3 m below the doors and paving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (buildings 35184593644855 and 35184593644856 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:0f3a1587ad827d9f92c5d4f4f3fcc97abd4c45e0ca30518bed4a40c557696939",
+  "fixtureHash": "sha256:fa21e0d92108be23a1d78c53a4f57afdc2e6e13888de1275380163e968118940",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6c37877be2b219d6b3011a73f7cbf7e5e8eb626e5562ed0da29e788eb6321bcc",
+      "camera": {
+        "eye": [
+          0,
+          1817.2,
+          0
+        ],
+        "look": [
+          0,
+          767.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:b915f1c387ef6a68ce62f8a9cb52477b3cc8cb2e53965859968ca29ffabbb1cf",
+      "camera": {
+        "eye": [
+          80.65125179290771,
+          801.613900718689,
+          85.10985103607177
+        ],
+        "look": [
+          8.272500991821289,
+          777.821000328064,
+          -8.5
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:92d4f6337e393cf06552ca5e51a5ffd645b136dc21d3f6a2d0416ac8562fa1dc",
+      "camera": {
+        "eye": [
+          -61.211099777221676,
+          801.5046008300782,
+          -115.62055118560792
+        ],
+        "look": [
+          8.272500991821289,
+          774.6100002288819,
+          -8.5
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:17d10c14f29e3a6315b5cada2b69746bec44cbbb84d6778ffad3b25b4b787b66",
+      "camera": {
+        "eye": [
+          -14,
+          770.2,
+          56
+        ],
+        "look": [
+          0,
+          777.2,
+          12
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:12acef667ced3e282c263909dd74a56ad2ebd4eb0706d25fcddb7bcedc6daacd",
+      "camera": {
+        "eye": [
+          5,
+          770.2,
+          34
+        ],
+        "look": [
+          0,
+          774.2,
+          16
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 170,
+    "resolution": 137,
+    "buildingPieces": 6,
+    "removedBuildingIds": [
+      35184593644855,
+      35184593644856
+    ],
+    "identifiedFeatures": [
+      35184593644855,
+      35184593644856
+    ],
+    "bottomRanges": [
+      [
+        -1.5376890079348868,
+        -1.2999975681304932,
+        -1.0577292893940466
+      ],
+      [
+        -1.2999975681304932,
+        -1.2999975681304932,
+        -1.2999975681304932
+      ]
+    ],
+    "baseVertices": 1821,
+    "modelMin": 765.5999755859375,
+    "modelMax": 791.9000244140625,
+    "grades": [
+      {
+        "name": "mission-san-xavier-del-bac-courts",
+        "hash": "sha256:3967ce37a88d8047ec3df7350e4b80924c6073ef67c4dc4997f486b35b175744"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1569-3323",
+      "hash": "sha256:49ebbafb2707c278c0bab4920dbf2017b874969127ec2742702da9fd6c81b6b9"
+    },
+    {
+      "path": "world-13-1570-3323",
+      "hash": "sha256:12577111e1e3b9cc156fb7ecfc087026e1ff55f8069adaf618715214de454055"
+    },
+    {
+      "path": "hd-15-6279-13295",
+      "hash": "sha256:169459f9895ba4d5403f3b1db58edbf0cdf60b8917a6b6d249d538342bc39334"
+    },
+    {
+      "path": "14-3139-6647.png",
+      "hash": "sha256:0bba2de575d4dfd30e9a6ba8ebfe0eda1647cc31ee939fe669767e342a5105e4"
+    }
+  ],
+  "notes": "The doorway faces south across the low forecourt wall. Both mapped footprints clear and the courts extend north in line with the plan. The graded site meets the paving below the doors."
 }

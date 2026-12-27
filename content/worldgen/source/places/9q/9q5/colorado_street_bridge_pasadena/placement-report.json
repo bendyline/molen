@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.colorado_street_bridge_pasadena",
   "inputHash": "sha256:d300a4fc35aede4e89162d99daa5a081ab30937f12a5e4a5e183e418dfcd345e",
+  "sourceHash": "sha256:f8272f0cafc72e5aaaa23f1386bd1d119e9e7dd6506f0bbcf01d82847f4edba3",
+  "runtimeHash": "sha256:be55b2a5aa0ea6521112570c930e80b3a66547d377b79220a37ea96c23fedb07",
   "placementHash": "sha256:a395cc47916972693c3e68c323cf9c58b4da234d48c5c0e93600756c1800678d",
   "entry": {
     "id": "colorado.street.bridge.pasadena",
@@ -569,5 +571,251 @@
     "source": "https://www.openstreetmap.org/way/17043345",
     "note": "Origin beside the middle of the road, +X east, +Z south (heading 0). replaceRoads takes the mapped bridge and its sidewalks out from 10 m past its western end to the fork in the east and gives the streets the deck's height there. Linda Vista Avenue, Arroyo Boulevard, the paths and the Parker-Mayberry bridge pass under the arches and stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -118.1652,
+      34.1445
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -63.41,
+          -8.46,
+          -3.5,
+          -5.73,
+          -1.83
+        ],
+        [
+          -63.62,
+          -4.96,
+          -3.5,
+          -5.81,
+          -1.85
+        ],
+        [
+          -63.92,
+          -0.27,
+          -3.5,
+          -5.91,
+          -1.85
+        ],
+        [
+          -64.13,
+          3.22,
+          -3.5,
+          -5.92,
+          -1.84
+        ],
+        [
+          -57.91,
+          -8.11,
+          -3.5,
+          -8.18,
+          -4.06
+        ],
+        [
+          -58.13,
+          -4.62,
+          -3.5,
+          -8.28,
+          -4.12
+        ],
+        [
+          -58.66,
+          3.57,
+          -3.5,
+          -8.39,
+          -4.14
+        ],
+        [
+          -58.43,
+          0.07,
+          -3.5,
+          -8.41,
+          -4.14
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.832807463395966,
+          "half": -1,
+          "probes": 8,
+          "below": 8,
+          "maxEmbed": 4.1448442770006295,
+          "minY": 217.6999969482422
+        },
+        {
+          "maxGap": null,
+          "half": 1,
+          "probes": 0,
+          "below": 0,
+          "maxEmbed": null,
+          "minY": null
+        }
+      ],
+      "ends": [
+        [
+          260.79,
+          255.28,
+          258.02
+        ],
+        [
+          273.06,
+          271.96,
+          271.56
+        ]
+      ],
+      "base": 221.2,
+      "baseR": 221.2,
+      "structure": 221.2,
+      "modelMin": 217.6999969482422,
+      "modelMax": 276.8276062011719,
+      "planetGaps": [
+        -8.406464237447835,
+        -5.920267203463936,
+        -5.729218704110281
+      ],
+      "regionalGaps": [
+        -4.1448442770006295,
+        -1.8529568804012797,
+        -1.832807463395966
+      ],
+      "baseVertices": 24,
+      "mappedParts": 1,
+      "nearby": 250
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5627,
+          "z": 13073
+        },
+        {
+          "level": 15,
+          "x": 5627,
+          "z": 13074
+        },
+        {
+          "level": 15,
+          "x": 5628,
+          "z": 13073
+        },
+        {
+          "level": 15,
+          "x": 5628,
+          "z": 13074
+        }
+      ],
+      "gridHash": "sha256:5428e9587498eff3ffc4494b863da5d117223ed3b5d5815b15a4114f3fee17ce",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -5.73
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5627-13073",
+      "hash": "sha256:08828fcdcef851fd5404f78daa2ebde0d3a562a9b09218ce1d0e5f6070001c3f"
+    },
+    {
+      "path": "hd-15-5627-13074",
+      "hash": "sha256:fc586b8b33a2538e3d10c43bd24fa8310b430e8ef3cd04e9d3385fff9a133db3"
+    },
+    {
+      "path": "hd-15-5628-13073",
+      "hash": "sha256:99cc9bf3b7066ce7bba2bf39af958d145c2602c3c69d1e595ebb90e348e6e473"
+    },
+    {
+      "path": "hd-15-5628-13074",
+      "hash": "sha256:f4dc7a25f72730e1bbd8ecbde15c0c33bd30015ee4e0a7c32cb3644fad4c71be"
+    },
+    {
+      "path": "world-13-1406-3268",
+      "hash": "sha256:2c655c689613e1c5984d35b089ba1e618f43be47fc7d5f1fe6666fa9e5798899"
+    },
+    {
+      "path": "world-13-1407-3268",
+      "hash": "sha256:5349ae8c12442bc74a36925bd5eb0bc652cd1be3c97fa6cd74d197d3436173bc"
+    },
+    {
+      "path": "terrarium-14-2813-6536",
+      "hash": "sha256:9735c377dfc71dbf525a7481270e091f8adc42d682f0a09b6a0c40de841e2851"
+    },
+    {
+      "path": "terrarium-14-2814-6536",
+      "hash": "sha256:8d6ae99e4069877e9e2cb943ad0b04b09849df7dd16d703d76cb7b41f67fcc1d"
+    },
+    {
+      "path": "terrarium-14-2813-6537",
+      "hash": "sha256:5708a73d3f13433d6a6f57153faf8732ee17f44a8c465640214670affa07329c"
+    },
+    {
+      "path": "terrarium-14-2814-6537",
+      "hash": "sha256:e79c6990e3062bfbcd2325a544239ffa0f6e6d7392327f56f8a9b33a91a4973c"
+    },
+    {
+      "path": "colorado_street_bridge_pasadena-stage.json",
+      "hash": "sha256:1aa6cded0accc7bb15b5b810d41e9958b83d73cdfc78b401373e95b8026cd261"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:03e1e7ec0d54642257afb1062aabdd8acbb85d2b31c6f382b6aff2a6c170e1bb",
+      "camera": {
+        "eye": [
+          0,
+          1021.2,
+          0
+        ],
+        "look": [
+          0,
+          252.39999999999998,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5ccbffb82c75ad3451e2920efe1de87518e6c974d7775377eadff25ad2793e41",
+      "camera": {
+        "eye": [
+          0,
+          429.30349,
+          990.969
+        ],
+        "look": [
+          0,
+          252.39999999999998,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:db4809144f5fac6baae3747970123713c74f9062f86a001f14652a81485f0d5d",
+      "camera": {
+        "eye": [
+          0,
+          429.30349,
+          -990.969
+        ],
+        "look": [
+          0,
+          252.39999999999998,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The bridge crosses the arroyo on an eastward bend. The replacement road profile controls the two approach heights above the raw terrain. The deepest pier samples reach ground. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. Bridge ends use the mapped transport alignment."
 }

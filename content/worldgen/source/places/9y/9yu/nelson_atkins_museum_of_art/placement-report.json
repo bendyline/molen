@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.nelson_atkins_museum_of_art",
   "inputHash": "sha256:2da79bd242c45862349118f6508ae315264139027bd8c20158c72d40efe3477c",
+  "sourceHash": "sha256:3f7afc516e268b27ffa32072b3c0c690a15c8c2344b4b8099601edecac5d212e",
+  "runtimeHash": "sha256:f59c7c26604da9880e09a29ed1162368b70392651e74e36234a452d0da0797b4",
   "placementHash": "sha256:286b97a4f821ab70e2c75d07d854feef8a77542c58a0c0cadd0a591b9c144140",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "nelson.atkins.museum.of.art",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "nelson.atkins.museum.of.art",
     "title": "Nelson-Atkins Museum of Art",
@@ -321,5 +329,180 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin in the middle of the old building, +Z south, +X east. The outlines run 1.5 m or more outside the mapped old building and the five mapped pavilions. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:3e131f547b503df1cacd9cfedc00066d8ff6834f858fdfa1bb9801223dfaced2",
+  "fixtureHash": "sha256:89b3c5faff2a52044ee9855e02e382a8d08f9f2c7e57c226f3c5a113edcd1739",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:140a1d5e5d2aa0a068a2ccddf5eb08d6f6e8e56c7438c3eafb4bec4da66b2454",
+      "camera": {
+        "eye": [
+          0,
+          1332.4,
+          0
+        ],
+        "look": [
+          0,
+          282.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:03c18e2da0a38f355e2e17731ab6406221713b8eaa3ed4bc3fd370139f18f0c1",
+      "camera": {
+        "eye": [
+          204.5054132199329,
+          343.3916591072082,
+          291.38725467737737
+        ],
+        "look": [
+          26.898857662653484,
+          292.33300016403194,
+          41.11050930325501
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:73acf3aa6e4c4b0899f70bd84bcf6ffc398131000cabf99222145a075874e224",
+      "camera": {
+        "eye": [
+          -141.76843435196926,
+          333.68710624694825,
+          -243.86983747509728
+        ],
+        "look": [
+          26.898857662653484,
+          289.3300001144409,
+          41.11050930325501
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:33ce30c48e226dfd2bddf482d0bc1c95c91489ee2bf37e7d2a3b49d80dcaf360",
+      "camera": {
+        "eye": [
+          7.196719752767292,
+          327.4,
+          190.45526305355838
+        ],
+        "look": [
+          14.5773500266824,
+          282.4,
+          10.60664255075953
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:c5322a133cc8cc591b64f79deee26b02cb969c2ca089b496ba64d22944820bc5",
+      "camera": {
+        "eye": [
+          -41.06682248113341,
+          292.4,
+          -96.76526283384484
+        ],
+        "look": [
+          15.807455072334918,
+          288.4,
+          -19.368127533040283
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 496,
+    "resolution": 225,
+    "buildingPieces": 62,
+    "removedBuildingIds": [
+      52776573527469,
+      35184443640826
+    ],
+    "identifiedFeatures": [
+      52776573527469,
+      35184443640826
+    ],
+    "bottomRanges": [
+      [
+        -15.243850573053578,
+        -11.925260392107475,
+        -4.152604091588955
+      ],
+      [
+        -15.270310021467822,
+        -11.976565715186325,
+        -3.8746779417976995
+      ]
+    ],
+    "baseVertices": 10254,
+    "modelMin": 268.3999938964844,
+    "modelMax": 305.5,
+    "grades": [
+      {
+        "name": "nelson-atkins-museum-of-art-bloch-hill",
+        "hash": "sha256:fbcfdceaf3c50bcec4a7dff87a7cfe119c5c331caaed8e775ed753189aa99aee"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1943-3129",
+      "hash": "sha256:0dbce901817028903993c0ccbfd043f78289110f6635987df42832bbe0dda003"
+    },
+    {
+      "path": "hd-15-7774-12517",
+      "hash": "sha256:1d2b4c94d91767f2cf07b4b97ad194d2c86522bf40475d364ab9d5bae90f1714"
+    },
+    {
+      "path": "hd-15-7774-12518",
+      "hash": "sha256:346db168b9e00b28b23859c25724a4b0f2429dc0274b37dee8e370b1f7f6389c"
+    },
+    {
+      "path": "hd-15-7775-12517",
+      "hash": "sha256:9881591eb9dcab8cf5ffab171cc0828ff24b26e4a3492edb50245a32eed912a8"
+    },
+    {
+      "path": "hd-15-7775-12518",
+      "hash": "sha256:fbd87229ead8986ba5bad2cffd8be65ba3d1dffbcd35e46191604fae382e4de9"
+    },
+    {
+      "path": "14-3887-6258.png",
+      "hash": "sha256:e467004e2b7c3a13c0b7c4434ce4c3fc0eda82acbcdf716260e21ae60d25eea4"
+    },
+    {
+      "path": "14-3887-6259.png",
+      "hash": "sha256:d4b6f827ea80ad7c3dc97c291c9d28e3031378a830f582bd11cb93928b151342"
+    }
+  ],
+  "notes": "The portico faces south across the lawn and the new galleries descend on the east. Both mapped groups clear. High foundation walls visible in isolation disappear into the graded slope and the lower pavilion sits at its foot."
 }

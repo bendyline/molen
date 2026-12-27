@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rothko_chapel",
   "inputHash": "sha256:7a6b97afc35c2822b0bbcdc47765ffe6361f72cdbdea64478ec9412a5f4f8590",
+  "sourceHash": "sha256:b113449c5809c3a9a5e74cae6240443d1bb88708a3d533a26b6bd3ec87abb82e",
+  "runtimeHash": "sha256:11cf6ecc734818fe3721010d4e08aa7b49d1b27560ab950323b99f8ab46aa8ab",
   "placementHash": "sha256:89866f109322592a4c4f58f35d70ad75e848c6ffce8bfc00353b0fbdd853f17b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rothko.chapel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rothko.chapel",
     "title": "Rothko Chapel",
@@ -89,5 +97,157 @@
     "source": "https://www.openstreetmap.org/copyright",
     "note": "Replaces the chapel's mapped outline; the paved court, the pool and the walk to the street lie inside the cutout too, so that no trees grow through them. Nothing else is mapped there, and the 2024 orthophoto shows lawn and trees; the origin is the middle of the ground the model covers, which keeps the houses the World invents along streets off the lawn. The site is level within 0.3 m and is not graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:52a671923a2a887533e710ba01c7dca175a58a7585ca77abc800d779af92ab71",
+  "fixtureHash": "sha256:fa21e0d92108be23a1d78c53a4f57afdc2e6e13888de1275380163e968118940",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:4cf6709c914eda297b1cb3a4edb116b719498752e3cece66f37e0237141ee4a6",
+      "camera": {
+        "eye": [
+          0,
+          1065.4,
+          0
+        ],
+        "look": [
+          0,
+          15.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0b3cc766c1e966bf00a8519d3bbe7171b214b8fdc4712066e1fe4587a512ccdd",
+      "camera": {
+        "eye": [
+          54.19261997138384,
+          34.45699139595032,
+          66.63201767695301
+        ],
+        "look": [
+          -0.9841025982318176,
+          19.299385099411012,
+          -0.8788391661332361
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:053f964bd19e763c53eb528b9791f8b84c4e6da74b5331a196acd76b6cd6782c",
+      "camera": {
+        "eye": [
+          -54.297260424252684,
+          32.276096153259275,
+          -78.39912701687356
+        ],
+        "look": [
+          -0.9841025982318176,
+          18.120501232147216,
+          -0.8788391661332361
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:4fd51305e0c0e84742487ba59a00b386bb83f4d5e60ad724371cdbce462fa314",
+      "camera": {
+        "eye": [
+          -8.20782434429825,
+          21.4,
+          23.88046522857427
+        ],
+        "look": [
+          -13.287032765316892,
+          18.9,
+          -15.996867202467966
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:62909249879eda77e3046b58f62c5791435287d3ef64a38f7c448d8e57c4815e",
+      "camera": {
+        "eye": [
+          -40.142077091926005,
+          22.4,
+          -47.28275210630055
+        ],
+        "look": [
+          -13.449133039264579,
+          18.4,
+          -21.99467709451907
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 110,
+    "resolution": 137,
+    "buildingPieces": 3,
+    "removedBuildingIds": [
+      35184459745899
+    ],
+    "identifiedFeatures": [
+      35184459745899
+    ],
+    "bottomRanges": [
+      [
+        -1.2879095077514648,
+        -1.267851741344657,
+        -1.0496415885802435
+      ],
+      [
+        -1.2699844850242243,
+        -1.238950548918865,
+        -1.0175760776750167
+      ]
+    ],
+    "baseVertices": 225,
+    "modelMin": 14.199999809265137,
+    "modelMax": 24.468338012695312,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1925-3386",
+      "hash": "sha256:1305944ceb2343674c66a440faa63f6b01153a921f7fda1d216d611f28fdb703"
+    },
+    {
+      "path": "hd-15-7700-13546",
+      "hash": "sha256:d1af7fc53c96906c1b20c468033b6596c0f3e67c408e56068b8ae71c7ff7a642"
+    },
+    {
+      "path": "14-3850-6773.png",
+      "hash": "sha256:3948dc4dbfca99ec6bb693604afa965baba13f6de13c05cab2e60c8451b85388"
+    }
+  ],
+  "notes": "The entrance looks south along the pool axis, with the side path eastward. The chapel clears its mapped counterpart and its paving lies close to the nearly level ground."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.old_post_office_washington_d_c",
   "inputHash": "sha256:c69a8b33eb973694d6aeba7f135b2bd35cb66a8ceb2862febc8e8e7cf9ab6a8f",
+  "sourceHash": "sha256:c4684b53e74d951b2ad9b438a4f9e40efb9c82dae860c6f2e4e925a4655c82df",
+  "runtimeHash": "sha256:d4d7b62c6475c795e10c1dac85b86af3ac898d06394267c19d8abde1c189d3d5",
   "placementHash": "sha256:ffc1808dca1857b03c3a58da3851971d7c8ba02495af977c0e8100979a40af22",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "old.post.office.washington.d.c",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "old.post.office.washington.d.c",
     "title": "Old Post Office (Washington, D.C.)",
@@ -53,5 +61,159 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+X runs east, +Z south; the front looks north to Pennsylvania Avenue. The anchor is near the tower. Y = 0 is the levelled ground at 3.3 m, between the pavement in front and the lower street behind. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:f4127c74c44969cd159acd6e2ee532fc9b72a08c2c686747622d8d5b03cb08a8",
+      "camera": {
+        "eye": [
+          0,
+          803.3,
+          0
+        ],
+        "look": [
+          0,
+          24.412000885009764,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:a30e9a108c6426bfd594a37bb0857de8f49a105d5cb80f10333c0719ff35fad0",
+      "camera": {
+        "eye": [
+          126.89040531921388,
+          172.4872070922852,
+          302.12001266479496
+        ],
+        "look": [
+          0,
+          24.412000885009764,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:69d52cfa80e37129890d9bce0e6954cc28705e65005f828423564c1e922ce638",
+      "camera": {
+        "eye": [
+          -126.89040531921388,
+          172.4872070922852,
+          -302.12001266479496
+        ],
+        "look": [
+          0,
+          24.412000885009764,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:ccf6e616793d55afaf080e3462b83f4c680910b8dcaa4373c24cd751ae82b814",
+      "camera": {
+        "eye": [
+          92.95104389648436,
+          51.98864204101562,
+          221.31200927734375
+        ],
+        "look": [
+          0,
+          24.412000885009764,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:74936c7c377665758ccf639d779979b22558ee611948b518b3339c950729426c",
+      "camera": {
+        "eye": [
+          -89.58768375549317,
+          161.1449666168213,
+          -213.3040089416504
+        ],
+        "look": [
+          0,
+          24.412000885009764,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9372-12535",
+      "hash": "sha256:2aa7755959bf6c42018b93632d02dc57c0035a5bbe7df43010dfc019b265b797"
+    },
+    {
+      "path": "world-13-2343-3133",
+      "hash": "sha256:42976f79fd9735ebc8267218ffcef68db6bc8950ee6b2be12d4d164d0cae62b7"
+    },
+    {
+      "path": "terrarium-14-4686-6267",
+      "hash": "sha256:ceae179fa848622953ac6fe1b21b7afb894f6de5e54e499dbc44f35d6079b70d"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "old-post-office-washington-d-c-floor",
+      "hash": "sha256:0c370891f6da0f022830951fdddd57eb0c64db36cce82c0dfbd915edd92e525e"
+    },
+    {
+      "name": "national-museum-of-american-history-west-verge",
+      "hash": "sha256:b180dc3fcb9c195223b83a083cf3275bc18a3b8c4c3af0180ee7e8d77a1f9b20"
+    },
+    {
+      "name": "national-museum-of-american-history-floor-north",
+      "hash": "sha256:eea1eab09abf0662f60dd16015ad5817bd7aaa034e1e322425b7ebf4dfd73a9b"
+    },
+    {
+      "name": "national-museum-of-american-history-floor",
+      "hash": "sha256:cff711414dee3f43c6e8f7944a70d324e2bb5fb2a57f40acb37e53b1a657c4b6"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 304,
+    "resolution": 257,
+    "planetBase": 3.3,
+    "regionalBase": 3.3,
+    "deepestCourse": {
+      "samples": 276,
+      "planetMaxGap": -1.5,
+      "regionalMaxGap": -1.5
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 16,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dqc.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dqc.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The tower stands on the north front toward Pennsylvania Avenue. The long block and inner roof follow the mapped perimeter. The graded foundation is continuous along the block. The tall neighbour limits one sightline, but the opposite angle shows the entrance and tower."
 }

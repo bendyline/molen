@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kansas_city_union_station",
   "inputHash": "sha256:99ecfc8ac0a52a2d0e4818cd75b4bcfd469d4953cf16bc1f3149065f45aac06d",
+  "sourceHash": "sha256:62e15e68b9cad95ba406a9af0c244e6672edd496789eeccb6e9da2405a0f13d3",
+  "runtimeHash": "sha256:9875cab56620e777ce58b52f2ed0318370079b34a6051499aa6e1ca59dbfba1d",
   "placementHash": "sha256:19001eb7aea5b8a675a477a89fff2a9abcd0f7095bc5637c0c9a7f97a4c71367",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kansas.city.union.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kansas.city.union.station",
     "title": "Kansas City Union Station",
@@ -173,5 +181,174 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin inside the Grand Hall, +Z the front toward Pershing Road, +X toward Main Street. The outline runs 1.5 m or more outside every mapped part of the station, Science City, the theater block and the glass pavilion. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:8a440d4f267a0dae7567e1d9a0868728dfadcdfc20527d1ea8d88ea224885e14",
+  "fixtureHash": "sha256:89b3c5faff2a52044ee9855e02e382a8d08f9f2c7e57c226f3c5a113edcd1739",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8e2f752f4baa07324158caea127483f55dcbd465c280dc5cf33d907f26213cdd",
+      "camera": {
+        "eye": [
+          0,
+          1292.9,
+          0
+        ],
+        "look": [
+          0,
+          242.9,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3b985526063174c626707d023d28ee7fa6fc3dd98776c4b35aae8a2b86da78e4",
+      "camera": {
+        "eye": [
+          157.98079363453274,
+          306.1609992218018,
+          70.75872904231967
+        ],
+        "look": [
+          -32.16769267789981,
+          261.21799934387207,
+          -59.87261942666478
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f8096a1fba9555c56af4a9789690e89e665cb2470e88059ec842c1f49188a403",
+      "camera": {
+        "eye": [
+          -224.99421522121423,
+          304.66999877929686,
+          -217.30950454327007
+        ],
+        "look": [
+          -32.16769267789981,
+          255.67999954223635,
+          -59.87261942666478
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:da74cb456652b6e1995ea6d94bc87e3cf2fdb1f87598f702bfda669866ee682a",
+      "camera": {
+        "eye": [
+          41.63962529221426,
+          256.9,
+          117.91565462449842
+        ],
+        "look": [
+          3.427665381214134,
+          259.9,
+          -1.1005044454368036
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:8944823653e50ef93b8cf13d9c63f7507aad0318147ee59e31eb2464820a3064",
+      "camera": {
+        "eye": [
+          -33.723369051393185,
+          312.9,
+          189.37458747103196
+        ],
+        "look": [
+          -13.730947766235873,
+          252.9,
+          -16.597020016885626
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 471,
+    "resolution": 225,
+    "buildingPieces": 25,
+    "removedBuildingIds": [
+      35184395859063,
+      35184555459263,
+      35185586729212,
+      35185586729213,
+      35185586729214,
+      35185586729215
+    ],
+    "identifiedFeatures": [
+      35184395859063,
+      35185586729214,
+      35185586729212,
+      35185586729213,
+      35184910944835,
+      35184555459263,
+      35185586729215,
+      35184555458747
+    ],
+    "bottomRanges": [
+      [
+        -7.139988190815757,
+        -4.121769694943396,
+        -0.9026848076325678
+      ],
+      [
+        -6.1524455128949285,
+        -2.57237774543637,
+        -1.173493264803028
+      ]
+    ],
+    "baseVertices": 1812,
+    "modelMin": 236.6999969482422,
+    "modelMax": 285.5,
+    "grades": [
+      {
+        "name": "national-world-war-i-museum-and-memorial-lawns",
+        "hash": "sha256:69f7150b1dad73a2e1492ea5cadc7cc72639620c30a7716a5dda18329baa1433"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1943-3128",
+      "hash": "sha256:3fb548e1f5c07c0a1e6dac88c3f5cc33632acf5cdeb4199770185245e5986f86"
+    },
+    {
+      "path": "hd-15-7774-12513",
+      "hash": "sha256:f48413d8830d0bdc2f3747c66f6e492213bb5bf7ce8401b297e25f101672438f"
+    },
+    {
+      "path": "14-3887-6256.png",
+      "hash": "sha256:bef1578add9923d981b2881671d7838cab6c30910b04d7d8fa74f5afebc09763"
+    }
+  ],
+  "notes": "The triple arches face Pershing Road and the lower rear range follows the slope toward the tracks. The mask removes six station pieces while the office and parking outlines in the north remain on the map. The walls reach below the falling ground."
 }

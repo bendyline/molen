@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tennessee_state_capitol",
   "inputHash": "sha256:cb5753c783569aee7ee2a4d7bcdf5b798331a29d835d5ed56a86fd84f28a63ce",
+  "sourceHash": "sha256:b799082053428ebc1b12622255139588b5a7d0dbe5b87c4ab438fd8122b3b40b",
+  "runtimeHash": "sha256:984e025656ab04f396e4306e89666dca6cb4223a26d6ffc8fc88f27d5c5d1291",
   "placementHash": "sha256:524043f442b74f21fac6f1837dd7b0f21f8b99fae464e08c88631d98e989dabc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tennessee.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tennessee.state.capitol",
     "title": "Tennessee State Capitol",
@@ -149,5 +157,439 @@
     "source": "https://www.openstreetmap.org/ (buildings 35184621236461, 454, 464 and 465 in the zoom-15 tiles)",
     "note": "The middle of the building stands at the anchor; +Z faces Charlotte Avenue. The hilltop is graded level at the drive. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_2022e.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Side portico square on: six columns, six rusticated piers, window pairs, attic block, stairs and cheeks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:TennCap3.jpg",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "South front square on: heights of podium, columns, entablature, pediment, tower and lantern scaled from the mapped width."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:TennCap9.jpg",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "North front: window rhythm behind the columns, openings between the piers."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "tennessee_state_capitol",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:984e025656ab04f396e4306e89666dca6cb4223a26d6ffc8fc88f27d5c5d1291",
+          "deepest": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "deepestPointXZMax": [
+            -3.6,
+            -45.9,
+            -2.579
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.669,
+            -2.6,
+            -0.124,
+            -0.115
+          ],
+          "open": 0,
+          "underCount": 130,
+          "modes": [
+            [
+              -2.6,
+              120
+            ],
+            [
+              -0.124,
+              10
+            ],
+            [
+              1.15,
+              10
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:e11502dc8023b75e35f1e7307e8fccffd31672919dccf0473260ef32326b02cc",
+          "deepest": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "deepestPointXZMax": [
+            -3.6,
+            -45.9,
+            -2.579
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "open": 0,
+          "underCount": 48,
+          "modes": [
+            [
+              -2.6,
+              48
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:d55dbd4792c729d70eebcb61c0f3f5de98990820eb24c79661034f2491968758",
+          "deepest": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "deepestPointXZMax": [
+            -3.6,
+            -45.9,
+            -2.579
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "open": 0,
+          "underCount": 48,
+          "modes": [
+            [
+              -2.6,
+              48
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:48f1a800a64dd23a0437b7ffc8fff007c569fff3d882c67211425fc967e29f7d",
+          "deepest": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "deepestPointXZMax": [
+            -3.6,
+            -45.9,
+            -2.579
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "open": 0,
+          "underCount": 114,
+          "modes": [
+            [
+              -2.6,
+              114
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:9fdaefe7edbef39553b71cd95771e028dfe925562e6b30fdf92c8fbdb1f10ecd",
+          "deepest": [
+            -2.669,
+            -2.6,
+            -2.6,
+            -2.579
+          ],
+          "deepestPointXZMax": [
+            -3.6,
+            -45.9,
+            -2.579
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.669,
+            -2.6,
+            -0.124,
+            -0.115
+          ],
+          "open": 0,
+          "underCount": 130,
+          "modes": [
+            [
+              -2.6,
+              120
+            ],
+            [
+              -0.124,
+              10
+            ],
+            [
+              1.15,
+              10
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "tennessee.state.capitol",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 28.51548,
+    "siteGrades": [
+      {
+        "name": "tennessee-state-capitol-site",
+        "elevation": 170.9,
+        "gradeHash": "sha256:374faeb56165061b65da253c28b6d2ad19206d90a28c3addc5d5d575c55f5aba",
+        "basis": "The drive and parking around the terrace are level; the surface under the building rises to 172.9 m in the elevation data while the drive beside it reads 170 to 171.5 m."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/249147632",
+        "version": 4,
+        "classification": "yes"
+      },
+      {
+        "id": "way/249147633",
+        "version": 4,
+        "classification": "yes"
+      },
+      {
+        "id": "way/249147629",
+        "version": 4,
+        "classification": "yes"
+      },
+      {
+        "id": "way/249147622",
+        "version": 16,
+        "name": "Tennessee State Capitol",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 161,
+    "graded": {
+      "supports": {},
+      "base": 170.9,
+      "baseR": 170.9,
+      "structure": 170.9,
+      "modelMin": 168.3000030517578,
+      "modelMax": 240.8000030517578,
+      "planetGaps": [
+        -2.6686910745258956,
+        -2.6000139713287354,
+        -0.12354302406311035
+      ],
+      "regionalGaps": [
+        -2.6069648787658934,
+        -2.6000139713287354,
+        -0.11514031167962457
+      ],
+      "baseVertices": 1080,
+      "footings": [
+        -2.6686910745258956,
+        -2.6000139713287354,
+        -2.6000139713287354
+      ],
+      "highestPoint": [
+        20.653717041015625,
+        40.63329315185547
+      ],
+      "mappedParts": 4,
+      "nearby": 7
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8484-12848",
+      "hash": "sha256:a32e7afc465451c849e7a653a4ea29bd75ed8283d908481b272ecec44accaaa5"
+    },
+    {
+      "path": "world-13-2121-3212",
+      "hash": "sha256:808e72c4f4d3e8503d00de0b857f34504f0bc1423228c082fb1ce381c653b11a"
+    },
+    {
+      "path": "terrarium-14-4242-6424",
+      "hash": "sha256:f673838885dfe4c2fd1e47409da45eb80d1084f8e34d5c2b498eabb7a91d1733"
+    },
+    {
+      "path": "tennessee_state_capitol-bbox.json",
+      "hash": "sha256:7b86e64a75ce1b6e34706202701dd8db261df04a235c236e49ffc7f1e44abdff"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:bff0ff6b8559dc37d46c50b7b50d2a471833297d890ab198a2d4ebbb83d12866",
+      "camera": {
+        "eye": [
+          0,
+          560.7,
+          0
+        ],
+        "look": [
+          0,
+          170.9,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:703da47275d933583d4f44c60120353d2891c810e820839b22d998883bb60d80",
+      "camera": {
+        "eye": [
+          52.70732905071429,
+          176.9,
+          76.06534995870149
+        ],
+        "look": [
+          0,
+          197.9,
+          0
+        ],
+        "view": "south-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:aae65e99f268916b9b56f4eaabbb6acd686ab259cd005672effef3a890bff242",
+      "camera": {
+        "eye": [
+          -108.86869475717813,
+          231.61600105285646,
+          -55.19651892028128
+        ],
+        "look": [
+          -0.023870354680079187,
+          188.30000034332275,
+          -0.04393541407196321
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:e11502dc8023b75e35f1e7307e8fccffd31672919dccf0473260ef32326b02cc",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:5285b180fc8c264ab96c3f7ee7c9e1a5833182b48d41f27b73646fca3a3c86b5",
+          "camera": {
+            "eye": [
+              52.70732905071429,
+              176.9,
+              76.06534995870149
+            ],
+            "look": [
+              0,
+              197.9,
+              0
+            ],
+            "view": "south-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:d55dbd4792c729d70eebcb61c0f3f5de98990820eb24c79661034f2491968758",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:177775ae4175ed2434a4f68aacb25ea85aa8563d15fedf48b55deef0d6cdc10d",
+          "camera": {
+            "eye": [
+              52.70732905071429,
+              176.9,
+              76.06534995870149
+            ],
+            "look": [
+              0,
+              197.9,
+              0
+            ],
+            "view": "south-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:48f1a800a64dd23a0437b7ffc8fff007c569fff3d882c67211425fc967e29f7d",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:f923483c44d416bca52d380a5b92e05ce9d5de374cf9651dcc63f27f6b15d47f",
+          "camera": {
+            "eye": [
+              52.70732905071429,
+              176.9,
+              76.06534995870149
+            ],
+            "look": [
+              0,
+              197.9,
+              0
+            ],
+            "view": "south-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:9fdaefe7edbef39553b71cd95771e028dfe925562e6b30fdf92c8fbdb1f10ecd",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:703da47275d933583d4f44c60120353d2891c810e820839b22d998883bb60d80",
+          "camera": {
+            "eye": [
+              52.70732905071429,
+              176.9,
+              76.06534995870149
+            ],
+            "look": [
+              0,
+              197.9,
+              0
+            ],
+            "view": "south-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The mapped terrace surrounds the main block and projecting porticoes. The south stair faces Charlotte Avenue and reaches the leveled drive. The rear view shows the side steps and terrace seated along the hilltop."
 }

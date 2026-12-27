@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cathedral_of_learning",
   "inputHash": "sha256:cdd95955214ed3e7e29249d87e5e5be8d4a7a7b894487c36bc269a3551549228",
+  "sourceHash": "sha256:0fc5487e255841ce9ae68c0061aee36a9ffc942dc9dd7c8fe371bfc266b2f9e0",
+  "runtimeHash": "sha256:f83767e9faed5bd919c548e23174349ae7fc1dbb4b8d4e4c0725b5a68a678764",
   "placementHash": "sha256:cc2e564e527d171c4bbad46920f97c0a0f52bab9d2750c19ee7b54d5095ae0f6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "cathedral.of.learning",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "cathedral.of.learning",
     "title": "Cathedral of Learning",
@@ -381,5 +389,527 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin under the tower, -Z the entrance on the lawn, +X toward the Stephen Foster Memorial. The outline follows the mapped base 2.5 m outside; the tower's parts lie inside it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:CathedralFromSouthSideSlopes.jpg",
+      "author": "Tylert220",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "proportions of the steps, window strips, turrets, masts"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_Daytime.jpg",
+      "author": "Silverv623",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "arched heads, ribs that step back, parapets, base storeys"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:CathedralfromFrick.jpg",
+      "author": "Michael G. White, uploaded by Crazypaco",
+      "license": "CC BY 2.5",
+      "accessed": "2026-12-26",
+      "observation": "lower blocks on each side"
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "cathedral_of_learning",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:f83767e9faed5bd919c548e23174349ae7fc1dbb4b8d4e4c0725b5a68a678764",
+          "deepest": [
+            -7.734,
+            -5.635,
+            -3.28,
+            -2.942
+          ],
+          "deepestPointXZMax": [
+            36.95,
+            31.3,
+            -2.942
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7.734,
+            -5.252,
+            -3.296,
+            -2.942
+          ],
+          "open": 0,
+          "underCount": 299,
+          "modes": [
+            [
+              -7.5,
+              275
+            ],
+            [
+              1.35,
+              81
+            ],
+            [
+              -4,
+              16
+            ],
+            [
+              -5,
+              8
+            ],
+            [
+              1.3,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:3fd4dfc25b848ec649b87e4d3780c637d4f498bd2d2349cb94cab65c0e75c298",
+          "deepest": [
+            -7.699,
+            -5.603,
+            -3.173,
+            -2.985
+          ],
+          "deepestPointXZMax": [
+            34.5,
+            52.6,
+            -2.985
+          ],
+          "datum": [
+            -0.126,
+            -0.125,
+            -0.116,
+            -0.096
+          ],
+          "belowAndAtDatum": [
+            -7.699,
+            -4.829,
+            -0.126,
+            -0.096
+          ],
+          "open": 0,
+          "underCount": 24,
+          "modes": [
+            [
+              -7.5,
+              20
+            ],
+            [
+              -4,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:3ebfebedab1c84f43e7adb6508023fca12731881f3b11eb8678174af0d7c6595",
+          "deepest": [
+            -7.731,
+            -5.239,
+            -3.457,
+            -2.949
+          ],
+          "deepestPointXZMax": [
+            36.9,
+            32.1,
+            -2.949
+          ],
+          "datum": [
+            -0.126,
+            -0.125,
+            -0.116,
+            -0.096
+          ],
+          "belowAndAtDatum": [
+            -7.731,
+            -5.124,
+            -3.173,
+            -0.096
+          ],
+          "open": 0,
+          "underCount": 92,
+          "modes": [
+            [
+              -7.5,
+              88
+            ],
+            [
+              -4,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:a48477c3422e57528ebb77a916f78c24b55dcf6f83ef9be25c87185e0e45912c",
+          "deepest": [
+            -7.734,
+            -5.635,
+            -3.28,
+            -2.942
+          ],
+          "deepestPointXZMax": [
+            36.95,
+            31.3,
+            -2.942
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7.734,
+            -5.252,
+            -3.296,
+            -2.942
+          ],
+          "open": 0,
+          "underCount": 299,
+          "modes": [
+            [
+              -7.5,
+              275
+            ],
+            [
+              1.35,
+              81
+            ],
+            [
+              -4,
+              16
+            ],
+            [
+              -5,
+              8
+            ],
+            [
+              1.3,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:480264a98e8e31322c289d3cd5b3673ef17a9eb52c83be7d00faac33bf9ddfce",
+          "deepest": [
+            -7.734,
+            -5.635,
+            -3.28,
+            -2.942
+          ],
+          "deepestPointXZMax": [
+            36.95,
+            31.3,
+            -2.942
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7.734,
+            -5.252,
+            -3.296,
+            -2.942
+          ],
+          "open": 0,
+          "underCount": 299,
+          "modes": [
+            [
+              -7.5,
+              275
+            ],
+            [
+              1.35,
+              81
+            ],
+            [
+              -4,
+              16
+            ],
+            [
+              -5,
+              8
+            ],
+            [
+              1.3,
+              4
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "cathedral.of.learning",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -47.30002,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/30678664",
+        "version": 22,
+        "name": "Cathedral of Learning",
+        "classification": "university"
+      },
+      {
+        "id": "way/841117946",
+        "version": 4
+      },
+      {
+        "id": "way/841117945",
+        "version": 1
+      },
+      {
+        "id": "way/841117937",
+        "version": 1
+      },
+      {
+        "id": "way/841117940",
+        "version": 1
+      },
+      {
+        "id": "way/841117941",
+        "version": 1
+      },
+      {
+        "id": "way/841117936",
+        "version": 2
+      },
+      {
+        "id": "way/841117942",
+        "version": 1
+      },
+      {
+        "id": "way/841117938",
+        "version": 1
+      },
+      {
+        "id": "way/841117939",
+        "version": 1
+      },
+      {
+        "id": "way/841117943",
+        "version": 1
+      },
+      {
+        "id": "way/841117944",
+        "version": 1
+      },
+      {
+        "id": "way/121051329",
+        "version": 12,
+        "name": "Stephen Foster Memorial",
+        "classification": "university"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 224,
+    "graded": {
+      "supports": {},
+      "base": 280.3,
+      "baseR": 280.3,
+      "structure": 280.3,
+      "modelMin": 272.79998779296875,
+      "modelMax": 454.29998779296875,
+      "planetGaps": [
+        -7.713967847079857,
+        -4.971165353215838,
+        -2.9418895438968775
+      ],
+      "regionalGaps": [
+        -7.7340865279143145,
+        -5.287466143893653,
+        -3.8314450968618985
+      ],
+      "baseVertices": 1120,
+      "footings": [
+        -7.713967847079857,
+        -5.229107939744608,
+        -2.9418895438968775
+      ],
+      "highestPoint": [
+        2.0551605224609375,
+        48.38148498535156
+      ],
+      "mappedParts": 13,
+      "nearby": 7
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9106-12352",
+      "hash": "sha256:461cc71d2565bc7690d123df0843d1835e288e93ccf79144b2423d80170fd9cf"
+    },
+    {
+      "path": "world-13-2276-3088",
+      "hash": "sha256:2c2e89f58dc453227064818028accf073f1ee3f3a11e92d9e69ad2bf0d4435a0"
+    },
+    {
+      "path": "terrarium-14-4553-6176",
+      "hash": "sha256:8abe926538077bb17036543d0cc382125db91c5e535d1cca2400781ac58f56ed"
+    },
+    {
+      "path": "cathedral_of_learning-bbox.json",
+      "hash": "sha256:256a971858831d91ace4294ab076d4acc43d1bea8b7ab6ebb2c242e7c941c07e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e4eadcaa778a74c4354353ca09b236c01e327def7b8f9112d2e8251b6880724b",
+      "camera": {
+        "eye": [
+          0,
+          783.5,
+          0
+        ],
+        "look": [
+          0,
+          280.3,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:069ceb603071967e9c9b85b490e0f6d9815038a171c9c88cde34d8346d110aed",
+      "camera": {
+        "eye": [
+          92.16264375058087,
+          340.3,
+          -180.29433462231563
+        ],
+        "look": [
+          0,
+          352.3,
+          0
+        ],
+        "view": "from-the-lawn"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a80f3b57deeec83dfe765439b21b4e346b419f3073ab621185686459bed7e391",
+      "camera": {
+        "eye": [
+          -2.6785758606640258,
+          413.89,
+          250.809024466876
+        ],
+        "look": [
+          -8.30199015266433,
+          323.86,
+          9.361729461069546
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:3fd4dfc25b848ec649b87e4d3780c637d4f498bd2d2349cb94cab65c0e75c298",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:5b80999c0c364b8a6931523d0f182b4e0a0817bc14357f6b014046f57e6e2796",
+          "camera": {
+            "eye": [
+              92.16264375058087,
+              340.3,
+              -180.29433462231563
+            ],
+            "look": [
+              0,
+              352.3,
+              0
+            ],
+            "view": "from-the-lawn"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:3ebfebedab1c84f43e7adb6508023fca12731881f3b11eb8678174af0d7c6595",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:831dac96b8a8fb79549f0df2b288c058824903835d962de95485b87597a25984",
+          "camera": {
+            "eye": [
+              92.16264375058087,
+              340.3,
+              -180.29433462231563
+            ],
+            "look": [
+              0,
+              352.3,
+              0
+            ],
+            "view": "from-the-lawn"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:a48477c3422e57528ebb77a916f78c24b55dcf6f83ef9be25c87185e0e45912c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:74a0de9371c9a69643fbef8505ca8c67d6a1dcc82bef3bf995eb7cc966577e04",
+          "camera": {
+            "eye": [
+              92.16264375058087,
+              340.3,
+              -180.29433462231563
+            ],
+            "look": [
+              0,
+              352.3,
+              0
+            ],
+            "view": "from-the-lawn"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:480264a98e8e31322c289d3cd5b3673ef17a9eb52c83be7d00faac33bf9ddfce",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:069ceb603071967e9c9b85b490e0f6d9815038a171c9c88cde34d8346d110aed",
+          "camera": {
+            "eye": [
+              92.16264375058087,
+              340.3,
+              -180.29433462231563
+            ],
+            "look": [
+              0,
+              352.3,
+              0
+            ],
+            "view": "from-the-lawn"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The entrance looks out over the lawn. The rotated base follows the mapped parts without extending into the separate memorial footprint."
 }

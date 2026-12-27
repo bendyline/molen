@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.stanley_hotel",
   "inputHash": "sha256:941761c14735ee17fd69045650caa62cb52044815c5277e36639829db8c0f86d",
+  "sourceHash": "sha256:1f982af246f1d84ef9db9210cc5797ea0281258e60002a67b450e4fd6275261f",
+  "runtimeHash": "sha256:fb9cbe256834d096695cea1c2c0f1a4e21d03c79eb301345fa53eef085ee7501",
   "placementHash": "sha256:d2ea1d7d4bfb7510b45e57b3ee3c0aa368e82faf03217779c433a3cdb0f6baff",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "stanley.hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "stanley.hotel",
     "title": "The Stanley Hotel",
@@ -117,5 +125,162 @@
     "source": "https://www.openstreetmap.org/ (building 35184692536137 in the zoom-15 tiles)",
     "note": "+Z looks over the forecourt (south). The forecourt and the south half of the house stand on graded ground; the north ends run into the hill as they do on the site. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184692536137 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:5ba456f067f381b36abdc645913cc8f95ab996ebf03588af947d6f38001faba4",
+  "fixtureHash": "sha256:b04580ce89e5ebaa159351b291a2785b9476f7e55239b512a57d3160f18fac7e",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:c71afaf2e872f3ef811fefcab9b160a0696ddb88cb6adea74a7027aaabeca8d5",
+      "camera": {
+        "eye": [
+          0,
+          3377.6,
+          0
+        ],
+        "look": [
+          0,
+          2327.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1bb892ac8c9ca1fd85e3fc0c6e1c756af5726071fd52a982c313e1d586a3c7f7",
+      "camera": {
+        "eye": [
+          46.885506957263495,
+          2357.905999736786,
+          57.59617963535135
+        ],
+        "look": [
+          -3.185495596465328,
+          2338.521999835968,
+          -13.618524627634127
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c9c3b7a17529bf0e97b18a031575c6171d428af10c6b381b248b510e2e264c85",
+      "camera": {
+        "eye": [
+          -50.67777841337835,
+          2359.4879996490477,
+          -94.66637205641133
+        ],
+        "look": [
+          -3.185495596465328,
+          2335.219999885559,
+          -13.618524627634127
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:e5e241d30298baecff9dd436f0a26c6185ce0db98db4e53765eb47a8bf8206d8",
+      "camera": {
+        "eye": [
+          -1.540406216039345,
+          2331.1,
+          78.01042974301313
+        ],
+        "look": [
+          0,
+          2336.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:3343bd9617b6d969845fe86a9c4b7180852c5b0bce7775dac646cd0974a7959f",
+      "camera": {
+        "eye": [
+          59.486549026317256,
+          2333.6,
+          56.756942173971574
+        ],
+        "look": [
+          6.175277007635685,
+          2335.6,
+          -3.723701636673655
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 130,
+    "resolution": 137,
+    "buildingPieces": 6,
+    "removedBuildingIds": [
+      35184692536137
+    ],
+    "identifiedFeatures": [
+      35184692536137
+    ],
+    "bottomRanges": [
+      [
+        -6.385543081597916,
+        -2.9999642372131348,
+        -2.854244458613721
+      ],
+      [
+        -7.012774117928984,
+        -2.9999642372131348,
+        -2.9999642372131348
+      ]
+    ],
+    "baseVertices": 579,
+    "modelMin": 2324.60009765625,
+    "modelMax": 2353,
+    "grades": [
+      {
+        "name": "stanley-hotel-forecourt",
+        "hash": "sha256:9c09bf69c220d07fed09a36b72a6eeeb3ffc2d1fb938c5f79b803875dfe09acc"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1694-3089",
+      "hash": "sha256:7ee7f5e02a6355e1ced835d0e8c779a9eae3ecb96c6227c98474af79029a801a"
+    },
+    {
+      "path": "hd-15-6779-12359",
+      "hash": "sha256:c45dbad9053cfa3da2f6bb3f49309a94ab1b4ed1fc313b789bf017834683e97f"
+    },
+    {
+      "path": "14-3389-6179.png",
+      "hash": "sha256:eb12e65645e22929f6ac74b03a9ba2f481710b3e109273f132c299de4012f9ea"
+    }
+  ],
+  "notes": "The porch and entrance steps face south over the graded forecourt. The mapped block clears and the rising ground meets the longer rear wing without obscuring its upper floors."
 }

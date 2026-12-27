@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pachacamac_acllahuasi",
   "inputHash": "sha256:61e1b1405fae01c99e8b9046471bcb469e18e886cd0cbf468b15632866952a4b",
-  "placementHash": "sha256:241b0c834b8f380ca8a77055782ee8e9798eb53c99db4cad18ff3bc29d83b773",
+  "sourceHash": "sha256:25a918ffb96da95ea951504e58b41b5c473d66d6726201b4fe7650125a334666",
+  "runtimeHash": "sha256:ec9566180cf24aebd48d97a0aeb4e496f1a00ba44deb6fbb0b57e7059e9d8014",
+  "placementHash": "sha256:174e8d39f2978ac3722cb8383b619d86c2f4208dd5a3ca380d0710c22305e49d",
   "entry": {
     "id": "pachacamac.acllahuasi",
     "title": "Acllahuasi (Mamacona), Pachacamac",
@@ -48,18 +50,298 @@
         ]
       ],
       "minimumCoverage": 0.8,
-      "basis": "The mapped building and all its parts, which the model replaces."
+      "basis": "The terrace and west wing, plus the single spurious Protomaps HD 20261127 z15 building polygon 4956615301080885 drawn across the garden shade frames. The open lookout photograph ACLLAWASI_PACHACAMAC_01.jpg shows open ground beside the stone platform. Preserve the huts to the west.",
+      "outlines": [
+        [
+          [
+            -47,
+            -32.5
+          ],
+          [
+            38.5,
+            -32.5
+          ],
+          [
+            38.5,
+            1.8
+          ],
+          [
+            50.5,
+            1.8
+          ],
+          [
+            50.5,
+            17
+          ],
+          [
+            -47,
+            17
+          ]
+        ],
+        [
+          [
+            27.1,
+            29.1
+          ],
+          [
+            43.2,
+            30.3
+          ],
+          [
+            40.5,
+            68.4
+          ],
+          [
+            24.3,
+            67.2
+          ]
+        ]
+      ]
     },
     "bounds": [
-      -76.9061311,
-      -12.2570267,
-      -76.905126,
-      -12.2562755
+      -76.9063517,
+      -12.2576974,
+      -76.9044346,
+      -12.2559987
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/461138175",
     "note": "Y = 0 is the level garden in front of the terrace at 9.5 m; the slope around is shaped by the grade pachacamac-acllahuasi-terrace. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.481711,
+    "anchor": [
+      -76.9056098,
+      -12.2566952
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -23.85,
+          40.39,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -21.67,
+          40.39,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -24,
+          40.68,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -23.87,
+          40.68,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -24,
+          42.86,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -23.87,
+          42.86,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -21.05,
+          40.68,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -21.05,
+          42.86,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -18.11,
+          40.68,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -17.98,
+          40.68,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -18.11,
+          42.86,
+          -0.6,
+          -0.2,
+          -0.2
+        ],
+        [
+          -17.98,
+          42.86,
+          -0.6,
+          -0.2,
+          -0.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.2000054121017456,
+          "half": -1,
+          "probes": 184,
+          "below": 184,
+          "maxEmbed": 2.5639059305298133,
+          "minY": 8
+        },
+        {
+          "maxGap": -0.26423936583626073,
+          "half": 1,
+          "probes": 353,
+          "below": 353,
+          "maxEmbed": 6.578325476444206,
+          "minY": 8
+        }
+      ],
+      "base": 9.5,
+      "baseR": 9.5,
+      "structure": 9.5,
+      "modelMin": 8,
+      "modelMax": 20.899999618530273,
+      "planetGaps": [
+        -6.578325476444206,
+        -0.44997239112854004,
+        0.2000213861465454
+      ],
+      "regionalGaps": [
+        -6.578325476444206,
+        -0.44997239112854004,
+        0.2000213861465454
+      ],
+      "baseVertices": 3081,
+      "mappedParts": 0,
+      "nearby": 14
+    },
+    "siteGrades": [
+      "pachacamac-acllahuasi-terrace"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9383,
+          "z": 17508
+        },
+        {
+          "level": 15,
+          "x": 9384,
+          "z": 17508
+        }
+      ],
+      "gridHash": "sha256:6739d715c47b1e300be0dfa0aba41a69e911010db7834b5e842e8249a46d0daa",
+      "withinFiveCentimetresOrBelow": 104,
+      "count": 104,
+      "largestSignedDeltaMetres": -1.31
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9383-17508",
+      "hash": "sha256:86a75398b0f2cb21837e4d941aa956359ddd0aaf2362cf9721526bc6044ee77b"
+    },
+    {
+      "path": "hd-15-9384-17508",
+      "hash": "sha256:0b57296542dc8dc6ed4bdbe25c5a474dd49de7a7d4b509787e2ab89ada508dd8"
+    },
+    {
+      "path": "world-13-2345-4377",
+      "hash": "sha256:5b67dcf93c23113b14cdf425bd1ce44b21840cdd9af93394b41be0608cd5b678"
+    },
+    {
+      "path": "world-13-2346-4377",
+      "hash": "sha256:b3bef688a16ef9762515084a23175bfc40d603ede0022ecd01f5d4a5137e1b33"
+    },
+    {
+      "path": "terrarium-14-4691-8754",
+      "hash": "sha256:fe617e12fb422b4911a297cb3a34a0a17f2429bc0f65e93d58be4868e223feba"
+    },
+    {
+      "path": "terrarium-14-4692-8754",
+      "hash": "sha256:0ac08fd50980ba93736a45f091c09abf7dd4f516ef251fa26d93fcd7b51a9d03"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:ce836b4496834a022fda5e802dfa167b92b8da2e091635e7d762e37ccebb88b9",
+      "camera": {
+        "eye": [
+          0,
+          809.5,
+          0
+        ],
+        "look": [
+          0,
+          21.86,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1d8d1214ef0451f9aefc023d5c5055692046de9d2d3a871128b6cb8bfe38fb30",
+      "camera": {
+        "eye": [
+          263.3334024360075,
+          157.6346,
+          217.98452017708905
+        ],
+        "look": [
+          0,
+          21.86,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9f4b4ceb4f0794d1a954a202f25f828dfae029d031111c9f2c9eacfd03a802ed",
+      "camera": {
+        "eye": [
+          -263.3334024360075,
+          157.6346,
+          -217.98452017708905
+        ],
+        "look": [
+          0,
+          21.86,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The front garden lies below the long ranges and the lower enclosure turns away to one side. The extra cutout precisely covers the false HD block across the open shade frames while retaining the terrace outline. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

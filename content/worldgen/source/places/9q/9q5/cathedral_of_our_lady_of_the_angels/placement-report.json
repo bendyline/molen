@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cathedral_of_our_lady_of_the_angels",
-  "inputHash": "sha256:8e5b98cd4f9ee46e3732bfb19d2c811f43597bc8a44a24fe42a803b49ef74d10",
+  "inputHash": "sha256:f615266db009abfc887022d68cc5b775d592695ccebef180ffd2ad89b0e62b2e",
+  "sourceHash": "sha256:61d9b182a181b742d996078a28f7414aee27df03b4c29c64dcba6e0ea53594a0",
+  "runtimeHash": "sha256:212bd617b66b9f4bf52c3ea66390a7d1412b9a71b565c6bfecb4dd4494667b4a",
   "placementHash": "sha256:b4accff829b7d276041d3413b6afa5e14d444c1cbc3e2cbb10fc78484f5b4314",
   "entry": {
     "id": "cathedral.of.our.lady.of.the.angels",
@@ -211,5 +213,247 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin near the middle of the nave, +Z south-east over the plaza (heading 40.8 degrees). One outline takes the church, its wings, the plaza and the wall on Temple Street, the other the campanile. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.712094,
+    "anchor": [
+      -118.24555,
+      34.05805
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          64.88,
+          102.07,
+          -1.06,
+          5.81,
+          5.25
+        ],
+        [
+          64.99,
+          102.86,
+          -1.06,
+          5.8,
+          5.29
+        ],
+        [
+          65.99,
+          110.19,
+          -1.06,
+          5.79,
+          5.62
+        ],
+        [
+          63.78,
+          93.94,
+          -1.06,
+          5.78,
+          4.96
+        ],
+        [
+          63.88,
+          94.74,
+          -1.06,
+          5.77,
+          4.97
+        ],
+        [
+          62.78,
+          86.61,
+          -1.06,
+          5.63,
+          4.67
+        ],
+        [
+          62.67,
+          85.82,
+          -1.06,
+          5.59,
+          4.64
+        ],
+        [
+          61.67,
+          78.49,
+          -1.06,
+          5.14,
+          4.26
+        ],
+        [
+          61.56,
+          77.69,
+          -1.06,
+          5.1,
+          4.2
+        ],
+        [
+          60.56,
+          70.36,
+          -1.06,
+          4.56,
+          3.74
+        ],
+        [
+          60.45,
+          69.57,
+          -1.06,
+          4.53,
+          3.67
+        ],
+        [
+          59.45,
+          62.24,
+          -1.06,
+          4.28,
+          3.04
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 1.4604893258690481,
+          "half": -1,
+          "probes": 149,
+          "below": 115,
+          "maxEmbed": 6.922696872445158,
+          "minY": 110
+        },
+        {
+          "maxGap": 5.8124544885049545,
+          "half": 1,
+          "probes": 107,
+          "below": 57,
+          "maxEmbed": 6.9552759124007935,
+          "minY": 109.5
+        }
+      ],
+      "base": 117,
+      "baseR": 117,
+      "structure": 117,
+      "modelMin": 109.5,
+      "modelMax": 166.74000549316406,
+      "planetGaps": [
+        -7.182703542409399,
+        -2.1058585106795817,
+        5.8124544885049545
+      ],
+      "regionalGaps": [
+        -7.455669929286842,
+        -2.3896170540936055,
+        5.622919477146752
+      ],
+      "baseVertices": 2307,
+      "mappedParts": 6,
+      "nearby": 32
+    },
+    "siteGrades": [
+      "cathedral-of-our-lady-of-the-angels-lower-corner"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5620,
+          "z": 13083
+        },
+        {
+          "level": 15,
+          "x": 5621,
+          "z": 13083
+        }
+      ],
+      "gridHash": "sha256:1c8a0723ec81460674c135a2d949db34edf35757df171d0dbdacb43e9b448f41",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -0.66
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5620-13083",
+      "hash": "sha256:252962f0ac2c1c82b8314b29b949a8e39be006f3f80f3a86928a033df8780536"
+    },
+    {
+      "path": "hd-15-5621-13083",
+      "hash": "sha256:ebf3d1e1e5ecc1fad042d1ba156ed99a53a4e3bc3ef5ea0e56e9255d260be703"
+    },
+    {
+      "path": "world-13-1405-3270",
+      "hash": "sha256:16c6fd8fd0d09e1270d1c2d5ecadc6417ee1845d80c4660086cd87cffbaa3e8d"
+    },
+    {
+      "path": "terrarium-14-2810-6541",
+      "hash": "sha256:03705b6df4ebe5cbe6f1e4ec03fc1da71b39ac52c19ad56d99e66562e81936fb"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:af114e8f214dd1515a14b94eae1a04e255cd52f7169a9b9010938e2056af60b1",
+      "camera": {
+        "eye": [
+          370.5537893840989,
+          296.29560000000004,
+          184.08650325226154
+        ],
+        "look": [
+          0,
+          131.96,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:4a53ef957ffadd8084a1b9a3277ab5727a74329183afb583a394349e90c691b0",
+      "camera": {
+        "eye": [
+          0,
+          917,
+          0
+        ],
+        "look": [
+          0,
+          131.96,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:60b584982a36492da0ceb29941211223d92adefbe062812e9d9008201ec81809",
+      "camera": {
+        "eye": [
+          370.5537893840989,
+          296.29560000000004,
+          184.08650325226154
+        ],
+        "look": [
+          0,
+          131.96,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7bb15f042e4c05f8289bac9aa5c59879082cf9a839b80bead18a0a3d016d3208",
+      "camera": {
+        "eye": [
+          -370.5537893840989,
+          296.29560000000004,
+          -184.08650325226154
+        ],
+        "look": [
+          0,
+          131.96,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plaza faces southeast. The revised ground under the low corner closes the local gap. The nave and tower replace separate mapped outlines. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

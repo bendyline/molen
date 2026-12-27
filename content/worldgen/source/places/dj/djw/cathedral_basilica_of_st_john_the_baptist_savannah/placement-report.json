@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cathedral_basilica_of_st_john_the_baptist_savannah",
   "inputHash": "sha256:b37bbc76a36f658f48994d2017b74b2e69089ef2dba3c62c5c3aa24b2be2d3b4",
+  "sourceHash": "sha256:c173f7848ddd8080f20d64e24a2eaddb0313e153f711a5b24725eaca300ccb97",
+  "runtimeHash": "sha256:b2406f8d27c409fafe9576e540a3069912ac21104baef1005037508b63202789",
   "placementHash": "sha256:4a7d6690b7e3367427749531c1a1bbbed2116c1b8867dfd8bfe32476f2804b00",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "cathedral.basilica.of.st.john.the.baptist.savannah",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "cathedral.basilica.of.st.john.the.baptist.savannah",
     "title": "Cathedral Basilica of St. John the Baptist (Savannah, Georgia)",
@@ -101,5 +109,492 @@
     "source": "https://www.openstreetmap.org/#map=19/32.07336/-81.09098",
     "note": "+Z looks to Abercorn Street, west-north-west, +X to East Harris Street; the origin lies on the long axis in the nave. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:East_Facade,_Savannah_Cathedral_20160705_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The whole front square on: portals and gables, seven lancets under zigzag gables, rose with twelve petals, stages of the towers, corner pinnacles, belfries, lucarnes, finials and crosses; steps in two flights."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Savannah_10_16_19_(1)_(48910868538).jpg",
+      "author": "Michael Stokes",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Towers from below: buttress gables on both faces of each corner, round medallions under the belfries, copper bands on the spires."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Front_Morning.jpg",
+      "author": "jjmusgrove",
+      "license": "CC BY 2.0",
+      "accessed": "2026-12-26",
+      "observation": "Front in the morning: colours of stucco, tan stone and red-brown doors."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "cathedral_basilica_of_st_john_the_baptist_savannah",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:b2406f8d27c409fafe9576e540a3069912ac21104baef1005037508b63202789",
+          "deepest": [
+            -1.35,
+            -1.35,
+            -1.35,
+            -1.35
+          ],
+          "deepestPointXZMax": [
+            -6.5,
+            29.2,
+            -1.35
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.35,
+            -1.35,
+            -1.3,
+            -1
+          ],
+          "open": 0,
+          "underCount": 286,
+          "modes": [
+            [
+              -1.35,
+              218
+            ],
+            [
+              -1.3,
+              62
+            ],
+            [
+              1,
+              49
+            ],
+            [
+              1.25,
+              25
+            ],
+            [
+              1.35,
+              11
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:2adf542b41a7d687dd01d95cbd3ea117991f16cfa99009a1e3ed6afbb1933288",
+          "deepest": [
+            -1.35,
+            -1.35,
+            -1.35,
+            -1.35
+          ],
+          "deepestPointXZMax": [
+            -13.25,
+            30.1,
+            -1.35
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.35,
+            -1.35,
+            -1.3,
+            -1.3
+          ],
+          "open": 0,
+          "underCount": 49,
+          "modes": [
+            [
+              -1.35,
+              34
+            ],
+            [
+              -1.3,
+              15
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:d89829282d401273825ccfd8a31d599ab7923c8636b28a74ad8f4c609575cc19",
+          "deepest": [
+            -1.35,
+            -1.35,
+            -1.35,
+            -1.35
+          ],
+          "deepestPointXZMax": [
+            -6.5,
+            29.2,
+            -1.35
+          ],
+          "datum": [
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "belowAndAtDatum": [
+            -1.35,
+            -1.35,
+            -1.3,
+            0.04
+          ],
+          "open": 0,
+          "underCount": 157,
+          "modes": [
+            [
+              -1.35,
+              126
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              -1.3,
+              25
+            ],
+            [
+              0.9,
+              8
+            ],
+            [
+              1.25,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:dd99062a03bbaaf6ed346a5b0fbb1874f3724f6890419cfb7dd0b4e014771314",
+          "deepest": [
+            -1.35,
+            -1.35,
+            -1.35,
+            -1.35
+          ],
+          "deepestPointXZMax": [
+            -6.5,
+            29.2,
+            -1.35
+          ],
+          "datum": [
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "belowAndAtDatum": [
+            -1.35,
+            -1.35,
+            -1.3,
+            0.04
+          ],
+          "open": 0,
+          "underCount": 260,
+          "modes": [
+            [
+              -1.35,
+              218
+            ],
+            [
+              -1.3,
+              34
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              1.25,
+              8
+            ],
+            [
+              -1,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:bfa79daab907555cfeba80f0838effba82e9cc82df899f415168cf735f1fc6fa",
+          "deepest": [
+            -1.35,
+            -1.35,
+            -1.35,
+            -1.35
+          ],
+          "deepestPointXZMax": [
+            -6.5,
+            29.2,
+            -1.35
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -1.35,
+            -1.35,
+            -1.3,
+            -1
+          ],
+          "open": 0,
+          "underCount": 286,
+          "modes": [
+            [
+              -1.35,
+              218
+            ],
+            [
+              -1.3,
+              62
+            ],
+            [
+              1,
+              49
+            ],
+            [
+              1.25,
+              25
+            ],
+            [
+              1.35,
+              11
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "cathedral.basilica.of.st.john.the.baptist.savannah",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -106.6,
+    "siteGrades": [
+      {
+        "name": "cathedral-basilica-of-st-john-the-baptist-savannah-square",
+        "elevation": 16.5,
+        "gradeHash": "sha256:d55d762efdc31d56565df87dd31ba977de79dae738fc81a75cfd555e2b273595",
+        "basis": "Lafayette Square, Abercorn Street and East Harris Street are level round the cathedral in the photographs; the elevation model follows the square's tree crowns and the church's own roof, up to 29 m."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/130209217",
+        "version": 11,
+        "name": "The Cathedral of Saint John the Baptist",
+        "classification": "cathedral"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 159,
+    "graded": {
+      "supports": {},
+      "base": 16.5,
+      "baseR": 16.5,
+      "structure": 16.5,
+      "modelMin": 15.149999618530273,
+      "modelMax": 81.91999816894531,
+      "planetGaps": [
+        -1.349996566772461,
+        -1.349996566772461,
+        0.0500030517578125
+      ],
+      "regionalGaps": [
+        -1.349996566772461,
+        -1.349996566772461,
+        0.0500030517578125
+      ],
+      "baseVertices": 1519,
+      "footings": [
+        -1.349996566772461,
+        -1.349996566772461,
+        -1.349996566772461
+      ],
+      "highestPoint": [
+        -35.76071548461914,
+        -13.755203247070312
+      ],
+      "mappedParts": 2,
+      "nearby": 22
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9002-13298",
+      "hash": "sha256:e57607c6950de0ab5e47dcba813ea831ec5cb87c8950202f634c71189aac80b3"
+    },
+    {
+      "path": "hd-15-9002-13299",
+      "hash": "sha256:16783d41d7d70ece213fdc7efacf35cc4ec83ae98fee039a2f595d8ab01c456c"
+    },
+    {
+      "path": "world-13-2250-3324",
+      "hash": "sha256:57c47b481057b062373fd5b4963764ba37d1024d05271aceddc8ab59e054eb3a"
+    },
+    {
+      "path": "terrarium-14-4501-6649",
+      "hash": "sha256:5756ec95fa0268e3918f9fe5de73470f65bfe0429c48207b7b1dbc2ce54b0e2b"
+    },
+    {
+      "path": "cathedral_basilica_of_st_john_the_baptist_savannah-bbox.json",
+      "hash": "sha256:ec8dad5f609da8e0eaa19379ea4386e6d7e6eb02ee35f41f2172b96f20a7b8dc"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3055e913bf52fef9cbfac4c24bfdff8bc7d39e2ad4ebf12f68d9e98968f9b438",
+      "camera": {
+        "eye": [
+          0,
+          402.7,
+          0
+        ],
+        "look": [
+          0,
+          16.5,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1f967ac150e42bfbff3bbce063dc82898a961e5b0e5a0c4fcc2586bb6416915b",
+      "camera": {
+        "eye": [
+          -86.3322048045226,
+          37.5,
+          -18.432319810321335
+        ],
+        "look": [
+          -22.041419098536124,
+          43.5,
+          -6.570832833262995
+        ],
+        "view": "front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f7517a3fe4f869ef7cecaa473463d1b4f756d5a1e29e9e3dc091157a87fe9d2a",
+      "camera": {
+        "eye": [
+          121.74204588253905,
+          74.12479873657226,
+          -26.42089852728119
+        ],
+        "look": [
+          6.1305885177355455,
+          32.524799566268925,
+          1.9423924642171158
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:2adf542b41a7d687dd01d95cbd3ea117991f16cfa99009a1e3ed6afbb1933288",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:efe170f05163d75e233d7d64313e709300ad424d64949d84c80a58b59ee5b0f3",
+          "camera": {
+            "eye": [
+              -86.3322048045226,
+              37.5,
+              -18.432319810321335
+            ],
+            "look": [
+              -22.041419098536124,
+              43.5,
+              -6.570832833262995
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:d89829282d401273825ccfd8a31d599ab7923c8636b28a74ad8f4c609575cc19",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:2b7b1b3857cfd14a2db12e89e25b58362b1ef66fceabc4bd31a21e17885fad40",
+          "camera": {
+            "eye": [
+              -86.3322048045226,
+              37.5,
+              -18.432319810321335
+            ],
+            "look": [
+              -22.041419098536124,
+              43.5,
+              -6.570832833262995
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:dd99062a03bbaaf6ed346a5b0fbb1874f3724f6890419cfb7dd0b4e014771314",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:01bf5c7d2663b8406dbc618954d01b794631be11ad9a3b781cb5de5dc3aa366b",
+          "camera": {
+            "eye": [
+              -86.3322048045226,
+              37.5,
+              -18.432319810321335
+            ],
+            "look": [
+              -22.041419098536124,
+              43.5,
+              -6.570832833262995
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:bfa79daab907555cfeba80f0838effba82e9cc82df899f415168cf735f1fc6fa",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1f967ac150e42bfbff3bbce063dc82898a961e5b0e5a0c4fcc2586bb6416915b",
+          "camera": {
+            "eye": [
+              -86.3322048045226,
+              37.5,
+              -18.432319810321335
+            ],
+            "look": [
+              -22.041419098536124,
+              43.5,
+              -6.570832833262995
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The nave occupies the mapped elongated block, with the stepped west-northwest face on Abercorn and the smaller range toward East Harris. The high rear view shows clearance from neighboring buildings. The stair and tower feet meet the frontage."
 }

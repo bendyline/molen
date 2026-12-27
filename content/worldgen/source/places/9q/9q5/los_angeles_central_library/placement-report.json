@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.los_angeles_central_library",
-  "inputHash": "sha256:89f6ef410f42e5a3ecf697ad94ea783b2d098544a1b449bba20727ac4472f940",
+  "inputHash": "sha256:45b3b1eef14bd1e26a6fb7121449384c176e06ad93bde86f919eed4273851164",
+  "sourceHash": "sha256:f78f28f4171ff64fe43a7b226ddece375f91a30e98dc5ba39f7f7e231b74e0a3",
+  "runtimeHash": "sha256:f9eb28ddfe10bb475da4701c175761ef9b0e7d516dddf9871672bf4c8d668082",
   "placementHash": "sha256:a1969fc7e3fd6cfe9aac5b80b10de4b4058a42e77b98d02d70811c59feea15c6",
   "entry": {
     "id": "los.angeles.central.library",
@@ -97,5 +99,220 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin in the middle of the whole building, +Z north-east over Fifth Street, +X to the gardens (heading 141.4 degrees). The outline takes old building, wing and the terraces over Hope Street. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.467896,
+    "anchor": [
+      -118.255,
+      34.05045
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -79.38,
+          -37.75,
+          -0.49,
+          5.83,
+          5.27
+        ],
+        [
+          -79.38,
+          -36.25,
+          -0.49,
+          5.76,
+          5.14
+        ],
+        [
+          -79.38,
+          -33.25,
+          -0.49,
+          5.64,
+          4.91
+        ],
+        [
+          -79.38,
+          -31.75,
+          -0.49,
+          5.58,
+          4.77
+        ],
+        [
+          -79.38,
+          -28.75,
+          -0.49,
+          5.48,
+          4.25
+        ],
+        [
+          -79.38,
+          -27.25,
+          -0.49,
+          5.43,
+          3.98
+        ],
+        [
+          -79.38,
+          -24.55,
+          -0.49,
+          5.07,
+          3.5
+        ],
+        [
+          -79.25,
+          -37.75,
+          -1.4,
+          4.92,
+          4.35
+        ],
+        [
+          -79.32,
+          -37.04,
+          -1.4,
+          4.89,
+          4.3
+        ],
+        [
+          -79.38,
+          -23.05,
+          -0.49,
+          4.86,
+          3.24
+        ],
+        [
+          -79.25,
+          -36.25,
+          -1.4,
+          4.85,
+          4.22
+        ],
+        [
+          -79.25,
+          -33.25,
+          -1.4,
+          4.73,
+          3.99
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 5.832264082448546,
+          "half": -1,
+          "probes": 362,
+          "below": 332,
+          "maxEmbed": 8.983113327451292,
+          "minY": 83.19999694824219
+        },
+        {
+          "maxGap": -1.107225817655035,
+          "half": 1,
+          "probes": 407,
+          "below": 407,
+          "maxEmbed": 5.306168478907921,
+          "minY": 85.69999694824219
+        }
+      ],
+      "base": 92.2,
+      "baseR": 92.2,
+      "structure": 92.2,
+      "modelMin": 83.19999694824219,
+      "modelMax": 141.5,
+      "planetGaps": [
+        -9.18760884124049,
+        -1.6367920758932542,
+        5.922260420339171
+      ],
+      "regionalGaps": [
+        -9.014445553986661,
+        -1.5791002963130722,
+        5.35822835651561
+      ],
+      "baseVertices": 3870,
+      "mappedParts": 4,
+      "nearby": 41
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5620,
+          "z": 13084
+        }
+      ],
+      "gridHash": "sha256:fb2a90df8a9d418364188c5918d525e1661448ec4803e02c255b8d4495668b1d",
+      "withinFiveCentimetresOrBelow": 84,
+      "count": 84,
+      "largestSignedDeltaMetres": -2.27
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5620-13084",
+      "hash": "sha256:8537bba9ca934ae996161f53c90f646b0e72dc148f1d0f87c2cb296605583c92"
+    },
+    {
+      "path": "world-13-1405-3271",
+      "hash": "sha256:3464784492048a0193c6573e9c5862b783eddb2be0285afdce17a12278bb6018"
+    },
+    {
+      "path": "terrarium-14-2810-6542",
+      "hash": "sha256:9ac621c53d4d5c2d4555abdb72a08a74b4d6384dac1f68fbaee459cb3f883d68"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:64c9a8baf1113565b73c768d4f84d0859411fc13a74cc91ac5e3e5fd35578b31",
+      "camera": {
+        "eye": [
+          0,
+          892.2,
+          0
+        ],
+        "look": [
+          0,
+          102.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f28f529a65826184ac781ca8e7c81337c9972cc267764b136ebf231c5b1b5c78",
+      "camera": {
+        "eye": [
+          76.8961048578088,
+          214.447,
+          -271.4273634357761
+        ],
+        "look": [
+          0,
+          102.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ec3e123ef46ea1b9038d64c64aed2890170737d0d93245fb345e588b7af4988d",
+      "camera": {
+        "eye": [
+          -76.8961048578088,
+          214.447,
+          271.4273634357761
+        ],
+        "look": [
+          0,
+          102.4,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The Fifth Street axis and terrace follow the mapped block. Nearby towers hide parts of the oblique views. The plan shows the two wings clear of neighbouring footprints. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

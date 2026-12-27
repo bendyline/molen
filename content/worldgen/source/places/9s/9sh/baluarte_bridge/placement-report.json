@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.baluarte_bridge",
-  "inputHash": "sha256:ecd97bc4507d07cf2d021ded8322ab852262953d2537876170fa11d0abe023e6",
+  "inputHash": "sha256:b771e62406c2205357ae87af3bc404cbf4455a23bf8351d523e2706dc0a4500a",
+  "sourceHash": "sha256:e4be9cc2f339b982eed3fb947df45304c264772d84f6467068310afc72d1b8f5",
+  "runtimeHash": "sha256:9250e06e2df0dc1335a3846d7e5ed02f5900a30a5d902beec46630e07e718150",
   "placementHash": "sha256:41eacf279382ef722123bd10985b5269f12e202174e07af0e98dc6021aef9aa0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "baluarte.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "baluarte.bridge",
     "title": "Baluarte Bridge",
@@ -713,5 +721,230 @@
     "source": "https://www.openstreetmap.org/way/144357250",
     "note": "Origin at the middle of the main span, +X to Durango. replaceRoads takes both mapped carriageways of the bridge off; the road meets the map at 1,082.4 m in the west and runs into the mapped tunnel at 1,144.6 m in the east. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid samples the open elevation tiles with site grades, excluding road and water grading. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/144357250",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:4eaadfb1082ba1f1a36c2ba64f1db17345f80763bb74ccd6326967e9c199a178",
+  "fixtureHash": "sha256:dc11ce1999fa6e4b893e16400f2f432eb8c1be8461207ac74174abd11ce352bd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:536d5a4b7de90d194ae65c534e5db5a0a33db8e2108bf61c0825e4d67de21929",
+      "camera": {
+        "eye": [
+          0,
+          2050,
+          0
+        ],
+        "look": [
+          0,
+          1000,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1b466d65c425a9ef1ea828504022115d40391f64fb83164503c7f946445f4c0f",
+      "camera": {
+        "eye": [
+          1345.0930289260568,
+          1421.5870043945313,
+          894.4824492247245
+        ],
+        "look": [
+          -201.24196540429645,
+          1099.975,
+          14.896305875871306
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:772b2b94ee065a7b8f3fa334f2c284e48c2a4e99268b44d6480d70e8b2826bfb",
+      "camera": {
+        "eye": [
+          -1785.6554837698686,
+          1388.0080029296876,
+          -1068.907366261811
+        ],
+        "look": [
+          -201.24196540429645,
+          1069.75,
+          14.896305875871306
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:79165b93ce15cee9df912119016508e21b4fa809a2d41ed7cc5839a8752b24bc",
+      "camera": {
+        "eye": [
+          144.940281902939,
+          1030,
+          502.9834139232591
+        ],
+        "look": [
+          18.456566301161924,
+          1130,
+          -7.704230031016338
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:abc7cc78541c87ea61e6659890c72efcb1926ce7d4781d0b3d87076ae9ecd79d",
+      "camera": {
+        "eye": [
+          398.08401485277136,
+          1143.5,
+          -167.79561114254005
+        ],
+        "look": [
+          463.2598141591643,
+          1147,
+          -193.3761737785101
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 2751,
+    "resolution": 641,
+    "buildingPieces": 61,
+    "removedBuildingIds": [],
+    "identifiedFeatures": [],
+    "bottomRanges": [
+      [
+        -14.942178583437226,
+        -7.708276415828323,
+        -4.9856143189306295
+      ],
+      [
+        -21.22640130189643,
+        -14.698492381472533,
+        -11.253581999462767
+      ]
+    ],
+    "baseVertices": 0,
+    "modelMin": 1013,
+    "modelMax": 1232.5,
+    "grades": [
+      {
+        "name": "baluarte-bridge-tunnel-cut",
+        "hash": "sha256:1a79d3e358f0b18a915a56af99486c5095ff1db8326b2d27e6064d122aa5a093"
+      },
+      {
+        "name": "baluarte-bridge-western-shelf",
+        "hash": "sha256:5d8cac08546058e71292e6498a17bd6f6bad823e32a561daa5dad1e7147b87be"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1689-3544",
+      "hash": "sha256:4b4a958c95c114fca2403155dbd535c7ed8c13684a1d83168b0f12338c9c3e4b"
+    },
+    {
+      "path": "hd-15-6756-14177",
+      "hash": "sha256:e1163ef1b6f096989ac5e44b40569454f625d851f9412aa5e0d94ee1d8d25915"
+    },
+    {
+      "path": "hd-15-6756-14178",
+      "hash": "sha256:f83c6046c8bf255454b88f0e9cacad4b61a87b4b143178192500c7476f3376c9"
+    },
+    {
+      "path": "hd-15-6756-14179",
+      "hash": "sha256:c414d88002ed86fd0581041d0d469d20656f13999ef2ce706735c05e6fc4b4f0"
+    },
+    {
+      "path": "hd-15-6756-14180",
+      "hash": "sha256:433817b7606e93febc7e6df6f5534311a9bc1d1bf6f06cd1ed0da55a6855d244"
+    },
+    {
+      "path": "hd-15-6757-14177",
+      "hash": "sha256:7c20d0f25d2fe4698f9e78ddc961c957e7a73948348da5204ce40078d336ca18"
+    },
+    {
+      "path": "hd-15-6757-14178",
+      "hash": "sha256:7932c3b618f5211f46f63940c1a50a2fb36127d66ad71a8f9a3eaeb167bbe8ea"
+    },
+    {
+      "path": "hd-15-6757-14179",
+      "hash": "sha256:971ce83226f08354ec0a8c2082a94156b708bcedb947bd6c816f6d6c6241680b"
+    },
+    {
+      "path": "hd-15-6757-14180",
+      "hash": "sha256:2bffecd473d9a0172161be567a9dd26858e8e22cbe847e33473bd35938eb14f8"
+    },
+    {
+      "path": "hd-15-6758-14177",
+      "hash": "sha256:5f25c8ad4cbbc91335ec2fbf9f8095148134bfecfea2095d109f5f02ee73fc8b"
+    },
+    {
+      "path": "hd-15-6758-14178",
+      "hash": "sha256:eb93d0600abcc54ff45e370ffd2561d5a4686ed6c4d969fe7128f02eb22f984c"
+    },
+    {
+      "path": "hd-15-6758-14179",
+      "hash": "sha256:3b9d4f3c644d4d91e18e454858d74194725f3ee8aea4f5a9cca93a42a97d82b4"
+    },
+    {
+      "path": "hd-15-6758-14180",
+      "hash": "sha256:21f63c1752267b9c3b2da24b005797be27f7c2e522db5414fd6dd12db47c1902"
+    },
+    {
+      "path": "world-13-1689-3545",
+      "hash": "sha256:06505358a02ea51fac12e3558443fad304d14ecbba671de83f4b761f33827e65"
+    },
+    {
+      "path": "14-3378-7088.png",
+      "hash": "sha256:47392f970dafe5aa018b48dea9f79a7fbb3a644fa665a32993bc13b3fe6b7739"
+    },
+    {
+      "path": "14-3379-7088.png",
+      "hash": "sha256:9ec7b0fa9cb2e64fd3ccec459f0b15e92817822712c283b593e965d6586c487b"
+    },
+    {
+      "path": "14-3378-7089.png",
+      "hash": "sha256:05fd610cab847ad31c585a7d851371cca7bdd27d0b1ac495063b40b96babf9d8"
+    },
+    {
+      "path": "14-3379-7089.png",
+      "hash": "sha256:ff9e64b872ef8cf7439865f0626e1754f13e8d110f05f5b4c17a3779b1cff1c0"
+    },
+    {
+      "path": "14-3378-7090.png",
+      "hash": "sha256:c3aee9ec6427fae3bbd7b7f1e3174a58b5d64e701094adeab600a031b85d65a2"
+    },
+    {
+      "path": "14-3379-7090.png",
+      "hash": "sha256:17e737f56d678132ccdd33eaba2dc522a5f47c2b8149611aaf5147f0c32a13bb"
+    }
+  ],
+  "notes": "The span crosses the gorge toward the east-northeast rock cut. The paired approaches enter the western slope. A coarse preview missed the narrow tunnel grade, so I sampled at 4.3 m spacing and checked the approach from the road. The mouth is visible and the terrain closes behind it. The source grid makes the gorge shallower than the published clearance. This checks the entrance only, excluding underground travel and live road joins."
 }

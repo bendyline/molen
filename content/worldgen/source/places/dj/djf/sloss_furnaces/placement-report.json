@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sloss_furnaces",
   "inputHash": "sha256:26ab4408575b03932cb7c80b47a290ca05b71758efdf0611a42b4f209bf6f906",
+  "sourceHash": "sha256:73096421f9977292410c8c482a1b0d9664510a4513dda72d0ab4ef7b0ca00362",
+  "runtimeHash": "sha256:1d045385868ac5d94105e3d7844e5b5c55262167c525141d60a33d5d1c269188",
   "placementHash": "sha256:08029c8e5d92cec8b0838047ccb980d3c0b8ef306c6c7d63b5489b4e20e63c6f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sloss.furnaces",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sloss.furnaces",
     "title": "Sloss Furnaces",
@@ -121,5 +129,589 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The anchor lies in the yard before the blowing engine house; +X runs north-east along the works to furnace No. 1, +Z to the railway. The yard is graded level at 189.08 m; the far half of shed No. 2 and the trestle stand on the World's own slope. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Blast_Furnace,_Sloss_Furnaces,_Birmingham_AL,_West_view_20160714_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Furnace close up: iron and handrail colors, green water pipes, gray skirt roof and shed wall, concrete base, stairs, brick control house."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2584_Sloss_Furnaces_National_Historic_Landmark.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Whole works from the south-west: stacks with their black tops, stoves, patched shed roof, trestle, light tower."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2580_Sloss_Furnaces_National_Historic_Landmark.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Whole works from the south-east: second tall stack by the trestle, boilers under pale lids, gas main and washer, engine house roof, water tank, red skip hoist."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "sloss_furnaces",
+      "levels": [
+        {
+          "level": "main",
+          "minY": -1.891,
+          "assetHash": "sha256:1d045385868ac5d94105e3d7844e5b5c55262167c525141d60a33d5d1c269188",
+          "deepest": [
+            -2.259,
+            -2.122,
+            -1.351,
+            -0.812
+          ],
+          "deepestPointXZMax": [
+            -71.2,
+            32.833,
+            -0.812
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.02,
+            -1.2,
+            -0.6,
+            0.536
+          ],
+          "open": 2,
+          "underCount": 1121,
+          "modes": [
+            [
+              -1.2,
+              800
+            ],
+            [
+              1,
+              204
+            ],
+            [
+              0.76,
+              160
+            ],
+            [
+              -1.5,
+              140
+            ],
+            [
+              -0.8,
+              65
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "minY": -1.509,
+          "assetHash": "sha256:4eddd3f5aa7b593eac93159a7c318621354a70e34ff92cf6f8f1bb3de0244be7",
+          "deepest": [
+            -4.143,
+            -1.825,
+            -1.049,
+            -0.575
+          ],
+          "deepestPointXZMax": [
+            -71.55,
+            32.273,
+            -0.575
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.143,
+            -1.2,
+            -1.183,
+            0.516
+          ],
+          "open": 1,
+          "underCount": 191,
+          "modes": [
+            [
+              -1.2,
+              169
+            ],
+            [
+              -0.686,
+              4
+            ],
+            [
+              -1.509,
+              4
+            ],
+            [
+              -1.5,
+              4
+            ],
+            [
+              -1.217,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "minY": -1.509,
+          "assetHash": "sha256:6545e53a01a6cdb5a64e48910d6ebed62d84bd680e43ceb2e75edf0739238453",
+          "deepest": [
+            -4.02,
+            -2.362,
+            -1.303,
+            -0.317
+          ],
+          "deepestPointXZMax": [
+            -71.329,
+            33.5,
+            -0.317
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.02,
+            -1.2,
+            -1.188,
+            -0.173
+          ],
+          "open": 0,
+          "underCount": 354,
+          "modes": [
+            [
+              -1.2,
+              273
+            ],
+            [
+              -1.5,
+              60
+            ],
+            [
+              1,
+              38
+            ],
+            [
+              1.6,
+              32
+            ],
+            [
+              1.4,
+              24
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "minY": -1.891,
+          "assetHash": "sha256:c09c0374607b6eebcc4a4fbc7aae27b1ff23721abbdd827142edb2846be9a7b3",
+          "deepest": [
+            -2.259,
+            -2.122,
+            -1.351,
+            -0.812
+          ],
+          "deepestPointXZMax": [
+            -71.2,
+            32.833,
+            -0.812
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.02,
+            -1.2,
+            -0.8,
+            0.536
+          ],
+          "open": 2,
+          "underCount": 858,
+          "modes": [
+            [
+              -1.2,
+              597
+            ],
+            [
+              -1.5,
+              140
+            ],
+            [
+              1,
+              134
+            ],
+            [
+              -0.8,
+              65
+            ],
+            [
+              1.6,
+              38
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "minY": -1.891,
+          "assetHash": "sha256:c3102685085f46195a46189452b6b91146a9f4347936613be9efd1912bfb3c29",
+          "deepest": [
+            -2.259,
+            -2.122,
+            -1.351,
+            -0.812
+          ],
+          "deepestPointXZMax": [
+            -71.2,
+            32.833,
+            -0.812
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.02,
+            -1.2,
+            -0.6,
+            0.536
+          ],
+          "open": 2,
+          "underCount": 1121,
+          "modes": [
+            [
+              -1.2,
+              800
+            ],
+            [
+              1,
+              204
+            ],
+            [
+              0.76,
+              160
+            ],
+            [
+              -1.5,
+              140
+            ],
+            [
+              -0.8,
+              65
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "sloss.furnaces",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 27.00001,
+    "siteGrades": [
+      {
+        "name": "sloss-furnaces-yard",
+        "elevation": 189.08,
+        "gradeHash": "sha256:fda5be9b9b22f883efafe62520b5f4b1d8536260ce75dc60551f143a9ba454a7",
+        "basis": "USGS 3DEP airborne laser survey AL_11County_2_B23 (2023): the works yard between the First Avenue viaduct and the stock trestle is level at 189.0 to 189.3 m, where the coarse elevation runs from 188.4 to 191."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/233535746",
+        "version": 4,
+        "name": "Boiler",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233535721",
+        "version": 4,
+        "name": "Blower House",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538032",
+        "version": 4,
+        "name": "blast furnace"
+      },
+      {
+        "id": "way/233538018",
+        "version": 3,
+        "classification": "yes"
+      },
+      {
+        "id": "way/233663801",
+        "version": 2,
+        "name": "Boiler",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233535743",
+        "version": 4,
+        "name": "Boiler",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538030",
+        "version": 3,
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538022",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/233663802",
+        "version": 2,
+        "name": "Boiler",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233535740",
+        "version": 4,
+        "name": "Boiler",
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538020",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538034",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/233538037",
+        "version": 3,
+        "name": "blast furnace",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 591,
+    "graded": {
+      "supports": {},
+      "base": 189.08,
+      "baseR": 189.08,
+      "structure": 189.08,
+      "modelMin": 187.18862915039062,
+      "modelMax": 240.27999877929688,
+      "planetGaps": [
+        -3.6821267932393766,
+        -1.2000248432159424,
+        0.07747149467468262
+      ],
+      "regionalGaps": [
+        -4.020406185821912,
+        -1.2000248432159424,
+        0.5355917951653737
+      ],
+      "baseVertices": 5208,
+      "footings": [
+        -2.2590848572860978,
+        -2.218515029724358,
+        -2.1217680663473857
+      ],
+      "highestPoint": [
+        -68.42691040039062,
+        32.676727294921875
+      ],
+      "mappedParts": 19,
+      "nearby": 39
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8483-13141",
+      "hash": "sha256:2e125e04aab004f642913b75871450a4be7601fa051b952367672e2f2b9041a7"
+    },
+    {
+      "path": "hd-15-8483-13142",
+      "hash": "sha256:3eee63e19de387d4b481349d9c1555c343c016afeb1baeb9e1b1b33365bfe69e"
+    },
+    {
+      "path": "hd-15-8484-13141",
+      "hash": "sha256:725762bf38b5d0797372b54a280050d0b3291e835ea87cea4681c19e95890e87"
+    },
+    {
+      "path": "hd-15-8484-13142",
+      "hash": "sha256:fe93e0a2b7b733f984e7d773e328d8ff7c334719222ebeb0a3ba15ba3ff86b13"
+    },
+    {
+      "path": "world-13-2120-3285",
+      "hash": "sha256:3e6484137b6526935e58fc8ce73514610d0b83001065b958fc64805fe47a4317"
+    },
+    {
+      "path": "world-13-2121-3285",
+      "hash": "sha256:009e833bd63b642b9cea5d81724a6685f1b3d86e31db65710635cf81b2ce3809"
+    },
+    {
+      "path": "terrarium-14-4241-6570",
+      "hash": "sha256:fc7aff248ac02fd4f923aba60f4a6d3ff5bd27672ba83fdd9b2c83c5df36b8bb"
+    },
+    {
+      "path": "terrarium-14-4241-6571",
+      "hash": "sha256:5f68eaaf2132c81ddee5de753fa04411ca12b60e6febcd67f14f5eb36b045732"
+    },
+    {
+      "path": "terrarium-14-4242-6570",
+      "hash": "sha256:ea40ad86e8b227dc224dc03dd0b8b0067e1e94897fa6392ef2577dc0436275ca"
+    },
+    {
+      "path": "terrarium-14-4242-6571",
+      "hash": "sha256:3ca024b0f983ab2778bd27a8e430d6956348b4ec9070ce1beabc8d0b36caef37"
+    },
+    {
+      "path": "sloss_furnaces-bbox.json",
+      "hash": "sha256:2a63ba8b40c8d415232661df69c471694d6d1378ce6dddafbbcc7d508b2b578b"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a0220cb580310df62ad992de59049b5e4da0245d782481f14c0679502bcc28f7",
+      "camera": {
+        "eye": [
+          0,
+          1352.8799999999999,
+          0
+        ],
+        "look": [
+          0,
+          189.08,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:387af816d9d6541c3916ad9911b68cd0aa01e7ee976cd255de146c3e3fc2d913",
+      "camera": {
+        "eye": [
+          76.83890633440733,
+          203.08,
+          106.75103031508492
+        ],
+        "look": [
+          0.48793999714207525,
+          206.08,
+          5.363013570669851
+        ],
+        "view": "railway-side"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f2a31688878e18cba7732a92464d36726c81505dccdf6ac3f80eb2c045b1a349",
+      "camera": {
+        "eye": [
+          -445.1849798665399,
+          296.89944862365724,
+          -192.20722692301024
+        ],
+        "look": [
+          -15.58099225394807,
+          201.82192862510684,
+          4.560711675202465
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:4eddd3f5aa7b593eac93159a7c318621354a70e34ff92cf6f8f1bb3de0244be7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:ba63de25680b9514aebed0532e60c38bd7aa8ac4af8f71cb4feeb2bc2de58935",
+          "camera": {
+            "eye": [
+              76.83890633440733,
+              203.08,
+              106.75103031508492
+            ],
+            "look": [
+              0.48793999714207525,
+              206.08,
+              5.363013570669851
+            ],
+            "view": "railway-side"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:6545e53a01a6cdb5a64e48910d6ebed62d84bd680e43ceb2e75edf0739238453",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:684a93b1f77ac7553bcbf7ae2ae9b9fb82131160296258bab814156f3d889b86",
+          "camera": {
+            "eye": [
+              76.83890633440733,
+              203.08,
+              106.75103031508492
+            ],
+            "look": [
+              0.48793999714207525,
+              206.08,
+              5.363013570669851
+            ],
+            "view": "railway-side"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c09c0374607b6eebcc4a4fbc7aae27b1ff23721abbdd827142edb2846be9a7b3",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:3bf7536c31fedc24563ed4fb2587d57364a68bb4604b99f80da83939b1d48e72",
+          "camera": {
+            "eye": [
+              76.83890633440733,
+              203.08,
+              106.75103031508492
+            ],
+            "look": [
+              0.48793999714207525,
+              206.08,
+              5.363013570669851
+            ],
+            "view": "railway-side"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:c3102685085f46195a46189452b6b91146a9f4347936613be9efd1912bfb3c29",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:387af816d9d6541c3916ad9911b68cd0aa01e7ee976cd255de146c3e3fc2d913",
+          "camera": {
+            "eye": [
+              76.83890633440733,
+              203.08,
+              106.75103031508492
+            ],
+            "look": [
+              0.48793999714207525,
+              206.08,
+              5.363013570669851
+            ],
+            "view": "railway-side"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The works run northeast along the mapped sheds and boilers. The yard sits at 189.08 m and the long trestle follows its railway edge. Peaks in the low-vertex check occur at the inclined hoist beside the elevated trestle. The concrete supports remain embedded and the far shed seats on the slope."
 }

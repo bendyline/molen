@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.quebec_bridge",
   "inputHash": "sha256:ba0f10d1f1562d6eee501cb082519a4c95e691f2a2f8a3486091767bae3e581a",
+  "sourceHash": "sha256:c17575ea329b82d3afaaa379c7163991468648cc814115e00f115ed17fb2d830",
+  "runtimeHash": "sha256:58af5c125a4dec9362aff3ac125bdb9d6c3329b42d1a6ef71e738ab553e94eeb",
   "placementHash": "sha256:81094e8e3c65674182269de8efe1098470fa431519845f672bd80cbf30aaecb0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "quebec.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "quebec.bridge",
     "title": "Quebec Bridge",
@@ -271,5 +279,494 @@
     "source": "https://www.openstreetmap.org/way/25734031",
     "note": "Origin at the middle of the hung span, +X to the south shore. replaceRoads takes Route 175 with the footway and, as a second deck, the railway track off the bridge from end to end and hands their heights to the map's road and railway on both banks. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded fixture at the catalog transform using a resampled local planet grid and regional comparison. Includes site grades, staged water from the published polygons, HD road meshes with deck replacement and mapped linework on the plan. The extent is restricted to the sampled corridor on longer spans. No traffic or vegetation. Any supplementary low view outside the primary series is a dry ground check.",
+  "fixtureHash": "sha256:25b46d3aeca59340095b1f1dcda33ed576ed4367179f604b3c3fe54d008d3240",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:274bc1cb3dd45de351c6c4bea30a68e215d1ce813f4a9df5eb248ca7a970dda3",
+      "camera": {
+        "eye": [
+          0,
+          1629.7,
+          0
+        ],
+        "look": [
+          0,
+          40.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5c0715cfaa605c0b6b68ec7a4abfb20e5662b5b6f1673468d35601ba9c9c5491",
+      "camera": {
+        "eye": [
+          -1538.9678556530484,
+          353.972,
+          630.7235363189313
+        ],
+        "look": [
+          0,
+          40.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e518bb0170ff601089a57976e18c6ad85c941e2e679060f8155735fdb03063b7",
+      "camera": {
+        "eye": [
+          1538.9678556530484,
+          353.972,
+          -630.7235363189313
+        ],
+        "look": [
+          0,
+          40.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "mid.png",
+      "hash": "sha256:b8d687e60f1ff9d9086bab441166433c98870008f3e645b3ea2c3556c6a708df",
+      "camera": {
+        "eye": [
+          -416.38740683253474,
+          108.2,
+          170.65030744559832
+        ],
+        "look": [
+          0,
+          38.45,
+          0
+        ]
+      }
+    },
+    {
+      "path": "first.png",
+      "hash": "sha256:af599969487b89c49f821f82237a00108f1e4a4490e7f6511209ed746e2f1416",
+      "camera": {
+        "eye": [
+          -297.0424603736907,
+          111.4,
+          -377.2319004738921
+        ],
+        "look": [
+          -191.5803733727285,
+          52,
+          -475.89515708648054
+        ]
+      }
+    },
+    {
+      "path": "last.png",
+      "hash": "sha256:4b668401f2737190c5ca5297d994b0b3c092cfef3541afb87b68c7d91683b967",
+      "camera": {
+        "eye": [
+          39.47994590902914,
+          111.7,
+          443.8840657998664
+        ],
+        "look": [
+          183.85030300758777,
+          52.300000000000004,
+          440.1571379450959
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9894-11558",
+      "hash": "sha256:63ea5fd94e8eb09cf7e21c57f333b1e4c02abc346feeed663b830869689377bb"
+    },
+    {
+      "path": "hd-15-9894-11559",
+      "hash": "sha256:f36f19ecb3aba88970e5fc262da7fb899a06b1e557ec6847bfeb2b2e655ec819"
+    },
+    {
+      "path": "hd-15-9894-11560",
+      "hash": "sha256:04cd8a7ff58f19c8a6ff167add88c0b0cb368e80a74182eb13a835ae056c58ad"
+    },
+    {
+      "path": "hd-15-9895-11558",
+      "hash": "sha256:bf58752df61d3d481509a6f10b0b1f7601d7663c05c1e35177fd059fc76af10c"
+    },
+    {
+      "path": "hd-15-9895-11559",
+      "hash": "sha256:72fd337e53efddef8f04bdd725a7b0ce0d1902ec52cb32425dc34564832e7fe8"
+    },
+    {
+      "path": "hd-15-9895-11560",
+      "hash": "sha256:7ac34f33b84dee1cabf3cf40fe164244080f4c84ecac66ae09a696367610c77b"
+    },
+    {
+      "path": "hd-15-9896-11558",
+      "hash": "sha256:55028e64a6776f64f96291a7506f49c3a5538cbaf7b10c9b437b9dcb002d9098"
+    },
+    {
+      "path": "hd-15-9896-11559",
+      "hash": "sha256:8b5e8a8a7323f4e9fee29b39d0625655edeb6ffeb02edbca17fa03524d37125f"
+    },
+    {
+      "path": "hd-15-9896-11560",
+      "hash": "sha256:b9efa7d5d050fcf19563fe362186a3f2d2856c5cbe292b453aa158c1e5ed73ed"
+    },
+    {
+      "path": "world-13-2473-2889",
+      "hash": "sha256:2515786b9fae2916662bcafb184e7e79c28363ac7befda0f4abdca8bf6dd5567"
+    },
+    {
+      "path": "world-13-2474-2889",
+      "hash": "sha256:d4e446c873c76989bc552a920e5b9a0229db1e45a766cc34cc4d4e2656ac1fa2"
+    },
+    {
+      "path": "world-13-2473-2890",
+      "hash": "sha256:14f34dc58fd7d0e839b873d864c32d160caad1bcb909e58b5fc9fd68836c5c7a"
+    },
+    {
+      "path": "world-13-2474-2890",
+      "hash": "sha256:85630a988e26a5993f25a459eab6bcdc70cff34c9cd16ee431faf42ca0eca59c"
+    },
+    {
+      "path": "terrarium-14-4947-5779",
+      "hash": "sha256:e56e5af860efa7207cb41dd636fc812a08382616aebbdb3b83235ef267f0cfaf"
+    },
+    {
+      "path": "terrarium-14-4948-5779",
+      "hash": "sha256:94d6abbdb2186adac6619099685f2ed850dd9e454b05b2b379a3290226de3eba"
+    },
+    {
+      "path": "terrarium-14-4947-5780",
+      "hash": "sha256:066ea37079ca46e68ee10368d89758aec7093541c84cc0df2ac9af066af0dcde"
+    },
+    {
+      "path": "terrarium-14-4948-5780",
+      "hash": "sha256:94ebc9d64e050fc19505d4d28d09f3608ece1a61b5604492abaef7b59b1bac37"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "quebec-bridge-north-approach",
+      "hash": "sha256:3fa01142de6b73e0030286cc31b3791c44742a61ee3784c9ec05a2ec446a4192"
+    },
+    {
+      "name": "quebec-bridge-south-approach",
+      "hash": "sha256:267c94d14e783c2506aaef895220b429148e4297bcda297f5df65f12ddeae886"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 1625,
+    "resolution": 257,
+    "planetBase": 4.7,
+    "regionalBase": 4.7,
+    "deepestCourse": {
+      "samples": 16,
+      "planetMaxGap": -11.344,
+      "regionalMaxGap": -11.277
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views. Where underwater, this is a bed comparison only. Support there is judged against the water plane.",
+    "cutoutAtAnchor": false,
+    "deckApproaches": [
+      [
+        52,
+        50.33,
+        50.72
+      ],
+      [
+        52.3,
+        51.17,
+        50.9
+      ]
+    ],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 312,
+    "bridgeLineFeatures": 231,
+    "roads": {
+      "joins": [
+        [
+          35184397883793,
+          -191.29,
+          -476.01,
+          52
+        ],
+        [
+          35184397822861,
+          -199.62,
+          -472.6,
+          51
+        ],
+        [
+          35184397822861,
+          -199.63,
+          -472.62,
+          51
+        ],
+        [
+          35184397822861,
+          -199.63,
+          -472.62,
+          51
+        ],
+        [
+          35184397822861,
+          -199.63,
+          -472.62,
+          51
+        ],
+        [
+          35184397822862,
+          -199.63,
+          -472.62,
+          51
+        ],
+        [
+          35184397822862,
+          -199.63,
+          -472.62,
+          51
+        ],
+        [
+          35184444678847,
+          -185.95,
+          -478.2,
+          52
+        ],
+        [
+          35184397883793,
+          -191.29,
+          -476.01,
+          52
+        ],
+        [
+          35184444678847,
+          -185.95,
+          -478.2,
+          52
+        ],
+        [
+          35184397822863,
+          183.75,
+          440.2,
+          52.3
+        ],
+        [
+          35184397822863,
+          183.79,
+          440.31,
+          52.3
+        ],
+        [
+          35184529773962,
+          183.79,
+          440.31,
+          52.3
+        ],
+        [
+          35184529773962,
+          183.79,
+          440.31,
+          52.3
+        ],
+        [
+          35184397822861,
+          176.88,
+          443.02,
+          51.3
+        ],
+        [
+          35184397822861,
+          177.04,
+          443.38,
+          51.3
+        ],
+        [
+          35184397883700,
+          177.04,
+          443.38,
+          51.3
+        ],
+        [
+          35184397883700,
+          177.04,
+          443.38,
+          51.3
+        ],
+        [
+          35184411545059,
+          189.3,
+          437.92,
+          52.3
+        ]
+      ],
+      "removed": 3241.2555840486093,
+      "deckIds": [
+        35184397822863,
+        35184411545093
+      ]
+    },
+    "roadUnits": "Joins list feature ID, local X and Z and deck height in metres. Removed length in metres is summed across replaced line segments and lanes.",
+    "approachUnits": "Deck elevation, staged planet height and regional ground elevation in metres at the two principal approaches. Raised connections are checked against their road joins."
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/f2m.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/f2m.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "readOn": "2026-12-26",
+      "used": "Water outlines and stage probes using the published planet terrain."
+    }
+  ],
+  "notes": "Positive X leads to the south shore along the road and railway. The adjacent parallel bridge remains distinct in plan and in the central river view. Both piers enter the 4.69 m stage. Road joins fall within 0.31 and 0.11 m in plan at 52 and 52.3 m. The crossover at the high southern shore sits close to the bank, with the rail connections following separate deck heights.",
+  "water": {
+    "snapshotHash": "sha256:8099e111999a3ef4d512a724382bfaa6b6daf2e5e74910bbb6df5356c276ee43",
+    "tiles": [
+      {
+        "level": 15,
+        "x": 9894,
+        "z": 11558
+      },
+      {
+        "level": 15,
+        "x": 9894,
+        "z": 11559
+      },
+      {
+        "level": 15,
+        "x": 9894,
+        "z": 11560
+      },
+      {
+        "level": 15,
+        "x": 9895,
+        "z": 11558
+      },
+      {
+        "level": 15,
+        "x": 9895,
+        "z": 11559
+      },
+      {
+        "level": 15,
+        "x": 9895,
+        "z": 11560
+      },
+      {
+        "level": 15,
+        "x": 9896,
+        "z": 11558
+      },
+      {
+        "level": 15,
+        "x": 9896,
+        "z": 11559
+      },
+      {
+        "level": 15,
+        "x": 9896,
+        "z": 11560
+      }
+    ],
+    "heights": [
+      [
+        24260313,
+        4.693668508529663
+      ],
+      [
+        3043975092,
+        4.693668508529663
+      ],
+      [
+        24260313,
+        4.693668508529663
+      ],
+      [
+        3043975092,
+        4.693668508529663
+      ],
+      [
+        21672643,
+        4.693668508529663
+      ],
+      [
+        24260313,
+        4.693668508529663
+      ],
+      [
+        3043975092,
+        4.693668508529663
+      ],
+      [
+        6652271742,
+        51.69140937325792
+      ],
+      [
+        24260313,
+        4.693668508529663
+      ],
+      [
+        1019086602,
+        4.982949717821066
+      ],
+      [
+        3043975092,
+        4.693668508529663
+      ],
+      [
+        21672643,
+        8.126896047592163
+      ],
+      [
+        1019028432,
+        10.644670748710633
+      ],
+      [
+        1019028432,
+        8.126896047595688
+      ],
+      [
+        21672643,
+        4.693668508529663
+      ],
+      [
+        3044398522,
+        4.693668508529663
+      ],
+      [
+        21672643,
+        4.693668508529663
+      ],
+      [
+        21672643,
+        4.693668508529663
+      ],
+      [
+        1019039372,
+        7.135074758531141
+      ]
+    ],
+    "units": "Water feature ID and surface elevation in metres. Repeated IDs can refer to separate polygons or tile parts."
+  }
 }

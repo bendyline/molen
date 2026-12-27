@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.votive_temple_of_maipu",
   "inputHash": "sha256:ac2adfad504465804b9f715566129cf65a30159cf0e2e005a70e4d1cd2fdf5b2",
+  "sourceHash": "sha256:162f7d8fcf22532f6442a0bf3cb792a2d390334682f1b13ea6354ccd132a86ae",
+  "runtimeHash": "sha256:cdd990054bba981e3bffb2b1606435b2f19be09f556444730ab9e559c7146b84",
   "placementHash": "sha256:c1c4501fceb4e9e686990b4dce581f0e0fa3083b06cd81637ef8407f857cb384",
   "entry": {
     "id": "votive.temple.of.maipu",
@@ -381,5 +383,222 @@
     "source": "https://www.openstreetmap.org/way/175940910",
     "note": "Y = 0 is the esplanade at 480.4 m; the grade votive-temple-of-maipu-esplanade levels the ground. The outlines also cover the stairs, where the footprint data invents buildings. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 1.61792,
+    "anchor": [
+      -70.7653232,
+      -33.510774
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -11.34,
+          -40.09,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -10.71,
+          -41.01,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -12.24,
+          -39.44,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -13.3,
+          -39.12,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -14.41,
+          -39.18,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -15.44,
+          -39.6,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -16.27,
+          -40.33,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -16.81,
+          -41.31,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -17,
+          -42.4,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          -17,
+          -64,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          10.71,
+          -41.01,
+          -1.6,
+          -1.6,
+          -1.6
+        ],
+        [
+          11.34,
+          -40.09,
+          -1.6,
+          -1.6,
+          -1.6
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.5999784469604492,
+          "half": -1,
+          "probes": 95,
+          "below": 95,
+          "maxEmbed": 1.5999784469604492,
+          "minY": 478.79998779296875
+        },
+        {
+          "maxGap": -1.5999784469604492,
+          "half": 1,
+          "probes": 96,
+          "below": 96,
+          "maxEmbed": 1.5999784469604492,
+          "minY": 478.79998779296875
+        }
+      ],
+      "base": 480.4,
+      "baseR": 480.4,
+      "structure": 480.4,
+      "modelMin": 478.79998779296875,
+      "modelMax": 575.2000122070312,
+      "planetGaps": [
+        -1.5999784469604492,
+        -1.5999784469604492,
+        0.00002765655517578125
+      ],
+      "regionalGaps": [
+        -1.5999784469604492,
+        -1.5999784469604492,
+        0.00002765655517578125
+      ],
+      "baseVertices": 690,
+      "mappedParts": 3,
+      "nearby": 53
+    },
+    "siteGrades": [
+      "votive-temple-of-maipu-esplanade"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9942,
+          "z": 19624
+        }
+      ],
+      "gridHash": "sha256:b4b1687283f65ddef2671338354e1fcd7ee690e7129d1ee91da4e19eda6b62c5",
+      "withinFiveCentimetresOrBelow": 151,
+      "count": 151,
+      "largestSignedDeltaMetres": -1.42
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9942-19624",
+      "hash": "sha256:cb774113eab6fa6a014833f0f34143e0512e70632d3a8b43b776aa3951fddce5"
+    },
+    {
+      "path": "world-13-2485-4906",
+      "hash": "sha256:e262f711bfbd3f7336ae846232dad3be94c44fea53db44e0e72a40d6c7c0a02b"
+    },
+    {
+      "path": "terrarium-14-4971-9812",
+      "hash": "sha256:b2bfde4923c65056d02f7cd5dd741401265cf7e01136a467b15d27dc9c40c104"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:ab5fc1426e110b6304f2bfd6522df0136447249b3ee8a41c051a2602bf31a55c",
+      "camera": {
+        "eye": [
+          0,
+          1280.4,
+          0
+        ],
+        "look": [
+          0,
+          495.15999999999997,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7895e97d55375aa726e041efd9eae9e3672082e61be8e0f492aa503d791393e8",
+      "camera": {
+        "eye": [
+          368.5156402946895,
+          657.2986,
+          -175.633957976113
+        ],
+        "look": [
+          0,
+          495.15999999999997,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:8c2e91517a6b3f314986819814f8d4785d544ba0974ac4414fe17820699af4d0",
+      "camera": {
+        "eye": [
+          -368.5156402946895,
+          657.2986,
+          175.633957976113
+        ],
+        "look": [
+          0,
+          495.15999999999997,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The crescent runs along both mapped wings, opening towards the esplanade with the dome to the rear. Both sides meet the terrace. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kauffman_stadium",
   "inputHash": "sha256:81d9a5704b9b3b7d2e1586321be735db4459d9994232047e23d9d7d0e815c727",
+  "sourceHash": "sha256:7259112d536df5b99c9e28885008739693087a66ab608993dbcc9608ab09bf54",
+  "runtimeHash": "sha256:0094de33c37fdda1f53f40c338c5715eb745c78e048225345484d228af6a1fef",
   "placementHash": "sha256:9a3f61a69d0cfb2632938f210b462631827214dc5c81de28ab0637c3bc6652ea",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kauffman.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kauffman.stadium",
     "title": "Kauffman Stadium",
@@ -1022,5 +1030,196 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin at home plate, -Z to center field, +X to right field. The outline runs 2 m outside the mapped stadium and takes in the outfield buildings, the canopy and the four gate canopies, all drawn by the model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:bf4048009fd7646b1486185c0376cd43f7fc9c78fd3fb55ed9cd3dbdb007c681",
+  "fixtureHash": "sha256:89b3c5faff2a52044ee9855e02e382a8d08f9f2c7e57c226f3c5a113edcd1739",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:385375184364cb599b4049e6370320e2e24455be6b50b71e7e473cfae3a18e0b",
+      "camera": {
+        "eye": [
+          0,
+          1320.5,
+          0
+        ],
+        "look": [
+          0,
+          270.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3fd25aba085b0453f65d80f0076a7c69bccf16d88aef228041b1b75249f2fec0",
+      "camera": {
+        "eye": [
+          -29.662535078482136,
+          351.53551696777345,
+          310.4701187835885
+        ],
+        "look": [
+          24.228802790319126,
+          290.1262692260742,
+          -22.672931694938452
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e06c689ae571060a4e13c893b1423c15b358ed05dc478c48e08ad5562e10e1a3",
+      "camera": {
+        "eye": [
+          111.89716051391994,
+          345.5192218017578,
+          -376.1154894310221
+        ],
+        "look": [
+          24.228802790319126,
+          284.1927459716797,
+          -22.672931694938452
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:3dd0dd9597ad758899e5f12e81f6470b2baa4eaf4a7ad5f967587c1269bb52ea",
+      "camera": {
+        "eye": [
+          -70.16893061079679,
+          345.5,
+          195.7710938237236
+        ],
+        "look": [
+          18.254049755058467,
+          274.5,
+          -17.081851993851544
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:074157806fb359c392807ce1a36a66cc9537f9144918adb1c648aeced3cb4011",
+      "camera": {
+        "eye": [
+          -35.945444584737615,
+          282.5,
+          17.20247114822628
+        ],
+        "look": [
+          103.58922678783556,
+          278.5,
+          -94.19804718516396
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 513,
+    "resolution": 225,
+    "buildingPieces": 23,
+    "removedBuildingIds": [
+      35185310312979,
+      35185310299024,
+      35185310312953,
+      35185310312954,
+      35185310312969,
+      35185310312977,
+      35185310312983,
+      52776570794653
+    ],
+    "identifiedFeatures": [
+      52776570794653,
+      35185310312953,
+      35185310299024,
+      35185310312954,
+      35185310312969,
+      35185310312977,
+      35185310312979,
+      35185310312983
+    ],
+    "bottomRanges": [
+      [
+        -10.667744620338226,
+        -10.26500376756303,
+        -10.090886028785008
+      ],
+      [
+        -10.668877135244657,
+        -10.26503906687617,
+        -10.091053809765299
+      ]
+    ],
+    "baseVertices": 68490,
+    "modelMin": 260.3500003814697,
+    "modelMax": 316.1424865722656,
+    "grades": [
+      {
+        "name": "kauffman-stadium-plaza",
+        "hash": "sha256:f4439a7fbffac2d7a6de5e70f3037bcd4c359b4647cfe9e09c18490cfadd15f4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1946-3129",
+      "hash": "sha256:ed078e19becfa9ddf38ed0b3754357e2e101b3b8dbdbc80113b1576f572733d0"
+    },
+    {
+      "path": "world-13-1945-3129",
+      "hash": "sha256:3fcb9ba3c7c127f80c2510f4a5a50211c813c5b9b1a690b3461d49110ef6ff5e"
+    },
+    {
+      "path": "hd-15-7783-12516",
+      "hash": "sha256:f1618b6f9f2858369713c27dbf74294a74f87b04deb562713d27e69cba3e85f3"
+    },
+    {
+      "path": "hd-15-7783-12517",
+      "hash": "sha256:a5ae174006cc5257ac3e2a8c688dadf67b38476c15cad8df4a12944d08f9d0b7"
+    },
+    {
+      "path": "hd-15-7784-12516",
+      "hash": "sha256:36d73eda57ba1efb2b3628f8e8b54b682c6be3e4b15df313dce1617820f8570e"
+    },
+    {
+      "path": "hd-15-7784-12517",
+      "hash": "sha256:1ccc711f2bc9f6d363a301c81e153641fa02b0dfba16e653c3f67928207468cf"
+    },
+    {
+      "path": "14-3891-6258.png",
+      "hash": "sha256:2fe1aa3b49e6612f5af1b2d8283a929013feee91872ad5541c15a5f8bf05e640"
+    },
+    {
+      "path": "14-3892-6258.png",
+      "hash": "sha256:c77a4559e003047df0ef5f6001c2d63902909d63b9492de0ae4861d2dc29ef2d"
+    }
+  ],
+  "notes": "The field opens northeast from home plate under the scoreboard. All eight mapped parts clear. The terrain cutout exposes the sunken diamond about ten metres below plaza level. The view from the outfield shows continuous turf and supported gates at the perimeter."
 }

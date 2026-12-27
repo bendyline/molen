@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.royal_hawaiian_hotel",
   "inputHash": "sha256:9ac7056370969fbf90e0665d84b915d479b73366366755344b8aedcd32b25597",
+  "sourceHash": "sha256:cd676646df1fbf72a360e67b6e12b5bc1958a60c957130b6309be21e1dea21b6",
+  "runtimeHash": "sha256:cdff0fec5b087dbdebcb30032bd819b0e65c2210c0c342f923918f06430c53c7",
   "placementHash": "sha256:3ef48bbe4591c6a3cab0c5a0f1f66fa5ac3cf198b2898d0a90c4e2c539d51ba0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "royal.hawaiian.hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "royal.hawaiian.hotel",
     "title": "The Royal Hawaiian",
@@ -189,5 +197,167 @@
     "source": "https://www.openstreetmap.org/way/61759072",
     "note": "Replaces the hotel with its low buildings and the covered way (way 1115388334) to the Royal Tower, which stays the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/61759072",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:48b321ddc13ebe23a52819f84a314d665f9ebe99fac1929424b269019fc107c3",
+  "fixtureHash": "sha256:049d30b29c5c74b6a38617841c9f375388d768477cca9af2bc0c6fc1773e95b6",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3c2902a4f6727a40466cc4b6eee16e1a59124da1dbba25eceacc99c36522424c",
+      "camera": {
+        "eye": [
+          0,
+          1051,
+          0
+        ],
+        "look": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d0312d3a3757d29320000d51851ca74157d90d1b6ddadc41a09448a01fa4942b",
+      "camera": {
+        "eye": [
+          129.27201955992783,
+          57.958600997924805,
+          126.33583590093063
+        ],
+        "look": [
+          -5.54416702483967,
+          19.66200065612793,
+          1.105350540150573
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a9fe7d4487c194f310cb1b4e34843b5b4c0063e48758f7a7abd3cf512e246a76",
+      "camera": {
+        "eye": [
+          -139.35015396425234,
+          58.9364013671875,
+          -145.58812844334716
+        ],
+        "look": [
+          -5.54416702483967,
+          14.020000457763672,
+          1.105350540150573
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:caa2021043591061463a13039db70e1b71906f66515bfb249338272a75987ab0",
+      "camera": {
+        "eye": [
+          74.01275975057658,
+          14,
+          -30.497727687541445
+        ],
+        "look": [
+          5.2661288728234865,
+          15,
+          -4.9262446848299
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:93f1d3bbb79082a53c043e48d50343d0f8387919f4b1a3384c811ce569b6b5c5",
+      "camera": {
+        "eye": [
+          10.686891634330221,
+          27,
+          150.27238717474373
+        ],
+        "look": [
+          5.239664544350581,
+          15,
+          19.404791044035374
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 226,
+    "resolution": 137,
+    "buildingPieces": 19,
+    "removedBuildingIds": [
+      35184433847904,
+      35185487477166
+    ],
+    "identifiedFeatures": [
+      35184433847904,
+      35185487477166
+    ],
+    "bottomRanges": [
+      [
+        -1.4154838750214367,
+        -1.391836166381836,
+        -1.391836166381836
+      ],
+      [
+        -1.4000318050384521,
+        -1.4000318050384521,
+        -1.3988171514426995
+      ]
+    ],
+    "baseVertices": 810,
+    "modelMin": -0.3999999761581421,
+    "modelMax": 44.400001525878906,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-504-3600",
+      "hash": "sha256:d12a6161ced9c1798acd096ced43d4b7638b5ba0b971777a97832bfb5902bdb5"
+    },
+    {
+      "path": "hd-15-2017-14401",
+      "hash": "sha256:3d1a2102cc3184846911432da1ec08945a1222fe3525898896cbd3a4036a8462"
+    },
+    {
+      "path": "hd-15-2018-14401",
+      "hash": "sha256:69dced7f195fe66e628ef23f9cbd1700007cc8ad9361c815115e819f525ae27c"
+    },
+    {
+      "path": "14-1008-7200.png",
+      "hash": "sha256:8d45452880838c2fa4419ce1827428ed6ae03d33a4b3b000d93878dcdcf16bc5"
+    },
+    {
+      "path": "14-1009-7200.png",
+      "hash": "sha256:79a1a33e4a24abb74f0a6e3e7e6376882ac7b8c6e768c108dd9157f58fa1b558"
+    }
+  ],
+  "notes": "The spine follows way 61759072 with the sea front facing the beach. The ground check removes the hotel and covered way 1115388334 while retaining Royal Tower. The OSM position governs the offset from the lidar plan. The deepest footings are about 1.39 m below the graded surface."
 }

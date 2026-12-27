@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.old_north_church",
   "inputHash": "sha256:328e24cece9cb7f63ead17b23f830ba4f621b6c40cac22a54712786b2bf3275a",
+  "sourceHash": "sha256:0b110c0f89b6010ddc95c96bbe4fc39f8fb5ddc6b82124fbba6b2dd4b6017084",
+  "runtimeHash": "sha256:dda988f433e1928d5371d84fde99e5b24f22b8f3ebee7b31570d066afe3d04f1",
   "placementHash": "sha256:76c82cf861bce948c441c641ec44b40031484f852ddb89fae52fd37008df27bf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "old.north.church",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "old.north.church",
     "title": "Old North Church",
@@ -89,5 +97,183 @@
     "source": "https://www.openstreetmap.org/way/29650592",
     "note": "The middle of the nave stands at the anchor; +Z runs out through the tower to Salem Street. Plan from the mapped parts (footprint.json). The site keeps its slope: the floor stands at street level at the tower and the foundations run down to the garden behind. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b5a00fe6cfcc6b36095bd5019f0775a06dd636fdc5e97bd217d50fe65bfa78d3",
+      "camera": {
+        "eye": [
+          0,
+          810,
+          0
+        ],
+        "look": [
+          0,
+          14.95900011062622,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5fe76cc35df0495771fc2b79433af97622d50f5060e03c4280bf366057700f32",
+      "camera": {
+        "eye": [
+          -103.43748886511439,
+          63.91338260803223,
+          -14.29480512342312
+        ],
+        "look": [
+          0,
+          14.95900011062622,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d1e4b2cdc7fe72d2e5306ed818aae6b9563cb91bbabbe6d659bc87869a5fd053",
+      "camera": {
+        "eye": [
+          103.43748886511439,
+          63.91338260803223,
+          14.29480512342312
+        ],
+        "look": [
+          0,
+          14.95900011062622,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:8af8c842ff2c447fdeea3f6ba46ca72f75b8921e8db230026886532a8f64cf1e",
+      "camera": {
+        "eye": [
+          -55.852050035848485,
+          21.436480255126952,
+          -7.718615172950124
+        ],
+        "look": [
+          0,
+          14.95900011062622,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:914b52494d7a698c54982af716e10c3b2db9f36faacd2d79203ec4eaef778f1c",
+      "camera": {
+        "eye": [
+          103.43748886511439,
+          81.24268416061402,
+          14.29480512342312
+        ],
+        "look": [
+          0,
+          14.95900011062622,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9916-12118",
+      "hash": "sha256:39a4b5a56e4c2c8a3491d797a0b14a8cca565ddf7946995db52ed42bf39afb4b"
+    },
+    {
+      "path": "hd-15-9916-12119",
+      "hash": "sha256:212cc061633affbb91688e1c689a49b445f4fc34d42ff981af5f463eaf8cb2a4"
+    },
+    {
+      "path": "world-13-2479-3029",
+      "hash": "sha256:25ce0dda260afc25b0a23fbd7982611640b7ca5f5651f5fc03072d747a72ab00"
+    },
+    {
+      "path": "terrarium-14-4958-6059",
+      "hash": "sha256:8d1f5d4db8a125e94d58c82313344c54b6de207b34d7558f43c5b490ecdbbe69"
+    }
+  ],
+  "gradedSettings": [],
+  "checks": {
+    "siteWidthMetres": 168,
+    "resolution": 257,
+    "planetBase": 10,
+    "regionalBase": 10,
+    "deepestCourse": {
+      "samples": 61,
+      "planetMaxGap": -1.081,
+      "regionalMaxGap": -1.452
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 211,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/drt.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/drt.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The tower and front door point out to Salem Street. The long body and short apse fit behind the tower within the narrow mapped lot. The deep footing stays seated at both ends and the front meets grade. Near buildings cut across the default front camera. The extra street view confirms the entry.",
+  "detailViews": {
+    "fixtureHash": "sha256:73de82f25888f7b4cdae028ce4423cc94af3a18198702cbe86444ae7c59c29fa",
+    "inspectedFrames": [
+      {
+        "path": "0.png",
+        "hash": "sha256:de4ce11a7272e99d418fa9cae916cc442a7f3bb63b5019be7d03e58b6de91674",
+        "camera": {
+          "eye": [
+            -17.747486621214925,
+            22,
+            -15.166631749660082
+          ],
+          "look": [
+            -4.301456140243886,
+            22,
+            -2.5490145298836895
+          ]
+        }
+      },
+      {
+        "path": "1.png",
+        "hash": "sha256:17d15b3e17ba52ee1b01627fe2b24ad3fcc3a793e861acdbe45436e45502d64c",
+        "camera": {
+          "eye": [
+            -39.92390362490728,
+            60,
+            6.5636818439893325
+          ],
+          "look": [
+            0,
+            28,
+            0
+          ]
+        }
+      }
+    ]
+  }
 }

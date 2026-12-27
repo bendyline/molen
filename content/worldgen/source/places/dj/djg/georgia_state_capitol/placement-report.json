@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.georgia_state_capitol",
   "inputHash": "sha256:3d07e09dbc74dd4f8583edc3c3db7a1f93a8407a3d2f747ba22449bff01d5fc6",
+  "sourceHash": "sha256:2f0935dd740602a945bc266deec01df9f8509e64e151027418615f8c222294f0",
+  "runtimeHash": "sha256:6b55859d222c920192c9d588448cd7c0c64d7273c05d76b9520b1310829f99bb",
   "placementHash": "sha256:c3057b97b3b25f2bd9d71d13b15fb3d0f752194e781f8d7d1996075e28180ae1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "georgia.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "georgia.state.capitol",
     "title": "Georgia State Capitol",
@@ -133,5 +141,498 @@
     "source": "https://www.openstreetmap.org/#map=18/33.74905/-84.38813",
     "note": "The anchor is the dome's axis and the heading follows the mapped walls: the portico looks to Washington Street, a little south of west. The ground is level to within a metre (319.2-320.2 m) and falls 1.5 m to the east, so nothing is graded and the foundations go down 2.6 m, 4 m under the east stair. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol,_Atlanta,_West_view_20160716_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "West front square on: levels of base, belt, cornice, parapet, drum, balustrade, column ring, dome springing, lantern and statue scaled by the plan widths; portico of six columns over a pier arcade; bays."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_(55239719646).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "South-west corner: pavilion of three bays between pilasters with a pediment and a block behind it, window sizes, gabled hoods, round-headed pairs in the west arm, dentils, drum windows."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_(55239963344).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Portico columns, capitals, balustrade and arcade."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "georgia_state_capitol",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:6b55859d222c920192c9d588448cd7c0c64d7273c05d76b9520b1310829f99bb",
+          "deepest": [
+            -4.074,
+            -3.643,
+            -2.274,
+            -2.237
+          ],
+          "deepestPointXZMax": [
+            -6.6,
+            -46,
+            -2.237
+          ],
+          "datum": [
+            0.115,
+            0.131,
+            1.14,
+            1.44
+          ],
+          "belowAndAtDatum": [
+            -4.074,
+            -2.483,
+            -1.385,
+            1.44
+          ],
+          "open": 11,
+          "underCount": 257,
+          "modes": [
+            [
+              -2.6,
+              233
+            ],
+            [
+              1,
+              214
+            ],
+            [
+              0.4,
+              24
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              0.5,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:2156656cd5a5011e9549fdf9d4e2ad5b3b613f89eaafc7b7821f6b5466f8088a",
+          "deepest": [
+            -4.074,
+            -3.643,
+            -2.274,
+            -2.237
+          ],
+          "deepestPointXZMax": [
+            -6.6,
+            -46,
+            -2.237
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.074,
+            -2.501,
+            -2.126,
+            -1.65
+          ],
+          "open": 0,
+          "underCount": 54,
+          "modes": [
+            [
+              -2.6,
+              44
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              0.4,
+              6
+            ],
+            [
+              -3.6,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:46013797a74bf0537dce862f736070dd87c4e2f657c64dc8ccfd940940ef45bc",
+          "deepest": [
+            -4.074,
+            -3.643,
+            -2.274,
+            -2.237
+          ],
+          "deepestPointXZMax": [
+            -6.6,
+            -46,
+            -2.237
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -4.074,
+            -2.44,
+            -2.064,
+            -1.65
+          ],
+          "open": 0,
+          "underCount": 66,
+          "modes": [
+            [
+              -2.6,
+              56
+            ],
+            [
+              1,
+              22
+            ],
+            [
+              0.4,
+              20
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              0.5,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:769914cdfb39eb6dc869683467f260bc79502b46f14f9ab14fd6327eb00e021a",
+          "deepest": [
+            -4.074,
+            -3.643,
+            -2.274,
+            -2.237
+          ],
+          "deepestPointXZMax": [
+            -6.6,
+            -46,
+            -2.237
+          ],
+          "datum": [
+            0.101,
+            0.11,
+            1.113,
+            1.412
+          ],
+          "belowAndAtDatum": [
+            -4.074,
+            -2.437,
+            -0.273,
+            1.412
+          ],
+          "open": 7,
+          "underCount": 101,
+          "modes": [
+            [
+              1,
+              154
+            ],
+            [
+              -2.6,
+              81
+            ],
+            [
+              0.4,
+              24
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              0.5,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:3442f01944432d96755d31aa1386f5724fc7f7046f077bea3d38ea94c4072c68",
+          "deepest": [
+            -4.074,
+            -3.643,
+            -2.274,
+            -2.237
+          ],
+          "deepestPointXZMax": [
+            -6.6,
+            -46,
+            -2.237
+          ],
+          "datum": [
+            0.115,
+            0.131,
+            1.14,
+            1.44
+          ],
+          "belowAndAtDatum": [
+            -4.074,
+            -2.483,
+            -1.385,
+            1.44
+          ],
+          "open": 11,
+          "underCount": 257,
+          "modes": [
+            [
+              -2.6,
+              233
+            ],
+            [
+              1,
+              214
+            ],
+            [
+              0.4,
+              24
+            ],
+            [
+              -4,
+              8
+            ],
+            [
+              0.5,
+              6
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "georgia.state.capitol",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -122.60002,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/113041732",
+        "version": 13,
+        "name": "The Georgia State Capitol",
+        "classification": "civic"
+      },
+      {
+        "id": "way/536753432",
+        "version": 4
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 217,
+    "graded": {
+      "supports": {},
+      "base": 320,
+      "baseR": 320,
+      "structure": 320,
+      "modelMin": 316,
+      "modelMax": 396.29998779296875,
+      "planetGaps": [
+        -3.4994715722104957,
+        -2.4284563794640235,
+        1.468325202757569
+      ],
+      "regionalGaps": [
+        -4.0738678809016164,
+        -2.4924114165503397,
+        0.5834377409441913
+      ],
+      "baseVertices": 1471,
+      "footings": [
+        -3.4994715722104957,
+        -2.6249934449315333,
+        -2.236985544286881
+      ],
+      "highestPoint": [
+        39.29872131347656,
+        18.48534393310547
+      ],
+      "mappedParts": 2,
+      "nearby": 7
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8702-13117",
+      "hash": "sha256:5e5b95e41232055390748abc77f72b2dc77ff26075678a47289378713c71daee"
+    },
+    {
+      "path": "world-13-2175-3279",
+      "hash": "sha256:8b27ecfc194538a432307093da0c68891e2a38ba2e8c83224a50441ef668e0f2"
+    },
+    {
+      "path": "terrarium-14-4351-6558",
+      "hash": "sha256:9a8c7e73edf9bf8f1f24306718f418fc2984fddff85080cced904c3b589aec92"
+    },
+    {
+      "path": "georgia_state_capitol-bbox.json",
+      "hash": "sha256:17ca53bc266f4afd07608f010ed061dbfce1f038d050f9d814f555a553c30af5"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:abc28ffd97ae8000fd0f7b20007b5883257abd10fe59ff8439fbd68dee460a6b",
+      "camera": {
+        "eye": [
+          0,
+          810.6,
+          0
+        ],
+        "look": [
+          0,
+          320,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:16ade5de3608e4329b80532c29b6b3cd486a3de8e55c05ecabb4eed044a71111",
+      "camera": {
+        "eye": [
+          -102.12313420857949,
+          386,
+          -118.72601003746595
+        ],
+        "look": [
+          0,
+          350,
+          0
+        ],
+        "view": "west-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3b783c7f06a6d13d1c717c33f733d604d5652ec6064a2e830e75b43cfb8d010b",
+      "camera": {
+        "eye": [
+          130.97829230120772,
+          387.7830019378662,
+          51.28892271497674
+        ],
+        "look": [
+          -1.9799974708296548,
+          339.2720007324219,
+          0.5439290873134562
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:2156656cd5a5011e9549fdf9d4e2ad5b3b613f89eaafc7b7821f6b5466f8088a",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:087f5e928b808209205b426bca0d1bf80f5fd00186c29fcd79e5224c3061fc95",
+          "camera": {
+            "eye": [
+              -102.12313420857949,
+              386,
+              -118.72601003746595
+            ],
+            "look": [
+              0,
+              350,
+              0
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:46013797a74bf0537dce862f736070dd87c4e2f657c64dc8ccfd940940ef45bc",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:1df78bc1cfa50de4c68950ca5fa1a994f025ba11a3518a9e70a1a3ffede18684",
+          "camera": {
+            "eye": [
+              -102.12313420857949,
+              386,
+              -118.72601003746595
+            ],
+            "look": [
+              0,
+              350,
+              0
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:769914cdfb39eb6dc869683467f260bc79502b46f14f9ab14fd6327eb00e021a",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:32626b19fd8eb30fc09a0461f42277fdac3fdde3b063d31646900669cfe6184c",
+          "camera": {
+            "eye": [
+              -102.12313420857949,
+              386,
+              -118.72601003746595
+            ],
+            "look": [
+              0,
+              350,
+              0
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:3442f01944432d96755d31aa1386f5724fc7f7046f077bea3d38ea94c4072c68",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:16ade5de3608e4329b80532c29b6b3cd486a3de8e55c05ecabb4eed044a71111",
+          "camera": {
+            "eye": [
+              -102.12313420857949,
+              386,
+              -118.72601003746595
+            ],
+            "look": [
+              0,
+              350,
+              0
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The dome lies on the center of the mapped cross and the main portico points slightly south of west. The descending east stair remains open at the back. Positive near-datum offsets there are tread heights, with the side cheeks and supporting wall extending to local Y −4 m."
 }

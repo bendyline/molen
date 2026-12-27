@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mission_san_francisco_de_asis",
   "inputHash": "sha256:efc8a81946b4f51a5b37f9019aa80e872e3fe708592d42a50496d95c6dbafd24",
+  "sourceHash": "sha256:b24eaf067ed5c145104382de4d4b0f0aed4d82634b589df51894cebcd57be840",
+  "runtimeHash": "sha256:daec2a1d012bd54fffac23712dc532e9d457df6f9fd09d5b180785285631aa6f",
   "placementHash": "sha256:cabeb5b716e104f5e63440db695cc5fca70349a4c0da793f65fa67481ae2f689",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mission.san.francisco.de.asis",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "mission.san.francisco.de.asis",
     "title": "Mission San Francisco de Asís",
@@ -69,5 +77,162 @@
     "source": "https://www.openstreetmap.org/way/256442760",
     "note": "The outline takes out the two mapped churches and a small mapped shed the lidar does not show; the rectory behind is left to the map. The graveyard, its ground, walls and planting are part of the model, so the box round it keeps invented street houses off the graveyard. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/256442760",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:325fae6b86ca3b0c0a3f49d23a569b06a828ab341051aa868fff2731ec33eea7",
+  "fixtureHash": "sha256:19f891ced1e8ffbeddaed0328b28e3dc419c06aa87ec0f7c5e917c24d9ed8480",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:918864f05429901754ca0c2b4e77cac53e28b50c14c6417a4acde64ac9b121b0",
+      "camera": {
+        "eye": [
+          0,
+          1073,
+          0
+        ],
+        "look": [
+          0,
+          23,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:124209df943d8aec72c7ae0a34dda8dc6dcc00c8bf94fa5fa48fb6398ed99c65",
+      "camera": {
+        "eye": [
+          69.96898511980285,
+          66.82568569183348,
+          -55.47761881033616
+        ],
+        "look": [
+          4.958908298776304,
+          42.177999343872074,
+          5.1687253777573465
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3814751d68a096afa307944a52c878d7a5a1461d06443d5a447c1a0b9da73832",
+      "camera": {
+        "eye": [
+          -70.36001278155958,
+          72.73312309265137,
+          64.58677336710888
+        ],
+        "look": [
+          4.958908298776304,
+          36.37999954223633,
+          5.1687253777573465
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:1dacee5d516e3e1a085a8557dbc545852a2ec9cf2c1bc18894e828df41abea67",
+      "camera": {
+        "eye": [
+          92.89986166998908,
+          24.9,
+          5.442031026821812
+        ],
+        "look": [
+          19.637381123966893,
+          39,
+          -4.834590219663777
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:5f8d07f0fcb485f4c2e3455dd6b44fab6b4311f9350c98f84fd27cbe168a1ac5",
+      "camera": {
+        "eye": [
+          58.95285182225176,
+          24.9,
+          7.586913866891291
+        ],
+        "look": [
+          30.241223565367665,
+          28.6,
+          1.2117744301028628
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 134,
+    "resolution": 137,
+    "buildingPieces": 29,
+    "removedBuildingIds": [
+      35184628531592,
+      35184628531597,
+      8204754191657194
+    ],
+    "identifiedFeatures": [
+      35184628531592,
+      8204754191657194,
+      35184628531597,
+      35185400603270
+    ],
+    "bottomRanges": [
+      [
+        -3.7422477880077167,
+        -1.986837659313892,
+        -1.3279564814178002
+      ],
+      [
+        -3.9188901635050115,
+        -2.4113676560850763,
+        -1.3002853661008658
+      ]
+    ],
+    "baseVertices": 799,
+    "modelMin": 21.799999237060547,
+    "modelMax": 67.5999984741211,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1310-3166",
+      "hash": "sha256:a65d84249a0fcf634239c09358361fe54249d987265303b4c84a9ab3d407b4e9"
+    },
+    {
+      "path": "hd-15-5240-12666",
+      "hash": "sha256:d7b5679fa5cacdb39347a6af45bea3b5987e997e1c7314d08a989a9e2415e0e8"
+    },
+    {
+      "path": "14-2620-6333.png",
+      "hash": "sha256:c71ead9474b54aa7d6d05a3c2ff369caf628043703bd23f0745a11992257924f"
+    }
+  ],
+  "notes": "Both fronts look east over Dolores Street, with the garden south of the nave. The two church outlines and a smaller piece clear the cutout. The attached western rectory beyond the replacement stays on the map. Foundations disappear into the rise behind the chapel."
 }

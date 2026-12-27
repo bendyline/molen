@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.claudio_santoro_national_theater",
   "inputHash": "sha256:48e44a37a9c641487ce3d50202f6299adcda31d2eb51ada043b4bf797e05d168",
+  "sourceHash": "sha256:f88fc32beb12c1ef6473715972313f51cede1d448e952f62ede8f520f1ecb0ea",
+  "runtimeHash": "sha256:8e612af5638e3b8fad2302c3bc09a297ddc44e92c161b41f03f7593b3d02e554",
   "placementHash": "sha256:4861657bf3b358d56702f94be3083f64e8be99e4e285f7ef9446ff79f73267e4",
   "entry": {
     "id": "claudio.santoro.national.theater",
@@ -53,5 +55,241 @@
     "source": "https://www.openstreetmap.org/way/190186231",
     "note": "Y = 0 is the ground at the foot of the slopes, graded level at 1091 m; the outline follows the mapped pyramid. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -47.8804504,
+      -15.792053
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          73.57,
+          13.51,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -40.79,
+          -53.27,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -70.39,
+          38.87,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          59.59,
+          56,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -41.38,
+          -53.81,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -43.86,
+          -46.08,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -46.35,
+          -38.35,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -48.83,
+          -30.63,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -51.31,
+          -22.9,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -53.79,
+          -15.17,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -56.28,
+          -7.44,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -58.76,
+          0.28,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.1998822689056396,
+          "half": -1,
+          "probes": 64,
+          "below": 64,
+          "maxEmbed": 4.59990668296814,
+          "minY": 1086.4000244140625
+        },
+        {
+          "maxGap": -1.1998822689056396,
+          "half": 1,
+          "probes": 29,
+          "below": 29,
+          "maxEmbed": 4.59990668296814,
+          "minY": 1086.4000244140625
+        }
+      ],
+      "base": 1091,
+      "baseR": 1091,
+      "structure": 1091,
+      "modelMin": 1086.4000244140625,
+      "modelMax": 1119.0999755859375,
+      "planetGaps": [
+        -4.59990668296814,
+        -1.1998822689056396,
+        -0.04997992515563965
+      ],
+      "regionalGaps": [
+        -4.59990668296814,
+        -1.1998822689056396,
+        -0.04997992515563965
+      ],
+      "baseVertices": 492,
+      "mappedParts": 2,
+      "nearby": 18
+    },
+    "siteGrades": [
+      "claudio-santoro-national-theater-foot",
+      "claudio-santoro-national-theater-east-lawn",
+      "claudio-santoro-national-theater-south-avenue"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 12025,
+          "z": 17839
+        },
+        {
+          "level": 15,
+          "x": 12025,
+          "z": 17840
+        }
+      ],
+      "gridHash": "sha256:81740ce1cbf03f9cb934354bbaaccd49ae0d25f8717e4a4071b3cc5463057d86",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -4.47
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-12025-17839",
+      "hash": "sha256:465d89a72b385f5dcfa63661e781b3087d3781d13a29d6ae61b85dd01a6d31ec"
+    },
+    {
+      "path": "hd-15-12025-17840",
+      "hash": "sha256:1312491bf2c3421c7e0e21547ef16bb6b5dc0beb2a6a240a6fd89899d47084a5"
+    },
+    {
+      "path": "world-13-3006-4459",
+      "hash": "sha256:cba1410400b6519bab2f97523222cb11da92b6d1f538205ad543a8276c550975"
+    },
+    {
+      "path": "world-13-3006-4460",
+      "hash": "sha256:99a2f1c9eedcfd18e75a162e7bc6f79ccc5192dad6523c4dcdfd22fb23fc5a57"
+    },
+    {
+      "path": "terrarium-14-6012-8919",
+      "hash": "sha256:3fc4cf84c60ade0aea53df0dd115e52aafb2c5e1f22c9ebe31fc792d65070e26"
+    },
+    {
+      "path": "terrarium-14-6012-8920",
+      "hash": "sha256:2d35abcdb1281b992bea13d30d3d919f4df430cd9057f7050e08c228b16812d7"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b5502acc07c3fecd857c0c248840e2247b42891caf96665f502f8f25bfd1ca84",
+      "camera": {
+        "eye": [
+          0,
+          1891,
+          0
+        ],
+        "look": [
+          0,
+          1101.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7a2aafc8c86de9dfb58da44fa4d6506df9d5471a3fd5c9b12fb1d9c39ed8ad58",
+      "camera": {
+        "eye": [
+          114.3828,
+          1218.9998,
+          272.34000000000003
+        ],
+        "look": [
+          0,
+          1101.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9df50d5a2f7c45c96d460f41ae0c9b65bf36e1e22f74ce88005e856c83ba12c6",
+      "camera": {
+        "eye": [
+          -114.3828,
+          1218.9998,
+          -272.34000000000003
+        ],
+        "look": [
+          0,
+          1101.68,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The splayed faces and short upper block register with the mapped angled plan. The access bridge remains above the apron. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

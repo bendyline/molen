@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.puente_de_occidente",
   "inputHash": "sha256:f2cbb9a0a47ea2f218921c29a00de418680808bfc0219a68ab854d5b6fcd1f13",
+  "sourceHash": "sha256:53287c67fb0b3988fccaf85675c85b0b74a734b49c37b78071b4db9bbffb2f3e",
+  "runtimeHash": "sha256:2d12f4e916db8ead53ee7904005698c01e233f4e06066b108101f057fa851a1e",
   "placementHash": "sha256:26353152701c0117f9d91f0126fe32d35c4c317f69fe4894aaad2fb70d6a55e5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "puente.de.occidente",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "puente.de.occidente",
     "title": "Puente de Occidente",
@@ -150,5 +158,189 @@
     "source": "https://www.openstreetmap.org/way/45842876",
     "note": "Origin at the middle of the mapped bridge, +X to the eastern bank. replaceRoads takes the mapped bridge off and hands the road's height to the roads at both ends. The gatehouse and the other buildings on the eastern bank stay with the World. The western anchorage is the placement puente.de.occidente.anchorage, which also clears the trees at both bridgeheads. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/45842876",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:f5f5780a71f088327a22b2928c8869510eb0a2b33699272eae7ed7fc4c6d08d0",
+  "fixtureHash": "sha256:7cd3f2511dbcbce8dd8d4c4a471f70c1a93b25ec16a7fe2b01997251bc7add6b",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:87dc203b9675576e68b574423fdc522e8c446aa2952ae3459431dd422da5af1f",
+      "camera": {
+        "eye": [
+          0,
+          1501.2,
+          0
+        ],
+        "look": [
+          0,
+          451.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:137c7c51ff3ffa426555deadeb1b203a1c65d9227b5cbefa5029f5bc0614e595",
+      "camera": {
+        "eye": [
+          321.0264052087072,
+          523.6948904514313,
+          288.1213856347613
+        ],
+        "look": [
+          1.964761646301262,
+          457.02650008201596,
+          -0.35249712528644667
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:221952710bf0572b1bbdf0cf1ff67d91230ebae3bdec3a0726e98c1996693a83",
+      "camera": {
+        "eye": [
+          -315.41092777050017,
+          505.7629270553589,
+          -339.02609873489655
+        ],
+        "look": [
+          1.964761646301262,
+          455.26500005722045,
+          -0.35249712528644667
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:c96201efb4418e2774ced591b9ada5ee55a868ae5a23884f1842aeab912e96d6",
+      "camera": {
+        "eye": [
+          -168.53960542345442,
+          472,
+          27.799305813388447
+        ],
+        "look": [
+          -88.5856032035221,
+          451.2,
+          15.893108728884151
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:9fe5565e520f453030873d4b1795f57d5e2679369bb739a73d4532070ecfcf79",
+      "camera": {
+        "eye": [
+          105.49205188341752,
+          459.2,
+          21.712369502805217
+        ],
+        "look": [
+          133.8626892853223,
+          456.2,
+          -24.016253190313826
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 533,
+    "resolution": 225,
+    "buildingPieces": 10,
+    "removedBuildingIds": [
+      7027542986525872,
+      5504500056739506
+    ],
+    "identifiedFeatures": [],
+    "bottomRanges": [
+      [
+        -12.199319804711195,
+        -9.573369853787199,
+        -8.479958064879611
+      ],
+      [
+        -12.282200540448002,
+        -9.774794607374133,
+        -8.10177857768167
+      ]
+    ],
+    "baseVertices": 12648,
+    "modelMin": 438.20001220703125,
+    "modelMax": 464.75,
+    "grades": [
+      {
+        "name": "puente-de-occidente-western-end",
+        "hash": "sha256:c1777699b569950651e15850e9192cf0287627160ba1e20b1a4b5779abefea2a"
+      },
+      {
+        "name": "puente-de-occidente-eastern-square",
+        "hash": "sha256:015966919a6551b7ea4aaa3608c8a432fb22a0fc53f04979c6da5f6b9c300438"
+      },
+      {
+        "name": "puente-de-occidente-western-hill",
+        "hash": "sha256:33fb7fd533334fe6abfb15e8dfa7a7b7ce90042a33c5bad99009c5366ffb8269"
+      },
+      {
+        "name": "puente-de-occidente-western-road",
+        "hash": "sha256:91511abbcc5467ed43838e90c0d18545c1783b9f19a763df7013fd3e8c8d1bbe"
+      },
+      {
+        "name": "puente-de-occidente-eastern-approach",
+        "hash": "sha256:139cc2b4cba912c0a85ffab94facd07673dee7fbe153911f60756578308fa269"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2371-3945",
+      "hash": "sha256:75e73457ba87438b71671f8ec88e058cc2314c0f3bf5471899cd7d79020510e5"
+    },
+    {
+      "path": "world-13-2371-3946",
+      "hash": "sha256:75990491fbec4486d205791ded48ecd8850e36e916ac6641aaa5c5bcb9b90e3b"
+    },
+    {
+      "path": "hd-15-9484-15783",
+      "hash": "sha256:8972788cfe792362cd54201c616bc6b4fdeb84fbe20188715e67d3aa85ff787b"
+    },
+    {
+      "path": "hd-15-9484-15784",
+      "hash": "sha256:5274fd27948828e6e84acf8e341ecf5dba8ad1db366d2067ba3411d31ca64976"
+    },
+    {
+      "path": "14-4742-7891.png",
+      "hash": "sha256:c4fc4cb129b62a1f44bdf019603d91b2f5b3581038ceb9fa75cbfff095143931"
+    },
+    {
+      "path": "14-4742-7892.png",
+      "hash": "sha256:527fc2a6ce28fa8314aca8c2f51f223cea3376c4604a40aa4a6397a216fc921c"
+    }
+  ],
+  "notes": "The bridge runs east-northeast across the Cauca. The tower bases enter the graded banks and the western mask clears two mapped tower blocks. The eastern gatehouse stays. The western anchorage is a separate placement. Water, approach roads and the combined assembly are outside this isolated review."
 }

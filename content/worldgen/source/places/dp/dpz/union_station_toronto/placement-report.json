@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.union_station_toronto",
   "inputHash": "sha256:18fa7251b88968536d31ad4dd778a6b909ef25dbcaff2ca12f862ae18a75a315",
+  "sourceHash": "sha256:28787698172a8c15a8b4669dbeb2d9a420df7053a185d4aa456b1de4e3e675ac",
+  "runtimeHash": "sha256:3dc58028cf6ae7064d050456a0278726978851a9c91530b142ab98bbf2d5be41",
   "placementHash": "sha256:3350531fcbe904f38695e5c1c121fa0b2e4edf518943cf528e6db790a8d86939",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "union.station.toronto",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "union.station.toronto",
     "title": "Union Station",
@@ -125,5 +133,505 @@
     "source": "https://www.openstreetmap.org/way/14744491",
     "note": "Origin in the middle of the mapped station, +Z north-north-west to Front Street, +X west along it (heading 196.3 degrees, along the mapped front). The paving of the square runs 9 m beyond the mapped building to the curb of Front Street, so the World's invented houses keep off it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Union_Station.jpg",
+      "author": "Taxiarchos228",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The loggia from the north-west: four forward and fourteen middle columns, wreaths, panels, shields and inscription, windows and arches behind the columns."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Union_Station_2018_01.jpg",
+      "author": "Oaktree b",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The forward end of the loggia from above: skylights, parapet panels, wing windows, glass-covered moat, dark paving in front of the entrance."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Front_Street_at_Bay_Street_in_Toronto,_May_22_2026.jpg",
+      "author": "Dillan Payne",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "The Bay Street corner: three storeys and nine bays on the side, pavilion with arches, small windows and pilasters; colour of the stone."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "union_station_toronto",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:3dc58028cf6ae7064d050456a0278726978851a9c91530b142ab98bbf2d5be41",
+          "deepest": [
+            -2.247,
+            -1.244,
+            -0.272,
+            -0.167
+          ],
+          "deepestPointXZMax": [
+            175.1,
+            -48.06,
+            -0.167
+          ],
+          "datum": [
+            -0.963,
+            0.019,
+            0.057,
+            0.066
+          ],
+          "belowAndAtDatum": [
+            -2.247,
+            -1.244,
+            -0.191,
+            0.066
+          ],
+          "open": 0,
+          "underCount": 373,
+          "modes": [
+            [
+              -1.3,
+              353
+            ],
+            [
+              0.668,
+              224
+            ],
+            [
+              0.3,
+              200
+            ],
+            [
+              1,
+              187
+            ],
+            [
+              0.64,
+              118
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:d78843688c48f4c58d812986d89eeef1f90210b7d971ec30a2c97d6b09beb359",
+          "deepest": [
+            -2.247,
+            -1.245,
+            -1.052,
+            -0.431
+          ],
+          "deepestPointXZMax": [
+            175.1,
+            -85.5,
+            -0.431
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.247,
+            -1.245,
+            -1.052,
+            -0.431
+          ],
+          "open": 0,
+          "underCount": 92,
+          "modes": [
+            [
+              -1.3,
+              92
+            ],
+            [
+              0.3,
+              91
+            ],
+            [
+              2.012,
+              8
+            ],
+            [
+              0.2,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:c4961a4464a5b6865bd52a5b7e90c0f4b822bc034bc84925bbd0809b65897569",
+          "deepest": [
+            -2.247,
+            -1.244,
+            -0.287,
+            -0.167
+          ],
+          "deepestPointXZMax": [
+            175.1,
+            -48.06,
+            -0.167
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.247,
+            -1.244,
+            -0.287,
+            -0.167
+          ],
+          "open": 0,
+          "underCount": 126,
+          "modes": [
+            [
+              0.3,
+              188
+            ],
+            [
+              -1.3,
+              126
+            ],
+            [
+              1.2,
+              93
+            ],
+            [
+              0.5,
+              26
+            ],
+            [
+              0.2,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:79d26d5f2c70f5d206f5ba4598f0e5713514f42c75c533866293cc7fc7b57599",
+          "deepest": [
+            -2.247,
+            -1.244,
+            -0.39,
+            -0.167
+          ],
+          "deepestPointXZMax": [
+            175.1,
+            -48.06,
+            -0.167
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -2.247,
+            -1.244,
+            -0.39,
+            -0.167
+          ],
+          "open": 0,
+          "underCount": 312,
+          "modes": [
+            [
+              -1.3,
+              312
+            ],
+            [
+              0.668,
+              168
+            ],
+            [
+              1.2,
+              129
+            ],
+            [
+              0.3,
+              117
+            ],
+            [
+              0.68,
+              96
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:3453a01adae273a45af456ab6272c042ce48cebe3a7b5edf8edf0bb89281a657",
+          "deepest": [
+            -2.247,
+            -1.244,
+            -0.272,
+            -0.167
+          ],
+          "deepestPointXZMax": [
+            175.1,
+            -48.06,
+            -0.167
+          ],
+          "datum": [
+            -0.963,
+            0.019,
+            0.057,
+            0.066
+          ],
+          "belowAndAtDatum": [
+            -2.247,
+            -1.244,
+            -0.191,
+            0.066
+          ],
+          "open": 0,
+          "underCount": 373,
+          "modes": [
+            [
+              -1.3,
+              353
+            ],
+            [
+              0.668,
+              224
+            ],
+            [
+              0.3,
+              200
+            ],
+            [
+              1,
+              187
+            ],
+            [
+              0.64,
+              118
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "union.station.toronto",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -163.7,
+    "siteGrades": [
+      {
+        "name": "toronto-city-hall-mapped-ramp-landing",
+        "elevation": 89.2618,
+        "gradeHash": "sha256:2fe98257d83bdfc54eff99f96b6e58f8234187406b89f85ad43f160af7b7b16e"
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/14744491",
+        "version": 39,
+        "name": "Union Station",
+        "classification": "train_station"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 590,
+    "graded": {
+      "supports": {},
+      "base": 79.9,
+      "baseR": 79.9,
+      "structure": 79.9,
+      "modelMin": 78.5999984741211,
+      "modelMax": 114.0999984741211,
+      "planetGaps": [
+        -2.206841243646295,
+        -1.280969262123108,
+        0.01903378963470459
+      ],
+      "regionalGaps": [
+        -2.2465515178573696,
+        -1.2437163591384888,
+        0.0661556748939347
+      ],
+      "baseVertices": 1791,
+      "footings": [
+        -2.206841243646295,
+        -1.280969262123108,
+        -0.19059664419319233
+      ],
+      "highestPoint": [
+        82.56765747070312,
+        -101.86857604980469
+      ],
+      "mappedParts": 2,
+      "nearby": 262
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9158-11959",
+      "hash": "sha256:ff64f926975235fb4e99ee14ca8f3f4b1b8ade5005a37e09c0793cdee669fb8a"
+    },
+    {
+      "path": "hd-15-9158-11960",
+      "hash": "sha256:2e1b09165e5ad919c58e4c76b85b244c63e79fd8809e732f9829ecc25cdb21af"
+    },
+    {
+      "path": "world-13-2289-2989",
+      "hash": "sha256:ae932deb08afd518d6e9ce430d7eafb5fae75615f501184edb2b7a2e66003181"
+    },
+    {
+      "path": "world-13-2289-2990",
+      "hash": "sha256:8b5abacb9ba159b0f73ab335997d5de372c344160b58380e0154bc4b8100f445"
+    },
+    {
+      "path": "terrarium-14-4579-5979",
+      "hash": "sha256:6c3c72f3380468c3f5190fed2519f76d6e80c3824f6cfb3f2f95163806ea3a5d"
+    },
+    {
+      "path": "terrarium-14-4579-5980",
+      "hash": "sha256:e4bcc1e05e5b61407519b38d3885c5698b8a146421c7908ad23a1676355d11fa"
+    },
+    {
+      "path": "union_station_toronto-bbox.json",
+      "hash": "sha256:6193716b4ef21c02900728f75caaf9d059deb7fa2519a495993c65cb2318f834"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b1546bdc8d8f294a04d0a584b74c893b7cc6550e5fdb3cf51a2a74cf896fce24",
+      "camera": {
+        "eye": [
+          0,
+          1241.9,
+          0
+        ],
+        "look": [
+          0,
+          79.9,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:050b00297a921c54bcdf146a217e62e53edf8046b3bd60d04295e5218e959831",
+      "camera": {
+        "eye": [
+          -89.49420844838,
+          166.9,
+          -78.01786112293718
+        ],
+        "look": [
+          -10.104001020638528,
+          89.9,
+          -34.55299065746604
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:6dc4da842a93db4ad326c0847610da6b41348d643e9a35382fa11d4d16bb15bf",
+      "camera": {
+        "eye": [
+          115.97028483151499,
+          222.9,
+          72.35947094953973
+        ],
+        "look": [
+          4.2100004252660534,
+          91.9,
+          14.39707944061085
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:d78843688c48f4c58d812986d89eeef1f90210b7d971ec30a2c97d6b09beb359",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:7b7289c8069d968e47c773f0085dbf903cc014f66d7016c3864c1fae36670fb4",
+          "camera": {
+            "eye": [
+              -89.49420844838,
+              166.9,
+              -78.01786112293718
+            ],
+            "look": [
+              -10.104001020638528,
+              89.9,
+              -34.55299065746604
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:c4961a4464a5b6865bd52a5b7e90c0f4b822bc034bc84925bbd0809b65897569",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:e9cc87cc412808b80b627eca6d8773df7b0208357155868431d5a4f553a94de1",
+          "camera": {
+            "eye": [
+              -89.49420844838,
+              166.9,
+              -78.01786112293718
+            ],
+            "look": [
+              -10.104001020638528,
+              89.9,
+              -34.55299065746604
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:79d26d5f2c70f5d206f5ba4598f0e5713514f42c75c533866293cc7fc7b57599",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:578d8224c03f769b8a67ee14f1931cd6999787af22d8a2b0d78ef579918aa7f5",
+          "camera": {
+            "eye": [
+              -89.49420844838,
+              166.9,
+              -78.01786112293718
+            ],
+            "look": [
+              -10.104001020638528,
+              89.9,
+              -34.55299065746604
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:3453a01adae273a45af456ab6272c042ce48cebe3a7b5edf8edf0bb89281a657",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:050b00297a921c54bcdf146a217e62e53edf8046b3bd60d04295e5218e959831",
+          "camera": {
+            "eye": [
+              -89.49420844838,
+              166.9,
+              -78.01786112293718
+            ],
+            "look": [
+              -10.104001020638528,
+              89.9,
+              -34.55299065746604
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The forecourt faces Front Street and the platforms align with the broad rear footprint. Raised views clear the surrounding towers and show the loggia, paving and shed without intervening buildings."
 }

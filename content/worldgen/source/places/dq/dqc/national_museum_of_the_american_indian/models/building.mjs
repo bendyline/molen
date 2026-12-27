@@ -360,7 +360,9 @@ function roofscape(out, detail) {
 function build(out, detail) {
   const n = [1, 1, 2, 3][detail];
   const main = detail === 0 ? MAIN.filter((_, i) => i % 4 === 0) : curve(MAIN, n);
-  mass(out, main, -1.2, 36, detail);
+  // The lower regional terrain leaves up to 0.20 m exposed at the western bend.
+  // Extend the buried wall by 0.30 m at every level, leaving the entrance datum fixed.
+  mass(out, main, -1.5, 36, detail);
   mass(out, curve(SPINE, detail < 2 ? 1 : n), detail < 2 ? 0 : -1.2, 34, detail, { rim: 0.6 });
   mass(out, curve(NORTHEAST, detail < 2 ? 1 : n), 6, 33, detail, { rim: 0.6, bottom: true });
   if (detail > 0) {

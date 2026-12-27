@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.levis_stadium",
   "inputHash": "sha256:f98a71f3ba7bfb437278fa8766ebdc9e83a1d7cb015cc5e1a8b9293b03750414",
+  "sourceHash": "sha256:412e47da51937df5d7f116975c8bc164276386dc3ddb649ee08a46ea91008d30",
+  "runtimeHash": "sha256:04421a55ac48ff7fd97c059421fcb2de92452fd23804b447b6db3e401a3f2962",
   "placementHash": "sha256:54bfd727c76811b0faeffbefac410b60140c0b6842eb99464789c55d37661398",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "levis.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "levis.stadium",
     "title": "Levi's Stadium",
@@ -178,5 +186,298 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the stadium, its plazas and stairs, stair towers and ramps. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:f8c766768422ff76d9c4912820d7fed4ebad88b4113e132d78dd01d78102b5b2",
+  "fixtureHash": "sha256:698825e92e095a7610b6fb4c509d62dead9ed204f4ffe9858aa8954d3d1587b8",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1635afe42f6b8b513c1c2f7009a501bdc6326bc49e866b5f15cc6bd0d1ea5db2",
+      "camera": {
+        "eye": [
+          0,
+          1054.4,
+          0
+        ],
+        "look": [
+          0,
+          4.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:85c7734f237d5ca182069ce35f437268678a49724e35dc9f1551cdea276310dc",
+      "camera": {
+        "eye": [
+          375.68285642261765,
+          105.20385173797607,
+          185.3818408654612
+        ],
+        "look": [
+          23.152451227689955,
+          31.83612552642822,
+          26.29000365334922
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:486f84fbe028eeaa52bb5e755b05e03346a4e754f91c9f37a07c844509ff0dff",
+      "camera": {
+        "eye": [
+          -341.75488594704416,
+          100.95284164428712,
+          -176.23633701278175
+        ],
+        "look": [
+          23.152451227689955,
+          23.54148292541504,
+          26.29000365334922
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:5067a768d684f1ea95198f60e8edb9b84d20be0025f59d992256263e3043a626",
+      "camera": {
+        "eye": [
+          -38.65542614440915,
+          109.4,
+          332.01017759941357
+        ],
+        "look": [
+          14.364117369708302,
+          16.4,
+          37.66526426549061
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:d57476ffb8107411d7c50a341658768cf3f5d40dd9be702de88ec3de947fc4fd",
+      "camera": {
+        "eye": [
+          -179.3244216733892,
+          22.4,
+          163.30263865444584
+        ],
+        "look": [
+          -63.033792600212315,
+          30.4,
+          73.1555943891745
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 576,
+    "resolution": 225,
+    "buildingPieces": 178,
+    "removedBuildingIds": [
+      35184729389264,
+      35185311188327,
+      35185461648779,
+      35185461648786,
+      35185461648788,
+      35185461648789,
+      35185724005582,
+      35185724005583,
+      35185724005592,
+      35185724005593,
+      35185724050854,
+      35185724050855,
+      35185724050859,
+      35185724349302,
+      35185724349303,
+      35185724349720,
+      35185724349721,
+      35185724349722,
+      35185724350174,
+      35185724352885,
+      35185728925507,
+      35185729935413,
+      35185729954577,
+      35185730023870,
+      35185730309334,
+      35185730309335,
+      35185730309336,
+      35185730309337,
+      35185730309338,
+      35185730309339,
+      35185730309340,
+      35185730309341,
+      35185730309342,
+      35185735929267,
+      52776572640912,
+      52776576803138,
+      35185461648780,
+      35185461648802,
+      35185724005585,
+      35185724005586,
+      35185724005587,
+      35185724005589,
+      35185724005590,
+      35185724005591,
+      35185724050852,
+      35185724050857,
+      35185724050858,
+      35185724050861,
+      35185724063085,
+      35185724349304,
+      35185724349305,
+      35185724349306,
+      35185724349308,
+      35185724350260,
+      35185724350342,
+      35185724350513,
+      35185724350940,
+      35185724351227,
+      35185724352095,
+      35185724352886,
+      35185724353108,
+      35185728930275,
+      35185728930276,
+      35185728930277,
+      35185729151230,
+      35185729954576,
+      35185730022098,
+      35185730022099,
+      35185730023871,
+      35185730024171,
+      35185730257692,
+      35185730257693,
+      35185730257694,
+      35185730257695,
+      35185730260589,
+      35185730300069,
+      35185730319618,
+      35185730319619,
+      35185730319620,
+      35185730319621,
+      35185730319622,
+      35185730319623,
+      35185730319624,
+      35185730319625,
+      35185730319626,
+      35185730319627,
+      35185730319628,
+      35185730319629,
+      35185730319630,
+      35185730319631,
+      35185730319632,
+      35185730319633,
+      35185730319634,
+      35185730319635,
+      35185730319636,
+      35185730319637,
+      35185730319638,
+      35185730319640,
+      35185730320952,
+      35185730320953,
+      35185730320954,
+      35185730320955,
+      35185730320956,
+      35185730320957,
+      35185730320958,
+      35185730320959,
+      35185730320960,
+      35185730320961,
+      35185730320962,
+      35185730329118,
+      35185735929266,
+      35185735929268,
+      35185735929269,
+      35185735929270
+    ],
+    "identifiedFeatures": [
+      52776572640912
+    ],
+    "bottomRanges": [
+      [
+        -3.860637686103564,
+        -1.6283742891940616,
+        -0.5217051829190265
+      ],
+      [
+        -3.429979759049706,
+        -1.6304873298783829,
+        -0.5637205289507161
+      ]
+    ],
+    "baseVertices": 6429,
+    "modelMin": 2.695057892799378,
+    "modelMax": 68.2049430847168,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1320-3177",
+      "hash": "sha256:b6d330fc0b0ea354f62daf3f906ce8952984a97fc5ceb7ed0fe4e3e6d945c07e"
+    },
+    {
+      "path": "world-13-1320-3176",
+      "hash": "sha256:94fb37cb304c542c4be3c4776227b4b0897f087c2234a3641fe2302a8bb8762e"
+    },
+    {
+      "path": "hd-15-5281-12707",
+      "hash": "sha256:812760e55aa961d357cf4b0016b73fdc20cff2b37d33e4c08beafdff6a78cd39"
+    },
+    {
+      "path": "hd-15-5281-12708",
+      "hash": "sha256:329a2d90bac5a0f2f8df9575aa9adec8802cad5f50ec65d727b2cc0ea07d9d2d"
+    },
+    {
+      "path": "hd-15-5282-12707",
+      "hash": "sha256:ad49b9d44a491ee87785a40b60daad863093ffd21a93659f0ad4c3e997eb249f"
+    },
+    {
+      "path": "hd-15-5282-12708",
+      "hash": "sha256:e08905c07433ee9788383350e998eadb790e06de556c7d7120922cd7563f90fe"
+    },
+    {
+      "path": "14-2640-6353.png",
+      "hash": "sha256:e7ba587fbc4cadc5364afa5a6b2277e6c676dc92dbd593649b8bf45c4633557e"
+    },
+    {
+      "path": "14-2641-6353.png",
+      "hash": "sha256:d9b05669670a11b5c75a56b60016e3f48a3a04ac99233a11abfb276203545596"
+    },
+    {
+      "path": "14-2640-6354.png",
+      "hash": "sha256:fd7af2df94b40ef77d459d0b8078b000e46bfccb24799fabc41c15d40a337780"
+    },
+    {
+      "path": "14-2641-6354.png",
+      "hash": "sha256:160ca8f320ec43e2caffbd88f1af00bc7e2254811dcbc9677c3e97cf1b8b0016"
+    }
+  ],
+  "notes": "The field tracks the diagonal stadium parcel, with the straight suite wall on the west. Many separately mapped stairs, ramps and wall sections fall under the stadium mask. Native views show buried feet at the plaza and a clear field."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.el_mirador_la_danta",
   "inputHash": "sha256:7de5c3c0a7866ef918913454be09d125173c2a44b756025e696130160dceb911",
+  "sourceHash": "sha256:8d4b41215b76e25f2d3e6a82aba2cefbe90aa4b953c7e7c7f6d98961a98d0552",
+  "runtimeHash": "sha256:95b8342ad882154518e70d19b91c3cc4d394841a102b6ebd164c2bfed7f9c118",
   "placementHash": "sha256:ee39fc55f7ea1cfe683db501a4dc8f8e7cb3811430220eaae7b30cccf11a3ce5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "el.mirador.la.danta",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "el.mirador.la.danta",
     "title": "El Mirador",
@@ -68,5 +76,454 @@
     "source": "https://www.openstreetmap.org/way/799146212",
     "note": "Y = 0 is the second platform, set at 320 m; the third platform is part of the model up to 346 m and the summit stands 72 m above the forest floor to the west. The slopes below are ground (terrain/site-grades.json) and keep their forest; the outline clears the third platform and the foot of its western stair. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pirámide_de_la_Danta,_Petén.jpg",
+      "author": "Konjiki1",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "The upper pyramid from the air: long face of fine courses, ledge near the foot and ledge under the upper block, worn right edge, flat pale summit with a rail, trees and shrubs on the slopes."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:La_Danta_Petén_Guatemala.jpg",
+      "author": "Konjiki1",
+      "license": "CC0",
+      "accessed": "2026-12-26",
+      "observation": "The front from its foot: projecting middle part, tunnel door, boulder of fallen masonry, cleared steps to the right of the door, rubble courses, grey stone with brown moss."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_archer10_(Dennis)_-_Guatemala_1828_-_La_Danta_at_the_Mayan_site_of_El_Mirador.jpg",
+      "author": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "accessed": "2026-12-26",
+      "observation": "The summit block over the trees in four broken stages of pale grey masonry; the forest covers everything below."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "el_mirador_la_danta",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:95b8342ad882154518e70d19b91c3cc4d394841a102b6ebd164c2bfed7f9c118",
+          "deepest": [
+            -7,
+            -7,
+            -7,
+            -7
+          ],
+          "deepestPointXZMax": [
+            -82.944,
+            -76.942,
+            -7
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7,
+            -1.2,
+            -1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 202,
+          "modes": [
+            [
+              -1.2,
+              118
+            ],
+            [
+              -7,
+              70
+            ],
+            [
+              1.233,
+              70
+            ],
+            [
+              -1,
+              14
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:3e8fa9c657eb8e843916de262d48f45a1ddb00aed0b0b89f2a6c2b60b2007277",
+          "deepest": [
+            -7,
+            -7,
+            -7,
+            -7
+          ],
+          "deepestPointXZMax": [
+            -83,
+            -77,
+            -7
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7,
+            -7,
+            -1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 10,
+          "modes": [
+            [
+              -7,
+              8
+            ],
+            [
+              -1,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:24c2d0535d187e02cfa3cbd51b56882b971b357ec24230008b51ebabb76c618c",
+          "deepest": [
+            -7,
+            -7,
+            -7,
+            -7
+          ],
+          "deepestPointXZMax": [
+            -83,
+            -77,
+            -7
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7,
+            -1.2,
+            -1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 52,
+          "modes": [
+            [
+              -1,
+              24
+            ],
+            [
+              -1.2,
+              20
+            ],
+            [
+              -7,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:2528f6fca35029d499ab586f37331f74ed3d2504c131a2070840f38097a4ec2d",
+          "deepest": [
+            -7,
+            -7,
+            -7,
+            -7
+          ],
+          "deepestPointXZMax": [
+            -82.902,
+            -76.899,
+            -7
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7,
+            -1.2,
+            -1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 106,
+          "modes": [
+            [
+              -1.2,
+              46
+            ],
+            [
+              -7,
+              38
+            ],
+            [
+              -1,
+              22
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:8f9609046c4c81c1b0574b86c8d35955704b48dc41a31227ad10d4603f4ccc79",
+          "deepest": [
+            -7,
+            -7,
+            -7,
+            -7
+          ],
+          "deepestPointXZMax": [
+            -82.944,
+            -76.942,
+            -7
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -7,
+            -1.2,
+            -1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 202,
+          "modes": [
+            [
+              -1.2,
+              118
+            ],
+            [
+              -7,
+              70
+            ],
+            [
+              1.233,
+              70
+            ],
+            [
+              -1,
+              14
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "el.mirador.la.danta",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -7.99998,
+    "siteGrades": [
+      {
+        "name": "el-mirador-la-danta-mound",
+        "elevation": 320,
+        "gradeHash": "sha256:624675af8d4f25fe6d4237226c8b837709b3fc136b236d8b3d0b62e1795baa45",
+        "basis": "The second platform of La Danta level at 320 m, 26 m under the third platform (part of the model), falling to the western forest floor at about 300 m; published heights 12 m and 10 m for the first two platforms, 72 m for the whole."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/799146212",
+        "version": 9,
+        "name": "Pyramid of La Danta",
+        "classification": "tomb"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 366,
+    "graded": {
+      "supports": {},
+      "base": 320,
+      "baseR": 320,
+      "structure": 320,
+      "modelMin": 313,
+      "modelMax": 372.1499938964844,
+      "planetGaps": [
+        -6.999992847442627,
+        -1.200005054473877,
+        -0.999992847442627
+      ],
+      "regionalGaps": [
+        -6.999992847442627,
+        -1.200005054473877,
+        -0.999992847442627
+      ],
+      "baseVertices": 651,
+      "footings": [
+        -6.999992847442627,
+        -6.999992847442627,
+        -6.999992847442627
+      ],
+      "highestPoint": [
+        -94.43196868896484,
+        -20.744232177734375
+      ],
+      "mappedParts": 0,
+      "nearby": 0
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8200-14741",
+      "hash": "sha256:c010b786da50385e9cf25fecf87bfe0963aba9f7a83e90e382a8d82c2ba0af30"
+    },
+    {
+      "path": "world-13-2050-3685",
+      "hash": "sha256:eab78caa56e46633b437b6e9ba376d9a47bc6961fe586f11b22f7db861b74e7a"
+    },
+    {
+      "path": "terrarium-14-4100-7370",
+      "hash": "sha256:c724dd8b56908018e11d4e8c9e64ba845124ded33b27fe20ae62dc387df7ed37"
+    },
+    {
+      "path": "el_mirador_la_danta-bbox.json",
+      "hash": "sha256:841e4b4c7ef695f259db9ac3c96ec7c1e0da4ea268cde26533e971b8a970abb3"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a9a320f9103cb4450ab0509777221183cf3a17540e4d751d4effaa61bcc74d8f",
+      "camera": {
+        "eye": [
+          0,
+          1078.8000000000002,
+          0
+        ],
+        "look": [
+          0,
+          320,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:ead2c67a7d95ca7e2db06fa83a07a6ce77b836d462fa8001a18f3bf2716c585c",
+      "camera": {
+        "eye": [
+          -195.9446168459002,
+          346,
+          29.01218931954916
+        ],
+        "look": [
+          -9.902681160825718,
+          344,
+          -1.3917276411092037
+        ],
+        "view": "west-front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:600f9cda139b0a6cf58a7851035f9d00ae7fd21f9f6e53409d37b25f5f47d19a",
+      "camera": {
+        "eye": [
+          169.0336570925273,
+          387.9190870666504,
+          -140.8762078299357
+        ],
+        "look": [
+          -11.273555731071317,
+          334.1960003662109,
+          -1.5648142112035714
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:3e8fa9c657eb8e843916de262d48f45a1ddb00aed0b0b89f2a6c2b60b2007277",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:c6f0fed9b735ab501826b8b23fc872b21eb71a90070b07e97834c5483392c724",
+          "camera": {
+            "eye": [
+              -195.9446168459002,
+              346,
+              29.01218931954916
+            ],
+            "look": [
+              -9.902681160825718,
+              344,
+              -1.3917276411092037
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:24c2d0535d187e02cfa3cbd51b56882b971b357ec24230008b51ebabb76c618c",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4713abfa4178a921a64aecc02551fa30450f6b63ad54bc1d14f6c0c887d20db1",
+          "camera": {
+            "eye": [
+              -195.9446168459002,
+              346,
+              29.01218931954916
+            ],
+            "look": [
+              -9.902681160825718,
+              344,
+              -1.3917276411092037
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:2528f6fca35029d499ab586f37331f74ed3d2504c131a2070840f38097a4ec2d",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:5fb409671ea11254bacf5785d36a2c35c8883fb2ed7279248f656c264c1445a8",
+          "camera": {
+            "eye": [
+              -195.9446168459002,
+              346,
+              29.01218931954916
+            ],
+            "look": [
+              -9.902681160825718,
+              344,
+              -1.3917276411092037
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:8f9609046c4c81c1b0574b86c8d35955704b48dc41a31227ad10d4603f4ccc79",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:ead2c67a7d95ca7e2db06fa83a07a6ce77b836d462fa8001a18f3bf2716c585c",
+          "camera": {
+            "eye": [
+              -195.9446168459002,
+              346,
+              29.01218931954916
+            ],
+            "look": [
+              -9.902681160825718,
+              344,
+              -1.3917276411092037
+            ],
+            "view": "west-front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The upper pyramid sits over the mapped La Danta outline. The broad third platform meets the level second platform with a clear western approach. The model accounts for the upper rise and the grade carries the rest down to the forest floor. No nearby roof intersects its perimeter."
 }

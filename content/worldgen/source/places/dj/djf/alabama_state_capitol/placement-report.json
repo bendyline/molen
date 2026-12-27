@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.alabama_state_capitol",
   "inputHash": "sha256:be4ab1c7b17c7112aa70aa05542affc88671c003d55fbf97b3c4c6aa9408f7f4",
+  "sourceHash": "sha256:76ad70759cda9869ace9e743f9d20848d6a159fc15ebdd8cf3e45f71c2399536",
+  "runtimeHash": "sha256:90fa3cc71cc98974eb70c8b383d0b320993f50f5cdbf9fa34b19613aa2a7165d",
   "placementHash": "sha256:99ea6b78fb469fde5a3e5fa415b4d419ab62d38c02f50b1013d57850827ba463",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "alabama.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "alabama.state.capitol",
     "title": "Alabama State Capitol",
@@ -213,5 +221,501 @@
     "source": "https://www.openstreetmap.org/way/97595836",
     "note": "The anchor lies in the central block; +Z runs west to Dexter Avenue. The hilltop is leveled at 84.1 m and the ground under the steps follows the flights down to the street. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alabama_State_Capitol,_Montgomery,_West_view_20160713_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "West front: portico, clock, drum columns, dome panels, lantern, steps."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alabama_State_Capitol_front_Apr2009.jpg",
+      "author": "Chris Pruitt",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Dentils, pilasters, link and wing corner from the southwest."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alabama_State_Capitol_SE_Apr2009.jpg",
+      "author": "Chris Pruitt",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "South wing with its Ionic columns, basement windows, stepped blocking course; bays of the east wing."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "alabama_state_capitol",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:90fa3cc71cc98974eb70c8b383d0b320993f50f5cdbf9fa34b19613aa2a7165d",
+          "deepest": [
+            -4.088,
+            -3.342,
+            -3.129,
+            -3.078
+          ],
+          "deepestPointXZMax": [
+            -17.3,
+            47.4,
+            -3.078
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.187,
+            -1,
+            1.518,
+            3.645
+          ],
+          "open": 144,
+          "underCount": 409,
+          "modes": [
+            [
+              1.1,
+              251
+            ],
+            [
+              -1.3,
+              116
+            ],
+            [
+              1.5,
+              106
+            ],
+            [
+              1.3,
+              103
+            ],
+            [
+              -8.5,
+              70
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:1fd7977e6f2fa069dd3abf5d2dd97dd161ec60c523684f13b49bbca98b8819ba",
+          "deepest": [
+            -4.088,
+            -3.342,
+            -3.129,
+            -3.078
+          ],
+          "deepestPointXZMax": [
+            -17.3,
+            47.4,
+            -3.078
+          ],
+          "datum": [
+            0.3,
+            0.3,
+            0.395,
+            0.395
+          ],
+          "belowAndAtDatum": [
+            -8.187,
+            -1,
+            0.581,
+            3.645
+          ],
+          "open": 26,
+          "underCount": 136,
+          "modes": [
+            [
+              -1.3,
+              90
+            ],
+            [
+              1.1,
+              24
+            ],
+            [
+              -8.5,
+              22
+            ],
+            [
+              -9,
+              8
+            ],
+            [
+              -2.6,
+              4
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:4c365055734b0f2c8d9ee90655e66d3141fe13fd79b5a112252466e57f08005e",
+          "deepest": [
+            -4.088,
+            -3.342,
+            -3.129,
+            -3.078
+          ],
+          "deepestPointXZMax": [
+            -17.3,
+            47.4,
+            -3.078
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.187,
+            -1,
+            1.64,
+            3.645
+          ],
+          "open": 77,
+          "underCount": 236,
+          "modes": [
+            [
+              1.1,
+              210
+            ],
+            [
+              -1.3,
+              101
+            ],
+            [
+              1.5,
+              92
+            ],
+            [
+              -4.6,
+              24
+            ],
+            [
+              -8.5,
+              22
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:d0ebdc4878f4124d05e9914fa18bdbe6eb3376d93d4bed20e71047ab51cccada",
+          "deepest": [
+            -4.088,
+            -3.342,
+            -3.129,
+            -3.078
+          ],
+          "deepestPointXZMax": [
+            -17.3,
+            47.4,
+            -3.078
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.187,
+            -1,
+            1.553,
+            3.645
+          ],
+          "open": 102,
+          "underCount": 369,
+          "modes": [
+            [
+              1.1,
+              231
+            ],
+            [
+              -1.3,
+              116
+            ],
+            [
+              1.5,
+              90
+            ],
+            [
+              -8.5,
+              70
+            ],
+            [
+              -1.2,
+              42
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:65deeab9c2b710967b98e9596de2f71b6f89b629839b30b1d6c6f5c4cf39abc8",
+          "deepest": [
+            -4.088,
+            -3.342,
+            -3.129,
+            -3.078
+          ],
+          "deepestPointXZMax": [
+            -17.3,
+            47.4,
+            -3.078
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.187,
+            -1,
+            1.518,
+            3.645
+          ],
+          "open": 144,
+          "underCount": 409,
+          "modes": [
+            [
+              1.1,
+              251
+            ],
+            [
+              -1.3,
+              116
+            ],
+            [
+              1.5,
+              106
+            ],
+            [
+              1.3,
+              103
+            ],
+            [
+              -8.5,
+              70
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "alabama.state.capitol",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -86.59999,
+    "siteGrades": [
+      {
+        "name": "alabama-state-capitol-hill",
+        "elevation": 84.1,
+        "gradeHash": "sha256:bda4c918631eb5530cf5b447fcb0176e04a618cd4f18deb6a6cb6c0890bcd53e",
+        "basis": "USGS 3DEP AL_17Co_2_2020: the hilltop round the building at 83.8-84.4 m over the sea"
+      },
+      {
+        "name": "alabama-state-capitol-steps",
+        "elevation": 81,
+        "gradeHash": "sha256:4e7ef393bccde4afccbbb9644b6de5cfa6cf4819372723cbaa5423f6600cd5b5",
+        "basis": "USGS 3DEP AL_17Co_2_2020: the marble flights from the plaza down to Bainbridge Street"
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/97595836",
+        "version": 6,
+        "name": "Alabama State Capitol",
+        "classification": "office"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 293,
+    "graded": {
+      "supports": {},
+      "base": 84.4,
+      "baseR": 84.4,
+      "structure": 84.4,
+      "modelMin": 75.4000015258789,
+      "modelMax": 133.1999969482422,
+      "planetGaps": [
+        -8.17698219980366,
+        0.2731541569858109,
+        5.054730044648522
+      ],
+      "regionalGaps": [
+        -8.186722111533754,
+        0.26454763846186324,
+        4.162108846233195
+      ],
+      "baseVertices": 2226,
+      "footings": [
+        -4.087775707439732,
+        -3.385280327531973,
+        -3.133211834731128
+      ],
+      "highestPoint": [
+        71.55364990234375,
+        -39.66340637207031
+      ],
+      "mappedParts": 1,
+      "nearby": 6
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8528-13266",
+      "hash": "sha256:63acd10b32fb416962d2e615a329793199d9bf69e991e25d6f05f13c65ae6e7d"
+    },
+    {
+      "path": "world-13-2132-3316",
+      "hash": "sha256:099f9a124a1d0a7c0a08f2e92abf46fcbc611baabfcdc2f9cd773f273f415b48"
+    },
+    {
+      "path": "terrarium-14-4264-6633",
+      "hash": "sha256:397bdbf742d5a4041838e3b661591ae2befc2ebc366b7aed421cef06539b4eab"
+    },
+    {
+      "path": "alabama_state_capitol-bbox.json",
+      "hash": "sha256:e296f811e1c0ea4b2ce71f15f815ecaf90703ca7effdd4fb28c34acb47386ce4"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:10900ab88f15f75cce34fb05a1b33506ceb102125cfaeca990c0b117df6f3c83",
+      "camera": {
+        "eye": [
+          0,
+          711.8,
+          0
+        ],
+        "look": [
+          0,
+          84.4,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1f8ae21bcb36a12d34b53e5288de8fcde0b95ac7bac499620c8566cb2436a002",
+      "camera": {
+        "eye": [
+          -71.87326704589302,
+          97.4,
+          4.270068401062183
+        ],
+        "look": [
+          -0.029653252785154047,
+          97.4,
+          -0.4991199100409237
+        ],
+        "view": "steps"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:03ea4bf3b9359f99dd7ea79791f7f194d01e4b41736b2f8bfc17537fe85010a4",
+      "camera": {
+        "eye": [
+          158.80910976446114,
+          140.8639995574951,
+          -92.15323621942915
+        ],
+        "look": [
+          14.694384093422094,
+          98.27199981689454,
+          -1.3738908672029682
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:1fd7977e6f2fa069dd3abf5d2dd97dd161ec60c523684f13b49bbca98b8819ba",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:7a7bb42e6738b75d7eebaad2e2c4a50124d0db7ef156d686dc2a2b7fffff5857",
+          "camera": {
+            "eye": [
+              -71.87326704589302,
+              97.4,
+              4.270068401062183
+            ],
+            "look": [
+              -0.029653252785154047,
+              97.4,
+              -0.4991199100409237
+            ],
+            "view": "steps"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:4c365055734b0f2c8d9ee90655e66d3141fe13fd79b5a112252466e57f08005e",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:ee9c9dc41cf2b19c442c6e2e4d6b3e6adf9095f4540e91c740b854b4a2a69f90",
+          "camera": {
+            "eye": [
+              -71.87326704589302,
+              97.4,
+              4.270068401062183
+            ],
+            "look": [
+              -0.029653252785154047,
+              97.4,
+              -0.4991199100409237
+            ],
+            "view": "steps"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:d0ebdc4878f4124d05e9914fa18bdbe6eb3376d93d4bed20e71047ab51cccada",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:118a8e342c6020a4b7ec51f8e0e2dc66e43162d003ba63786460ecc1d654d448",
+          "camera": {
+            "eye": [
+              -71.87326704589302,
+              97.4,
+              4.270068401062183
+            ],
+            "look": [
+              -0.029653252785154047,
+              97.4,
+              -0.4991199100409237
+            ],
+            "view": "steps"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:65deeab9c2b710967b98e9596de2f71b6f89b629839b30b1d6c6f5c4cf39abc8",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:aff33c2dff8b7b22d543c50b6982d91e35cf6e773492f2d4887bd8a9a21219f8",
+          "camera": {
+            "eye": [
+              -71.87326704589302,
+              97.4,
+              4.270068401062183
+            ],
+            "look": [
+              -0.029653252785154047,
+              97.4,
+              -0.4991199100409237
+            ],
+            "view": "steps"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The west stair descends toward Dexter Avenue following the stepped grade below the hilltop. At the east portico, upper wall vertices over the street rest on the modelled terrace, which descends 8.5 m. The opposite placed view shows the terrace meeting the slope with no exposed void."
 }

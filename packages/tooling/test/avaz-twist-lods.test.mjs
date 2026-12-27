@@ -157,7 +157,9 @@ it('keeps thelargecolumn-supportedgap physicallyopen withdistinctlower/upperglas
     for (const [x, z, y, top] of [
       [-42, -3, 103, 99],
       [-42, -4, 140, 128.7],
-      [-15.5, 8, 160, 142],
+      // The crown stays at 142 m. The overlapping core cap is lifted to prevent flicker.
+      [-25, 8, 160, 142],
+      [-15.5, 8, 160, 142.03],
       [30, -10, 50, 23],
       [-30, 30, 50, 18],
       [-27.8, 0, 200, 172],

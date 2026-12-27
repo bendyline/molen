@@ -175,7 +175,7 @@ function terrace(out, detail) {
     box('granite', [-34.5 + k * 0.36, y - 0.02, -12.4], [34.5 - k * 0.36, Y, 9.2 - k * 0.42], GRANITE, { bottom: false, topColor: i + 1 === n ? FLOOR : undefined });
   }
   quad4(out, 'stone', [-31.9, TOP + 0.03, 6.6], [31.9, TOP + 0.03, 6.6], [31.9, TOP + 0.03, -12.3], [-31.9, TOP + 0.03, -12.3], FLOOR);
-  if (detail < 1) return;
+  // The walk and its side stairs cover a terrain opening at every level, including skyline.
   // The hedges on the wall and at its foot, open where a short stair leads up in the middle.
   for (const [a, b] of [[-19.6, -1.5], [1.7, 22.3]]) {
     box('green', [a, LOW, 10.9], [b, LOW + 0.75, 12.2], HEDGE, { bottom: false });

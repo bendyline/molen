@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.marine_building",
   "inputHash": "sha256:13dbe84fa49af62a90e737ca0a4c53838b763d7a0c695809acd6a95d09c78421",
+  "sourceHash": "sha256:c88428be637cbc50757f8055729214726e643de47fa1f79674b42ac57ae8e57c",
+  "runtimeHash": "sha256:b11bbcd90d755ea050890c5d8d11ae1783ea220bc1eebbf42d2ec2cab9812e66",
   "placementHash": "sha256:956482749c18d940065f1558cd0bc6fa5f719d2dde31e7305a97582b7f2927bd",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "marine.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "marine.building",
     "title": "Marine Building",
@@ -57,5 +65,178 @@
     "source": "https://www.openstreetmap.org/way/125579375",
     "note": "Replaces the outline and all building parts of the Marine Building; the tower behind it stays. The slope of the streets is graded after the survey. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/125579375",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:426a59bc1e8de1dbf57e24446cb166d8fbe7c40080253143c2ff811549785068",
+  "fixtureHash": "sha256:ae366272fd92575fd72c1ff08a9629bdfc05dd8c4b51d9a13dbb292737aeea37",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b316cd89db58b80300fe10e0956a10499650d15603ba0665ec40a4dc47718cb1",
+      "camera": {
+        "eye": [
+          0,
+          1071.1,
+          0
+        ],
+        "look": [
+          0,
+          21.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:51595da26ce04276281b4265a30f8cb9987fc9a301cc91e9e7c79b4bd6d92aee",
+      "camera": {
+        "eye": [
+          169.55642696164608,
+          110.52400146484374,
+          20.8437726052027
+        ],
+        "look": [
+          -0.4919041028894988,
+          61.15450065612793,
+          -0.002281179176359255
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:8ad3d01a39dbbf8477df8a6966a8790c050ea2f60d3a3b9055706240d639276a",
+      "camera": {
+        "eye": [
+          -181.49608197940236,
+          123.56500167846681,
+          -37.58728606740296
+        ],
+        "look": [
+          -0.4919041028894988,
+          49.04500045776368,
+          -0.002281179176359255
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:f71e0752ac201fad3fec0d70ced450d302386cc4558c674e459eb949592fcb05",
+      "camera": {
+        "eye": [
+          47.253367894363016,
+          37.1,
+          111.47698965544407
+        ],
+        "look": [
+          2.8431974702098457,
+          65.1,
+          2.8135792410011016
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:6ff5dc7729306653e2e7a44c9874b9c4e211b60559864f8af51f9f11f2e962e8",
+      "camera": {
+        "eye": [
+          25.67763191951484,
+          27.1,
+          42.292543302642756
+        ],
+        "look": [
+          10.010427604151948,
+          30.1,
+          21.16108076592575
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 280,
+    "resolution": 137,
+    "buildingPieces": 100,
+    "removedBuildingIds": [
+      35184497668207,
+      35184732526670,
+      35184732526671,
+      35184732526672,
+      35184732526673,
+      35184732664286,
+      35184732664287,
+      35184732664290,
+      35184732664292
+    ],
+    "identifiedFeatures": [
+      35184497668207
+    ],
+    "bottomRanges": [
+      [
+        -6.38064633497811,
+        -5.327952451499982,
+        -3.468395595645802
+      ],
+      [
+        -6.295651830561496,
+        -5.313924224626589,
+        -3.5195800474651833
+      ]
+    ],
+    "baseVertices": 344,
+    "modelMin": 14.600000381469727,
+    "modelMax": 114.25,
+    "grades": [
+      {
+        "name": "BC Place block",
+        "hash": "sha256:652f712dad5b0955e676a21c778493c70940e2af679b94b588b0dae5f668b2a8"
+      },
+      {
+        "name": "fairmont-hotel-vancouver-site",
+        "hash": "sha256:d24279ff14f5599a9e51c8f925792e5c1d1da9ae8547dfe9302563d5b26f8663"
+      },
+      {
+        "name": "marine-building-site",
+        "hash": "sha256:bcc6f0ebe800580854ae23ba4d8a8e4ffc228c10e8df5177f97477170a3c6b41"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1294-2803",
+      "hash": "sha256:3471c8861d2653c3efb6da6d3c2dc322f2fb3a8afe90eddd734205c42113a89b"
+    },
+    {
+      "path": "hd-15-5177-11213",
+      "hash": "sha256:68e12f700c131d21ea990129d9d213da8e5b1d751aab50d4aa56350792b824b5"
+    },
+    {
+      "path": "14-2588-5606.png",
+      "hash": "sha256:2a9c5750984b5510706b84c82e42e6e3540a448fe294beb308d02adc4266ef96"
+    }
+  ],
+  "notes": "The tower follows the angled block with the entrance facing southeast. The mask clears the main building and eight mapped parts while keeping the neighboring tower. The graded slope covers the deep base below the entrance."
 }

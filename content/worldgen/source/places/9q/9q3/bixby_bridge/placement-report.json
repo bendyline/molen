@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bixby_bridge",
   "inputHash": "sha256:363ca4f4432a0d828cdad46277edb7e089381cb41bfc90bffe9a9b7d633be9e8",
+  "sourceHash": "sha256:df0e289d26618136003351b36e1814b11d3ff88b75edd0b60f8a86b84f0c7d87",
+  "runtimeHash": "sha256:02a37836c3e449ee44636916fb47028a2a30dcf3c8a540a12849c14ef2ab0a23",
   "placementHash": "sha256:1089d9650d993793fe190f00efc0cd6b57412e74221753ec18eb3dd1d6b9958f",
   "entry": {
     "id": "bixby.bridge",
@@ -545,5 +547,186 @@
     "source": "https://www.openstreetmap.org/way/120270844",
     "note": "Origin under the crown of the arch, +X north along it. replaceRoads takes the mapped bridge out from the end of the highway in the south to a point 18 m past the mapped bridge's northern end; the deck gives the highway its height at both ends. A small apron beside the northern end takes in the Old Coast Road, whose mapped end lies there. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 1.917419,
+    "anchor": [
+      -121.9018754,
+      36.3714164
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [],
+      "contacts": [
+        {
+          "maxGap": null,
+          "half": -1,
+          "probes": 0,
+          "below": 0,
+          "maxEmbed": null,
+          "minY": null
+        },
+        {
+          "maxGap": null,
+          "half": 1,
+          "probes": 0,
+          "below": 0,
+          "maxEmbed": null,
+          "minY": null
+        }
+      ],
+      "ends": [
+        [
+          80.9,
+          80.39,
+          80.39
+        ],
+        [
+          85.9,
+          85.32,
+          85.32
+        ]
+      ],
+      "base": 0,
+      "baseR": 0,
+      "structure": 0,
+      "modelMin": 29.5,
+      "modelMax": 86.4574966430664,
+      "planetGaps": [
+        null,
+        null,
+        null
+      ],
+      "regionalGaps": [
+        null,
+        null,
+        null
+      ],
+      "baseVertices": 0,
+      "mappedParts": 0,
+      "nearby": 0
+    },
+    "siteGrades": [
+      "bixby-bridge-road-north",
+      "bixby-bridge-road-south",
+      "bixby-bridge-ground-north",
+      "bixby-bridge-ground-south",
+      "bixby-bridge-north-arch-foot"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5287,
+          "z": 12825
+        },
+        {
+          "level": 15,
+          "x": 5288,
+          "z": 12825
+        }
+      ],
+      "gridHash": "sha256:498cb7bb57624a3e55f00421ecab46998907e2c92b835554c633578e31e22bae",
+      "withinFiveCentimetresOrBelow": 6,
+      "count": 6,
+      "largestSignedDeltaMetres": -1.75
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5287-12825",
+      "hash": "sha256:6cdcdbaa6e3c0a8f64e92163b65c53ca355f8a02b371e7d6e43de95afce13f30"
+    },
+    {
+      "path": "hd-15-5288-12825",
+      "hash": "sha256:8842e65373de9404abb9b8ac73df78e5bf589aa25d9b4a2eb1c9542cd601d633"
+    },
+    {
+      "path": "world-13-1321-3206",
+      "hash": "sha256:e5bbd83e4e283ef085f4dc4b8f0e4c51853ac1f2f4ef208de39bef67828ec105"
+    },
+    {
+      "path": "world-13-1322-3206",
+      "hash": "sha256:2884362b36c8dfd16d6b6ce807a4814828b10d6166435b9bc6e4e4bf81c404a4"
+    },
+    {
+      "path": "terrarium-14-2643-6412",
+      "hash": "sha256:30be0a0bdee5d79d5ce64ec0ca0b29ba39e2a7c4c73ab5c2d74993c1481eae33"
+    },
+    {
+      "path": "terrarium-14-2644-6412",
+      "hash": "sha256:22ac92d667b0f508fb30e8af7a14df4abf5f029053ee88a06d7bf9af2d6e61f1"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:a23363493179cd2d5f184ebd45f4eba89e5dd5c9f5ed3c6f38b2d111b46da787",
+      "camera": {
+        "eye": [
+          515.8970095236916,
+          115.18919999999999,
+          -186.3450186200642
+        ],
+        "look": [
+          0,
+          19.04,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:cbfd76bc8ec491fcf2a4929a7dd6702eacdd9fa59be1e9c01ac6ea6f7845b1cd",
+      "camera": {
+        "eye": [
+          0,
+          800,
+          0
+        ],
+        "look": [
+          0,
+          19.04,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1d2b111b41bd7e6e55994a13a1e54b4d7b2105707a08c024ffbb88108176a94e",
+      "camera": {
+        "eye": [
+          515.8970095236916,
+          115.18919999999999,
+          -186.3450186200642
+        ],
+        "look": [
+          0,
+          19.04,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0c9035888204e1c745a7297e20c948e460ef49a34a2780c0aa5b922ecb1cccdf",
+      "camera": {
+        "eye": [
+          -515.8970095236916,
+          115.18919999999999,
+          186.3450186200642
+        ],
+        "look": [
+          0,
+          19.04,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The deck runs north along the highway. A local bench seats the exposed north shoe corner. All six deep samples now meet ground with the gorge clear. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. Bridge ends use the mapped transport alignment."
 }

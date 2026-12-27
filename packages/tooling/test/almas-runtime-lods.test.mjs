@@ -214,7 +214,9 @@ it('keeps both shafts, sloping crowns, elliptical mast and all eight closed podi
       expect(20 - nearest(triangles, [x, 20, z], [0, -1, 0])).toBeCloseTo(15.4, 3);
     const vertices = triangles.flat();
     expect(vertices.reduce((s, p) => Math.max(s, p[1]), -Infinity)).toBe(360);
-    expect(vertices.reduce((s, p) => Math.min(s, p[1]), Infinity)).toBe(0);
+    // The mapped podium extends over the lake, from its bed to the plaza slab.
+    const foundation = triangles.filter((t) => t.some((p) => p[1] < 0));
+    expect(new Set(foundation.flat().map((p) => p[1]))).toEqual(new Set([-5.5, Math.fround(0.3)]));
     expect(
       vertices.some((p) => Math.abs(p[1] - 279) < 0.01 && Math.hypot(p[0] - 31.9, p[2] - 8.5) < 4),
     ).toBe(true);

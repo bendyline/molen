@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.che_guevara_mausoleum",
-  "inputHash": "sha256:254815bc502163e5afa32c6f5357ee01b87e828ff09dd44eeb8afd5bf10a056a",
+  "inputHash": "sha256:71580d838b7a9aa01c8460fb82b828cf7824db4e4fb23e467e421f52ff0cd8bb",
+  "sourceHash": "sha256:6f770ceb1079552412a8859eeafeb004fd180279b49c338a17b4c8d2c1ed0f9f",
+  "runtimeHash": "sha256:94cace100a526211b2d6de8afdf2821d4bdb4c6118286c0f77626a29cfcfdc47",
   "placementHash": "sha256:ee2084bd8eddd69d94ece220eb7c83bb5e2dd6d843062dc7ac14f71472969c77",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "che.guevara.mausoleum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "che.guevara.mausoleum",
     "title": "Che Guevara Mausoleum, Santa Clara",
@@ -311,5 +319,510 @@
     "source": "https://www.openstreetmap.org/way/46494099",
     "note": "Y = 0 is the lawn in front, graded level at 132.4 m from the back of the terrace to the far end of the plaza (terrain/site-grades.json); the raw surface tilts and bumps by up to 4 m where trees and buildings stand. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MausoleChe_05.JPG",
+      "author": "BluesyPete",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The front square on: relief wall, plinth with figure, letter block; heights and widths scaled from it."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Che_Guevara_-_Grab_in_Santa_Clara,_Kuba.jpg",
+      "author": "Man-ucommons",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Relief wall, plinth, hedge and the retaining wall under it."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Che_Guevarra_Monument_Santa_Clara_Cuba.JPG",
+      "author": "Rosemoon",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The front from the lawn with the opening in the hedge."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "che_guevara_mausoleum",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:94cace100a526211b2d6de8afdf2821d4bdb4c6118286c0f77626a29cfcfdc47",
+          "deepest": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "deepestPointXZMax": [
+            -37,
+            12.3,
+            -0.8
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -0.8,
+            -0.6,
+            -0.2,
+            -0.2
+          ],
+          "open": 0,
+          "underCount": 108,
+          "modes": [
+            [
+              0.09,
+              959
+            ],
+            [
+              -0.6,
+              66
+            ],
+            [
+              -0.5,
+              30
+            ],
+            [
+              3.45,
+              20
+            ],
+            [
+              -0.2,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:19ac035013be70be7446886f0cf7a270e4b43fcbe2e718cc434d1bc868bfe8fb",
+          "deepest": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "deepestPointXZMax": [
+            -37,
+            12.3,
+            -0.8
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -0.8,
+            -0.6,
+            -0.2,
+            -0.2
+          ],
+          "open": 0,
+          "underCount": 54,
+          "modes": [
+            [
+              -0.6,
+              34
+            ],
+            [
+              3.45,
+              20
+            ],
+            [
+              -0.2,
+              8
+            ],
+            [
+              -0.5,
+              8
+            ],
+            [
+              2.1,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:ec4782abbb98d2d1fc9da3a37474a6a6a32963c97ea68d4f7f0b3ecaabf111dc",
+          "deepest": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "deepestPointXZMax": [
+            -37,
+            12.3,
+            -0.8
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -0.8,
+            -0.6,
+            -0.2,
+            -0.2
+          ],
+          "open": 0,
+          "underCount": 70,
+          "modes": [
+            [
+              0.09,
+              1110
+            ],
+            [
+              -0.6,
+              42
+            ],
+            [
+              3.45,
+              20
+            ],
+            [
+              -0.5,
+              16
+            ],
+            [
+              -0.2,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:47d225d71f5f6e7cb7ed4a181edfa0c3fdb212c9654af9a057aad351e46e92b7",
+          "deepest": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "deepestPointXZMax": [
+            -37,
+            12.3,
+            -0.8
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -0.8,
+            -0.6,
+            -0.2,
+            -0.2
+          ],
+          "open": 0,
+          "underCount": 100,
+          "modes": [
+            [
+              0.09,
+              959
+            ],
+            [
+              -0.6,
+              58
+            ],
+            [
+              -0.5,
+              30
+            ],
+            [
+              3.45,
+              20
+            ],
+            [
+              -0.2,
+              8
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:17e3aa1871001badbb622c5fb35bfe1f6d49c8788e7ec41c2e8230740a84a1cb",
+          "deepest": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "deepestPointXZMax": [
+            -37,
+            12.3,
+            -0.8
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -0.8,
+            -0.6,
+            -0.2,
+            -0.2
+          ],
+          "open": 0,
+          "underCount": 108,
+          "modes": [
+            [
+              0.09,
+              959
+            ],
+            [
+              -0.6,
+              66
+            ],
+            [
+              -0.5,
+              30
+            ],
+            [
+              3.45,
+              20
+            ],
+            [
+              -0.2,
+              8
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "che.guevara.mausoleum",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -9.49998,
+    "siteGrades": [
+      {
+        "name": "che-guevara-mausoleum-ground",
+        "elevation": 132.4,
+        "gradeHash": "sha256:5b51c85b1b509858e8286145797224ea839d3a87dd57b541a5d2f12b86669be2",
+        "basis": "Memorial, avenue and plaza lie on level ground; the raw surface tilts from 130 to 136 m with bumps of trees and buildings."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/46494099",
+        "version": 23,
+        "name": "Mausoleo «Che» Guevara",
+        "classification": "monument"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 508,
+    "graded": {
+      "supports": {},
+      "base": 132.4,
+      "baseR": 132.4,
+      "structure": 132.4,
+      "modelMin": 131.59999998807908,
+      "modelMax": 153.68300094604493,
+      "planetGaps": [
+        -0.8000358700752201,
+        -0.6000358819961491,
+        0.0599641405046043
+      ],
+      "regionalGaps": [
+        -0.8000358700752201,
+        -0.6000358819961491,
+        0.0599641405046043
+      ],
+      "baseVertices": 2100,
+      "footings": [
+        -0.8000358700752201,
+        -0.8000358700752201,
+        -0.8000358700752201
+      ],
+      "highestPoint": [
+        -50.29252472732685,
+        79.38810800282995
+      ],
+      "mappedParts": 1,
+      "nearby": 334
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9103-14290",
+      "hash": "sha256:46cadbeadbb3bfd9a310412b4a14fc8c3f29cac2f52ddcabceef5c14f9b7623f"
+    },
+    {
+      "path": "hd-15-9103-14291",
+      "hash": "sha256:deb4e19b981ffda14d348501c24302a9f38c74eb1968c194e59644fecff0f56b"
+    },
+    {
+      "path": "hd-15-9104-14290",
+      "hash": "sha256:a11bf9621f9cc7608cde4a481c3b2ae1a124b23f91277008dde71c8631c407c5"
+    },
+    {
+      "path": "hd-15-9104-14291",
+      "hash": "sha256:c04639cb072e8d0532bb29154c7c4c7917ba98ff34948dc0b22e866b6a07d0bd"
+    },
+    {
+      "path": "world-13-2275-3572",
+      "hash": "sha256:8bc833165fa370348edeb07f5e46a0912a671c154dfce25fa60e5f2427418a0f"
+    },
+    {
+      "path": "world-13-2276-3572",
+      "hash": "sha256:71cb5b321cf78e489ac35a8dda3465c8e071760adf2f9ab7a4f5779430e3889f"
+    },
+    {
+      "path": "terrarium-14-4551-7145",
+      "hash": "sha256:0fa184f212d74c3a55c5d0a4d8790533c253e6ab3e1e16a80f70904bb5aec62c"
+    },
+    {
+      "path": "terrarium-14-4552-7145",
+      "hash": "sha256:4d1a2e712fed2547926d334c00e9da71f378a546eb78d4cdb59a09083c532393"
+    },
+    {
+      "path": "che_guevara_mausoleum-bbox.json",
+      "hash": "sha256:0ea7f594ceb901b5751a6175d2b7a70443ede65a8855510e068b694df6470f88"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6d1b439c3d3cc38df9e20b00bc19cdfe3f5840397c662a296a7ce1b90103b700",
+      "camera": {
+        "eye": [
+          0,
+          1146.8,
+          0
+        ],
+        "look": [
+          0,
+          132.4,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:57d48c4ab19c5ae4861eb96aca2d74cd49d5d6648bece4c2780c9a9875f37ad2",
+      "camera": {
+        "eye": [
+          -25.69140687981894,
+          141.4,
+          68.70190399498105
+        ],
+        "look": [
+          0,
+          139.4,
+          0
+        ],
+        "view": "front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:2f2e67fcf7f17cba1bbea5fac66e2eb3a1b1f8200e03a66b581a74fd5872f14b",
+      "camera": {
+        "eye": [
+          -45.62841923422516,
+          184.65214046478272,
+          -162.79033275607875
+        ],
+        "look": [
+          -12.427752028043056,
+          137.6999202299118,
+          76.29517176520152
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:19ac035013be70be7446886f0cf7a270e4b43fcbe2e718cc434d1bc868bfe8fb",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:86dd5e934f7b58d5044211279bfebfd3a27a96d1112fe51d4fcb617fda60ea15",
+          "camera": {
+            "eye": [
+              -25.69140687981894,
+              141.4,
+              68.70190399498105
+            ],
+            "look": [
+              0,
+              139.4,
+              0
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:ec4782abbb98d2d1fc9da3a37474a6a6a32963c97ea68d4f7f0b3ecaabf111dc",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:673885a3263857d124d0c8cd9d9ea45dd46778b7bc90237273258a1efd322d5d",
+          "camera": {
+            "eye": [
+              -25.69140687981894,
+              141.4,
+              68.70190399498105
+            ],
+            "look": [
+              0,
+              139.4,
+              0
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:47d225d71f5f6e7cb7ed4a181edfa0c3fdb212c9654af9a057aad351e46e92b7",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:3950428365258a74420c660277ad6c61ec7c150e1f0382c557f1487061e38f8a",
+          "camera": {
+            "eye": [
+              -25.69140687981894,
+              141.4,
+              68.70190399498105
+            ],
+            "look": [
+              0,
+              139.4,
+              0
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:17e3aa1871001badbb622c5fb35bfe1f6d49c8788e7ec41c2e8230740a84a1cb",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:57d48c4ab19c5ae4861eb96aca2d74cd49d5d6648bece4c2780c9a9875f37ad2",
+          "camera": {
+            "eye": [
+              -25.69140687981894,
+              141.4,
+              68.70190399498105
+            ],
+            "look": [
+              0,
+              139.4,
+              0
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The memorial sits inside its mapped outline and faces the long patterned plaza. The lawn at 132.4 m meets the foot of the wall. I compared the skyline ground opening before and after retaining the walk and side stairs. All four placed levels now cover the opening and leave the central lawn intact."
 }

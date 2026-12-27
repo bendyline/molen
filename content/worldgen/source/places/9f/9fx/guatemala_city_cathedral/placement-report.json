@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.guatemala_city_cathedral",
   "inputHash": "sha256:f27a3631268509330becb31c0440098263be4dcaa2191c22f754dd730f71fe38",
+  "sourceHash": "sha256:0b9a009793b2984bda732595d7f76de20267237925b3efece2c9d5b8116bd706",
+  "runtimeHash": "sha256:85cb26033a4385e0f8f0d37f4752de682845b64b61e101e9228482b90322da91",
   "placementHash": "sha256:a3445d8df4107b995d1e3fe4f590f1a30da62318c10bae44d1c4e918e73c4133",
   "entry": {
     "id": "guatemala.city.cathedral",
@@ -200,5 +202,222 @@
     "source": "https://www.openstreetmap.org/way/620518319",
     "note": "Y = 0 is the ground of the forecourt at 1500.1 m, graded level (terrain/site-grades.json). The outlines follow the mapped church and forecourt, the two narrow strips beside the nave, the old Colegio de Infantes and the museum, all drawn in the model because the map has no heights for them; the Archbishop's Palace and the bookshop stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -1.706932,
+    "anchor": [
+      -90.51203,
+      14.641545
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -17.9,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.6,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.6,
+          40.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -18.2,
+          39.9,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.3,
+          39.9,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -18.2,
+          46.9,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.3,
+          46.9,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -17.9,
+          46.5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -17.9,
+          44.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11.6,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          17.9,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11.6,
+          40.2,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.0001602172851562,
+          "half": -1,
+          "probes": 42,
+          "below": 42,
+          "maxEmbed": 2.0001602172851562,
+          "minY": 1498.0999755859375
+        },
+        {
+          "maxGap": -1.0001602172851562,
+          "half": 1,
+          "probes": 48,
+          "below": 48,
+          "maxEmbed": 2.0001602172851562,
+          "minY": 1498.0999755859375
+        }
+      ],
+      "base": 1500.1,
+      "baseR": 1500.1,
+      "structure": 1500.1,
+      "modelMin": 1498.0999755859375,
+      "modelMax": 1533,
+      "planetGaps": [
+        -2.0001602172851562,
+        -1.0001602172851562,
+        -0.00016021728515625
+      ],
+      "regionalGaps": [
+        -2.0001602172851562,
+        -1.0001602172851562,
+        -0.00016021728515625
+      ],
+      "baseVertices": 429,
+      "mappedParts": 0,
+      "nearby": 39
+    },
+    "siteGrades": [
+      "guatemala-city-cathedral-floor"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 8145,
+          "z": 15036
+        }
+      ],
+      "gridHash": "sha256:8a3e7a492ad81c9f0bebce66b9122ad675f83d9119b4b219b7d470dc1f273d2e",
+      "withinFiveCentimetresOrBelow": 24,
+      "count": 24,
+      "largestSignedDeltaMetres": -2
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8145-15036",
+      "hash": "sha256:eeea6225ecef6c95f0b98b01ae8246cf3d659bd062e43b162f149f265e5d816d"
+    },
+    {
+      "path": "world-13-2036-3759",
+      "hash": "sha256:17cba3556fed38db6db23f29b7ba2454cfa385a2d12809b7bac07d2c8639db48"
+    },
+    {
+      "path": "terrarium-14-4072-7518",
+      "hash": "sha256:c6e578061dceac5df8aba86a57e00c119132978098093f77a75a4f5e4fe7e2aa"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:c80b7451630eb3ff4d55a92fe823951b4619584bc06f928b7a6dae4ddfcf0452",
+      "camera": {
+        "eye": [
+          0,
+          2300.1,
+          0
+        ],
+        "look": [
+          0,
+          1507.26,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:547219f556bf649e9cccc7e9a8239e141e772a6970e964b8ee020c590c45f39e",
+      "camera": {
+        "eye": [
+          -191.29789895097701,
+          1585.9125999999999,
+          51.19516350107488
+        ],
+        "look": [
+          0,
+          1507.26,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3e982138e085c34ff93b1af1ba6ca6a296c75f0a3171c452347a8cb892655f24",
+      "camera": {
+        "eye": [
+          191.29789895097701,
+          1585.9125999999999,
+          -51.19516350107488
+        ],
+        "look": [
+          0,
+          1507.26,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The entrance faces the square. The red roof court lies beside the nave. The separate block across the church remains. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
 }

@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.keck_observatory",
+  "inputHash": "sha256:f5b2e6f2e82d37339e345fc5947c1de6cde999b575e1063bc17ed6d3d363e433",
+  "sourceHash": "sha256:a6353a9c97aa357667f34c7d7899e6df0562cf1679965f67f0290448128978fa",
+  "runtimeHash": "sha256:b7de5714c2533c3ee79f0d71c7925e2f0eb40101f9359dfc856f5eccca4f9ed0",
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "captureReportHash": "sha256:d4fb17febe60950b5948bb71931c0d541d5c5d2518311875a996c2c0f06d503d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d4fb17febe60950b5948bb71931c0d541d5c5d2518311875a996c2c0f06d503d",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-road.png",
+      "shots/keck-one-dome.png",
+      "shots/north-side.png",
+      "shots/from-above.png"
+    ],
+    "notes": "White domes with broad shutter rails top maroon drums as in the parking area view. Checked the turntable and from-the-road, keck-one-dome, north-side, from-above."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b941e63f60dc6e4854a7bbe474fefc17ed03ffd845a2740fcf042cc0031347ea",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-road.png",
+      "shots/shared/keck-one-dome.png",
+      "shots/shared/north-side.png",
+      "shots/shared/from-above.png"
+    ],
+    "notes": "White domes with broad shutter rails top maroon drums as in the parking area view. Compared the shared views with WM_Keck_Observatory_Mauna_Kea.JPG, KeckObservatory20071020.jpg, Mauna_Kea_Summit_2021-06-16_34.jpg. The material graphs resolved and the library released the model."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:716a1914b5eef8767c945cdeb5320c123f622fa0bdf4737da001e4b90a8e462b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-road.png",
+      "medium-fi/keck-one-dome.png",
+      "medium-fi/north-side.png",
+      "medium-fi/from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The paired caps persist at distance. The circles simplify into facets at skyline scale. Compared street, block and skyline in both lighting and quality settings, then checked all four transitions."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:7e78bdccea3f85364210518f3569a9fbdedcec34df1cbdf66e95ebe10f8a1903",
+    "notes": "The paired caps persist at distance. The circles simplify into facets at skyline scale."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "White domes with broad shutter rails top maroon drums as in the parking area view. See reference-observations.json and the placement report for the comparison sources and fit."
+  },
+  "limitations": [
+    "The domes are drawn closed and turned to the road; in use they turn and open.",
+    "The lidar lies about 7 m from the map here; the model keeps the place of the map.",
+    "Windows on the north side and the units on the roof are approximate; the foundations of the planned outrigger telescopes are drawn as low walls.",
+    "Cars, tanks and the loose cinder of the pad are left to the World."
+  ],
+  "geographicReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f5b2e6f2e82d37339e345fc5947c1de6cde999b575e1063bc17ed6d3d363e433",
+    "sourceHash": "sha256:a6353a9c97aa357667f34c7d7899e6df0562cf1679965f67f0290448128978fa",
+    "runtimeHash": "sha256:b7de5714c2533c3ee79f0d71c7925e2f0eb40101f9359dfc856f5eccca4f9ed0",
+    "placementHash": "sha256:d70e82432eb89f1e36e8757c3297582186d4fc0b53fd9f7fa11f36b91de8a36d",
+    "placementId": "keck.observatory",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2b1cec907d98f4d37c06da1857a802a731e38bb60768ed600ffdea57b49ab9a6",
+    "notes": "The drums follow the mapped pads. The shutter angle represents one pose. The placement follows the map where the lidar differs. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+  }
+}

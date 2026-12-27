@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.the_breakers",
   "inputHash": "sha256:2a92339079702cb85606e22fd0dda6702a056449fafb6b8a42b691058c9c96f4",
+  "sourceHash": "sha256:bb9ccfcbe9e0d84004acc8993cebbdfa73e8e9385ca855295dd4d4930f468854",
+  "runtimeHash": "sha256:c86a5e315af80ba1227dc0e0d026f3956ea56dce5649da0087293149fded7cb5",
   "placementHash": "sha256:28db809b5488d5fc14ed29f9741f3411f2e0900e5db5f4ef623fcfbb899996bb",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.breakers",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "the.breakers",
     "title": "The Breakers",
@@ -109,5 +117,147 @@
     "source": "https://www.openstreetmap.org/way/227360878",
     "note": "The anchor lies under the south-west part of the house; +Z faces the ocean lawn (south-east). The ground falls about two metres from the garden to the kitchen wing in the elevation data, so a level floor at 13.4 m is graded under the house and terrace; the steps meet the lawn there. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Bounded local fixture in the landmark library at the catalog transform. Sample planet and regional fields on a centred grid and apply both Earth grading stages. The plan overlays mapped outlines on the planet view. Local building features and adjacent preview landmarks are present where available. This fixture omits vegetation, vehicles and the live road network.",
+  "fixtureHash": "sha256:34ec170efafaf83d042af4ce8727450741c335c84d6279e0bfcb11761b99cffd",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:0948c2e6551f0c54d30e9be1ab3c18e2ca670ecede26cf67ffc0734bd06a5c9c",
+      "camera": {
+        "eye": [
+          0,
+          813.4,
+          0
+        ],
+        "look": [
+          0,
+          21.848000125885008,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:366a33eaede194e9ddf711912c10e06404e27dc9b6aa1f087131f235c798ac70",
+      "camera": {
+        "eye": [
+          239.037683228746,
+          142.7306035461426,
+          74.87549330683427
+        ],
+        "look": [
+          0,
+          21.848000125885008,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:341c230f7adc912355c1fef3249ae570a6e7130fa6cf23df1e94c09fc903ee93",
+      "camera": {
+        "eye": [
+          -239.037683228746,
+          142.7306035461426,
+          -74.87549330683427
+        ],
+        "look": [
+          0,
+          21.848000125885008,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:0d51f03a38d90780f2bde52f9753dfe9f272c977976108df34d6bcffc8927055",
+      "camera": {
+        "eye": [
+          175.1023028952742,
+          50.61872102050781,
+          54.84855413319909
+        ],
+        "look": [
+          0,
+          21.848000125885008,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:b6534e640c22ce8fda7e9f2c1576e7fc37de381e1cd74970f2f023a1a1dd39a6",
+      "camera": {
+        "eye": [
+          -168.7663643036689,
+          134.06033330841066,
+          -52.863902503379386
+        ],
+        "look": [
+          0,
+          21.848000125885008,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-9894-12228",
+      "hash": "sha256:7b44ebda1f8db910246889dcd81eeba68e42f10d1763f50bc4b988169430efb9"
+    },
+    {
+      "path": "world-13-2473-3057",
+      "hash": "sha256:73c98924ded19c2e635c17de58f7361d910fc54326793e13da52045d7ee9ddc5"
+    },
+    {
+      "path": "terrarium-14-4947-6114",
+      "hash": "sha256:1878bd3111b329b54cc4095e6c1db80d516d42fc488d7feb3ac4ada8edf75f3f"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "the-breakers-floor",
+      "hash": "sha256:73102a4d59a4473c87c2d03ad0f24505f730747692ea42e766596c06e38625a0"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 176,
+    "resolution": 257,
+    "planetBase": 13.4,
+    "regionalBase": 13.4,
+    "deepestCourse": {
+      "samples": 231,
+      "planetMaxGap": -1.2,
+      "regionalMaxGap": -1.2
+    },
+    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views.",
+    "cutoutAtAnchor": false,
+    "neighborFit": [],
+    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
+    "buildingFeatures": 3,
+    "bridgeLineFeatures": 0
+  },
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/drm.pmtiles",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/drm.pmtiles",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The southeast arcades face the ocean lawn and the drive entrance faces inland. The offset of the service block fits the mapped plan. The 13.4 m platform holds both wings and the lawn edge. The shallow terrace and deeper walls penetrate the sampled grade."
 }
