@@ -1,4 +1,5 @@
 /** Original main Ibër Bridge: paired swept perforated canopies, concrete crossing and cable-linked lamps. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -423,7 +424,7 @@ export function buildIberLevel(target, level = 'master') {
   lamps(o, cfg);
   roadLine(o, cfg);
 }
-export const buildIberSkyline = (o) => buildIberLevel(o, 'skyline');
+export const buildIberSkyline = outward((o) => buildIberLevel(o, 'skyline'), { maxTriangles: 1000 });
 export const buildIberDistrict = (o) => buildIberLevel(o, 'district');
 export const buildIberStreet = (o) => buildIberLevel(o, 'street');
 export const buildIberCloseup = (o) => buildIberLevel(o, 'closeup');

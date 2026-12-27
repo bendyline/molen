@@ -16,7 +16,15 @@ const gray = [0.57, 0.59, 0.57],
   pale = [0.84, 0.83, 0.78],
   dark = [0.085, 0.105, 0.11],
   red = [0.6, 0.105, 0.07];
-function buildAdziogol(out) {
+// Keep both straight families at distance. Coarse members are slightly
+// wider to carry the visual weight of the intervening bars.
+export const adziogolSkyline = (out) => buildAdziogol(out, 0);
+export const adziogolDistrict = (out) => buildAdziogol(out, 1);
+export const adziogolStreet = (out) => buildAdziogol(out, 2);
+function buildAdziogol(out, detail = 3) {
+  const sides = [9, 16, 32, 96][detail],
+    bars = [12, 32, 32, 32][detail],
+    ties = [5, 12, 25, 25][detail];
   // Genuine ruled hyperboloid: both families consist of straight generators, not curved poles.
   const bottom = 1.75,
     top = 54.2,
@@ -39,7 +47,7 @@ function buildAdziogol(out) {
       [1.5, 9.95],
     ],
     [0.59, 0.5, 0.31],
-    96,
+    sides,
   );
   lathe(
     out,
@@ -49,74 +57,131 @@ function buildAdziogol(out) {
       [1.75, 10],
     ],
     pale,
-    96,
+    sides,
   );
-  for (let i = 0; i < 32; i++)
+  for (let i = 0; i < bars; i++)
     for (const sign of [-1, 1]) {
-      const a = (i * Math.PI) / 16;
-      beam(out, 'metal', point(a, sign, 0), point(a, sign, 1), 0.13, 0.14, red);
+      const a = (i * Math.PI * 2) / bars;
+      const width = [0.25, 0.18, 0.13, 0.13][detail];
+      beam(
+        out,
+        'metal',
+        point(a, sign, 0),
+        point(a, sign, 1),
+        width,
+        detail === 3 ? 0.14 : width + 0.01,
+        red,
+      );
+      if (detail < 2) continue;
       const p = point(a, sign, 0);
       box(out, 'metal', [p[0] - 0.22, 1.71, p[2] - 0.22], [p[0] + 0.22, 1.85, p[2] + 0.22], red);
     }
-  for (let i = 0; i <= 25; i++) {
-    const t = i / 25,
+  for (let i = 0; i <= ties; i++) {
+    const t = i / ties,
       y = bottom + (top - bottom) * t,
       r = radius(t);
-    ring(out, 'metal', y - 0.045, r - 0.075, r + 0.075, 0.09, red, 128);
+    if (detail === 0) {
+      const lo = radialRing(y - 0.105, r, r, sides),
+        hi = radialRing(y + 0.105, r, r, sides);
+      for (let j = 0; j < sides; j++) {
+        const next = (j + 1) % sides,
+          q = [lo[j], lo[next], hi[next], hi[j]];
+        for (const p of [q, q.toReversed()])
+          quad(out, 'metal', p, normalFor(...p.slice(0, 3)), red);
+      }
+    } else ring(out, 'metal', y - 0.045, r - 0.075, r + 0.075, 0.09, red, [0, 16, 28, 128][detail]);
   }
   // Enclosed central spiral-stair tube visible through the open red lattice.
-  shell(out, {
-    profile: [
-      [1.75, 1.12],
-      [54.4, 1.12],
-    ],
-    slot: 'metal',
-    color: [0.48, 0.075, 0.045],
-    segments: 64,
-    holes: Array.from({ length: 13 }, (_, i) => ({
-      angle: i * 0.67,
-      y: 4 + i * 3.8,
-      w: 0.32,
-      h: 0.6,
-      trimSlot: 'metal',
-      trimColor: red,
-    })),
-  });
-  ring(out, 'metal', 54.15, 1.1, 4.06, 0.26, red, 96);
-  railRing(out, 54.43, 3.96, 0.98, red, 48);
+  if (detail < 3)
+    lathe(
+      out,
+      'metal',
+      [
+        [1.75, 1.12],
+        [54.4, 1.12],
+      ],
+      [0.48, 0.075, 0.045],
+      sides,
+    );
+  else
+    shell(out, {
+      profile: [
+        [1.75, 1.12],
+        [54.4, 1.12],
+      ],
+      slot: 'metal',
+      color: [0.48, 0.075, 0.045],
+      segments: 64,
+      holes: Array.from({ length: 13 }, (_, i) => ({
+        angle: i * 0.67,
+        y: 4 + i * 3.8,
+        w: 0.32,
+        h: 0.6,
+        trimSlot: 'metal',
+        trimColor: red,
+      })),
+    });
+  ring(out, 'metal', 54.15, 1.1, 4.06, 0.26, red, sides);
+  if (detail >= 2) railRing(out, 54.43, 3.96, 0.98, red, detail === 3 ? 48 : 16);
   loft(out, 'metal', [radialRing(54.4, 2.85, 2.85, 8), radialRing(57.5, 2.85, 2.85, 8)], red);
-  ring(out, 'metal', 57.48, 1, 3.5, 0.15, red, 64);
-  railRing(out, 57.64, 3.36, 0.95, red, 32);
-  lantern(out, {
-    bottom: 57.66,
-    radius: 1.93,
-    height: 3.72,
-    color: red,
-    segments: 8,
-    roofHeight: 1.75,
-  });
-  for (const f of [0, 2, 4, 6]) {
-    const o = transformed(out, (f * Math.PI) / 4);
-    panel(o, 'glass', -0.36, 0.36, 55.2, 56.45, 2.854, [0.26, 0.37, 0.37]);
-    for (const x of [-0.42, 0.42])
-      box(o, 'metal', [x - 0.035, 55.16, 2.85], [x + 0.035, 56.5, 2.93], pale);
+  ring(out, 'metal', 57.48, 1, 3.5, 0.15, red, detail === 3 ? 64 : sides);
+  if (detail >= 2) railRing(out, 57.64, 3.36, 0.95, red, detail === 3 ? 32 : 12);
+  if (detail < 2) {
+    lathe(
+      out,
+      'glass',
+      [
+        [57.66, 1.93],
+        [61.38, 1.93],
+      ],
+      [0.26, 0.37, 0.37],
+      8,
+    );
+    lathe(
+      out,
+      'metal',
+      [
+        [61.38, 2.12],
+        [63.13, 0.18],
+        [64, 0.06],
+      ],
+      red,
+      8,
+    );
+  } else {
+    lantern(out, {
+      bottom: 57.66,
+      radius: 1.93,
+      height: 3.72,
+      color: red,
+      segments: 8,
+      roofHeight: 1.75,
+    });
+    for (const f of [0, 2, 4, 6]) {
+      const o = transformed(out, (f * Math.PI) / 4);
+      panel(o, 'glass', -0.36, 0.36, 55.2, 56.45, 2.854, [0.26, 0.37, 0.37]);
+      for (const x of [-0.42, 0.42])
+        box(o, 'metal', [x - 0.035, 55.16, 2.85], [x + 0.035, 56.5, 2.93], pale);
+    }
+    tube(out, 'metal', [0, 63.4, 0], [0, 64, 0], 0.035, dark, 8);
   }
-  tube(out, 'metal', [0, 63.4, 0], [0, 64, 0], 0.035, dark, 8);
   // Small service room sits within the lower openwork cage, as in the operator photograph.
-  facadeBlock(out, {
-    cx: 0,
-    cz: -2.9,
-    rx: 3.35,
-    rz: 2.5,
-    y0: 1.76,
-    y1: 4.3,
-    slot: 'plaster',
-    color: pale,
-    windows: [
-      { face: 0, x: -1.5, y: 2.25, w: 1, h: 1.35, trim: 0 },
-      { face: 0, x: 1.1, y: 1.8, w: 0.9, h: 2.25, trim: 0 },
-    ],
-  });
+  if (detail === 0) box(out, 'plaster', [-3.35, 1.76, -5.4], [3.35, 4.3, -0.4], pale);
+  else
+    facadeBlock(out, {
+      cx: 0,
+      cz: -2.9,
+      rx: 3.35,
+      rz: 2.5,
+      y0: 1.76,
+      y1: 4.3,
+      slot: 'plaster',
+      color: pale,
+      windows: [
+        { face: 0, x: -1.5, y: 2.25, w: 1, h: 1.35, trim: 0 },
+        { face: 0, x: 1.1, y: 1.8, w: 0.9, h: 2.25, trim: 0 },
+      ],
+    });
   hipRoof(out, 0, -2.9, 3.5, 2.65, 4.3, 1.2, [0.25, 0.36, 0.3], 'metal');
   // Narrow access landing only, leaving island and sea level alignment to placement evidence.
   box(out, 'concrete', [-1.1, 1.5, 9.5], [1.1, 1.75, 12.8], pale);

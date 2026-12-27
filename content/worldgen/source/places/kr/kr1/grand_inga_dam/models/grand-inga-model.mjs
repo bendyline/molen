@@ -477,7 +477,11 @@ export const buildSkyline = (out) => buildEarth(out, 68, 0);
 export const buildDistrict = (out) => buildEarth(out, 28, 1);
 export const buildStreet = (out) => buildEarth(out, 10, 2);
 export const buildCloseup = (out) => buildEarth(out, 2, 3);
-export function buildMaster(out) {
+// Standalone terrain context, including the mapped river, for the separately exported relief.
+export function buildStandaloneRelief(out) {
   terrain(out, 1, 0);
   structures(out, 3, false);
 }
+
+// The placed proposal receives landscape and river from the host at every distance.
+export const buildMaster = (out) => buildEarth(out, 0, 3);

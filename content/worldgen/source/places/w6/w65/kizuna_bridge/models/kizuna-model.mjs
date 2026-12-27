@@ -67,8 +67,10 @@ function writer(target, far) {
         ) < 1e-10
       )
         continue;
+      // The single skyline girder carries asphalt only on its driving surface.
+      const web = far && slot === 'road' && normalFor(...t)[1] < 0.5;
       target.addTriangle(
-        far ? 'far' : slot,
+        web ? 'concrete' : slot,
         'palette:#ffffff',
         t,
         normalFor(...t),
@@ -77,7 +79,7 @@ function writer(target, far) {
           [1, 0],
           [1, 1],
         ],
-        far ? tint.map((v) => v * 0.65) : tint,
+        web ? color.concrete : tint,
       );
     }
   }

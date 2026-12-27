@@ -94,12 +94,13 @@ function fenestrate(
   detail,
   { pitch = 3.8, pilasters = false, grand = false, facades = edges(p) } = {},
 ) {
-  if (detail === 2) floors = Math.ceil(floors * 0.55);
+  if (detail === 2) floors = Math.ceil(floors / 5);
   const sy = (y1 - y0) / floors;
   for (const [i, [a, b]] of facades.entries()) {
     const f = side(a, b);
     if (f.len < 2.25) continue;
-    const cols = Math.max(1, Math.round(f.len / (detail === 2 ? pitch * 1.52 : pitch)));
+    // Retain the master column spacing and collect floors into tall bays.
+    const cols = Math.max(1, Math.round(f.len / pitch));
     const sx = f.len / cols,
       width = Math.min(0.85, sx * 0.24);
     for (let j = 0; j < cols; j++) {
@@ -352,7 +353,7 @@ function linkedRange(out, control, detail) {
   for (const sign of [-1, 1])
     mappedSolid(out, 'tile', splitAt(p, x + half * sign, sign), -6, top, stone);
   mass(out, p, top, 35, detail, { windowLo: top + 0.15, floors: detail >= 2 ? 3 : 0 });
-  if (detail >= 3) {
+  if (detail >= 2) {
     // Keep the lower window geometry on the solid sides of the drive-through arch.
     const facades = edges(p)
       .filter(([a, b]) => mag([a[0] - b[0], a[1] - b[1]]) >= 22)

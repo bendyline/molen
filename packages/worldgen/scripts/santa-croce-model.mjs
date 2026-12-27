@@ -1,4 +1,5 @@
 /** 'basilica_of_santa_croce': Basilica of Santa Croce. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -13,6 +14,7 @@ const source = new URL(
   frame = read('map-frame.json'),
   r = frame.reconstruction,
   scope = read('review-scope.json'),
+  // The skyline keeps 60% of the master tint and 40% of the textured surface mean.
   means = read('surface-means.json'),
   fit = read('pmtiles-fit.json');
 const linear = (hex) =>
@@ -43,7 +45,7 @@ function build(out, detail) {
       tile = 1 / repeat[0],
       verticalTile = 1 / repeat[1],
       tint = palette[role],
-      color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
+      color = detail === 0 ? tint.map((v, k) => v * (0.6 + 0.4 * (means[role]?.[k] ?? 1))) : tint;
     if (
       detail &&
       ps.length === 4 &&
@@ -100,10 +102,11 @@ function build(out, detail) {
   };
   buildSantaCroce(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildSantaCroceSkyline = (o) => build(o, 0),
-  buildSantaCroceDistrict = (o) => build(o, 1),
-  buildSantaCroceStreet = (o) => build(o, 2),
-  buildSantaCroceCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['trim', 'pink'] };
+export const buildSantaCroceSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildSantaCroceDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildSantaCroceStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildSantaCroceCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const santaCroceStudy = {
   id: 'basilica_of_santa_croce',
   key: 'basilica_of_santa_croce',
@@ -113,7 +116,7 @@ export const santaCroceStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildSantaCroceCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -189,31 +189,25 @@ function buildTorso(out, m, level) {
           continue;
         }
         if (district) {
-          if (floor !== 0) continue;
-          face(out, 'metal', [at(a, low), at(b, low), at(b, high), at(a, high)], white);
-          const count = Math.max(1, Math.round(len / 2.7));
-          for (let j = 0; j < count; j++) {
-            const pa = lerp(a, b, (j + 0.17) / count),
-              pb = lerp(a, b, (j + 0.83) / count);
+          // The broad twisted backing used to hide the windows. Use adjacent
+          // strips with the same glazed fraction as individual bays (66% x 61%).
+          const sill = y0 + (y1 - y0) * 0.3,
+            head = y1 - (y1 - y0) * 0.3;
+          for (const [bottom, top, isWindow] of [
+            [y0, sill, false],
+            [sill, head, true],
+            [head, y1, false],
+          ]) {
             face(
               out,
-              'glass',
-              [at(pa, low + 0.7), at(pb, low + 0.7), at(pb, high - 0.7), at(pa, high - 0.7)],
-              darkGlass,
-            );
-          }
-          for (let f = 1; f < 5; f++) {
-            const y = low + (f * (cycle - 2)) / 5;
-            face(
-              out,
-              'metal',
-              [at(a, y - 0.65), at(b, y - 0.65), at(b, y + 0.65), at(a, y + 0.65)],
-              white,
+              isWindow ? 'glass' : 'metal',
+              [at(a, bottom), at(b, bottom), at(b, top), at(a, top)],
+              isWindow ? darkGlass : white,
             );
           }
           continue;
         }
-        const count = Math.max(1, Math.round(len / (district ? 5.4 : 2.7)));
+        const count = Math.max(1, Math.round(len / 2.7));
         for (let j = 0; j < count; j++) {
           const pa = lerp(a, b, j / count),
             pb = lerp(a, b, (j + 1) / count);

@@ -1,4 +1,5 @@
 /** Nidaros Cathedral: mapped brick basilica, arcaded western shaft and copper clock/bulb tower. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -914,10 +915,10 @@ function build(raw, d) {
   transepts(face, d);
   buttresses(face, d);
 }
-export const buildNidarosSkyline = (o) => build(o, 0);
-export const buildNidarosDistrict = (o) => build(o, 1);
-export const buildNidarosStreet = (o) => build(o, 2);
-export const buildNidarosCloseup = (o) => build(o, 3);
+export const buildNidarosSkyline = layered((o) => build(o, 0));
+export const buildNidarosDistrict = layered((o) => build(o, 1));
+export const buildNidarosStreet = layered((o) => build(o, 2));
+export const buildNidarosCloseup = layered((o) => build(o, 3));
 export const nidarosStudy = {
   id: 'nidaros_cathedral',
   key: 'nidaros_cathedral',

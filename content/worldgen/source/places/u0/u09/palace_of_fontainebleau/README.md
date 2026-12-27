@@ -15,7 +15,7 @@ Principal exterior of the Palace of Fontainebleau, including the mapped White Ho
 
 ## Model and axes
 
-29,106 triangles; 66,658 vertices; 6 material groups; 2,752,888 bytes. Native bounds: -172.304, -1.431, -118.491 to 166.448, 26.320, 109.248. Source hash: `sha256:0b8716e6447f8291a9ba07d10f39352ac833c244b3ba97eabe135f1bbff277e2`.
+29,106 triangles; 66,658 vertices; 6 material groups; 2,752,888 bytes. Native bounds: -172.304, -1.431, -118.491 to 166.448, 26.320, 109.248. Source hash: `sha256:5e66666767eaeeb3a9ecfc3021f26bdf06be510153b4936a6ac303204fdd7c9e`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   bridgeSurfaces,
   buildIslandComponent,
@@ -7,7 +8,8 @@ export { bridgeSurfaces };
 export const componentId = 'island_bridge_small_daugava_road';
 export const buildBridgeLevel = (out, level = 'master') =>
   buildIslandComponent(out, level, componentId);
-export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+const surfaceOrder = { over: ['concrete', 'mark'] };
+export const buildBridgeSkyline = layered((out) => buildBridgeLevel(out, 'skyline'), surfaceOrder);
+export const buildBridgeDistrict = layered((out) => buildBridgeLevel(out, 'district'), surfaceOrder);
+export const buildBridgeStreet = layered((out) => buildBridgeLevel(out, 'street'), surfaceOrder);
+export const buildBridgeCloseup = layered((out) => buildBridgeLevel(out, 'closeup'), surfaceOrder);

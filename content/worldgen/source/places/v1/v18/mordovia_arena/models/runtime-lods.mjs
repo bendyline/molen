@@ -6,7 +6,7 @@ import { mordoviaPlan } from '../../../../../../../../packages/worldgen/scripts/
 import { face } from '../../../../../../../../packages/worldgen/scripts/stadium-models.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
-const { angleAt, outer, roof, seat, skin, trussPoint } = mordoviaSections;
+const { angleAt, outer, panelColor, roof, seat, skin, trussPoint } = mordoviaSections;
 const white = [0.92, 0.91, 0.86];
 const slab = [0.63, 0.63, 0.59];
 const shadows = [0.16, 0.2, 0.21];
@@ -79,6 +79,22 @@ function cassetteColor(column, row, height) {
   return orange[(noise >>> 11) % orange.length];
 }
 
+// Preserve the white-to-orange gradient and flecks of the 264 by 33 master
+// cassettes. A coarse panel samples its nine subcells and favors the center.
+function groupedCassette(u, v, low, high) {
+  const sum = [0, 0, 0];
+  for (const x of [1, 3, 5]) {
+    for (const y of [1, 3, 5]) {
+      const col = Math.floor((u + ((v - u) * x) / 6) * 264);
+      const row = Math.floor((low + ((high - low) * y) / 6) * 33);
+      const panel = panelColor(col, row);
+      const weight = x === 3 && y === 3 ? 4 : 1;
+      for (let k = 0; k < 3; k++) sum[k] += (panel[k] * weight) / 12;
+    }
+  }
+  return sum;
+}
+
 function envelope(out, detail) {
   for (let i = 0; i < detail.sectors; i++) {
     const u = i / detail.sectors;
@@ -87,7 +103,7 @@ function envelope(out, detail) {
     for (let j = 0; j < detail.panels; j++) {
       const lower = j / detail.panels;
       const upper = (j + 1) / detail.panels;
-      const color = cassetteColor(i, j, (lower + upper) / 2);
+      const color = detail.grouped ? groupedCassette(u,v,lower,upper) : cassetteColor(i, j, (lower + upper) / 2);
       const material = detail.perforated && upper <= 0.77 ? 'perforated' : 'metal';
       strip(out, material, skin, u, v, lower, upper, color, direction);
       if (material === 'perforated') {
@@ -130,7 +146,10 @@ function envelope(out, detail) {
       const angle = angleAt(s);
       return at(angle, outer(angle) - 4.7, y);
     };
-    strip(out, 'glass', gallery, u, v, 0, 8, shadows, direction);
+    // The podium in the master also has pale columns, rails and two projecting
+    // slab edges in front of the glazing. Estimate equal cover at low angles.
+    const base = detail.grouped ? slab.map((v,k) => (v + shadows[k]) / 2) : shadows;
+    strip(out, 'glass', gallery, u, v, 0, 8, base, direction);
     const podium = (s, t) => {
       const angle = angleAt(s);
       return at(angle, outer(angle) - 4.7 + t * 12.7, 8.04);
@@ -354,6 +373,7 @@ export const buildDistrict = (out) =>
 export const buildStreet = (out) =>
   build(out, {
     sectors: 88,
+    grouped: true,
     panels: 11,
     frames: 2,
     steps: 6,
@@ -363,6 +383,7 @@ export const buildStreet = (out) =>
 export const buildCloseup = (out) =>
   build(out, {
     sectors: 176,
+    grouped: true,
     panels: 24,
     frames: 2,
     steps: 44,

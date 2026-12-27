@@ -1,4 +1,6 @@
 /** Original photo/map Isabel II bridge draft. Three iron spans, hollow circular spandrels and the east-bank passage. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   loft,
@@ -594,7 +596,7 @@ export function buildIsabelLevel(target, level = 'master') {
     );
   }
 }
-export const buildIsabelSkyline = (o) => buildIsabelLevel(o, 'skyline');
-export const buildIsabelDistrict = (o) => buildIsabelLevel(o, 'district');
-export const buildIsabelStreet = (o) => buildIsabelLevel(o, 'street');
-export const buildIsabelCloseup = (o) => buildIsabelLevel(o, 'closeup');
+export const buildIsabelSkyline = layered(outward((o) => buildIsabelLevel(o, 'skyline'), { maxTriangles: 1000 }), { over: ["iron","mark"] });
+export const buildIsabelDistrict = layered((o) => buildIsabelLevel(o, 'district'), { over: ["iron","mark"] });
+export const buildIsabelStreet = layered((o) => buildIsabelLevel(o, 'street'), { over: ["iron","mark"] });
+export const buildIsabelCloseup = layered((o) => buildIsabelLevel(o, 'closeup'), { over: ["iron","mark"] });

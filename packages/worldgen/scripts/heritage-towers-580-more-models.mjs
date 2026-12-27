@@ -166,6 +166,56 @@ function buildTughrul(out) {
   );
 }
 
+// At a distance keep the two portal bays open, the 22 flanges and the hollow court.
+// Three small corbel ranks become one narrowing band under the round brick rim.
+export function buildTughrulSkyline(out) {
+  const brick = [0.68, 0.49, 0.32],
+    repair = [0.79, 0.63, 0.43],
+    shade = [0.46, 0.33, 0.22],
+    rim = [0.73, 0.55, 0.35];
+  const step = tau / 48;
+  for (let i = 0; i < 48; i++) {
+    const portal = i % 24 === 0 || i % 24 === 23;
+    const edge = (k) => {
+      const a = step * k;
+      const p = (r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
+      const outer = k % 2 ? 7.55 : portal ? 7.55 * Math.cos(step) : 8.3;
+      const y = portal ? (k % 2 ? 2.7 : 3.75) : 0;
+      return [
+        p(outer, y),
+        p(outer, 16.15),
+        p(7.64, 16.68),
+        p(8.22, 18.29),
+        p(8.4, 19.65),
+        p(8.33, 20),
+        p(5.23, 20),
+        p(5.23, y),
+      ];
+    };
+    const a = edge(i),
+      b = edge(i + 1);
+    const bands = [portal ? repair : brick, shade, brick, brick, rim, rim, shade];
+    for (const [j, tint] of bands.entries())
+      face(out, 'brick', [a[j], b[j], b[j + 1], a[j + 1]], tint);
+    if (portal) {
+      face(out, 'brick', [a[7], b[7], b[0], a[0]], shade);
+      const e = i % 2 ? a : b;
+      const jamb = [e[0], e[7], [e[7][0], 0, e[7][2]], [e[0][0], 0, e[0][2]]];
+      face(out, 'brick', i % 2 ? jamb.reverse() : jamb, repair);
+    }
+    triangle(
+      out,
+      'limestone',
+      [
+        [0, 0.07, 0],
+        [a[7][0], 0.07, a[7][2]],
+        [b[7][0], 0.07, b[7][2]],
+      ],
+      [0.59, 0.53, 0.43],
+    );
+  }
+}
+
 function buildRiga(out) {
   const brick = [0.49, 0.24, 0.17],
     patch = [0.58, 0.31, 0.22],
@@ -283,6 +333,16 @@ export const heritageTowers580More = [
     title: 'Tughrul Tower',
     wikidata: 'Q3437688',
     build: buildTughrul,
+    runtimeLodOverlay: {
+      level: 'skyline',
+      module: 'packages/worldgen/scripts/heritage-towers-580-more-models.mjs',
+      export: 'buildTughrulSkyline',
+      errorMeters: 0.65,
+      surfaces: {
+        brick: { graph: 'brick', slot: 'wall', roughness: 0.94 },
+        limestone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.94 },
+      },
+    },
     authoringFile: 'heritage-towers-580-more-models.mjs',
     brief:
       'The current roofless Seljuk mausoleum at Rey: a deep stellar brick shaft, opposed entry portals, three ranks of recessed muqarnas beneath the corbelled brick cornice, reconstructed upper band and a genuinely open cylindrical court.',

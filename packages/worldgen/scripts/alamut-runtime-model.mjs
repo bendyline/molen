@@ -734,16 +734,7 @@ function _buildAlamutSkyline(out) {
   buildAlamutRuntime(out, 'skyline');
 }
 
-const means = {
-  sandstone: [0.6477386511264271, 0.6303290420978949, 0.5582142312416606],
-  weathered: [0.44849861649919487, 0.44906994842942866, 0.37575318374011624],
-  brick: [0.6203447773399442, 0.5498229265059562, 0.5049628982589958],
-  plaster: [0.8560149893924018, 0.8277277519506693, 0.7276425175607023],
-  wood: [0.8251277774132705, 0.8251277774132705, 0.8251277774132705],
-  metal: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
-  recess: [0.44849861649919487, 0.44906994842942866, 0.37575318374011624],
-};
-function translated(out, baked = false) {
+function translated(out) {
   return Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
       k,
@@ -754,7 +745,7 @@ function translated(out, baked = false) {
           p.map((v) => [v[0], v[1] + floorShift, v[2]]),
           n,
           u,
-          baked ? c.map((v, i) => v * (means[s]?.[i] ?? 1)) : c,
+          c,
         ),
     ]),
   );
@@ -763,4 +754,4 @@ export const buildAlamutReviewedMaster = (o) => buildAlamutRuntime(translated(o)
 export const buildAlamutReviewedCloseup = (o) => buildAlamutRuntime(translated(o), 'closeup');
 export const buildAlamutReviewedStreet = (o) => buildAlamutRuntime(translated(o), 'street');
 export const buildAlamutReviewedDistrict = (o) => buildAlamutRuntime(translated(o), 'district');
-export const buildAlamutReviewedSkyline = (o) => buildAlamutRuntime(translated(o, true), 'skyline');
+export const buildAlamutReviewedSkyline = (o) => buildAlamutRuntime(translated(o), 'skyline');

@@ -420,6 +420,7 @@ for (let study of signatureTowers.filter(
   const spec = {
     planId: study.id,
     id: study.id,
+    ...(study.mapFeatureId ? { mapFeatureId: study.mapFeatureId } : {}),
     ...(member
       ? {
           collectionId: collections.find((entry) => entry.members.includes(member)).id,

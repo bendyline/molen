@@ -1,4 +1,5 @@
 /** Original complete existing Euston concourse and open platform-roof ensemble. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -6727,7 +6728,7 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
       if (p.i % c.stride === 0 && p.j % c.stride === 0) light(o, c, p);
   mark('shared-rooflight-field');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
+export const buildStationSkyline = layered((o) => buildStationLevel(o, 'skyline'));
 export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
 export const buildStationStreet = (o) => buildStationLevel(o, 'street');
 export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');

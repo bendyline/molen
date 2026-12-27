@@ -91,6 +91,17 @@ export function buildKapaliTemple(face, detail, r, sampleTerrain) {
       body = 4.5;
     for (const p of q.polygons) {
       if (detail > 0) prism(f, 'stone', p, bottom, floor + 0.12);
+      else if (!sanctumIds.has(q.owner))
+        prism(
+          (slot, ps, n) => {
+            if (n[1] > 0.5) f(slot, ps, n);
+          },
+          'stone',
+          p,
+          bottom,
+          floor + 0.12,
+          false,
+        );
       if (sanctumIds.has(q.owner)) {
         const z = q.owner === 35184580656527 ? 19.4 : -1,
           front = q.center[0] + q.width / 2,
@@ -137,8 +148,13 @@ export function buildKapaliTemple(face, detail, r, sampleTerrain) {
                 posts.push([x, z]);
         }
         for (const [x, z] of posts) {
+          // The top of each post is inside the roof slab.
           box(
-            f,
+            detail === 0
+              ? (s, ps, n) => {
+                  if (n[1] < 0.5) f(s, ps, n);
+                }
+              : f,
             'stone',
             x,
             detail === 0 ? bottom : floor,

@@ -1,4 +1,5 @@
 /** Budgeted seven-tower Abraj complex; original detailed master stays independent. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor, radialRing, torus } from './authored-structure-mesh.mjs';
@@ -582,10 +583,11 @@ function build(target, tier) {
       );
   }
 }
+const surfaceOrder = { over: ['cladding', 'metal'] };
 export const buildAbrajSkyline = (o) => build(o, 0),
   buildAbrajDistrict = (o) => build(o, 1),
-  buildAbrajStreet = (o) => build(o, 2),
-  buildAbrajCloseup = (o) => build(o, 3);
+  buildAbrajStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildAbrajCloseup = layered((o) => build(o, 3), surfaceOrder);
 
 function curveValue(points, y) {
   for (let i = 1; i < points.length; i++)

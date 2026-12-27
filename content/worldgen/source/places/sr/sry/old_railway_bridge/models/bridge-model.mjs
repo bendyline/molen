@@ -138,7 +138,7 @@ function deck(out, tier) {
 function lattice(out, tier) {
   const W = layout.halfWidth,
     H = layout.trussHeight;
-  const n = [5, 8, 14, 17, 19][tier];
+  const n = [8, 8, 14, 17, 19][tier];
   for (let span = 1; span < layout.spanEnds.length; span++) {
     const a = layout.spanEnds[span - 1],
       b = layout.spanEnds[span],

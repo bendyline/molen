@@ -1,4 +1,5 @@
 /** Milano Centrale's Piazza frontage, raised track deck and five open train sheds. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -665,6 +666,6 @@ export function buildMilanoCentraleLevel(out, level) {
   for (const s of layout.sheds) barrel(out, s, tier, { train: true });
 }
 export const buildMilanoCentraleSkyline = (out) => buildMilanoCentraleLevel(out, 'skyline');
-export const buildMilanoCentraleDistrict = (out) => buildMilanoCentraleLevel(out, 'district');
-export const buildMilanoCentraleStreet = (out) => buildMilanoCentraleLevel(out, 'street');
-export const buildMilanoCentraleCloseup = (out) => buildMilanoCentraleLevel(out, 'closeup');
+export const buildMilanoCentraleDistrict = layered((out) => buildMilanoCentraleLevel(out, 'district'));
+export const buildMilanoCentraleStreet = layered((out) => buildMilanoCentraleLevel(out, 'street'));
+export const buildMilanoCentraleCloseup = layered((out) => buildMilanoCentraleLevel(out, 'closeup'));

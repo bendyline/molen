@@ -46,6 +46,7 @@ export function transform(out, angle = 0, offset = [0, 0, 0], lean = [0, 0]) {
     -x * s + z * c + offset[2] + y * lean[1],
   ];
   return {
+    corniceRises: out.corniceRises,
     addQuad(slot, _ref, p, _n, _uv, color) {
       face(out, slot, p.map(point), color);
     },
@@ -75,6 +76,7 @@ export function column(out, slot, x, z, y0, y1, radius, color = stone, sides = 1
   );
 }
 export function cornice(out, slot, width, depth, y, rise = 0.55, color = stone) {
+  rise = out.corniceRises?.get(y) ?? rise;
   box(out, slot, [-width / 2, y, -depth / 2], [width / 2, y + rise * 0.35, depth / 2], color);
   box(
     out,

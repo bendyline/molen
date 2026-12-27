@@ -146,13 +146,14 @@ for (const [id, { layout, surfaces, buildMaster }] of recipes) {
       sha256,
     },
   };
+  const [{ position, lookAt, fov }] = brief.cameras;
   const scene = {
     format: 'molen/scene@3',
     name: `${layout.title} preview`,
     seed: id,
     tickRate: 30,
     physics: { engine: 'none' },
-    camera: { mode: 'fixed', ...brief.cameras[0] },
+    camera: { mode: 'fixed', position, lookAt, fov },
     entities: [
       {
         id: 'structure',

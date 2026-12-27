@@ -1,5 +1,6 @@
 /** Original complete Haydarpasa passenger building, unequal wings and open rail-side court. */
 
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -1004,4 +1005,5 @@ export function buildStationLevel(o, level = 'master', onStage) {
 export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
 export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
 export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+const surfaceOrder = { over: ['trim', 'roof', 'metal'] };
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'), surfaceOrder);

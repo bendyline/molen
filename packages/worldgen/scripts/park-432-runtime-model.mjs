@@ -78,7 +78,8 @@ function facade(out, f, lo, hi) {
       [6, (hi - base) / pitch],
       [0, (hi - base) / pitch],
     ],
-    [0.79, 0.785, 0.755],
+    // Fold the recessed glazing into the district bay tint at its real area fraction.
+    pale.map((v, i) => v + (blue[i] - v) * (3.048 / cell) * (3.048 / pitch)),
   );
 }
 function closedBands(out, level) {
@@ -90,6 +91,8 @@ function closedBands(out, level) {
         ratio = (3.048 / cell) * (3.048 / pitch);
       const average = wall.map((v, i) => v * (1 - ratio) + blue[i] * ratio);
       mappedSolid(out, 'concrete', rect(-half, -half, half, half), lo, hi, average);
+      // This solid already includes the upper and lower slabs.
+      continue;
     } else if (level === 'district') {
       for (const f of faces) facade(out, f, lo, hi);
     } else {

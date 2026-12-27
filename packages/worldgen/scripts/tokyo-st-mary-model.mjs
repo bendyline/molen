@@ -1,4 +1,5 @@
 /** Tokyo St. Mary's Cathedral: eight steel sails, cross skylight and detached concrete belfry. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -560,10 +561,10 @@ function build(target, d) {
   annexes(face, d);
   belfry(face, d);
 }
-export const buildTokyoMarySkyline = (o) => build(o, 0),
-  buildTokyoMaryDistrict = (o) => build(o, 1),
-  buildTokyoMaryStreet = (o) => build(o, 2),
-  buildTokyoMaryCloseup = (o) => build(o, 3);
+export const buildTokyoMarySkyline = layered((o) => build(o, 0)),
+  buildTokyoMaryDistrict = layered((o) => build(o, 1)),
+  buildTokyoMaryStreet = layered((o) => build(o, 2)),
+  buildTokyoMaryCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const tokyoMaryStudy = {
   id: 'st_marys_cathedral_tokyo',

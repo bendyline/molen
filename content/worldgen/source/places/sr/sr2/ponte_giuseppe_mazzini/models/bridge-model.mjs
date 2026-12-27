@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   loft,
@@ -418,7 +419,7 @@ export function buildBridgeLevel(o, level = 'master') {
       );
   }
 }
-export const buildBridgeSkyline = (o) => buildBridgeLevel(o, 'skyline');
-export const buildBridgeDistrict = (o) => buildBridgeLevel(o, 'district');
-export const buildBridgeStreet = (o) => buildBridgeLevel(o, 'street');
-export const buildBridgeCloseup = (o) => buildBridgeLevel(o, 'closeup');
+export const buildBridgeSkyline = layered((o) => buildBridgeLevel(o, 'skyline'));
+export const buildBridgeDistrict = layered((o) => buildBridgeLevel(o, 'district'));
+export const buildBridgeStreet = layered((o) => buildBridgeLevel(o, 'street'));
+export const buildBridgeCloseup = layered((o) => buildBridgeLevel(o, 'closeup'));

@@ -1,4 +1,5 @@
 /** Saint Petersburg flood barrier in its signed sea-level map frame. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
@@ -1725,6 +1726,6 @@ export function buildDamLevel(o, level = 'master') {
   }
 }
 export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamDistrict = layered((o) => buildDamLevel(o, 'district'));
+export const buildDamStreet = layered((o) => buildDamLevel(o, 'street'));
+export const buildDamCloseup = layered((o) => buildDamLevel(o, 'closeup'));

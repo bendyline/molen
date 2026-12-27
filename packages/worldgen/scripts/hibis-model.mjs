@@ -1,4 +1,5 @@
 /** 'temple_of_hibis': Hibis roofed sanctuary, open varied-capital portico and pictured gateway. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -80,8 +81,8 @@ function build(out, detail) {
 }
 export const buildHibisSkyline = (o) => build(o, 0),
   buildHibisDistrict = (o) => build(o, 1),
-  buildHibisStreet = (o) => build(o, 2),
-  buildHibisCloseup = (o) => build(o, 3);
+  buildHibisStreet = layered((o) => build(o, 2)),
+  buildHibisCloseup = layered((o) => build(o, 3));
 export const hibisStudy = {
   id: 'temple_of_hibis',
   key: 'temple_of_hibis',

@@ -161,9 +161,23 @@ function storefront(out) {
 }
 /** The original recipe stays unchanged and separately byte-tested. */
 export function buildTrumpReviewedMaster(out, m) {
+  buildReviewed(out, m, false);
+}
+// The bronze edge returns sit 3 cm below the concrete terrace tops.
+function buildReviewed(out, m, lowerReturns) {
   const wrapped = {};
   for (const method of ['addQuad', 'addTriangle', 'addConvexPolygon'])
     wrapped[method] = (component, ref, points, normal, uv, color) => {
+      if (
+        lowerReturns &&
+        component === 'metal' &&
+        color[0] === bronze[0] &&
+        tiers.some(([, , hi]) =>
+          points.every((p) => Math.abs(p[1] - hi) < 0.001 || Math.abs(p[1] - hi + 0.15) < 0.001),
+        )
+      ) {
+        points = points.map(([x, y, z]) => [x, y - 0.03, z]);
+      }
       // Original planting was one whole diagonal bay west of each supporting roof.
       if (['stone', 'recess'].includes(component) && points.every((p) => p[1] >= 25)) {
         out[method](
@@ -248,7 +262,7 @@ function planting(out, level) {
   }
 }
 function build(out, level) {
-  if (level === 'closeup') return buildTrumpReviewedMaster(out, map);
+  if (level === 'closeup') return buildReviewed(out, map, true);
   for (const { lo, hi, plan } of plans) {
     if (lo === 0)
       mappedSolid(
@@ -267,7 +281,7 @@ function build(out, level) {
       hi,
       level === 'skyline' ? average([0.3, 0.31, 0.28], 'concrete_plain') : [0.3, 0.31, 0.28],
     );
-    if (level === 'street') bandPlan(out, plan, hi - 0.15, 0.15, 0.25, bronze, 'metal');
+    if (level === 'street') bandPlan(out, plan, hi - 0.18, 0.15, 0.25, bronze, 'metal');
   }
   planting(out, level);
   portal(out, level);

@@ -149,13 +149,14 @@ export function buildHerculesDetail(out, district = false) {
         stoneLight,
       );
     }
-    box(out, 'granite', [-2.5, 0, 14.7], [2.5, 1.4, 16.0], stoneLight);
+    // Keep the granite landing and top tread above the ashlar platform.
+    box(out, 'granite', [-2.5, 0, 14.7], [2.5, 1.43, 16.0], stoneLight);
     for (let i = 0; i < 8; i++)
       box(
         out,
         'granite',
         [-2.5, 0, 16.0 + i * 0.35],
-        [2.5, 1.4 - i * 0.17, 16.35 + i * 0.35],
+        [2.5, i === 0 ? 1.43 : 1.4 - i * 0.17, 16.35 + i * 0.35],
         stoneLight,
       );
     const half = 5.875,

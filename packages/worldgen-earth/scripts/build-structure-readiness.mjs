@@ -209,6 +209,7 @@ async function modelReadiness(candidate, geo) {
       readImage: (path) => bytes(`${sourceDirectory}/${path}`),
     }));
   const proposalMapPath = spec?.geographicProposal?.mapEvidence;
+  const proposalSupplement = supplement?.geographicReview ? supplement : undefined;
   const proposalReviewed =
     reviewMatches &&
     placement?.status === 'proposal' &&
@@ -221,8 +222,13 @@ async function modelReadiness(candidate, geo) {
       sidecar,
       qa,
       reportBytes: await bytes(`${sourceDirectory}/placement-report.json`),
+      supplement: proposalSupplement,
+      recheckBytes:
+        proposalSupplement && documents.includes('placement-recheck.json')
+          ? await bytes(`${sourceDirectory}/placement-recheck.json`)
+          : undefined,
       mapBytes: await bytes(`${sourceDirectory}/${proposalMapPath}`),
-      readImage: (path) => bytes(`${sourceDirectory}/${path}`),
+      readImage,
     }));
   const geographicReviewed =
     reviewMatches &&

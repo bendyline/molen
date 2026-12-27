@@ -74,8 +74,7 @@ const source = new URL(
 const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const rec = frame.reconstruction,
   floor = rec.floorY;
 const palette = {
@@ -139,7 +138,7 @@ export function tabrizBlueGround(x, z) {
     fit.datumMeters
   );
 }
-function writer(out, d) {
+function writer(out) {
   return (slot, p, direction, colorOverride) => {
     p = p.map((v) => v.map(Math.fround));
     if (direction) {
@@ -151,8 +150,7 @@ function writer(out, d) {
       }
     }
     const _normal = direction ?? normalFor(p[0], p[1], p[2]);
-    const tint = colorOverride ?? colors[slot];
-    const color = d === 0 ? tint.map((v, k) => v * means[slot][k]) : tint;
+    const color = colorOverride ?? colors[slot];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -276,7 +274,7 @@ function masked(out, holes) {
 }
 function _shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
   const hs = holes.map((h) => prepareOpening(h, 0, d)),
-    face = writer(masked(out, hs), d);
+    face = writer(masked(out, hs));
   const apertureBounds = (h) => {
     const p = h.ring.flatMap((q) => [h.point(...q, -h.depth / 2), h.point(...q, h.depth / 2)]);
     return [0, 1, 2].map((k) => [Math.min(...p.map((q) => q[k])), Math.max(...p.map((q) => q[k]))]);
@@ -312,7 +310,7 @@ function _shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
       (p) => (typeof b === 'function' ? b(p) : floor + b),
       () => floor + t,
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      colors[slot],
     );
   }
 }
@@ -542,7 +540,7 @@ function portal(face, out, d) {
     w = p.width,
     front = p.center[0],
     back = front - p.depth - 0.1;
-  const cut = writer(masked(out, [prepareOpening(h, 0, d)]), d);
+  const cut = writer(masked(out, [prepareOpening(h, 0, d)]));
   solid(cut, _rect((front + back) / 2, 0, front - back, w), 0.7, 14.5, 'wall');
   // A shallow pointed crest keeps the surviving portal profile, without tall minarets.
   const lo = [
@@ -665,7 +663,7 @@ function portal(face, out, d) {
   }
 }
 function build(out, d) {
-  const face = writer(out, d),
+  const face = writer(out),
     r = plans.whole.outline,
     body = d === 0 ? _coarse(r) : r;
   const footingRing = edges(r).flatMap((e) => {

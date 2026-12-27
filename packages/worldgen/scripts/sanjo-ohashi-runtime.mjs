@@ -32,9 +32,9 @@ const colors = {
   timber: linear('#ddd3b7'),
   bronze: linear('#6c8b79'),
   lattice: linear('#c6cbca'),
-  paving: [1, 1, 1],
+  paving: linear('#cececa'),
   curb: linear('#b39394'),
-  road: linear('#41484d'),
+  road: linear('#666a6d'),
   marking: linear('#eee9d4'),
 };
 const length = 73.3,
@@ -201,7 +201,9 @@ export function buildSanjoRuntime(out, level = 'closeup') {
   for (let span = 0; span < 9; span++) {
     const x0 = -half + (length * span) / 9,
       x1 = -half + (length * (span + 1)) / 9;
-    slab(out, 'concrete', x0, x1, -width / 2, width / 2, (x) => sanjoDeckY(x) - 0.3, sanjoDeckY);
+    // The outer timber fascia covers the slab edge at the two near levels.
+    const edge = width / 2 - (d >= 2 ? 0.03 : 0);
+    slab(out, 'concrete', x0, x1, -edge, edge, (x) => sanjoDeckY(x) - 0.3, sanjoDeckY);
     quad(
       out,
       'road',

@@ -1,4 +1,5 @@
 /** Southern Al-Qibli prayer hall: seven open porch arches, green doors and a silver dome. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -884,10 +885,11 @@ function build(target, d) {
   church(out, face, d);
   domeAndFinial(out, face, d);
 }
-export const buildAlAqsaSkyline = (o) => build(o, 0),
-  buildAlAqsaDistrict = (o) => build(o, 1),
-  buildAlAqsaStreet = (o) => build(o, 2),
-  buildAlAqsaCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['roof', 'trim'] };
+export const buildAlAqsaSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildAlAqsaDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildAlAqsaStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildAlAqsaCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const alAqsaStudy = {
   id: 'al_aqsa_mosque',

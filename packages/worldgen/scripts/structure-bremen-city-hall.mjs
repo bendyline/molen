@@ -1,4 +1,5 @@
 /** Whole attached Bremen Old/New Town Hall; exact native parts and clear CC0 exterior controls. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -990,10 +991,20 @@ function build(o, _f, d = 3) {
   oldHall(o, d);
   newHall(o, d);
 }
+const surfaceOrder = { grade: 0, over: ['stone', 'roof'] };
 export const bremenCityHallSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
-  bremenCityHallDistrict = outward((o, f) => build(o, f, 1)),
-  bremenCityHallStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
-  bremenCityHallCloseup = outward((o, f) => build(o, f, 3));
+  bremenCityHallDistrict = layered(
+    outward((o, f) => build(o, f, 1)),
+    surfaceOrder,
+  ),
+  bremenCityHallStreet = layered(
+    outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+    surfaceOrder,
+  ),
+  bremenCityHallCloseup = layered(
+    outward((o, f) => build(o, f, 3)),
+    surfaceOrder,
+  );
 export const bremenCityHallModel = {
   id: 'bremen_city_hall',
   key: 'bremen_city_hall',

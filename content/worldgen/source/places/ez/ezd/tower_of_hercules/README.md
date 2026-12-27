@@ -17,7 +17,7 @@ Municipal/UNESCO references retain their own rights. Original2024 photo by Wolfg
 
 ## Authored geometry and materials
 
-13,060 triangles, 23,664 vertices, 4 surface groups; 1,011,416 source bytes. SHA-256: `sha256:017a0c8f3ae087c2fd368752b6c07479cc9b17e6e527dadd9bb31d0854a00760`. Actual bounds: -16.200, 0.000, -16.200 to 16.200, 55.000, 18.800 m.
+13,060 triangles, 23,664 vertices, 4 surface groups; 1,011,416 source bytes. SHA-256: `sha256:ce00e2b3a58cdbd92f84d95b5aa7c567d4430f8d410fea30268058b032703774`. Actual bounds: -16.200, 0.000, -16.200 to 16.200, 55.000, 18.800 m.
 
 Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.stone_ashlar` (2.4 × 1.5 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.stone_granite` (2 × 2 m). Model-native axes: {"up":"+Y","front":"+Z","origin":"Ground contact below the polygonal podium; +Y up; +Z is the modeled broad landing and entrance-facing elevation, directed northeast (about 59 degrees true); +X faces northwest. The offset staircase/lightning cylinder lies west-northwest of the lantern. The separate narrow northwest podium access is outside this single-landing reconstruction."}.
 

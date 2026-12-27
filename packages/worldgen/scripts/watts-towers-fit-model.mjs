@@ -1,7 +1,9 @@
 /** Site fit and open-frame delivery meshes for Rodia's Watts Towers. */
+
 import { readFileSync } from 'node:fs';
 import { cross, loft, normalize, radialRing } from './authored-structure-mesh.mjs';
 import { face, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 import { buildWattsDelivery, wattsTowers } from './watts-towers-model.mjs';
@@ -72,10 +74,13 @@ export function buildWattsStreet(out) {
   courtSkirt(out, -minimum);
 }
 
-export function buildWattsCloseup(out) {
-  buildWattsDelivery(fitted(out, -minimum), 'closeup');
-  courtSkirt(out, -minimum);
-}
+export const buildWattsCloseup = layered(
+  (out) => {
+    buildWattsDelivery(fitted(out, -minimum), 'closeup');
+    courtSkirt(out, -minimum);
+  },
+  { over: ['concrete'] },
+);
 
 function twoSided(out, slot, points, color) {
   face(out, slot, points, color);
@@ -117,12 +122,12 @@ function cage(out, { x, z, height, radius, base, legs, bands, sides, brace = fal
   const r = (t) => radius * (1 - t) + 0.021;
   for (let i = 0; i < legs; i++) {
     const a = 0.2 + (i * tau) / legs;
-    rod(out, polar(x, z, r(0), base, a), polar(x, z, r(1), height, a), 0.049);
+    rod(out, polar(x, z, r(0), base, a), polar(x, z, r(1), height, a), 0.086);
   }
   for (let i = 0; i < bands; i++) {
     const t = (i / (bands - 1)) * 0.925,
       y = base + (height - base) * t;
-    hoop(out, x, y, z, r(t), sides, 0.035);
+    hoop(out, x, y, z, r(t), sides, 0.07);
     if (brace && i + 1 < bands && i % 3 === 0) {
       const next = ((i + 1) / (bands - 1)) * 0.925;
       for (let k = 0; k < legs; k += 3) {
@@ -258,18 +263,36 @@ function sculptureCourt(out, district) {
   const [hx, hz] = map.components.house.local;
   box(out, 'concrete', [hx - 3, 0.075, hz - 0.4], [hx + 2.7, 1.53, hz - 0.2], concrete);
   box(out, 'concrete', [hx - 3, 0.075, hz - 0.2], [hx - 2.5, 3.32, hz + 0.45], red);
-  for (let i = 0; i < (district ? 7 : 3); i++) {
-    const x = -19 + i * (district ? 5.05 : 11);
-    box(
+  // Three sides of the parcel and the 31-panel street frontage, leaving the
+  // two-panel doorway open at the same station as the mosaic wall.
+  const outline = map.geometry.outline;
+  function wall([x, z], [u, v], h) {
+    twoSided(
       out,
       'concrete',
-      [x, 0.075, 4.72],
-      [x + (district ? 3.8 : 8.5), 1.18, 4.91],
-      i % 2 ? red : cream,
+      [
+        [x, 0.075, z],
+        [u, 0.075, v],
+        [u, h, v],
+        [x, h, z],
+      ],
+      concrete,
     );
   }
+  for (let k = 0; k < 3; k++) wall(outline[k], outline[k + 1], k === 0 ? 1.71 : 1.95);
+  const w = (outline[3][0] - outline[0][0]) / 31;
+  for (let i = 0; i < 31; i++) {
+    if (i === 6 || i === 7) continue;
+    const x = outline[0][0] + i * w;
+    wall([x, 5], [x + w, 5], 1.84 + Math.sin(i * 0.9) * 0.07);
+  }
+  if (district) {
+    const x = outline[0][0] + 7 * w;
+    for (const a of [x - w, x + w]) rod(out, [a, 0.075, 5], [a, 2.77, 5], 0.11);
+    rod(out, [x - w, 2.14, 5], [x, 2.72, 5], 0.09, cream);
+    rod(out, [x, 2.72, 5], [x + w, 2.14, 5], 0.09, cream);
+  }
 }
-
 export function buildWattsSkyline(out) {
   sculptureCourt(fitted(out, -minimum), false);
   courtSkirt(out, -minimum);

@@ -1,4 +1,5 @@
 /** Loarre's individual chapel, unequal towers, roofless compound and downhill curtain. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -640,10 +641,10 @@ function build(out, detail) {
   });
   lower(out, detail);
 }
-export const buildLoarreSkyline = (out) => build(out, 0);
-export const buildLoarreDistrict = (out) => build(out, 1);
-export const buildLoarreStreet = (out) => build(out, 2);
-export const buildLoarreCloseup = (out) => build(out, 3);
+export const buildLoarreSkyline = layered((out) => build(out, 0));
+export const buildLoarreDistrict = layered((out) => build(out, 1));
+export const buildLoarreStreet = layered((out) => build(out, 2));
+export const buildLoarreCloseup = layered((out) => build(out, 3));
 export const loarreStudy = {
   id: 'loarre_castle',
   key: 'loarre_castle',

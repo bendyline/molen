@@ -1,4 +1,5 @@
 /** 'saint_isaacs_cathedral': Saint Isaac cathedral, five domes and four porticos. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -99,8 +100,8 @@ function build(out, detail) {
 }
 export const buildIsaacSkyline = (o) => build(o, 0),
   buildIsaacDistrict = (o) => build(o, 1),
-  buildIsaacStreet = (o) => build(o, 2),
-  buildIsaacCloseup = (o) => build(o, 3);
+  buildIsaacStreet = layered((o) => build(o, 2)),
+  buildIsaacCloseup = layered((o) => build(o, 3));
 export const isaacStudy = {
   id: 'saint_isaacs_cathedral',
   key: 'saint_isaac_s_cathedral',
@@ -110,7 +111,7 @@ export const isaacStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildIsaacCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

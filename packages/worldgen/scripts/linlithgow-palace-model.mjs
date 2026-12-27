@@ -18,7 +18,6 @@ const source = new URL(
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
   scope = read('review-scope.json'),
-  means = read('surface-means.json'),
   floor = frame.reconstruction.courtFloorY;
 const palette = {
   stone: '#c6b69a',
@@ -84,12 +83,12 @@ export function linlithgowGround(x, z) {
     fit.datumMeters
   );
 }
-function writer(out, d) {
+function writer(out) {
   return (slot, polygon, direction) => {
     let p = polygon.map((v) => v.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((n, v, k) => n + v * direction[k], 0) < 0)
       p = p.toReversed();
-    const color = d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot];
+    const color = colors[slot];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -190,7 +189,7 @@ function nearby(h, r) {
 }
 function masonry(out, d, r, b, t, holes = [], slot = 'stone') {
   const hs = holes.filter((h) => nearby(h, r)).map((h) => prepareOpening(h, 0, d)),
-    face = writer(openingBuilder(out, hs), d);
+    face = writer(openingBuilder(out, hs));
   sides(face, r, b, t, slot);
   cap(face, r, t, slot);
   openingReveals(
@@ -203,7 +202,7 @@ function masonry(out, d, r, b, t, holes = [], slot = 'stone') {
     (p) => (typeof b === 'function' ? b(p) : b),
     (p) => (typeof t === 'function' ? t(p) : t),
     hs,
-    d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+    colors[slot],
   );
 }
 function wallLoop(out, d, r, width, inward, b, t, holes) {
@@ -405,7 +404,7 @@ function gates(face, d) {
     );
 }
 function gable(out, d, f, outerHoles) {
-  const face = writer(out, d),
+  const face = writer(out),
     p = f.center,
     [x, z] = p,
     base = floor + (x < 0 ? 20.5 : 18.5),
@@ -449,7 +448,7 @@ function gable(out, d, f, outerHoles) {
   }
 }
 function roomPartitions(out, d, holes) {
-  const face = writer(out, d),
+  const face = writer(out),
     outer = simplify(frame.geometry.outline, d === 0 ? 0.6 : 0.025),
     inner = simplify(frame.geometry.holes[0], d === 0 ? 0.35 : 0.025);
   cap(face, outer, floor - 0.06, 'paving', [inner]);
@@ -489,7 +488,7 @@ function roomPartitions(out, d, holes) {
 }
 export const linlithgowStairOpenings = [];
 function stair(out, d, t) {
-  const face = writer(out, d),
+  const face = writer(out),
     p = t.center,
     n = d === 0 ? 6 : d === 1 ? 8 : d === 2 ? 12 : 16,
     outer = circle(p, t.radius, n),
@@ -610,7 +609,7 @@ function build(out, d) {
       openingBuilder(towerOut, intersections).addTriangle(slot, ref, points, ...attributes);
     },
   };
-  const face = writer(out, d),
+  const face = writer(out),
     holes = linlithgowFacadeOpenings(d),
     outer = simplify(frame.geometry.outline, d === 0 ? 0.6 : 0.025),
     court = simplify(frame.geometry.holes[0], d === 0 ? 0.35 : 0.025);

@@ -242,6 +242,18 @@ export function buildSamreTemple(face, detail, r, sampleTerrain) {
       ),
     m = r.main;
   if (detail === 0) {
+    // Keep the full laterite plinth, simplified to the district outline.
+    for (const p of m.levels[1].outerFoot)
+      prism(
+        (role, ps, n) => {
+          if (n[1] > 0.5) ground(role, ps, n);
+        },
+        'laterite',
+        p,
+        -0.65,
+        0.18,
+        false,
+      );
     proxyRing(
       (role, ps, n) => ground(role === 'wall' ? 'laterite' : role, ps, n),
       41.4,

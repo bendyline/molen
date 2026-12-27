@@ -1,4 +1,5 @@
 /** ahmad_bin_ali_stadium: Ahmad bin Ali Stadium with flying canopy, shared rosette screen and own mapped ancillary forms. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -66,10 +67,11 @@ function build(out, detail) {
   };
   buildRayyanStadium(emit, detail, r);
 }
-export const buildRayyanSkyline = (o) => build(o, 0),
-  buildRayyanDistrict = (o) => build(o, 1),
-  buildRayyanStreet = (o) => build(o, 2),
-  buildRayyanCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['glass', 'roof', 'metal'] };
+export const buildRayyanSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildRayyanDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildRayyanStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildRayyanCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const rayyanStudy = {
   id: 'ahmad_bin_ali_stadium',
   key: 'ahmad_bin_ali_stadium',
@@ -79,7 +81,7 @@ export const rayyanStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildRayyanCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

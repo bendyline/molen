@@ -14,7 +14,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildMaster, surfaces } from './grand-inga-model.mjs';
+import { buildMaster, buildStandaloneRelief, surfaces } from './grand-inga-model.mjs';
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const specPath = resolve(directory, '../spec.json');
@@ -29,12 +29,21 @@ const [spec, manifest, prior] = await Promise.all([
 ]);
 const author = createArchitecturalSurfaceAuthoring(surfaces, { metricTriangleUv: true });
 const builder = new MeshBufferBuilder();
-buildMaster(author.wrap(builder));
+const relief = process.argv.includes('--relief');
+if (relief) buildStandaloneRelief(author.wrap(builder));
+else buildMaster(author.wrap(builder));
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, spec.assetId);
 const materials = author.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, 'Molen Grand Inga 2014 proposal'));
 const hash = hashBytes(bytes);
+if (relief) {
+  const target = resolve(directory,'../../../../../../../../.artifacts/grand-inga-relief.glb');
+  if (process.argv.includes('--check')) assert((await readFile(target)).equals(bytes), 'Standalone Grand Inga relief is stale');
+  else await writeIndex(target,bytes);
+  console.log(target,hash);
+  process.exit(0);
+}
 const min = [Infinity, Infinity, Infinity];
 const max = [-Infinity, -Infinity, -Infinity];
 mesh.positions.forEach((coordinate, i) => {
@@ -56,7 +65,7 @@ const metrics = {
 };
 const [model] = manifest.files.models;
 if (process.argv.includes('--check')) {
-  assert(prior?.equals(bytes), 'Grand Inga proposal relief master is missing or stale');
+  assert(prior?.equals(bytes), 'Grand Inga proposal master is missing or stale');
   assert.equal(model.sha256, hash);
   for (const [key, value] of Object.entries(metrics)) assert.deepEqual(spec[key], value);
 } else {

@@ -206,6 +206,9 @@ function body(out, level) {
   const wall = (y, reach = 1) => plan(outerPlan, y, 0.815 * reach);
   const edge = (y) => plan(outerPlan, y, 0.85);
   const upper = tiers[2];
+  // The inside face below the forecourt follows the same outline as
+  // the master and returns down to the sunken field.
+  if (level===3) band(out,'concrete',cuts,wall(-11),wall(0),concrete,'in');
   // The rim of the cut in the ground lies under the lowest floor.
   const floors = [0.12, 4.5, 9.5, 15, 20.5];
   if (level === 0) {

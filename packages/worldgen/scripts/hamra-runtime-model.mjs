@@ -1,6 +1,8 @@
 /** Al Hamra: fixed glass envelope, moving southern cut, limestone flares and north lamella. */
+
 import { readFileSync } from 'node:fs';
 import { beam } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -506,7 +508,8 @@ function build(out, level) {
   buildHamra(target, level);
 }
 export const buildHamraReviewedMaster = (out) => build(out, 'closeup');
-export const buildHamraSkyline = (out) => build(out, 'skyline');
-export const buildHamraDistrict = (out) => build(out, 'district');
-export const buildHamraStreet = (out) => build(out, 'street');
+const surfaceOrder = { grade: 0, over: ['metal'] };
+export const buildHamraSkyline = layered((out) => build(out, 'skyline'), surfaceOrder);
+export const buildHamraDistrict = layered((out) => build(out, 'district'), surfaceOrder);
+export const buildHamraStreet = layered((out) => build(out, 'street'), surfaceOrder);
 export const buildHamraCloseup = (out) => build(out, 'closeup');

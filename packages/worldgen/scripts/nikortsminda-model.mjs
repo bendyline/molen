@@ -1,4 +1,5 @@
 /** Nikortsminda: compact stone cross church,12-sided slit drum and western bell/porch partition. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -832,9 +833,9 @@ function build(target, d = 4) {
   }
 }
 export const buildNikortsmindaSkyline = (o) => build(o, 0),
-  buildNikortsmindaDistrict = (o) => build(o, 1),
-  buildNikortsmindaStreet = (o) => build(o, 2),
-  buildNikortsmindaCloseup = (o) => build(o, 3);
+  buildNikortsmindaDistrict = layered((o) => build(o, 1)),
+  buildNikortsmindaStreet = layered((o) => build(o, 2)),
+  buildNikortsmindaCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const nikortsmindaStudy = {
   id: 'nikortsminda_cathedral',

@@ -176,11 +176,14 @@ export function buildBaghdadTower(face, detail, r) {
   }
 
   // Four real recessed closed vertical glazing strips, with opaque side reveals.
-  const points = ring(r.shaftRadius),
+  // The four glazing strips each occupy a single facet. Keep their master
+  // width and azimuth at street scale, even with a reduced crown.
+  const shaftSides = detail === 2 ? 48 : sides,
+    points = ring(r.shaftRadius, shaftSides),
     low = r.shaftBottom,
     high = r.shaftTop;
-  for (let i = 0; i < sides; i++) {
-    const k = (i + 1) % sides,
+  for (let i = 0; i < shaftSides; i++) {
+    const k = (i + 1) % shaftSides,
       a = points[i],
       b = points[k],
       n = normalize([a[0] + b[0], 0, a[1] + b[1]]),
@@ -190,7 +193,7 @@ export function buildBaghdadTower(face, detail, r) {
         [b[0], high, b[1]],
         [a[0], high, a[1]],
       ];
-    if (detail > 0 && i % (sides / 4) === 0) {
+    if (detail > 0 && i % (shaftSides / 4) === 0) {
       const inner = outer.map((p) => p.map((v, k) => v - n[k] * 0.2));
       f('glass', inner, n);
       for (let j = 0; j < 4; j++) {

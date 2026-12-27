@@ -1,0 +1,1193 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.circle_bridge",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.circle_bridge",
+    "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473"
+  },
+  "sourceHash": "sha256:ed5f2c6834c3334577af9e7a79fbc12bfc903ae8bef17bd84c21814ad0748f61",
+  "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 4556,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+      "bytes": 73908,
+      "gzipBytes": 15046,
+      "triangles": 670,
+      "cpuBytes": 72492,
+      "gpuBytes": 72492,
+      "errorMeters": 0.8,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+      "bytes": 358220,
+      "gzipBytes": 110272,
+      "triangles": 3846,
+      "cpuBytes": 353128,
+      "gpuBytes": 353128,
+      "errorMeters": 0.4,
+      "drawCalls": 4
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:eae151f5c01875b84cfee5146712b1f0b31f24df847025c7c95e861aaf53305f",
+      "bytes": 1249288,
+      "gzipBytes": 433007,
+      "triangles": 12278,
+      "cpuBytes": 1244172,
+      "gpuBytes": 1244172,
+      "errorMeters": 0.2,
+      "drawCalls": 4
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+      "bytes": 5322632,
+      "gzipBytes": 1777521,
+      "triangles": 50474,
+      "cpuBytes": 5317484,
+      "gpuBytes": 5317484,
+      "errorMeters": 0.1,
+      "drawCalls": 4
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-fit.terrain.json",
+      "hash": "sha256:b5b2ed08fe7d3b695c02c34b0c5c16b6f15bfd24ecef4c20151c50c8918f1a81"
+    },
+    "heightmap": {
+      "path": "terrain-fit.height.png",
+      "hash": "sha256:879314b4b17b4362ef7f69b390b1c107c370b3c172e091ae303fbd9c5e072287"
+    }
+  },
+  "fixtureEntities": [
+    {
+      "id": "review-canal",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            44,
+            0.06,
+            200
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#607f86",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    }
+  ],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:0dbbd8afd0d883dd64d6bc44faeeb5c85fc95bc6a68f62f767ac8b763a592346",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 76061,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          48.0812,
+          37.14,
+          83.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:d07a308c8c5a66a731323fad8a490160a7fa26b4d4316a787f62c8c9e7fe3d0e",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76061,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          48.0812,
+          37.14,
+          83.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:469f797502d696585cd9b9ef12a750965b5c346e4015f519354a15d68b1aad6d",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 76061,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          48.0812,
+          37.14,
+          83.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:105fb34fc8a5e85855322f313d26c28b70d3bbea78042b9e7892c5ca3cce2273",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76061,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          48.0812,
+          37.14,
+          83.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:9ec15f50608c2b0e13c14a076d67ba0d9646796e3afd84ea7196376c1d504fc1",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 29433,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:d897485833f1d94fe57def1881bbaed3845b085e3c46e1ca8da4e7dfd5372b7d",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 29433,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:d440ac0aa084c4bb74df1bbf955b52788db96f087ea89d2681e5ade1ad028e93",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 29433,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:3f0167b617fcebaf1759f344e4593c2965d1d8ab2d7d8fccba424da6734bc265",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 29433,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:578cac2c34773aa3efb29eab018a3cf32897b5b5dfdfeb1501f7242f0baa40b5",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 26257,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          194.0812,
+          111.14,
+          336.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:062624ddb78fe5e77304732acd789d41068cc177fe3ffa79872053134238e180",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 26257,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          194.0812,
+          111.14,
+          336.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:c40c941a98e7c0d2efab9569a7127816387b6f31315cefab884daa9b2735779d",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 26257,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          194.0812,
+          111.14,
+          336.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:16b8d282a10bb46d0f59cf4a45483832e7130730e2daf96f68349649f2c4a294",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 26257,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          194.0812,
+          111.14,
+          336.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:8c2743f194abefc22daeb1a1de5bd7e21f063892c7365c3d804d51e1be836384",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 21701,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          194.0812,
+          111.14,
+          336.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:15958b414688c560e1de1d59bbb11523b08102924160292e63ff8382cb114343",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:4e704222c3ce9af67083a7e907e712d5b033b5c08108be2e2078c5f8b8da810d",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 26257,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:d897485833f1d94fe57def1881bbaed3845b085e3c46e1ca8da4e7dfd5372b7d",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:9c5e27c0678565843f18dd58e8dcc45c5a3711487e0cd0a0829353322794fbfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 29433,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:e1c1338d2e2968fe43dbf34a2bc6344ed906926c7acfbc18607e2ce42daef29e",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:eae151f5c01875b84cfee5146712b1f0b31f24df847025c7c95e861aaf53305f",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 37865,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:c4a813b73a45d11c486b522e93795dde34d55e4f38279f95ef6cbe666329748e",
+      "state": {
+        "assetId": "molen.worldgen.structure.circle_bridge",
+        "runtimeHash": "sha256:fd861a04e39df2f9228ad846d2ad01da6c517ea3eea804ff7759606dc08f6473",
+        "lodHash": "sha256:693048ff53d2d42da440b6435798bb491708166c67528734c1e4dbbef766c54f",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76061,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u3b/circle_bridge/terrain-fit.height.png"
+        },
+        "position": [
+          97.0812,
+          73.14,
+          168.017
+        ],
+        "lookAt": [
+          0.0812,
+          22.14,
+          0.017
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0812,
+          11.14,
+          0.017
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem",
+        "groundOpening": {
+          "points": 66,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

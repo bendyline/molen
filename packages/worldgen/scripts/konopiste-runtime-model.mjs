@@ -1,4 +1,5 @@
 /** Picture-based Konopiště Castle exterior fit to standard viewer PMTiles. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
@@ -64,7 +65,8 @@ function reviewed(o, level) {
   );
 }
 export const buildKonopisteReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildKonopisteReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildKonopisteReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildKonopisteReviewedStreet = (o) => reviewed(o, 'street');
-export const buildKonopisteReviewedCloseup = (o) => reviewed(o, 'closeup');
+const surfaceOrder = { over: ['wood', 'tile'] };
+export const buildKonopisteReviewedSkyline = layered((o) => reviewed(o, 'skyline'), surfaceOrder);
+export const buildKonopisteReviewedDistrict = layered((o) => reviewed(o, 'district'), surfaceOrder);
+export const buildKonopisteReviewedStreet = layered((o) => reviewed(o, 'street'), surfaceOrder);
+export const buildKonopisteReviewedCloseup = layered((o) => reviewed(o, 'closeup'), surfaceOrder);

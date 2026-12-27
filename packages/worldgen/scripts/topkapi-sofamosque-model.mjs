@@ -1,4 +1,5 @@
 /** 'sofa_mosque_topkapi_palace': Pointed-window prayer hall, cushion roof and short pierced-balcony minaret. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -98,7 +99,7 @@ function build(out, detail) {
   buildTopkapiSofaMosque(emit, detail, r);
 }
 export const buildTopkapiSofaMosqueSkyline = (o) => build(o, 0),
-  buildTopkapiSofaMosqueDistrict = (o) => build(o, 1),
+  buildTopkapiSofaMosqueDistrict = layered((o) => build(o, 1)),
   buildTopkapiSofaMosqueStreet = (o) => build(o, 2),
   buildTopkapiSofaMosqueCloseup = (o) => build(o, 3);
 export const topkapiSofaMosqueStudy = {

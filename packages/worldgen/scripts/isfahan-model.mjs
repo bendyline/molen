@@ -1,4 +1,5 @@
 /** Jameh Mosque of Isfahan: four iwans, brick domes and twin south minarets. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -917,7 +918,8 @@ function build(target, d) {
   cap(face, smallRim, 0.18, 'trim', [smallBasin]);
   pavilion(face, d);
 }
-export const buildIsfahanSkyline = (o) => build(o, 0),
+const surfaceOrder = { over: ['tile'] };
+export const buildIsfahanSkyline = layered((o) => build(o, 0), surfaceOrder),
   buildIsfahanDistrict = (o) => build(o, 1),
   buildIsfahanStreet = (o) => build(o, 2),
   buildIsfahanCloseup = (o) => build(o, 3);

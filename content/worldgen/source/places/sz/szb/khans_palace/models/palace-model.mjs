@@ -1,4 +1,5 @@
 /** Hansaray in local east/south meters. Roof lines and ornament follow the visible palace. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -885,9 +886,11 @@ function build(out, level) {
         b.kind === 'side' ||
         b.kind === 'arbor' ||
         b.kind === 'harem' ||
-        (b.kind === 'north' && b.featureId !== 52776561231872 && b.featureId !== 52776561231877))
-    )
+        (b.kind === 'north' && b.featureId !== 52776561231872 && b.featureId !== 52776561231877) || b.kind === 'apartments')
+    ) {
+      prism((slot,p,n)=>face(out, n[1]>0?'tile':slot,p,n,n[1]>0?clay:chalk),'plaster', {outline:b.outline,holes:b.holes}, b.bottom,b.floor+b.height,false);
       continue;
+    }
     if (b.kind === 'gate') gate(out, b, level);
     else if (b.kind === 'mosque') mosque(out, b, level);
     else if (b.kind === 'falcon') falcon(out, b, level);
@@ -907,7 +910,7 @@ function build(out, level) {
       tomb(out, b, level);
   courtDetails(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
 export const buildDistrict = (out) => build(out, 1);
 export const buildStreet = (out) => build(out, 2);
 export const buildCloseup = (out) => build(out, 3);

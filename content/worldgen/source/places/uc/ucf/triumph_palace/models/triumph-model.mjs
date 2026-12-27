@@ -415,8 +415,14 @@ export function buildTriumphLevel(o, level = 'master') {
           ],
         ]);
         facade(o, poly, Math.max(10, p.minY), p.maxY, c);
+        // These shallow boxes combine the pale cornice and its painted roof.
         box(
-          o,
+          {
+            addQuad(slot, ref, points, normal, uv, tint) {
+              const roof = normal[1] > 0;
+              o.addQuad(roof ? 'roof' : slot, ref, points, normal, uv, roof ? C.roof : tint);
+            },
+          },
           'clad',
           [x0 - 0.35, p.maxY - 0.65, z0 - 0.35],
           [x1 + 0.35, p.maxY + 0.12, z1 + 0.35],

@@ -1,4 +1,5 @@
 /** 'has_oda_kogusu_topkapi_palace': Mapped dormitory, pointed open colonnade and low lead crowns. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -94,10 +95,11 @@ function build(out, detail) {
   };
   buildTopkapiHasoda(emit, detail, r);
 }
-export const buildTopkapiHasodaSkyline = (o) => build(o, 0),
-  buildTopkapiHasodaDistrict = (o) => build(o, 1),
-  buildTopkapiHasodaStreet = (o) => build(o, 2),
-  buildTopkapiHasodaCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['wood', 'column', 'trim', 'roof'] };
+export const buildTopkapiHasodaSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildTopkapiHasodaDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildTopkapiHasodaStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildTopkapiHasodaCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const topkapiHasodaStudy = {
   id: 'has_oda_kogusu_topkapi_palace',
   key: 'hasoda',
@@ -107,7 +109,7 @@ export const topkapiHasodaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTopkapiHasodaCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

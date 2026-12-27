@@ -1,4 +1,5 @@
 /** Hassan II Mosque: square minaret, green roof tiers and polygonal Moorish court. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1076,8 +1077,9 @@ function build(target, d) {
   gallery(face, d);
   tower(face, d);
 }
-export const buildHassanSkyline = (o) => build(o, 0),
-  buildHassanDistrict = (o) => build(o, 1),
+const surfaceOrder = { over: ['trim'] };
+export const buildHassanSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildHassanDistrict = layered((o) => build(o, 1), surfaceOrder),
   buildHassanStreet = (o) => build(o, 2),
   buildHassanCloseup = (o) => build(o, 3);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });

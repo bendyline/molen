@@ -1,4 +1,5 @@
 /** Königsberg Cathedral: mapped asymmetric westwork,long roof and open Kant tomb. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -776,10 +777,11 @@ function build(out, d) {
   towers(out, face, d);
   tomb(face, d);
 }
+const surfaceOrder = { over: ['stone', 'glass'] };
 export const buildKonigsbergSkyline = (o) => build(o, 0),
-  buildKonigsbergDistrict = (o) => build(o, 1),
-  buildKonigsbergStreet = (o) => build(o, 2),
-  buildKonigsbergCloseup = (o) => build(o, 3);
+  buildKonigsbergDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildKonigsbergStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildKonigsbergCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],

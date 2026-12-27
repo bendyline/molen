@@ -1,4 +1,5 @@
 /** Bursa Grand Mosque: repeated dome grid,paired upper screens and twin double-bulb minarets. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -731,10 +732,11 @@ function build(target, d) {
   for (const p of plans.domes) roofDome(face, p, d);
   for (const p of plans.towers) tower(face, p, d);
 }
-export const buildBursaSkyline = (o) => build(o, 0),
-  buildBursaDistrict = (o) => build(o, 1),
-  buildBursaStreet = (o) => build(o, 2),
-  buildBursaCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['wall', 'trim'] };
+export const buildBursaSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildBursaDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildBursaStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildBursaCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const bursaStudy = {
   id: 'bursa_grand_mosque',

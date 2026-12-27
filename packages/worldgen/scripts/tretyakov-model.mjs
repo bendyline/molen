@@ -1,4 +1,5 @@
 /** 'tretyakov_gallery': South Building, Vasnetsov facade, three-gable porch and connected gallery lanterns. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -101,10 +102,10 @@ function build(out, detail) {
   };
   buildTretyakov(emit, detail, r);
 }
-export const buildTretyakovSkyline = (o) => build(o, 0),
-  buildTretyakovDistrict = (o) => build(o, 1),
-  buildTretyakovStreet = (o) => build(o, 2),
-  buildTretyakovCloseup = (o) => build(o, 3);
+export const buildTretyakovSkyline = layered((o) => build(o, 0)),
+  buildTretyakovDistrict = layered((o) => build(o, 1)),
+  buildTretyakovStreet = layered((o) => build(o, 2)),
+  buildTretyakovCloseup = layered((o) => build(o, 3));
 export const tretyakovStudy = {
   id: 'tretyakov_gallery',
   key: 'tretyakov_gallery',
@@ -114,7 +115,7 @@ export const tretyakovStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTretyakovCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

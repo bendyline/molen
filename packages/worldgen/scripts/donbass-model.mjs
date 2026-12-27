@@ -1,4 +1,5 @@
 /** donbass_arena: Donbass Arena with inclined saucer canopy, flared glass facade and three-tier bowl. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -66,10 +67,11 @@ function build(out, detail) {
   };
   buildDonbassStadium(emit, detail, r);
 }
-export const buildDonbassSkyline = (o) => build(o, 0),
-  buildDonbassDistrict = (o) => build(o, 1),
-  buildDonbassStreet = (o) => build(o, 2),
-  buildDonbassCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['glass', 'metal'] };
+export const buildDonbassSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildDonbassDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildDonbassStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildDonbassCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const donbassStudy = {
   id: 'donbass_arena',
   key: 'donbass_arena',
@@ -79,7 +81,7 @@ export const donbassStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildDonbassCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

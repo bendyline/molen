@@ -1,7 +1,9 @@
 /** Independent Durham medium-fi derivative; original detailed recipe and plan preserved. */
+
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1177,7 +1179,14 @@ function translated(out, baked = false) {
   );
 }
 export const buildDurhamReviewedMaster = (o) => buildDurhamRuntime(translated(o), 'closeup');
-export const buildDurhamReviewedCloseup = (o) => buildDurhamRuntime(translated(o), 'closeup');
-export const buildDurhamReviewedStreet = (o) => buildDurhamRuntime(translated(o), 'street');
+const surfaceOrder = { over: ['carved', 'glass', 'slate'] };
+export const buildDurhamReviewedCloseup = layered(
+  (o) => buildDurhamRuntime(translated(o), 'closeup'),
+  surfaceOrder,
+);
+export const buildDurhamReviewedStreet = layered(
+  (o) => buildDurhamRuntime(translated(o), 'street'),
+  surfaceOrder,
+);
 export const buildDurhamReviewedDistrict = (o) => buildDurhamRuntime(translated(o), 'district');
 export const buildDurhamReviewedSkyline = (o) => buildDurhamRuntime(translated(o, true), 'skyline');

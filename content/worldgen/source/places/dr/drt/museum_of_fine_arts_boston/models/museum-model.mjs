@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
@@ -688,7 +689,7 @@ export function buildMuseumLevel(out, level) {
   westRoof(out, detail);
 }
 
-export const buildMuseumSkyline = (out) => buildMuseumLevel(out, 'skyline');
-export const buildMuseumDistrict = (out) => buildMuseumLevel(out, 'district');
-export const buildMuseumStreet = (out) => buildMuseumLevel(out, 'street');
-export const buildMuseumCloseup = (out) => buildMuseumLevel(out, 'closeup');
+export const buildMuseumSkyline = layered((out) => buildMuseumLevel(out, 'skyline'));
+export const buildMuseumDistrict = layered((out) => buildMuseumLevel(out, 'district'));
+export const buildMuseumStreet = layered((out) => buildMuseumLevel(out, 'street'));
+export const buildMuseumCloseup = layered((out) => buildMuseumLevel(out, 'closeup'));

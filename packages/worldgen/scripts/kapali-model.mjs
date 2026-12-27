@@ -1,4 +1,5 @@
 /** kapaleeshwarar_temple: specific Kapaleeshwarar gateways, shrine roofs and open mandapas. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -84,7 +85,7 @@ function build(out, detail) {
 export const buildKapaliSkyline = (o) => build(o, 0),
   buildKapaliDistrict = (o) => build(o, 1),
   buildKapaliStreet = (o) => build(o, 2),
-  buildKapaliCloseup = (o) => build(o, 3);
+  buildKapaliCloseup = layered((o) => build(o, 3), { over: ['roof', 'gold', 'door'] });
 export const kapaliStudy = {
   id: 'kapaleeshwarar_temple',
   key: 'kapaleeshwarar_temple',

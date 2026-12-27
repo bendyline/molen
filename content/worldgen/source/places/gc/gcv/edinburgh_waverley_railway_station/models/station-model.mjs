@@ -1,4 +1,5 @@
 /** Original complete Edinburgh Waverley passenger station; source-authored permanent exterior. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -1565,7 +1566,8 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   curvedEntry(o, c);
   mark('market-street-office-curved-pavilion-and-descending-stairs');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+const surfaceOrder = { grade: -6, over: ['glass', 'roof', 'metal'] };
+export const buildStationSkyline = layered((o) => buildStationLevel(o, 'skyline'), surfaceOrder);
+export const buildStationDistrict = layered((o) => buildStationLevel(o, 'district'), surfaceOrder);
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'), surfaceOrder);
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'), surfaceOrder);

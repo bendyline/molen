@@ -1,4 +1,5 @@
 /** Basilica Cistern: the complete 4.8 m grid, brick groins and restored visitor route. */
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -664,8 +665,21 @@ function portal(out, e, d) {
 function buildLevel(out, level) {
   const d = levels[level];
   for (const e of layout.portals) portal(out, e, d);
-  if (d === 0) return;
   walls(out, d);
+  if (level !== 'master') {
+  // Keep the inward-facing hall intact. Its outer brick skin follows the same plan
+  // and stair apertures. The thin cover stays below the street.
+  for (const [i, a] of layout.plan.entries()) {
+    const b = layout.plan[(i+1)%layout.plan.length];
+    const at = (p,y) => [p[0],y,p[1]];
+    face(out,'brick',[at(a,0),at(b,0),at(b,T.height),at(a,T.height)],p.brick,[b[1]-a[1],0,a[0]-b[0]]);
+  }
+  const openings = layout.portals.map(e=>{const [x,z]=e.center, w=e.width/2+0.06;const [x0,z0,x1,z1]=Math.abs(e.f[0])>0.5?[x-9.15,z-w,x+3.9,z+w]:[x-w,z-9.15,x+w,z+3.9];return [[x0,z0],[x0,z1],[x1,z1],[x1,z0]]});
+  const corners = [...layout.plan,...openings.flat()];
+const indices=earcut(corners.flat(),openings.map((_,j)=>layout.plan.length+j*4));
+for(let j=0;j<indices.length;j+=3)face(out,'brick',indices.slice(j,j+3).map(k=>[corners[k][0],T.height,corners[k][1]]),p.brick,up);
+  }
+  if (d===0) return;
   for (let col = 0; col < T.columns; col++)
     for (let row = 0; row < T.rows; row++) column(out, col, row, d);
   vaults(out, d);

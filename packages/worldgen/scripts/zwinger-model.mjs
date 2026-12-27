@@ -1,8 +1,10 @@
 /** The Baroque Zwinger, aligned with the mapped courtyard, arcades and moat crossing. */
+
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { prism } from './khmer-structure-geometry.mjs';
+import { layered } from './layered-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -871,6 +873,13 @@ export function buildZwingerLevel(out, level) {
   garden(f, tier);
 }
 export const buildZwingerSkyline = (out) => buildZwingerLevel(out, 'skyline');
-export const buildZwingerDistrict = (out) => buildZwingerLevel(out, 'district');
-export const buildZwingerStreet = (out) => buildZwingerLevel(out, 'street');
-export const buildZwingerCloseup = (out) => buildZwingerLevel(out, 'closeup');
+const surfaceOrder = { over: ['wall', 'glazing', 'trim'] };
+export const buildZwingerDistrict = layered(
+  (out) => buildZwingerLevel(out, 'district'),
+  surfaceOrder,
+);
+export const buildZwingerStreet = layered((out) => buildZwingerLevel(out, 'street'), surfaceOrder);
+export const buildZwingerCloseup = layered(
+  (out) => buildZwingerLevel(out, 'closeup'),
+  surfaceOrder,
+);

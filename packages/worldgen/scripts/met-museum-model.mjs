@@ -1,4 +1,5 @@
 /** 'metropolitan_museum_of_art': Met Fifth Avenue facade, gallery roofs and glazed park wings. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -68,10 +69,10 @@ function build(out, detail) {
   };
   buildMetMuseum(emit, detail, r);
 }
-export const buildMetSkyline = (o) => build(o, 0),
-  buildMetDistrict = (o) => build(o, 1),
-  buildMetStreet = (o) => build(o, 2),
-  buildMetCloseup = (o) => build(o, 3);
+export const buildMetSkyline = layered((o) => build(o, 0)),
+  buildMetDistrict = layered((o) => build(o, 1)),
+  buildMetStreet = layered((o) => build(o, 2)),
+  buildMetCloseup = layered((o) => build(o, 3));
 export const metStudy = {
   id: 'metropolitan_museum_of_art',
   key: 'metropolitan_museum_of_art',
@@ -81,7 +82,7 @@ export const metStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildMetCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -1,4 +1,5 @@
 /** 'centre_georges_pompidou': Pompidou exterior frame, circulation and shared surfaces. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -102,7 +103,7 @@ function build(out, detail) {
 export const buildPompidouSkyline = (o) => build(o, 0),
   buildPompidouDistrict = (o) => build(o, 1),
   buildPompidouStreet = (o) => build(o, 2),
-  buildPompidouCloseup = (o) => build(o, 3);
+  buildPompidouCloseup = outward((o) => build(o, 3), { maxTriangles: 64000 });
 export const pompidouStudy = {
   id: 'centre_georges_pompidou',
   key: 'centre_georges_pompidou',
@@ -112,7 +113,7 @@ export const pompidouStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildPompidouCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

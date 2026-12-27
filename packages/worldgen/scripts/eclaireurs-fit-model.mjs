@@ -7,7 +7,6 @@ import {
   buildEclaireursSkyline,
 } from './eclaireurs-browser-model.mjs';
 
-const ROCK_MEAN = [0.44849861649919487, 0.44906994842942866, 0.37575318374011624];
 function fitted(out, level) {
   const far = level === 'skyline';
   function emit(s, r, p, _n, uv, c) {
@@ -58,7 +57,7 @@ function fitted(out, level) {
       p.reverse();
       nn = normalFor(...p);
     }
-    const c = [0.43, 0.43, 0.415].map((v, i) => (far ? v * ROCK_MEAN[i] : v));
+    const c = [0.43, 0.43, 0.415];
     out.addTriangle(
       'rock',
       'palette:#ffffff',

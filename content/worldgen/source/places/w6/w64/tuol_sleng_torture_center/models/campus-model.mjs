@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import {
@@ -94,9 +95,9 @@ function sampledEdge(a, b, sections = 8) {
   );
 }
 
-function pavement(out, x, z, w, d, material, tint, lift = 0.045) {
-  const cols = Math.ceil(w / 4),
-    rows = Math.ceil(d / 4);
+function pavement(out, x, z, w, d, material, tint, lift = 0.045, step = 4) {
+  const cols = Math.ceil(w / step),
+    rows = Math.ceil(d / step);
   const point = (i, j) => {
     const xx = x + (w * i) / cols,
       zz = z + (d * j) / rows;
@@ -603,6 +604,8 @@ export function buildCampus(out, level) {
   if (detail === 0) {
     const [x, z] = layout.northMemorial,
       y = ground(x, z);
+    pavement(out, x - 11, z - 13, 22, 26, 'lawn', 'lawn', 0.075, 15);
+    pavement(out, -14.9, 17, 35.9, 39.7, 'lawn', 'lawn', 0.08, 15);
     block(out, 'paving', 'greyStone', x - 5.1, y - 0.65, z - 5.1, 10.2, 1.5, 10.2);
     block(out, 'stone', 'greyStone', x - 0.84, y + 0.85, z - 0.84, 1.68, 3.2, 1.68);
     return;
@@ -629,7 +632,7 @@ export function buildCampus(out, level) {
 }
 
 export const buildMaster = (out) => buildCampus(out, 'master');
-export const buildSkyline = (out) => buildCampus(out, 'skyline');
-export const buildDistrict = (out) => buildCampus(out, 'district');
-export const buildStreet = (out) => buildCampus(out, 'street');
-export const buildCloseup = (out) => buildCampus(out, 'closeup');
+export const buildSkyline = layered((out) => buildCampus(out, 'skyline'), { over: ["concrete","roof","wire"] });
+export const buildDistrict = layered((out) => buildCampus(out, 'district'), { over: ["concrete","roof","wire"] });
+export const buildStreet = layered((out) => buildCampus(out, 'street'), { over: ["concrete","roof","wire"] });
+export const buildCloseup = layered((out) => buildCampus(out, 'closeup'), { over: ["concrete","roof","wire"] });

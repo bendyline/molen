@@ -490,14 +490,41 @@
             "roughness": 0.65
           }
         }
+      },
+      "street": {
+        "export": "buildKingsCrossStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone_raw": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          }
+        }
       }
     },
     "caps": {
-      "street": {
-        "triangles": 16000,
-        "errorMeters": 1,
-        "prune": true
-      },
       "closeup": {
         "triangles": 64000,
         "errorMeters": 0.6

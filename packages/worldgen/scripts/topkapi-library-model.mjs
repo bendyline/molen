@@ -1,4 +1,5 @@
 /** 'library_of_ahmed_iii_topkapi_palace': Cross-plan marble library, raised pointed portico and lead domes. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -96,8 +97,8 @@ function build(out, detail) {
 }
 export const buildTopkapiLibrarySkyline = (o) => build(o, 0),
   buildTopkapiLibraryDistrict = (o) => build(o, 1),
-  buildTopkapiLibraryStreet = (o) => build(o, 2),
-  buildTopkapiLibraryCloseup = (o) => build(o, 3);
+  buildTopkapiLibraryStreet = layered((o) => build(o, 2)),
+  buildTopkapiLibraryCloseup = layered((o) => build(o, 3));
 export const topkapiLibraryStudy = {
   id: 'library_of_ahmed_iii_topkapi_palace',
   key: 'library',
@@ -107,7 +108,7 @@ export const topkapiLibraryStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTopkapiLibraryCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

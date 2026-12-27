@@ -1,4 +1,5 @@
 /** sarmizegetusa_regia: deterministic medium-fi Sarmizegetusa surviving exterior. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -76,7 +77,7 @@ function build(out, detail) {
   };
   buildSarmizegetusaRuins(emit, detail, r, sampleSarmiTerrain);
 }
-export const buildSarmiSkyline = (o) => build(o, 0),
+export const buildSarmiSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
   buildSarmiDistrict = (o) => build(o, 1),
   buildSarmiStreet = (o) => build(o, 2),
   buildSarmiCloseup = (o) => build(o, 3);
@@ -86,6 +87,8 @@ export const sarmizegetusaStudy = {
   title: 'Sarmizegetusa Regia',
   category: 'temple',
   wikidataId: 'Q739802',
+  // The Dacian fortresses collection identifies this standalone site by its mapped wall.
+  mapFeatureId: read('reference-metadata.json').retainedReference.featureIds[0],
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',

@@ -67,7 +67,7 @@ function writer(target, detail) {
         0
     )
       points = points.reverse();
-    const color = detail === 0 ? tint.map((v, i) => v * means[surface][i]) : tint;
+    const color = detail === 0 ? tint.map((v, i) => v * Math.sqrt(means[surface][i])) : tint;
     for (let i = 1; i < points.length - 1; i++) {
       const tri = [points[0], points[i], points[i + 1]];
       if (
@@ -375,7 +375,7 @@ function build(out, detail) {
     [79, 12],
     [66, 25],
   ];
-  if (detail >= 1) floorPlate(face, hall, (p) => tintagelGround(...p) + 0.08);
+  floorPlate(face, hall, (p) => tintagelGround(...p) + 0.08);
   const hp = hall.map(local);
   for (let i = 0; i < hp.length; i++) {
     const a = hp[i],

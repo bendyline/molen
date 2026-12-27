@@ -1,4 +1,7 @@
 /** Original Hochosterwitz architecture; attributed map controls and provisional terrain levels. */
+
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -694,10 +697,10 @@ function defenses(o, d) {
   }
 }
 function paths(o, d) {
-  if (d === 0) return;
   for (const id of k.routeWays) {
-    const p = get(id).map(local),
-      w = 2.4;
+    const route = get(id).map(local);
+    const p = route;
+    const w = 2.4;
     for (let i = 0; i < p.length - 1; i++) {
       const a = p[i],
         b = p[i + 1],
@@ -709,6 +712,7 @@ function paths(o, d) {
           [b[0] - n[0] * w, b[1] - n[1] * w],
           [b[0] + n[0] * w, b[1] + n[1] * w],
         ];
+      if (d === 0 && len < 20) continue;
       face(
         o,
         points.map((q) => [q[0], ground(q) + 0.05, q[1]]),
@@ -796,7 +800,16 @@ function reviewed(o, level) {
   );
 }
 export const buildHochosterwitzReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildHochosterwitzReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildHochosterwitzReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildHochosterwitzReviewedStreet = (o) => reviewed(o, 'street');
-export const buildHochosterwitzReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildHochosterwitzReviewedSkyline = layered(
+  outward((o) => reviewed(o, 'skyline'), { maxTriangles: 1000, grade: -145 }),
+  { over: ['slate', 'glass', 'paving'] },
+);
+export const buildHochosterwitzReviewedDistrict = layered((o) => reviewed(o, 'district'), {
+  over: ['slate', 'glass', 'paving'],
+});
+export const buildHochosterwitzReviewedStreet = layered((o) => reviewed(o, 'street'), {
+  over: ['slate', 'glass', 'paving'],
+});
+export const buildHochosterwitzReviewedCloseup = layered((o) => reviewed(o, 'closeup'), {
+  over: ['slate', 'glass', 'paving'],
+});

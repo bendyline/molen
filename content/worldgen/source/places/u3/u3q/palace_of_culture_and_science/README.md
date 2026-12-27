@@ -16,7 +16,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-63,782 triangles; 191,346 vertices; 4 material groups; 7,656,544 bytes. Native bounds: -133.670, 0.000, -108.096 to 133.679, 237.000, 108.031. Source hash: `sha256:6b9c2cce91eb767927b66630f040edae5c7ea559b26797079beea1b9984119b0`.
+64,000 triangles; 192,000 vertices; 4 material groups; 7,682,704 bytes. Native bounds: -133.670, 0.000, -108.096 to 133.679, 237.000, 108.031. Source hash: `sha256:9fec9ba80eb5fcff1ebcde85ca38bbd0e382567e5af6855643f4389dc2a16acc`.
 
 {"up":"+Y","longitudinal":"+X along the mapped building long axis","front":"Native-Z ceremonial entrance; Congress Hall at native+Z","origin":"Ground-level center of exact-QID mapped footprint frame"}
 

@@ -423,7 +423,7 @@ function tree(o, cfg, t, index) {
     }
   }
   // Each crown lobe is placed at the end of a continuous limb, including at skyline range.
-  const branchCount = index === 0 ? Math.min(3, Math.max(2, cfg.branch)) : Math.max(1, cfg.branch);
+  const branchCount = index === 0 ? 3 : 6;
   const shoulder = trunk.at(-2);
   const forkTip = trunk.at(-1);
   for (let i = 0; i < branchCount; i++) {
@@ -460,7 +460,8 @@ function tree(o, cfg, t, index) {
         t.spread * 0.43,
       ],
       color = leaf.map((v) => v * (0.85 + 0.08 * (i % 4)));
-    sphere(o, 'leaf', center, radius, color, cfg.leaf ? 9 : 6, cfg.leaf ? 5 : 3);
+    const spread = cfg.leaf === 6 ? 1 : cfg.leaf ? 1.04 : 1.18;
+ sphere(o, 'leaf', center, radius.map(r=>r*spread), color, cfg.leaf ? 9 : cfg.sides===3?4:6, cfg.leaf ? 5 : cfg.sides===3?2:3);
     if (cfg.leaf)
       for (let j = 0; j < cfg.leaf * 8; j++) {
         const ang = j * 2.399963229728653,

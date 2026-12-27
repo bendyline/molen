@@ -2,7 +2,7 @@
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
-import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { beam, loft, normalize, radialRing } from './authored-structure-mesh.mjs';
 import { B, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -94,7 +94,7 @@ function prism(o, loops, low, high, color = stone, slot = 'wall') {
           [b[0], high, b[1]],
           [a[0], high, a[1]],
         ],
-        [b[1] - a[1], 0, a[0] - b[0]],
+        normalize([b[1] - a[1], 0, a[0] - b[0]]),
         color,
       );
     }
@@ -334,7 +334,7 @@ function dome(o, d) {
         o,
         d === 0 ? 'glass' : 'dome',
         ps,
-        [Math.cos(mid), (0.8 * (j + 0.5)) / levels, Math.sin(mid)],
+        normalize([Math.cos(mid), (0.8 * (j + 0.5)) / levels, Math.sin(mid)]),
         d === 0 ? rgb('718b8b') : domeGlass,
       );
     }
@@ -358,7 +358,7 @@ function dome(o, d) {
           [b[0] + dx, b[1], b[2] + dz],
           [b[0] - dx, b[1], b[2] - dz],
         ],
-        [Math.cos(theta), 0.4, Math.sin(theta)],
+        normalize([Math.cos(theta), 0.4, Math.sin(theta)]),
         metal,
       );
     }
@@ -368,7 +368,7 @@ function dome(o, d) {
       const a = p(i, j),
         b = p(i + 1, j),
         q = [a, b, [b[0], b[1] + 0.1, b[2]], [a[0], a[1] + 0.1, a[2]]];
-      quad(o, 'trim', q, [a[0] - cx, 0.3, a[2] - cz], metal);
+      quad(o, 'trim', q, normalize([a[0] - cx, 0.3, a[2] - cz]), metal);
     }
   if (d > 1) {
     // Reflector cone and paired peripheral ramps are legible through the shell; no interior rooms.
@@ -410,7 +410,7 @@ function dome(o, d) {
             o,
             'trim',
             [a, b, [b[0], b[1] + 0.8, b[2]], [a[0], a[1] + 0.8, a[2]]],
-            [a[0] - cx, 0, a[2] - cz],
+            normalize([a[0] - cx, 0, a[2] - cz]),
             rgb('7c8a87'),
           );
         }

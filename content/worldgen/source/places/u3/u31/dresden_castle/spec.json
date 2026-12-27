@@ -239,6 +239,68 @@
             "doubleSided": true
           }
         }
+      },
+      "closeup": {
+        "export": "dresdenDetailed",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7,
+            "metallic": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.05
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "inlay": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "canopy": {
+            "slot": "window",
+            "localRef": "palette:#f3ffff",
+            "roughness": 0.28,
+            "metallic": 0,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.38
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        }
       }
     }
   },

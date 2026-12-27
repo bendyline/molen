@@ -2,14 +2,71 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readStructurePlacements } from '../../worldgen-earth/scripts/placement-sources.mjs';
 import {
   assertSourceRegistryCurrent,
   content,
+  hashBytes,
   readOptionalJson,
   root,
   writeIndex,
 } from './structure-model-files.mjs';
 import { knownSourceEntries, structureSourceDirectory } from './structure-source-paths.mjs';
+
+/** A model approval stands through rebuilds. A placement approval covers only the reviewed record. */
+export function placeReviewLabel({ asset, reusable, reviewed, heritage, sidecar, qa, placement }) {
+  const pending = 'Imported model · review pending';
+  if (reviewed && reviewed.readiness !== 'ready')
+    return reviewed.geographic?.activePlacement
+      ? 'World-viewer preview · further review pending'
+      : 'Catalog review pending';
+  if (reviewed?.geographic?.placementKind === 'native-water')
+    return 'Portable relief and native Earth terrain and water reviewed';
+  if (reviewed?.geographic?.placementKind === 'map-category')
+    return 'Reusable map type · rendering and rule integration reviewed';
+
+  if (!qa || qa.assetId !== asset || !qa.inputHash) return pending;
+  if (!qa.visualReview && !qa.fidelityReview && qa.mediumFiReview?.status === 'passed')
+    return 'Medium-fi review passed · no separate visual or fidelity review recorded';
+  if (qa.visualReview?.status !== 'passed' || qa.fidelityReview?.status !== 'passed')
+    return pending;
+
+  const geo = qa.geographicReview;
+  if (!placement) {
+    if (reusable) return 'Reusable model reviewed';
+    return geo?.status === 'pending' || geo?.status === 'pending-placement'
+      ? 'Model reviewed · placement pending'
+      : 'Model reviewed · no authored placement';
+  }
+  if (
+    placement.asset !== asset ||
+    placement.status === 'draft' ||
+    geo?.status !== 'passed' ||
+    (geo.placementId && geo.placementId !== placement.id) ||
+    geo.placementHash !== hashBytes(JSON.stringify(placement))
+  )
+    return 'Model reviewed · placement review pending';
+
+  if (placement.status === 'historical') {
+    const date =
+      placement.appearance?.representedDate ?? reviewed?.geographic?.appearance?.representedDate;
+    return date ? `Historical placement · ${date}` : 'Historical placement reviewed';
+  }
+  if (placement.status === 'proposal') return 'Opt-in proposal · model and placement reviewed';
+  if (reviewed) return 'Exterior, rendering and placement reviewed';
+  if (qa.mediumFiReview?.status === 'pending')
+    return 'Model and placement reviewed · medium-fi review pending';
+  if (
+    heritage &&
+    qa.sourceHash === sidecar.sourceHash &&
+    qa.runtimeHash === sidecar.hash &&
+    qa.runtimeLodReview?.status === 'passed' &&
+    qa.runtimeLodReview.recipeHash === sidecar.runtimeLods?.recipeHash &&
+    geo.placementId === heritage.placementId
+  )
+    return 'World Heritage feature · rendering and placement reviewed';
+  return 'Model and placement reviewed';
+}
 
 export function renderPlaceGallery(entries) {
   const data = JSON.stringify(entries).replaceAll('<', '\\u003c');
@@ -59,6 +116,10 @@ export async function buildPlaceGallery() {
   for (const record of ledger?.candidates ?? []) {
     for (const model of record.collection?.members ?? [record]) reviews.set(model.asset, model);
   }
+  // Match the review queue's first authored placement per asset, including historical records.
+  const placements = new Map();
+  for (const placement of (await readStructurePlacements()).entries)
+    if (!placements.has(placement.asset)) placements.set(placement.asset, placement);
   const entries = [];
   for (const entry of knownSourceEntries()) {
     const dir = structureSourceDirectory(entry.key);
@@ -71,17 +132,7 @@ export async function buildPlaceGallery() {
     const sidecar = await readOptionalJson(resolve(content, sidecarPath));
     if (sidecar?.id !== asset) continue;
     const reviewed = reviews.get(asset);
-    const heritage = heritageReviews.get(asset);
-    const heritageQa = heritage && (await readOptionalJson(resolve(dir, 'qa.json')));
-    const heritagePassed =
-      heritageQa?.assetId === asset &&
-      heritageQa.sourceHash === sidecar.sourceHash &&
-      heritageQa.runtimeHash === sidecar.hash &&
-      heritageQa.runtimeLodReview?.status === 'passed' &&
-      heritageQa.runtimeLodReview.recipeHash === sidecar.runtimeLods?.recipeHash &&
-      heritageQa.visualReview?.status === 'passed' &&
-      heritageQa.geographicReview?.status === 'passed' &&
-      heritageQa.geographicReview.placementId === heritage.placementId;
+    const qa = await readOptionalJson(resolve(dir, 'qa.json'));
     const link = (path) => relative(directory, resolve(dir, path)).replaceAll('\\', '/');
     entries.push({
       id: entry.candidateId ?? spec.planId ?? spec.id,
@@ -99,20 +150,15 @@ export async function buildPlaceGallery() {
       anchor: entry.anchor,
       geohash2: entry.geohash2,
       geohash3: entry.geohash3,
-      review:
-        reviewed?.geographic?.placementKind === 'native-water'
-          ? 'Portable relief and native Earth terrain and water reviewed'
-          : reviewed?.geographic?.placementKind === 'map-category'
-            ? 'Reusable map type · rendering and rule integration reviewed'
-            : reviewed?.readiness === 'ready'
-              ? reviewed.geographic?.appearance?.representedDate
-                ? `Historical placement · ${reviewed.geographic.appearance.representedDate}`
-                : 'Exterior, rendering and placement reviewed'
-              : heritagePassed
-                ? 'World Heritage feature · rendering and placement reviewed'
-                : reviewed?.geographic?.activePlacement
-                  ? 'World-viewer preview · further review pending'
-                  : 'Imported model · review pending',
+      review: placeReviewLabel({
+        asset,
+        reusable: entry.role === 'reusable',
+        reviewed,
+        heritage: heritageReviews.get(asset),
+        sidecar,
+        qa,
+        placement: placements.get(asset),
+      }),
       preview: link(
         reviewed?.geographic?.placementKind === 'native-water'
           ? 'native-preview.webp'

@@ -1,4 +1,5 @@
 /** Lahore Badshahi Mosque: three marble bulbs, four corner towers and red court. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -943,10 +944,11 @@ function build(target, d) {
   pool(face, d);
   for (const m of plans.minarets) mainMinaret(face, m, d);
 }
+const surfaceOrder = { over: ['trim'] };
 export const buildBadshahiSkyline = (o) => build(o, 0),
-  buildBadshahiDistrict = (o) => build(o, 1),
-  buildBadshahiStreet = (o) => build(o, 2),
-  buildBadshahiCloseup = (o) => build(o, 3);
+  buildBadshahiDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildBadshahiStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildBadshahiCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const badshahiStudy = {
   id: 'badshahi_mosque',

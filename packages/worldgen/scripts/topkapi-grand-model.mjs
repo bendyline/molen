@@ -1,4 +1,5 @@
 /** 'grand_kiosk_topkapi_palace': Long plaster hall, round entries, pale carved cornice and lead parapet. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -96,10 +97,11 @@ function build(out, detail) {
   };
   buildTopkapiGrand(emit, detail, r);
 }
+const surfaceOrder = { over: ['trim'] };
 export const buildTopkapiGrandSkyline = (o) => build(o, 0),
   buildTopkapiGrandDistrict = (o) => build(o, 1),
-  buildTopkapiGrandStreet = (o) => build(o, 2),
-  buildTopkapiGrandCloseup = (o) => build(o, 3);
+  buildTopkapiGrandStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildTopkapiGrandCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const topkapiGrandStudy = {
   id: 'grand_kiosk_topkapi_palace',
   key: 'grand',
@@ -109,7 +111,7 @@ export const topkapiGrandStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTopkapiGrandCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

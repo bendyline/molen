@@ -1,4 +1,5 @@
 /** Sultan Qaboos Grand Mosque: lattice dome, five mapped minarets and open courtyard colonnades. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -833,9 +834,9 @@ function build(out, d) {
   for (const q of plans.minarets) minaret(face, q, d);
 }
 export const buildQaboosSkyline = (o) => build(o, 0),
-  buildQaboosDistrict = (o) => build(o, 1),
-  buildQaboosStreet = (o) => build(o, 2),
-  buildQaboosCloseup = (o) => build(o, 3);
+  buildQaboosDistrict = layered((o) => build(o, 1)),
+  buildQaboosStreet = layered((o) => build(o, 2)),
+  buildQaboosCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const qaboosStudy = {
   id: 'sultan_qaboos_grand_mosque',

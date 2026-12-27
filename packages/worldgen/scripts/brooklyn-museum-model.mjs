@@ -1,4 +1,5 @@
 /** 'brooklyn_museum': Brooklyn Museum. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -100,10 +101,11 @@ function build(out, detail) {
   };
   buildBrooklynMuseum(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
+const surfaceOrder = { over: ['roof', 'frame'] };
 export const buildBrooklynMuseumSkyline = (o) => build(o, 0),
   buildBrooklynMuseumDistrict = (o) => build(o, 1),
-  buildBrooklynMuseumStreet = (o) => build(o, 2),
-  buildBrooklynMuseumCloseup = (o) => build(o, 3);
+  buildBrooklynMuseumStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildBrooklynMuseumCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const brooklynMuseumStudy = {
   id: 'brooklyn_museum',
   key: 'brooklyn_museum',
@@ -113,7 +115,7 @@ export const brooklynMuseumStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildBrooklynMuseumCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -1,4 +1,5 @@
 /** metlife_stadium: MetLife native stadium outline, open bowl and louvered shell. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -89,10 +90,10 @@ function build(out, detail) {
   };
   buildMetlifeStadium(emit, detail, r, sampleMetlifeTerrain);
 }
-export const buildMetlifeSkyline = (o) => build(o, 0),
-  buildMetlifeDistrict = (o) => build(o, 1),
-  buildMetlifeStreet = (o) => build(o, 2),
-  buildMetlifeCloseup = (o) => build(o, 3);
+export const buildMetlifeSkyline = layered((o) => build(o, 0)),
+  buildMetlifeDistrict = layered((o) => build(o, 1)),
+  buildMetlifeStreet = layered((o) => build(o, 2)),
+  buildMetlifeCloseup = layered((o) => build(o, 3));
 export const metlifeStudy = {
   id: 'metlife_stadium',
   key: 'metlife_stadium',
@@ -102,7 +103,7 @@ export const metlifeStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildMetlifeCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

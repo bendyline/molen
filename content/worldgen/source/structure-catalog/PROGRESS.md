@@ -171,11 +171,11 @@ for exact blockers, identity issues and all 1,000 candidates.
 | abeno_harukas | [Abeno Harukas](../places/xn/xn0/abeno_harukas/README.md) | 23123 | Passed | Passed | Passed | Passed | Yes |
 | shanghai_world_financial_center | [Shanghai World Financial Center](../places/wt/wtw/shanghai_world_financial_center/README.md) | 27408 | Passed | Passed | Passed | Passed | Yes |
 | the_shard | [The Shard](../places/gc/gcp/the_shard/README.md) | 63187 | Passed | Passed | Passed | Passed | Yes |
-| abraj_al_bait | [Abraj Al Bait](../places/sg/sgu/abraj_al_bait/README.md) | 63274 | Passed | Passed | Passed | Passed | Yes |
+| abraj_al_bait | [Abraj Al Bait](../places/sg/sgu/abraj_al_bait/README.md) | 64000 | Passed | Passed | Passed | Passed | Yes |
 | ryugyong_hotel | [Ryugyong Hotel](../places/wy/wyc/ryugyong_hotel/README.md) | 36147 | Passed | Passed | Passed | Passed | Yes |
 | oriental_pearl_tower | [Oriental Pearl Tower](../places/wt/wtw/oriental_pearl_tower/README.md) | 60876 | Passed | Passed | Passed | Passed | Yes |
 | jin_mao_tower | [Jin Mao Tower](../places/wt/wtw/jin_mao_tower/README.md) | 33764 | Passed | Passed | Passed | Passed | Yes |
-| palace_of_culture_and_science | [Palace of Culture and Science](../places/u3/u3q/palace_of_culture_and_science/README.md) | 63782 | Passed | Passed | Passed | Passed | Yes |
+| palace_of_culture_and_science | [Palace of Culture and Science](../places/u3/u3q/palace_of_culture_and_science/README.md) | 64000 | Passed | Passed | Passed | Passed | Yes |
 | grande_arche | [Grande Arche](../places/u0/u09/grande_arche/README.md) | 23716 | Passed | Passed | Passed | Passed | Yes |
 | edificio_altino_arantes | [Edifício Altino Arantes](../places/6g/6gy/edificio_altino_arantes/README.md) | 26760 | Passed | Passed | Passed | Passed | Yes |
 | 30_st_mary_axe | [30 St Mary Axe](../places/gc/gcp/30_st_mary_axe/README.md) | 50732 | Passed | Passed | Passed | Passed | Yes |
@@ -245,7 +245,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | the_strat_hotel_casino_skypod | [The STRAT Hotel, Casino & SkyPod](../places/9q/9qq/the_strat_hotel_casino_skypod/README.md) | 78757 | Passed | Passed | Passed | Passed | Yes |
 | grand_lisboa | [Grand Lisboa](../places/we/web/grand_lisboa/README.md) | 115300 | Passed | Passed | Passed | Passed | Yes |
 | plaza_hotel | [Plaza Hotel](../places/dr/dr5/plaza_hotel/README.md) | 42392 | Passed | Passed | Passed | Passed | Yes |
-| 2_world_trade_center | [2 World Trade Center](../places/dr/dr5/2_world_trade_center/README.md) | 7492 | Passed | Passed | Passed | Passed | Yes |
+| 2_world_trade_center | [2 World Trade Center](../places/dr/dr5/2_world_trade_center/README.md) | 7512 | Passed | Passed | Passed | Passed | Yes |
 | shimao_international_plaza | [Shimao International Plaza](../places/wt/wtw/shimao_international_plaza/README.md) | 81399 | Passed | Passed | Passed | Passed | Yes |
 | 4_world_trade_center | [4 World Trade Center](../places/dr/dr5/4_world_trade_center/README.md) | 60464 | Passed | Passed | Passed | Passed | Yes |
 | kingkey_100 | [Kingkey 100](../places/ws/ws1/kingkey_100/README.md) | 232218 | Passed | Passed | Passed | Passed | Yes |
@@ -485,7 +485,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | akhmad_kadyrov_mosque | [Akhmad Kadyrov Mosque](../places/tp/tp8/akhmad_kadyrov_mosque/README.md) | 31533 | Passed | Passed | Passed | Passed | Yes |
 | fatih_istanbul_mosque | [Fatih Istanbul Mosque](../places/sx/sxk/fatih_istanbul_mosque/README.md) | 20736 | Passed | Passed | Passed | Passed | Yes |
 | baitul_mukarram_national_mosque | [Baitul Mukarram National Mosque](../places/wh/wh0/baitul_mukarram_national_mosque/README.md) | 9740 | Passed | Passed | Passed | Passed | Yes |
-| moscow_cathedral_mosque | [Moscow Cathedral Mosque](../places/uc/ucf/moscow_cathedral_mosque/README.md) | 30742 | Passed | Passed | Passed | Passed | Yes |
+| moscow_cathedral_mosque | [Moscow Cathedral Mosque](../places/uc/ucf/moscow_cathedral_mosque/README.md) | 30740 | Passed | Passed | Passed | Passed | Yes |
 | sheikh_lotfollah_mosque | [Sheikh Lotfollah Mosque](../places/tj/tju/sheikh_lotfollah_mosque/README.md) | 5171 | Passed | Passed | Passed | Passed | Yes |
 | little_hagia_sophia | [Little Hagia Sophia](../places/sx/sxk/little_hagia_sophia/README.md) | 6373 | Passed | Passed | Passed | Passed | Yes |
 | national_mosque_of_malaysia | [National Mosque of Malaysia](../places/w2/w28/national_mosque_of_malaysia/README.md) | 9087 | Passed | Passed | Passed | Passed | Yes |
@@ -685,7 +685,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | vieille_lighthouse | [Vieille Light](../places/gb/gbs/vieille_lighthouse/README.md) | 11636 | Passed | Passed | Passed | Passed | Yes |
 | chipiona_lighthouse | [Chipiona Lighthouse](../places/ey/eye/chipiona_lighthouse/README.md) | 42596 | Passed | Passed | Passed | Passed | Yes |
 | shabla_lighthouse | [Shabla Lighthouse](../places/sx/sxs/shabla_lighthouse/README.md) | 8410 | Passed | Passed | Passed | Passed | Yes |
-| les_eclaireurs_lighthouse | [Les Eclaireurs Lighthouse](../places/4q/4qp/les_eclaireurs_lighthouse/README.md) | 8320 | Passed | Passed | Passed | Passed | Yes |
+| les_eclaireurs_lighthouse | [Les Eclaireurs Lighthouse](../places/4q/4qp/les_eclaireurs_lighthouse/README.md) | 8360 | Passed | Passed | Passed | Passed | Yes |
 | flannan_isles_lighthouse | [Flannan Isles Lighthouse](../places/gf/gf6/flannan_isles_lighthouse/README.md) | 30386 | Passed | Passed | Passed | Passed | Yes |
 | slettnes_lighthouse | [Slettnes Lighthouse](../places/us/uss/slettnes_lighthouse/README.md) | 73426 | Passed | Passed | Passed | Passed | Yes |
 | lindesnes_lighthouse | [Lindesnes Lighthouse](../places/u4/u4m/lindesnes_lighthouse/README.md) | 57234 | Passed | Passed | Passed | Passed | Yes |
@@ -903,7 +903,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | baihetan_dam | [Baihetan Dam](../places/wk/wkc/baihetan_dam/README.md) | 3214 | Passed | Passed | Passed | Passed | Yes |
 | katse_dam | [Katse Dam](../places/kd/kdu/katse_dam/README.md) | 2590 | Passed | Passed | Passed | Passed | Yes |
 | koyna_dam | [Koyna Dam](../places/te/teh/koyna_dam/README.md) | 10622 | Passed | Passed | Passed | Passed | Yes |
-| grand_inga_dam | [Grand Inga Dam](../places/kr/kr1/grand_inga_dam/README.md) | 40944 | Passed | Passed | Passed | Passed | Yes |
+| grand_inga_dam | [Grand Inga Dam](../places/kr/kr1/grand_inga_dam/README.md) | 2820 | Passed | Passed | Passed | Passed | Yes |
 | usoi_dam | [Usoi Dam](../places/tw/twg/usoi_dam/README.md) | 111920 | Passed | Passed | Passed | Passed | Yes |
 | vanderkloof_dam | [Vanderkloof Dam](../places/kd/kd9/vanderkloof_dam/README.md) | 2264 | Passed | Passed | Passed | Passed | Yes |
 | tekeze_dam | [Tekezé Dam](../places/sf/sf7/tekeze_dam/README.md) | 1348 | Passed | Passed | Passed | Passed | Yes |

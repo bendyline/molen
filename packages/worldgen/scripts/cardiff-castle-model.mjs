@@ -1,4 +1,5 @@
 /** Cardiff Castle: individual shell keep, western palace, clock tower and enclosure. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -13,6 +14,7 @@ const source = new URL(
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
   scope = read('review-scope.json'),
+  // The skyline keeps 60% of the master tint and 40% of the textured surface mean.
   means = read('surface-means.json'),
   floor = frame.reconstruction.palaceFloor;
 const palette = {
@@ -83,7 +85,8 @@ function writer(out, d) {
     let p = polygon.map((v) => v.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((n, v, k) => n + v * direction[k], 0) < 0)
       p = p.toReversed();
-    const color = d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot];
+    const color =
+      d === 0 ? colors[slot].map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : colors[slot];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -211,7 +214,7 @@ function masonry(out, d, r, b, t, holes = [], slot = 'stone') {
       (p) => (typeof b === 'function' ? b(p) : b),
       (p) => (typeof t === 'function' ? t(p) : t),
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      d === 0 ? colors[slot].map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : colors[slot],
     );
 }
 function band(face, a, b, w, y, slot, depth = 0) {
@@ -406,7 +409,7 @@ function hollow(out, d, r, inner, b, t, holes, slot = 'stone') {
       (p) => (typeof b === 'function' ? b(p) : b),
       (p) => (typeof t === 'function' ? t(p) : t),
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      d === 0 ? colors[slot].map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : colors[slot],
     );
 }
 function keep(out, d) {
@@ -881,10 +884,11 @@ function build(out, d) {
   bridges(face, d);
   if (d) visitor(face, d);
 }
-export const buildCardiffSkyline = (out) => build(out, 0);
-export const buildCardiffDistrict = (out) => build(out, 1);
-export const buildCardiffStreet = (out) => build(out, 2);
-export const buildCardiffCloseup = (out) => build(out, 3);
+const surfaceOrder = { over: ['trim', 'accent'] };
+export const buildCardiffSkyline = layered((out) => build(out, 0), surfaceOrder);
+export const buildCardiffDistrict = layered((out) => build(out, 1), surfaceOrder);
+export const buildCardiffStreet = layered((out) => build(out, 2), surfaceOrder);
+export const buildCardiffCloseup = layered((out) => build(out, 3), surfaceOrder);
 export const cardiffStudy = {
   id: 'cardiff_castle',
   key: 'cardiff_castle',

@@ -1,4 +1,5 @@
 /** Qol Şärif Mosque: six minarets,turquoise dome,petal collar and pointed gables. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1006,10 +1007,10 @@ function build(target, d) {
   dome(face, d);
   portico(face, d);
 }
-export const buildQolSkyline = (o) => build(o, 0),
-  buildQolDistrict = (o) => build(o, 1),
-  buildQolStreet = (o) => build(o, 2),
-  buildQolCloseup = (o) => build(o, 3);
+export const buildQolSkyline = layered((o) => build(o, 0)),
+  buildQolDistrict = layered((o) => build(o, 1)),
+  buildQolStreet = layered((o) => build(o, 2)),
+  buildQolCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const qolStudy = {
   id: 'qol_sarif_mosque',

@@ -1,4 +1,5 @@
 /** Samarra: open mapped ruin enclosure,rounded buttresses and a map-controlled helical minaret. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -75,6 +76,7 @@ const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
   scope = read('review-scope.json'),
+  // The skyline keeps 60% of the master tint and 40% of the textured surface mean.
   means = read('surface-means.json');
 const rec = frame.reconstruction,
   floor = rec.floorY;
@@ -144,7 +146,7 @@ function writer(out, d) {
     }
     const _normal = direction ?? normalFor(p[0], p[1], p[2]);
     const tint = colorOverride ?? colors[slot];
-    const color = d === 0 ? tint.map((v, k) => v * means[slot][k]) : tint;
+    const color = d === 0 ? tint.map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -304,7 +306,7 @@ function _shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
       (p) => (typeof b === 'function' ? b(p) : floor + b),
       () => floor + t,
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      d === 0 ? colors[slot].map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : colors[slot],
     );
   }
 }
@@ -677,10 +679,11 @@ function build(target, d) {
   sides(face, plans.approach, footing, samarraApproachTop, 'wall');
   cap(face, plans.approach, samarraApproachTop, 'foundation');
 }
+const surfaceOrder = { over: ['wall', 'cap'] };
 export const buildSamarraSkyline = (o) => build(o, 0),
-  buildSamarraDistrict = (o) => build(o, 1),
-  buildSamarraStreet = (o) => build(o, 2),
-  buildSamarraCloseup = (o) => build(o, 3);
+  buildSamarraDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildSamarraStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildSamarraCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const samarraStudy = {
   id: 'great_mosque_of_samarra',

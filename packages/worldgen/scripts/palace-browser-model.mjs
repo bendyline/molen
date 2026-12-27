@@ -1,4 +1,5 @@
 /** Budgeted Palace of Culture exterior, with both real courtyard openings retained. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor, torus } from './authored-structure-mesh.mjs';
@@ -391,7 +392,7 @@ function build(target, tier) {
 export const buildPalaceSkyline = (o) => build(o, 0),
   buildPalaceDistrict = (o) => build(o, 1),
   buildPalaceStreet = (o) => build(o, 2),
-  buildPalaceCloseup = (o) => build(o, 3);
+  buildPalaceCloseup = layered((o) => build(o, 3));
 
 function simplify(points, error) {
   const p = points.slice();

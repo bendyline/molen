@@ -98,13 +98,15 @@ function curtain(out, plan, y0, y1, rows, detail, crown = false) {
     }
   }
 }
-function roofCap(out, plan, y) {
-  mappedCap(out, 'stone', plan, y, [0.36, 0.35, 0.32]);
+function roofCap(out, plan, y, detail) {
+  // Match the dark deck of roofEdges on the tower and all three terraces.
+  // Keep the roof and parapet together at the existing simplified height.
+  mappedCap(out, 'stone', plan, y, detail.modules ? [0.18, 0.18, 0.16] : [0.36, 0.35, 0.32]);
   for (const { len, at } of edges(plan))
     patch(out, 'bronze', at, 0, len, y - 0.24, y, bronze, 0.025);
 }
 function terrace(out, plan, y, detail) {
-  roofCap(out, plan, y);
+  roofCap(out, plan, y, detail);
   if (!detail.rails) return;
   for (const { len, at } of edges(plan)) {
     beam(out, 'bronze', at(0, y + 0.95), at(len, y + 0.95), 0.045, 0.045, bronze);
@@ -269,7 +271,7 @@ function build(out, detail) {
   lobby(out, detail);
   curtain(out, main, officeBase, officeTop, 37, detail);
   curtain(out, main, officeTop, roof, 1, detail, true);
-  roofCap(out, main, roof);
+  roofCap(out, main, roof, detail);
   for (const plan of [rect(-29.85, -48.2, -13.15, -21.55), rect(13.15, -47.8, 29.85, -21.55)]) {
     mappedSolid(out, 'stone', plan, 0, podium, granite);
     curtain(out, plan, podium, 20.1, 5, detail);
