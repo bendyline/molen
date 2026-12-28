@@ -1,0 +1,227 @@
+{
+  "id": "cape_agulhas",
+  "title": "Cape Agulhas",
+  "assetId": "molen.worldgen.structure.cape_agulhas",
+  "quallaRank": 228,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.002541666667,
+    "latitude": -34.833333333333
+  },
+  "visualBrief": "Rocky southern tip of Africa with the red and white Cape Agulhas lighthouse behind the shore.",
+  "referencePages": [
+    "https://qualla.com/a/cape-agulhas-wp",
+    "https://qualla.com/cape-agulhas/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4550/4942.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4551/4942.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9102/9885.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      },
+      "beacon": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k3/k3y/cape_agulhas/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Lighthouse location, height and keeper’s building are approximate within the higher ground northeast of the tip. Shore inferred from DEM."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1425,
+      -6,
+      -1665
+    ],
+    "max": [
+      1425,
+      118.29476928710938,
+      1665
+    ]
+  },
+  "size": [
+    2850,
+    124.29476928710938,
+    3330
+  ],
+  "mesh": {
+    "triangles": 43632,
+    "vertices": 130896,
+    "materials": 3,
+    "bytes": 5238248,
+    "sha256": "sha256:0d646d044c6a52ad6712055b7e22f65aafc3a8ad8fa3dcb16dc15408a296a59b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2001.6307431899595,
+        1920.9473846435549,
+        3264.742657226877
+      ],
+      "lookAt": [
+        0,
+        56.14738464355469,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        412.2321440180829,
+        888.6473846435547,
+        4108.5711992660235
+      ],
+      "lookAt": [
+        0,
+        56.14738464355469,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        692.7507769816691,
+        4784.747384643554,
+        672.8096692165575
+      ],
+      "lookAt": [
+        0,
+        56.14738464355469,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        56.14738464355469,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "cheaha_mountain",
+  "title": "Cheaha Mountain",
+  "assetId": "molen.worldgen.structure.cheaha_mountain",
+  "quallaRank": 398,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -85.8087,
+    "latitude": 33.4855
+  },
+  "visualBrief": "Cheaha Mountain and its Bunker Tower observation deck near the Alabama high point, with a 176 m broadcast mast.",
+  "referencePages": [
+    "https://qualla.com/a/cheaha-mountain-wp",
+    "https://qualla.com/cheaha-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4286/6572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4287/6572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4286/6573.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4287/6573.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "tower": {
+        "slot": "roof",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djf/cheaha_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The mast height follows the story. Its offset, paint and taper are illustrative. Bunker Tower massing and deck dimensions approximated near the summit."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1100,
+      -348,
+      -905
+    ],
+    "max": [
+      1100,
+      165.5812225341797,
+      905
+    ]
+  },
+  "size": [
+    2200,
+    513.5812225341797,
+    1810
+  ],
+  "mesh": {
+    "triangles": 43432,
+    "vertices": 130296,
+    "materials": 2,
+    "bytes": 5213792,
+    "sha256": "sha256:e79a7218ac467c238ffe75233130bd201826adea7d32f36d1f14a3627db5023e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1322.3986891945679,
+        1140.79061126709,
+        2156.887040810549
+      ],
+      "lookAt": [
+        0,
+        -91.20938873291016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        272.3455606125473,
+        458.79061126708984,
+        2714.371362878454
+      ],
+      "lookAt": [
+        0,
+        -91.20938873291016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        457.6731859938955,
+        3032.79061126709,
+        444.49888056349147
+      ],
+      "lookAt": [
+        0,
+        -91.20938873291016,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -348,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -91.20938873291016,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

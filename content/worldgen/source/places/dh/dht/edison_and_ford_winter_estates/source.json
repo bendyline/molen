@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edison_and_ford_winter_estates",
+  "kind": "static-structure",
+  "title": "Edison and Ford Winter Estates",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edison_and_ford_winter_estates",
+        "output": "assets/places/dh/dht/edison_and_ford_winter_estates/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ad73bd32abb9d33067b05359a20bedf56f81687fa6ef41dd398820b0d885cc9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edison_and_ford_winter_estates",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

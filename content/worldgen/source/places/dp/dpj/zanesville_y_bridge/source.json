@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zanesville_y_bridge",
+  "kind": "static-structure",
+  "title": "The Y-Bridge of Zanesville",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zanesville_y_bridge",
+        "output": "assets/places/dp/dpj/zanesville_y_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60d6bd7cfd13ad0ad17d14f58f0ba2b487869faf9db59e7cb97b51fda272ea18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zanesville_y_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

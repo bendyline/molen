@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.somerset_house",
+  "kind": "static-structure",
+  "title": "Somerset House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.somerset_house",
+        "output": "assets/places/gc/gcp/somerset_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bf8e973773fc10b6e5b026809c318cd76f0bfffa40ad9f66cd73926ab4b1b62c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "somerset_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

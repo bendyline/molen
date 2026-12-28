@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nativity_cathedral_suzdal",
+  "kind": "static-structure",
+  "title": "Cathedral of the Nativity of the Theotokos, Suzdal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nativity_cathedral_suzdal",
+        "output": "assets/places/uf/ufh/nativity_cathedral_suzdal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81d82ff0c25f2db6500518682b50dcf003d4ae81f32f4d4b3244808b915be900"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nativity_cathedral_suzdal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

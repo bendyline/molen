@@ -1,0 +1,161 @@
+import {abox,lathe,rgb,quad4,tri} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+export const surfaces={
+ stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
+ base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
+ steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
+ glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
+ roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
+ wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
+}
+// Closed rectangular section with its long axis along the line from A to B.
+function beam(out,slot,A,B,w,h,c){
+ const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
+ const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
+ const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
+ const L=loop(A),R=loop(B);
+ for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
+ quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
+}
+
+function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
+ const a=(w+.57)/2,b=(l+.57)/2;
+ const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
+ const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
+ for(let j=0;j<4;j++){
+  const k=(j+1)%4;
+  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
+  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
+ }
+ quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
+}
+
+
+export const site={
+  "id": "turnberry_lighthouse",
+  "title": "Turnberry Lighthouse",
+  "description": "White tower with contrasting lantern, ochre trim and keeper range.",
+  "anchor": [
+    -4.84454526,
+    55.32588983
+  ],
+  "heading": 5,
+  "estimates": [
+    "Offset from the story by 6 m east and -10 m south using the mapped reference. Local X heads 5 degrees clockwise from east. Fit local zero to terrain at the anchor.",
+    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/a/turnberry-lighthouse-wp",
+      "license": "Qualla local story overlay. Factual references only.",
+      "facts": "Turnberry Lighthouse article coordinate -4.84464,55.3258. lighthouse in South Ayrshire, Scotland, UK"
+    },
+    {
+      "url": "https://en.wikipedia.org/?curid=68593702",
+      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
+      "facts": "Reference article identified in the Qualla story for Turnberry Lighthouse."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/429766070",
+      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
+      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184801854902, building bounds -5, -13, 15, 5 m in local east and south offsets from story."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Turnberry_Lighthouse",
+      "license": "Wikipedia contributors, CC BY-SA. Factual observations only.",
+      "facts": "24 m white tower with ochre trim."
+    }
+  ],
+  "footprint": [
+    21,
+    21
+  ]
+};
+const form={"height":24,"radius":2.76,"neck":1.85,"paint":"w","lantern":"k","facets":0,"k":"ochre","house":null,"annex":[0,9,19,9,3.68],"platform":0};
+export function build(out,d){
+ const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
+ const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
+ const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
+
+ const {height:H,radius:r,neck:q,paint,lantern,facets,k,house,annex,platform}=form;
+ const colors={w:W,k:K,g:S,s:A,r:R,b:B,t:T,y:Y};
+ const cap=colors[lantern],n=facets||[9,18,32,48][d],start=house?house[2]-.5:0;
+ const h=H-Math.min(H*.25,5.8), y0=start-.48, R0=Math.min(2.06,q*.86),R1=q+.54;
+ const a=(h-y0)/paint.length, radius=y=>r+(q-r)*(y-y0)/(h-y0);
+ const ring=(y,r1,t,c,slot='steel')=>l(0,0,[[y,r1],[y+t,r1]],c,slot,n);
+ const hall=(x,z,w,t,e,c)=>{
+ b(x,-.46,z,w,e+.46,t,c);
+ roof(out,x,e-.05,z,w,t,Math.min(2,t*.27),k==='hut'?R:I,t*.36);
+ if(d) for(const s of sides){
+ for(let i=0;i<Math.floor(w/2.52);i++)for(let j=0;j<Math.max(1,Math.round(e/3));j++){
+ const u=x+(i+.5)*w/Math.floor(w/2.52)-w/2,y=.71+3*j,v=z+s*t/2;
+ b(u,y,v,1.09,1.46,.12,G,'glass');if(d>1){b(u,y-.09,v,1.24,.12,.25,W);b(u,y,v,.07,1.51,.17,W)}
+ }
+ b(x+w*.37,e,z,.65,2.25,.65,B);
+ }
+ };
+ if(house)hall(0,0,...house,W);
+ if(annex)hall(...annex,W);
+ if(platform){
+ l(0,0,[[-2.6,platform*1.28],[.08,platform],[.31,platform*.85]],I,'base',d?16:9);
+ if(d>1)for(let i=0;i<32;i++){let t=tau*i/32,v=platform*(.91+.08*cos(i*41));l(v*cos(t),v*sin(t),[[-1,1.27],[.41+.19*sin(i),.6]],i%3?A:I,'stone',6)}
+ }
+ for(let i=0;i<paint.length;i++){
+ const y=y0+i*a;
+ l(0,0,[[y,radius(y)],[y+a,radius(y+a)]],colors[paint[i]],'wall',n,Math.PI/n);
+ }
+ if(!house)ring(-.24,r+.17,.72,colors[paint[0]],'base');
+ if(k==='ruin'){
+ for(const s of sides)for(const t of sides){
+ b(8.3*s,-.3,t*4.2,13.7,4.07,.58,P,'stone');b(14.95*s,-.3,0,.53,4.12,8.41,P,'stone');
+ if(d)for(let i=0;i<5;i++){let x=s*(3.6+i*2.4);b(x,.62,t*4.21,1.03,2.27,.64,I);b(x,2.88,t*4.21,1.44,.22,.77,W);if(d>1)b(x,3.74,t*4.2,1.88,.42+.32*cos(i),.56,Q,'stone')}
+ }
+ ring(h-.29,q+.21,.5,P,'stone');
+ }else{
+ l(0,0,[[h-.61,q-.07],[h,R1],[h+.21,R1]],k==='black'?R:cap,'steel',n);
+ const span=H-h;
+ ring(h+.12,R0,span*.28,cap);ring(h+.26*span,R0*.94,.42*span,C('678792'),'glass');
+ l(0,0,[[h+span*.67,R0*1.11],[h+span*.73,R0*1.13],[h+span*.89,R0*.51],[H-.04,R0*.11]],cap,'roof',d?20:9);
+ b(0,H-.13,0,.12,.39,.12,cap,'steel');
+ if(d){
+ const m=d===1?10:20;
+ for(let i=0;i<m;i++){
+ let t=tau*i/m,v=t+tau/m,x=cos(t),z=sin(t);
+ b(x*R0*.92,h+.25*span,z*R0*.92,.097,span*.44,.097,cap,'steel');
+ b(x*R1*.97,h+.14,z*R1*.97,.054,1.04,.054,cap,'steel');
+ for(let j=0;j<(d>1?3:1);j++){
+ let y=h+1.14-j*.32;
+ f(x*R1*.97,y,z*R1*.97,cos(v)*R1*.97,y,sin(v)*R1*.97,.058,.058,cap)
+ }
+ if(d>1)f(x*R0*.91,h+span*.26,z*R0*.91,cos(v)*R0*.91,h+span*.67,sin(v)*R0*.91,.045,.045,cap);
+ }
+ if(k==='helipad'){
+ ring(H+.67,6.36,.24,S);
+ for(let i=0;i<8;i++)f(R0*cos(i*tau/8),h+.65,R0*sin(i*tau/8),5.39*cos(i*tau/8),H+.7,5.39*sin(i*tau/8),.21,.21,K)
+ }
+ }else if(k==='helipad'){ring(H+.67,6.36,.24,S);b(0,H-.1,0,1,.82,1,S)}
+ }
+ if(d){
+ for(let j=0;j<Math.floor((h-start)/3.3);j++){
+ const y=start+1.22+3.24*j,v=radius(y+.55)*cos(Math.PI/n);
+ for(const s of sides){
+ const x=j%2?s*v:0,z=j%2?0:s*v;
+ b(x,y,z,x?.33:.72,1.12,z?.33:.72,G,'glass');
+ if(d>1){b(x,y-.1,z,x?.48:.9,.17,z?.48:.9,k==='ochre'?Y:A);b(x,y,z,x?.36:.052,1.16,z?.36:.052,K,'steel')}
+ }
+ }
+ if(!house)b(0,.24,r*.97,1.09,2.14,.33,k==='black'?R:T);
+ if(d===3)for(let j=1;j<(h-start)/1.12;j++){let y=start+j*1.12;ring(y,radius(y)+.024,.039,colors[paint[Math.min(paint.length-1,Math.floor((y-y0)/a))]])}
+ }
+ if(k==='storm')for(const s of sides)b(s*4.4,-.4,0,.83,3.44,10.93,W,'stone');
+ if(k==='hook'){ring(h*.67,radius(h*.67)+.45,.71,K,'stone');ring(h-.35,q+.79,.41,W)}
+ if(k==='flared')l(0,0,[[-.4,r*1.24],[1,r*1.18],[4,r*.97]],A,'base',n);
+
+}
+
+export const skyline = (out)=>build(out,0);
+export const district = (out)=>build(out,1);
+export const street = (out)=>build(out,2);
+export const closeup = (out)=>build(out,3);
+export const buildMaster = closeup;

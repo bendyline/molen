@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ben_amera",
+  "kind": "static-structure",
+  "title": "Ben Amera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ben_amera",
+        "output": "assets/places/ee/eey/ben_amera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6b7c8ac37346373eed163a40de758ec42d05e124a2cbf3608e1c3f974ae3c60"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ben_amera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

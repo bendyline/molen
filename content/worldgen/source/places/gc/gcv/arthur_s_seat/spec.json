@@ -1,0 +1,169 @@
+{
+  "id": "arthur_s_seat",
+  "title": "Arthur's Seat",
+  "assetId": "molen.worldgen.structure.arthur_s_seat",
+  "quallaRank": 224,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.1619444444444,
+    "latitude": 55.944166666667
+  },
+  "visualBrief": "The 251 m lion profile and the sweeping western arc of Salisbury Crags in Holyrood Park.",
+  "referencePages": [
+    "https://qualla.com/a/arthur-s-seat-wp",
+    "https://qualla.com/arthur-s-seat/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4024/2552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4024/2553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8048/5106.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcv/arthur_s_seat/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 251 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1025,
+      -193,
+      -895
+    ],
+    "max": [
+      1025,
+      42.99976348876953,
+      895
+    ]
+  },
+  "size": [
+    2050,
+    235.99976348876953,
+    1790
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:449c8581b53a8c3e3cf41aa881921bd1a92fac62de62381b6c5f8772a4707ea1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        398.8473879254431,
+        949.9998817443848,
+        2323.516087989289
+      ],
+      "lookAt": [
+        0,
+        -75.00011825561523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -702.4960586499772,
+        437.49988174438477,
+        2443.0029241859797
+      ],
+      "lookAt": [
+        0,
+        -75.00011825561523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        242.41358934391448,
+        2835.9998817443848,
+        542.8313750156672
+      ],
+      "lookAt": [
+        0,
+        -75.00011825561523,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -193,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -75.00011825561523,
+        0
+      ]
+    },
+    "cameraYaw": -0.28
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "maevarano_formation",
+  "title": "Maevarano Formation",
+  "assetId": "molen.worldgen.structure.maevarano_formation",
+  "quallaRank": 573,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.6,
+    "latitude": -15.9
+  },
+  "visualBrief": "Rust-red sandstone exposures among seasonal vegetation of the Maevarano Formation.",
+  "referencePages": [
+    "https://qualla.com/a/maevarano-formation-wp",
+    "https://qualla.com/maevarano-formation/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2577/2230.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2578/2230.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2577/2231.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2578/2231.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10312/8925.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/mj/mj1/maevarano_formation/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4925,
+      -169,
+      -3915
+    ],
+    "max": [
+      4925,
+      83.51439666748047,
+      3915
+    ]
+  },
+  "size": [
+    9850,
+    252.51439666748047,
+    7830
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:e1e4be07498f2c378a3a5cad51a6cc15cbe5e90089eeb117fd36111c318c8ad9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5920.739585712042,
+        5473.257198333741,
+        9656.97152362905
+      ],
+      "lookAt": [
+        0,
+        -42.742801666259766,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1219.3653509243595,
+        2419.7571983337402,
+        12152.980874705807
+      ],
+      "lookAt": [
+        0,
+        -42.742801666259766,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2049.1276736544864,
+        13944.25719833374,
+        1990.1427152501776
+      ],
+      "lookAt": [
+        0,
+        -42.742801666259766,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -169,
+    "scale": 47,
+    "focus": {
+      "center": [
+        0,
+        -42.742801666259766,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

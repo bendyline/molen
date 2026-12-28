@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pskov_caves_monastery",
+  "kind": "static-structure",
+  "title": "Pskov-Caves Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pskov_caves_monastery",
+        "output": "assets/places/ud/ud7/pskov_caves_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3c052c50e022aec94385bd62d8ac5c6362cd45b27a540efa2410a6c12c0a1d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pskov_caves_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

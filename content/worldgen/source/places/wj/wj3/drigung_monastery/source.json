@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drigung_monastery",
+  "kind": "static-structure",
+  "title": "Drigung Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drigung_monastery",
+        "output": "assets/places/wj/wj3/drigung_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e57acb9ba7e08a22d05495fd21d163e64dbb5af5660d83f4da6b105382dda9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drigung_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

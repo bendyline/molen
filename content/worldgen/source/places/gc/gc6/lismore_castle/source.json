@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lismore_castle",
+  "kind": "static-structure",
+  "title": "Lismore Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lismore_castle",
+        "output": "assets/places/gc/gc6/lismore_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:480f34a1c7d00335bc1e85e18c6212f586ec2bd2ad52f17b0b2b84c53be38324"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lismore_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

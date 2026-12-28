@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.threefoot_building",
+  "kind": "static-structure",
+  "title": "Threefoot Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.threefoot_building",
+        "output": "assets/places/dj/djb/threefoot_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e4300876be06fa1af7727d5e1e144027204315ae75c7cdf84f9dbca02201f7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "threefoot_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

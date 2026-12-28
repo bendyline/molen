@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dule_temple",
+  "kind": "static-structure",
+  "title": "Dule Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dule_temple",
+        "output": "assets/places/wx/wx5/dule_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5bb445a8b532f09f63a5f4af6f00427d90567984903a7aa7eb2ce4ed8e5a2f56"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dule_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

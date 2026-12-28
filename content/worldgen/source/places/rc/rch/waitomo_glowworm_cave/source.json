@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waitomo_glowworm_cave",
+  "kind": "static-structure",
+  "title": "Waitomo Glowworm Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waitomo_glowworm_cave",
+        "output": "assets/places/rc/rch/waitomo_glowworm_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:746134cc5d336d7fea0864acc9acca8ef3ed6ad08403645ba8ffa24750599d50"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waitomo_glowworm_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

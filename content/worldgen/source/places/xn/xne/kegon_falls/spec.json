@@ -1,0 +1,198 @@
+{
+  "id": "kegon_falls",
+  "title": "Kegon Falls",
+  "assetId": "molen.worldgen.structure.kegon_falls",
+  "quallaRank": 277,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.5025,
+    "latitude": 36.738055555555555
+  },
+  "visualBrief": "The Daiya River leaves the Chuzenji basin in the 97 m main plunge at Kegon.",
+  "referencePages": [
+    "https://qualla.com/a/kegon-falls-wp",
+    "https://www.openstreetmap.org/#map=15/36.738055555555555/139.5025",
+    "https://qualla.com/kegon-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29081/12783.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29082/12783.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29081/12784.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29082/12784.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14540/6392.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xne/kegon_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -440,
+      -194,
+      -400
+    ],
+    "max": [
+      440,
+      147,
+      400
+    ]
+  },
+  "size": [
+    880,
+    341,
+    800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185928,
+    "sha256": "sha256:3234d37a3f1f8f41aee60a70b9400c7688dc0bcc98837ce361f3d6a9221257e7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        992.780282360147,
+        460.50000000000006,
+        -196.29394019405333
+      ],
+      "lookAt": [
+        0,
+        -23.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1055.9702274422436,
+        196.5,
+        275.0351227672133
+      ],
+      "lookAt": [
+        0,
+        -23.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        230.32386294928335,
+        1226.1,
+        -109.89976413131983
+      ],
+      "lookAt": [
+        0,
+        -23.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -194,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -23.5,
+        0
+      ]
+    },
+    "cameraYaw": 1.316
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ba_na_hills",
+  "kind": "static-structure",
+  "title": "Bà Nà Hills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ba_na_hills",
+        "output": "assets/places/w6/w6u/ba_na_hills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa1b6053411796730215517c803503c58f02d0e812061f1bf2cbe4c243c3b428"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ba_na_hills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

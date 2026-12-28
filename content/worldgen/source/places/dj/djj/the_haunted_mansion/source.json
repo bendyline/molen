@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_haunted_mansion",
+  "kind": "static-structure",
+  "title": "The Haunted Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_haunted_mansion",
+        "output": "assets/places/dj/djj/the_haunted_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53b7875f41b3ab21401839cdc0b75f500f513117fb29d93d44637972491b1900"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_haunted_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

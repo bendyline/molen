@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meramec_caverns",
+  "kind": "static-structure",
+  "title": "Meramec Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meramec_caverns",
+        "output": "assets/places/9y/9yz/meramec_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:853fcf92a989aeff1a9aba1ec365fe0384387236e1b69aa8b72dc37cd76c3752"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meramec_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

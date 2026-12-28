@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_jerome",
+  "kind": "static-structure",
+  "title": "Hotel Jerome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_jerome",
+        "output": "assets/places/9w/9wu/hotel_jerome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d06cdf60312d133bf94a7628397f0e88f44fa47b5e49797fd2fb9ef949288a7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_jerome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

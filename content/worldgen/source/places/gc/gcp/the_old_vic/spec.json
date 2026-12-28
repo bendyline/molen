@@ -1,0 +1,222 @@
+{
+  "id": "the_old_vic",
+  "title": "The Old Vic",
+  "assetId": "molen.worldgen.structure.the_old_vic",
+  "quallaRank": 295,
+  "category": "venue",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.10935157,
+    "latitude": 51.50202188
+  },
+  "visualBrief": "The Old Vic — 4-level study with stage house, sign, canopy.",
+  "referencePages": [
+    "https://qualla.com/a/the-old-vic-wp",
+    "https://www.openstreetmap.org/way/23486376",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8187/5448.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/the_old_vic/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.714000701904297,
+      -0.9300000071525574,
+      -14.31809139251709
+    ],
+    "max": [
+      29.875,
+      25.149999618530273,
+      14.162691116333008
+    ]
+  },
+  "size": [
+    59.5890007019043,
+    26.07999962568283,
+    28.480782508850098
+  ],
+  "mesh": {
+    "triangles": 9112,
+    "vertices": 18252,
+    "materials": 3,
+    "bytes": 768848,
+    "sha256": "sha256:105af232aaad30c3733d98b4f9e56123e5f35bd0f04c6880db458ab077541f8d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        35.89887074841713,
+        45.47984019875527,
+        58.343546856811635
+      ],
+      "lookAt": [
+        0.08049964904785156,
+        12.109999805688858,
+        -0.07770013809204102
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7.457226832003124,
+        27.007249981164932,
+        73.44351670181392
+      ],
+      "lookAt": [
+        0.08049964904785156,
+        12.109999805688858,
+        -0.07770013809204102
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        12.476994104244676,
+        96.72638080239295,
+        11.961956273677762
+      ],
+      "lookAt": [
+        0.08049964904785156,
+        12.109999805688858,
+        -0.07770013809204102
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9300000071525574,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.08049964904785156,
+        12.109999805688858,
+        -0.07770013809204102
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

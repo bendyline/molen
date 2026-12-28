@@ -1,0 +1,197 @@
+{
+  "id": "lake_bosumtwi",
+  "title": "Lake Bosumtwi",
+  "assetId": "molen.worldgen.structure.lake_bosumtwi",
+  "quallaRank": 269,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.40891,
+    "latitude": 6.5055
+  },
+  "visualBrief": "Lake Bosumtwi fills a near-circular meteorite impact bowl among forested highlands.",
+  "referencePages": [
+    "https://qualla.com/a/lake-bosumtwi-wp",
+    "https://qualla.com/lake-bosumtwi/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1015/986.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1016/986.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1015/987.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1016/987.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8127/7895.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ec/ecn/lake_bosumtwi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7250,
+      -44,
+      -6970
+    ],
+    "max": [
+      7250,
+      493.40283203125,
+      6970
+    ]
+  },
+  "size": [
+    14500,
+    537.40283203125,
+    13940
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:165bb3e0c4397575e161e0267d32338468452fa6692ac78756a224583882b30d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8715.809542418741,
+        8344.701416015625,
+        14215.846405342256
+      ],
+      "lookAt": [
+        0,
+        224.701416015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1795.0048313099708,
+        3849.701416015625,
+        17890.1748916989
+      ],
+      "lookAt": [
+        0,
+        224.701416015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3016.482362232493,
+        20814.701416015625,
+        2929.65171280483
+      ],
+      "lookAt": [
+        0,
+        224.701416015625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -44,
+    "scale": 69,
+    "focus": {
+      "center": [
+        0,
+        224.701416015625,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

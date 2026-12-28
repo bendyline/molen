@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballyheigue_castle",
+  "kind": "static-structure",
+  "title": "Ballyheigue Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballyheigue_castle",
+        "output": "assets/places/gc/gc3/ballyheigue_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd917eec50166d93e09eb8199755aee6fb6324b9c2581194169925a0f5cc562a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballyheigue_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.los_pinguinos_natural_monument",
+  "kind": "static-structure",
+  "title": "Los Pingüinos Natural Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.los_pinguinos_natural_monument",
+        "output": "assets/places/4q/4qt/los_pinguinos_natural_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74944f45948e66c2630e2d1cb0d781264c5b1d542908f1f0791d141968f3e8d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "los_pinguinos_natural_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

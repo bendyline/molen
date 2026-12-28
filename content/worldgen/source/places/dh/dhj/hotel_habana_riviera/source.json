@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_habana_riviera",
+  "kind": "static-structure",
+  "title": "Hotel Habana Riviera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_habana_riviera",
+        "output": "assets/places/dh/dhj/hotel_habana_riviera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccfd21ba8c59d91988a4edc2451b4d097dd6d673063e1e9e1f4ede0597fcd2b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_habana_riviera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

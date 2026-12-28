@@ -1,0 +1,238 @@
+{
+  "id": "cape_horn",
+  "title": "Cape Horn",
+  "assetId": "molen.worldgen.structure.cape_horn",
+  "quallaRank": 129,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -67.289166666667,
+    "latitude": -55.98
+  },
+  "visualBrief": "The high southern promontory on Hornos Island seen across the Drake Passage.",
+  "referencePages": [
+    "https://qualla.com/a/cape-horn-wp",
+    "https://qualla.com/cape-horn/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2563/5639.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2564/5639.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2565/5639.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2563/5640.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2564/5640.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2565/5640.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2563/5641.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2564/5641.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2565/5641.png",
+    "https://www.openstreetmap.org/way/10461028/history/34",
+    "https://www.openstreetmap.org/node/3943254242/history/14",
+    "https://commons.wikimedia.org/wiki/File:Cape_Horn_(js)_1.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5129/11280.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "moor": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.35,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/4w/4w0/cape_horn/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "moor": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "moor": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "moor": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The southern coastline is sampled from the OSM shore. Water is set at sea level, ignoring spurious negative Terrarium soundings.",
+    "Mottled grass, steep rock faces and the irregular foam strip are interpreted. The angled shore and inner ridges use measured elevations with small erosion detail."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2340,
+      -17,
+      -2550
+    ],
+    "max": [
+      2340,
+      375.7482604980469,
+      2550
+    ]
+  },
+  "size": [
+    4680,
+    392.7482604980469,
+    5100
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186408,
+    "sha256": "sha256:173fa7cf82a7a5a08350e048073ed33d56d6e0762941f6a23e01f5465a525c29"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3065.5605976783163,
+        3035.374130249024,
+        5000.056321879
+      ],
+      "lookAt": [
+        0,
+        179.37413024902344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        631.3465268745414,
+        1454.3741302490234,
+        6292.406341218235
+      ],
+      "lookAt": [
+        0,
+        179.37413024902344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1060.9696584403941,
+        7421.374130249023,
+        1030.4292231244574
+      ],
+      "lookAt": [
+        0,
+        179.37413024902344,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        179.37413024902344,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

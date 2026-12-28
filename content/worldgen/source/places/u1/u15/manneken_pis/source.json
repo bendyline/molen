@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.manneken_pis",
+  "kind": "static-structure",
+  "title": "Manneken Pis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.manneken_pis",
+        "output": "assets/places/u1/u15/manneken_pis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ac4e94a308b62187c523097ea2f3754bb8f8f86d0f44829ab268411e27f27f86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "manneken_pis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

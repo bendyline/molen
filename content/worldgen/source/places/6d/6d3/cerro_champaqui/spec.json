@@ -1,0 +1,167 @@
+{
+  "id": "cerro_champaqui",
+  "title": "Cerro Champaquí",
+  "assetId": "molen.worldgen.structure.cerro_champaqui",
+  "quallaRank": 300,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.93333333,
+    "latitude": -31.98333333
+  },
+  "visualBrief": "Grey rock crowns the long high ridge of the Sierras Grandes at about 2,790 metres.",
+  "referencePages": [
+    "https://qualla.com/a/cerro-champaqui-wp",
+    "https://qualla.com/cerro-champaqui/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1308/2432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1309/2432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5236/9729.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6d/6d3/cerro_champaqui/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2790 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3110,
+      -1211,
+      -2670
+    ],
+    "max": [
+      3110,
+      205.32464599609375,
+      2670
+    ]
+  },
+  "size": [
+    6220,
+    1416.3246459960938,
+    5340
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:55181060605954bdfee70870e68c7cc5018325934346e41612aa8291a55bdd04"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3738.781748541005,
+        2980.362322998047,
+        6098.107906291643
+      ],
+      "lookAt": [
+        0,
+        -502.8376770019531,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        769.9951759136565,
+        1052.1623229980469,
+        7674.268125956357
+      ],
+      "lookAt": [
+        0,
+        -502.8376770019531,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1293.966916764559,
+        8329.562322998047,
+        1256.7195623204168
+      ],
+      "lookAt": [
+        0,
+        -502.8376770019531,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1211,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -502.8376770019531,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

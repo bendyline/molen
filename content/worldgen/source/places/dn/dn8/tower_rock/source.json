@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tower_rock",
+  "kind": "static-structure",
+  "title": "Tower Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tower_rock",
+        "output": "assets/places/dn/dn8/tower_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ad671b0eeeb438dd84647d8d5912c9ee96c3150e6c108ef6b5e9c7846603025"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tower_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

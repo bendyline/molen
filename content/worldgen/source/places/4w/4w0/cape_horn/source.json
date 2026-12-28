@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_horn",
+  "kind": "static-structure",
+  "title": "Cape Horn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_horn",
+        "output": "assets/places/4w/4w0/cape_horn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:173fa7cf82a7a5a08350e048073ed33d56d6e0762941f6a23e01f5465a525c29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_horn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

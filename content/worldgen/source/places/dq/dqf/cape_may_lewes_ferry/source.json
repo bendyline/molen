@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_may_lewes_ferry",
+  "kind": "static-structure",
+  "title": "Cape May-Lewes Ferry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_may_lewes_ferry",
+        "output": "assets/places/dq/dqf/cape_may_lewes_ferry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12ad661f167fad518918ed871896f7bbf24c87dad251c1d9a9db1886d0cb522c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_may_lewes_ferry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

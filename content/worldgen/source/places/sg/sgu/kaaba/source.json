@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaaba",
+  "kind": "static-structure",
+  "title": "Kaaba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaaba",
+        "output": "assets/places/sg/sgu/kaaba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3f76e29c32ff90b07b4334e4b5a0fc0dcc26282d28d4ac9e3f38a9086cf7c01"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaaba",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

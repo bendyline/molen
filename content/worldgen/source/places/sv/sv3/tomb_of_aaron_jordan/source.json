@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_aaron_jordan",
+  "kind": "static-structure",
+  "title": "Tomb of Aaron (Jordan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_aaron_jordan",
+        "output": "assets/places/sv/sv3/tomb_of_aaron_jordan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e4489e3dc70c5bc78d10c5a89f2dd0884d614e33a84c6bbe001dc737f14d534"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_aaron_jordan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

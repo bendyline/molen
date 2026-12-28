@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arrowhead_monument",
+  "kind": "static-structure",
+  "title": "Arrowhead Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arrowhead_monument",
+        "output": "assets/places/dn/dnm/arrowhead_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5158c1a85056f417f4153d55481b98c838da638f7434fae283d5a0e219fc4401"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arrowhead_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

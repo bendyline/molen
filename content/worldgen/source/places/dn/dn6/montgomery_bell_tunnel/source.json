@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montgomery_bell_tunnel",
+  "kind": "static-structure",
+  "title": "Montgomery Bell Tunnel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montgomery_bell_tunnel",
+        "output": "assets/places/dn/dn6/montgomery_bell_tunnel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:66d85e47d53cde863a294393c1498d3fb4ee0b843ce4446426c8c52b3e368283"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montgomery_bell_tunnel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

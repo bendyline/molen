@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khone_phapheng_falls",
+  "kind": "static-structure",
+  "title": "Khone Phapheng Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khone_phapheng_falls",
+        "output": "assets/places/w6/w67/khone_phapheng_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0628cd3b8709a3749cddaab0673c35e67fe1f39fc69df72c76f6153019c44b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khone_phapheng_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saruhashi_bridge",
+  "kind": "static-structure",
+  "title": "Saruhashi Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saruhashi_bridge",
+        "output": "assets/places/xn/xn6/saruhashi_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b75d025cceeecc4c4993728d5b02fcaf2990c190e5046f5f19efd6177835241f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saruhashi_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

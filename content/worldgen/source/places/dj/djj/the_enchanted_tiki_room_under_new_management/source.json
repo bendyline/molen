@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_enchanted_tiki_room_under_new_management",
+  "kind": "static-structure",
+  "title": "The Enchanted Tiki Room (Under New Management)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_enchanted_tiki_room_under_new_management",
+        "output": "assets/places/dj/djj/the_enchanted_tiki_room_under_new_management/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d48fbacd31b3b874a7f71eb8e5bdf69ac77a1e76b36431752ea6e8d454723df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_enchanted_tiki_room_under_new_management",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

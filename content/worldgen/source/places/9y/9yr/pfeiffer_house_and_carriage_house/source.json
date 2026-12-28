@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pfeiffer_house_and_carriage_house",
+  "kind": "static-structure",
+  "title": "Pfeiffer House and Carriage House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pfeiffer_house_and_carriage_house",
+        "output": "assets/places/9y/9yr/pfeiffer_house_and_carriage_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b82a3414f9ada282469f4f94603cd13469ffd12a1754fcd9165a65320fb0c1c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pfeiffer_house_and_carriage_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

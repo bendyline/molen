@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sugarloaf_mountain_florida",
+  "kind": "static-structure",
+  "title": "Sugarloaf Mountain (Florida)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sugarloaf_mountain_florida",
+        "output": "assets/places/dj/djj/sugarloaf_mountain_florida/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17aabd5691c54bc5bc034ed5d44aea02add2903cf03cf9abb8f8eb2dfa7566fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sugarloaf_mountain_florida",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

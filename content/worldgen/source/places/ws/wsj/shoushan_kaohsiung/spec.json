@@ -1,0 +1,201 @@
+{
+  "id": "shoushan_kaohsiung",
+  "title": "Shoushan (Kaohsiung)",
+  "assetId": "molen.worldgen.structure.shoushan_kaohsiung",
+  "quallaRank": 339,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.262606,
+    "latitude": 22.645541
+  },
+  "visualBrief": "The forested Shoushan ridge above Kaohsiung Harbor.",
+  "referencePages": [
+    "https://qualla.com/a/shoushan-kaohsiung-wp",
+    "https://qualla.com/shoushan-kaohsiung/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13664/7132.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13665/7132.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13664/7133.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13665/7133.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13664/7134.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13665/7134.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsj/shoushan_kaohsiung/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1030,
+      -4,
+      -1370
+    ],
+    "max": [
+      1030,
+      359.6626281738281,
+      1370
+    ]
+  },
+  "size": [
+    2060,
+    363.6626281738281,
+    2740
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:191b758f39893d2ad17a2726a914da969fa2fbd33f0a6fff3c9cc404084bf638"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2969.7822148867785,
+        1712.2313140869142,
+        1053.1830781693077
+      ],
+      "lookAt": [
+        0,
+        177.83131408691406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3377.361183788183,
+        862.8313140869141,
+        -370.2933894101861
+      ],
+      "lookAt": [
+        0,
+        177.83131408691406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -659.9132105929197,
+        4068.631314086914,
+        442.61011566043624
+      ],
+      "lookAt": [
+        0,
+        177.83131408691406,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        177.83131408691406,
+        0
+      ]
+    },
+    "cameraYaw": -1.68
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "perce_rock",
+  "title": "Percé Rock",
+  "assetId": "molen.worldgen.structure.perce_rock",
+  "quallaRank": 404,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.199444444444,
+    "latitude": 48.523888888889
+  },
+  "visualBrief": "A 433 m limestone sea stack rising up to 88 m, with a 15 m opening and a smaller detached stack.",
+  "referencePages": [
+    "https://qualla.com/a/perce-rock-wp",
+    "https://www.openstreetmap.org/#map=15/48.523888888889/-64.199444444444",
+    "https://qualla.com/perce-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10539/11318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10540/11318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10539/11319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10540/11319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5270/5659.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f8/f8d/perce_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain pixels severely smooth the bluff. The sea surface replaces their low island return. The bluff is reconstructed to reported length and peak height. Cross sections, arch position and detached stack profile are interpretive."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -370,
+      -7,
+      -290.5
+    ],
+    "max": [
+      370,
+      88.071533203125,
+      290.5
+    ]
+  },
+  "size": [
+    740,
+    95.071533203125,
+    581
+  ],
+  "mesh": {
+    "triangles": 45432,
+    "vertices": 136296,
+    "materials": 2,
+    "bytes": 5453780,
+    "sha256": "sha256:5fb962da2e4c12a0be0a2160958f64a1f02157a28d41cb4b1f49b1d6179883e5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -347.0041455536942,
+        232.9357666015625,
+        777.0386882057743
+      ],
+      "lookAt": [
+        0,
+        40.5357666015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -701.3482326146035,
+        225.5357666015625,
+        591.6928397474251
+      ],
+      "lookAt": [
+        0,
+        40.5357666015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -36.30653210977734,
+        1091.3357666015625,
+        211.5064909787917
+      ],
+      "lookAt": [
+        0,
+        40.5357666015625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        40.5357666015625,
+        0
+      ]
+    },
+    "cameraYaw": -0.87
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_sao_tiago_da_barra",
+  "kind": "static-structure",
+  "title": "Fort São Tiago da Barra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_sao_tiago_da_barra",
+        "output": "assets/places/we/web/fort_sao_tiago_da_barra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b8b2a0c634af639e73179cc3d9e831d55c26185341c337f7854ffe8c8c33c53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_sao_tiago_da_barra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

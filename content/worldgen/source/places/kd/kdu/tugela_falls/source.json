@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tugela_falls",
+  "kind": "static-structure",
+  "title": "Tugela Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tugela_falls",
+        "output": "assets/places/kd/kdu/tugela_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37aa696bcaf40bc40fdaf505e5be550b38a438b19e7e0452b2928c7306207870"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tugela_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

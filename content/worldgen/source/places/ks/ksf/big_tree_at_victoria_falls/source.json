@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.big_tree_at_victoria_falls",
+  "kind": "static-structure",
+  "title": "Big Tree at Victoria Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.big_tree_at_victoria_falls",
+        "output": "assets/places/ks/ksf/big_tree_at_victoria_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53a15b58d6056ad8ad3773633d93b625aff044f852885a1534e51ed0095459ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "big_tree_at_victoria_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

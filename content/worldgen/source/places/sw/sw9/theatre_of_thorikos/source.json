@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theatre_of_thorikos",
+  "kind": "static-structure",
+  "title": "Theatre of Thorikos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theatre_of_thorikos",
+        "output": "assets/places/sw/sw9/theatre_of_thorikos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e6302c711f5503f40d3d63039a2163775a08cb3fc87487752165b6bc39da609"
+      }
+    ],
+    "generators": [
+      {
+        "id": "theatre_of_thorikos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

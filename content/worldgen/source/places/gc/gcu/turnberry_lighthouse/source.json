@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turnberry_lighthouse",
+  "kind": "static-structure",
+  "title": "Turnberry Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turnberry_lighthouse",
+        "output": "assets/places/gc/gcu/turnberry_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6df39ab9aff1bc8b6319b9c8686db9a3f3d6e7ac32445d2ae5dbddb32ef221a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turnberry_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

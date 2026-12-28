@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baan_dam_museum",
+  "kind": "static-structure",
+  "title": "Baan Dam Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baan_dam_museum",
+        "output": "assets/places/w5/w5x/baan_dam_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e0fbd37d9b322d6d1318d1ac28f91d067259bb58824c41f462614ce321e425a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baan_dam_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

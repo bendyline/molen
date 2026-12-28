@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.musgrave_telegraph_station",
+  "kind": "static-structure",
+  "title": "Musgrave Telegraph Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.musgrave_telegraph_station",
+        "output": "assets/places/rj/rjq/musgrave_telegraph_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a1e8cf455c19c38e9a9de2c2781fe7acd6bcb75798f529ca65bebfd14cf24f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "musgrave_telegraph_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

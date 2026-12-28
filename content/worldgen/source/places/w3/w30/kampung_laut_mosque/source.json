@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kampung_laut_mosque",
+  "kind": "static-structure",
+  "title": "Kampung Laut Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kampung_laut_mosque",
+        "output": "assets/places/w3/w30/kampung_laut_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44ca5d7d52a5e688b09af7be1ce7fbf6f1033320819079774eb889b51ebb7335"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kampung_laut_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

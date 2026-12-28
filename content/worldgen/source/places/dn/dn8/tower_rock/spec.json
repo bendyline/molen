@@ -1,0 +1,197 @@
+{
+  "id": "tower_rock",
+  "title": "Tower Rock",
+  "assetId": "molen.worldgen.structure.tower_rock",
+  "quallaRank": 658,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.515097,
+    "latitude": 37.6317168
+  },
+  "visualBrief": "Tower Rock, a steep-sided Mississippi island opposite the Illinois shore.",
+  "referencePages": [
+    "https://qualla.com/a/tower-rock-wp",
+    "https://qualla.com/tower-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8235/12681.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8236/12681.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8235/12682.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8236/12682.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4118/6340.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.33,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dn8/tower_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The tiny offshore limestone mass is unresolved in the local DEM. Size and outline estimated at the story pin. River bank follows the 104 m plain."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -406,
+      -5,
+      -393
+    ],
+    "max": [
+      406,
+      68,
+      393
+    ]
+  },
+  "size": [
+    812,
+    73,
+    786
+  ],
+  "mesh": {
+    "triangles": 43840,
+    "vertices": 131520,
+    "materials": 2,
+    "bytes": 5262724,
+    "sha256": "sha256:9ad671b0eeeb438dd84647d8d5912c9ee96c3150e6c108ef6b5e9c7846603025"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        488.0853343754496,
+        486.22,
+        796.0873986991663
+      ],
+      "lookAt": [
+        0,
+        31.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        100.52027055335836,
+        234.5,
+        1001.8497939351386
+      ],
+      "lookAt": [
+        0,
+        31.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        168.9230122850196,
+        1184.54,
+        164.06049591707048
+      ],
+      "lookAt": [
+        0,
+        31.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        31.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

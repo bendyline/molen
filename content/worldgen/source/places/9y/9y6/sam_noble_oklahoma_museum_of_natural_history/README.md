@@ -1,0 +1,7 @@
+# Sam Noble Oklahoma Museum of Natural History
+
+Sam Noble Oklahoma Museum of Natural History — 2-level study with canopy, display skeleton, flag.
+
+Qualla sam-noble-oklahoma-museum-of-natural-history-wp. Named physical feature
+
+See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y6/sam_noble_oklahoma_museum_of_natural_history/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sam_noble_oklahoma_museum_of_natural_history`.

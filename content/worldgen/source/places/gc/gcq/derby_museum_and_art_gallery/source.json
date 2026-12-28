@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.derby_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "Derby Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.derby_museum_and_art_gallery",
+        "output": "assets/places/gc/gcq/derby_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6dfdfa778713cc85873ce2c17ac8a65f079062dcf7701365becbec9219e8ecd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "derby_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

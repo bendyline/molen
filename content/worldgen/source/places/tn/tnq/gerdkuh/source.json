@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gerdkuh",
+  "kind": "static-structure",
+  "title": "Gerdkuh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gerdkuh",
+        "output": "assets/places/tn/tnq/gerdkuh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c510a1d6db854a7bbaed047736719ac3424b49282f2c23ffe3245f000bcd5009"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gerdkuh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

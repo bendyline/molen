@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kata_tjuta",
+  "kind": "static-structure",
+  "title": "Kata Tjuta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kata_tjuta",
+        "output": "assets/places/qg/qgs/kata_tjuta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33a473a028905ef8eda1ce6e82cac7547c0802f3b9d6b32ef65156a74a798d61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kata_tjuta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "mount_damavand",
+  "title": "Mount Damavand",
+  "assetId": "molen.worldgen.structure.mount_damavand",
+  "quallaRank": 226,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 52.109166666667,
+    "latitude": 35.955277777778
+  },
+  "visualBrief": "Snow-capped Damavand rises to 5,609 m from the Alborz, with a small vent on the crown.",
+  "referencePages": [
+    "https://qualla.com/a/mount-damavand-wp",
+    "https://qualla.com/mount-damavand/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1319/804.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1320/804.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1319/805.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1320/805.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10563/6436.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tn/tnm/mount_damavand/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 5609 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8400,
+      -4089,
+      -8250
+    ],
+    "max": [
+      8400,
+      1.5125402212142944,
+      8250
+    ]
+  },
+  "size": [
+    16800,
+    4090.5125402212143,
+    16500
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:2608972022dc9ab351583221bccbe5daaf4079332dc1a32cabbe255e0991e48e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        10098.317262940336,
+        7364.256270110607,
+        16470.773766189646
+      ],
+      "lookAt": [
+        0,
+        -2043.7437298893929,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2079.729735586725,
+        2156.256270110607,
+        20727.92677107183
+      ],
+      "lookAt": [
+        0,
+        -2043.7437298893929,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3494.9588748624747,
+        21812.256270110607,
+        3394.3550879393893
+      ],
+      "lookAt": [
+        0,
+        -2043.7437298893929,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4089,
+    "scale": 80,
+    "focus": {
+      "center": [
+        0,
+        -2043.7437298893929,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

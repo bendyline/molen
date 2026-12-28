@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chirundu_bridge",
+  "kind": "static-structure",
+  "title": "Chirundu Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chirundu_bridge",
+        "output": "assets/places/kt/kth/chirundu_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a2ff67ac5bfb2a75470e1d4490882ce93e5f5dab96f80a5db0ececd5a3fad29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chirundu_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

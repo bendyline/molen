@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gold_dome",
+  "kind": "static-structure",
+  "title": "Gold Dome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gold_dome",
+        "output": "assets/places/9y/9y6/gold_dome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fdfdc385c28b9f58f61732c41771bcec0de24470a7e7685146af1c8a2ef4621"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gold_dome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swartberg_pass",
+  "kind": "static-structure",
+  "title": "Swartberg Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swartberg_pass",
+        "output": "assets/places/k6/k6p/swartberg_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de959e750532be5acd3f44cc5fc62b4911b5e5a183e7d3985d0689c3d98a32f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swartberg_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

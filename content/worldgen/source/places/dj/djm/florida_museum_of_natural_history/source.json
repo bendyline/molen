@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.florida_museum_of_natural_history",
+  "kind": "static-structure",
+  "title": "Florida Museum of Natural History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.florida_museum_of_natural_history",
+        "output": "assets/places/dj/djm/florida_museum_of_natural_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e74da952e3aafc0bea5290dec00db4c56b40986f81dbb8f93d880f822b25c11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "florida_museum_of_natural_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

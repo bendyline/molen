@@ -1,0 +1,200 @@
+{
+  "id": "harvey_point_defense_testing_activity",
+  "title": "Harvey Point Defense Testing Activity",
+  "assetId": "molen.worldgen.structure.harvey_point_defense_testing_activity",
+  "quallaRank": 442,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.33,
+    "latitude": 36.1
+  },
+  "visualBrief": "Low coastal peninsula and clearing of Harvey Point on Albemarle Sound.",
+  "referencePages": [
+    "https://qualla.com/a/harvey-point-defense-testing-activity-wp",
+    "https://qualla.com/harvey-point-defense-testing-activity/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2358/3213.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2359/3213.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2358/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2359/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4718/6428.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dq3/harvey_point_defense_testing_activity/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Locational landscape only. Generalized land cover and shore. No internal installations inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2275,
+      -9,
+      -2170
+    ],
+    "max": [
+      2275,
+      6.440000057220459,
+      2170
+    ]
+  },
+  "size": [
+    4550,
+    15.440000057220459,
+    4340
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:a8f0d25c68476a15a3168d1835f8948589f0b8d7c950560dbf396c2dd40d8f98"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2734.9609253796743,
+        2546.7200000286107,
+        4460.834561676363
+      ],
+      "lookAt": [
+        0,
+        -1.2799999713897705,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        563.2601367214046,
+        1136.2200000286102,
+        5613.813500498622
+      ],
+      "lookAt": [
+        0,
+        -1.2799999713897705,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        946.5513619419202,
+        6459.72000002861,
+        919.3045029835846
+      ],
+      "lookAt": [
+        0,
+        -1.2799999713897705,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -9,
+    "scale": 22,
+    "focus": {
+      "center": [
+        0,
+        -1.2799999713897705,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

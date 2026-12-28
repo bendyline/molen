@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sletringen_lighthouse",
+  "kind": "static-structure",
+  "title": "Sletringen Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sletringen_lighthouse",
+        "output": "assets/places/u5/u5m/sletringen_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2c6eef9bda3c1648be25f2e51de3a60c5f596e0d5e337748f6e46853ad06899"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sletringen_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

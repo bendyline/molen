@@ -1,0 +1,169 @@
+{
+  "id": "mount_rungwe",
+  "title": "Mount Rungwe",
+  "assetId": "molen.worldgen.structure.mount_rungwe",
+  "quallaRank": 334,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.668055555556,
+    "latitude": -9.135
+  },
+  "visualBrief": "The summit caldera country of Mount Rungwe rises to 2,981 m in the East African Rift.",
+  "referencePages": [
+    "https://qualla.com/a/mount-rungwe-wp",
+    "https://qualla.com/mount-rungwe/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2430/2151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2430/2152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9724/8609.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kw/kwr/mount_rungwe/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2981 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5500,
+      -1497,
+      -4500
+    ],
+    "max": [
+      5500,
+      25,
+      4500
+    ]
+  },
+  "size": [
+    11000,
+    1522,
+    9000
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185468,
+    "sha256": "sha256:f5019203e951fabcd82615a1f72b263ae0bde841b2dc3d40134c109cfae5062a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -8622.730314295177,
+        5533.999999999999,
+        9255.864191253833
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -12713.013132592967,
+        2014,
+        4942.5597710618285
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1529.3674681474076,
+        14884,
+        2799.488372430289
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1497,
+    "scale": 52,
+    "focus": {
+      "center": [
+        0,
+        -736,
+        0
+      ]
+    },
+    "cameraYaw": -1.2
+  }
+}

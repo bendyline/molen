@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shizuoka_sengen_shrine",
+  "kind": "static-structure",
+  "title": "Shizuoka Sengen Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shizuoka_sengen_shrine",
+        "output": "assets/places/xn/xn4/shizuoka_sengen_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0fbb1bb812fc1c657ba101b041b52260309b6fc29f4c973e26b2a734862525fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shizuoka_sengen_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

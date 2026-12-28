@@ -1,0 +1,165 @@
+{
+  "id": "kondana_caves",
+  "title": "Kondana Caves",
+  "assetId": "molen.worldgen.structure.kondana_caves",
+  "quallaRank": 135,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.38440647,
+    "latitude": 18.8393629
+  },
+  "visualBrief": "Kondana’s basalt chaitya with a horseshoe opening, recessed nave, dagoba and fragments of the adjacent cells.",
+  "referencePages": [
+    "https://qualla.com/a/kondana-caves-wp",
+    "https://qualla.com/a/kondana-caves-wp",
+    "https://www.openstreetmap.org/node/4982135572",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11531/7318.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/te/tek/kondana_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Outer rock, eroded portal, partial flanking cells, pillar spacing and tones are interpretive. The focus is the first chaitya in the group."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.53739356994629,
+      -1.7999999523162842,
+      -24.826274871826172
+    ],
+    "max": [
+      16.318143844604492,
+      14.59000015258789,
+      9
+    ]
+  },
+  "size": [
+    32.85553741455078,
+    16.390000104904175,
+    33.82627487182617
+  ],
+  "mesh": {
+    "triangles": 9444,
+    "vertices": 21360,
+    "materials": 1,
+    "bytes": 883808,
+    "sha256": "sha256:a1f856a5dfef1ebecd59cc94a35b254b49b0f779006d7bea2169db74655956c5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9.514442616968912,
+        17.55767080783844,
+        29.77776515312459
+      ],
+      "lookAt": [
+        -0.10962486267089844,
+        6.395000100135803,
+        -7.913137435913086
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8.44272666884452,
+        14.851568818092346,
+        33.19534436797426
+      ],
+      "lookAt": [
+        -0.10962486267089844,
+        6.395000100135803,
+        -7.913137435913086
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.593357351654835,
+        54.428310418128966,
+        0.695613762842207
+      ],
+      "lookAt": [
+        -0.10962486267089844,
+        6.395000100135803,
+        -7.913137435913086
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7999999523162842,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.10962486267089844,
+        6.395000100135803,
+        -7.913137435913086
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

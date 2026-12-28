@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.te_papa",
+  "kind": "static-structure",
+  "title": "Te Papa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.te_papa",
+        "output": "assets/places/rb/rbs/te_papa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3dce1cc4a842db716ca0d5a2c141f176d585b440a3a0671c5e9e5587b72452d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "te_papa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.olkiluoto_nuclear_power_plant",
+  "kind": "static-structure",
+  "title": "Olkiluoto Nuclear Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.olkiluoto_nuclear_power_plant",
+        "output": "assets/places/u6/u6z/olkiluoto_nuclear_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:201593ec1ea1d21cde5f3b0f0268b16d78d2d7e36a7c05fb9cbbe46cb584d293"
+      }
+    ],
+    "generators": [
+      {
+        "id": "olkiluoto_nuclear_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

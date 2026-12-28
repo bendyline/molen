@@ -1,0 +1,195 @@
+{
+  "id": "tugela_falls",
+  "title": "Tugela Falls",
+  "assetId": "molen.worldgen.structure.tugela_falls",
+  "quallaRank": 265,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.8941,
+    "latitude": -28.7522
+  },
+  "visualBrief": "The Tugela River spills over the Drakensberg escarpment in five tiers with a combined drop of about 948 m.",
+  "referencePages": [
+    "https://qualla.com/a/tugela-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-28.7522/28.8941",
+    "https://qualla.com/tugela-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4753/4779.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9507/9559.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kd/kdu/tugela_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1760,
+      -1230,
+      -1655
+    ],
+    "max": [
+      1760,
+      173,
+      1655
+    ]
+  },
+  "size": [
+    3520,
+    1403,
+    3310
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185932,
+    "sha256": "sha256:37aa696bcaf40bc40fdaf505e5be550b38a438b19e7e0452b2928c7306207870"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3179.926959184676,
+        1407.5000000000002,
+        -2504.8689654851205
+      ],
+      "lookAt": [
+        0,
+        -528.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4262.244110949507,
+        351.5,
+        -940.6137244779343
+      ],
+      "lookAt": [
+        0,
+        -528.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        620.6898322690605,
+        4469.9,
+        -810.4176528912765
+      ],
+      "lookAt": [
+        0,
+        -528.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1230,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        -528.5,
+        0
+      ]
+    },
+    "cameraYaw": 1.788
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.macon_speedway",
+  "kind": "static-structure",
+  "title": "Macon Speedway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.macon_speedway",
+        "output": "assets/places/dp/dp0/macon_speedway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fda831904acaebaa1e6f9fe97a06023eda83480d9541ddf64368f5e66de85b3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "macon_speedway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_moco",
+  "kind": "static-structure",
+  "title": "Mount Moco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_moco",
+        "output": "assets/places/km/kmf/mount_moco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:382b1bbaf02df5a71240fe8617a095d1747a84bd4c9066eb114582d462efb291"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_moco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

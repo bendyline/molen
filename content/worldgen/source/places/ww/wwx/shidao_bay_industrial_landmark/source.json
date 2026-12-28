@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shidao_bay_industrial_landmark",
+  "kind": "static-structure",
+  "title": "Shidao Bay Nuclear Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shidao_bay_industrial_landmark",
+        "output": "assets/places/ww/wwx/shidao_bay_industrial_landmark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cfe8c1988201bca75f886a6c69875a7e6ded931a1ca88714b0451c444f6446e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shidao_bay_industrial_landmark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

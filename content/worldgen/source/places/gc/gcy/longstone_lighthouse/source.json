@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longstone_lighthouse",
+  "kind": "static-structure",
+  "title": "Longstone Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longstone_lighthouse",
+        "output": "assets/places/gc/gcy/longstone_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0e07fdc0c3ad6475f71429655ef070f08daede96a8ea3d75d63bbfa885f92e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longstone_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "chappal_waddi",
+  "title": "Chappal Waddi",
+  "assetId": "molen.worldgen.structure.chappal_waddi",
+  "quallaRank": 204,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.715,
+    "latitude": 7.0361111111111
+  },
+  "visualBrief": "Grassy upper plateau, cut valleys and the 2,419 m summit along the Cameroon frontier.",
+  "referencePages": [
+    "https://qualla.com/a/chappal-waddi-wp",
+    "https://qualla.com/chappal-waddi/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4361/3934.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4362/3934.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4363/3934.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4361/3935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4362/3935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4363/3935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4361/3936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4362/3936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4363/3936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8725/7870.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/s3/s32/chappal_waddi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2419 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3060,
+      -1155,
+      -2695
+    ],
+    "max": [
+      3060,
+      4,
+      2695
+    ]
+  },
+  "size": [
+    6120,
+    1159,
+    5390
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185468,
+    "sha256": "sha256:fb28c3eda918840473c2d55e34f3fa856a97f693e49103475544aa27df0b8517"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3678.6727172139795,
+        2851.7000000000003,
+        6000.0675862548005
+      ],
+      "lookAt": [
+        0,
+        -575.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        757.6158322494497,
+        954.5,
+        7550.887609461882
+      ],
+      "lookAt": [
+        0,
+        -575.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1273.1635901284728,
+        8114.9,
+        1236.5150677493489
+      ],
+      "lookAt": [
+        0,
+        -575.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1155,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        -575.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

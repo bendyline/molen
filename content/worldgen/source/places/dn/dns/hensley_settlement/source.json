@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hensley_settlement",
+  "kind": "static-structure",
+  "title": "Hensley Settlement",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hensley_settlement",
+        "output": "assets/places/dn/dns/hensley_settlement/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e727d98f49f139c984fa194966463bad2deadc7ece5dd6fb3e571f269530a0d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hensley_settlement",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

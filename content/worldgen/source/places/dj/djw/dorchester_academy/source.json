@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dorchester_academy",
+  "kind": "static-structure",
+  "title": "Dorchester Academy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dorchester_academy",
+        "output": "assets/places/dj/djw/dorchester_academy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:851fb8a4b7fce7e74fc2f30b45258e1dc41719d0ee3736bf74578fe66c92970f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dorchester_academy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

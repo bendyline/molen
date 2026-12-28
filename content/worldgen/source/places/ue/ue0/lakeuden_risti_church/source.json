@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lakeuden_risti_church",
+  "kind": "static-structure",
+  "title": "Lakeuden Risti Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lakeuden_risti_church",
+        "output": "assets/places/ue/ue0/lakeuden_risti_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5e2f80f688f4f33e5234fc993c34ee64a30bab9b5f59f0bb4a21fac836915ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lakeuden_risti_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

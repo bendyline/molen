@@ -1,0 +1,169 @@
+{
+  "id": "mount_hiei",
+  "title": "Mount Hiei",
+  "assetId": "molen.worldgen.structure.mount_hiei",
+  "quallaRank": 271,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.83833333333334,
+    "latitude": 35.06666666666667
+  },
+  "visualBrief": "A wooded 848 m ridgeline separating Kyoto and the Lake Biwa basin.",
+  "referencePages": [
+    "https://qualla.com/a/mount-hiei-wp",
+    "https://qualla.com/mount-hiei/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7186/3242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7186/3243.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3243.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14374/6485.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn0/mount_hiei/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 848 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2170,
+      -754,
+      -1870
+    ],
+    "max": [
+      2170,
+      29.424596786499023,
+      1870
+    ]
+  },
+  "size": [
+    4340,
+    783.424596786499,
+    3740
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:9ac84a4038e0ad6af8aa7c115df642ca81e417b901af5bbd11b2ccea30243a8d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2608.7319595929202,
+        2068.1122983932496,
+        4254.949889598993
+      ],
+      "lookAt": [
+        0,
+        -362.2877016067505,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        537.2635150265705,
+        722.7122983932495,
+        5354.714415860223
+      ],
+      "lookAt": [
+        0,
+        -362.2877016067505,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        902.8643760061393,
+        5800.512298393249,
+        876.8750643843423
+      ],
+      "lookAt": [
+        0,
+        -362.2877016067505,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -754,
+    "scale": 21,
+    "focus": {
+      "center": [
+        0,
+        -362.2877016067505,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

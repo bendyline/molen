@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tswaing_crater",
+  "kind": "static-structure",
+  "title": "Tswaing crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tswaing_crater",
+        "output": "assets/places/ke/ke7/tswaing_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6fc7de4721323d7fd3d6b584e139c9eb4570ef43b2053b07808bbe273b317e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tswaing_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

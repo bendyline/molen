@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_library_of_china",
+  "kind": "static-structure",
+  "title": "National Library of China",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_library_of_china",
+        "output": "assets/places/wx/wx4/national_library_of_china/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0eae4970fcf872aef6bdb65e6a05a6c13ee588c74440c1dd1320ab8acc3c1afe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_library_of_china",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

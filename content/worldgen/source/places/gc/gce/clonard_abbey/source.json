@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clonard_abbey",
+  "kind": "static-structure",
+  "title": "Clonard Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clonard_abbey",
+        "output": "assets/places/gc/gce/clonard_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:039c7f3c6521bc75fc7f7d2ab57cde246c7785b8c4580a7295f5e5d01860a58e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clonard_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

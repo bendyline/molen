@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ole_bull_museum_lys_en",
+  "kind": "static-structure",
+  "title": "Ole Bull Museum Lysøen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ole_bull_museum_lys_en",
+        "output": "assets/places/u4/u4e/ole_bull_museum_lys_en/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbe45c82748237a743d855044b8deb138784f77f0d481e5570d22a1d4ca7dfa9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ole_bull_museum_lys_en",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

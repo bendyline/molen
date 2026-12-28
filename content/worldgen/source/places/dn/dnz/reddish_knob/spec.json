@@ -1,0 +1,169 @@
+{
+  "id": "reddish_knob",
+  "title": "Reddish Knob",
+  "assetId": "molen.worldgen.structure.reddish_knob",
+  "quallaRank": 656,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.24175543749658,
+    "latitude": 38.462388651563245
+  },
+  "visualBrief": "Parallel Shenandoah Mountain ridges and summit clearing on the 4,397 ft state line crest.",
+  "referencePages": [
+    "https://qualla.com/a/reddish-knob-wp",
+    "https://qualla.com/reddish-knob/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1145/1572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1146/1572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1145/1573.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1146/1573.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4585/6292.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/reddish_knob/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1340 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3125,
+      -716,
+      -2690
+    ],
+    "max": [
+      3125,
+      -1.2580674886703491,
+      2690
+    ]
+  },
+  "size": [
+    6250,
+    714.7419325113297,
+    5380
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:b54eb0a17117a1f3d654d0c55cfe25b088642d9aafac0506eaae15168b17ca7a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3756.814457939113,
+        3141.3709662556653,
+        6127.520002302696
+      ],
+      "lookAt": [
+        0,
+        -358.6290337443352,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        773.7089790129185,
+        1203.8709662556648,
+        7711.282280904699
+      ],
+      "lookAt": [
+        0,
+        -358.6290337443352,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1300.207914755385,
+        8516.370966255665,
+        1262.780910691737
+      ],
+      "lookAt": [
+        0,
+        -358.6290337443352,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -716,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -358.6290337443352,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

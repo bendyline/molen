@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.treago_castle",
+  "kind": "static-structure",
+  "title": "Treago Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.treago_castle",
+        "output": "assets/places/gc/gcn/treago_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76c3942e798501c7fe8998f77896829198ad1877606fd8a24f339e62c905c0ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "treago_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

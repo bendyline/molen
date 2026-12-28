@@ -1,0 +1,167 @@
+{
+  "id": "mount_wellington_tasmania",
+  "title": "Mount Wellington (Tasmania)",
+  "assetId": "molen.worldgen.structure.mount_wellington_tasmania",
+  "quallaRank": 298,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 147.2325,
+    "latitude": -42.899166666667
+  },
+  "visualBrief": "The 1,271 m kunanyi plateau terminates in the Organ Pipes dolerite cliffs on its eastern flank.",
+  "referencePages": [
+    "https://qualla.com/a/mount-wellington-tasmania-wp",
+    "https://qualla.com/mount-wellington-tasmania/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3722/2589.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3723/2589.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14892/10357.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r2/r22/mount_wellington_tasmania/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1271 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2440,
+      -989,
+      -2255
+    ],
+    "max": [
+      2440,
+      30.699317932128906,
+      2255
+    ]
+  },
+  "size": [
+    4880,
+    1019.6993179321289,
+    4510
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:a04ab234c6e6d8bee586953745b3a63f91abbb29075075030808e241306d1cac"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5593.69226446612,
+        2253.6496589660646,
+        452.9358127283411
+      ],
+      "lookAt": [
+        0,
+        -479.15034103393555,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5218.58045989489,
+        740.8496589660645,
+        3063.2400205669887
+      ],
+      "lookAt": [
+        0,
+        -479.15034103393555,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1394.9897818880752,
+        6450.449658966064,
+        -238.31606833753378
+      ],
+      "lookAt": [
+        0,
+        -479.15034103393555,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -989,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -479.15034103393555,
+        0
+      ]
+    },
+    "cameraYaw": 1.04
+  }
+}

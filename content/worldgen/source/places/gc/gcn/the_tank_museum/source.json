@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_tank_museum",
+  "kind": "static-structure",
+  "title": "The Tank Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_tank_museum",
+        "output": "assets/places/gc/gcn/the_tank_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60cb048f27e9b99cb2dbd1103b02dbce7abe7d7bba486547f458a94e5294ae84"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_tank_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

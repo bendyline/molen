@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presidio_chapel_of_san_elizario",
+  "kind": "static-structure",
+  "title": "Presidio Chapel of San Elizario",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presidio_chapel_of_san_elizario",
+        "output": "assets/places/9t/9ts/presidio_chapel_of_san_elizario/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b13e02c64191be6ca340936f57d5e824abae24e35e412c5e9b93b8b1451246c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presidio_chapel_of_san_elizario",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

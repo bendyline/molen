@@ -1,0 +1,167 @@
+{
+  "id": "tuwaiq",
+  "title": "Tuwaiq Escarpment",
+  "assetId": "molen.worldgen.structure.tuwaiq",
+  "quallaRank": 328,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.195597,
+    "latitude": 19.924425
+  },
+  "visualBrief": "An excerpt of the Tuwaiq limestone escarpment above the arid Saudi interior.",
+  "referencePages": [
+    "https://qualla.com/a/tuwaiq-wp",
+    "https://qualla.com/tuwaiq/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10248/7265.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10249/7265.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10248/7266.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10249/7266.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/t5/t58/tuwaiq/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shown is a 2.51 km excerpt on the steepest scarp returns 5.9 km west and 1.12 km north of the story coordinates. The limestone bands and talus colours are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1255,
+      -57,
+      -1140
+    ],
+    "max": [
+      1255,
+      138.5996856689453,
+      1140
+    ]
+  },
+  "size": [
+    2510,
+    195.5996856689453,
+    2280
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:7f357b8472a4e0a7eb20441d07bb633db7b1f5b9d1f99910a6eb56c7f1422bdc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2070.6483563814722,
+        718.4998428344727,
+        2011.0439165305927
+      ],
+      "lookAt": [
+        0,
+        40.799842834472656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2953.6197292823267,
+        668.2998428344727,
+        981.4093207190342
+      ],
+      "lookAt": [
+        0,
+        40.799842834472656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -380.46403393862687,
+        3604.9998428344725,
+        620.5525996071141
+      ],
+      "lookAt": [
+        0,
+        40.799842834472656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -57,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        40.799842834472656,
+        0
+      ]
+    },
+    "cameraYaw": -1.25
+  }
+}

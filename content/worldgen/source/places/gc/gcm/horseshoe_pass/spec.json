@@ -1,0 +1,167 @@
+{
+  "id": "horseshoe_pass",
+  "title": "Horseshoe Pass",
+  "assetId": "molen.worldgen.structure.horseshoe_pass",
+  "quallaRank": 604,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2162,
+    "latitude": 53.0135
+  },
+  "visualBrief": "The long A542 bend through the Horseshoe Pass uplands.",
+  "referencePages": [
+    "https://qualla.com/a/horseshoe-pass-wp",
+    "https://www.openstreetmap.org/#map=15/53.0135/-3.2162",
+    "https://qualla.com/horseshoe-pass/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2011/1333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2011/1334.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8045/5336.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/horseshoe_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2320,
+      -317,
+      -2205
+    ],
+    "max": [
+      2320,
+      180.57168579101562,
+      2205
+    ]
+  },
+  "size": [
+    4640,
+    497.5716857910156,
+    4410
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:2a1a1d435adbf9a7b796b7605b7820760201ea97dedccbe02972565ba7c56ca8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2789.0590535739975,
+        2530.185842895508,
+        4549.070849709522
+      ],
+      "lookAt": [
+        0,
+        -68.21415710449219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        574.4015460191906,
+        1091.7858428955078,
+        5724.855965343649
+      ],
+      "lookAt": [
+        0,
+        -68.21415710449219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        965.2743559143978,
+        6520.585842895507,
+        937.4885480975456
+      ],
+      "lookAt": [
+        0,
+        -68.21415710449219,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -317,
+    "scale": 22,
+    "focus": {
+      "center": [
+        0,
+        -68.21415710449219,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

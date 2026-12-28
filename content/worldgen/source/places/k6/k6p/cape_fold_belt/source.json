@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_fold_belt",
+  "kind": "static-structure",
+  "title": "Cape Fold Belt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_fold_belt",
+        "output": "assets/places/k6/k6p/cape_fold_belt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82a585f389befe22c32ff3633851626a19212edb5dc240cbd5c04ffb32eb5576"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_fold_belt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

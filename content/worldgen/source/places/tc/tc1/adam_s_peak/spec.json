@@ -1,0 +1,197 @@
+{
+  "id": "adam_s_peak",
+  "title": "Adam's Peak",
+  "assetId": "molen.worldgen.structure.adam_s_peak",
+  "quallaRank": 260,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.49972222222222,
+    "latitude": 6.809444444444445
+  },
+  "visualBrief": "Sri Pada, a sharply conical 2,243 m summit with a small pilgrimage temple on top.",
+  "referencePages": [
+    "https://qualla.com/a/adam-s-peak-wp",
+    "https://qualla.com/adam-s-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5927/3940.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5928/3940.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5927/3941.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5928/3941.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11855/7881.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "temple": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tc/tc1/adam_s_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "temple": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "temple": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "temple": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Summit temple placement follows the sampled crest. Its podium, roof and bell are interpretive details."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1730,
+      -949,
+      -1905
+    ],
+    "max": [
+      1730,
+      61,
+      1905
+    ]
+  },
+  "size": [
+    3460,
+    1010,
+    3810
+  ],
+  "mesh": {
+    "triangles": 43296,
+    "vertices": 129888,
+    "materials": 2,
+    "bytes": 5197448,
+    "sha256": "sha256:1327e8b334591575e4de208cc9b67d57f0cfd90871169be346cfc3234bc033b9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2290.154093559683,
+        1689.6000000000004,
+        3735.336193403724
+      ],
+      "lookAt": [
+        0,
+        -444,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        471.65299360627506,
+        508.5,
+        4700.797678439505
+      ],
+      "lookAt": [
+        0,
+        -444,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        792.6067448348826,
+        4966.2,
+        769.791243157683
+      ],
+      "lookAt": [
+        0,
+        -444,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -949,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -444,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

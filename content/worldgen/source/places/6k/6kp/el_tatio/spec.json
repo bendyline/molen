@@ -1,0 +1,199 @@
+{
+  "id": "el_tatio",
+  "title": "El Tatio",
+  "assetId": "molen.worldgen.structure.el_tatio",
+  "quallaRank": 332,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -68.010277777778,
+    "latitude": -22.331388888889
+  },
+  "visualBrief": "El Tatio sinter aprons, geyser mouths and blue-green pools in the high, arid Andes.",
+  "referencePages": [
+    "https://qualla.com/a/el-tatio-wp",
+    "https://qualla.com/el-tatio/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10192/18469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10193/18469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10194/18469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10192/18470.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10193/18470.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10194/18470.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5096/9235.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "pool": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.28,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6k/6kp/el_tatio/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pool": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pool": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pool": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrarium controls fix the local relief. Vent sites, transient pools, minerals, mound geometry and colours are illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -730,
+      -52,
+      -630
+    ],
+    "max": [
+      730,
+      101.98824310302734,
+      630
+    ]
+  },
+  "size": [
+    1460,
+    153.98824310302734,
+    1260
+  ],
+  "mesh": {
+    "triangles": 54302,
+    "vertices": 162906,
+    "materials": 2,
+    "bytes": 6518184,
+    "sha256": "sha256:c1ab568b62522ad8c696c0b6e05f77c56f0fbe0ba1bbde4ac0edd5f174c53eb2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        877.5918573745768,
+        842.5941215515137,
+        1431.3886725379098
+      ],
+      "lookAt": [
+        0,
+        24.994121551513672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        180.73841749741774,
+        389.9941215515137,
+        1801.3555408193379
+      ],
+      "lookAt": [
+        0,
+        24.994121551513672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        303.7285688868579,
+        2098.1941215515135,
+        294.9856207375898
+      ],
+      "lookAt": [
+        0,
+        24.994121551513672,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -52,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        24.994121551513672,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

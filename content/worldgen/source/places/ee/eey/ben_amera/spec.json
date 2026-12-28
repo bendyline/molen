@@ -1,0 +1,167 @@
+{
+  "id": "ben_amera",
+  "title": "Ben Amera",
+  "assetId": "molen.worldgen.structure.ben_amera",
+  "quallaRank": 516,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -13.66666667,
+    "latitude": 21.23333333
+  },
+  "visualBrief": "The isolated granite monolith of Ben Amera emerging from ochre desert flats.",
+  "referencePages": [
+    "https://qualla.com/a/ben-amera-wp",
+    "https://qualla.com/ben-amera/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7569/7202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7570/7202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7569/7203.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7570/7203.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ee/eey/ben_amera/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "DEM summit is smoothed. Exposed relief uplifted approximately 220 m toward the story’s 633 m height above the sand. Colour and weathering estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1520,
+      -68,
+      -1290
+    ],
+    "max": [
+      1520,
+      587.6381225585938,
+      1290
+    ]
+  },
+  "size": [
+    3040,
+    655.6381225585938,
+    2580
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:c6b7c8ac37346373eed163a40de758ec42d05e124a2cbf3608e1c3f974ae3c60"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1827.3145523415847,
+        1962.219061279297,
+        2980.4257291200315
+      ],
+      "lookAt": [
+        0,
+        259.8190612792969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        376.3320473918835,
+        1019.8190612792969,
+        3750.7677014320457
+      ],
+      "lookAt": [
+        0,
+        259.8190612792969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        632.4211297370192,
+        4576.619061279297,
+        614.216634960461
+      ],
+      "lookAt": [
+        0,
+        259.8190612792969,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -68,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        259.8190612792969,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

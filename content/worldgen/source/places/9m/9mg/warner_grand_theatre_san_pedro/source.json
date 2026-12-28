@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.warner_grand_theatre_san_pedro",
+  "kind": "static-structure",
+  "title": "Warner Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.warner_grand_theatre_san_pedro",
+        "output": "assets/places/9m/9mg/warner_grand_theatre_san_pedro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11ffcf5e54aec49bd1e65649a9c2647eaae6924893768d47f60934f8c4d88c9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "warner_grand_theatre_san_pedro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

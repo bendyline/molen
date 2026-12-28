@@ -1,0 +1,195 @@
+{
+  "id": "kalambo_falls",
+  "title": "Kalambo Falls",
+  "assetId": "molen.worldgen.structure.kalambo_falls",
+  "quallaRank": 330,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.23955,
+    "latitude": -8.59642
+  },
+  "visualBrief": "The Kalambo River falls about 235 m over a single abrupt escarpment.",
+  "referencePages": [
+    "https://qualla.com/a/kalambo-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-8.59642/31.23955",
+    "https://qualla.com/kalambo-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19227/17169.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9613/8584.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kw/kwq/kalambo_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -431.5,
+      -252,
+      -461
+    ],
+    "max": [
+      431.5,
+      76.65158081054688,
+      461
+    ]
+  },
+  "size": [
+    863,
+    328.6515808105469,
+    922
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:e24693e7aa857a43dcb8207cd41e17887b1e99b9b33f205d28f028f56a16f9d5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -916.5468625279448,
+        419.42579040527346,
+        533.0834257320148
+      ],
+      "lookAt": [
+        0,
+        -87.67420959472656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1139.910309200903,
+        142.82579040527344,
+        87.71342757811944
+      ],
+      "lookAt": [
+        0,
+        -87.67420959472656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -190.6855131415757,
+        1221.5657904052734,
+        187.432919941866
+      ],
+      "lookAt": [
+        0,
+        -87.67420959472656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -252,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -87.67420959472656,
+        0
+      ]
+    },
+    "cameraYaw": -1.494
+  }
+}

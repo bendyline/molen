@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chilean_national_museum_of_natural_history",
+  "kind": "static-structure",
+  "title": "Chilean National Museum of Natural History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chilean_national_museum_of_natural_history",
+        "output": "assets/places/66/66j/chilean_national_museum_of_natural_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ff8178c0e2981bd83eaf6d05c3b1f8701ddf75ccd507a6972c931d082853fb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chilean_national_museum_of_natural_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eagle_island_lighthouses",
+  "kind": "static-structure",
+  "title": "Eagle Island lighthouses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eagle_island_lighthouses",
+        "output": "assets/places/gc/gc8/eagle_island_lighthouses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fe6e3587f9e7b3efa1e1f522be57c13bde36728cc84427a9f5ff121f7fbad72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eagle_island_lighthouses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.opium_war_museum_humen",
+  "kind": "static-structure",
+  "title": "Opium War Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.opium_war_museum_humen",
+        "output": "assets/places/ws/ws0/opium_war_museum_humen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d31cc2b4f8cc08269266430d2b1a6a9baba9f65f95fe8718eb0fea9046450ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "opium_war_museum_humen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

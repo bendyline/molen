@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.border_cave_lebombo",
+  "kind": "static-structure",
+  "title": "Border Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.border_cave_lebombo",
+        "output": "assets/places/ke/ken/border_cave_lebombo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23722a38cea3df8e91a56fb42349bddc66ec31225bd8e324ace6bb3457af8822"
+      }
+    ],
+    "generators": [
+      {
+        "id": "border_cave_lebombo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

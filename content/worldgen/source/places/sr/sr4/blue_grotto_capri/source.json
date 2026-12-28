@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blue_grotto_capri",
+  "kind": "static-structure",
+  "title": "Blue Grotto (Capri)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blue_grotto_capri",
+        "output": "assets/places/sr/sr4/blue_grotto_capri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:728fe64d06a19264db7be084aa5e854165230fa7f03aa57bd2af88988c638707"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blue_grotto_capri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fire_temple_of_yazd",
+  "kind": "static-structure",
+  "title": "Fire Temple of Yazd",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fire_temple_of_yazd",
+        "output": "assets/places/tj/tjw/fire_temple_of_yazd/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7d8a16cfb63306d1015496c228167344497204fcc6a9532441164c2751b93e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fire_temple_of_yazd",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

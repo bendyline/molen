@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arthur_kill_vertical_lift_bridge",
+  "kind": "static-structure",
+  "title": "Arthur Kill Vertical Lift Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arthur_kill_vertical_lift_bridge",
+        "output": "assets/places/dr/dr5/arthur_kill_vertical_lift_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fae48dbc93cd9ee6b6c292ff0df0fc0d7f4af8009d34de40bd4667ad7bcd46ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arthur_kill_vertical_lift_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

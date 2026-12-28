@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deception_pass_bridge",
+  "kind": "static-structure",
+  "title": "Deception Pass Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deception_pass_bridge",
+        "output": "assets/places/c2/c28/deception_pass_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccf8a1054c652cdca7bd88bb8b067cdd635a7bfee9a9b1dc3c38a9cad3b1e10e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "deception_pass_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

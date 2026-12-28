@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karmawibhangga_museum",
+  "kind": "static-structure",
+  "title": "Karmawibhangga Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karmawibhangga_museum",
+        "output": "assets/places/qq/qqw/karmawibhangga_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ade83fb6d95142f7a5e41b778b101c00976fc98b1d6adaaf6ba108f06c404c35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karmawibhangga_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

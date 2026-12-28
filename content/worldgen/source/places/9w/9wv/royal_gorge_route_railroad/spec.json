@@ -1,0 +1,196 @@
+{
+  "id": "royal_gorge_route_railroad",
+  "title": "Royal Gorge Route Railroad",
+  "assetId": "molen.worldgen.structure.royal_gorge_route_railroad",
+  "quallaRank": 612,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.24056,
+    "latitude": 38.43798
+  },
+  "visualBrief": "The Royal Gorge Route at the Cañon City terminus beside the Arkansas River. A dome car excursion train stands at the platform.",
+  "referencePages": [
+    "https://qualla.com/a/royal-gorge-route-railroad-wp",
+    "https://www.openstreetmap.org/#map=15/38.43798/-105.24056",
+    "https://qualla.com/royal-gorge-route-railroad/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6804/12588.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6804/12589.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3402/6294.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "railway": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9wv/royal_gorge_route_railroad/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "railway": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "railway": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "railway": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The scene covers the Cañon City departure station and river, not the entire gorge. The station massing and train silhouette are interpretive. Coach count, colours and platform alignment are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -209,
+      -11,
+      -196
+    ],
+    "max": [
+      209,
+      9.100000381469727,
+      196
+    ]
+  },
+  "size": [
+    418,
+    20.100000381469727,
+    392
+  ],
+  "mesh": {
+    "triangles": 47936,
+    "vertices": 143808,
+    "materials": 2,
+    "bytes": 5754260,
+    "sha256": "sha256:43822880af40f881a827b9c146d58202a9bd3faf8fc8f2799b8b8cc5a50197d1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        251.25575094696788,
+        233.13000019073488,
+        409.80853775400436
+      ],
+      "lookAt": [
+        0,
+        -0.9499998092651367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        51.74565651638398,
+        103.55000019073486,
+        515.7305589469063
+      ],
+      "lookAt": [
+        0,
+        -0.9499998092651367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        86.95790533884015,
+        592.6100001907348,
+        84.45478730706338
+      ],
+      "lookAt": [
+        0,
+        -0.9499998092651367,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -0.9499998092651367,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.philippi_covered_bridge",
+  "kind": "static-structure",
+  "title": "Philippi Covered Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.philippi_covered_bridge",
+        "output": "assets/places/dn/dnz/philippi_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6c2dcbf32fea787de4f415ffae4d05a0ed9650d49be8f416487c6236d7b14f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "philippi_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

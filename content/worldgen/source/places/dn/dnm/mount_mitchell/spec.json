@@ -1,0 +1,169 @@
+{
+  "id": "mount_mitchell",
+  "title": "Mount Mitchell",
+  "assetId": "molen.worldgen.structure.mount_mitchell",
+  "quallaRank": 211,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.26486111111112,
+    "latitude": 35.76476111111111
+  },
+  "visualBrief": "The forested north–south spine of the Black Mountains at Mount Mitchell, 6,684 ft.",
+  "referencePages": [
+    "https://qualla.com/a/mount-mitchell-wp",
+    "https://qualla.com/mount-mitchell/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2223/3222.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2224/3222.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2223/3223.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2224/3223.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4448/6446.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnm/mount_mitchell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2037 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2105,
+      -883,
+      -1985
+    ],
+    "max": [
+      2105,
+      5,
+      1985
+    ]
+  },
+  "size": [
+    4210,
+    888,
+    3970
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185464,
+    "sha256": "sha256:31cae9041f1c9fac2a26a4f13eb23801ff2ce803c0b7d342d02e5d16c00d7c75"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4786.557509846601,
+        1750.2000000000003,
+        727.316612577427
+      ],
+      "lookAt": [
+        0,
+        -439,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4306.2333779120445,
+        613.5,
+        2951.089672469514
+      ],
+      "lookAt": [
+        0,
+        -439,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1214.897261783249,
+        5539.2,
+        -120.91920158338701
+      ],
+      "lookAt": [
+        0,
+        -439,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -883,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        -439,
+        0
+      ]
+    },
+    "cameraYaw": 0.97
+  }
+}

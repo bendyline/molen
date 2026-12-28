@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golden_driller",
+  "kind": "static-structure",
+  "title": "Golden Driller",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golden_driller",
+        "output": "assets/places/9y/9y7/golden_driller/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1935a546ef4f6ba2ab22ba3238fda2e6d5e0d8ee737b7e2af40c67ca53cd58be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden_driller",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

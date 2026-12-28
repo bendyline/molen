@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hellyer_park_velodrome",
+  "kind": "static-structure",
+  "title": "Hellyer Park Velodrome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hellyer_park_velodrome",
+        "output": "assets/places/9q/9q9/hellyer_park_velodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce80dd78a2fe451f7e803002f9d7b736cb8eb4cd98b4e2a5a7b13d3c51fecec3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hellyer_park_velodrome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "puy_de_sancy",
+  "title": "Puy de Sancy",
+  "assetId": "molen.worldgen.structure.puy_de_sancy",
+  "quallaRank": 278,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.8141666666667,
+    "latitude": 45.528333333333
+  },
+  "visualBrief": "Visibly dissected volcanic uplands and the rocky 1,886 m crown of Puy de Sancy.",
+  "referencePages": [
+    "https://qualla.com/a/puy-de-sancy-wp",
+    "https://qualla.com/puy-de-sancy/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4159/2929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4160/2929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4159/2930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4160/2930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8320/5859.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u0/u04/puy_de_sancy/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1886 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1910,
+      -582,
+      -1835
+    ],
+    "max": [
+      1910,
+      46.12955856323242,
+      1835
+    ]
+  },
+  "size": [
+    3820,
+    628.1295585632324,
+    3670
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:5df138be8ac43361da3728885df27b5e18a321e621b71863d1494819d71d3510"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2296.164996692386,
+        1871.2647792816165,
+        3745.1402254074083
+      ],
+      "lookAt": [
+        0,
+        -267.9352207183838,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        472.89092797269575,
+        687.0647792816162,
+        4713.135730088952
+      ],
+      "lookAt": [
+        0,
+        -267.9352207183838,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        794.6870774984912,
+        5156.464779281616,
+        771.8116926147898
+      ],
+      "lookAt": [
+        0,
+        -267.9352207183838,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -582,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -267.9352207183838,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

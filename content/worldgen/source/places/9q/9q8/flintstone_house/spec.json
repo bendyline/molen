@@ -1,0 +1,222 @@
+{
+  "id": "flintstone_house",
+  "title": "Flintstone House",
+  "assetId": "molen.worldgen.structure.flintstone_house",
+  "quallaRank": 471,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.35903965,
+    "latitude": 37.53131915
+  },
+  "visualBrief": "Flintstone House — 1-level study with bubbles.",
+  "referencePages": [
+    "https://qualla.com/a/flintstone-house-wp",
+    "https://www.openstreetmap.org/way/391642113",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2623/6346.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/flintstone_house/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 4 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.5,
+      -0.6899999976158142,
+      -8.16100025177002
+    ],
+    "max": [
+      17.5,
+      10,
+      9.616000175476074
+    ]
+  },
+  "size": [
+    35,
+    10.689999997615814,
+    17.777000427246094
+  ],
+  "mesh": {
+    "triangles": 3572,
+    "vertices": 9144,
+    "materials": 3,
+    "bytes": 374444,
+    "sha256": "sha256:0084377ba450f28c73c58be170b873a647db09b7ea0c19c2b2eec7472dfe7c90"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        21.03816096445903,
+        24.255000001192094,
+        35.04161197474813
+      ],
+      "lookAt": [
+        0,
+        4.655000001192093,
+        0.7274999618530273
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.332770282472343,
+        13.405000001192093,
+        43.910680734919346
+      ],
+      "lookAt": [
+        0,
+        4.655000001192093,
+        0.7274999618530273
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7.281164322630156,
+        54.35500000119209,
+        7.799073061726755
+      ],
+      "lookAt": [
+        0,
+        4.655000001192093,
+        0.7274999618530273
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.655000001192093,
+        0.7274999618530273
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

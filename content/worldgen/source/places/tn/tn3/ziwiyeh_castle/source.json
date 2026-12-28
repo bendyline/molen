@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ziwiyeh_castle",
+  "kind": "static-structure",
+  "title": "Ziwiyeh Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ziwiyeh_castle",
+        "output": "assets/places/tn/tn3/ziwiyeh_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc8ce40d72d14aea4b18ff1c58710153e13900ef84d36a2e2dadc569519e4608"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ziwiyeh_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

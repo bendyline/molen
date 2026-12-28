@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.herzog_august_library",
+  "kind": "static-structure",
+  "title": "Herzog August Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.herzog_august_library",
+        "output": "assets/places/u1/u1r/herzog_august_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab662984ae7ae502904fb12dfe2e3c14bd055dcf63ca1eb7ae9280dc70695e2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "herzog_august_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

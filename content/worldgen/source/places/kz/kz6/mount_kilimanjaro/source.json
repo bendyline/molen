@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_kilimanjaro",
+  "kind": "static-structure",
+  "title": "Mount Kilimanjaro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_kilimanjaro",
+        "output": "assets/places/kz/kz6/mount_kilimanjaro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:515a3d26975e83a359f5c11220788f6221e8ec6feb45bfcc2595b2f149a97ce6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_kilimanjaro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

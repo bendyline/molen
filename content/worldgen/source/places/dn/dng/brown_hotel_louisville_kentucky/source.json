@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brown_hotel_louisville_kentucky",
+  "kind": "static-structure",
+  "title": "Brown Hotel (Louisville, Kentucky)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brown_hotel_louisville_kentucky",
+        "output": "assets/places/dn/dng/brown_hotel_louisville_kentucky/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89d539d5dc6c32e525d0445c890c2602bc77379f9b25b45f7f49f3b1e58c2038"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brown_hotel_louisville_kentucky",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

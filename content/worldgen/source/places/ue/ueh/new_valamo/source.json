@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_valamo",
+  "kind": "static-structure",
+  "title": "New Valamo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_valamo",
+        "output": "assets/places/ue/ueh/new_valamo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c520ea2b0e92e7fb4a284f91b690d2287a19d714f8eda4db2779016042e6fcb3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_valamo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

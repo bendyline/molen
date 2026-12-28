@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chickasaw_cultural_center",
+  "kind": "static-structure",
+  "title": "Chickasaw Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chickasaw_cultural_center",
+        "output": "assets/places/9y/9y5/chickasaw_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:429416a7b8716004954c6ff2aa0ab7b55b82f5d23102b8764ebf413bf9c6e127"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chickasaw_cultural_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_traimit_golden_buddha_shrine",
+  "kind": "static-structure",
+  "title": "Golden Buddha (statue)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_traimit_golden_buddha_shrine",
+        "output": "assets/places/w4/w4r/wat_traimit_golden_buddha_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fab02f151d558f0e38f9f5b7375f34d7d049a41203fb215160fc4b33e106597b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_traimit_golden_buddha_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

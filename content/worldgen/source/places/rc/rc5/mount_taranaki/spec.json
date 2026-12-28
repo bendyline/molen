@@ -1,0 +1,170 @@
+{
+  "id": "mount_taranaki",
+  "title": "Mount Taranaki",
+  "assetId": "molen.worldgen.structure.mount_taranaki",
+  "quallaRank": 267,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.06472222222,
+    "latitude": -39.296388888889
+  },
+  "visualBrief": "Taranaki Maunga’s 2,518 m snow-covered summit and radial ridges above the forest apron.",
+  "referencePages": [
+    "https://qualla.com/a/mount-taranaki-wp",
+    "https://qualla.com/mount-taranaki/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/2013/1266.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/2014/1266.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/2013/1267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/2014/1267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16113/10139.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rc/rc5/mount_taranaki/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2518 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7925,
+      -2280,
+      -7565
+    ],
+    "max": [
+      7925,
+      22.868812561035156,
+      7565
+    ]
+  },
+  "size": [
+    15850,
+    2302.868812561035,
+    15130
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:1f0d7c67359c17164cf666ff79a647a06d13765971696f12e0b7096137f6b2c9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9527.28146533359,
+        7747.434406280518,
+        15539.390725839638
+      ],
+      "lookAt": [
+        0,
+        -1128.5655937194824,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1962.125970776761,
+        2833.9344062805176,
+        19555.81186437432
+      ],
+      "lookAt": [
+        0,
+        -1128.5655937194824,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3297.3272718196563,
+        21378.434406280518,
+        3202.412389514245
+      ],
+      "lookAt": [
+        0,
+        -1128.5655937194824,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2280,
+    "scale": 75,
+    "focus": {
+      "center": [
+        0,
+        -1128.5655937194824,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

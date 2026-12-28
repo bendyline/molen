@@ -1,0 +1,259 @@
+{
+  "id": "livingstone_falls",
+  "title": "Livingstone Falls",
+  "assetId": "molen.worldgen.structure.livingstone_falls",
+  "quallaRank": 133,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.207777777777778,
+    "latitude": -4.321944444444444
+  },
+  "visualBrief": "The opening reach of the Livingstone Falls downstream from Malebo Pool, where the Congo bends southwest into a narrowing belt of rapids.",
+  "referencePages": [
+    "https://qualla.com/a/livingstone-falls-wp",
+    "https://qualla.com/livingstone-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4441/4193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4442/4193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4441/4194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4442/4194.png",
+    "https://www.openstreetmap.org/way/23500270/history/18",
+    "https://www.openstreetmap.org/way/1209504826/history/4",
+    "https://www.openstreetmap.org/way/773641175/history/8",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8884/8388.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.27,
+        "metallic": 0
+      },
+      "foam": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.48,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kr/kr4/livingstone_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.48,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.48,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.48,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "This scene covers the start of the rapids near the Qualla coordinates. The full system continues for roughly 220 miles.",
+    "The mapped Congo axis and low DEM readings guide the channel. Water levels, widths, rocky bars and broken whitewater are inferred. The flow is a static interpretation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3525,
+      -35,
+      -2710
+    ],
+    "max": [
+      3525,
+      103,
+      2710
+    ]
+  },
+  "size": [
+    7050,
+    138,
+    5420
+  ],
+  "mesh": {
+    "triangles": 48600,
+    "vertices": 145800,
+    "materials": 4,
+    "bytes": 5834864,
+    "sha256": "sha256:cf7adf293f172dc858455a10349c3b5e9c3bc5266d78142b78bc3c6836bf085c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4237.6867085553195,
+        3982.0000000000005,
+        6911.842562597441
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        872.743728326572,
+        1796.5,
+        8698.3264128605
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1466.6345278440742,
+        10045,
+        1424.4168672602796
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -35,
+    "scale": 34,
+    "focus": {
+      "center": [
+        0,
+        34,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

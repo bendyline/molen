@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.land_s_end",
+  "kind": "static-structure",
+  "title": "Land's End",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.land_s_end",
+        "output": "assets/places/gb/gbg/land_s_end/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e19fa2cd8897399b5bf64680cf8997957d884785609eb5e202ca5d229994ad0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "land_s_end",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

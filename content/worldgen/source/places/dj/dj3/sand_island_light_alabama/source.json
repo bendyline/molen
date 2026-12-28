@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sand_island_light_alabama",
+  "kind": "static-structure",
+  "title": "Sand Island Light (Alabama)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sand_island_light_alabama",
+        "output": "assets/places/dj/dj3/sand_island_light_alabama/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07e512b3a66430187790483a116c23d946fa34ba5987270e6bfca1f2e417982b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sand_island_light_alabama",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

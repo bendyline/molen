@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_si",
+  "kind": "static-structure",
+  "title": "Mount Si",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_si",
+        "output": "assets/places/c2/c23/mount_si/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d43e2ec33c82681a08381b458b82da3c4e2ed2069465acbbd52193ee46a1e478"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_si",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

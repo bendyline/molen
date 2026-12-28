@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stadium_of_light",
+  "kind": "static-structure",
+  "title": "Stadium of Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stadium_of_light",
+        "output": "assets/places/gc/gcz/stadium_of_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f016a32f73655f219dab6d0c6d2b141f1a9b244536bbfad94362adfccb17573"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stadium_of_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

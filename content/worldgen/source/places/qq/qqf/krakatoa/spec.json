@@ -1,0 +1,200 @@
+{
+  "id": "krakatoa",
+  "title": "Krakatoa",
+  "assetId": "molen.worldgen.structure.krakatoa",
+  "quallaRank": 225,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.423,
+    "latitude": -6.102
+  },
+  "visualBrief": "Krakatoa caldera islands and a low central cone representing the roughly 110 m post-2018 profile.",
+  "referencePages": [
+    "https://qualla.com/a/krakatoa-wp",
+    "https://qualla.com/krakatoa/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1623/1058.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1624/1058.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1623/1059.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1624/1059.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12989/8470.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qq/qqf/krakatoa/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7550,
+      -30,
+      -8600
+    ],
+    "max": [
+      7550,
+      722.927734375,
+      8600
+    ]
+  },
+  "size": [
+    15100,
+    752.927734375,
+    17200
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185940,
+    "sha256": "sha256:738b62219c252ba3ab8509066469e0679c643ec19792caba9e05e822689900e9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        10338.753388248439,
+        9978.463867187502,
+        16862.93504633702
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2129.2471102435516,
+        4646.4638671875,
+        21221.44883704973
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3578.172181406819,
+        24770.4638671875,
+        3475.1730662236605
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -30,
+    "scale": 82,
+    "focus": {
+      "center": [
+        0,
+        346.4638671875,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

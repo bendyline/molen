@@ -1,0 +1,7 @@
+# Urmia Lake Bridge
+
+Lake causeway with a rust-colored tied arch above repeating concrete trestles.
+
+Qualla urmia-lake-bridge-wp. 7 top-page days
+
+See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tn/tn8/urmia_lake_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=urmia_lake_bridge`.

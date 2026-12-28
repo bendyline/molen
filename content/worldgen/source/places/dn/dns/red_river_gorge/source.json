@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_river_gorge",
+  "kind": "static-structure",
+  "title": "Red River Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_river_gorge",
+        "output": "assets/places/dn/dns/red_river_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b28ba9de94506bcf3b4e2f5ddc375a73441b56682c2e7e68b1acb4957d76949"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_river_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

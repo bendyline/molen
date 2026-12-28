@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_rock_pier",
+  "kind": "static-structure",
+  "title": "White Rock Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_rock_pier",
+        "output": "assets/places/c2/c28/white_rock_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71b56c5896710cca23387d1c0586e477975cc7ec58e0dc49594b970c109365ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_rock_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

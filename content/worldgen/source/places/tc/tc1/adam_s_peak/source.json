@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.adam_s_peak",
+  "kind": "static-structure",
+  "title": "Adam's Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.adam_s_peak",
+        "output": "assets/places/tc/tc1/adam_s_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1327e8b334591575e4de208cc9b67d57f0cfd90871169be346cfc3234bc033b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "adam_s_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

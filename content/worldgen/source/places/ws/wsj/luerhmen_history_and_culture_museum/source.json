@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.luerhmen_history_and_culture_museum",
+  "kind": "static-structure",
+  "title": "Luerhmen History and Culture Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.luerhmen_history_and_culture_museum",
+        "output": "assets/places/ws/wsj/luerhmen_history_and_culture_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f14328b1bd0a51563eca1cf7e877368d27e9f6086d7c81c1f01682cbb0f4598"
+      }
+    ],
+    "generators": [
+      {
+        "id": "luerhmen_history_and_culture_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

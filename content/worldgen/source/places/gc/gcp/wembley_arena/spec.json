@@ -1,0 +1,222 @@
+{
+  "id": "wembley_arena",
+  "title": "Wembley Arena",
+  "assetId": "molen.worldgen.structure.wembley_arena",
+  "quallaRank": 287,
+  "category": "venue",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.28279467,
+    "latitude": 51.55810346
+  },
+  "visualBrief": "Wembley Arena — 2-level study with vault.",
+  "referencePages": [
+    "https://qualla.com/a/wembley-arena-wp",
+    "https://www.openstreetmap.org/relation/12935232",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8179/5444.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/wembley_arena/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63.36259460449219,
+      -0.9300000071525574,
+      -36.16400146484375
+    ],
+    "max": [
+      63.36259460449219,
+      21.703750610351562,
+      37.61899948120117
+    ]
+  },
+  "size": [
+    126.72518920898438,
+    22.63375061750412,
+    73.78300094604492
+  ],
+  "mesh": {
+    "triangles": 5760,
+    "vertices": 11528,
+    "materials": 3,
+    "bytes": 486568,
+    "sha256": "sha256:28501311ed2aea0b9ca56b055a622a7e95a85e387f69cf1b7925e2fb6703be3d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        76.17328368086115,
+        81.35298125863076,
+        124.969280075962
+      ],
+      "lookAt": [
+        0,
+        10.386875301599503,
+        0.7274990081787109
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        15.687746681296353,
+        42.068172603845596,
+        157.08169198282457
+      ],
+      "lookAt": [
+        0,
+        10.386875301599503,
+        0.7274990081787109
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        26.36305504134323,
+        190.3366439783573,
+        26.331682982083347
+      ],
+      "lookAt": [
+        0,
+        10.386875301599503,
+        0.7274990081787109
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9300000071525574,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10.386875301599503,
+        0.7274990081787109
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pilot_mountain",
+  "kind": "static-structure",
+  "title": "Pilot Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pilot_mountain",
+        "output": "assets/places/dn/dnq/pilot_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4506105632813495bf904a669c9592d51947974eb6afc7c4de4234fb7f2bb00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pilot_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

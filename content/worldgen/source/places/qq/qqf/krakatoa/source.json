@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.krakatoa",
+  "kind": "static-structure",
+  "title": "Krakatoa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.krakatoa",
+        "output": "assets/places/qq/qqf/krakatoa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:738b62219c252ba3ab8509066469e0679c643ec19792caba9e05e822689900e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "krakatoa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

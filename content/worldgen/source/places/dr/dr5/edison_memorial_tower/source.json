@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edison_memorial_tower",
+  "kind": "static-structure",
+  "title": "Edison Memorial Tower at Menlo Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edison_memorial_tower",
+        "output": "assets/places/dr/dr5/edison_memorial_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42bded08fe91bdf9c339ddcbb8c632ffcec906720f17f62c269993c15ec2ac05"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edison_memorial_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

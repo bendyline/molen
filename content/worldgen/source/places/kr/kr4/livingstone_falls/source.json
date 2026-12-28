@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.livingstone_falls",
+  "kind": "static-structure",
+  "title": "Livingstone Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.livingstone_falls",
+        "output": "assets/places/kr/kr4/livingstone_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf7adf293f172dc858455a10349c3b5e9c3bc5266d78142b78bc3c6836bf085c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "livingstone_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

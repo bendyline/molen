@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huddersfield_town_hall",
+  "kind": "static-structure",
+  "title": "Huddersfield Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huddersfield_town_hall",
+        "output": "assets/places/gc/gcw/huddersfield_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0403037a0e26d1355b149b0ecd6dd610d151471321c750d32876b2dc1c0ee858"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huddersfield_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

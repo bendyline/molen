@@ -1,0 +1,222 @@
+{
+  "id": "somerset_house",
+  "title": "Somerset House",
+  "assetId": "molen.worldgen.structure.somerset_house",
+  "quallaRank": 285,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.11746253,
+    "latitude": 51.51094437
+  },
+  "visualBrief": "Somerset House — 4-level study with parapet, arch, flag.",
+  "referencePages": [
+    "https://qualla.com/a/somerset-house-wp",
+    "https://www.openstreetmap.org/way/372841786",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8186/5447.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/somerset_house/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 16 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -79.48100280761719,
+      -0.9919999837875366,
+      -54.512001037597656
+    ],
+    "max": [
+      79.48100280761719,
+      20.969999313354492,
+      55.177249908447266
+    ]
+  },
+  "size": [
+    158.96200561523438,
+    21.96199929714203,
+    109.68925094604492
+  ],
+  "mesh": {
+    "triangles": 30072,
+    "vertices": 60284,
+    "materials": 3,
+    "bytes": 2533536,
+    "sha256": "sha256:bf8e973773fc10b6e5b026809c318cd76f0bfffa40ad9f66cd73926ab4b1b62c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        95.55052175332976,
+        99.00772280931474,
+        156.17948347758517
+      ],
+      "lookAt": [
+        0,
+        9.988999664783478,
+        0.3326244354248047
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        19.678452970625408,
+        49.72950106859207,
+        196.46076799347762
+      ],
+      "lookAt": [
+        0,
+        9.988999664783478,
+        0.3326244354248047
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        33.06938525541083,
+        235.71504763841628,
+        32.45009423001532
+      ],
+      "lookAt": [
+        0,
+        9.988999664783478,
+        0.3326244354248047
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9919999837875366,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        9.988999664783478,
+        0.3326244354248047
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

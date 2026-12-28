@@ -1,0 +1,197 @@
+{
+  "id": "lake_assal_djibouti",
+  "title": "Lake Assal (Djibouti)",
+  "assetId": "molen.worldgen.structure.lake_assal_djibouti",
+  "quallaRank": 200,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 42.416667,
+    "latitude": 11.65
+  },
+  "visualBrief": "The hypersaline lake basin at 155 m below sea level and its white salt pan.",
+  "referencePages": [
+    "https://qualla.com/a/lake-assal-djibouti-wp",
+    "https://qualla.com/lake-assal-djibouti/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1264/956.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1265/956.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1264/957.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1265/957.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10122/7658.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sf/sfn/lake_assal_djibouti/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10900,
+      -29,
+      -10050
+    ],
+    "max": [
+      10900,
+      1039.0509033203125,
+      10050
+    ]
+  },
+  "size": [
+    21800,
+    1068.0509033203125,
+    20100
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185948,
+    "sha256": "sha256:1331481ada59c7043ec63b77d2d928a1ff584afccb0a7160d952d44a868a6b85"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        13103.768829291626,
+        12713.025451660158,
+        21372.789768031806
+      ],
+      "lookAt": [
+        0,
+        505.02545166015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2698.6969187970594,
+        5955.025451660156,
+        26896.952595795592
+      ],
+      "lookAt": [
+        0,
+        505.02545166015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4535.125206666782,
+        31461.025451660156,
+        4404.579816492779
+      ],
+      "lookAt": [
+        0,
+        505.02545166015625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -29,
+    "scale": 104,
+    "focus": {
+      "center": [
+        0,
+        505.02545166015625,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dallol_hydrothermal_system",
+  "kind": "static-structure",
+  "title": "Dallol (hydrothermal system)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dallol_hydrothermal_system",
+        "output": "assets/places/sf/sfs/dallol_hydrothermal_system/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a8141d2c7c2d2deea0b40588a1b195d15904e64ef13d729a0393183eebf8329"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dallol_hydrothermal_system",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

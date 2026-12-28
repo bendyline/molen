@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanbawzathadi_palace_bago",
+  "kind": "static-structure",
+  "title": "Kanbawzathadi Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanbawzathadi_palace_bago",
+        "output": "assets/places/w5/w5h/kanbawzathadi_palace_bago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69e8120c1bb0fa6ae33b37208e99dfaf3fa0174a134870d0ca46eb60401d5df6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanbawzathadi_palace_bago",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

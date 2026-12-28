@@ -1,0 +1,229 @@
+{
+  "id": "cape_byron",
+  "title": "Cape Byron",
+  "assetId": "molen.worldgen.structure.cape_byron",
+  "quallaRank": 508,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.6382584976497,
+    "latitude": -28.633489250595513
+  },
+  "visualBrief": "Cape Byron’s white lighthouse and rainforest headland overlooking the Pacific.",
+  "referencePages": [
+    "https://qualla.com/a/cape-byron-wp",
+    "https://www.openstreetmap.org/#map=15/-28.633489250595513/153.6382584976497",
+    "https://qualla.com/cape-byron/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15183/9552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15184/9552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15183/9553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15184/9553.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      },
+      "beacon": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r6/r6v/cape_byron/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          },
+          "beacon": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -730,
+      -3,
+      -745
+    ],
+    "max": [
+      730,
+      114.52083587646484,
+      745
+    ]
+  },
+  "size": [
+    1460,
+    117.52083587646484,
+    1490
+  ],
+  "mesh": {
+    "triangles": 43632,
+    "vertices": 130896,
+    "materials": 3,
+    "bytes": 5238244,
+    "sha256": "sha256:2fa13b278dbcc23dedc80c09f2e9aa824e2672fabd197747210345326dcf1bd7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1597.048973804842,
+        1009.3604179382324,
+        620.9000122957802
+      ],
+      "lookAt": [
+        0,
+        55.76041793823242,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1259.395773019112,
+        428.2604179382324,
+        1351.8683541312714
+      ],
+      "lookAt": [
+        0,
+        55.76041793823242,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        428.95128342734193,
+        2171.560417938232,
+        52.06924664363912
+      ],
+      "lookAt": [
+        0,
+        55.76041793823242,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        55.76041793823242,
+        0
+      ]
+    },
+    "cameraYaw": 0.75
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

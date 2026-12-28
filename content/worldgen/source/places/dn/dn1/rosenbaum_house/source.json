@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rosenbaum_house",
+  "kind": "static-structure",
+  "title": "Rosenbaum House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rosenbaum_house",
+        "output": "assets/places/dn/dn1/rosenbaum_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d8a000c6c682d41f0384a0018ad70a360a225aba7a186df64f5dec66941c1db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rosenbaum_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

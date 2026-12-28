@@ -1,0 +1,166 @@
+{
+  "id": "charlies_bunion",
+  "title": "Charlies Bunion",
+  "assetId": "molen.worldgen.structure.charlies_bunion",
+  "quallaRank": 450,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.372219444444,
+    "latitude": 35.638888888889
+  },
+  "visualBrief": "Northern rock protrusion on the steep Smoky Mountain crest at Charlies Bunion.",
+  "referencePages": [
+    "https://qualla.com/a/charlies-bunion-wp",
+    "https://qualla.com/charlies-bunion/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8795/12907.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8795/12908.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4397/6454.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnk/charlies_bunion/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -181,
+      -219,
+      -167.5
+    ],
+    "max": [
+      181,
+      15.486260414123535,
+      167.5
+    ]
+  },
+  "size": [
+    362,
+    234.48626041412354,
+    335
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:fdb58060ad978af0a4ad09a382f85b39cc8dd8c5b5c7b9491213ba7bc5757a4f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        87.4302016781493,
+        43.04313020706178,
+        -407.0155400405716
+      ],
+      "lookAt": [
+        0,
+        -101.75686979293823,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        275.7803168438279,
+        -11.256869792938232,
+        -354.1729397363919
+      ],
+      "lookAt": [
+        0,
+        -101.75686979293823,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -4.03101201495961,
+        412.28313020706173,
+        -104.90258024536503
+      ],
+      "lookAt": [
+        0,
+        -101.75686979293823,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -219,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -101.75686979293823,
+        0
+      ]
+    },
+    "cameraYaw": 2.48
+  }
+}

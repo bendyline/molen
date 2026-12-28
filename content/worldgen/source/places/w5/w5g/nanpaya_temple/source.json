@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nanpaya_temple",
+  "kind": "static-structure",
+  "title": "Nanpaya Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nanpaya_temple",
+        "output": "assets/places/w5/w5g/nanpaya_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ebb98b537738bc60801937c8c7876c25bf2f4c9c55c8c7a77226255bf9c9732"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nanpaya_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

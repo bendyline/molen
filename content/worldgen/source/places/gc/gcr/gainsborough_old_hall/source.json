@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gainsborough_old_hall",
+  "kind": "static-structure",
+  "title": "Gainsborough Old Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gainsborough_old_hall",
+        "output": "assets/places/gc/gcr/gainsborough_old_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a385f5a81fc2d394a2c65c089f5a3f1a547cc26d4d7033a79c0ee6b41eaee7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gainsborough_old_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

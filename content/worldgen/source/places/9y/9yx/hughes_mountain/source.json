@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hughes_mountain",
+  "kind": "static-structure",
+  "title": "Hughes Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hughes_mountain",
+        "output": "assets/places/9y/9yx/hughes_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c0d056fcd7c517de8f6dc9bd7f253e2d48af949dd28ec09edacc6a9646f64b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hughes_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

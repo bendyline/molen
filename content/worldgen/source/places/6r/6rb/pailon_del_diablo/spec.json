@@ -1,0 +1,195 @@
+{
+  "id": "pailon_del_diablo",
+  "title": "Pailón del Diablo",
+  "assetId": "molen.worldgen.structure.pailon_del_diablo",
+  "quallaRank": 312,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.297021,
+    "latitude": -1.404262
+  },
+  "visualBrief": "Río Verde plunges 80 m over a narrow shelf into a churning gorge.",
+  "referencePages": [
+    "https://qualla.com/a/pailon-del-diablo-wp",
+    "https://www.openstreetmap.org/#map=15/-1.404262/-78.297021",
+    "https://qualla.com/pailon-del-diablo/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9257/16511.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4628/8255.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6r/6rb/pailon_del_diablo/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -206,
+      -150,
+      -198
+    ],
+    "max": [
+      206,
+      16.796297073364258,
+      198
+    ]
+  },
+  "size": [
+    412,
+    166.79629707336426,
+    396
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:a861f5f615cc7c0b1e02ed817e41b59ef46c10bf5f819d7b8cc565592c6e5f07"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        470.46066280721953,
+        159.99814853668215,
+        56.153403734694656
+      ],
+      "lookAt": [
+        0,
+        -66.60185146331787,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        430.4418958535557,
+        36.39814853668213,
+        275.1693091425654
+      ],
+      "lookAt": [
+        0,
+        -66.60185146331787,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        118.45308592488576,
+        518.4381485366821,
+        -15.631277454886126
+      ],
+      "lookAt": [
+        0,
+        -66.60185146331787,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -150,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -66.60185146331787,
+        0
+      ]
+    },
+    "cameraYaw": 1.002
+  }
+}

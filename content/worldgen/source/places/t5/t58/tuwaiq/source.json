@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tuwaiq",
+  "kind": "static-structure",
+  "title": "Tuwaiq Escarpment",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tuwaiq",
+        "output": "assets/places/t5/t58/tuwaiq/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f357b8472a4e0a7eb20441d07bb633db7b1f5b9d1f99910a6eb56c7f1422bdc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tuwaiq",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

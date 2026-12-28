@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_mountain_expressway_cut",
+  "kind": "static-structure",
+  "title": "Red Mountain Expressway Cut",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_mountain_expressway_cut",
+        "output": "assets/places/dj/djf/red_mountain_expressway_cut/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c9521e13d351c2a60c1441c87d33642d2b2110db09744680deba87ada7d7dd8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_mountain_expressway_cut",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

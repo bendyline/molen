@@ -1,0 +1,167 @@
+{
+  "id": "khunjerab_pass",
+  "title": "Khunjerab Pass",
+  "assetId": "molen.worldgen.structure.khunjerab_pass",
+  "quallaRank": 220,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.42833333333333,
+    "latitude": 36.85
+  },
+  "visualBrief": "Khunjerab Pass and the winding Karakoram Highway between steep, snow-streaked ridges.",
+  "referencePages": [
+    "https://qualla.com/a/khunjerab-pass-wp",
+    "https://www.openstreetmap.org/#map=15/36.85/75.42833333333333",
+    "https://qualla.com/khunjerab-pass/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2905/1596.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2906/1596.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11624/6385.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tw/twt/khunjerab_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3275,
+      -287,
+      -3115
+    ],
+    "max": [
+      3275,
+      1009.545166015625,
+      3115
+    ]
+  },
+  "size": [
+    6550,
+    1296.545166015625,
+    6230
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:8bebc6db8594a91b368ff8cd447dbdce25ad807fe6ddb57341da77db12f41e06"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3937.1415519201905,
+        4029.272583007813,
+        6421.640962413226
+      ],
+      "lookAt": [
+        0,
+        361.2725830078125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        810.8470100055386,
+        1998.7725830078125,
+        8081.423830388125
+      ],
+      "lookAt": [
+        0,
+        361.2725830078125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1362.6178946636435,
+        9662.272583007812,
+        1323.3943944049404
+      ],
+      "lookAt": [
+        0,
+        361.2725830078125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -287,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        361.2725830078125,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

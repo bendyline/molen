@@ -1,0 +1,169 @@
+{
+  "id": "mount_wutai",
+  "title": "Mount Wutai",
+  "assetId": "molen.worldgen.structure.mount_wutai",
+  "quallaRank": 206,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.56694444444,
+    "latitude": 39.081388888889
+  },
+  "visualBrief": "The 3,061 m north terrace of Wutai Shan shoulders a high plateau above forested ravines.",
+  "referencePages": [
+    "https://qualla.com/a/mount-wutai-wp",
+    "https://qualla.com/mount-wutai/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1669/781.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1670/781.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1669/782.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1670/782.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13360/6256.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwb/mount_wutai/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 3061 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5510,
+      -1619,
+      -6770
+    ],
+    "max": [
+      5510,
+      -1.904296875,
+      6770
+    ]
+  },
+  "size": [
+    11020,
+    1617.095703125,
+    13540
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185476,
+    "sha256": "sha256:43c8bf81cd6b4a36da7a6218cffbc23aa617070d1b5cf732ff80e50ed01a9ec8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8138.762841679294,
+        6771.947851562501,
+        13274.659332988562
+      ],
+      "lookAt": [
+        0,
+        -810.4521484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1676.1631321335865,
+        2574.5478515625,
+        16705.721933351942
+      ],
+      "lookAt": [
+        0,
+        -810.4521484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2816.770426526066,
+        18416.3478515625,
+        2735.688564922579
+      ],
+      "lookAt": [
+        0,
+        -810.4521484375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1619,
+    "scale": 64,
+    "focus": {
+      "center": [
+        0,
+        -810.4521484375,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

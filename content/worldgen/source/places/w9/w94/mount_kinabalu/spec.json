@@ -1,0 +1,169 @@
+{
+  "id": "mount_kinabalu",
+  "title": "Mount Kinabalu",
+  "assetId": "molen.worldgen.structure.mount_kinabalu",
+  "quallaRank": 251,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.558333,
+    "latitude": 6.075
+  },
+  "visualBrief": "Montane forest gives way to Kinabalu’s exposed summit granite at 4,095 m.",
+  "referencePages": [
+    "https://qualla.com/a/mount-kinabalu-wp",
+    "https://qualla.com/mount-kinabalu/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3373/1978.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3374/1978.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3373/1979.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3374/1979.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13496/7915.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w9/w94/mount_kinabalu/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 4095 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4175,
+      -2966,
+      -3505
+    ],
+    "max": [
+      4175,
+      44,
+      3505
+    ]
+  },
+  "size": [
+    8350,
+    3010,
+    7010
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185468,
+    "sha256": "sha256:506ebc59b2043b1ed439972d4a026ebaee49f20e567ef08f90eeeb378c6c0088"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5019.104115806655,
+        3215,
+        8186.366723076402
+      ],
+      "lookAt": [
+        0,
+        -1461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1033.675195961259,
+        626.5,
+        10302.273127288678
+      ],
+      "lookAt": [
+        0,
+        -1461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1737.0777741131942,
+        10396,
+        1687.0752966841608
+      ],
+      "lookAt": [
+        0,
+        -1461,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2966,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -1461,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

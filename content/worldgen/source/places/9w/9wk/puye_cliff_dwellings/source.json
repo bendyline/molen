@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puye_cliff_dwellings",
+  "kind": "static-structure",
+  "title": "Puye Cliff Dwellings",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puye_cliff_dwellings",
+        "output": "assets/places/9w/9wk/puye_cliff_dwellings/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93ed6e38210a1c7a4c4612db31122f2992ea5f4ba5bdb580ba578d0fa7b949e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puye_cliff_dwellings",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

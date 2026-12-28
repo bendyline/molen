@@ -1,0 +1,197 @@
+{
+  "id": "tasman_glacier",
+  "title": "Tasman Glacier",
+  "assetId": "molen.worldgen.structure.tasman_glacier",
+  "quallaRank": 395,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 170.2,
+    "latitude": -43.616666666667
+  },
+  "visualBrief": "The Tasman Glacier and debris-covered lower tongue feeding a proglacial lake.",
+  "referencePages": [
+    "https://qualla.com/a/tasman-glacier-wp",
+    "https://qualla.com/tasman-glacier/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1991/1299.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1992/1299.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1991/1300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1992/1300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15937/10402.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rb/rb1/tasman_glacier/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5350,
+      -362,
+      -7900
+    ],
+    "max": [
+      5350,
+      2689.13671875,
+      7900
+    ]
+  },
+  "size": [
+    10700,
+    3051.13671875,
+    15800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185940,
+    "sha256": "sha256:b31b96ef637116572ad93b375e17e7a40dd6d45543e7480688dd8c46d25ab8c5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9497.226949670077,
+        10011.568359375,
+        15490.370565821217
+      ],
+      "lookAt": [
+        0,
+        1163.568359375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1955.9362989446577,
+        5113.568359375,
+        19494.12160612708
+      ],
+      "lookAt": [
+        0,
+        1163.568359375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3286.925608501613,
+        23599.568359375,
+        3192.3101422287114
+      ],
+      "lookAt": [
+        0,
+        1163.568359375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -362,
+    "scale": 75,
+    "focus": {
+      "center": [
+        0,
+        1163.568359375,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

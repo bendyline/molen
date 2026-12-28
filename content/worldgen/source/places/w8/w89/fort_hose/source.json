@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_hose",
+  "kind": "static-structure",
+  "title": "The Fort That Ended the Feuds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_hose",
+        "output": "assets/places/w8/w89/fort_hose/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9083c62df30276185ceef03b7f0d2bbe5d859d1c644591e765ca09aa778c32cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_hose",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

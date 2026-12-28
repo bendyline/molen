@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_leo_abbey",
+  "kind": "static-structure",
+  "title": "Saint Leo Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_leo_abbey",
+        "output": "assets/places/dj/djj/saint_leo_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d5fc022c059435b9cb3b0f49d16fab4bf0feebb3c6090ffc494c07c4fde2a92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_leo_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

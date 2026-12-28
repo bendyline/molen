@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iglesia_de_santa_barbara_santa_rosalia",
+  "kind": "static-structure",
+  "title": "Iglesia de Santa Bárbara (Santa Rosalía)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iglesia_de_santa_barbara_santa_rosalia",
+        "output": "assets/places/9s/9sb/iglesia_de_santa_barbara_santa_rosalia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9f20bf47d44e7c10919c274e93f8cd2254acdbbf6e7b93c219e0bfe1a1cf30d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iglesia_de_santa_barbara_santa_rosalia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

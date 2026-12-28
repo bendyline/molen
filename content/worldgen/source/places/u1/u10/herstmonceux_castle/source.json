@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.herstmonceux_castle",
+  "kind": "static-structure",
+  "title": "Herstmonceux Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.herstmonceux_castle",
+        "output": "assets/places/u1/u10/herstmonceux_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab54982366909cac1d0946d2d93ade85fb81f1720de1151955316c1c01efa06a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "herstmonceux_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

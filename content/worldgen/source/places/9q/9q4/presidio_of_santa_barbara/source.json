@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presidio_of_santa_barbara",
+  "kind": "static-structure",
+  "title": "Presidio of Santa Barbara",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presidio_of_santa_barbara",
+        "output": "assets/places/9q/9q4/presidio_of_santa_barbara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:51efe1965644b146138ba0e1eb18a6053d636b331979a8a29ed1f50b2c3c3b5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presidio_of_santa_barbara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "red_river_gorge",
+  "title": "Red River Gorge",
+  "assetId": "molen.worldgen.structure.red_river_gorge",
+  "quallaRank": 316,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.6079,
+    "latitude": 37.834
+  },
+  "visualBrief": "The Red River cut through forested Kentucky sandstone ridges.",
+  "referencePages": [
+    "https://qualla.com/a/red-river-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/37.834/-83.6079",
+    "https://qualla.com/red-river-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1096/1581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1097/1581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1096/1582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1097/1582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4386/6329.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dns/red_river_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3400,
+      -45,
+      -3280
+    ],
+    "max": [
+      3400,
+      165.20652770996094,
+      3280
+    ]
+  },
+  "size": [
+    6800,
+    210.20652770996094,
+    6560
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:0b28ba9de94506bcf3b4e2f5ddc375a73441b56682c2e7e68b1acb4957d76949"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4087.4141302377548,
+        3868.103263854981,
+        6666.741762505334
+      ],
+      "lookAt": [
+        0,
+        60.10326385498047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        841.7953691660553,
+        1760.1032638549805,
+        8389.875121624313
+      ],
+      "lookAt": [
+        0,
+        60.10326385498047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1414.6262112538589,
+        9716.10326385498,
+        1373.9056308326099
+      ],
+      "lookAt": [
+        0,
+        60.10326385498047,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -45,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        60.10326385498047,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

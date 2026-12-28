@@ -1,0 +1,216 @@
+{
+  "id": "hellfire_caves",
+  "title": "Hellfire Caves",
+  "assetId": "molen.worldgen.structure.hellfire_caves",
+  "quallaRank": 641,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.8026,
+    "latitude": 51.646
+  },
+  "visualBrief": "Hellfire Caves — an open section showing the chalk entrance and crenellated Gothic portal.",
+  "referencePages": [
+    "https://qualla.com/a/hellfire-caves-wp",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8155/5437.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/hellfire_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Explanatory above-ground cutaway, with illustrative dimensions, water, rock envelope, deposits and details. Orientation follows the approximate downslope direction, except at the sea and stair entrances. Not a surveyed cave plan."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.016400337219238,
+      -1.7100000381469727,
+      -16.38397789001465
+    ],
+    "max": [
+      13.752342224121094,
+      12.87336254119873,
+      13.554207801818848
+    ]
+  },
+  "size": [
+    27.768742561340332,
+    14.583362579345703,
+    29.938185691833496
+  ],
+  "mesh": {
+    "triangles": 9920,
+    "vertices": 29656,
+    "materials": 2,
+    "bytes": 1188644,
+    "sha256": "sha256:978bf4e5f9caf155fd17a063b197999b41cba4fee3b8e16a85a52bed50ab7414"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5.353123705214197,
+        12.257896660804748,
+        32.574277745107516
+      ],
+      "lookAt": [
+        -0.13202905654907227,
+        5.581681251525879,
+        -1.4148850440979004
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -10.747533666134181,
+        13.066227674484253,
+        34.15833797902212
+      ],
+      "lookAt": [
+        -0.13202905654907227,
+        5.581681251525879,
+        -1.4148850440979004
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.328726566562366,
+        48.093904933929444,
+        6.547625669547988
+      ],
+      "lookAt": [
+        -0.13202905654907227,
+        5.581681251525879,
+        -1.4148850440979004
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7100000381469727,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.13202905654907227,
+        5.581681251525879,
+        -1.4148850440979004
+      ]
+    },
+    "cameraYaw": -0.29000000000000004
+  }
+}

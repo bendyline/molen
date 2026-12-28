@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_clytemnestra",
+  "kind": "static-structure",
+  "title": "Tomb of Clytemnestra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_clytemnestra",
+        "output": "assets/places/sw/sw8/tomb_of_clytemnestra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b79b64b7a5fdac175658a49872daad802837b161f861c241e529d6a081baa258"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_clytemnestra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

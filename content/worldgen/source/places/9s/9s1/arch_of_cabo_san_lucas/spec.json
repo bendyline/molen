@@ -1,0 +1,231 @@
+{
+  "id": "arch_of_cabo_san_lucas",
+  "title": "Arch of Cabo San Lucas",
+  "assetId": "molen.worldgen.structure.arch_of_cabo_san_lucas",
+  "quallaRank": 137,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -109.89453,
+    "latitude": 22.876
+  },
+  "visualBrief": "El Arco and the last exposed granite ribs of the peninsula. The rock bridge is open at water level between a broad buttress and a narrower seaward tower.",
+  "referencePages": [
+    "https://qualla.com/a/arch-of-cabo-san-lucas-wp",
+    "https://qualla.com/arch-of-cabo-san-lucas/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6381/14244.png",
+    "https://www.openstreetmap.org/node/1692148991/history/4",
+    "https://www.openstreetmap.org/way/971913656/history/10",
+    "https://www.openstreetmap.org/way/621272910/history/2",
+    "https://commons.wikimedia.org/wiki/File:Cabo_San_Lucas_Los_Arcos_3.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3190/7122.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.29,
+        "metallic": 0
+      },
+      "reef": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9s/9s1/arch_of_cabo_san_lucas/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          },
+          "reef": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          },
+          "reef": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          },
+          "reef": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The arch axis is estimated from the mapped narrows and coastal rock. The DEM is too coarse to resolve the span. A 17 m opening, 13 m headroom and 28 m seaward crest approximate the proportions in the open photograph.",
+    "The side fractures, foam, wet rock band and coastal relief over the DEM are interpretations. The model shows the arch at a wet stage."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -88,
+      -9,
+      -84
+    ],
+    "max": [
+      88,
+      70.29866790771484,
+      84
+    ]
+  },
+  "size": [
+    176,
+    79.29866790771484,
+    168
+  ],
+  "mesh": {
+    "triangles": 44816,
+    "vertices": 134448,
+    "materials": 3,
+    "bytes": 5380328,
+    "sha256": "sha256:d7553646f7bbbb3854f89db40d31df52b91bc4b9d0505cfe0c26b14d39a0d174"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        105.79189513556543,
+        129.20933395385742,
+        172.55096326484394
+      ],
+      "lookAt": [
+        0,
+        30.649333953857422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        21.787644849003783,
+        74.64933395385742,
+        217.14970903027634
+      ],
+      "lookAt": [
+        0,
+        30.649333953857422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        36.61385487951164,
+        280.5693339538574,
+        35.55991044507932
+      ],
+      "lookAt": [
+        0,
+        30.649333953857422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        30.649333953857422,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

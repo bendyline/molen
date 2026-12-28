@@ -1,0 +1,202 @@
+{
+  "id": "cape_sao_roque",
+  "title": "Cape Sao Roque",
+  "assetId": "molen.worldgen.structure.cape_sao_roque",
+  "quallaRank": 491,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -35.26666667,
+    "latitude": -5.48333333
+  },
+  "visualBrief": "Low bluffs and sandy Atlantic shore at Brazil’s Cape São Roque.",
+  "referencePages": [
+    "https://qualla.com/a/cape-sao-roque-wp",
+    "https://qualla.com/cape-sao-roque/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3292/4220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3293/4220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3294/4220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3292/4221.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3293/4221.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3294/4221.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/6586/8441.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/7p/7pn/cape_sao_roque/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2810,
+      -11,
+      -2440
+    ],
+    "max": [
+      2810,
+      53.12173843383789,
+      2440
+    ]
+  },
+  "size": [
+    5620,
+    64.12173843383789,
+    4880
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:19da0ec66d799685ed8a1e2809b14fef3389e6a13f92c8ec96d973029dc8a5c4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6115.937466723759,
+        2999.6608692169193,
+        -2089.420470638822
+      ],
+      "lookAt": [
+        0,
+        21.060869216918945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6918.018291942746,
+        1426.060869216919,
+        839.7596991673045
+      ],
+      "lookAt": [
+        0,
+        21.060869216918945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1363.9776492433914,
+        8001.460869216919,
+        -892.0835231997455
+      ],
+      "lookAt": [
+        0,
+        21.060869216918945,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        21.060869216918945,
+        0
+      ]
+    },
+    "cameraYaw": 1.45
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

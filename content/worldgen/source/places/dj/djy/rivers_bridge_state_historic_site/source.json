@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rivers_bridge_state_historic_site",
+  "kind": "static-structure",
+  "title": "Rivers Bridge State Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rivers_bridge_state_historic_site",
+        "output": "assets/places/dj/djy/rivers_bridge_state_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b614c46e14041dffb6f12e6b33884d58f1fff927bf56ac324572d32379585c47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rivers_bridge_state_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.big_dam_bridge",
+  "kind": "static-structure",
+  "title": "Big Dam Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.big_dam_bridge",
+        "output": "assets/places/9y/9yn/big_dam_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:322581e8024b21ae75b20de6b7b342ea11f63343fe66f629674412073444fa0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "big_dam_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "medium-fi-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

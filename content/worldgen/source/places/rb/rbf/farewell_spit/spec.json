@@ -1,0 +1,200 @@
+{
+  "id": "farewell_spit",
+  "title": "Farewell Spit",
+  "assetId": "molen.worldgen.structure.farewell_spit",
+  "quallaRank": 523,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 172.86666667,
+    "latitude": -40.51666667
+  },
+  "visualBrief": "The long, eastward sweep of Farewell Spit with dune ridges and shallow tidal flats.",
+  "referencePages": [
+    "https://qualla.com/a/farewell-spit-wp",
+    "https://qualla.com/farewell-spit/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/501/318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/502/318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/501/319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/502/319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16059/10212.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rb/rbf/farewell_spit/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Dune alignment and width traced approximately through the low sand returns. The scene uses an intermediate tide."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21350,
+      -85,
+      -10800
+    ],
+    "max": [
+      21350,
+      466.1356506347656,
+      10800
+    ]
+  },
+  "size": [
+    42700,
+    551.1356506347656,
+    21600
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185948,
+    "sha256": "sha256:ab167045fadd8ce8a97163dc037ee61a18116d1e669e62f1abae4b9a5a57f089"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        25666.55637664002,
+        24102.567825317386,
+        41863.21665573202
+      ],
+      "lookAt": [
+        0,
+        190.5678253173828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5285.979744616258,
+        10865.567825317383,
+        52683.480543140904
+      ],
+      "lookAt": [
+        0,
+        190.5678253173828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        8883.020473608789,
+        60824.56782531738,
+        8627.319181845947
+      ],
+      "lookAt": [
+        0,
+        190.5678253173828,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -85,
+    "scale": 203,
+    "focus": {
+      "center": [
+        0,
+        190.5678253173828,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

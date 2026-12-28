@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lawrence_berkeley_national_laboratory",
+  "kind": "static-structure",
+  "title": "Lawrence Berkeley National Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lawrence_berkeley_national_laboratory",
+        "output": "assets/places/9q/9q9/lawrence_berkeley_national_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7abf82c96e33f52a213a3e70b80548e4b53196f35509d89cc15fb32e4cdbcb7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lawrence_berkeley_national_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

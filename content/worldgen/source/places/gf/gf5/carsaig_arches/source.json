@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carsaig_arches",
+  "kind": "static-structure",
+  "title": "Carsaig Arches",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carsaig_arches",
+        "output": "assets/places/gf/gf5/carsaig_arches/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff80af4224611a7ef19b9c36181078e0892ad4b185f169d197bd01e5ab787566"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carsaig_arches",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

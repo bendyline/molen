@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mosaic_templars_cultural_center",
+  "kind": "static-structure",
+  "title": "Mosaic Templars Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mosaic_templars_cultural_center",
+        "output": "assets/places/9y/9yn/mosaic_templars_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f22536ffc8a4dcbcd8ee4ad1c1e4f7266cd0c48de4451f0f9e130c68ccadfda"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mosaic_templars_cultural_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

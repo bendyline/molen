@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avachinsky",
+  "kind": "static-structure",
+  "title": "Avachinsky",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avachinsky",
+        "output": "assets/places/z9/z92/avachinsky/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a756832c1c0456716f33e2da635f73de11acb7b36aac197eb6ccaf7d4dc7650f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avachinsky",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "peckforton_hills",
+  "title": "Peckforton Hills",
+  "assetId": "molen.worldgen.structure.peckforton_hills",
+  "quallaRank": 629,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.7,
+    "latitude": 53.1
+  },
+  "visualBrief": "Northeast–southwest sandstone ridge rising from the Cheshire Plain.",
+  "referencePages": [
+    "https://qualla.com/a/peckforton-hills-wp",
+    "https://qualla.com/peckforton-hills/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1008/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1008/666.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8069/5329.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcq/peckforton_hills/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3880,
+      -164,
+      -4155
+    ],
+    "max": [
+      3880,
+      44.7098388671875,
+      4155
+    ]
+  },
+  "size": [
+    7760,
+    208.7098388671875,
+    8310
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:d39ff89533368c747c4769ae687ae0f53980e9521fdf831dd827d8dc53e1d7ae"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9068.971514871659,
+        3846.0549194335936,
+        3013.378156230385
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7391.924103065043,
+        2017.8549194335938,
+        7179.144615796931
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2403.8631682171103,
+        11740.554919433593,
+        170.46958229899724
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -164,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -59.64508056640625,
+        0
+      ]
+    },
+    "cameraYaw": 0.8
+  }
+}

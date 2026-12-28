@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ampera_bridge",
+  "kind": "static-structure",
+  "title": "Ampera Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ampera_bridge",
+        "output": "assets/places/qr/qr6/ampera_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9fc3ded098829f95ebcf255468f7e62fb9111c912c8a80c4b54c22cd281caf09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ampera_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballycotton_lighthouse",
+  "kind": "static-structure",
+  "title": "Ballycotton Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballycotton_lighthouse",
+        "output": "assets/places/gc/gc4/ballycotton_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd641b7291d4b258daa48dc8f5724c8360bc3c10df445f2217f0afb47b5b23cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballycotton_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

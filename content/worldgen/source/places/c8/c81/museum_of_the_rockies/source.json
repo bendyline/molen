@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_the_rockies",
+  "kind": "static-structure",
+  "title": "Museum of the Rockies",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_the_rockies",
+        "output": "assets/places/c8/c81/museum_of_the_rockies/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81ddcdd6d29f74ac6ed8c6f15f068ab2103bffd78da2674c8ae5a4e2c498a8ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_the_rockies",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaunghmudaw_pagoda",
+  "kind": "static-structure",
+  "title": "Kaunghmudaw Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaunghmudaw_pagoda",
+        "output": "assets/places/w5/w5u/kaunghmudaw_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4310f1c6999d56048fa071ab6b5bdf16a93d232c38d026e424169c683c3c6205"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaunghmudaw_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tinker_field",
+  "kind": "static-structure",
+  "title": "Tinker Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tinker_field",
+        "output": "assets/places/dj/djn/tinker_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d96f4fd64f0ffa14fc640e9a101d52662e85982994b8b079ef33b8bbe738ecd9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tinker_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

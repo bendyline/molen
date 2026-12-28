@@ -1,0 +1,166 @@
+{
+  "id": "ben_lomond_otago",
+  "title": "Ben Lomond (Otago)",
+  "assetId": "molen.worldgen.structure.ben_lomond_otago",
+  "quallaRank": 353,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 168.616,
+    "latitude": -45.0072
+  },
+  "visualBrief": "Ben Lomond’s 1,748 m crest and rocky shoulder above Queenstown.",
+  "referencePages": [
+    "https://qualla.com/a/ben-lomond-otago-wp",
+    "https://qualla.com/ben-lomond-otago/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3966/2622.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15865/10490.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/px/pxz/ben_lomond_otago/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1748 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2560,
+      -1178,
+      -2180
+    ],
+    "max": [
+      2560,
+      28.99977684020996,
+      2180
+    ]
+  },
+  "size": [
+    5120,
+    1206.99977684021,
+    4360
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:f06a1aa39fc11e0a31fa2b1eba94bce2d2335e578ba4041abd9297332e8ace54"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3077.582403943721,
+        2292.6998884201053,
+        5019.664385886369
+      ],
+      "lookAt": [
+        0,
+        -574.500111579895,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        633.8223956073828,
+        705.499888420105,
+        6317.082444517129
+      ],
+      "lookAt": [
+        0,
+        -574.500111579895,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1065.1303237676113,
+        6695.899888420105,
+        1034.470122038671
+      ],
+      "lookAt": [
+        0,
+        -574.500111579895,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1178,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -574.500111579895,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

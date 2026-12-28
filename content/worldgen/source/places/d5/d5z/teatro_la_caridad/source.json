@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_la_caridad",
+  "kind": "static-structure",
+  "title": "Teatro La Caridad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_la_caridad",
+        "output": "assets/places/d5/d5z/teatro_la_caridad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aadb3a949cf5d4f8bead52320e8c5ac1c1be4f380ac1cd4d607dcb8104fd7c8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teatro_la_caridad",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

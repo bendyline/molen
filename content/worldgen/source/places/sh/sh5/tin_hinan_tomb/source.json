@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_hinan_tomb",
+  "kind": "static-structure",
+  "title": "Tin Hinan Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_hinan_tomb",
+        "output": "assets/places/sh/sh5/tin_hinan_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:153f8be0ee0e70f53962aadd94c5b766bf37a2d2198c0cefd04351fc5e980fe8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_hinan_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

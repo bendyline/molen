@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tchaikovsky_museum_votkinsk",
+  "kind": "static-structure",
+  "title": "Tchaikovsky Museum (Votkinsk)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tchaikovsky_museum_votkinsk",
+        "output": "assets/places/v4/v4n/tchaikovsky_museum_votkinsk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71c7e2bf5da76000cd7c8e5bb8088ab31a98d75c7670f87b38edce3fb6bf06fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tchaikovsky_museum_votkinsk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

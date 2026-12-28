@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.custard_factory",
+  "kind": "static-structure",
+  "title": "Custard Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.custard_factory",
+        "output": "assets/places/gc/gcq/custard_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:706ec50e1e0ab31ccb9639cb120112165b82d125d9a7484f9b9de7d9743c3305"
+      }
+    ],
+    "generators": [
+      {
+        "id": "custard_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

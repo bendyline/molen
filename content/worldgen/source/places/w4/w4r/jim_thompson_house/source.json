@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jim_thompson_house",
+  "kind": "static-structure",
+  "title": "Jim Thompson House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jim_thompson_house",
+        "output": "assets/places/w4/w4r/jim_thompson_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:929fcb3b4b351fdc3a1ad5cacd9eb9e90d03d588aa5249b81648b167e925e2f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jim_thompson_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

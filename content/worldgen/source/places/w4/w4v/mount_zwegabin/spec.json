@@ -1,0 +1,196 @@
+{
+  "id": "mount_zwegabin",
+  "title": "Mount Zwegabin",
+  "assetId": "molen.worldgen.structure.mount_zwegabin",
+  "quallaRank": 341,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 97.66841,
+    "latitude": 16.82426
+  },
+  "visualBrief": "Steep-sided Kayin limestone ridge culminating at the 722 m pilgrimage summit and pagoda.",
+  "referencePages": [
+    "https://qualla.com/a/mount-zwegabin-wp",
+    "https://qualla.com/mount-zwegabin/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12636/7414.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12637/7414.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12636/7415.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12637/7415.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "shrine": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w4/w4v/mount_zwegabin/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shrine": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shrine": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shrine": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The pagoda is an estimated gilded silhouette at the sampled high point. The sharp limestone crest is corrected to the story elevation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1155,
+      -603,
+      -1425
+    ],
+    "max": [
+      1155,
+      163,
+      1425
+    ]
+  },
+  "size": [
+    2310,
+    766,
+    2850
+  ],
+  "mesh": {
+    "triangles": 43648,
+    "vertices": 130944,
+    "materials": 2,
+    "bytes": 5239692,
+    "sha256": "sha256:56b10a15ace4ebaf0852ba6abdbb368bb124fdd7e39119f416e8b80b40892196"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1713.1073928202354,
+        1376.0000000000002,
+        2794.1491210500294
+      ],
+      "lookAt": [
+        0,
+        -220,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        352.8112944298908,
+        492.5,
+        3516.344720092543
+      ],
+      "lookAt": [
+        0,
+        -220,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        592.8948091284556,
+        3827,
+        575.8280952754321
+      ],
+      "lookAt": [
+        0,
+        -220,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -603,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        -220,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

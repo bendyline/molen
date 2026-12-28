@@ -1,0 +1,198 @@
+{
+  "id": "zuidwal_volcano",
+  "title": "Zuidwal Volcano",
+  "assetId": "molen.worldgen.structure.zuidwal_volcano",
+  "quallaRank": 502,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 5.17765,
+    "latitude": 53.212612
+  },
+  "visualBrief": "Geological cutaway of Zuidwal below the Wadden Sea. A roughly kilometre-high buried stratovolcano is exposed beneath two kilometres of sediment.",
+  "referencePages": [
+    "https://qualla.com/a/zuidwal-volcano-wp",
+    "https://qualla.com/zuidwal-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1053/664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1053/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8427/5321.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.27,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u17/zuidwal_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Interpretive geological section. The artificial opening south of the water surface exposes a buried cone at approximate vertical scale. The sediment bands, buried profile and crater are schematic, not measured bathymetry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4380,
+      -3130,
+      -2945
+    ],
+    "max": [
+      4380,
+      0,
+      2945
+    ]
+  },
+  "size": [
+    8760,
+    3130,
+    5890
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185932,
+    "sha256": "sha256:239b04cba0be564e6e52812c26a73045d42fbf74423c6481b3354896cd6db06a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2784.0068036348816,
+        3077.8,
+        9681.672485542706
+      ],
+      "lookAt": [
+        0,
+        -1565,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1837.7263485053375,
+        625,
+        10705.815972078412
+      ],
+      "lookAt": [
+        0,
+        -1565,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1284.256899996793,
+        10874.199999999999,
+        2191.8750819356987
+      ],
+      "lookAt": [
+        0,
+        -1565,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3130,
+    "scale": 42,
+    "focus": {
+      "center": [
+        0,
+        -1565,
+        0
+      ]
+    },
+    "cameraYaw": -0.16999999999999998
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bury_art_museum",
+  "kind": "static-structure",
+  "title": "Bury Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bury_art_museum",
+        "output": "assets/places/gc/gcw/bury_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a0bc8ccd0d268c955e018d22468b3dd580653d47b43acc357bebe070cb9b0c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bury_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

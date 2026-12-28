@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kegon_falls",
+  "kind": "static-structure",
+  "title": "Kegon Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kegon_falls",
+        "output": "assets/places/xn/xne/kegon_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3234d37a3f1f8f41aee60a70b9400c7688dc0bcc98837ce361f3d6a9221257e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kegon_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

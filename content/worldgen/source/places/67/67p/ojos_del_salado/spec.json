@@ -1,0 +1,170 @@
+{
+  "id": "ojos_del_salado",
+  "title": "Ojos del Salado",
+  "assetId": "molen.worldgen.structure.ojos_del_salado",
+  "quallaRank": 214,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -68.542222222222,
+    "latitude": -27.109444444444
+  },
+  "visualBrief": "A dry Andean stratovolcano at 6,893 m with a light cover of high summit snow.",
+  "referencePages": [
+    "https://qualla.com/a/ojos-del-salado-wp",
+    "https://qualla.com/ojos-del-salado/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1267/2368.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1268/2368.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1267/2369.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1268/2369.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5072/9474.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/67/67p/ojos_del_salado/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 6893 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5400,
+      -1790,
+      -4750
+    ],
+    "max": [
+      5400,
+      15.883180618286133,
+      4750
+    ]
+  },
+  "size": [
+    10800,
+    1805.8831806182861,
+    9500
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:b44f16935ffa981b6a2781e467f023b3b504172cd84e0eb54adaa9c97dd1f398"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6491.775383318787,
+        5160.941590309144,
+        10588.35456397906
+      ],
+      "lookAt": [
+        0,
+        -887.0584096908569,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1336.969115734323,
+        1812.941590309143,
+        13325.09578140332
+      ],
+      "lookAt": [
+        0,
+        -887.0584096908569,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2246.7592766973053,
+        14448.941590309143,
+        2182.085413675322
+      ],
+      "lookAt": [
+        0,
+        -887.0584096908569,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1790,
+    "scale": 51,
+    "focus": {
+      "center": [
+        0,
+        -887.0584096908569,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

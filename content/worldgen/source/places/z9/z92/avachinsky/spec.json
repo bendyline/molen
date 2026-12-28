@@ -1,0 +1,170 @@
+{
+  "id": "avachinsky",
+  "title": "Avachinsky",
+  "assetId": "molen.worldgen.structure.avachinsky",
+  "quallaRank": 230,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 158.83333333333,
+    "latitude": 53.255555555556
+  },
+  "visualBrief": "Snowbanks streak the flanks of the Avachinsky cone and its 2,741 m summit vent.",
+  "referencePages": [
+    "https://qualla.com/a/avachinsky-wp",
+    "https://qualla.com/avachinsky/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1927/664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1928/664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1927/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1928/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15420/5317.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/z9/z92/avachinsky/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2741 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4960,
+      -1997,
+      -4790
+    ],
+    "max": [
+      4960,
+      -6.188549995422363,
+      4790
+    ]
+  },
+  "size": [
+    9920,
+    1990.8114500045776,
+    9580
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:a756832c1c0456716f33e2da635f73de11acb7b36aac197eb6ccaf7d4dc7650f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5962.81590764096,
+        4553.60572500229,
+        9725.59974765484
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1228.0308914893042,
+        1478.4057250022888,
+        12239.347236251939
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2063.690002299747,
+        13084.805725002288,
+        2004.285861449925
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1997,
+    "scale": 47,
+    "focus": {
+      "center": [
+        0,
+        -1001.5942749977112,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

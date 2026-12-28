@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ravenswood_school_of_arts",
+  "kind": "static-structure",
+  "title": "Ravenswood School of Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ravenswood_school_of_arts",
+        "output": "assets/places/rk/rk2/ravenswood_school_of_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcd88c0f4ddf4d5250ee6e11498da40c21a9928622fb6fbb926504714027e53a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ravenswood_school_of_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

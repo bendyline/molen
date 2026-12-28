@@ -1,0 +1,199 @@
+{
+  "id": "land_s_end",
+  "title": "Land's End",
+  "assetId": "molen.worldgen.structure.land_s_end",
+  "quallaRank": 229,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.715222,
+    "latitude": 50.067704
+  },
+  "visualBrief": "Granite headland and scattered offshore rocks at the western end of Penwith.",
+  "referencePages": [
+    "https://qualla.com/a/land-s-end-wp",
+    "https://qualla.com/land-s-end/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7931/5551.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7932/5551.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7931/5552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7932/5552.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbg/land_s_end/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Nearshore DEM returns below nine metres are treated as ocean to suppress a false linear ridge in the sea. Shore and exposure colours are interpretive."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -860,
+      -3,
+      -805
+    ],
+    "max": [
+      860,
+      83.48735046386719,
+      805
+    ]
+  },
+  "size": [
+    1720,
+    86.48735046386719,
+    1610
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185940,
+    "sha256": "sha256:e19fa2cd8897399b5bf64680cf8997957d884785609eb5e202ca5d229994ad0b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1942.1062830765272,
+        1037.8436752319335,
+        375.1095643071165
+      ],
+      "lookAt": [
+        0,
+        40.243675231933594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2061.5525189020573,
+        470.2436752319336,
+        -546.65990506766
+      ],
+      "lookAt": [
+        0,
+        40.243675231933594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -451.12080006215825,
+        2482.6436752319337,
+        212.81791219556249
+      ],
+      "lookAt": [
+        0,
+        40.243675231933594,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        40.243675231933594,
+        0
+      ]
+    },
+    "cameraYaw": -1.8299999999999998
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

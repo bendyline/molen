@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sliding_rock",
+  "kind": "static-structure",
+  "title": "Sliding Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sliding_rock",
+        "output": "assets/places/dn/dnm/sliding_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cec86acb449e3107c6e154bdfad2530d41fc1fa8aee07cd844229580fa94aa55"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sliding_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "sliding_rock",
+  "title": "Sliding Rock",
+  "assetId": "molen.worldgen.structure.sliding_rock",
+  "quallaRank": 359,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.787252777778,
+    "latitude": 35.311022222222
+  },
+  "visualBrief": "Looking Glass Creek descends a 60-foot sloping bed of exposed stone into a deep pool.",
+  "referencePages": [
+    "https://qualla.com/a/sliding-rock-wp",
+    "https://www.openstreetmap.org/#map=15/35.311022222222/-82.787252777778",
+    "https://qualla.com/sliding-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8848/12944.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4424/6472.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnm/sliding_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63,
+      -28,
+      -77.5
+    ],
+    "max": [
+      63,
+      39.83333206176758,
+      77.5
+    ]
+  },
+  "size": [
+    126,
+    67.83333206176758,
+    155
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185940,
+    "sha256": "sha256:cec86acb449e3107c6e154bdfad2530d41fc1fa8aee07cd844229580fa94aa55"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        171.51369228936065,
+        91.16666603088379,
+        48.53983783729097
+      ],
+      "lookAt": [
+        0,
+        5.916666030883789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        143.76004776003495,
+        44.66666603088379,
+        127.56915249398057
+      ],
+      "lookAt": [
+        0,
+        5.916666030883789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        44.93504482990413,
+        226.01666603088378,
+        1.1594162904263705
+      ],
+      "lookAt": [
+        0,
+        5.916666030883789,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -28,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.916666030883789,
+        0
+      ]
+    },
+    "cameraYaw": 0.845
+  }
+}

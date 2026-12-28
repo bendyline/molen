@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dussen_castle",
+  "kind": "static-structure",
+  "title": "Dussen Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dussen_castle",
+        "output": "assets/places/u1/u15/dussen_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba9155a8e4771dbca4c0ac60ed4ef4126436aa3b7cba4ab3e4abe7254a9d285e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dussen_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

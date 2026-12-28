@@ -1,0 +1,169 @@
+{
+  "id": "koksilah_ridge",
+  "title": "Koksilah Ridge",
+  "assetId": "molen.worldgen.structure.koksilah_ridge",
+  "quallaRank": 315,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.783,
+    "latitude": 48.7
+  },
+  "visualBrief": "The forested plough profile of Koksilah Ridge, nearly 892 m above sea level.",
+  "referencePages": [
+    "https://qualla.com/a/koksilah-ridge-wp",
+    "https://qualla.com/koksilah-ridge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/639/1411.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/640/1411.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/639/1412.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/640/1412.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2558/5647.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0x/koksilah_ridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 892 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2520,
+      -659,
+      -2400
+    ],
+    "max": [
+      2520,
+      86.99983215332031,
+      2400
+    ]
+  },
+  "size": [
+    5040,
+    745.9998321533203,
+    4800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185480,
+    "sha256": "sha256:aea164b679494fa709c73a1355c52d7ffd015118c2e737f16f837ff7c98ad29e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5793.528603228563,
+        2133.19991607666,
+        -169.24043125826995
+      ],
+      "lookAt": [
+        0,
+        -286.00008392333984,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5704.409521052153,
+        973.9999160766602,
+        2552.883110549629
+      ],
+      "lookAt": [
+        0,
+        -286.00008392333984,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1404.9998366686984,
+        6870.799916076659,
+        -402.8027047587081
+      ],
+      "lookAt": [
+        0,
+        -286.00008392333984,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -659,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -286.00008392333984,
+        0
+      ]
+    },
+    "cameraYaw": 1.1500000000000001
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bodleian_library",
+  "kind": "static-structure",
+  "title": "Bodleian Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bodleian_library",
+        "output": "assets/places/gc/gcp/bodleian_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:905097f96a6e40cd5c82ab7aad64b12dfcc076d8f1315ec83a097ed9dd5c8707"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bodleian_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

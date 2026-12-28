@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_roosevelt_new_orleans",
+  "kind": "static-structure",
+  "title": "The Roosevelt New Orleans",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_roosevelt_new_orleans",
+        "output": "assets/places/9v/9vr/the_roosevelt_new_orleans/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1421e10a2bd6ccb62dbede2810051c4b7e399782404ec31a18496a388d8e9e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_roosevelt_new_orleans",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "khone_phapheng_falls",
+  "title": "Khone Phapheng Falls",
+  "assetId": "molen.worldgen.structure.khone_phapheng_falls",
+  "quallaRank": 210,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.98666666666666,
+    "latitude": 13.959722222222222
+  },
+  "visualBrief": "A main reach of the Mekong’s broad Khone Phapheng cataracts and rocky islets.",
+  "referencePages": [
+    "https://qualla.com/a/khone-phapheng-falls-wp",
+    "https://qualla.com/khone-phapheng-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13015/7549.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13016/7549.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13015/7550.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13016/7550.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w6/w67/khone_phapheng_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1060,
+      -22,
+      -910
+    ],
+    "max": [
+      1060,
+      32.0098876953125,
+      910
+    ]
+  },
+  "size": [
+    2120,
+    54.0098876953125,
+    1820
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:d0628cd3b8709a3749cddaab0673c35e67fe1f39fc69df72c76f6153019c44b1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        638.5347957485404,
+        1171.0049438476562,
+        2352.8955171486828
+      ],
+      "lookAt": [
+        0,
+        5.00494384765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -483.55864733851473,
+        535.0049438476562,
+        2583.9428156567524
+      ],
+      "lookAt": [
+        0,
+        5.00494384765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        302.8104251873996,
+        3015.404943847656,
+        535.0559656688506
+      ],
+      "lookAt": [
+        0,
+        5.00494384765625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -22,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        5.00494384765625,
+        0
+      ]
+    },
+    "cameraYaw": -0.185
+  }
+}

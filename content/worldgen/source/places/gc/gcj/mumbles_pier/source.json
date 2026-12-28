@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mumbles_pier",
+  "kind": "static-structure",
+  "title": "Mumbles Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mumbles_pier",
+        "output": "assets/places/gc/gcj/mumbles_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63c379d28366ea31e6072a22a805658c4793e1ffe16b53ead2a0db3eede05372"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mumbles_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

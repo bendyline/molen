@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lower_crystal_springs_dam",
+  "kind": "static-structure",
+  "title": "Crystal Springs Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lower_crystal_springs_dam",
+        "output": "assets/places/9q/9q8/lower_crystal_springs_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff6183a23b86a7236b268e5ebfeba10e2942dfcbc6892852dc95858f5abf9efd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lower_crystal_springs_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

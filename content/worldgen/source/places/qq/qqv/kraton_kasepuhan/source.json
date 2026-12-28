@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kraton_kasepuhan",
+  "kind": "static-structure",
+  "title": "Kraton Kasepuhan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kraton_kasepuhan",
+        "output": "assets/places/qq/qqv/kraton_kasepuhan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb9ec516ca9c16b25202052644efe039ff424b39028e8306e1b3d8ccc763b181"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kraton_kasepuhan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

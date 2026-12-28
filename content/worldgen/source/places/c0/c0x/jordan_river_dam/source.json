@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jordan_river_dam",
+  "kind": "static-structure",
+  "title": "Jordan River Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jordan_river_dam",
+        "output": "assets/places/c0/c0x/jordan_river_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:011ec3e6a841aa2c70d679599b05b0e387a84f9db93f52e0aeee92b20b6d0abc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jordan_river_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

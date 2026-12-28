@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_taranaki",
+  "kind": "static-structure",
+  "title": "Mount Taranaki",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_taranaki",
+        "output": "assets/places/rc/rc5/mount_taranaki/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f0d7c67359c17164cf666ff79a647a06d13765971696f12e0b7096137f6b2c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_taranaki",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turner_falls",
+  "kind": "static-structure",
+  "title": "Turner Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turner_falls",
+        "output": "assets/places/9y/9y4/turner_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:371ae3fcbe19977e52d9421d7638dd68e79f68880f6993e2a563958d9d0be03f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turner_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

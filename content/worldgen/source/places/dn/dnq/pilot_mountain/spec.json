@@ -1,0 +1,198 @@
+{
+  "id": "pilot_mountain",
+  "title": "Pilot Mountain",
+  "assetId": "molen.worldgen.structure.pilot_mountain",
+  "quallaRank": 153,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.4742,
+    "latitude": 36.3401
+  },
+  "visualBrief": "Big Pinnacle and the lower Little Pinnacle west across the saddle on North Carolina’s Pilot Mountain.",
+  "referencePages": [
+    "https://qualla.com/a/pilot-mountain-wk",
+    "https://qualla.com/pilot-mountain/",
+    "https://en.wikipedia.org/wiki/Pilot_Mountain_(North_Carolina)",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4529/6414.png",
+    "https://www.openstreetmap.org/node/357782009/history/4",
+    "https://www.openstreetmap.org/way/431561910/history/3",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4529/6414.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "quartzite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnq/pilot_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The DEM and mapped summit constrain the knob. Its nearly vertical edge, layered rock colours, canopy extent and the smaller western ledge are approximations.",
+    "The model covers the crest and upper hillside. The long drop to the surrounding Piedmont continues beyond the patch."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -780,
+      -390,
+      -690
+    ],
+    "max": [
+      780,
+      9,
+      690
+    ]
+  },
+  "size": [
+    1560,
+    399,
+    1380
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185924,
+    "sha256": "sha256:f4506105632813495bf904a669c9592d51947974eb6afc7c4de4234fb7f2bb00"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        937.7008887016026,
+        683.1000000000001,
+        1529.428992574753
+      ],
+      "lookAt": [
+        0,
+        -190.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        193.11776116162443,
+        199.5,
+        1924.736057313813
+      ],
+      "lookAt": [
+        0,
+        -190.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        324.53189552294407,
+        2024.6999999999998,
+        315.1901153086576
+      ],
+      "lookAt": [
+        0,
+        -190.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -390,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        -190.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

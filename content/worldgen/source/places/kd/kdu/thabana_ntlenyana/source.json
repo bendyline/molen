@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thabana_ntlenyana",
+  "kind": "static-structure",
+  "title": "Thabana Ntlenyana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thabana_ntlenyana",
+        "output": "assets/places/kd/kdu/thabana_ntlenyana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:645b97e0f20edb8c5ac96b28fbae5e4f28c80e53e9c281b803841a351414be23"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thabana_ntlenyana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

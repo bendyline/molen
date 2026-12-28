@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_cristobal_hill",
+  "kind": "static-structure",
+  "title": "San Cristóbal Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_cristobal_hill",
+        "output": "assets/places/66/66j/san_cristobal_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71f4a11cf36071ffcf9e75fa3de88a46123da738d8b21596ed62994f88e7fe86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_cristobal_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

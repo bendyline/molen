@@ -1,0 +1,196 @@
+{
+  "id": "ntumbachushi_falls",
+  "title": "Ntumbachushi Falls",
+  "assetId": "molen.worldgen.structure.ntumbachushi_falls",
+  "quallaRank": 574,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.933333333333,
+    "latitude": -9.85
+  },
+  "visualBrief": "Two adjacent thirty-metre Ngona cataracts in wooded rock hollows.",
+  "referencePages": [
+    "https://qualla.com/a/ntumbachushi-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-9.85/28.933333333333",
+    "https://qualla.com/ntumbachushi-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19017/17284.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19017/17285.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9508/8642.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kw/kwh/ntumbachushi_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -172,
+      -33,
+      -156
+    ],
+    "max": [
+      172,
+      17.440845489501953,
+      156
+    ]
+  },
+  "size": [
+    344,
+    50.44084548950195,
+    312
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185940,
+    "sha256": "sha256:7964655e28795906d7072d96304cc0487f56533a0bd51d8ee9294754908c4021"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -353.1710070235217,
+        181.420422744751,
+        -178.2402866862358
+      ],
+      "lookAt": [
+        0,
+        -7.779577255249023,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -259.30387063413497,
+        78.22042274475098,
+        -338.6959348355923
+      ],
+      "lookAt": [
+        0,
+        -7.779577255249023,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -97.4120410541002,
+        480.70042274475094,
+        -21.516316080460772
+      ],
+      "lookAt": [
+        0,
+        -7.779577255249023,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -33,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -7.779577255249023,
+        0
+      ]
+    },
+    "cameraYaw": 3.795
+  }
+}

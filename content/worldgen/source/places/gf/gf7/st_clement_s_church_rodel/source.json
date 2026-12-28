@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_clement_s_church_rodel",
+  "kind": "static-structure",
+  "title": "St Clement's Church, Rodel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_clement_s_church_rodel",
+        "output": "assets/places/gf/gf7/st_clement_s_church_rodel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e437cc214f16fa4e80e1be4aa4504131297ce9d6cc4cb0caa347b78e7009c19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_clement_s_church_rodel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

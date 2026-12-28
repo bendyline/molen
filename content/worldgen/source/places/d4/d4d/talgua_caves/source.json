@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.talgua_caves",
+  "kind": "static-structure",
+  "title": "Talgua Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.talgua_caves",
+        "output": "assets/places/d4/d4d/talgua_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:943a51c1152a284428abef9e5ca5d5b6601fb5c8918fe2dd8490f45d277e62c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "talgua_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

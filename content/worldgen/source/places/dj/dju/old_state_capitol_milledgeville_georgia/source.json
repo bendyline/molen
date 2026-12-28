@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_state_capitol_milledgeville_georgia",
+  "kind": "static-structure",
+  "title": "Old State Capitol (Milledgeville, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_state_capitol_milledgeville_georgia",
+        "output": "assets/places/dj/dju/old_state_capitol_milledgeville_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:533b5ad94db3719a0958937ebd5f3b87b23ffe3f4ab3847f61a3fff5085c8506"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_state_capitol_milledgeville_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

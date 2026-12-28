@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_somba_opu",
+  "kind": "static-structure",
+  "title": "The Forgotten Citadel of Makassar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_somba_opu",
+        "output": "assets/places/qx/qxh/fort_somba_opu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b750f84f0774baea070ee6fdeaf2431c7f346d7dba1d8773e86839c1a980c4cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_somba_opu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.little_river_canyon_national_preserve",
+  "kind": "static-structure",
+  "title": "Little River Canyon National Preserve",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.little_river_canyon_national_preserve",
+        "output": "assets/places/dn/dn5/little_river_canyon_national_preserve/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47ec197ae2776e0fa3728b9ab61b87eb61b63ddfc896da9be263ce51f19ee9ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "little_river_canyon_national_preserve",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

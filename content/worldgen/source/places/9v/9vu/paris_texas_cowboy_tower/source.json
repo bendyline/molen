@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paris_texas_cowboy_tower",
+  "kind": "static-structure",
+  "title": "Paris, Texas — cowboy hat tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paris_texas_cowboy_tower",
+        "output": "assets/places/9v/9vu/paris_texas_cowboy_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcb10a018dc8b654842ab1553d7fa89a87fccd1dcee4300a92afffc7011db826"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paris_texas_cowboy_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

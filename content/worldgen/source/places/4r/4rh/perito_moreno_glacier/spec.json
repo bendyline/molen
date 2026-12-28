@@ -1,0 +1,197 @@
+{
+  "id": "perito_moreno_glacier",
+  "title": "Perito Moreno Glacier",
+  "assetId": "molen.worldgen.structure.perito_moreno_glacier",
+  "quallaRank": 201,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.05,
+    "latitude": -50.483333333333
+  },
+  "visualBrief": "Perito Moreno Glacier reaches Argentino Lake in a broad wall of calving ice.",
+  "referencePages": [
+    "https://qualla.com/a/perito-moreno-glacier-wp",
+    "https://qualla.com/perito-moreno-glacier/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/303/678.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/304/678.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/303/679.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/304/679.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4867/10861.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/4r/4rh/perito_moreno_glacier/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10600,
+      -159,
+      -6600
+    ],
+    "max": [
+      10600,
+      1453.9278564453125,
+      6600
+    ]
+  },
+  "size": [
+    21200,
+    1612.9278564453125,
+    13200
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185948,
+    "sha256": "sha256:ba99b8ee9617225abfadfaee539f656dceaf9b485ba518c51047d1235f861c25"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12743.114641329472,
+        12519.463928222658,
+        20784.547847810747
+      ],
+      "lookAt": [
+        0,
+        647.4639282226562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2624.4208568118192,
+        5947.463928222656,
+        26156.66949682874
+      ],
+      "lookAt": [
+        0,
+        647.4639282226562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4410.305246850266,
+        30751.463928222656,
+        4283.352849066372
+      ],
+      "lookAt": [
+        0,
+        647.4639282226562,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -159,
+    "scale": 101,
+    "focus": {
+      "center": [
+        0,
+        647.4639282226562,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

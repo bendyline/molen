@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_the_pacific_war",
+  "kind": "static-structure",
+  "title": "National Museum of the Pacific War",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_the_pacific_war",
+        "output": "assets/places/9v/9v3/national_museum_of_the_pacific_war/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67f8c968308df65e707146bd3180a68cf04d9abaa1c6054d144e0228ad888e72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_the_pacific_war",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

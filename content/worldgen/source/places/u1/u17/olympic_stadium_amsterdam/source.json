@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.olympic_stadium_amsterdam",
+  "kind": "static-structure",
+  "title": "Olympic Stadium (Amsterdam)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.olympic_stadium_amsterdam",
+        "output": "assets/places/u1/u17/olympic_stadium_amsterdam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9dbdd20090cfd02cf3937c8b9b732b2bdc7ea434224ec6684c06a2b6b1fa2100"
+      }
+    ],
+    "generators": [
+      {
+        "id": "olympic_stadium_amsterdam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

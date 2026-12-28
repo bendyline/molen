@@ -1,0 +1,196 @@
+{
+  "id": "mount_coot_tha_lookout",
+  "title": "Mount Coot-tha Lookout",
+  "assetId": "molen.worldgen.structure.mount_coot_tha_lookout",
+  "quallaRank": 383,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 152.959,
+    "latitude": -27.4848
+  },
+  "visualBrief": "Mount Coot-tha lookout, with an octagonal viewing terrace over the Brisbane slopes.",
+  "referencePages": [
+    "https://qualla.com/a/mount-coot-tha-lookout-wp",
+    "https://www.openstreetmap.org/#map=15/-27.4848/152.959",
+    "https://qualla.com/mount-coot-tha-lookout/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30306/18987.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30307/18987.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15153/9493.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r7/r7h/mount_coot_tha_lookout/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -420,
+      -167,
+      -393
+    ],
+    "max": [
+      420,
+      13.458247184753418,
+      393
+    ]
+  },
+  "size": [
+    840,
+    180.45824718475342,
+    786
+  ],
+  "mesh": {
+    "triangles": 43632,
+    "vertices": 130896,
+    "materials": 2,
+    "bytes": 5237784,
+    "sha256": "sha256:73c2896d05ddc575ae3e08c01df790d5a6dee4d33358573e3cde92519d2c7770"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        504.9158631470168,
+        393.62912359237674,
+        823.5386883094824
+      ],
+      "lookAt": [
+        0,
+        -76.77087640762329,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        103.98648677933623,
+        133.2291235923767,
+        1036.3963385535917
+      ],
+      "lookAt": [
+        0,
+        -76.77087640762329,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        174.74794374312373,
+        1116.0291235923767,
+        169.71775439696947
+      ],
+      "lookAt": [
+        0,
+        -76.77087640762329,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -167,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -76.77087640762329,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "turner_falls",
+  "title": "Turner Falls",
+  "assetId": "molen.worldgen.structure.turner_falls",
+  "quallaRank": 305,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -97.148611111111,
+    "latitude": 34.425277777778
+  },
+  "visualBrief": "Honey Creek drops 77 feet over a broad lip into the Turner Falls swimming hole.",
+  "referencePages": [
+    "https://qualla.com/a/turner-falls-wp",
+    "https://www.openstreetmap.org/#map=15/34.425277777778/-97.148611111111",
+    "https://qualla.com/turner-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7541/13042.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7541/13043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3770/6521.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9y4/turner_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -142,
+      -36,
+      -115.5
+    ],
+    "max": [
+      142,
+      32.74074172973633,
+      115.5
+    ]
+  },
+  "size": [
+    284,
+    68.74074172973633,
+    231
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:371ae3fcbe19977e52d9421d7638dd68e79f68880f6993e2a563958d9d0be03f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        181.5969472133989,
+        154.57037086486818,
+        -271.45922117838256
+      ],
+      "lookAt": [
+        0,
+        -1.629629135131836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        303.6316296123059,
+        69.37037086486816,
+        -178.39422383859701
+      ],
+      "lookAt": [
+        0,
+        -1.629629135131836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        27.434366107124234,
+        401.65037086486814,
+        -77.65645598596598
+      ],
+      "lookAt": [
+        0,
+        -1.629629135131836,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -36,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -1.629629135131836,
+        0
+      ]
+    },
+    "cameraYaw": 2.102
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_the_american_man",
+  "kind": "static-structure",
+  "title": "Museum of the American Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_the_american_man",
+        "output": "assets/places/7n/7n3/museum_of_the_american_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a30bc4c0ec5202d04905aae71283839cb26214d0b28303896d08c02d2b05b988"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_the_american_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

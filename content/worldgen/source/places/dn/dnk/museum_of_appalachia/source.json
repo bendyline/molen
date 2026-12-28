@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_appalachia",
+  "kind": "static-structure",
+  "title": "Museum of Appalachia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_appalachia",
+        "output": "assets/places/dn/dnk/museum_of_appalachia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4208a42bcb5e38d01f4a635b46dbd1f67db645b9e1e00b37f9763a347ab1276"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_appalachia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

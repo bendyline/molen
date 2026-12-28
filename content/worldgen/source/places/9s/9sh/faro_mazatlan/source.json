@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.faro_mazatlan",
+  "kind": "static-structure",
+  "title": "Faro Mazatlán",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.faro_mazatlan",
+        "output": "assets/places/9s/9sh/faro_mazatlan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f8ec74e99293f5703cdff1f7e820b6fdc8a9b3c4f3b6dd79d76054d96c8275f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "faro_mazatlan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

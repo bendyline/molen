@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kuon_ji",
+  "kind": "static-structure",
+  "title": "Kuon-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kuon_ji",
+        "output": "assets/places/xn/xn6/kuon_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d16c499a412e43053e3f64f538049653ec9660326d5c98f4052393cfe5bea63f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kuon_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

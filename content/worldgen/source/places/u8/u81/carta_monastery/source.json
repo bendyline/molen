@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carta_monastery",
+  "kind": "static-structure",
+  "title": "Cârța Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carta_monastery",
+        "output": "assets/places/u8/u81/carta_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:277769bf386fe8570d3f2f5db81f90c81bd648fb217b6565599459cd650e7b59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carta_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

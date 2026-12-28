@@ -1,0 +1,169 @@
+{
+  "id": "pikes_peak",
+  "title": "Pikes Peak",
+  "assetId": "molen.worldgen.structure.pikes_peak",
+  "quallaRank": 223,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.0442,
+    "latitude": 38.8405
+  },
+  "visualBrief": "The 14,115 ft summit plateau of Pikes Peak, with exposed upper crags above the Colorado timberline.",
+  "referencePages": [
+    "https://qualla.com/a/pikes-peak-wp",
+    "https://qualla.com/pikes-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/852/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/853/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/852/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/853/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3411/6270.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9wv/pikes_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 4302 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4105,
+      -1647,
+      -4150
+    ],
+    "max": [
+      4105,
+      0,
+      4150
+    ]
+  },
+  "size": [
+    8210,
+    1647,
+    8300
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185468,
+    "sha256": "sha256:eb547b253e95614de6ce1ee86a155faa0e8b37bd243ad48341c2884c530cf738"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4989.049600143142,
+        3824.5,
+        8137.346563057981
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1027.4855241291557,
+        1251.5,
+        10240.58286904144
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1726.676110795151,
+        10962.5,
+        1676.973049398627
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1647,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -823.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

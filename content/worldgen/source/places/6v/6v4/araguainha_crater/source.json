@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.araguainha_crater",
+  "kind": "static-structure",
+  "title": "Araguainha Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.araguainha_crater",
+        "output": "assets/places/6v/6v4/araguainha_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7d06a41b9e2580a32d8e291dc7a8d1529e8468bcfeec72e78ae508914724729"
+      }
+    ],
+    "generators": [
+      {
+        "id": "araguainha_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

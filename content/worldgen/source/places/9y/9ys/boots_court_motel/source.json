@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boots_court_motel",
+  "kind": "static-structure",
+  "title": "Boots Court Motel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boots_court_motel",
+        "output": "assets/places/9y/9ys/boots_court_motel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f3a7dbcc586ff36dfb3c49a4cd8536a7630ef10c398328b0c5381111040e23b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boots_court_motel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

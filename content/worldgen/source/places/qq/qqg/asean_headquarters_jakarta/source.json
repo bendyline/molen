@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.asean_headquarters_jakarta",
+  "kind": "static-structure",
+  "title": "A Bridge Between Ten Nations",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.asean_headquarters_jakarta",
+        "output": "assets/places/qq/qqg/asean_headquarters_jakarta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e21ae83c3f6cf5353a1aac37f7993c4baa70c6b836f8d830e16b52e7168b33e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "asean_headquarters_jakarta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.raesfeld_castle",
+  "kind": "static-structure",
+  "title": "Raesfeld Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.raesfeld_castle",
+        "output": "assets/places/u1/u1h/raesfeld_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50be52f73573517c1f89002df159a6e3328674abf055b5ef15a993000c27ebf7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "raesfeld_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

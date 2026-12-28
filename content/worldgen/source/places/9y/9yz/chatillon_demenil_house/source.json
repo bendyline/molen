@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chatillon_demenil_house",
+  "kind": "static-structure",
+  "title": "Chatillon–DeMenil House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chatillon_demenil_house",
+        "output": "assets/places/9y/9yz/chatillon_demenil_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12aaae08b7078c46ae9dbe8f18edf09a668f0c3289aec7c2efb9cb11fd1fcb0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chatillon_demenil_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

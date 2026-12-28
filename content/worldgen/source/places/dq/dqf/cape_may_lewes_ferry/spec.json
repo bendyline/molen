@@ -1,0 +1,226 @@
+{
+  "id": "cape_may_lewes_ferry",
+  "title": "Cape May-Lewes Ferry",
+  "assetId": "molen.worldgen.structure.cape_may_lewes_ferry",
+  "quallaRank": 490,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.06226,
+    "latitude": 38.87764
+  },
+  "visualBrief": "A Cape May–Lewes vehicle ferry at the Delaware Bay crossing, showing a broad car deck below two passenger levels.",
+  "referencePages": [
+    "https://qualla.com/a/cape-may-lewes-ferry-wp",
+    "https://qualla.com/cape-may-lewes-ferry/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9551/12537.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4775/6268.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.26,
+        "metallic": 0
+      },
+      "vessel": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.54,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dqf/cape_may_lewes_ferry/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "vessel": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.54,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "vessel": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.54,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "vessel": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.54,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Typical vehicle ferry silhouette, colours and proportions. The vessel is estimated 92 m long and shown in transit along the route rather than at a terminal. No named hull is implied."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -141,
+      -4,
+      -155
+    ],
+    "max": [
+      141,
+      20,
+      155
+    ]
+  },
+  "size": [
+    282,
+    24,
+    310
+  ],
+  "mesh": {
+    "triangles": 43984,
+    "vertices": 131952,
+    "materials": 3,
+    "bytes": 5280468,
+    "sha256": "sha256:12ad661f167fad518918ed871896f7bbf24c87dad251c1d9a9db1886d0cb522c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        186.33799711378,
+        181.60000000000002,
+        303.92499211421375
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        38.375965359040755,
+        85.5,
+        382.4796011328731
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        64.4903125718671,
+        448.2,
+        62.63393317031016
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

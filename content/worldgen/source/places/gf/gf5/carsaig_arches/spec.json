@@ -1,0 +1,201 @@
+{
+  "id": "carsaig_arches",
+  "title": "Carsaig Arches",
+  "assetId": "molen.worldgen.structure.carsaig_arches",
+  "quallaRank": 617,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.05244,
+    "latitude": 56.2931
+  },
+  "visualBrief": "The Carsaig tunnel arch and the separate keyhole stack below the basalt cliffs on Mull.",
+  "referencePages": [
+    "https://qualla.com/a/carsaig-arches-wp",
+    "https://www.openstreetmap.org/#map=15/56.2931/-6.05244",
+    "https://qualla.com/carsaig-arches/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15832/10155.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15833/10155.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15832/10156.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15833/10156.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7916/5077.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gf5/carsaig_arches/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The story supplies a 20 m high, 20 m wide, 43 m long tunnel. Cliff interfaces, stack height and keyhole opening are inferred. Invalid nearshore returns are flattened to sea level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -226,
+      -8,
+      -206
+    ],
+    "max": [
+      226,
+      183.28866577148438,
+      206
+    ]
+  },
+  "size": [
+    452,
+    191.28866577148438,
+    412
+  ],
+  "mesh": {
+    "triangles": 45694,
+    "vertices": 137082,
+    "materials": 2,
+    "bytes": 5485220,
+    "sha256": "sha256:ff80af4224611a7ef19b9c36181078e0892ad4b185f169d197bd01e5ab787566"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        98.16885360878499,
+        227.7643328857422,
+        510.44580141395704
+      ],
+      "lookAt": [
+        0,
+        87.64433288574219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -144.0885077245151,
+        200.6443328857422,
+        541.642254944832
+      ],
+      "lookAt": [
+        0,
+        87.64433288574219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        55.83214508085123,
+        729.4843328857421,
+        118.59484801487281
+      ],
+      "lookAt": [
+        0,
+        87.64433288574219,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        87.64433288574219,
+        0
+      ]
+    },
+    "cameraYaw": -0.26
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

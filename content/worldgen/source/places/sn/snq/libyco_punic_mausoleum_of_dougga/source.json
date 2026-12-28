@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.libyco_punic_mausoleum_of_dougga",
+  "kind": "static-structure",
+  "title": "Libyco-Punic Mausoleum of Dougga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.libyco_punic_mausoleum_of_dougga",
+        "output": "assets/places/sn/snq/libyco_punic_mausoleum_of_dougga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e6498205945853a936df0b1067a04b261d047353e805fbbc961b3510c14fe2c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "libyco_punic_mausoleum_of_dougga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koksilah_ridge",
+  "kind": "static-structure",
+  "title": "Koksilah Ridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koksilah_ridge",
+        "output": "assets/places/c0/c0x/koksilah_ridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aea164b679494fa709c73a1355c52d7ffd015118c2e737f16f837ff7c98ad29e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koksilah_ridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

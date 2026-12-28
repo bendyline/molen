@@ -1,0 +1,196 @@
+{
+  "id": "tswaing_crater",
+  "title": "Tswaing crater",
+  "assetId": "molen.worldgen.structure.tswaing_crater",
+  "quallaRank": 350,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.082777777778,
+    "latitude": -25.408888888889
+  },
+  "visualBrief": "A small saline green lake below the forested impact rim at Tswaing.",
+  "referencePages": [
+    "https://qualla.com/a/tswaing-crater-wp",
+    "https://qualla.com/tswaing-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9469/9387.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9470/9387.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9469/9388.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9470/9388.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ke/ke7/tswaing_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1060,
+      -37,
+      -1025
+    ],
+    "max": [
+      1060,
+      104.29003143310547,
+      1025
+    ]
+  },
+  "size": [
+    2120,
+    141.29003143310547,
+    2050
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185944,
+    "sha256": "sha256:c6fc7de4721323d7fd3d6b584e139c9eb4570ef43b2053b07808bbe273b317e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1274.311464132947,
+        1220.8450157165528,
+        2078.4547847810745
+      ],
+      "lookAt": [
+        0,
+        33.645015716552734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        262.44208568118194,
+        563.6450157165527,
+        2615.666949682874
+      ],
+      "lookAt": [
+        0,
+        33.645015716552734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        441.03052468502653,
+        3044.0450157165524,
+        428.33528490663724
+      ],
+      "lookAt": [
+        0,
+        33.645015716552734,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -37,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        33.645015716552734,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

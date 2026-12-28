@@ -1,0 +1,167 @@
+{
+  "id": "hughes_mountain",
+  "title": "Hughes Mountain",
+  "assetId": "molen.worldgen.structure.hughes_mountain",
+  "quallaRank": 362,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.709,
+    "latitude": 37.8058
+  },
+  "visualBrief": "Exposed polygonal rhyolite columns crown Hughes Mountain at the Devil’s Honeycomb.",
+  "referencePages": [
+    "https://qualla.com/a/hughes-mountain-wp",
+    "https://qualla.com/hughes-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4063/6330.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4064/6330.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4063/6331.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4064/6331.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9yx/hughes_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Centred over the rise southeast of the story pin to include the 366 m high point. Hexagonal rock exposures are illustrative, with approximate extent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -915,
+      -106,
+      -915
+    ],
+    "max": [
+      915,
+      42.68500518798828,
+      915
+    ]
+  },
+  "size": [
+    1830,
+    148.68500518798828,
+    1830
+  ],
+  "mesh": {
+    "triangles": 54864,
+    "vertices": 164592,
+    "materials": 1,
+    "bytes": 6585156,
+    "sha256": "sha256:5c0d056fcd7c517de8f6dc9bd7f253e2d48af949dd28ec09edacc6a9646f64b5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1099.9952732845722,
+        993.1425025939943,
+        1794.1378566742296
+      ],
+      "lookAt": [
+        0,
+        -31.65749740600586,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        226.5419890549825,
+        425.84250259399414,
+        2257.863451848896
+      ],
+      "lookAt": [
+        0,
+        -31.65749740600586,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        380.7008774403767,
+        2566.942502593994,
+        369.7422506505406
+      ],
+      "lookAt": [
+        0,
+        -31.65749740600586,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -106,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -31.65749740600586,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "jug_rock",
+  "title": "Jug Rock",
+  "assetId": "molen.worldgen.structure.jug_rock",
+  "quallaRank": 385,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.8,
+    "latitude": 38.6833
+  },
+  "visualBrief": "Jug Rock, a bulging 42-foot sandstone pillar with a projecting flat stopper above its eroded neck.",
+  "referencePages": [
+    "https://qualla.com/a/jug-rock-wp",
+    "https://qualla.com/jug-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8483/12560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4241/6280.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnf/jug_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -62,
+      -22,
+      -58.5
+    ],
+    "max": [
+      62,
+      20.01297378540039,
+      58.5
+    ]
+  },
+  "size": [
+    124,
+    42.01297378540039,
+    117
+  ],
+  "mesh": {
+    "triangles": 43920,
+    "vertices": 131760,
+    "materials": 1,
+    "bytes": 5271876,
+    "sha256": "sha256:d87d3715c3b12dfaf7fc114e6f4c0f2abd218dad83732f5a8277ddfdc5bfd135"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        74.535198845512,
+        68.44648689270021,
+        121.5699968456855
+      ],
+      "lookAt": [
+        0,
+        -0.9935131072998047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        15.350386143616301,
+        30.006486892700195,
+        152.99184045314922
+      ],
+      "lookAt": [
+        0,
+        -0.9935131072998047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        25.796125028746836,
+        175.08648689270018,
+        25.053573268124065
+      ],
+      "lookAt": [
+        0,
+        -0.9935131072998047,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -22,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -0.9935131072998047,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

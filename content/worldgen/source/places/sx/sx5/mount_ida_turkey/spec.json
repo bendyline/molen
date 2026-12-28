@@ -1,0 +1,169 @@
+{
+  "id": "mount_ida_turkey",
+  "title": "Mount Ida (Turkey)",
+  "assetId": "molen.worldgen.structure.mount_ida_turkey",
+  "quallaRank": 203,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 26.82916,
+    "latitude": 39.70442
+  },
+  "visualBrief": "Trojan fir slopes below the exposed 1,774 m Mount Ida crest above the Scamander watershed.",
+  "referencePages": [
+    "https://qualla.com/a/mount-ida-turkey-wp",
+    "https://qualla.com/mount-ida-turkey/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2352/1554.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2353/1554.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2352/1555.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2353/1555.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9413/6220.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sx/sx5/mount_ida_turkey/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1774 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3100,
+      -1118,
+      -2550
+    ],
+    "max": [
+      3100,
+      22.93027687072754,
+      2550
+    ]
+  },
+  "size": [
+    6200,
+    1140.9302768707275,
+    5100
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:60b036f9d4bfbff74b0dce5f91772f4ed53651d02f24a66f06448ac02a09cb47"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3726.7599422756,
+        2924.465138435364,
+        6078.499842284275
+      ],
+      "lookAt": [
+        0,
+        -547.5348615646362,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        767.5193071808151,
+        1002.4651384353638,
+        7649.592022657462
+      ],
+      "lookAt": [
+        0,
+        -547.5348615646362,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1289.8062514373419,
+        8256.465138435364,
+        1252.6786634062032
+      ],
+      "lookAt": [
+        0,
+        -547.5348615646362,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1118,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -547.5348615646362,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

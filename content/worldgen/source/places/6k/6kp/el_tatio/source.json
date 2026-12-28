@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_tatio",
+  "kind": "static-structure",
+  "title": "El Tatio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_tatio",
+        "output": "assets/places/6k/6kp/el_tatio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1ab568b62522ad8c696c0b6e05f77c56f0fbe0ba1bbde4ac0edd5f174c53eb2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_tatio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

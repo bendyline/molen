@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_osteology",
+  "kind": "static-structure",
+  "title": "Museum of Osteology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_osteology",
+        "output": "assets/places/9y/9y6/museum_of_osteology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3fc6f0bec50f6a5f2f7b7ab50aa976ccfa3f294da90ac4d65a96515a6b71138"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_osteology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

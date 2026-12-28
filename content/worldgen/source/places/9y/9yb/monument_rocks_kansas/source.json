@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_rocks_kansas",
+  "kind": "static-structure",
+  "title": "Monument Rocks (Kansas)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_rocks_kansas",
+        "output": "assets/places/9y/9yb/monument_rocks_kansas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ceb494f7be4b37cc3e2d643da5d2cb51e00350688f9cd15b9faf7197bdc2a67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_rocks_kansas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

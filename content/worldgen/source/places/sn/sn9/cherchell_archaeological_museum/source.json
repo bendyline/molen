@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cherchell_archaeological_museum",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Cherchell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cherchell_archaeological_museum",
+        "output": "assets/places/sn/sn9/cherchell_archaeological_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b97bdb09428fd85cd46cf77396310c78311c42fea24eb8a81523fdfa3174dfb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cherchell_archaeological_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

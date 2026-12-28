@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_agulhas",
+  "kind": "static-structure",
+  "title": "Cape Agulhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_agulhas",
+        "output": "assets/places/k3/k3y/cape_agulhas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d646d044c6a52ad6712055b7e22f65aafc3a8ad8fa3dcb16dc15408a296a59b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_agulhas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

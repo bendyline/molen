@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lom_stave_church",
+  "kind": "static-structure",
+  "title": "Lom Stave Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lom_stave_church",
+        "output": "assets/places/u4/u4y/lom_stave_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45beaf8988f170414a1de86947947faae59e11fe3b3d9fbeabd58f58b23f787b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lom_stave_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

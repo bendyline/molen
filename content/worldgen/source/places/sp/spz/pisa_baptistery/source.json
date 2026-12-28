@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pisa_baptistery",
+  "kind": "static-structure",
+  "title": "Pisa Baptistery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pisa_baptistery",
+        "output": "assets/places/sp/spz/pisa_baptistery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6c62b5e8e7356731f4ab5c48b8677ed9ca7ff8fbc537ce812b5615f5fc2fb31"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pisa_baptistery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

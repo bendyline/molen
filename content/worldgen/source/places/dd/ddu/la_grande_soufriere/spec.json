@@ -1,0 +1,168 @@
+{
+  "id": "la_grande_soufriere",
+  "title": "La Grande Soufrière",
+  "assetId": "molen.worldgen.structure.la_grande_soufriere",
+  "quallaRank": 245,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -61.6634,
+    "latitude": 16.0438
+  },
+  "visualBrief": "Basse-Terre’s 1,467 m dome rises above dense rainforest with an exposed volcanic crown.",
+  "referencePages": [
+    "https://qualla.com/a/la-grande-soufriere-wp",
+    "https://qualla.com/la-grande-soufriere/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5385/7451.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5386/7451.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5385/7452.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5386/7452.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dd/ddu/la_grande_soufriere/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1467 m. The outline and sub-grid crags are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1385,
+      -644,
+      -1255
+    ],
+    "max": [
+      1385,
+      21.155963897705078,
+      1255
+    ]
+  },
+  "size": [
+    2770,
+    665.1559638977051,
+    2510
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 1,
+    "bytes": 5185484,
+    "sha256": "sha256:d2d8825e82599397a0b5fcb29d0f955d177da3bedf6b6673b0907a9c7600b65a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1665.020167758615,
+        1239.7779819488526,
+        2715.716865020555
+      ],
+      "lookAt": [
+        0,
+        -311.42201805114746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        342.90781949852544,
+        381.07798194885254,
+        3417.6403068969626
+      ],
+      "lookAt": [
+        0,
+        -311.42201805114746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        576.2521478195866,
+        3621.977981948852,
+        559.6644996185779
+      ],
+      "lookAt": [
+        0,
+        -311.42201805114746,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -644,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -311.42201805114746,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}
