@@ -1,3 +1,17 @@
+## @bendyline/molen-earth [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.33...@bendyline/molen-earth@0.0.34) (2026-12-28)
+
+### Bug Fixes
+
+* More content reviews ([7ecd0a9](https://github.com/bendyline/molen/commit/7ecd0a9ebbdddae1bba3021f883eb4ba57cf6ac3))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.34
+* **@bendyline/molen-terrain:** upgraded to 0.0.33
+* **@bendyline/molen-worldgen:** upgraded to 0.0.32
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.33
+
 ## @bendyline/molen-earth [0.0.33](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.32...@bendyline/molen-earth@0.0.33) (2026-12-26)
 
 ### Bug Fixes

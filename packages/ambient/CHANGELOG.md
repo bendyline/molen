@@ -1,3 +1,10 @@
+## @bendyline/molen-ambient [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.33...@bendyline/molen-ambient@0.0.34) (2026-12-28)
+
+
+### Dependencies
+
+* **@bendyline/molen-terrain:** upgraded to 0.0.33
+
 ## @bendyline/molen-ambient [0.0.33](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.32...@bendyline/molen-ambient@0.0.33) (2026-12-26)
 
 
