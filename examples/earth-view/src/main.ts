@@ -140,6 +140,11 @@ async function main(): Promise<void> {
   const content = await openPacksFromIndex(new URL(packIndex, location.href)).then((packs) =>
     loadEarthContent(packs),
   );
+  // molen.dev keeps one copy of the regions, the World Explorer's, and names it the same way.
+  const terrainRoot = new URL(
+    document.querySelector<HTMLMetaElement>('meta[name="molen-terrain"]')?.content || 'terrain/',
+    location.href,
+  );
   const manifests = new Map<string, TerrainPackageDescriptor>();
   // `?package=<manifest>` serves one package everywhere; `?package=qualla` follows qualla.com's
   // current release through the examples dev server's proxy (examples/home/qualla-proxy.mjs).
@@ -165,8 +170,7 @@ async function main(): Promise<void> {
         : longitude < -122.15
           ? SEATTLE_TERRAIN
           : SAMMAMISH_TERRAIN;
-    const manifestUrl =
-      fixedManifest ?? new URL(`terrain/${region}/terrain-package.json`, location.href);
+    const manifestUrl = fixedManifest ?? new URL(`${region}/terrain-package.json`, terrainRoot);
     let terrain = manifests.get(region);
     if (terrain === undefined) {
       const response = await fetch(manifestUrl, { signal });

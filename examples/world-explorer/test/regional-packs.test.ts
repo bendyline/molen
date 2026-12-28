@@ -274,6 +274,35 @@ describe('regional content build', () => {
         await stageContentPacks(content, join(root, 'uncached'), { reuseFromDir: cache });
         const safe = JSON.parse(await readFile(join(root, 'uncached/index.json'), 'utf8'));
         expect(safe.packs[routes.files['models/model.glb'] as string].file).toBe(archive.file);
+
+        // The site stages the core alone. No archive is written on the way, and the core is the
+        // same file, so its routes still name the archives published beside the full index.
+        const coreOnly = join(root, 'core-only');
+        const staged = await stageContentPacks(content, coreOnly, {
+          reuseFromDir: hosted,
+          modelArchives: false,
+        });
+        expect(staged).toContain('example.styles@1 (1 model archives left out)');
+        const small = JSON.parse(await readFile(join(coreOnly, 'index.json'), 'utf8'));
+        expect(small.packs).toEqual({
+          'example.earth': index.packs['example.earth'],
+          'example.styles': index.packs['example.styles'],
+        });
+        const coreFile = index.packs['example.styles'].file;
+        expect((await readdir(coreOnly)).sort()).toEqual(
+          ['index.json', coreFile, index.packs['example.earth'].file].sort(),
+        );
+        expect(await readFile(join(coreOnly, coreFile))).toEqual(
+          await readFile(join(hosted, coreFile)),
+        );
+
+        // An archive that cannot be copied out of the cache fails there. It is not a reason to
+        // build the archive again.
+        const blocked = join(root, 'blocked');
+        await mkdir(join(blocked, archive.file), { recursive: true });
+        await expect(
+          stageContentPacks(content, blocked, { reuseFromDir: hosted }),
+        ).rejects.toMatchObject({ syscall: 'copyfile' });
       } finally {
         core.close();
       }

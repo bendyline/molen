@@ -222,6 +222,8 @@ test('the Site workflow builds once from the published bundle and never builds a
     [...order].sort((a, b) => a - b),
   );
   assert.equal(job.match(/docs:site:build/g).length, 1, 'the site is built once');
+  const disk = list.find((step) => step.includes('df -h /'));
+  assert.match(disk ?? '', /if: always\(\)/, 'a build that fills the disk says so');
   assert.doesNotMatch(job, /fetch-assets|assets:build|pnpm verify/);
   assert.match(job, /timeout-minutes: \d+/);
   assert.match(read('.github/workflows/site.yml'), /commit:\n\s+description:/);

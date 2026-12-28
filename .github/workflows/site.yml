@@ -47,6 +47,11 @@ jobs:
       - uses: actions/configure-pages@v5
       # `predocs:site:build` builds every package and example first, the content packs included.
       - run: pnpm docs:site:build
+      # The packs grow with every batch of models. The room left shows a full disk coming, and says
+      # so when a build failed on one.
+      - name: Disk space left
+        if: always()
+        run: df -h /
       # The runtime content packs the build just made, landmark model archives included, become
       # the assets of the rolling `packs` release: `npx molen pack fetch
       # https://github.com/bendyline/molen/releases/download/packs/index.json`. molen.dev/packs
