@@ -1,4 +1,5 @@
 /** 'wurzburg_residence': Würzburg Residence. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -99,10 +100,10 @@ function build(out, detail) {
   };
   buildWurzburgResidence(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildWurzburgResidenceSkyline = (o) => build(o, 0),
-  buildWurzburgResidenceDistrict = (o) => build(o, 1),
-  buildWurzburgResidenceStreet = (o) => build(o, 2),
-  buildWurzburgResidenceCloseup = (o) => build(o, 3);
+export const buildWurzburgResidenceSkyline = layered((o) => build(o, 0)),
+  buildWurzburgResidenceDistrict = layered((o) => build(o, 1)),
+  buildWurzburgResidenceStreet = layered((o) => build(o, 2)),
+  buildWurzburgResidenceCloseup = layered((o) => build(o, 3));
 export const wurzburgResidenceStudy = {
   id: 'wurzburg_residence',
   key: 'wurzburg_residence',
@@ -112,7 +113,7 @@ export const wurzburgResidenceStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildWurzburgResidenceCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

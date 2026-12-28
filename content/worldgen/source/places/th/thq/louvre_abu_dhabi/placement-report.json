@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.louvre_abu_dhabi",
-  "inputHash": "sha256:473439c811293287d7ffd1ca4ee904c8103b78b292e0fa1c1cb87d8645573336",
+  "inputHash": "sha256:d8c1943c9bd7a5f35cb55d21c25e8fedcac91f7b1af21a24b200e444b3d566e8",
+  "sourceHash": "sha256:6b20361159535eacdc49fc79798ae1fad6756162ae43eb795b54a26f780459f8",
+  "runtimeHash": "sha256:eab390ab3dd3680127e9eacef1ce63245442dd07c88f4e54467683ddddf5eb46",
   "placementHash": "sha256:7088783b05f3cfe8a06f0426642417735283d8e66da70687f0294d486c6893a9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "louvre.abu.dhabi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "louvre.abu.dhabi",
     "title": "Louvre Abu Dhabi",
@@ -377,5 +385,244 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Y = 0 is sea level: the anchor is the middle of the dome, +Z runs southwest to the open sea, +X southeast. The museum stands wholly inside the map's sea; its walls go down to -4 m and the pools between the buildings are left open to that water. The ground under it is graded to -3 m in terrain/site-grades.json, since the elevation model has the building and its dredged basin at -7 to +6 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "louvre.abu.dhabi",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -52.80001,
+    "siteGrades": [
+      {
+        "name": "louvre-abu-dhabi",
+        "elevation": -3,
+        "gradeHash": "sha256:6bcf4d98fe9633bc0e6a245562e189301f31d1f21f7fba559c1467e2fc65848d",
+        "basis": "The museum stands in the sea; the elevation model has the building and its dredged basin at -7 to +6 m. The sea bed is set to -3 m so that the pools between the buildings show the map water."
+      }
+    ],
+    "footprintWays": [
+      "way/498046180",
+      "way/403276371",
+      "way/1270837120"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 554,
+    "graded": {
+      "supports": {
+        "galleries": {
+          "modelHeight": -4,
+          "count": 888,
+          "planet": [
+            -6.738962996106011,
+            -0.9999641180038452
+          ],
+          "regional": [
+            -7.285177039702489,
+            -0.9999641180038452
+          ]
+        },
+        "pier": {
+          "modelHeight": -6,
+          "count": 12,
+          "planet": [
+            -2.999964118003845,
+            -1.5172173006801586
+          ],
+          "regional": [
+            -2.999964118003845,
+            -2.599677030064413
+          ]
+        }
+      },
+      "base": 0,
+      "baseR": 0,
+      "structure": 0,
+      "modelMin": -6,
+      "modelMax": 39.93046951293945,
+      "planetGaps": [
+        -6.738962996106011,
+        -0.9999641180038452,
+        -0.9999641180038452
+      ],
+      "regionalGaps": [
+        -7.285177039702489,
+        -0.9999641180038452,
+        -0.9999641180038452
+      ],
+      "baseVertices": 900,
+      "footings": [
+        -2.999964118003845,
+        -1.5916154482189313,
+        -1.5172173006801586
+      ],
+      "highestPoint": [
+        -63.41557312011719,
+        -37.23527526855469
+      ],
+      "mappedParts": 3,
+      "nearby": 7
+    }
+  },
+  "fixtureHash": "sha256:b91a698d8a121acfab241b4389b882dd041a53171a77bd8a2328b1dbcdb68667",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21335-14079",
+      "hash": "sha256:aa22c8a21eeee260b3a8fc605ee384f604df11b851dafcc3ed715e17b84def5a"
+    },
+    {
+      "path": "world-13-5333-3519",
+      "hash": "sha256:20a82d2679318788d334b814791cb9dc8cd85a0b65c7fa432537cd3a72b9259c"
+    },
+    {
+      "path": "terrarium-14-10667-7039",
+      "hash": "sha256:0d914c1b2a50dc227e9dd23396768507977303871d288ea3506e9fbf250ce410"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:482132c786d4b48cfbfe076256a39ac51515fdc2b8f20a7f92eccf35b9736108",
+      "camera": {
+        "eye": [
+          0,
+          1050,
+          0
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:15d6b0a37568ed8487894a9b09ff862af2acc6e4c2b866054fc3387d9d3c9e84",
+      "camera": {
+        "eye": [
+          -297,
+          149,
+          303
+        ],
+        "look": [
+          0,
+          13,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:dd11656ecfb283c61d51b3c63c5f1da058ce265ce8845bf16fe639e1748c849c",
+      "camera": {
+        "eye": [
+          297,
+          149,
+          -303
+        ],
+        "look": [
+          0,
+          13,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:e747589d70982ba224c5c37fd805fd557691bdf1c339a53a914d2ab07653e022",
+      "fixtureHash": "sha256:1c8830421774f993b8f16ff8997972c4ca7e98c9cb1b402cdbc8190966d5e056",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:b2c1704d5a612c472b650b38035ff0fb41a1d1d9ee67b6e84aa41c2db609a507",
+          "camera": {
+            "eye": [
+              -297,
+              149,
+              303
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:a2e0297e3d076267e5b4a312d814afc7c09a4e78866c7631fdee1844ce951faf",
+      "fixtureHash": "sha256:1c8830421774f993b8f16ff8997972c4ca7e98c9cb1b402cdbc8190966d5e056",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:68448708c301166d9e8d598a17240ce15c76442b8869a43d0cc0b8a3bbd440c9",
+          "camera": {
+            "eye": [
+              -297,
+              149,
+              303
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:e213a62819f055ba9006b9d69c6f5d4b0df2eeb5ab783628a10bff75764458bb",
+      "fixtureHash": "sha256:1c8830421774f993b8f16ff8997972c4ca7e98c9cb1b402cdbc8190966d5e056",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:047455c2c55a78ec7cbe0b667700af9833f8b0f63056bdfc53773f730af526ee",
+          "camera": {
+            "eye": [
+              -297,
+              149,
+              303
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:87303eb695568f3bee450c5769c10deeb61d4312561ed2d12e9a97126d15b6e2",
+      "fixtureHash": "sha256:1c8830421774f993b8f16ff8997972c4ca7e98c9cb1b402cdbc8190966d5e056",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:15d6b0a37568ed8487894a9b09ff862af2acc6e4c2b866054fc3387d9d3c9e84",
+          "camera": {
+            "eye": [
+              -297,
+              149,
+              303
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan follows the mapped dome, galleries and entrance roof, with the glazed front to the southwest. Sea water occupies the space between the blocks and the existing basin grade remains intact. The outer pier had a 0.48 m gap over the planetary bed. Extending only its submerged supports to -6 m gives at least 1.51 m of contact on both grids. The gallery walls still reach -4 m."
 }

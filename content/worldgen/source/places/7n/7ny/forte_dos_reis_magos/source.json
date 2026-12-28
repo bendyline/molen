@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.forte_dos_reis_magos",
+  "kind": "static-structure",
+  "title": "Forte dos Reis Magos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.forte_dos_reis_magos",
+        "output": "assets/places/7n/7ny/forte_dos_reis_magos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a71f884a79fb566a37a14ff5e26cbdb121ec78112ec2f1d50609f2311cd3e22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "forte_dos_reis_magos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

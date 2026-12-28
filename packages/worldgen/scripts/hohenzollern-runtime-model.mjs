@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
@@ -1425,7 +1426,7 @@ function translated(out, baked = false) {
           p.map((v) => [v[0], v[1] + floorShift, v[2]]),
           n,
           u,
-          baked ? c.map((v, i) => v * (means[s]?.[i] ?? 1)) : c,
+          baked ? c.map((v, i) => v * (0.55 + 0.45 * (means[s]?.[i] ?? 1))) : c,
         ),
     ]),
   );
@@ -1434,17 +1435,20 @@ export const buildHohenzollernReviewedMaster = outward(
   (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
   { grade: -22 },
 );
-export const buildHohenzollernReviewedCloseup = outward(
-  (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
-  { grade: -22 },
+export const buildHohenzollernReviewedCloseup = layered(
+  outward((o) => buildHohenzollernRuntime(translated(o), 'closeup'), { grade: -22 }),
+  { grade: -22, over: ['sandstone', 'slate'] },
 );
-export const buildHohenzollernReviewedStreet = outward(
-  (o) => buildHohenzollernRuntime(translated(o), 'street'),
-  { grade: -22 },
+export const buildHohenzollernReviewedStreet = layered(
+  outward((o) => buildHohenzollernRuntime(translated(o), 'street'), { grade: -22 }),
+  { grade: -22, over: ['sandstone', 'slate'] },
 );
-export const buildHohenzollernReviewedDistrict = outward(
-  (o) => buildHohenzollernRuntime(translated(o), 'district'),
-  { grade: -22, maxTriangles: 4000 },
+export const buildHohenzollernReviewedDistrict = layered(
+  outward((o) => buildHohenzollernRuntime(translated(o), 'district'), {
+    grade: -22,
+    maxTriangles: 4000,
+  }),
+  { grade: -22, over: ['sandstone', 'slate'] },
 );
 export const buildHohenzollernReviewedSkyline = outward(
   (o) => buildHohenzollernRuntime(translated(o, true), 'skyline'),

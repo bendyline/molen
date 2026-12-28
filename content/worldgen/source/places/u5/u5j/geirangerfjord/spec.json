@@ -1,0 +1,231 @@
+{
+  "id": "geirangerfjord",
+  "title": "Geirangerfjord",
+  "assetId": "molen.worldgen.structure.geirangerfjord",
+  "quallaRank": 66,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.0942,
+    "latitude": 62.104
+  },
+  "visualBrief": "The bend in Geirangerfjord at the Seven Sisters. Seven separate narrow cataracts cross the northwestern rock wall, opposite the single Suitor, above a deep saltwater channel.",
+  "referencePages": [
+    "https://qualla.com/a/geirangerfjord-wp",
+    "https://qualla.com/geirangerfjord/",
+    "https://en.wikipedia.org/wiki/Seven_Sisters_Waterfall_(Norway)",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8514/4559.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "gneiss": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "cascade": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.35,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u5/u5j/geirangerfjord/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "gneiss": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cascade": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "gneiss": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cascade": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "gneiss": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cascade": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.35,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model covers the waterfall reach of the 15 km fjord. It is centred slightly north of the broad story marker at the bend defined by the DEM.",
+    "The Seven Sisters cluster is placed near the published waterfall position. Individual tracks, widths, plunge offsets and the opposing cascade are schematic and follow the measured wall. Waterfalls are static."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1950,
+      -13,
+      -1600
+    ],
+    "max": [
+      1950,
+      1319,
+      1600
+    ]
+  },
+  "size": [
+    3900,
+    1332,
+    3200
+  ],
+  "mesh": {
+    "triangles": 45808,
+    "vertices": 137424,
+    "materials": 3,
+    "bytes": 5499344,
+    "sha256": "sha256:d4a2595f049f01a54e817f6af406760f9cd297f69db4550c04c5bc2889c13128"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2344.2522217540063,
+        2837,
+        3823.5724814368828
+      ],
+      "lookAt": [
+        0,
+        653,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        482.7944029040611,
+        1628,
+        4811.840143284532
+      ],
+      "lookAt": [
+        0,
+        653,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        811.3297388073602,
+        6191,
+        787.975288271644
+      ],
+      "lookAt": [
+        0,
+        653,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        653,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.camp_nou",
-  "inputHash": "sha256:22325d39817bb2abdad0e5b82d458bc74c88c2bb79ba51e4ed7a2cd9ff933112",
+  "inputHash": "sha256:ed6a776d159166e33324cb5a968ae0156f17f70f76acc11ecbfb1d6347337cf7",
+  "sourceHash": "sha256:8339708a2ad66b8af0bad0297dca3de51e300a64e73b707eda21dd97d6c05831",
+  "runtimeHash": "sha256:0daef5a0243180431ed632f772bb856d166838051f0188cebfde4b5502ea5ef8",
   "placementHash": "sha256:ba29d21b69f2eb2be749122eb03cd0376804391c3a44e15c3a0537a72beea74d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "camp.nou",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "camp.nou",
     "title": "Camp Nou",
@@ -522,5 +530,211 @@
     "source": "https://www.openstreetmap.org/relation/5503051",
     "note": "The origin is the middle of the pitch and +X runs along it to the south goal. Y = 0 is the esplanade. The model replaces the whole mapped stadium and two leftovers of the old one inside today's outline. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:06e4564cc32a2a71fafeaee809d434a1ee4778f77d4588797c1c334c85137482",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9a05cee977994fbe055c804dbdcefa46f2a533c3daaab8f7e54159822989846c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:98c5df3e9127ad641be28c0e0b5077dbfa75f0178574c3f52a669dfb46fcc516",
+          "camera": {
+            "eye": [
+              0,
+              3549,
+              0
+            ],
+            "look": [
+              0,
+              77.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:789b6cbd9edd0e571ba8e089a7b9f70e8822d53c2fb3f5d05ab8c92d629d91a6",
+          "camera": {
+            "eye": [
+              -558.1037733887454,
+              389.374,
+              552.7219527260013
+            ],
+            "look": [
+              0,
+              77.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:75ac06821b2c0b698cce57841f49c6b22ad0cc03815f04fc2e3a89f370a66b64",
+          "camera": {
+            "eye": [
+              558.1037733887454,
+              389.374,
+              -552.7219527260013
+            ],
+            "look": [
+              0,
+              77.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b2010697701922cbd6eaa82557cc7935a55ccbead320721eab4456f8648bb71f",
+          "camera": {
+            "eye": [
+              -105.24861405989307,
+              139,
+              247.23011393936557
+            ],
+            "look": [
+              -5.539400739994371,
+              59,
+              13.012111259966609
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f9a3952efa628db1fd2d43b0c302471f86a5c563b03d869091cffaed0dd7a86b",
+          "camera": {
+            "eye": [
+              169.20748662759712,
+              55,
+              15.931932374057446
+            ],
+            "look": [
+              105.76967125977151,
+              67,
+              -31.82415185986681
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:159dd69e8207856d8585c1364981da922a6c7b07a19799401ab0b075e2633899",
+          "camera": {
+            "eye": [
+              161.55447155962406,
+              52,
+              -0.39079289990883126
+            ],
+            "look": [
+              113.2293553497468,
+              63,
+              -18.657788911893295
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:84a7c6922d4fdcd094545bbee00c0d2948eb8ea58a8ccda74e06748d81935b23",
+          "camera": {
+            "eye": [
+              77.17114481979553,
+              65,
+              44.38033806993978
+            ],
+            "look": [
+              -33.49693303990546,
+              53,
+              -29.63031347994972
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:eb4d2772489be4402abe4e0137275c8ba1e6c7268c769b0c21d2684b7ea48db1",
+    "features": [
+      "relation/5503051 v13"
+    ],
+    "base": 49,
+    "baseR": 49,
+    "structure": 49,
+    "contacts": [
+      {
+        "maxGap": -0.326111763715744,
+        "half": -1,
+        "probes": 1043,
+        "below": 1043,
+        "maxEmbed": 8.30002498626709,
+        "minY": 40.69999980926514
+      },
+      {
+        "maxGap": -0.326111763715744,
+        "half": 1,
+        "probes": 1096,
+        "below": 1096,
+        "maxEmbed": 8.30002498626709,
+        "minY": 40.69999980926514
+      }
+    ],
+    "planetGaps": [
+      -8.30002498626709,
+      -4.565242290496826,
+      -0.0000247955322265625
+    ],
+    "regionalGaps": [
+      -8.30002498626709,
+      -4.565242290496826,
+      -0.0000247955322265625
+    ],
+    "groundLifecycle": {
+      "applicable": true,
+      "hiddenRestored": true,
+      "visibleOpen": true,
+      "visibleCapped": false,
+      "unchanged": false
+    },
+    "grades": [
+      {
+        "name": "Camp Nou",
+        "hash": "sha256:851d0cd2031d5f0190d74fd46f086f2dd59771b60087e47f272e9f167e6070ff"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16576-12239",
+      "hash": "sha256:fe529e432391cf095b212c350f358f2957efe37143f2db93cb51dcc2f6ea7f46"
+    },
+    {
+      "path": "hd-15-16577-12239",
+      "hash": "sha256:d6894d6fdd2d87abd74d59f6361a13cbf0523742e5b2c819f69de031057539da"
+    },
+    {
+      "path": "world-13-4144-3059",
+      "hash": "sha256:39bdc384c6d202cf3811929f921e83aae2aeb874a52cd382fc9601c83698e546"
+    },
+    {
+      "path": "terrarium-14-8288-6119",
+      "hash": "sha256:52f9989c712a84b3685b283835223f76b8d666fbb1479cc2ca5a58abe410ddc8"
+    }
+  ],
+  "notes": "The pitch follows the long axis of the mapped oval. The 49 m datum places the stadium within its cutout. The flat shared stage separates the opening vertically. In the site views the opening clears the field and all 2,139 base samples meet the ground. Nearby blocks remain separate."
 }

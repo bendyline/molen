@@ -2,89 +2,361 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.halidzor_fortress",
   "inputHash": "sha256:d7108333c4d225292034915448be3345b11a38b1b60ecc285c087e0680cfde89",
-  "sourceHash": "sha256:3315f1c21f7301c32e34970e5ac669235b35d5ab4c34393cdafed0a2959a0ea4",
-  "runtimeHash": "sha256:6c27083ba154abe77bff3e0e6c253f3a4d3e8362bf6200d4b5ea1e4ac228d6ad",
+  "sourceHash": "sha256:746d1a403bef6c10c91a39cd146d17a33d5357c11dfeadf65a48df8244c23c71",
+  "runtimeHash": "sha256:c618593585f15a9fb806a437807aea5757e32caecf4b19ee6834266b111391a8",
   "placementHash": "sha256:893f89b852b3d21ac472208f204dcf4882ba5d92f82bd857ecbb8d3475dc4991",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "halidzor-fortress",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "halidzor-fortress",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "halidzor-fortress",
+    "title": "Halidzor Fortress",
+    "asset": "molen.worldgen.structure.halidzor_fortress",
+    "anchor": [
+      46.3518801,
+      39.2182121
+    ],
     "heading": 0,
-    "baseElevation": 1054.7,
-    "groundAtAnchor": 1056.24,
-    "siteGrades": [],
-    "planM2": 474,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.293,
-      "modelOutsideMapped": 0.7,
-      "centroidOffsetM": 11,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        46.35193401651151,
+        39.218109692526056
+      ],
+      "modelHeight": 0,
+      "basis": "Near the centre of the mapped interior building way 541598186."
+    },
+    "bounds": [
+      46.35142325691338,
+      39.21785176921688,
+      46.35257899900984,
+      39.21860922547478
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap fortress identity, nearby buildings, two standing walls and access controls (ODbL 1.0)",
+      "wikidata": "Q5556110",
+      "featureIds": [
+        "node/3791239587",
+        "way/421799008",
+        "way/541598185",
+        "way/541598186",
+        "way/541598187",
+        "way/541598188",
+        "way/648634703",
+        "way/648634704",
+        "way/648634708",
+        "way/648634709",
+        "way/682845761",
+        "way/682845762",
+        "way/682845764",
+        "way/682845765",
+        "way/682848205"
+      ],
+      "identities": {
+        "name": "Halidzor Fortress",
+        "wikidataId": "Q5556110",
+        "nodeIds": [
+          3791239587
+        ],
+        "wayIds": [
+          421799008,
+          541598185,
+          541598186,
+          541598187,
+          541598188,
+          648634703,
+          648634704,
+          648634708,
+          648634709,
+          682845761,
+          682845762,
+          682845764,
+          682845765,
+          682848205
+        ]
+      },
+      "names": [
+        "Halidzor Fortress"
+      ],
+      "scope": "Two native wall centerlines and three building polygons fix the irregular mapped fort and historic church precinct. The Armenian survey gives masonry and surviving tower dimensions. The named fortress node anchors this site at Kapan."
+    },
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=46.3504,39.2168,46.3565,39.2213",
+    "note": "Source relief follows the 256 m Terrarium field. The architecture survey describes one-metre curtains, distinct exterior and interior east wall heights, a five-metre tower, and the broad vaulted church with 1.6 m walls and a two-metre bell opening."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "With the setting on, the three mapped buildings of the site go: the church (way 541598186, 147 m2), the small tomb beside it (way 541598188, 32 m2) and the ruined village church on the slope to the east (way 541598185, 124 m2). The model has a structure on each of them; the plan paints only the first orange, because its height test does not count the low tomb and the village church, which stands 18 m below the model's zero. The walls follow the hill clear of everything else and the footpath passes the south gate. On the published terrain the south-east side does not touch: some 50 m of the outer south-east wall hang 0.4 to 3.4 m over the slope and the village church up to 2.1 m (22% of the rim). On the regional terrain, on which it was built, every wall ends in the ground, some by only a few centimeters. The walls on that side need a foundation about 3.5 m deeper.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.293,
+        "modelOutsideMapped": 0.7,
+        "centroidOffsetM": 11,
+        "buildings": [
+          {
+            "osm": "way/541598186",
+            "id": 35184913687018,
+            "areaM2": 147,
+            "covered": 0.96
+          },
+          {
+            "osm": "way/541598188",
+            "id": 35184913687020,
+            "areaM2": 32,
+            "covered": 0.33
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/541598186",
-          "id": 35184913687018,
-          "areaM2": 147,
-          "covered": 0.96
+          "id": 35184461619920,
+          "osm": "way/89531088",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 9
         },
         {
-          "osm": "way/541598188",
-          "id": 35184913687020,
-          "areaM2": 32,
-          "covered": 0.33
+          "id": 35184793887842,
+          "osm": "way/421799010",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 3
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184461619920,
-        "osm": "way/89531088",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184793887842,
-        "osm": "way/421799010",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 3
+        "name": "Halidzor Fortress — castle grounds",
+        "anchor": [
+          46.3518801,
+          39.2182121
+        ],
+        "heading": 0,
+        "bounds": [
+          -42,
+          -46,
+          64,
+          44
+        ],
+        "blend": 22,
+        "elevation": 1057.27,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen terrain tiles; NASA/USGS and other open elevation sources https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/tn/tnb/halidzor_fortress/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Match the Terrarium relief beneath the outer walls and the village church at the foot of the hill. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          54,
+          46
+        ],
+        "gridHash": "sha256:40669aed065f4af31929e1a619bd37283353749e9708f88f61fa9862006c3122"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.78,
-      "gapP95": 1.74,
-      "gapMax": 3.36,
-      "zeroMin": -9.85,
-      "zeroP50": 4.08,
-      "zeroMax": 29.06,
-      "floatingRimShare": 0.22
+    "support": {
+      "runtimeHash": "sha256:c618593585f15a9fb806a437807aea5757e32caecf4b19ee6834266b111391a8",
+      "datum": 1057.2727777989217,
+      "spacing": 0.49837944030761716,
+      "edgeCells": 1685,
+      "edgeStats": [
+        -4.58,
+        -0.58,
+        0.07,
+        0.2,
+        3.62,
+        7.85
+      ],
+      "withinOneMeter": [
+        -4.58,
+        -0.59,
+        -0.05,
+        -0.01,
+        0.06,
+        0.07
+      ],
+      "above12cm": 0
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1057.5,
-      "groundAtAnchor": 1057.83,
-      "gapP50": -1.34,
-      "gapMax": -0.03,
-      "zeroMin": -8.67,
-      "zeroP50": 4.81,
-      "zeroMax": 26.44,
-      "floatingRimShare": 0
-    }
+    "impact": {
+      "radius": 109.63576058932595,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 5,
+        "affected": 5,
+        "changeRange": [
+          -1.14,
+          6.5
+        ]
+      },
+      "buildings": {
+        "sampled": 1,
+        "affected": 1,
+        "changeRange": [
+          0,
+          5.56
+        ]
+      }
+    },
+    "gridWidthMeters": 195,
+    "original": {
+      "foundationPlanet": [
+        -4.500212671982808,
+        1.7625697094008501,
+        7.1193775586066295
+      ],
+      "foundationRegional": [
+        -4.498757166495125,
+        -0.2340012009271959,
+        4.449495180191661
+      ],
+      "base": 1054.7039572704111,
+      "baseR": 1057.5011261006807,
+      "structure": 1054.7039572704111,
+      "modelMin": 1027.3818359375,
+      "modelMax": 1068.5478515625,
+      "planetGaps": [
+        -4.500212671982808,
+        1.7582168848271067,
+        7.1193775586066295
+      ],
+      "regionalGaps": [
+        -4.498757166495125,
+        -0.2346728691638873,
+        4.449495180191661
+      ],
+      "baseVertices": 6014,
+      "mappedParts": 2,
+      "nearby": 1
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.528257847065561,
+        0.024182961608858022,
+        4.843953711497534
+      ],
+      "foundationRegional": [
+        -4.528257847065561,
+        0.024182961608858022,
+        4.843953711497534
+      ],
+      "base": 1057.2727544487384,
+      "baseR": 1057.2727544487384,
+      "structure": 1057.2727544487384,
+      "modelMin": 1029.9505615234375,
+      "modelMax": 1071.1165771484375,
+      "planetGaps": [
+        -4.528257847065561,
+        0.023895811910279008,
+        4.843953711497534
+      ],
+      "regionalGaps": [
+        -4.528257847065561,
+        0.023895811910279008,
+        4.843953711497534
+      ],
+      "baseVertices": 6014,
+      "mappedParts": 2,
+      "nearby": 1
+    },
+    "fixtureHash": "sha256:b1d993e4f17a359320c80dd4fdf5c9e0486e791611fb1e57e4f720844c6a7b02",
+    "isolatedFixtureHash": "sha256:c0b2aa4af2cc9ec7451f8532efd99b47938a1f66e299f3be8f72c26abfe235fe",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:c8e7dd885710ca29531883a554adb015fbfb8e6c07e13190c7a95331355c01fc"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:71c37181879a8fbbf054c109950361c4ea0964dec1cb0b7b6fc909f173ecb211"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:078837722da7169c53858a9e0df4577f322dc237d48ac3cffe33d03e01223e06"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:88954c0f1c9fd00217f060b5e2efb8880ca16c7921450146b9041a673d48dad5"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:24799559be0c2d7df974a4d7605ecf724f763fec65902af3d5df71f3e3654ad6"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:8588b3a5e12d4f78fda983d3ccaf641bbaadbfbd3ee0a5a649468f0de5af2e62"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:6fc65ea05b116c1774e589ee183faa7a045ab3c971eda2b9340b77b42ce3f029"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:43041ac035c309b1d3a0694fcede308225452ae363997e963a897b4e33f7fc3f"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-20602-12497",
+        "hash": "sha256:cc9d770f04e2d3a32b5c077cb268b085ce013405f2b9654e3a2a4ee79d8a574b"
+      },
+      {
+        "path": "hd-15-20603-12497",
+        "hash": "sha256:4e9b99d98862a34c92c43a828adb3510c2b302aee903c0a91c12f8ea3fff4f1b"
+      },
+      {
+        "path": "world-13-5150-3124",
+        "hash": "sha256:579e3ac9239aa37ed3fe38464f29032c380b6b869c76abbfe2de8d033b6492f6"
+      },
+      {
+        "path": "terrarium-14-10301-6248",
+        "hash": "sha256:210c41bd0fb92d06d5aa9b0f8ca123d16692e7d2f7a4ee4fa8af36bb24cf7e53"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen terrain tiles; NASA/USGS and other open elevation sources",
+        "license": "Mapzen terrain tiles; NASA/USGS and other open elevation sources",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/tn/tnb/halidzor_fortress/terrain-grid.json",
+        "hash": "sha256:85427d8f4d96126d3909bff845d301d5b7aaf9e452ca9997b38edeea1c8a7678"
+      }
+    ]
   },
-  "notes": "With the setting on, the three mapped buildings of the site go: the church (way 541598186, 147 m2), the small tomb beside it (way 541598188, 32 m2) and the ruined village church on the slope to the east (way 541598185, 124 m2). The model has a structure on each of them; the plan paints only the first orange, because its height test does not count the low tomb and the village church, which stands 18 m below the model's zero. The walls follow the hill clear of everything else and the footpath passes the south gate. On the published terrain the south-east side does not touch: some 50 m of the outer south-east wall hang 0.4 to 3.4 m over the slope and the village church up to 2.1 m (22% of the rim). On the regional terrain, on which it was built, every wall ends in the ground, some by only a few centimeters. The walls on that side need a foundation about 3.5 m deeper."
+  "notes": "The main church on way 541598186 and tomb on 541598188 lie inside the walls. The village church downhill covers way 541598185, drawn in blue in the plan because the old footprint test missed it. The outer southeast wall and the village church now meet the slope. Wall edge samples have support within 7 cm in a one-metre neighborhood. The footpath reaches the south gate and the site has no water features."
 }

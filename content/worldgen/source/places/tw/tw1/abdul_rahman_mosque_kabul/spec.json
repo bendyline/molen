@@ -10,36 +10,35 @@
     "longitude": 69.1743,
     "latitude": 34.52069
   },
-  "visualBrief": "A pale golden main dome over tiered ochre stone elevations, two very slender minarets and a tall pointed western portal.",
+  "visualBrief": "An ochre stone mosque with a broad warm dome over the southwest hall, a lower cupola roof to the northeast and two slender minarets at the join.",
   "size": [
-    75,
+    49.779701232910156,
     52.75,
-    70
+    81.82999801635742
   ],
   "actualBounds": {
     "min": [
-      -37.5,
+      -23.649850845336914,
       0,
-      -32
+      -41.939998626708984
     ],
     "max": [
-      37.5,
+      26.129850387573242,
       52.75,
-      38
+      39.88999938964844
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately south along the western elevation",
-    "front": "+Z west toward the documented street view",
-    "origin": "Grade beneath the mapped mosque building center"
+    "longitudinal": "+X southeast along the end wall",
+    "front": "+Z toward the southwestern wall beneath the dome",
+    "origin": "OpenStreetMap way 251882493 reference point at the estimated floor grade"
   },
   "sourceFacts": {
     "locality": "Deh Afghanan, Kabul",
-    "architect": "Mir Hafizullah Hashimi",
     "minarets": 2,
     "centralDome": "Large light ochre dome over an arcaded drum",
-    "layout": "Main prayer hall with surrounding roof cupolas"
+    "layout": "Southwest prayer room and a wider northeast range with small domes"
   },
   "sharedSurfaces": [
     {
@@ -69,57 +68,138 @@
     }
   ],
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File%3AAbdul_Rahman_mosque%2C_Kabul.jpg",
-    "https://www.waqfliaison.com/wp-content/uploads/2022/05/history-mosques-around-the-world_compressed.pdf#page=8",
-    "https://af.geoview.info/msjd_jam_hajy_bdalrhman%2C20251882493w",
-    "https://mapcarta.com/W251882493",
-    "https://en.wikipedia.org/wiki/Abdul_Rahman_Mosque",
-    "https://whc.unesco.org/en/statesparties/af/"
+    "https://www.openstreetmap.org/way/251882493/history/7",
+    "https://commons.wikimedia.org/wiki/File:Abdul_Rahman_mosque%2C_Kabul.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abdul_Rahman_Mosque_in_March_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abdul_Rahman_Mosque_in_2010.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       69.1743,
       34.52069
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.0704,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W251882493",
-    "note": "OpenStreetMap way 251882493 maps the building center. The 2018 western photograph faces about 88 degrees from the photographer looking into the western elevation. +Z faces out toward that west approach. Exact native footprint and z15 terrain tile 22680/13032 are absent."
+    "source": "https://www.openstreetmap.org/way/251882493",
+    "note": "OpenStreetMap way 251882493 v7 gives the stepped shoulders of the prayer hall, larger entrance block and two flanking porches. The long walls align +Z toward the southwest, close to 241 degrees, with the broad dome over the southwest end and a smaller projecting entry at the opposite end. The dome side and twin towers follow the open 2018 and 2010 photographs. Tower positions, entrance details and finished grade are approximate.",
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.673,
+          37.99
+        ],
+        [
+          19.116,
+          37.967
+        ],
+        [
+          19.086,
+          6.234
+        ],
+        [
+          25.974,
+          6.237
+        ],
+        [
+          25.954,
+          -13.102
+        ],
+        [
+          20.915,
+          -13.098
+        ],
+        [
+          20.891,
+          -36.025
+        ],
+        [
+          5.55,
+          -36.02
+        ],
+        [
+          5.549,
+          -40.473
+        ],
+        [
+          -4.806,
+          -40.47
+        ],
+        [
+          -4.796,
+          -35.917
+        ],
+        [
+          -21.005,
+          -35.905
+        ],
+        [
+          -20.99,
+          -9.481
+        ],
+        [
+          -23.443,
+          -9.474
+        ],
+        [
+          -23.435,
+          5.709
+        ],
+        [
+          -15.704,
+          5.703
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the named mosque way 251882493. Keep adjoining buildings outside the mask."
+    },
+    "bounds": [
+      69.17379361,
+      34.52031123,
+      69.17483898,
+      34.52105806
+    ],
+    "terrainReference": {
+      "anchor": [
+        69.1743,
+        34.52069
+      ],
+      "modelHeight": 0,
+      "basis": "Read the central floor datum on the graded prayer hall footprint."
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original geometry represents the exterior tiers, domes, minarets and immediate podium. Building elevations are estimated from indexed photographs and coarse mapped footprint scale.",
-    "Gardens, school, service structures and interiors are outside scope.",
-    "Native footprint edges, finished grade and entrance tie-in need a placement review."
+    "The masses and stepped plan follow OSM way 251882493. Vertical dimensions come from open oblique views relative to the 35 m prayer hall width. Ornament, galleries and tower lanterns are simplified.",
+    "The upper roof arrangement, stair height and entrance locations are approximate. Grounds, interiors and detached buildings are outside this model."
   ],
   "qaCameras": [
     {
-      "name": "west-portal-and-two-minarets",
+      "name": "southwest-wall-and-two-minarets",
       "position": [
-        3,
-        10,
-        82
+        -36,
+        13,
+        95
       ],
       "lookAt": [
         0,
-        25,
-        18
+        24,
+        12
       ],
-      "fov": 64
+      "fov": 56
     },
     {
       "name": "dome-and-stone-arcade",
       "position": [
-        49,
-        23,
-        60
+        72,
+        28,
+        33
       ],
       "lookAt": [
         0,
-        22,
-        10
+        19,
+        9
       ],
       "fov": 56
     },
@@ -246,10 +326,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 13772,
-    "vertices": 30860,
+    "triangles": 10528,
+    "vertices": 24160,
     "materials": 7,
-    "bytes": 1280252,
-    "sha256": "sha256:7f21a0d765dcaded61b2d942ba88ce821b46e6526de7fa33dc807f08128e7240"
+    "bytes": 1000180,
+    "sha256": "sha256:6155a65922719ca5043143f57bfc78a8f6674635cb3c75118bc4b04e2f713fc6"
   }
 }

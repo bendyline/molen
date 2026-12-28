@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** The retained malt-house envelope with two west gables, sash bays and detached brick stack. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -18,12 +19,12 @@ export const surfaces = {
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.81, metallic: 0.03 },
   glazing: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.38, metallic: 0.11 },
 };
-const brick = rgb('a7614c'),
+const brick = rgb('b57556'),
   clay = rgb('a3705c'),
   pale = rgb('c08769'),
   umber = rgb('844c3d');
 const stone = rgb('8e8473'),
-  sage = rgb('4d7465'),
+  sage = rgb('557c74'),
   seam = rgb('648978');
 const glass = rgb('334a4b'),
   wood = rgb('675446'),
@@ -81,7 +82,8 @@ function arched(out, F, center, y0, spring, rise, r, detail) {
   }
 }
 function rosette(out, F, u, y, r, size, asStar) {
-  const center = F.P(u, y, 0.13);
+  const depth = asStar ? 0.19 : 0.13;
+  const center = F.P(u, y, depth);
   const count = asStar ? 10 : 12;
   for (let i = 0; i < count; i++) {
     const a = Math.PI / 2 + (i * 2 * Math.PI) / count,
@@ -92,11 +94,11 @@ function rosette(out, F, u, y, r, size, asStar) {
     };
     tri(
       out,
-      asStar ? 'trim' : 'glazing',
+      asStar ? 'trim' : 'stone',
       center,
-      point(a, i, 0.13),
-      point(b, i + 1, 0.13),
-      asStar ? starRed : glass,
+      point(a, i, depth),
+      point(b, i + 1, depth),
+      asStar ? starRed : rgb('dfccb0'),
     );
     if (!asStar)
       quad4(
@@ -150,11 +152,31 @@ function wallDetails(out, F, part, a, b, detail) {
       );
     }
     doorSteps(out, F, u, y, portal.grade, 1.27, part.key);
-    rosette(out, F, u, part.eave + 1.32, 0.83, 0.18, false);
-    rosette(out, F, u, part.peak - 1.9, 0.96, 0, true);
+    const museum = part.key === 'museum_portal';
+    const medallion = part.eave + (part.peak - part.eave) * 0.36;
+    rosette(out, F, u, medallion, 1.42, 0.23, false);
+    rosette(out, F, u, medallion, 1.24, 0, true);
     if (detail > 0) {
-      for (const shift of [-3.92, 0, 3.92])
-        arched(out, F, u + shift, 8.03, 11.52, 0.67, 0.74, detail);
+      const bays = museum ? [-4.8, -1.6, 1.6, 4.8] : [-4.35, 0, 4.35];
+      for (const shift of bays)
+        arched(out, F, u + shift, 7.44, 11.52, 1.09, 1.04, detail);
+      fbox(out, 'brick', F, 0.04, F.length - 0.04, 7.02, 7.31, 0, 0.23, umber);
+    }
+    if (museum && detail >= 2) {
+      // Two shallow curved hoods over the museum entrance, below the four tall sashes.
+      const hood = (x, t, d) => F.P(u + x + 1.46 * Math.cos(t), 5.18 + 0.86 * Math.sin(t), d);
+      for (const x of [-1.46, 1.46]) {
+        for (let j = 0; j < 8; j++) {
+          const a = Math.PI * j / 8, b = Math.PI * (j + 1) / 8;
+          quad4(out, 'roof', hood(x, a, 0), hood(x, a, 1.58), hood(x, b, 1.58), hood(x, b, 0), seam);
+          beam(out, 'trim', hood(x, a, 1.58), hood(x, b, 1.58), 0.13, 0.18, wood);
+        }
+      }
+      const [x, z] = portal.midpoint;
+      abox(out, 'roof', [x+3, 18.1, z-2.19], [x+8, 22.3, z+2.19], sage);
+      abox(out, 'roof', [x+2.75, 22.25, z-2.44], [x+8.25, 22.5, z+2.44], seam);
+      for (let j=-3; j<=3; j++)
+        abox(out, 'trim', [x+2.94, 20.97, z+j*0.5-0.1], [x+3.06, 22.1, z+j*0.5+0.1], wood);
     }
     return;
   }
@@ -425,7 +447,7 @@ function stack(out, detail) {
     for (const path of paths)
       for (let i = 0; i < path.length - 1; i++) {
         const point = ([u, v]) => face(u * 1.37, 41 - index * 2.55 + v * 1.65);
-        beam(out, 'trim', point(path[i]), point(path[i + 1]), 0.109, 0.075, rgb('e1d8c1'));
+        beam(out, 'trim', point(path[i]), point(path[i + 1]), 0.158, 0.095, rgb('e1d8c1'));
       }
   for (const y of [44.1, 22.15]) {
     const dot = (i) => {
@@ -441,7 +463,9 @@ function build(out, detail) {
   dormers(out, detail);
   stack(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, 0),
+  buildDistrict: (out) => build(out, 1),
+  buildStreet: (out) => build(out, 2),
+  buildCloseup: (out) => build(out, 3),
+});

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.los_angeles_memorial_coliseum",
-  "inputHash": "sha256:d286a5d85fab5bf350045a75e7c3a6add996d54b0c486f7440ec2ba30c90373c",
+  "inputHash": "sha256:f7374f966736693860f52e523507551f3b89cbaf7ea8c4e4277842addf8900ee",
+  "sourceHash": "sha256:d3775e2e846ba7f8054e689ea088a7e8da3bb9540b74e60be4388d80d8ce2b1e",
+  "runtimeHash": "sha256:1595a3bbb1d3700250d62e63a38c95b83b510cd39f9b5726f52907e50fa7d81c",
   "placementHash": "sha256:b1e76d30181c36eb7717230964f74e7a5e7d8aeb06a953af4bf3e0bc1dcb607f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "los.angeles.memorial.coliseum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "los.angeles.memorial.coliseum",
     "title": "Los Angeles Memorial Coliseum",
@@ -346,5 +354,176 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The field runs along X; +X looks east through the peristyle to Figueroa Street, -Z to the rose garden. Y = 0 is the plaza outside; the field lies 12.8 m lower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:84868e52f922a412608cfdfed75156ddc28eca2f5bd48eb61f2eae8d371f8986",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f3546cd3b9923018e44ad9ad34bfe345002aaecaea0a43ee56b3054ed3295dbe",
+          "camera": {
+            "eye": [
+              0,
+              851.3,
+              0
+            ],
+            "look": [
+              0,
+              72.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:1ac306ddd70610993a07b008a3ebc7e02a349b745241b05f6b4c5d3e9cf2e5f1",
+          "camera": {
+            "eye": [
+              225.7668,
+              303.94379999999995,
+              537.54
+            ],
+            "look": [
+              0,
+              72.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f16446fc87268699b1cba2c9b5f6c4bc4bcb8d4c90f227501c479efeed04cca5",
+          "camera": {
+            "eye": [
+              -225.7668,
+              303.94379999999995,
+              -537.54
+            ],
+            "look": [
+              0,
+              72.38,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:48d5552b0a12c849e34eb2d713f9c48125b138147ad27f896a6913360ea5d6ba",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2e9962bb5a4bbbe08640809e7262ac349d1b3399113bbd2a633a2e6f8c63a250",
+          "camera": {
+            "eye": [
+              -173,
+              55.3,
+              0
+            ],
+            "look": [
+              -120,
+              54.3,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:109f6f9d7d2e534e9722094576b6e143edd22d7146d036491724826dcf25a599",
+    "features": [
+      "relation 6100581",
+      "way 181999531",
+      "way 174863999",
+      "way 174863998"
+    ],
+    "base": 51.3,
+    "baseR": 51.3,
+    "structure": 51.3,
+    "contacts": [
+      {
+        "maxGap": 0.17163747847079946,
+        "half": -1,
+        "probes": 2317,
+        "below": 2248,
+        "maxEmbed": 12.90925557613373,
+        "minY": 38.09072856903076
+      },
+      {
+        "maxGap": 0.17163747847079946,
+        "half": 1,
+        "probes": 3163,
+        "below": 3087,
+        "maxEmbed": 12.90925557613373,
+        "minY": 38.09072856903076
+      }
+    ],
+    "planetGaps": [
+      -12.90925557613373,
+      -6.608285498619082,
+      0.3121780168265076
+    ],
+    "regionalGaps": [
+      -12.90925557613373,
+      -6.608285498619082,
+      0.3121780168265076
+    ],
+    "groundOpening": true,
+    "grades": [
+      {
+        "name": "los-angeles-memorial-coliseum-plaza",
+        "hash": "sha256:33d93a09073c1d7dfcbba87019798375f071a7d2deeeeff3e1e85cac9621ed63"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-5616-13087",
+      "hash": "sha256:128ebe8e3ddece35b5e11386526d689fd1a2dd5c4a0af02ea0c7cd0f62db2cdd"
+    },
+    {
+      "path": "hd-15-5616-13088",
+      "hash": "sha256:6f03b2694fe1572426b011ab6570ef5c0573b6792c2907b7f45ca0769d2a3e72"
+    },
+    {
+      "path": "hd-15-5617-13087",
+      "hash": "sha256:7ce786df0f7c98ee4e496ef3c7a127326469c2e70f54d60909a29a9adb06ca38"
+    },
+    {
+      "path": "hd-15-5617-13088",
+      "hash": "sha256:99b13ff679adeb2e73fcb0a2c3d045772a01828989a8f1387123e103a7fa9dbe"
+    },
+    {
+      "path": "world-13-1404-3271",
+      "hash": "sha256:00da221958fa7b583e7eaebd1935e892866f7a6bf83e952f2ed60b7ecb3c0a98"
+    },
+    {
+      "path": "world-13-1404-3272",
+      "hash": "sha256:3be1b49715d0962e0c01a12882592809e8f04f696f4fd5e22e314ce99d41413f"
+    },
+    {
+      "path": "terrarium-14-2808-6543",
+      "hash": "sha256:09cd3666bc407d60ca54f681be6b5fdac94f86f9533f18bc3227fead74545c7a"
+    },
+    {
+      "path": "terrarium-14-2808-6544",
+      "hash": "sha256:bb5653a4ae0a5484a92f29c49a6ffad6490804d0281bc2322e3c6f5919851042"
+    }
+  ],
+  "notes": "The north-up outline follows the east-west stadium with the torch end to the east. The opening is active on graded terrain, exposing the sunken field. The flat test leaves a gap below the outer apron, which closes with the plaza at 51 m. Internal bowl vertices below that surface fall inside the intended opening."
 }

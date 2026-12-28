@@ -1,0 +1,424 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_lujan",
+  "inputHash": "sha256:238cf5b4ab7e21beebc9a33d99a826f6f8c64b91b2790608c4397955841aedee",
+  "sourceHash": "sha256:0d1827aa342d09ae8368fd45649608fa200e7edcbbc0b681123eadc6ec5c9514",
+  "runtimeHash": "sha256:87d44e2b2d447f385d674042f7a15a99919632cb490e1c79bde1cb5a1827544e",
+  "placementHash": "sha256:7bf2e35ebcf29f338640e0475dd6924cd54e02cb4928518e2313973a3c3c09e8",
+  "entry": {
+    "id": "basilica.of.our.lady.of.lujan",
+    "title": "Basilica of Our Lady of Luján",
+    "asset": "molen.worldgen.structure.basilica_of_our_lady_of_lujan",
+    "anchor": [
+      -59.1214365,
+      -34.5644683
+    ],
+    "heading": 2.811725,
+    "datum": "sea-level",
+    "elevation": 23.4,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2607636",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          25.7,
+          -1
+        ],
+        [
+          25.7,
+          57.5
+        ],
+        [
+          -23.4,
+          57.5
+        ],
+        [
+          -23.4,
+          32.5
+        ],
+        [
+          -31,
+          32.5
+        ],
+        [
+          -31,
+          11.6
+        ],
+        [
+          -23.4,
+          11.6
+        ],
+        [
+          -23.4,
+          0.9
+        ],
+        [
+          -28.3,
+          -0.3
+        ],
+        [
+          -33,
+          -3.2
+        ],
+        [
+          -37.1,
+          -8.5
+        ],
+        [
+          -38.4,
+          -14
+        ],
+        [
+          -38.2,
+          -17.5
+        ],
+        [
+          -37.5,
+          -21.5
+        ],
+        [
+          -35.8,
+          -24.3
+        ],
+        [
+          -31.7,
+          -28.5
+        ],
+        [
+          -27.5,
+          -30.2
+        ],
+        [
+          -25.5,
+          -30.6
+        ],
+        [
+          -24.9,
+          -34.7
+        ],
+        [
+          -22.7,
+          -41.7
+        ],
+        [
+          -19.8,
+          -46.5
+        ],
+        [
+          -15.3,
+          -49.9
+        ],
+        [
+          -13,
+          -50.8
+        ],
+        [
+          -13,
+          -61
+        ],
+        [
+          5.8,
+          -61
+        ],
+        [
+          5.8,
+          -52.1
+        ],
+        [
+          11.3,
+          -48.9
+        ],
+        [
+          14.1,
+          -46.4
+        ],
+        [
+          16.4,
+          -43.6
+        ],
+        [
+          16.4,
+          -60.5
+        ],
+        [
+          25.3,
+          -60.5
+        ],
+        [
+          25.3,
+          -31.4
+        ],
+        [
+          26.5,
+          -28
+        ],
+        [
+          30.4,
+          -26.2
+        ],
+        [
+          34.9,
+          -23
+        ],
+        [
+          36.9,
+          -19.6
+        ],
+        [
+          37.9,
+          -16
+        ],
+        [
+          38,
+          -12.2
+        ],
+        [
+          36.9,
+          -8.6
+        ],
+        [
+          34.2,
+          -4
+        ],
+        [
+          28.7,
+          -1.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -59.1219114,
+      -34.5650255,
+      -59.1209918,
+      -34.5639039
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/186577050",
+    "note": "Y = 0 is the ground round the church, graded level at 23.4 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.811725,
+    "anchor": [
+      -59.1214365,
+      -34.5644683
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          20.6,
+          36,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          20.6,
+          -30,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          19.36,
+          -37.05,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          15.78,
+          -43.24,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          10.3,
+          -47.84,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          3.58,
+          -50.29,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -3.58,
+          -50.29,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -10.3,
+          -47.84,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -15.78,
+          -43.24,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -19.36,
+          -37.05,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -20.6,
+          -30,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -20.6,
+          36,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.1999781131744385,
+          "half": -1,
+          "probes": 159,
+          "below": 159,
+          "maxEmbed": 1.1999781131744385,
+          "minY": 22.200000762939453
+        },
+        {
+          "maxGap": -1.1999781131744385,
+          "half": 1,
+          "probes": 159,
+          "below": 159,
+          "maxEmbed": 1.1999781131744385,
+          "minY": 22.200000762939453
+        }
+      ],
+      "base": 23.4,
+      "baseR": 23.4,
+      "structure": 23.4,
+      "modelMin": 22.200000762939453,
+      "modelMax": 129.39999389648438,
+      "planetGaps": [
+        -1.1999781131744385,
+        -1.1999781131744385,
+        0.000020742416381835938
+      ],
+      "regionalGaps": [
+        -1.1999781131744385,
+        -1.1999781131744385,
+        0.000020742416381835938
+      ],
+      "baseVertices": 1257,
+      "mappedParts": 6,
+      "nearby": 196
+    },
+    "siteGrades": [
+      "basilica-of-our-lady-of-lujan-church"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11002,
+          "z": 19740
+        }
+      ],
+      "gridHash": "sha256:41aae173a68cd452922a700406fc42bc486bde7c75ab430f27ca83e7c7eac024",
+      "withinFiveCentimetresOrBelow": 95,
+      "count": 95,
+      "largestSignedDeltaMetres": -1.16
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11002-19740",
+      "hash": "sha256:e5414371add0ed484355255391fdd9f248f6a4d31c06c2dafad90179371bfd90"
+    },
+    {
+      "path": "world-13-2750-4935",
+      "hash": "sha256:c4f43701dd7d3ee5670b4b3ef4f5e627f813f9387b4f5de2b02b075b71515116"
+    },
+    {
+      "path": "terrarium-14-5501-9870",
+      "hash": "sha256:276611704804b5e04ce4a99b5580e2e6858a46ce49202122d13f9c6bab41015e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d36b398894750660437a4d7467fbf669996f9a913e4e4da3da704cc231c74f2b",
+      "camera": {
+        "eye": [
+          0,
+          823.4,
+          0
+        ],
+        "look": [
+          0,
+          36.76,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d88f4ef27365a572c6ffd5cb29d65e159f3d1ba99c265d921e35af3e1dacd0dd",
+      "camera": {
+        "eye": [
+          -25.01884852037881,
+          183.5196,
+          -368.6602888108161
+        ],
+        "look": [
+          0,
+          36.76,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:5bd49b28dbfd401c4334f00538870fa3b80fb35298851ff3322335afbf86caf2",
+      "camera": {
+        "eye": [
+          25.01884852037881,
+          183.5196,
+          368.6602888108161
+        ],
+        "look": [
+          0,
+          36.76,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The six mapped parts line up with the nave and transept. The apse faces away from the open approach and the foundations sit in the levelled plot. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

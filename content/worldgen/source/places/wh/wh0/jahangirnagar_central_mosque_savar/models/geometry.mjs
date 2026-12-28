@@ -20,28 +20,45 @@ export const surfaces = {
   },
 };
 
-const rose = rgb('cb9690');
-const deepRose = rgb('ac7977');
-const cream = rgb('dfceba');
-const pale = rgb('dedbd1');
-const sun = rgb('e0bbaf');
+const rose = rgb('d3a49c');
+const deepRose = rgb('9d6051');
+const cream = rgb('e4d3ad');
 const terrace = rgb('ab9a88');
 const roof = rgb('ba9c91');
 const glass = rgb('58615d');
 const iron = rgb('565d54');
-const width = 39.6;
+const width = 33;
 const depth = 28.2;
-const wallHeight = 8.8;
 
 const front = ([u, y, v]) => [u, y, v];
 const back = ([u, y, v]) => [-u, y, -v];
 const right = ([u, y, v]) => [v, y, -u];
 const left = ([u, y, v]) => [-v, y, u];
 const facades = [
-  { turn: front, span: width, plane: depth / 2, bays: [-14.3, -9.8, 9.8, 14.3] },
-  { turn: back, span: width, plane: depth / 2, bays: [-14.3, -9.5, -4.75, 0, 4.75, 9.5, 14.3] },
-  { turn: right, span: depth, plane: width / 2, bays: [-9.4, -4.7, 0, 4.7, 9.4] },
-  { turn: left, span: depth, plane: width / 2, bays: [-9.4, -4.7, 0, 4.7, 9.4] },
+  {
+    turn: front,
+    span: width,
+    plane: depth / 2,
+    bays: [-14.4, -11.95, -9.5, -7.05, 7.05, 9.5, 11.95, 14.4],
+  },
+  {
+    turn: back,
+    span: width,
+    plane: depth / 2,
+    bays: Array.from({ length: 12 }, (_, j) => (j - 5.5) * 2.5),
+  },
+  {
+    turn: right,
+    span: depth,
+    plane: width / 2,
+    bays: Array.from({ length: 10 }, (_, j) => (j - 4.5) * 2.55),
+  },
+  {
+    turn: left,
+    span: depth,
+    plane: width / 2,
+    bays: Array.from({ length: 10 }, (_, j) => (j - 4.5) * 2.55),
+  },
 ];
 
 function block(out, surface, center, size, color, turn = front) {
@@ -96,104 +113,82 @@ function archedOpening(out, turn, x, z, bottom, width, spring, rise, detail, doo
 }
 
 function perimeter(out, detail) {
-  block(out, 'base', [0, 0.33, 0], [40.05, 1.14, 28.76], terrace);
-  block(out, 'wall', [0, 4.82, 0], [width, 7.96, depth], rose);
-  block(out, 'roof', [0, 8.79, 0], [width + 0.27, 0.3, depth + 0.25], roof);
+  block(out, 'base', [0, 0.29, 0], [33.28, 0.92, 28.62], terrace);
+  block(out, 'wall', [0, 3.55, 0], [width, 5.73, depth], rose);
+  block(out, 'roof', [0, 6.42, 0], [width + 0.27, 0.24, depth + 0.25], roof);
   for (const { turn, span, plane, bays } of facades) {
-    if (detail) block(out, 'trim', [0, 7.61, plane], [span + 0.3, 0.23, 0.21], cream, turn);
-    block(out, 'wall', [0, 9.12, plane], [span + 0.15, 1.18, 0.37], rose, turn);
-    block(out, 'trim', [0, 9.59, plane], [span + 0.26, 0.16, 0.52], cream, turn);
-    const count = Math.round(span / (detail ? 1.96 : 5.9));
+    block(out, 'wall', [0, 6.53, plane], [span + 0.15, 0.87, 0.37], rose, turn);
+    block(out, 'trim', [0, 6.2, plane], [span + 0.26, 0.16, 0.52], cream, turn);
+    const count = Math.round(span / (detail > 1 ? 1.04 : detail ? 1.31 : 4.9));
     for (let i = 0; i < count; i++) {
       const u = ((i + 0.5) / count - 0.5) * span;
-      block(out, 'trim', [u, 9.87, plane], [detail ? 0.93 : 1.33, 0.48, 0.43], sun, turn);
-      if (detail > 1) block(out, 'trim', [u, 10.07, plane], [1.01, 0.1, 0.53], cream, turn);
+      block(out, 'wall', [u, 7.1, plane], [detail ? 0.54 : 1.1, 0.45, 0.41], rose, turn);
     }
-    const visibleBays = detail ? bays : bays.filter((_, i) => i % 3 === 0);
-    for (const [index, x] of visibleBays.entries()) {
-      const openingDetail = detail === 1 && index % 2 === 0 ? 0 : detail;
-      archedOpening(out, turn, x, plane + 0.03, 2.15, 2.29, 2.55, 1.18, openingDetail);
-      if (detail > 1) block(out, 'wall', [x + 1.93, 4.72, plane], [0.22, 5.67, 0.24], sun, turn);
+    if (detail) block(out, 'wall', [0, 2.46, plane], [span - 0.06, 3.39, 0.1], deepRose, turn);
+    for (const [j, x] of bays.entries()) {
+      if (!detail && j % 3) continue;
+      const d = detail === 1 && j % 2 === 0 ? 0 : detail;
+      archedOpening(out, turn, x, plane + 0.065, 1.53, 1.89, 2.48, 1.24, d);
+      if (detail > 1) {
+        block(out, 'trim', [x + 1.22, 3.46, plane], [0.23, 5.42, 0.36], cream, turn);
+        for (const y of [2.71, 4.02])
+          block(out, 'wall', [x, y, plane + 0.12], [2.06, 0.15, 0.24], deepRose, turn);
+      }
     }
   }
 }
-
 function portico(out, detail) {
-  block(out, 'base', [0, 0.39, 15.48], [13.8, 1.25, 3.12], terrace);
+  block(out, 'base', [0, 0.35, 15.68], [10.9, 1.1, 3.3], terrace);
   const steps = detail ? 6 : 3;
   for (let i = 0; i < steps; i++) {
-    const height = (1.02 * (steps - i)) / (steps + 1);
-    const start = 16.82 + (i * 1.8) / steps;
-    block(out, 'base', [0, height / 2 - 0.06, start + 0.94], [9.62, height + 0.12, 1.88], terrace);
+    const height = (0.89 * (steps - i)) / (steps + 1);
+    const start = 17.21 + (2.52 * i) / steps;
+    block(out, 'base', [0, height / 2 - 0.06, start + 0.45], [9.35, height + 0.12, 0.9], terrace);
   }
-  block(out, 'wall', [0, 6.65, 15.35], [13.6, 0.57, 3.49], rose);
-  block(out, 'trim', [0, 7.05, 15.34], [14.04, 0.26, 3.7], cream);
-  for (const x of [-6.19, -2.41, 2.41, 6.19]) {
-    block(out, 'wall', [x, 3.91, 16.17], [0.64, 5.99, 0.72], deepRose);
+  block(out, 'wall', [0, 6.74, 15.63], [10.94, 1.22, 3.64], rose);
+  block(out, 'trim', [0, 7.34, 15.63], [11.1, 0.26, 3.8], cream);
+  for (const x of [-4.89, 4.89]) {
+    block(out, 'trim', [x, 3.71, 16.81], [0.68, 5.71, 0.86], cream);
     if (detail) {
-      block(out, 'trim', [x, 1.2, 16.17], [0.82, 0.34, 0.89], cream);
-      block(out, 'trim', [x, 6.3, 16.17], [0.82, 0.26, 0.88], cream);
+      block(out, 'wall', [x, 1.18, 16.81], [0.86, 0.6, 0.97], rose);
+      block(out, 'trim', [x, 6.09, 16.81], [0.9, 0.35, 1.02], cream);
     }
   }
-  for (const [x, openingWidth] of [
-    [-4.34, 2.64],
-    [0, 3.5],
-    [4.34, 2.64],
-  ])
-    archedOpening(out, front, x, depth / 2 + 0.035, 1.0, openingWidth, 3.05, 1.35, detail, true);
-  if (detail) {
-    for (const x of [-5.08, 5.08]) {
-      block(out, 'base', [x, 0.54, 17.63], [0.46, 1.22, 2.62], deepRose);
-      block(out, 'trim', [x, 1.16, 17.63], [0.59, 0.16, 2.73], cream);
-    }
-  }
+  archedOpening(out, front, 0, depth / 2 + 0.075, 0.88, 8.8, 4.08, 0.79, detail, true);
+  if (detail)
+    for (let i = -4; i <= 4; i++)
+      block(out, 'wall', [1.12 * i, 7.66, 17.18], [0.6, 0.43, 0.42], rose);
 }
-
 function towers(out, detail) {
-  const sides = [6, 12, 16, 20][detail];
-  for (const x of [-16.82, 16.82]) {
-    const ring = (y, radius) => radialRing(y, radius, radius, sides, [x, 10.95]);
-    if (detail) loft(out, 'wall', [ring(8.65, 1.09), ring(9.54, 1.03), ring(10.21, 0.72)], rose);
-    loft(out, 'wall', [ring(8.65, 0.73), ring(15.79, 0.67), ring(17.66, 0.62)], sun);
-    loft(out, 'trim', [ring(16.71, 0.68), ring(16.96, 1.06), ring(17.32, 1.04)], cream);
-    loft(out, 'wall', [ring(16.94, 0.5), ring(19.54, 0.43)], rose);
-    loft(
-      out,
-      'roof',
-      [ring(19.45, 0.68), ring(19.99, 0.59), ring(20.57, 0.36), ring(20.98, 0.15)],
-      pale,
-    );
-    loft(out, 'metal', [ring(20.9, 0.091), ring(21.7, 0.055)], iron);
+  const sides = [6, 8, 16, 24][detail];
+  for (const x of [-15.89, 15.89]) {
+    const ring = (y, r) => radialRing(y, r, r, sides, [x, 13.42]);
+    block(out, 'trim', [x, 8.48, 13.42], [1.22, 4.43, 1.24], cream);
+    if (detail) block(out, 'wall', [x, 8.5, 13.42], [0.78, 3.78, 1.29], rose);
+    block(out, 'wall', [x, 10.81, 13.42], [1.95, 0.52, 1.92], deepRose);
+    loft(out, 'trim', [ring(10.94, 0.53), ring(15.27, 0.45)], cream);
+    loft(out, 'wall', [ring(15.06, 0.46), ring(15.46, 0.92), ring(15.76, 0.89)], deepRose);
+    loft(out, 'trim', [ring(15.72, 0.73), ring(16.68, 0.69), ring(17.16, 0.22)], cream);
+    loft(out, 'metal', [ring(17.07, 0.081), ring(17.61, 0.035)], iron);
     if (detail > 1)
-      for (let i = 0; i < 6; i++) {
-        const angle = (i * Math.PI) / 3;
-        const cx = x + Math.cos(angle) * 0.91;
-        const z = 10.95 + Math.sin(angle) * 0.91;
-        block(out, 'trim', [cx, 17.56, z], [0.13, 0.57, 0.13], cream);
+      for (let j = 0; j < 8; j++) {
+        const a = (j * Math.PI) / 4;
+        block(
+          out,
+          'metal',
+          [x + 0.67 * Math.cos(a), 16.18, 13.42 + 0.67 * Math.sin(a)],
+          [0.18, 0.42, 0.19],
+          iron,
+        );
       }
   }
-}
-
-function prayerDome(out, detail) {
-  const sides = [10, 20, 48, 56][detail];
-  const rows = [2, 5, 13, 16][detail];
-  const ring = (y, r) => radialRing(y, r, r * 0.97, sides, [0, -3.86]);
-  loft(out, 'wall', [ring(8.84, 6.28), ring(9.99, 6.28)], rose);
-  const arcs = Array.from({ length: rows + 1 }, (_, i) => {
-    const t = (i * 1.55) / rows;
-    return ring(9.98 + Math.sin(t) * 4.57, Math.cos(t) * 6.08);
-  });
-  loft(out, 'roof', arcs, pale);
-  if (detail) loft(out, 'metal', [ring(14.49, 0.105), ring(15.24, 0.043)], iron);
 }
 
 function build(out, detail) {
   perimeter(out, detail);
   portico(out, detail);
-  prayerDome(out, detail);
   towers(out, detail);
 }
-
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);
 export const buildStreet = (out) => build(out, 2);

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.edificio_italia",
   "inputHash": "sha256:92c7d1090771159dc69a770734fb4b70c4917622715eb2a9e60a9762bbeccce7",
-  "placementHash": "sha256:6f33c75386d3b0c6e70b157e727e6a29e057aa99cf57f1ee27e9d574330ebda8",
+  "sourceHash": "sha256:a532ce6acd5c492f087731f29dd36fc35df27e38349798c254f2d9bdcb8ebb68",
+  "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+  "placementHash": "sha256:0be9d3eda1db5a60e59669f46385fa023a9d559a8badae88bc30075f3b3ec61c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "edificio.italia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "edificio.italia",
     "title": "Edifício Itália",
@@ -12,26 +20,178 @@
       -23.54552655
     ],
     "heading": -1.542740107735,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 750,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q170610",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        -46.64359398005357,
-        -23.544897976773438
-      ],
-      "modelHeight": 0,
-      "basis": "Approximate off-footprint PMTiles ground contact; coarse urban elevation may include building imprint."
-    },
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/251211619",
-    "note": "Retain the existing exact-QID curved asymmetric tower part and signed long-axis frame,165m authored height and151m terrace. Inspected street exterior picture supports concrete grid and selected louver/window states. Standard viewer PMTiles checks the curved tower and streets, with off-footprint[-70,0] supplying approximate ground; raw terrain retained separate from radius40m bounded preview contact correction. The standalone tower excludes adjacent club/theatre blocks. Exact shutter state, roof details and thresholds remain reconstructed; no surveyed fit claimed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Retain the existing exact-QID curved asymmetric tower part and signed long-axis frame,165m authored height and151m terrace. Inspected street exterior picture supports concrete grid and selected louver/window states. The standalone tower excludes adjacent club/theatre blocks. Exact shutter state, roof details and thresholds remain reconstructed; no surveyed fit claimed. Height fixed on 25 December 2026 at 750.0 m: the site grade \"Edifício Copan, São Paulo, streets of the centre around it\" now gives the streets their surveyed heights, 749.7 m at the northern foot of the tower and 751.7 m at the southern one. Before, the record took its height from a point 70 m away in the elevation data, which follows the roofs of the centre, and the tower stood 11 to 54 m deep in the ground."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ef0b371ea160dcc563a2bc750e13bc3a54c59cf94016acb13c01ebc2aa47f91d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1e2d7d7aa4d1e172339b1aa517b97304b94c6e3d64096ae645dbd9bee75a266d",
+          "camera": {
+            "eye": [
+              0,
+              1550,
+              0
+            ],
+            "look": [
+              0,
+              800,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e57a8d1a5f478987d055ffbe015fd1e1029f031e6fef27c9a1bab43cd76c4a12",
+          "camera": {
+            "eye": [
+              -257.6245993343769,
+              971.68,
+              116.80899414771858
+            ],
+            "look": [
+              0,
+              800,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:2dbedc88da34ce7b659717bfcf515a3d599c155f1c059e0d3d2725fd03f52a87",
+          "camera": {
+            "eye": [
+              257.6245993343769,
+              971.68,
+              -116.80899414771858
+            ],
+            "look": [
+              0,
+              800,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "isolated": {
+      "fixtureHash": "sha256:4ac2686c87efa7c13323cd0a2d87b512ea663cf9cd3fa8de1676095f04200933",
+      "inspectedFrames": [
+        {
+          "path": "south.png",
+          "hash": "sha256:7fd464b19c1b03dfa77a4c9e51f94d90c811fed134b44373222e4bf2519b3d62",
+          "camera": {
+            "eye": [
+              -13.08418096833693,
+              755.5,
+              70.80115965425856
+            ],
+            "look": [
+              0,
+              753.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cb973d27575360778a8654cdd3c7a5bc1509c8cc4107ec12970f004303981a6b",
+          "camera": {
+            "eye": [
+              13.08418096833693,
+              755.5,
+              -70.80115965425856
+            ],
+            "look": [
+              0,
+              753.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "featureIds": [
+      35184623300451
+    ],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 17,
+        "below": 17,
+        "maxEmbed": 1.0579818938590506,
+        "minY": 750
+      },
+      {
+        "half": 1,
+        "probes": 19,
+        "below": 19,
+        "maxEmbed": 1.190311152698314,
+        "minY": 750
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        -1.190311152698314,
+        -0.5438310097574686,
+        -0.09441790633945857
+      ],
+      "regional": [
+        -1.190311152698314,
+        -0.5438310097574686,
+        -0.09441790633945857
+      ]
+    },
+    "mapFrameHash": "sha256:788cfc14f98c4e775ed5cf6e9fc8a8f322ca3006994224de84562cc2254058dd",
+    "lowerSamples": 0,
+    "base": 750,
+    "grades": [
+      "Edifício Copan, São Paulo, streets of the centre around it"
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-12138-18590",
+      "hash": "sha256:3c672c756b028e8ea6cc656f51f453442ff923989d803d29b0aacb94dd50c3bf"
+    },
+    {
+      "path": "world-13-3034-4647",
+      "hash": "sha256:873f12f9eecf97008efa3e1a26d5b3e5ec3798e4367b5bd17a246a1f3de07512"
+    },
+    {
+      "path": "terrarium-14-6069-9295",
+      "hash": "sha256:0c61600c27a1fa2d475ef82d10ddb9cb55d52f5b2e059ef20ddb94e48b0cd24c"
+    }
+  ],
+  "notes": "The curved tower runs almost north to south within OSM way 251211619. The projection on its eastern side and the rounded ends match the stored plan. The existing Copan district grade leaves the lowest points 0.09 to 1.20 m inside the rising ground. The two isolated views show the curved facade meeting the street grade. Surrounding towers partly hide it in the context views."
 }

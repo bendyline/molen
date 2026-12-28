@@ -1,0 +1,331 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.oracle_park",
+  "inputHash": "sha256:adf13bf2406e158ce81a88a6195adaff331efd18e690c249f377d037f81c6b47",
+  "sourceHash": "sha256:6cdb34aad63768e47f3902d7acd5af54e864db542f761a967cbd3d9cc496d8ec",
+  "runtimeHash": "sha256:eb2ca00b8fafaba48c2b1ecfa7d3f93b95501ede3c8b43889f52d88f7136a738",
+  "placementHash": "sha256:87d22da8459368c63a5f95cc76e7c3cffc17b0dfdc966e3d7d686a9c83231315",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "oracle.park",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "oracle.park",
+    "title": "Oracle Park",
+    "asset": "molen.worldgen.structure.oracle_park",
+    "anchor": [
+      -122.3893,
+      37.7786
+    ],
+    "heading": 0.785398,
+    "datum": "sea-level",
+    "elevation": 3.4,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q298585",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -180,
+          -57
+        ],
+        [
+          -179.6,
+          -6
+        ],
+        [
+          -172.1,
+          -6.4
+        ],
+        [
+          -168.4,
+          18.3
+        ],
+        [
+          -166.9,
+          19.4
+        ],
+        [
+          -161.3,
+          18.5
+        ],
+        [
+          -155.7,
+          44.2
+        ],
+        [
+          -129.8,
+          53.2
+        ],
+        [
+          -128,
+          56
+        ],
+        [
+          -128,
+          64
+        ],
+        [
+          58,
+          129.8
+        ],
+        [
+          60,
+          118
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          96,
+          -80
+        ],
+        [
+          93.1,
+          -80.9
+        ],
+        [
+          92.9,
+          -90
+        ],
+        [
+          91.9,
+          -91.3
+        ],
+        [
+          -122,
+          -90.5
+        ],
+        [
+          -122,
+          -73
+        ],
+        [
+          -124.8,
+          -72.3
+        ],
+        [
+          -125.7,
+          -71.7
+        ],
+        [
+          -125.7,
+          -66.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.3912047,
+      37.7773281,
+      -122.3877489,
+      37.7797657
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Replaces the ballpark, its offices on Third Street and the walk along the water. The ground under the field and the south stands is graded, since the elevation data falls toward the bay there. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:81d3ca9fdff0e8c0775e3eae80f3206b8a223de7c87dc21ad63b1e47f304e6ab",
+  "fixtureHash": "sha256:19f891ced1e8ffbeddaed0328b28e3dc419c06aa87ec0f7c5e917c24d9ed8480",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:736f591c5b47b68a04d8d2902a6810851f022bda63695bb8c7112c39aca65654",
+      "camera": {
+        "eye": [
+          0,
+          1053.4,
+          0
+        ],
+        "look": [
+          0,
+          3.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:966f487ea114834652f781fce64b3d5d93f2cc985e92e681d7909f8e67166bf6",
+      "camera": {
+        "eye": [
+          315.7145411291761,
+          91.33100868225097,
+          86.703929020912
+        ],
+        "look": [
+          -15.268568313330615,
+          27.670575637817382,
+          44.36882517214555
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9f64cbf97d06b0ec2fdfa15a9ccae1d4e0fbec03b7f1752956363bfac918754c",
+      "camera": {
+        "eye": [
+          -367.41919729402844,
+          87.98454406738281,
+          -30.679729682544433
+        ],
+        "look": [
+          -15.268568313330615,
+          20.33295974731445,
+          44.36882517214555
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:3cf3af4aea2b63cd8258374a97d6a530d896b13c85e2ccdf01804a8afa76a830",
+      "camera": {
+        "eye": [
+          144.9568618360766,
+          58.4,
+          173.2411850762878
+        ],
+        "look": [
+          -10.606603450889727,
+          15.4,
+          10.606599984706415
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:7bad50b5dabbd56009dcecd9c7ccf62981e6a08dcb76785f075dae5a09cf6a53",
+      "camera": {
+        "eye": [
+          -31.81976991386388,
+          33.4,
+          -215.66757346116907
+        ],
+        "look": [
+          -14.142126380575267,
+          19.4,
+          -56.56854480571192
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 535,
+    "resolution": 225,
+    "buildingPieces": 76,
+    "removedBuildingIds": [
+      35184871657474,
+      35184871657475,
+      35184871657478,
+      52776565464010,
+      35184740303568,
+      35184740303569,
+      35184740304039,
+      35184740304040,
+      35184871657476,
+      35184871657477,
+      35184871657479,
+      35184871657480,
+      35184871657481,
+      35184871657484
+    ],
+    "identifiedFeatures": [
+      52776565464010
+    ],
+    "bottomRanges": [
+      [
+        -6.965431063411643,
+        -5.935129855871878,
+        -3.4294781501412217
+      ],
+      [
+        -9.171238326004413,
+        -8.838823519597213,
+        -7.049590349469327
+      ]
+    ],
+    "baseVertices": 1422,
+    "modelMin": -5.599999904632568,
+    "modelMax": 59.84320068359375,
+    "grades": [
+      {
+        "name": "oracle-park-field",
+        "hash": "sha256:bb28509b21ce524eaee6f92a60edd95c28d51170d3649c78057e809b10d4e34c"
+      },
+      {
+        "name": "oracle-park-right-field",
+        "hash": "sha256:8f4f549aeacc5118bfcb79af5370655dab36687853a90dc1167e8ec3fc7cf173"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1310-3166",
+      "hash": "sha256:a65d84249a0fcf634239c09358361fe54249d987265303b4c84a9ab3d407b4e9"
+    },
+    {
+      "path": "world-13-1311-3166",
+      "hash": "sha256:ac4e32daaab09b98dffa0f3afeb4281ac3ed7947578af0b9b4b744e1d1fb0755"
+    },
+    {
+      "path": "hd-15-5243-12664",
+      "hash": "sha256:f825022820f29cabe9ac2b2e8826515b18923c373d1a4575675b5c3ebeb18275"
+    },
+    {
+      "path": "hd-15-5243-12665",
+      "hash": "sha256:324643591ab410f9cd9eacff1387ed9c322324586469c317f32d7b78fb7cb5ba"
+    },
+    {
+      "path": "hd-15-5244-12664",
+      "hash": "sha256:60ef2a6725309d51f24e03d112aa1528d31ea9bfcec0a49b212c65d6e4c39f35"
+    },
+    {
+      "path": "hd-15-5244-12665",
+      "hash": "sha256:86f4b31fb13204ce2435924c0d230710c9ec2b2617528c62683c3e6f68a0a23a"
+    },
+    {
+      "path": "14-2621-6332.png",
+      "hash": "sha256:de2b7ae9c919f27aace00d0c714dd488b35b6e0cd80bd0f1229543b98a240c61"
+    },
+    {
+      "path": "14-2622-6332.png",
+      "hash": "sha256:0d3d5cc8a15666637d79de850e87c439711544536b0ec86147505a9d2a95c41d"
+    }
+  ],
+  "notes": "The foul lines bracket the northeast opening with the arcade on the southeast waterfront. The mask removes the park relation and subsidiary building pieces. The graded field stays clear and the deep wall below the waterside walk enters both terrain grids."
+}

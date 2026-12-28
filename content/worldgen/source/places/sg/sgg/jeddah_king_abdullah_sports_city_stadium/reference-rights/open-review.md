@@ -37,3 +37,11 @@ Read on 2026-12-25 for the site grade "King Abdullah Sports City stadium mound a
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL: the outline of the stadium and the car parks.
 
 The level of 12.4 m under the stadium is good to about 0.5 m. No beam comes nearer than 320 m in the west and north-west; there the slope of the mound is taken to be like that on the other sides.
+
+## Daylight check, 2026-12-26
+
+The annular white roof surrounds a green playing area. The exterior description was independently checked on 2026-12-26 in the published text of [Arup](https://www.arup.com/en-us/projects/king-abdullah-sports-city/) and [Destination KSA](https://destinationksa.com/en/11-facts-about-king-abdullah-international-stadium-that-you-probably-didnt-know-about/). Arup describes faceted geometry and Destination KSA describes a sand-gold exterior and mashrabiya screen. The equal triangular subdivisions are generic. Only text facts were used from those pages. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2A_37QEE_20261223_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/12/S2A_37QEE_20261223_0_L2A/TCI.tif)
+- [S2A_37QEE_20261203_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/12/S2A_37QEE_20261203_0_L2A/TCI.tif)
+- [S2B_37QEE_20261126_1_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/11/S2B_37QEE_20261126_1_L2A/TCI.tif)

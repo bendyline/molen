@@ -146,7 +146,8 @@ const T = 2 * Math.PI,
   concrete = [0.65, 0.67, 0.64],
   red = [0.63, 0.035, 0.035],
   gray = [0.48, 0.54, 0.57],
-  glass = [0.14, 0.23, 0.3];
+  // Include the fine pale mullions in the mean tint of each broad glazing panel.
+  glass = [0.34, 0.44, 0.49];
 const native = (p, y) => [p[0], y, p[1]],
   radial = (a) => [Math.sin(a), 0, Math.cos(a)];
 export function wembleyBoundary(poly, a) {

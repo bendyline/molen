@@ -377,10 +377,12 @@ export const buildLusailStreet = outward((o) => build(o, 2), {
   open: ['membrane'],
   maxTriangles: 16000,
   dropUnseen: true,
+  bowl: true,
 });
 export const buildLusailCloseup = outward((o) => build(o, 3), {
   grade: -2,
   open: ['membrane'],
   maxTriangles: 64000,
   dropUnseen: true,
+  bowl: true,
 });

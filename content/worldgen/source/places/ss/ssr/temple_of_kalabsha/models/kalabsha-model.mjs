@@ -1,4 +1,5 @@
 /** Original current Kalabsha exterior;meters,+Y up,+X lake-facing pylon. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -463,7 +464,7 @@ export function buildKalabshaLevel(o, level = 'master') {
   approach(o, c);
   wingedDisc(o, c, 37.44, 10.75);
 }
-export const buildKalabshaSkyline = (o) => buildKalabshaLevel(o, 'skyline');
-export const buildKalabshaDistrict = (o) => buildKalabshaLevel(o, 'district');
-export const buildKalabshaStreet = (o) => buildKalabshaLevel(o, 'street');
-export const buildKalabshaCloseup = (o) => buildKalabshaLevel(o, 'closeup');
+export const buildKalabshaSkyline = layered((o) => buildKalabshaLevel(o, 'skyline'));
+export const buildKalabshaDistrict = layered((o) => buildKalabshaLevel(o, 'district'));
+export const buildKalabshaStreet = layered((o) => buildKalabshaLevel(o, 'street'));
+export const buildKalabshaCloseup = layered((o) => buildKalabshaLevel(o, 'closeup'));

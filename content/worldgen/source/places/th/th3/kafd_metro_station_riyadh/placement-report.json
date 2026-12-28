@@ -5,68 +5,262 @@
   "sourceHash": "sha256:7d5afa4f26402adccb6828d3f1160bfc0dc96d78f10bdbdc019abc92aa896965",
   "runtimeHash": "sha256:231b1906318f847909abd513510537875e1df80b87f39df5ddecf4679717a385",
   "placementHash": "sha256:49b17bdd132b921e934e7bddb8d91921927cf78809a7a4d0a42ddf0500b888de",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "kafd.metro.station.riyadh",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "kafd.metro.station.riyadh",
+    "title": "King Abdullah Financial District Metro Station",
+    "asset": "molen.worldgen.structure.kafd_metro_station_riyadh",
+    "anchor": [
+      46.6429968,
+      24.7675393
+    ],
+    "heading": 0.41888,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      46.6418144,
+      24.7657103,
+      46.6441792,
+      24.7693683
+    ],
+    "datum": "sea-level",
+    "elevation": 638.6,
+    "replaceFootprint": true,
+    "replaceRoads": {
+      "length": 208,
+      "width": 40,
+      "outline": [
+        [
+          -20,
+          -104
+        ],
+        [
+          20,
+          -104
+        ],
+        [
+          20,
+          104
+        ],
+        [
+          -20,
+          104
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35185010723701,
+        35185705754550,
+        35185619350877,
+        35185749929121
+      ],
+      "deckHeight": 19.6,
+      "deckEndpoints": [
+        [
+          1,
+          -104
+        ],
+        [
+          3.6,
+          104
+        ]
+      ],
+      "additionalDecks": [
+        {
+          "length": 208,
+          "width": 40,
+          "outline": [
+            [
+              -20,
+              -104
+            ],
+            [
+              20,
+              -104
+            ],
+            [
+              20,
+              104
+            ],
+            [
+              -20,
+              104
+            ]
+          ],
+          "bridgeFeatureIds": [
+            35185619712345
+          ],
+          "deckHeight": 7.4,
+          "deckEndpoints": [
+            [
+              4.2,
+              -104
+            ],
+            [
+              4.4,
+              104
+            ]
+          ]
+        }
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -23,
+          -107
+        ],
+        [
+          32,
+          -107
+        ],
+        [
+          32,
+          121
+        ],
+        [
+          -23,
+          121
+        ]
+      ],
+      "basis": "The map release still holds an older outline of the station. It is split at a tile edge and reaches 9 m farther east and 14 m farther south than way 380080481 today, so its southern part stayed as a block beside the model. No other mapped building stands inside this rectangle."
+    },
+    "mapIdentity": {
+      "osmFeature": "way/380080481",
+      "names": [
+        "KAFD Station",
+        "King Abdullah Financial District Metro Station"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/380080481",
+    "note": "Center, size and direction come from OpenStreetMap way 380080481, the train station building, 207.6 by 39.9 m, turned 24 degrees. The mapped platforms of the Blue, Yellow and Purple lines lie inside this outline. The base height of 638.6 m belongs to the site grade \"KAFD Metro Station, Riyadh: hall, plazas and the streets on both sides\". The open bare-earth model GEDTM30 and Copernicus GLO-30 read 636.8 to 640.0 m along the east front and agree with laser heights of ICESat-2 on the plain to the east; the elevation data ran from 631 to 644 m along the hall. The mapped viaducts are cut inside the hall and meet the floors of its track mouths, 19.6 m above the concourse for the Blue Line and 7.4 m for the Yellow and Purple lines at the north end; outside, the viewer carries them only as high as the streets below need, so they climb to the mouths over the last 100 m. The map release still holds an older, wider and longer outline of the station; all of it is cut away."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 OpenStreetMap buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the base, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "kafd.metro.station.riyadh",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 24,
-    "baseElevation": 638.6,
-    "groundAtAnchor": 638.6,
+    "headingDegrees": 24.00006,
     "siteGrades": [
-      "KAFD Metro Station, Riyadh: hall, plazas and the streets on both sides"
+      {
+        "name": "KAFD Metro Station, Riyadh: hall, plazas and the streets on both sides",
+        "elevation": 638.6,
+        "gradeHash": "sha256:fb8d4a6703cc410587a68f9a2e40f83bb913a9c1cd4998fc8941af4ea931bd73",
+        "basis": "The elevation data at the metro station of the King Abdullah Financial District in Riyadh run from 629 to 645 m along a street that is nearly level. The laser altimeter ICESat-2 (NASA, ATL03 photon heights, free to use without restriction, heights above the EGM2008 geoid) crosses the plain 275 m and more east of the station: 638.1 to 638.7 m level with it on 17 November 2018 and 639 to 640 m to the southeast. The open bare-earth model GEDTM30 (CC BY 4.0) and Copernicus GLO-30 agree with the laser there to 0.1 m in the median, so they are used at the station too, where no laser pass exists. Along the frontage street on the east side they read 636.8 m at the north end, 638.6 to 639.0 m in the middle and 640.0 m at the south end; along Metro Street on the west side 638.5 to 639.5 m in the middle. The hall stands level at 638.6 m, the mean along the east front. The streets around it follow GEDTM30, in the south the lower of the two models and at most 640.3 m, because both hold buildings there. The hollow northwest of the hall comes from the time of construction and may be filled today. At the edge the ground runs evenly into the elevation data. The level carries an error of about one meter. Read 2026-12-25."
+      },
+      {
+        "name": "KAFD Metro Station, Riyadh: floor under the hall",
+        "elevation": 638.6,
+        "gradeHash": "sha256:03c1031717fc8e8e77925d2ce35a79bdeaad49ca9d4968d7485ec3c3ea4377a4",
+        "basis": "The streets on both sides of the metro station of the King Abdullah Financial District fall by 3 m from its south end to its north end, but the hall stands on one level floor. The viewer grades the ground for these streets as far as the middle of the hall, so the floor is set level again at 638.6 m under the outline of OpenStreetMap way 380080481 (ODbL 1.0), 207.6 by 39.9 m, after the streets are graded. The height is the mean of the frontage street in the open bare-earth model GEDTM30 (CC BY 4.0), which agrees with laser heights of ICESat-2 on the plain to the east; it carries an error of about one meter. Read 2026-12-25."
+      }
     ],
-    "planM2": 8462,
-    "footprint": {
-      "mappedIdentity": "way/380080481",
-      "overlapIoU": 0.723,
-      "modelOutsideMapped": 0.1,
-      "centroidOffsetM": 15.2,
-      "buildings": [
-        {
-          "osm": "way/380080481",
-          "id": 35184752169313,
-          "areaM2": 9713,
-          "covered": 0.79
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 4,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -7.5,
-      "gapP95": -7.47,
-      "gapMax": -7.43,
-      "zeroMin": -0.05,
-      "zeroP50": 0,
-      "zeroMax": 0.07,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 638.6,
-      "groundAtAnchor": 638.6,
-      "gapP50": -7.5,
-      "gapMax": -7.43,
-      "zeroMin": -0.05,
-      "zeroP50": 0,
-      "zeroMax": 0.07,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/380080481"
+    ],
+    "siteWidthMeters": 326,
+    "graded": {
+      "base": 638.6,
+      "baseR": 638.6,
+      "structure": 638.6,
+      "modelMin": 631.09997559,
+      "modelMax": 670.5,
+      "planetGaps": [
+        -7.52518352,
+        0.00004339,
+        0.05980446
+      ],
+      "regionalGaps": [
+        -7.52518352,
+        0.00004339,
+        0.05980446
+      ],
+      "baseVertices": 1690,
+      "mappedParts": 2,
+      "nearby": 18
     }
   },
-  "notes": "The hall stands level at 638.6 m on its site grade and no part of the rim floats. The first pictures in the explorer showed the southern part of an older mapped outline of the station as a brown block beside the south end; the record now cuts that outline away, and new pictures of the south end are still due."
+  "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20629-14055",
+      "hash": "sha256:713ebeb330d1ff7ebbfd3bdf7a369153b330120284fe0bf9fb22d5e2363de94a"
+    },
+    {
+      "path": "hd-15-20629-14056",
+      "hash": "sha256:da969ca4f6463c7ae65ecd1c6287b9d8d003131add86cda5e9036c6b99f82f69"
+    },
+    {
+      "path": "world-13-5157-3513",
+      "hash": "sha256:cae267b5885d33bda3b94220c8e67fd10256bafb0774836a239080867cdce919"
+    },
+    {
+      "path": "world-13-5157-3514",
+      "hash": "sha256:33d523aa1c18bfa896d88c797d3cdb756411b47638303b4acc05c003b4977928"
+    },
+    {
+      "path": "terrarium-14-10314-7027",
+      "hash": "sha256:12fec3d58eac3ab92f1e87131469a8b64535645dc9a2e20fcb51ff1cc41cbf95"
+    },
+    {
+      "path": "terrarium-14-10314-7028",
+      "hash": "sha256:c32951bea5b2e423682bd3364049e3e0e4f7a960745462d3a54e416fffceeb5f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:b637ec792beea4d1fa6bb28f264aab039283217ed69c29a550061143d30a194e",
+      "camera": {
+        "eye": [
+          0,
+          1688.6,
+          0
+        ],
+        "look": [
+          0,
+          638.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:6bd69834587816ac2ed06bae6958d2e950c21594eb43548ee0cbb4c89fabfe22",
+      "camera": {
+        "eye": [
+          117.36,
+          680.98,
+          202.12
+        ],
+        "look": [
+          34,
+          653.27,
+          88
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:cdeba8c0d7463906580f3284c304f0ed4b645de785ccdc5a47377ded8b30dec0",
+      "camera": {
+        "eye": [
+          -117.36,
+          680.98,
+          -202.12
+        ],
+        "look": [
+          -34,
+          653.27,
+          -88
+        ]
+      }
+    }
+  ],
+  "notes": "The hall runs south-southeast at 24° along OSM way 380080481. The plan shows both pieces of the old outline including the extension beyond the rounded south end. Both end views show the curved shell down to the 638.6 m plaza, with no duplicate block at the south mouth. The separate low building west of the station remains. This verifies building replacement and ground contact only. The previously noted track offset remains outside this check."
 }

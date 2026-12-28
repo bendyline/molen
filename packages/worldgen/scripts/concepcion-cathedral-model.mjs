@@ -1,4 +1,5 @@
 /** Present Concepcion Cathedral: rounded pylons, monumental glazed arch and crossing lantern. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -843,10 +844,11 @@ function build(out, d) {
       solid(face, rect([34.5 + i * 0.6, 0], 0.62, 22.8), footing, -0.12 * i, 'foundation');
   }
 }
+const surfaceOrder = { over: ['trim'] };
 export const buildConcepcionSkyline = (o) => build(o, 0),
   buildConcepcionDistrict = (o) => build(o, 1),
-  buildConcepcionStreet = (o) => build(o, 2),
-  buildConcepcionCloseup = (o) => build(o, 3);
+  buildConcepcionStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildConcepcionCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const concepcionStudy = {
   id: 'cathedral_of_the_most_holy_conception',
   key: 'cathedral_of_the_most_holy_conception',

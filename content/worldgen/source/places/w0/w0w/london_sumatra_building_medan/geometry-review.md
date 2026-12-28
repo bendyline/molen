@@ -1,11 +1,19 @@
-# London Sumatra Building exterior review
+# London Sumatra Building review
 
-The pale classical corner, roof pediment, continuous cornices and narrower arch bays retain the street identity. The street and closeup views show upper and lower arched openings around the curved frontage. Model dimensions remain approximate.
+Reviewed 2026-12-26.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The corner elevation now carries the gabled pediment above an inset arch and a curved run of windows. Four rows of large openings wrap the tapered street block with a small projecting balcony at the bend. Cornices and pilasters simplify the relief carving. The roughly 29 m crown is an estimate from five principal bands including the pediment, with about six meters per band.
 
-Source hash sha256:43d442a234e1c124316af9a3556fe683643b6b3ecfe5e1d8058dd5580e28ca8c
+The daylight corner by bayuaditya shows warm off-white stone with deep shaded windows and pale trim. The render retains those contrasts with weak bronze at the gable plate. The shadow side looks cooler than the direct light. The second photograph confirms the crown position in a night view.
 
-Staged runtime hash sha256:85e6db305a145c095ab49cbed93c8cee586acd4ab1e3ab2aa7fd65535d54c376
+Skyline keeps the corner and pediment with fewer windows. The three closer levels share the same arched bays and railings because the 2,973-triangle mesh already fits the district limit. The mullions and balcony become legible from the street.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The pointed end in the old preview stood over the shops. The tapered walls now follow the OSM way 289694858 street corner at the northeast end of the block. The inset at the two shared edges accommodates HD quantization. Only the office is replaced, and its cornice projection clears the neighboring shops. The 29.44 m level meets the viewer and regional samples within 0.7 mm. No other catalog anchor falls within 200 m. No mapped water was present in the sampled square.
+
+## Limits
+
+Use a slight setback from the OSM street block beside the contiguous shops. The upper corner, balcony and arch rows simplify the photographed stone carving. The height is approximate.
+
+The base level is a local terrain estimate. The mapped ground and steps simplify actual access levels.
+
+See the image credits and observations in [qa.json](qa.json).

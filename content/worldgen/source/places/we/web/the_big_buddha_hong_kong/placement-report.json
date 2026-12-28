@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.the_big_buddha_hong_kong",
-  "inputHash": "sha256:7ad9be959eaff1e1aeaa53d7cfc0854cc99881be3797987f1e5421c97c1b81d0",
+  "inputHash": "sha256:55f5e04553e9fe3817b4656e1b3767900c4a40b8f658ddf626b47acc0a3a8645",
+  "sourceHash": "sha256:62b45a4c3372911e4d8fbb041a7d4a6e81db8492051c92e4ee88c494d68e675d",
+  "runtimeHash": "sha256:58dfa112ff880ba8070afbab35e88554cb089359f1e95c17aaa0fe416420dd82",
   "placementHash": "sha256:3be5d64c0007a76831f8f7d83cd3479db79439c286bfb9168d10f3a6c41e7c42",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.big.buddha.hong.kong",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "the.big.buddha.hong.kong",
     "title": "Big Buddha (Tian Tan Buddha), Ngong Ping",
@@ -251,5 +259,250 @@
     "source": "https://www.openstreetmap.org/way/396857659",
     "note": "The anchor stands in the middle of the mapped altar, on the line of the stair; +Z follows the stair to the northeast, the way the Buddha faces. Y = 0 is the floor of the lower terrace at 480.5 m; the foot of the stair lies 41.6 m lower. The grades \"Big Buddha hilltop, Ngong Ping\" and \"Big Buddha stair, Ngong Ping\" in terrain/site-grades.json level the hilltop and carry the stair. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:79b522a2b5d8f5df298864e874dcb135518793270e09d3e208d6d6da2af81e74",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:67821280c5c89ff67a0a183d89a8dabb16c64bec25509f6fcc76efe3eb93676d",
+          "camera": {
+            "eye": [
+              0,
+              3980.5,
+              0
+            ],
+            "look": [
+              0,
+              494.62,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:cbd0318cee896d0f00dad4fd973b8bf375a023853e4ad06481feb3556a9dbdbf",
+          "camera": {
+            "eye": [
+              132.9763307584576,
+              649.7282,
+              -367.1914489378222
+            ],
+            "look": [
+              0,
+              494.62,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f0d79526599eac73fb4283225f8b877f00eecc6337ecf13063b801497d02b31b",
+          "camera": {
+            "eye": [
+              -132.9763307584576,
+              649.7282,
+              367.1914489378222
+            ],
+            "look": [
+              0,
+              494.62,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e0ba994fe60f88190a94ee08fb755ca791205cdf9cd4c1ef18cbff3f9c71d480",
+          "camera": {
+            "eye": [
+              34.18057101835222,
+              484.5,
+              -47.37814437965442
+            ],
+            "look": [
+              0,
+              497.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:6e3c09cb7df07f457fe0b05ae89ef77498d7168d7f878ec5951eac55f0aee77b",
+          "camera": {
+            "eye": [
+              11.013509516773759,
+              495.5,
+              -25.21314355894429
+            ],
+            "look": [
+              0,
+              507.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1611653bad97d57d07ba65d3e4ed3d18b54f4e034d6ddb0d4bed0ec78e750558",
+          "camera": {
+            "eye": [
+              116.61535408024434,
+              444.5,
+              -144.11751868783765
+            ],
+            "look": [
+              13.560621914573748,
+              476.5,
+              -14.700664382604693
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:332a30080a91b3e943126b0d3119960c57bc40b78a3f2f8eab7e5a0c5393cc23",
+          "camera": {
+            "eye": [
+              53.5944284880157,
+              502.5,
+              30.391400675897955
+            ],
+            "look": [
+              0,
+              497.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:bce10893e273b7697b67a459cc3e6b3758a4c0b33de3e91186a2a1193d8799ab",
+          "camera": {
+            "eye": [
+              26.80626128669035,
+              550.5,
+              -124.92567532669048
+            ],
+            "look": [
+              23.73108835050406,
+              476.5,
+              -25.726162669558214
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:60ac44a846e8af7a8c1b9bb1108cb69e581ac7eefcb9b0b282aea09151938c10",
+          "camera": {
+            "eye": [
+              14.916684106031122,
+              486.6,
+              -16.170730820865163
+            ],
+            "look": [
+              8.814404244472936,
+              486.4,
+              -9.55543184869305
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:48bdcf8f807c03991c2a3b8b69a0828449f623d9d281e80a8adc96c76beacee1",
+    "features": [
+      "way/45659816 v18",
+      "way/224759250 v4",
+      "way/1445426652 v1"
+    ],
+    "base": 480.5,
+    "baseR": 480.5,
+    "structure": 480.5,
+    "contacts": [
+      {
+        "maxGap": 2.782209875909075,
+        "half": -1,
+        "probes": 1134,
+        "below": 194,
+        "maxEmbed": 8.500936897260999,
+        "minY": 434.8999938964844
+      },
+      {
+        "maxGap": 2.8063223788306004,
+        "half": 1,
+        "probes": 1131,
+        "below": 199,
+        "maxEmbed": 8.50130402677064,
+        "minY": 434.8999938964844
+      }
+    ],
+    "planetGaps": [
+      -8.50202047309358,
+      1.255059538332489,
+      2.973030653296746
+    ],
+    "regionalGaps": [
+      -8.502210704978097,
+      1.255059538332489,
+      2.973030653296746
+    ],
+    "grades": [
+      {
+        "name": "Big Buddha hilltop, Ngong Ping",
+        "hash": "sha256:6ef8d98c032a0fd93077dc8a5d38f977599d7e727572fd272fbd957b8a0909bc"
+      },
+      {
+        "name": "Big Buddha stair, Ngong Ping",
+        "hash": "sha256:1b1841f6cd7e7a636224169c90acc71186261b2993659c1debb5cb23649431e4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26751-14305",
+      "hash": "sha256:585e35b57fb934a7a4af06a71099a2324b26e9977bb3f6eba4a19eb06f994fad"
+    },
+    {
+      "path": "hd-15-26752-14305",
+      "hash": "sha256:896f71f155f3389faadf1033dfc745c8aa5a45e2799539c4a7ba6c1914473163"
+    },
+    {
+      "path": "world-13-6687-3576",
+      "hash": "sha256:cb7a57a9d1549115e6aaf3bd3e4032ed7582c3f7ee0bf4aa55082710730538e1"
+    },
+    {
+      "path": "world-13-6688-3576",
+      "hash": "sha256:2a17c2396cebdb36b7ba9d8fbe7a528ba58201a8c2f729ee0f75fa6a0f8d1f58"
+    },
+    {
+      "path": "terrarium-14-13375-7152",
+      "hash": "sha256:a194143a1b22cd32682bb8c1249ad3b43ac9d85f61e9e760b3f842d2c062fb48"
+    },
+    {
+      "path": "terrarium-14-13376-7152",
+      "hash": "sha256:ab2b8f80cb3155aa856606a9fc8871fd45e2b8a7030f013c3d6d9d4bf5ea54c4"
+    }
+  ],
+  "notes": "Center on the Tian Tan statue with the two mapped flights descending northeast. The generic low-vertex count includes handrails and upright posts on a staircase descending 41.6 m. Sampling the 4 m side walls at 25 stations per flight on both sides gives 500 contacts per grid, all buried by at least 2.73 m. The landing extends 1.6 m under the foot of the stair where the ground is 0.65 to 0.70 m lower. The ten flights simplify the individual steps."
 }

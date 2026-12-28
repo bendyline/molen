@@ -1,16 +1,7 @@
-# Xiamen Egret Stadium geometry review
+# Xiamen Egret Stadium site review
 
-Reviewed December 1, 2026. Inspected seven offline views. The asymmetric white roof, higher west crest, open red-track bowl, north and south openings and blue glazing read across distance tiers. Seating layout, spans between the roof ribs and glazed slots are simplified. Named stadium and cardinal source controls are documented. Native footprint width, site seating and browser capture remain pending.
+The long axis follows the opening above pitch 1394914280. The white canopy follows relation 19248811. The higher west wing faces inland.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 524 |
-| District | 2,760 |
-| Street | 5,442 |
-| Closeup | 8,886 |
+Fit the outer diamond to the 331 by 361 m extent and the oval opening to the inner 96 by 144 m ring of OSM relation 19248811. Interpolate white wing profiles between the two. Estimate the low exterior at roughly one quarter of peak height and use a standard athletics layout. Exact panel seams, seat rows and muted interior colors are generic.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The named OSM stadium outline anchors the isolated venue. The sourced higher west roof and south waterfront slot establish the signed cardinal frame. Exact native polygon and terrain require verification. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:d5606f55c82b955ea9253c44cd33453a7b7c130ed13a283a6530cc050a7a0378`.
+Use the median ground within 100 m of the pitch. Grade beneath the stands to prevent the older relief passing through the track. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_african_american_history_and_culture",
+  "kind": "static-structure",
+  "title": "National Museum of African American History and Culture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_african_american_history_and_culture",
+        "output": "assets/places/dq/dqc/national_museum_of_african_american_history_and_culture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0d0f8cadd83c8133e7370a7f0ea754dab36eb232e57801d0ce8ff66d53d50a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_african_american_history_and_culture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

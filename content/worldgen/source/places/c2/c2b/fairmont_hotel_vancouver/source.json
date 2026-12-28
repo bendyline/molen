@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fairmont_hotel_vancouver",
+  "kind": "static-structure",
+  "title": "Fairmont Hotel Vancouver",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fairmont_hotel_vancouver",
+        "output": "assets/places/c2/c2b/fairmont_hotel_vancouver/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9794676bf16e69b2e5ffec09cb6d17be58711b7afdee8341c8393015a3b6c6f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fairmont_hotel_vancouver",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

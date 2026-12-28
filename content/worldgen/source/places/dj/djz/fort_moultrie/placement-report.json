@@ -1,0 +1,648 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fort_moultrie",
+  "inputHash": "sha256:74f959f940c5a90fbb827adbfdefd660674197f3778ebd6330745b102eee8b19",
+  "sourceHash": "sha256:152a3d5dc5b1f581624cc9cb801ece934575c45cfc32774f4e4bd811e996e047",
+  "runtimeHash": "sha256:5cf1cb613eba6c13f4b087075fd8a02a221de1b1a95c9f4db6f857cc7ff84fd8",
+  "placementHash": "sha256:39fa2b332d18d1f6f04c24865c39452c050f48e89bcf48eaed2b4c27a588c9ed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fort.moultrie",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "fort.moultrie",
+    "title": "Fort Moultrie",
+    "asset": "molen.worldgen.structure.fort_moultrie",
+    "anchor": [
+      -79.8577917,
+      32.7593917
+    ],
+    "heading": -0.171042,
+    "datum": "sea-level",
+    "elevation": 2,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q1438645",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -56,
+          -53
+        ],
+        [
+          -52,
+          -53
+        ],
+        [
+          -19,
+          -44.4
+        ],
+        [
+          -18,
+          -30.2
+        ],
+        [
+          31,
+          -29.6
+        ],
+        [
+          33.2,
+          -43
+        ],
+        [
+          69.6,
+          -51.2
+        ],
+        [
+          63.5,
+          -30.4
+        ],
+        [
+          75.4,
+          -30
+        ],
+        [
+          79,
+          -2
+        ],
+        [
+          68.4,
+          18.4
+        ],
+        [
+          62.6,
+          18.6
+        ],
+        [
+          65.2,
+          24.6
+        ],
+        [
+          38.4,
+          52
+        ],
+        [
+          5,
+          51.6
+        ],
+        [
+          -40.4,
+          51
+        ],
+        [
+          -77,
+          10
+        ],
+        [
+          -68.4,
+          -12
+        ],
+        [
+          -57.6,
+          -13.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Follows the brick scarp and the control post's mound 2 m outside them; encloses the mapped batteries, magazine and control post."
+    },
+    "bounds": [
+      -79.8586204,
+      32.7588718,
+      -79.8569435,
+      32.7599474
+    ],
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/#map=18/32.75939/-79.85779",
+    "note": "+Z looks to Charleston harbour, -Z to the gate and Middle Street; the origin lies at the edge of the parade. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "The fixture stages HD ocean polygons with createTerrainWaterStages before terrain grading. It approximates the renderer’s cut under the sea with a raster mask and draws that water plane 2.15 m above datum. It omits shoreline skirts. The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_National_Historical_Park_(53bdc433-c39d-4c3e-b92f-6ff2c69069dc).jpg",
+      "author": "National Park Service",
+      "license": "Public domain",
+      "accessed": "2026-12-26",
+      "observation": "Front: brown brick wall with a pale coping, stone gateway with two barred windows, black gabled roof and stepped wall behind it, flagstaff, mounds beyond."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_-_panoramio.jpg",
+      "author": "Thomson M",
+      "license": "CC BY 3.0",
+      "accessed": "2026-12-26",
+      "observation": "From the control post over the fort: mound with a sunken brick wall, black slab with three vents, cream parade walls with doors, tiled magazine."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_National_Monument_-_14.jpeg",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The black batteries' piers and rounded pits, brick walk below them, Rodman guns between the mounds."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "fort_moultrie",
+      "levels": [
+        {
+          "level": "main",
+          "minY": -1.2,
+          "assetHash": "sha256:5cf1cb613eba6c13f4b087075fd8a02a221de1b1a95c9f4db6f857cc7ff84fd8",
+          "deepest": [
+            -1.305,
+            -1.197,
+            -1.107,
+            -0.914
+          ],
+          "deepestPointXZMax": [
+            -39.3,
+            48.7,
+            -0.914
+          ],
+          "datum": [
+            0.029,
+            0.093,
+            0.093,
+            0.122
+          ],
+          "belowAndAtDatum": [
+            -1.305,
+            -1.017,
+            0.093,
+            0.122
+          ],
+          "open": 41,
+          "underCount": 103,
+          "modes": [
+            [
+              0.35,
+              720
+            ],
+            [
+              3.4,
+              214
+            ],
+            [
+              3.52,
+              122
+            ],
+            [
+              3.1,
+              101
+            ],
+            [
+              1.9,
+              84
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "minY": -1.2,
+          "assetHash": "sha256:f5a514894dbdf0cda00defaddbce3181f4e5ff96e96f476454726cecf93a7145",
+          "deepest": [
+            -1.305,
+            -1.194,
+            -1.017,
+            -0.914
+          ],
+          "deepestPointXZMax": [
+            -39.3,
+            48.7,
+            -0.914
+          ],
+          "datum": [
+            0.056,
+            0.067,
+            0.093,
+            0.093
+          ],
+          "belowAndAtDatum": [
+            -1.305,
+            -1.126,
+            0.067,
+            0.093
+          ],
+          "open": 4,
+          "underCount": 34,
+          "modes": [
+            [
+              -1.2,
+              22
+            ],
+            [
+              0.35,
+              22
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              3.4,
+              8
+            ],
+            [
+              1.9,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "minY": -1.2,
+          "assetHash": "sha256:bc146be0e2ef8755c0ce78c7d2c21210cef8718a907c2ab9e1a5f4fc713ae75e",
+          "deepest": [
+            -1.305,
+            -1.245,
+            -1.107,
+            -0.914
+          ],
+          "deepestPointXZMax": [
+            -39.3,
+            48.7,
+            -0.914
+          ],
+          "datum": [
+            0.056,
+            0.067,
+            0.093,
+            0.093
+          ],
+          "belowAndAtDatum": [
+            -1.305,
+            -1.197,
+            0.058,
+            0.093
+          ],
+          "open": 4,
+          "underCount": 52,
+          "modes": [
+            [
+              0.35,
+              43
+            ],
+            [
+              3,
+              41
+            ],
+            [
+              -1.2,
+              40
+            ],
+            [
+              0.5,
+              16
+            ],
+            [
+              3.4,
+              15
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "minY": -1.2,
+          "assetHash": "sha256:cf081e17a0b81355b1437d31d5c23950c459754265a80a5923cd1a05dd9ebd15",
+          "deepest": [
+            -1.305,
+            -1.197,
+            -1.107,
+            -0.914
+          ],
+          "deepestPointXZMax": [
+            -39.3,
+            48.7,
+            -0.914
+          ],
+          "datum": [
+            0.049,
+            0.093,
+            0.093,
+            0.122
+          ],
+          "belowAndAtDatum": [
+            -1.305,
+            -1.12,
+            0.093,
+            0.122
+          ],
+          "open": 36,
+          "underCount": 97,
+          "modes": [
+            [
+              0.35,
+              189
+            ],
+            [
+              -1.2,
+              53
+            ],
+            [
+              3.4,
+              52
+            ],
+            [
+              3,
+              45
+            ],
+            [
+              3.52,
+              45
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "minY": -1.2,
+          "assetHash": "sha256:40309f510c12e97faba99bf9b1027a530d7730cb0bda42823f971aea572b7c6f",
+          "deepest": [
+            -1.305,
+            -1.197,
+            -1.107,
+            -0.914
+          ],
+          "deepestPointXZMax": [
+            -39.3,
+            48.7,
+            -0.914
+          ],
+          "datum": [
+            0.029,
+            0.093,
+            0.093,
+            0.122
+          ],
+          "belowAndAtDatum": [
+            -1.305,
+            -1.017,
+            0.093,
+            0.122
+          ],
+          "open": 41,
+          "underCount": 103,
+          "modes": [
+            [
+              0.35,
+              720
+            ],
+            [
+              3.4,
+              214
+            ],
+            [
+              3.52,
+              122
+            ],
+            [
+              3.1,
+              101
+            ],
+            [
+              1.9,
+              84
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "fort.moultrie",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -9.79998,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/922853119",
+        "version": 1,
+        "classification": "yes"
+      },
+      {
+        "id": "way/107235347",
+        "version": 2,
+        "name": "Powder Magazine",
+        "classification": "yes"
+      },
+      {
+        "id": "way/120589314",
+        "version": 5,
+        "name": "Harbor Entrance Control Post / Harbor Defense Post",
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 273,
+    "graded": {
+      "supports": {},
+      "base": 2,
+      "baseR": 2,
+      "structure": 2,
+      "modelMin": 0.7999999523162842,
+      "modelMax": 23.831340789794922,
+      "planetGaps": [
+        -1.3056752873868618,
+        -0.07516473036582738,
+        0.14263641834259033
+      ],
+      "regionalGaps": [
+        -1.2998290674372583,
+        -0.1339403902510412,
+        0.12238759678598399
+      ],
+      "baseVertices": 535,
+      "footings": [
+        -1.3056752873868618,
+        -1.2599514722824097,
+        -0.9227179296257191
+      ],
+      "highestPoint": [
+        -35.379676818847656,
+        -27.828018188476562
+      ],
+      "mappedParts": 4,
+      "nearby": 22
+    }
+  },
+  "fixtureHash": "sha256:fe86e48c516734376b73783831324c2ef13089c94fb2eb75c28b4e60bc91662e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9115-13224",
+      "hash": "sha256:a26cea7ebe232b2e3cf3547fa754541336662fef5fcdda296bd3c0326585e53c"
+    },
+    {
+      "path": "hd-15-9115-13225",
+      "hash": "sha256:9ec1eb82fb511ad0fd7acd299a09c3bf860279ef72f9dce73ca73e2be215deb7"
+    },
+    {
+      "path": "world-13-2278-3306",
+      "hash": "sha256:606aa310868e3fc9c130d86f481e954522840ebbbe81e3fbc678b54278a99c5d"
+    },
+    {
+      "path": "terrarium-14-4557-6612",
+      "hash": "sha256:7ca683327c2277bbeb7f3d43bda93a2a11023c7e24a28e790f939bb9834e9f59"
+    },
+    {
+      "path": "fort_moultrie-bbox.json",
+      "hash": "sha256:195dc03d2cf8f37e2750bc7a8acf2f9668559b2652324b827f2db457b255911f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:4a97826478283030fbf912621aaca49ff993b53c2b9d75041b68029c331c665f",
+      "camera": {
+        "eye": [
+          0,
+          593.4000000000001,
+          0
+        ],
+        "look": [
+          0,
+          2,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:b6c017bf4626f0afcaf33388f4ecdcec7ec4e9bc8a207f1a9df25334aad2e745",
+      "camera": {
+        "eye": [
+          34.95529520156004,
+          19,
+          -73.11721642248008
+        ],
+        "look": [
+          7.345816502754796,
+          7,
+          -19.027321932102144
+        ],
+        "view": "gate"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0f519cff733cdc7305004aaefd9087d82340049c0ae9862ec94fe921061a993b",
+      "camera": {
+        "eye": [
+          5.798357672837163,
+          48.15627799987793,
+          202.40167571015465
+        ],
+        "look": [
+          0.9621589171908392,
+          7.527521800994873,
+          -0.12644111164351526
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:f5a514894dbdf0cda00defaddbce3181f4e5ff96e96f476454726cecf93a7145",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:49e50d0c7c10a0cf0dc14a4f81f1c9a3e68be515ab9911ee64a5de11fcf678f3",
+          "camera": {
+            "eye": [
+              34.95529520156004,
+              19,
+              -73.11721642248008
+            ],
+            "look": [
+              7.345816502754796,
+              7,
+              -19.027321932102144
+            ],
+            "view": "gate"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:bc146be0e2ef8755c0ce78c7d2c21210cef8718a907c2ab9e1a5f4fc713ae75e",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4a365dbda7bedb2d6bc7528df99c0aae3dd1fd964426c9152cceef0820e56b0e",
+          "camera": {
+            "eye": [
+              34.95529520156004,
+              19,
+              -73.11721642248008
+            ],
+            "look": [
+              7.345816502754796,
+              7,
+              -19.027321932102144
+            ],
+            "view": "gate"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:cf081e17a0b81355b1437d31d5c23950c459754265a80a5923cd1a05dd9ebd15",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a990ce584b2347d0c1ae88cddccf969b375702bf1d88c165b8b673039b3291d3",
+          "camera": {
+            "eye": [
+              34.95529520156004,
+              19,
+              -73.11721642248008
+            ],
+            "look": [
+              7.345816502754796,
+              7,
+              -19.027321932102144
+            ],
+            "view": "gate"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:40309f510c12e97faba99bf9b1027a530d7730cb0bda42823f971aea572b7c6f",
+      "fixtureHash": "sha256:ac82b112aa31880206c08282139205b5dd4c24663497a1be4620ee771c4463d2",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:b6c017bf4626f0afcaf33388f4ecdcec7ec4e9bc8a207f1a9df25334aad2e745",
+          "camera": {
+            "eye": [
+              34.95529520156004,
+              19,
+              -73.11721642248008
+            ],
+            "look": [
+              7.345816502754796,
+              7,
+              -19.027321932102144
+            ],
+            "view": "gate"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The gate points toward Middle Street, with the batteries on the harbor side and the mapped magazine retained in the plan. The grass shoulders and base meet the site. Datum details follow grade within about 13 cm and the scarp foot remains buried."
+}

@@ -4,7 +4,13 @@
   "inputHash": "sha256:e6a164708be7b7ae4da366e3cb9a1e66513563ff7b3fe082d1f7b22d80d21eb5",
   "sourceHash": "sha256:0b2c2df14c3e18ea61fe99e3997afa348ae1fe92118ae6d0eb10e59d27ad17d3",
   "runtimeHash": "sha256:bf2e8a69bcf418d3c8fc29d2ee5b6d282f8e38b27c3c296c6861ab37f4375127",
-  "placementHash": "sha256:017158b295b60f3957a5d785b4e6751053c211aed3403db876914b23075a9aca",
+  "placementHash": "sha256:1ea3af4619422fb8a80d573e30808f755f71611ae86a6585cb85ea9de4807c37",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shwedagon.pagoda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "shwedagon.pagoda",
     "title": "Shwedagon Pagoda",
@@ -381,27 +387,117 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/117379705",
-    "note": "The stupa axis stands at the anchor; +Z runs down the south stairway, 18.6 degrees off south toward the east, along the mapped terraces. The platform is graded level at 66 m in terrain/site-grades.json, where the elevation data has 63-70 m; the stairways follow the ungraded hill below it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The stupa axis stands at the anchor; +Z runs down the south stairway, 18.6 degrees off south toward the east, along the mapped terraces. The platform is graded level at 66 m in terrain/site-grades.json, where the elevation data has 63-70 m; all four stairways follow separate approach profiles to keep the bays clear of the hill and the bank of the pond."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "shwedagon.pagoda",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the existing and corrected placements, oblique approaches and a north-up overlay of the published OSM outlines. The model is isolated, without rendered roads. Sampled the planet grid with the level 15 viewer road and water stages and a separate regional grid with the same site grading. Terrain ranges give minimum and maximum height above the ground. Compared both edges and center of each estimated stair slope at one-metre intervals. Positive differences are exposed plinth above the hill. The pond in the obliques uses a 37 m level.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
   "checks": {
     "placement": "shwedagon.pagoda",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 18.6,
-    "baseElevation": 66,
-    "groundAtAnchor": 66,
+    "headingRadians": 0.325008,
     "siteGrades": [
-      "Shwedagon Pagoda platform, Yangon"
+      "Shwedagon Pagoda, north stair",
+      "Shwedagon Pagoda platform, Yangon",
+      "Shwedagon Pagoda, east stair",
+      "Shwedagon Pagoda, west stair",
+      "Shwedagon Pagoda, south stair"
     ],
-    "planM2": 41434,
-    "footprint": {
+    "siteGradeHash": "sha256:5b785f3b5ccea8ff0b46cf8199eb1ef444b9a158481b51db63349a9a55854270",
+    "localGradesHash": "sha256:1a44deb328f4fe25cf183996a79c59a2fc4f40258160c987b55506f42add85e6",
+    "sizeMeters": 930,
+    "samplesPerSide": 257,
+    "before": {
+      "baseMeters": 66,
+      "regionalBaseMeters": 66,
+      "waterSamplesMeters": [
+        20.84,
+        31.73,
+        66
+      ]
+    },
+    "after": {
+      "baseMeters": 66,
+      "regionalBaseMeters": 66,
+      "waterSamplesMeters": [
+        20.84,
+        31.73,
+        66
+      ]
+    },
+    "viewerFieldHash": "sha256:205b2db51b6cfb789fa2d7947b50a7f10bbe511382bf7518fea54324109d6ac1",
+    "terrainChecks": {
+      "south": {
+        "count": 606,
+        "viewer": [
+          -0.64,
+          0.7
+        ],
+        "regional": [
+          -0.64,
+          0.7
+        ]
+      },
+      "west": {
+        "count": 513,
+        "viewer": [
+          -0.05,
+          0.38
+        ],
+        "regional": [
+          0,
+          0.36
+        ]
+      },
+      "east": {
+        "count": 657,
+        "viewer": [
+          -0.15,
+          0.69
+        ],
+        "regional": [
+          -0.12,
+          0.71
+        ]
+      },
+      "north": {
+        "count": 342,
+        "viewer": [
+          -0.18,
+          0.66
+        ],
+        "regional": [
+          -0.19,
+          0.64
+        ]
+      }
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.662,
       "modelOutsideMapped": 0.31,
@@ -480,100 +576,86 @@
           "covered": 0.16
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184395468934,
-        "osm": "way/23380102",
-        "kind": "secondary",
-        "level": "ground",
-        "insideM": 3
-      },
-      {
-        "id": 35184532787456,
-        "osm": "way/160698624",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 23
-      },
-      {
-        "id": 35184532787458,
-        "osm": "way/160698626",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 88
-      },
-      {
-        "id": 35184532787459,
-        "osm": "way/160698627",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 114
-      },
-      {
-        "id": 35184532787460,
-        "osm": "way/160698628",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 50
-      },
-      {
-        "id": 35184552700712,
-        "osm": "way/180611880",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 47
-      },
-      {
-        "id": 35184559000518,
-        "osm": "way/186911686",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 78
-      },
-      {
-        "id": 35184816561036,
-        "osm": "way/444472204",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 8
-      },
-      {
-        "id": 35184532787457,
-        "osm": "way/160698625",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 98
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -11.42,
-      "gapP95": -4.9,
-      "gapMax": -3.35,
-      "zeroMin": -1.02,
-      "zeroP50": 6.71,
-      "zeroMax": 36.32,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 66,
-      "groundAtAnchor": 66,
-      "gapP50": -11.47,
-      "gapMax": -1.22,
-      "zeroMin": -0.35,
-      "zeroP50": 6.9,
-      "zeroMax": 35.89,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The platform stands on the leveled hill top at 66 m, which the viewer draws within 0.2 m of the platform. North of it a mapped pond (OpenStreetMap way 24089893) is drawn at 37 m, and its bank pulls the hill down to 39.5 m, so that the north stairway stands on a wall up to 14 m high. On the east side about 335 square meters of stairway roof edge lie under the hillside. The ground under the north and east stairways has to be corrected."
+  "capture": {
+    "fixtureHash": "sha256:a2e87c27a85a1be427a2236660fbcd8a2a8ce829525ff503e1e68b21eaf8c7b2",
+    "sourceTiles": [
+      {
+        "path": "world-13-6283-3708",
+        "hash": "sha256:dc1cb372514f2ae8ead700edc1d11e36f88087f5050923c994bab4884c477e9e"
+      },
+      {
+        "path": "hd-15-25135-14832",
+        "hash": "sha256:f37b0eafd40533f4e84c8b7fa5e2c645b2fb777e7c16509c49fd96e7d3aa762d"
+      },
+      {
+        "path": "hd-15-25136-14832",
+        "hash": "sha256:3357eab32b0999f3bf21c61ffb53e8fe6605b38636b04feb5735d2feea895090"
+      },
+      {
+        "path": "world-13-6284-3708",
+        "hash": "sha256:573428af0b576ce9f50d0eb32a81295225ea35712d17e2c168e82733d671a90f"
+      },
+      {
+        "path": "14-12567-7416.png",
+        "hash": "sha256:26c2210f677a1f3046ec1860f1d266507ba8969be2b180a383963b0babcfb43b"
+      },
+      {
+        "path": "14-12568-7416.png",
+        "hash": "sha256:229ffc1330571a943e26cbe462875944f4dbc1f78a5d9d6335e60558e0af5efd"
+      },
+      {
+        "path": "prior-shwe-terrain.json",
+        "hash": "sha256:b9c076335c109a441af02c3121dd9105532f529eb848a0bd51fb31495cdf77bc"
+      },
+      {
+        "path": "vis-shwedagon_pagoda-terrain.json",
+        "hash": "sha256:cc4761dc503eedea4aad66268c767ab466ef767fef1946228af0b0e9a0ec75e2"
+      },
+      {
+        "path": "vis-shwedagon_pagoda.json",
+        "hash": "sha256:1a44deb328f4fe25cf183996a79c59a2fc4f40258160c987b55506f42add85e6"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:891a38b7157f711b1b048c1e631e227cea78be5d39020832fdd03650bda315bc"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:22a8b20027012c726a600d0878bd1086fa7c1112a28fdcb3fae1342eb1510a45"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:8bfa878766ae90f82ab647415dc49d2419447db2b3f3fbc787ea0481301b8f32"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:1194b8cb01574d8f86aec58e4ae3fe390ee656b78196e13990c33018b79e46f8"
+      },
+      {
+        "path": "entry.png",
+        "hash": "sha256:76d626a8adc51cdaf073f50b9790e7f33e32ba6d88b29f4ccd179f45527ea957"
+      },
+      {
+        "path": "exit.png",
+        "hash": "sha256:99f7cb7f98e409e1058f5e5f76549a3dbbc6aaa175d6f8432dbe1b5dd62ba7b5"
+      },
+      {
+        "path": "detail.png",
+        "hash": "sha256:0d2b83776c00d5d3f9fe6679802f9bc67d65d0c0443dc64be2adc0e2fc4c24b5"
+      },
+      {
+        "path": "core.png",
+        "hash": "sha256:c4b6011658a598da64c4f65d604b6b068d5078a1528e02f56e861363bb9c419a"
+      }
+    ]
+  },
+  "notes": "The OSM plan confirms the stupa, the terrace axis and the four radiating walks. The new lower profiles follow the model’s estimated bay levels. The north side no longer stands on a tall exposed wall and the eastern roofs clear the hillside. The west and south approaches also meet the slope on both grids. All four walks are within 0.71 m of the terrain along their edges and centerline, well within the buried supports. The original platform grade remains at 66 m. Samples along the mapped ponds are unchanged. The nearest separate landmark is over 2 km away."
 }

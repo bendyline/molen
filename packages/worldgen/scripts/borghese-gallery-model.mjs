@@ -17,7 +17,6 @@ const source = new URL(
   frame = read('map-frame.json'),
   r = frame.reconstruction,
   scope = read('review-scope.json'),
-  means = read('surface-means.json'),
   fit = read('pmtiles-fit.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
@@ -45,8 +44,7 @@ function build(out, detail) {
     const repeat = MATERIAL_REPEAT_METERS[scope.surfaceOverrides[role].graph],
       tile = 1 / repeat[0],
       verticalTile = 1 / repeat[1],
-      tint = palette[role],
-      color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
+      color = palette[role];
     if (
       detail &&
       ps.length === 4 &&

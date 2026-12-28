@@ -1,0 +1,287 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fairmont_san_francisco",
+  "inputHash": "sha256:f520c7c28fbf4dbae205a41156f9e6858dbd3533fd9c086e4886af4805a00a2d",
+  "sourceHash": "sha256:2acdff64fb9c8d37d10e0949a0ed39f060f5bd0c42b738df3943f4a096019067",
+  "runtimeHash": "sha256:abdcc0309f64329ce06897e7ba7f9e01917ed25df64b1d60d1294e86c9f479a5",
+  "placementHash": "sha256:ec10c036e4d8156a6212f5f12d2ed6b0be33d3e437d1016219d3749e690a9a71",
+  "entry": {
+    "id": "fairmont.san.francisco",
+    "title": "Fairmont San Francisco",
+    "asset": "molen.worldgen.structure.fairmont_san_francisco",
+    "anchor": [
+      -122.410103,
+      37.792433
+    ],
+    "heading": 0.158825,
+    "datum": "sea-level",
+    "elevation": 87.6,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q4272608",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -65.4,
+          -44.6
+        ],
+        [
+          65.6,
+          -44.6
+        ],
+        [
+          65.6,
+          44.4
+        ],
+        [
+          -65.4,
+          44.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.4109173,
+      37.7919454,
+      -122.4092868,
+      37.7929226
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Replaces the hotel, the tower and the low buildings of the terrace mapped with them. The model fills the whole block between Mason, California, Powell and Sacramento streets. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.158825,
+    "anchor": [
+      -122.410103,
+      37.792433
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -2.81,
+          -41.94,
+          -3,
+          7.92,
+          7.22
+        ],
+        [
+          -3.05,
+          -41.94,
+          -3,
+          7.88,
+          7.17
+        ],
+        [
+          -3.05,
+          -41.8,
+          -3,
+          7.87,
+          7.17
+        ],
+        [
+          -2.7,
+          -42.06,
+          -3.24,
+          7.71,
+          7
+        ],
+        [
+          -2.7,
+          -41.75,
+          -3.24,
+          7.69,
+          6.99
+        ],
+        [
+          -4.95,
+          -41.94,
+          -3,
+          7.55,
+          6.83
+        ],
+        [
+          -4.95,
+          -41.8,
+          -3,
+          7.54,
+          6.82
+        ],
+        [
+          -5.19,
+          -41.8,
+          -3,
+          7.5,
+          6.78
+        ],
+        [
+          -7.81,
+          -41.8,
+          -2.6,
+          7.45,
+          6.71
+        ],
+        [
+          -8.05,
+          -41.94,
+          -2.6,
+          7.41,
+          6.67
+        ],
+        [
+          -8.05,
+          -41.8,
+          -2.6,
+          7.4,
+          6.67
+        ],
+        [
+          -5.3,
+          -42.06,
+          -3.24,
+          7.26,
+          6.53
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 7.921692158508904,
+          "half": -1,
+          "probes": 148,
+          "below": 48,
+          "maxEmbed": 24.878817466604687,
+          "minY": 63
+        },
+        {
+          "maxGap": 8.007355064735066,
+          "half": 1,
+          "probes": 237,
+          "below": 156,
+          "maxEmbed": 16.496458261147836,
+          "minY": 62.970001220703125
+        }
+      ],
+      "base": 87.6,
+      "baseR": 87.6,
+      "structure": 87.6,
+      "modelMin": 62.970001220703125,
+      "modelMax": 170.90000915527344,
+      "planetGaps": [
+        -24.925932195107862,
+        5.761166881209192,
+        13.48214331314125
+      ],
+      "regionalGaps": [
+        -25.116659740101795,
+        5.08570626894425,
+        12.858481061490238
+      ],
+      "baseVertices": 4224,
+      "mappedParts": 5,
+      "nearby": 93
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5241,
+          "z": 12663
+        },
+        {
+          "level": 15,
+          "x": 5242,
+          "z": 12663
+        }
+      ],
+      "gridHash": "sha256:e57528fce55bec68c10a8e08360858470223ff7da11a6b265b4c1c18b102ff0e",
+      "withinFiveCentimetresOrBelow": 91,
+      "count": 91,
+      "largestSignedDeltaMetres": -3.74
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5241-12663",
+      "hash": "sha256:9beb91a45016be0941e0227849352ac156266508fad7186d451ef015f9ed6921"
+    },
+    {
+      "path": "hd-15-5242-12663",
+      "hash": "sha256:60d8436f882045fd66d95c10a26c6f3e03d118a16e60dfe245fa418c5d5066f3"
+    },
+    {
+      "path": "world-13-1310-3165",
+      "hash": "sha256:55d61131b6aeffbb5392ac1f75b46857bcc2348528d0e533f98231c1378123ae"
+    },
+    {
+      "path": "terrarium-14-2620-6331",
+      "hash": "sha256:3c913c261d48624b7fb8d4f7b1c7f3ac9e54ee90a76106df069de6e1a142a720"
+    },
+    {
+      "path": "terrarium-14-2621-6331",
+      "hash": "sha256:3d43554e20e19bbc469daa463c738f278c1670d25e590694528c29ce3330777f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:cb564b337b9fa298e92ddf5b5f78b593dd0d6c3930530a56b29d056b4af89873",
+      "camera": {
+        "eye": [
+          0,
+          887.6,
+          0
+        ],
+        "look": [
+          0,
+          98.11999999999999,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:94224607e1c05b2fc5e09d0fb86028e73e9d2e7d3dd78fd6cea678ae585e032d",
+      "camera": {
+        "eye": [
+          153.67861620263048,
+          213.68219999999997,
+          247.06407903757395
+        ],
+        "look": [
+          0,
+          98.11999999999999,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:4b50c8c45c4776e5c1c6e35a83adca19f5b4cf5846c40393b0844778cbb0f059",
+      "camera": {
+        "eye": [
+          -153.67861620263048,
+          213.68219999999997,
+          -247.06407903757395
+        ],
+        "look": [
+          0,
+          98.11999999999999,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The entrance faces Mason Street and the raised terrace supports the tower on the downslope side. The block stays within its neighbours. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_francisco_city_hall",
+  "kind": "static-structure",
+  "title": "San Francisco City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_francisco_city_hall",
+        "output": "assets/places/9q/9q8/san_francisco_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32f85b3db734a926c273055c1d4ea19ed669cae45f04be8679b9391778c2a345"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_francisco_city_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

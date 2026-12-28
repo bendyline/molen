@@ -19,7 +19,7 @@ export const surfaces = {
 };
 
 const pale = rgb('bfc4c1');
-const silver = rgb('c6cbca');
+const silver = rgb('c9ced0');
 const steel = rgb('a5afb1');
 const darker = rgb('788585');
 const shadow = rgb('626e71');
@@ -95,7 +95,7 @@ function bowl(out, detail) {
     out,
     'wall',
     [
-      ring(0, 120, 144),
+      ring(-1.6, 120, 144),
       ring(1.7, 128, 153),
       ring(8.3, 126.5, 151),
       ring(29.1, 130.1, 154),
@@ -150,7 +150,7 @@ function outside(out, detail) {
       beam(out, 'detail', xy(a, 1.07, 129, 152), xy(a, 32.92, 128.5, 151), 0.89, 0.82, steel);
   }
   // Each step stands on the one below it.
-  const stepTop = (i) => (i < 0 ? 0.09 : 0.28 + (8.25 * i) / detail.steps);
+  const stepTop = (i) => (i < 0 ? -1.6 : 0.28 + (8.25 * i) / detail.steps);
   for (let i = 0; i < detail.steps; i++) {
     const t = i / detail.steps;
     box(
@@ -166,14 +166,14 @@ function outside(out, detail) {
 }
 
 function canopy(out, detail) {
-  const maxAngle = 1.04;
+  const maxAngle = 1.27;
   const sample = (theta, a, ring, drop = 0) => {
     const crest = Math.cos(((a / maxAngle) * Math.PI) / 2);
     const y =
-      (ring === 0 ? 32.5 + 12.9 * crest : ring === 1 ? 36.9 + 12.9 * crest : 36.8 + 9.0 * crest) +
+      (ring === 0 ? 33.6 + 3.5 * crest : ring === 1 ? 36.9 + 14.1 * crest : 37.8 + 28.2 * crest) +
       drop;
-    const rx = [133.25, 124.5, 91.7][ring];
-    const rz = [157.8, 146.9, 127.0][ring];
+    const rx = [133.25, 111.5, 74.7][ring];
+    const rz = [157.8, 148.9, 130.0][ring];
     return xy(theta - a, y, rx, rz);
   };
   for (const side of [0, Math.PI]) {
@@ -218,6 +218,29 @@ function canopy(out, detail) {
           ],
           pale,
         );
+
+        // Each of the six sloping leaves has an end truss even in the distance.
+        if (i === Math.floor(detail.roof / 2) || (detail.rows > 6 && i % 3 === 0)) {
+          beam(
+            out,
+            'detail',
+            xy(side - a, 29, 125, 151),
+            sample(side, a, 1, -0.2),
+            1.6,
+            1.6,
+            steel,
+          );
+          if (detail.rows > 6)
+            beam(
+              out,
+              'detail',
+              xy(side - a, 30, 124, 149),
+              sample(side, a, 2, -0.25),
+              0.9,
+              0.9,
+              steel,
+            );
+        }
         if (detail.rows < 8) continue;
         patch(
           out,
@@ -262,11 +285,26 @@ function build(out, detail) {
   canopy(out, detail);
 }
 
-export const buildSkyline = layered(outward((out) =>
-  build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 4, lane: 8 }), { maxTriangles: 1000 }), { grade: 0 });
-export const buildDistrict = layered(outward((out) =>
-  build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 })), { grade: 0 });
-export const buildStreet = layered(outward((out) =>
-  build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 })), { grade: 0 });
-export const buildCloseup = layered(outward((out) =>
-  build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 })), { grade: 0 });
+export const buildSkyline = layered(
+  outward(
+    (out) => build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 3, lane: 8 }),
+    { maxTriangles: 1000 },
+  ),
+  { grade: -1.6 },
+);
+export const buildDistrict = layered(
+  outward((out) => build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 })),
+  { grade: -1.6 },
+);
+export const buildStreet = layered(
+  outward((out) =>
+    build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 }),
+  ),
+  { grade: -1.6 },
+);
+export const buildCloseup = layered(
+  outward((out) =>
+    build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 }),
+  ),
+  { grade: -1.6 },
+);

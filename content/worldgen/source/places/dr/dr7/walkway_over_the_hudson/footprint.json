@@ -1,0 +1,75 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/dr7.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr7.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/dr7.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr7.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-73.9335,41.7105 --radius=400 --features=35185385282877 --anchor=-73.9445,41.7106 --heading=-0.5553"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    -73.9445,
+    41.7106
+  ],
+  "heading": -0.009692,
+  "headingBasis": "-0.5553 deg counterclockwise from east",
+  "groundAtAnchor": -3.29,
+  "groundRelative": {
+    "min": 42.07,
+    "max": 43.12
+  },
+  "features": [
+    {
+      "id": "35185385282877",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/9654/12199",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              921.84,
+              17.33
+            ],
+            [
+              900.61,
+              12.19
+            ],
+            [
+              902.11,
+              6.38
+            ],
+            [
+              909.26,
+              8.09
+            ],
+            [
+              909.48,
+              7.42
+            ],
+            [
+              923.33,
+              10.85
+            ],
+            [
+              921.84,
+              17.33
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            42.1,
+            42.87,
+            43.12,
+            42.94,
+            42.98,
+            42.07,
+            42.1
+          ]
+        }
+      ]
+    }
+  ]
+}

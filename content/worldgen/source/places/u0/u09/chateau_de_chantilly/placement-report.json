@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chateau_de_chantilly",
   "inputHash": "sha256:5e776d3ee8b8532729d0f7fc88bd01406ab546e6403280aa3c8fda55646b50c6",
+  "sourceHash": "sha256:f59655a86eb4ef63cde92a519fbf95b3b737f2be205efc5be736568d107d0449",
+  "runtimeHash": "sha256:d28f387c91d47fc3be5586b6ec31f8a79dbe648d7eb243e9087d3d305f8e7861",
   "placementHash": "sha256:defd24ed926583128ce369602015ae09a6f65097b353f43ace11d251d7aaf260",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chateau.de.chantilly",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "chateau.de.chantilly",
     "title": "Château de Chantilly",
@@ -109,5 +117,203 @@
     "source": "https://www.openstreetmap.org/relation/2658413",
     "note": "Y = 0 is the lake (41.0 m NGF), set on the level the World gives the lake, estimated at 43.1 m; walls run 3 m below it. The island is graded under the model's own courts and garden in terrain/site-grades.json. The raised terrace is part of the model: the elevation data does not carry it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:0453ffb5fd76d6b11cd2811d6a11bd956746dbf0150fab741e808545a96aea95",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3ff49208960de69f2abdddb124d416869d3fb412989fb00ed5f1f6046033e5c5",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:868d7d82b3a7151eb85cfe6d46157f0c458fdb0d586386dfaf2a8412c4ecf71b",
+          "camera": {
+            "eye": [
+              214.2,
+              282.8,
+              510
+            ],
+            "look": [
+              0,
+              63.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:f3fc80b018c83b0a143fc396f12c2efbcace23a598b84494ab16ca33f995ee69",
+          "camera": {
+            "eye": [
+              0,
+              843.1,
+              0
+            ],
+            "look": [
+              0,
+              63.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:868d7d82b3a7151eb85cfe6d46157f0c458fdb0d586386dfaf2a8412c4ecf71b",
+          "camera": {
+            "eye": [
+              214.2,
+              282.8,
+              510
+            ],
+            "look": [
+              0,
+              63.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:40145b3a8f4786f54d3f8407fb24219548a52358a99baeff151da36bdedf046d",
+          "camera": {
+            "eye": [
+              -214.2,
+              282.8,
+              -510
+            ],
+            "look": [
+              0,
+              63.1,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:ed7b365f34b65a738f9ab4c9102399974d8582f57b729b1bcc13b4ffec2f243a",
+    "waterHash": "sha256:b73bb24cd2d46ba14d0b53770b6947e73af59194ebcc6f05ab3b30bff000b59e",
+    "waterLevels": [
+      [
+        54473283,
+        43.70486661056852
+      ]
+    ],
+    "automaticLevels": [
+      [
+        54473283,
+        43.70486661056852
+      ]
+    ],
+    "supportBasis": "416 low probes reach both grids. The other 23 belong to the tread skirts of the garden steps at model height −0.2 m. They sit inside the built parterre, which extends from −3 m to 1 m. The 0.20 m raw gap to the island grid is internal.",
+    "base": 43.1,
+    "baseR": 43.1,
+    "structure": 43.1,
+    "contacts": [
+      {
+        "maxGap": 0.20003867149353738,
+        "half": -1,
+        "probes": 294,
+        "below": 271,
+        "maxEmbed": 4.801044845581146,
+        "minY": 38.599998474121094
+      },
+      {
+        "maxGap": -0.4862660509534109,
+        "half": 1,
+        "probes": 145,
+        "below": 145,
+        "maxEmbed": 6.107378005981438,
+        "minY": 38.599998474121094
+      }
+    ],
+    "planetGaps": [
+      -6.259974813461213,
+      -2.5999643802642822,
+      2.378523677666635
+    ],
+    "regionalGaps": [
+      -6.107378005981445,
+      -2.5999643802642822,
+      2.5324209204345607
+    ],
+    "grades": [
+      {
+        "name": "chantilly-island-site",
+        "hash": "sha256:9f68676bc2c4fb158569ef2f8a002a93da39792a3914db266f0376a59c81005e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16609-11225",
+      "hash": "sha256:17cd1980cb741d5ce4b524e34e1cbe5bbf59388fd6cb69302ef066dae9fbb4c8"
+    },
+    {
+      "path": "hd-15-16609-11226",
+      "hash": "sha256:cfbca269d731c0a7423626498f3a820e97d1c92d6bd64cab8072bd7fac11d1a6"
+    },
+    {
+      "path": "hd-15-16610-11225",
+      "hash": "sha256:fe853b1c1bc636b235a0f94cc48b6726b08d4678aa102d6fff40d687ae9f449d"
+    },
+    {
+      "path": "hd-15-16610-11226",
+      "hash": "sha256:405bdbc655b2af3b57b8e0a318111c19cb04ae2fd89c026d51b7117004315969"
+    },
+    {
+      "path": "world-13-4152-2806",
+      "hash": "sha256:e4591de26696ad96b5a2ca76b2cc5c2356d1908f5668660df1d26f44c43b9105"
+    },
+    {
+      "path": "terrarium-14-8304-5612",
+      "hash": "sha256:49c00b1b45929a1d8e21a66c52ef4f8283e0e1e4884a25c9b95fa71573595de0"
+    },
+    {
+      "path": "terrarium-14-8305-5612",
+      "hash": "sha256:303a5276e3b0d8edb6c1710f546a7476988f8dff732beecf6ffcd6f72dded902"
+    },
+    {
+      "path": "terrarium-14-8304-5613",
+      "hash": "sha256:127e3586c3ccb397fa240b5e277e07d023e0d35de935381fd74352dede992896"
+    },
+    {
+      "path": "terrarium-14-8305-5613",
+      "hash": "sha256:9067d9f4e3e46ed3cc36098cdfb164119aea64d5120ea2506a38d44a6cf928e4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Château de Chantilly. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The ranges and footbridges register with the lake opening in relation 2658413. The parterre faces away from the main approach. The terrace is part of the mesh. The local water view includes the main lake at its automatic 43.70 m level. The resulting 0.60 m difference from the model datum is below the lowest parterre at model height 1 m."
 }

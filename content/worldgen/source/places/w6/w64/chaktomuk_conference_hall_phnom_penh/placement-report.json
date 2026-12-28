@@ -5,23 +5,87 @@
   "sourceHash": "sha256:4a8d4adcd4c7d22bf383ada9775e0f9e24fd6c9bd578bc50e55802b76bf97877",
   "runtimeHash": "sha256:f1ba8cdcb3bfc4fe3ad975ef013736e509a0c9424336f702711de6c108cdb2c6",
   "placementHash": "sha256:31f41c3dbaceafea8aedd619cf3a24ddf0e3ceb51294fb0ee5b1da8014ace0e9",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "chaktomuk.conference.hall.phnom.penh",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages without land cover or distant terrain transitions. Checked level 15 viewer heights separately using the road and water stages at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views omit road surfaces.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
   "checks": {
     "placement": "chaktomuk.conference.hall.phnom.penh",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -56.1,
-    "baseElevation": 16,
-    "groundAtAnchor": 24.64,
-    "siteGrades": [],
-    "planM2": 1493,
-    "footprint": {
+    "headingRadians": -0.9792602131879878,
+    "siteGrades": [
+      "Chaktomuk Conference Hall — level ground beneath the building",
+      "royal-palace-of-cambodia-ground"
+    ],
+    "siteGradeHash": "sha256:41d5aca67d81d79798186bfc66234524590d606a291dad0b7ae44501b5b7577f",
+    "sizeMeters": 135,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 16,
+      "regionalBaseMeters": 16,
+      "vertices": 1128,
+      "planetGapMeters": [
+        -6.077,
+        10.518,
+        11.326
+      ],
+      "regionalGapMeters": [
+        -20.698,
+        -7.232,
+        -2.654
+      ]
+    },
+    "after": {
+      "baseMeters": 16,
+      "regionalBaseMeters": 16,
+      "vertices": 1128,
+      "planetGapMeters": [
+        -12,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        -12,
+        0,
+        0
+      ]
+    },
+    "viewerFieldHash": "sha256:4ffca57ec502be1ebc489e847409478d761107062fb9c9181aa45919fb6d54ba",
+    "viewerGapRangeMeters": [
+      -12.256,
+      0.018
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.961,
       "modelOutsideMapped": 0.04,
@@ -34,36 +98,54 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -19.21,
-      "gapP95": -14.43,
-      "gapMax": -13.12,
-      "zeroMin": -8.81,
-      "zeroP50": -7.21,
-      "zeroMax": -1.12,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16,
-      "groundAtAnchor": 24.42,
-      "gapP50": -18.42,
-      "gapMax": -14.58,
-      "zeroMin": -7.95,
-      "zeroP50": -6.42,
-      "zeroMax": -2.58,
-      "floatingRimShare": 0
     }
   },
-  "notes": "Position and heading follow the mapped outline. The open terrain falls to the river under the hall: 15 to 16.6 m at the front left, 8.5 to 11 m at the front right and 4.7 m on the river side, half of the outline more than 6.9 m under the base of 16.0 m. The foundation covers the gap and nothing floats, but the hall and its forecourt stand on a wall. It needs a site grade of about 16 m under the hall and the forecourt."
+  "capture": {
+    "fixtureHash": "sha256:391130853fa9e0461cd4ba47ca990a5ef8f42f99d4afc431592879a2f3dceae2",
+    "sourceTiles": [
+      {
+        "path": "world-13-6483-3831",
+        "hash": "sha256:8064d6831ca480a0536350d78165d0642b31b8942e5bd9ad4672d3054ac9f994"
+      },
+      {
+        "path": "hd-15-25935-15324",
+        "hash": "sha256:e8f30a3d7128ebc92c7ebceca2de6bcac4ca829aebfe44481d299078299de498"
+      },
+      {
+        "path": "14-12967-7662.png",
+        "hash": "sha256:0bb7b210b09a191bf85e029f84ec820c94c1963f2106af31f5296ccb6dfa51a9"
+      },
+      {
+        "path": "chaktomuk_conference_hall_phnom_penh-stage15.json",
+        "hash": "sha256:0e4e8d786103c0d5965740259dd741bfe0bfb3d61edc0884ead74003e4cfdbf9"
+      },
+      {
+        "path": "east5-stage15.mjs",
+        "hash": "sha256:86a4401878769ac8ef45a71734d5f53e5120352fb6f83a7490568615798a1a0b"
+      },
+      {
+        "path": "planet.json",
+        "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:bef9ab4bdfed25abf0c30f2546d455ec00a9cbb08cdbed09fe52f25b248ae676"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:0cac99fa2bd0e83916d8450ee9278990c0f042106ca63e6d3bb0758e01bb721c"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:a855f3d301ec4324770fd6559633342208543009c6ed8813fa68df7075655309"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:da9f4fab70ca28a71412a1309b8d3b81138001387e0b14fd5c0e7c042c6bfd8a"
+      }
+    ]
+  },
+  "notes": "The fan-shaped hall follows way 172367624. The quay terrace brings the full arc of the forecourt to 16 m and keeps the windows clear on the river side. The earlier exposed retaining wall now descends into the bank. Samples at the mapped river edge were unchanged."
 }

@@ -183,6 +183,13 @@ export const GROUND = [
   [36, 7.8],
 ];
 export const ground = (i) => along(GROUND, side(i));
+// At the ends of the ellipse the exterior street climbs while the inner paving
+// remains at zero. Carry both faces of the podium below the lower surface.
+function ringFoot(i, halfWidth) {
+  const street = Math.min(ground(i - halfWidth), ground(i + halfWidth));
+  const end = Math.abs(Math.abs(side(i)) - 18) <= 2 + halfWidth;
+  return (end ? Math.min(0, street) : street) - 2.4;
+}
 /** Stair towers by their first bay; `ragged` is the front of the attic seen from outside, from the higher bay to the lower. */
 const TOWERS = [
   {
@@ -380,7 +387,7 @@ function ring(out, detail) {
     const s = side(i),
       tower = towerAt(i),
       at = bay(i),
-      foot = Math.min(ground(i - 0.5), ground(i + 0.5)) - 2.4,
+      foot = ringFoot(i, 0.5),
       open = Math.abs(s) <= 18,
       axis = Math.abs(s) === 18;
     if (detail === 1) {
@@ -741,7 +748,7 @@ function farRing(out) {
       at = bay(i, 3),
       s = side(i),
       open = Math.abs(s) <= 17,
-      foot = Math.min(ground(i - 1.5), ground(i + 1.5)) - 2.4,
+      foot = ringFoot(i, 1.5),
       H = Math.max(...[0, 1, 2].map((n) => BROKEN[k * 3 + n] ?? 24.9)),
       c = s > 10 || s < -30 ? GREY[0] : i === 7 ? WHITE[1] : STONE[0];
     const [ox, oz] = at(0.5, 0),

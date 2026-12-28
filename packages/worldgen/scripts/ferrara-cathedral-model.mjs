@@ -1,4 +1,5 @@
 /** Ferrara Cathedral: triple marble gables, arcaded protyrus, brick cross roofs and striped campanile. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -922,10 +923,11 @@ function build(out, d) {
   }
   towerBuild(out, face, d);
 }
-export const buildFerraraCathedralSkyline = (o) => build(o, 0),
-  buildFerraraCathedralDistrict = (o) => build(o, 1),
-  buildFerraraCathedralStreet = (o) => build(o, 2),
-  buildFerraraCathedralCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['marble', 'roof'] };
+export const buildFerraraCathedralSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildFerraraCathedralDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildFerraraCathedralStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildFerraraCathedralCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const ferraraCathedralStudy = {
   id: 'ferrara_cathedral',

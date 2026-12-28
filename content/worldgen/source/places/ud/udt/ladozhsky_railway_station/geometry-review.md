@@ -1,16 +1,7 @@
 # Ladozhsky railway station geometry review
 
-Reviewed December 1, 2026. Inspected the four detail levels and three approach views. The grouped glazed vaults and taller entrance remain legible at low resolution. The rail-side close view shows the elevated concourse supported by visible piers and leaves the bays open. The model ends at the station envelope and its immediate supporting structure. The draft faces the adjacent metro entrance. Native grade, structural footprints and browser review remain pending.
+The project record gives 26.45 m as the station height and 2003 as the opening year. The plan gives a roughly 60 m transverse span for the three main vaults and a 29 m office diameter. OSM way 33004669 and adjacent way 1113165829 define the main hall. Rotate the transverse line of the three glazed arches across their common axis. Place the round office on the right of the southwest face at way 1112300935. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 940 |
-| District | 3,936 |
-| Street | 6,384 |
-| Closeup | 8,592 |
+Vaults with dark rounded points and projecting vertical frames, cylindrical brown office and colonnade above the tracks. The three gables light independently at dusk, with a slightly taller central arch. Exposed cross frames show a shallow point above the concourse. Reverse view of the station with paired tall vents and the office on the other side.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The railway station building way and the east/southeast metro approach establish the draft center and sign. Track geometry, approach grade and loaded context remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:ff7237864d128aedc82fdfe3b3da7797fcd8ec7274cffdf6c55a3d719839fb28`.
+The rail approaches and open tram forecourt read about 22–25 m against a 34–46 m return over the station. Use 24 m for the rail concourse columns, office tower and public side. Clip the central vaults and the adjoining round office, retaining the long lateral decks, metro building and approach bridges.

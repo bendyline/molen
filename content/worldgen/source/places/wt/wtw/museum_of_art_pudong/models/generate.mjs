@@ -63,7 +63,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
 assert(Math.abs(min[1] + 2.95) <= 0.001, 'Museum of Art Pudong waterfront footing');
-assert.equal(max[1], 30, 'Museum of Art Pudong published height');
+assert.equal(max[1], 46, 'Estimated attached east shaft above the published 30 m building');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readFile(resolve(dir, 'models/source.glb')).catch((error) => {
@@ -82,8 +82,8 @@ const references = await readOptionalJson(resolve(dir, 'reference-rights/sources
 const { anchor, heading } = site;
 const limits = [
   'The published 30 m roof height and mapped plan set scale. The rooftop geometry, entrance threshold, wall joints and window arrangement are approximate exterior reconstruction.',
-  'The waterfront footbridge and its landing follow the published plan and elevation at medium-fi. The separate signal tower, artworks, interior galleries, signage and night installations are excluded.',
-  'The occupied plan follows the retained named map footprint. The local terrace grades are exterior estimates calibrated to the published site section and retained waterfront heights.',
+  'The waterfront footbridge and stairs run from the mapped recess toward the riverside path. Their exact alignment is approximate. The separate signal tower, artworks, interior galleries, signage and night installations are excluded.',
+  'The occupied plan follows the retained named map footprint. The local terrace grades are exterior estimates following the retained waterfront heights.',
 ];
 
 await emit('models/source.glb', master);
@@ -105,7 +105,8 @@ await json('spec.json', {
     origin: 'Approximate ground beneath the mapped museum center',
   },
   sourceFacts: {
-    architecturalHeightMeters: 30,
+    mainBuildingHeightMeters: 30,
+    estimatedShaftHeightMeters: 46,
     mirrorHallsMeters: [6, 11],
     footbridgeMeters: 53,
     opened: 2021,
@@ -141,7 +142,7 @@ await json('spec.json', {
   limitations: limits,
   qaCameras: [
     { name: 'mirror-galleries', ...landmarkCamera },
-    { name: 'plaza-returns', position: [-116, 35, -115], lookAt: [0, 12, 0], fov: 40 },
+    { name: 'plaza-returns', position: [-94, 36, -161], lookAt: [-7, 18, -4], fov: 42 },
     { name: 'roof-terraces', position: [107, 156, -85], lookAt: [0, 12, 0], fov: 40 },
   ],
   importOptions: { optimize: false },

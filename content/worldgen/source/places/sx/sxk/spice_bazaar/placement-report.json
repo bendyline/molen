@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.spice_bazaar",
-  "inputHash": "sha256:85cbc7dfeac57d001cfe6aea27432e7abff073e9cf06f317255967c90bee138f",
+  "inputHash": "sha256:6eeac04c6df676ae564befb66be6b3980a01b57de22288eff7440555bab92d06",
+  "sourceHash": "sha256:601cc1f78b1d07d2d09931f9a2a995527a4d8d4b87be1c32e177f9c47568e820",
+  "runtimeHash": "sha256:57f2f05a787e2ac295b91f2a58e02eafd3c095a76b0de9f9676c68a75f0816f6",
   "placementHash": "sha256:795ef60a6f134f9f67ed4cf5939c7235766e8e3ca4184e99a92d46a798629d29",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "spice.bazaar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "spice.bazaar",
     "title": "Spice Bazaar",
@@ -97,5 +105,194 @@
     "source": "https://www.openstreetmap.org/way/24234971",
     "note": "Origin at the crossing of the two streets, +Z along the shorter street to the main gate in the north-east. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9f8646d81d50ab3733bffe3c045a223b67db72b809dd90e1c2a7807c53a9549e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:2afe0ce31d1aedc388849a431a84509616326dda2f0387517c616ef42cb60cf7",
+          "camera": {
+            "eye": [
+              116.96377582728007,
+              262.48499999999996,
+              -568.9149613467955
+            ],
+            "look": [
+              0,
+              31.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:549e63bf4912d32dffc212a6552e721a84695b6763a38b36c88be7099c0891fa",
+          "camera": {
+            "eye": [
+              0,
+              810.8,
+              0
+            ],
+            "look": [
+              0,
+              31.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6bf82bf650d83bb5b23339278bf591f419f6f4035add2090b89c3f5725a1ebdb",
+          "camera": {
+            "eye": [
+              116.96377582728007,
+              262.48499999999996,
+              -568.9149613467955
+            ],
+            "look": [
+              0,
+              31.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:406c1c6b45b78c18212a18962a6f2ea407efaa7250b746a9925c44d24f16f947",
+          "camera": {
+            "eye": [
+              -116.96377582728007,
+              262.48499999999996,
+              568.9149613467955
+            ],
+            "look": [
+              0,
+              31.8,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:87ff0499ee36e5d1b21301604a9811c6facf8fc008919052d8b0ee2ed3267083",
+    "supportBasis": "Replayed the 3.8 m linear fall along the short arm from local z 12.1 to 86 m. The wall bases at 1.6 m below that surface are founded. Details at the gate reach local zero well above the descending terrain.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -1.6
+      ],
+      "readingHash": "sha256:f800d93588f8532cbb8545310f92dcfa610768de08a029be03b925704273852e",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 94,
+          "below": 94,
+          "maxGap": -1.5289867864033795,
+          "maxEmbed": 1.6926227915666914
+        },
+        {
+          "half": 1,
+          "probes": 73,
+          "below": 73,
+          "maxGap": -1.5289996009919378,
+          "maxEmbed": 1.693856756643072
+        }
+      ],
+      "reportHash": "sha256:e616cbd840b78ef74b2526a575f8308cbbf7bd56fe9231596d425df07ccffdbf"
+    },
+    "base": 10.8,
+    "baseR": 10.8,
+    "structure": 10.8,
+    "contacts": [
+      {
+        "maxGap": 3.8000158071517944,
+        "half": -1,
+        "probes": 697,
+        "below": 183,
+        "maxEmbed": 1.6926227915666914,
+        "minY": 5.400000095367432
+      },
+      {
+        "maxGap": 3.649739014871784,
+        "half": 1,
+        "probes": 701,
+        "below": 120,
+        "maxEmbed": 1.693856756643072,
+        "minY": 5.400000095367432
+      }
+    ],
+    "planetGaps": [
+      -1.693856756643072,
+      1.4378557508290442,
+      3.8160954990348728
+    ],
+    "regionalGaps": [
+      -1.693856756643072,
+      1.4378557508290442,
+      3.8160954990348728
+    ],
+    "grades": [
+      {
+        "name": "spice-bazaar-streets",
+        "hash": "sha256:c35e00beaeb6486303a712710dbb0ac58442015f192b145fa2124b336bf5ae2c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19020-12283",
+      "hash": "sha256:cb4b6c2db7d42d5aa3145f69def04b42a0d89e961d9c9f6509e8fad881b021c8"
+    },
+    {
+      "path": "hd-15-19021-12283",
+      "hash": "sha256:43aa7f094d8953555cc3ebc5ff541f3dd6e4cb4206e0c8e5ab265225bab2da22"
+    },
+    {
+      "path": "world-13-4755-3070",
+      "hash": "sha256:cfa958d51560e4eb067c89e9b0a873bdc2fb7bc2d4afb625cf35761f691f8aa3"
+    },
+    {
+      "path": "terrarium-14-9510-6141",
+      "hash": "sha256:f899fb98ad0bff4736b93b7fc53454a71f0f6ac0b23eac8bededbbbdb3dc9394"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Spice Bazaar. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The short arm follows the mapped approach to the northeast and descends to the main gate. The longer street remains level at the crossing. All 167 primary probes reach both grids."
 }

@@ -75,3 +75,10 @@ export const buildBaroloReviewedSkyline = layered(
     { open: ['clear_glass'] },
   ),
 );
+
+export const buildBaroloLayeredCloseup = layered(
+  outward((out) => buildBaroloRuntime(out, 'closeup', { omitArchRelief: true }), {
+    open: ['clear_glass'],
+    maxTriangles: 64000,
+  }),
+);

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pachacamac_acllahuasi",
+  "kind": "static-structure",
+  "title": "Acllahuasi (Mamacona), Pachacamac",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pachacamac_acllahuasi",
+        "output": "assets/places/6m/6mc/pachacamac_acllahuasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25a918ffb96da95ea951504e58b41b5c473d66d6726201b4fe7650125a334666"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pachacamac_acllahuasi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

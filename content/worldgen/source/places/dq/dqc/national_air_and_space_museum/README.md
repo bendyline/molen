@@ -28,3 +28,7 @@ The Smithsonian's National Air and Space Museum on the National Mall (Gyo Obata 
 - The Bezos Learning Center under construction at the east end, and the site of the restaurant taken down in 2022, are left empty.
 - Heights and skylights on the roof are those of 2014; the renewal kept the building's form but may have changed plant on the roof.
 - The lettering, plants, bollards and rails are left out; the glass is one dark tone with no view into the halls.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 without additional site grades. The grid follows the model axes and measures metres relative to 5.85 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

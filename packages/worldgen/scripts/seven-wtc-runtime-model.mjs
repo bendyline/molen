@@ -29,7 +29,8 @@ export function buildSevenWtcSkyline(out) {
     [221.2, 223, [0.23, 0.33, 0.37]],
   ])
     mappedSolid(out, 'wall', body, lo, hi, color);
-  mappedCap(out, 'wall', body, 223, [0.63, 0.65, 0.64]);
+  // The cap is a separate roof finish above the last band of the solid.
+  mappedCap(out, 'wall', body, 223.035, [0.63, 0.65, 0.64]);
   mappedSolid(out, 'wall', plan(1530740417), 223, 226.03, [0.42, 0.47, 0.49]);
 }
 export function buildSevenWtcCurrent(out, mapped = frame) {

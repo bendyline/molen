@@ -1,4 +1,5 @@
 /** 'charlottenburg_palace': Charlottenburg Palace, copper dome and long wings. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -12,6 +13,7 @@ const source = new URL(
   frame = read('map-frame.json'),
   r = frame.reconstruction,
   scope = read('review-scope.json'),
+  // The skyline keeps 60% of the master tint and 40% of the textured surface mean.
   means = read('surface-means.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
@@ -39,7 +41,7 @@ function build(out, detail) {
     if (first.reduce((n, v, k) => n + v * target[k], 0) < 0) ps = ps.toReversed();
     const tile = role === 'roof' ? 0.5 : role === 'wall' ? 0.6 : 1.5,
       tint = palette[role],
-      color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
+      color = detail === 0 ? tint.map((v, k) => v * (0.6 + 0.4 * (means[role]?.[k] ?? 1))) : tint;
     if (
       detail &&
       ps.length === 4 &&
@@ -97,10 +99,11 @@ function build(out, detail) {
   };
   buildCharlottenburg(emit, detail, r);
 }
+const surfaceOrder = { over: ['stone'] };
 export const buildCharlottenburgSkyline = (o) => build(o, 0),
   buildCharlottenburgDistrict = (o) => build(o, 1),
-  buildCharlottenburgStreet = (o) => build(o, 2),
-  buildCharlottenburgCloseup = (o) => build(o, 3);
+  buildCharlottenburgStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildCharlottenburgCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const charlottenburgStudy = {
   id: 'charlottenburg_palace',
   key: 'charlottenburg_palace',
@@ -110,7 +113,7 @@ export const charlottenburgStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildCharlottenburgCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

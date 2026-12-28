@@ -1,0 +1,226 @@
+{
+  "id": "millennium_bridge_london",
+  "title": "Millennium Bridge, London",
+  "assetId": "molen.worldgen.structure.millennium_bridge_london",
+  "quallaRank": 23,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.09850949,
+    "latitude": 51.5098459
+  },
+  "visualBrief": "Bankside footbridge across the Thames, with low lateral suspension, split Y supports, cantilevered deck clamps and a slender silver deck.",
+  "referencePages": [
+    "https://qualla.com/a/millennium-bridge-london-wp",
+    "https://qualla.com/millennium-bridge-london/",
+    "https://en.wikipedia.org/?curid=69169",
+    "https://www.openstreetmap.org/way/7225371",
+    "https://www.fosterandpartners.com/projects/millennium-bridge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8187/5448.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8187/5447.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "deck": {
+        "slot": "wall",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.55,
+        "metallic": 0.52
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.44,
+        "metallic": 0.64
+      },
+      "piers": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/millennium_bridge_london/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "deck": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.55,
+            "metallic": 0.52
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.44,
+            "metallic": 0.64
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "deck": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.55,
+            "metallic": 0.52
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.44,
+            "metallic": 0.64
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "deck": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.55,
+            "metallic": 0.52
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.44,
+            "metallic": 0.64
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Model the 269.5 m mapped footway between the quays. The quoted 320 m includes longer land approaches. Datum is river surface, with an estimated 11 m deck height above water and embedded pier bases.",
+    "Assume central span of 144 m with symmetric end spans and parabolic cable sag. Approximate pier contours, lateral cantilevers, guard profiles and cool metallic colors."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.66457748413086,
+      -3,
+      -134.81332397460938
+    ],
+    "max": [
+      9.66457748413086,
+      13.546303749084473,
+      134.81332397460938
+    ]
+  },
+  "size": [
+    19.32915496826172,
+    16.546303749084473,
+    269.62664794921875
+  ],
+  "mesh": {
+    "triangles": 28772,
+    "vertices": 57544,
+    "materials": 3,
+    "bytes": 2419328,
+    "sha256": "sha256:af83e87bafd9132889b3162d618c1d3dcff58a1b2f72899d3ae595467234c159"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        191.4349200439453,
+        131.99767641067504,
+        280.41171386718753
+      ],
+      "lookAt": [
+        0,
+        5.273151874542236,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -83.58426086425781,
+        45.717149066925046,
+        231.87891723632814
+      ],
+      "lookAt": [
+        0,
+        5.273151874542236,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -134.81332397460938,
+        301.8624646186829,
+        -142.90212341308595
+      ],
+      "lookAt": [
+        0,
+        5.273151874542236,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.273151874542236,
+        0
+      ]
+    }
+  }
+}

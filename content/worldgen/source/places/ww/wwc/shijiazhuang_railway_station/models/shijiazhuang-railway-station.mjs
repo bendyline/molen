@@ -28,16 +28,19 @@ const bays = [
   [102, 45, 24.3],
 ];
 function arc(x, half, peak) {
-  return 13.3 + peak * Math.pow(Math.max(0, 1 - Math.pow(x / half, 2)), 0.88);
+  return 12.9 + peak * Math.pow(Math.max(0, 1 - Math.pow(x / half, 2)), 0.88);
 }
 function bayRoof(out, cx, half, peak, detail, k) {
   const n = detail === 'master' ? 24 : detail === 'district' ? 13 : 7;
   const m = detail === 'master' ? 5 : detail === 'district' ? 3 : 2;
-  const limitZ = 55.2;
+  // The five bays cross over the tracks. OSM 233215159 measures roughly 208 by 466 m.
+  cx *= 0.687;
+  half *= 0.687;
+  const limitZ = 226.2;
   const roofAt = (u, v, over = 0) => {
     const t = 2 * u - 1,
       x = half * t;
-    const z = -53 + v * (limitZ + 53);
+    const z = -226 + v * (limitZ + 226);
     const y =
       arc(x, half, peak) + (2.81 * Math.sin(v * 2.4) - 0.41) * Math.pow(1 - Math.abs(t), 1.5);
     return [cx + x, y + over, z];
@@ -65,7 +68,7 @@ function bayRoof(out, cx, half, peak, detail, k) {
         quad4(out, 'fascia', c, b, roofAt(u, V, -2.11), roofAt(U, V, -2.11), gold[i % 4]);
     }
   for (const sign of [-1, 1]) {
-    const z = sign * (sign < 0 ? 52.75 : 53.8);
+    const z = sign * (sign < 0 ? 224.75 : 224.8);
     for (let i = 0; i < n; i++) {
       const x = cx - half + (i / n) * 2 * half,
         X = cx - half + ((i + 1) * 2 * half) / n;
@@ -87,29 +90,44 @@ function bayRoof(out, cx, half, peak, detail, k) {
   }
 }
 function make(out, detail) {
-  abox(out, 'floor', [-152, 0, -62], [152, 1.1, 62], gray);
+  // The station hall bridges the platform shed. Leave the central railway and cross passage open.
+  for (const z of [-215, 215]) {
+    abox(out, 'floor', [-104, 0, z - 18], [104, 1.1, z + 18], gray);
+    abox(out, 'wall', [-97, 1.1, z - 9], [97, 13, z + 9], limestone);
+  }
+  abox(out, 'floor', [-100.8, 11.9, -214], [100.8, 13.1, 214], gray);
+  for (const side of [-1, 1]) {
+    const x = side * 100.6;
+    abox(out, 'glass', [x - 0.8, 12.6, -220], [x + 0.8, 16.1, 220], glass[1]);
+  }
+  for (const x of [-86, -44, 0, 44, 86]) {
+    for (const side of [-1, 1])
+      beam(out, 'fascia', [x, 1.07, 229], [x + side * 6, 14, 228], 1.7, 1.95, gold[2]);
+  }
+  abox(out, 'roof', [-103, 13.5, 223], [103, 14.6, 232], zinc[0]);
   const tiers = detail === 'master' ? 10 : detail === 'district' ? 7 : 4;
   for (let i = 0; i < tiers; i++)
     abox(
       out,
       'floor',
-      [-126, 0, 59.8 + i * 0.46],
-      [126, 1.09 - (i * 1.01) / tiers, 60.31 + i * 0.46],
+      [-88, 0, 230.8 + i * 0.46],
+      [88, 1.09 - (i * 1.01) / tiers, 231.31 + i * 0.46],
       gray,
     );
-  abox(out, 'wall', [-148, 1.1, -51.7], [148, 13, 52], limestone);
+
   for (let i = 0; i < bays.length; i++) bayRoof(out, ...bays[i], detail, i);
   const n = detail === 'master' ? 19 : detail === 'district' ? 11 : 6;
   for (let i = 0; i < n; i++) {
-    const x = -139 + (i * 278) / (n - 1);
-    abox(out, 'fascia', [x - 0.45, 1.1, 54.6], [x + 0.45, 10.7, 55.52], gold[i % 4]);
+    const x = -94 + (i * 188) / (n - 1);
+    abox(out, 'fascia', [x - 0.45, 1.1, 225.6], [x + 0.45, 10.7, 226.52], gold[i % 4]);
   }
   if (detail !== 'skyline') {
-    abox(out, 'trim', [-143, 6.43, 53.94], [143, 7.03, 54.58], shadow);
-    abox(out, 'fascia', [-67, 10.33, 54.35], [67, 12.43, 55.55], gold[0]);
-    abox(out, 'trim', [-140, 1.09, -56.8], [140, 5.23, -52.73], shadow);
+    abox(out, 'trim', [-98, 6.43, 224.94], [98, 7.03, 225.58], shadow);
+    abox(out, 'fascia', [-46, 10.33, 225.35], [46, 12.43, 226.55], gold[0]);
+    abox(out, 'trim', [-95, 1.09, -226.8], [95, 5.23, -224.73], shadow);
   }
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

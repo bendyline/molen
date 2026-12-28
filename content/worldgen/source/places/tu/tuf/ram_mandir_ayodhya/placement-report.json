@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ram_mandir_ayodhya",
   "inputHash": "sha256:598a50b7fb02f33421a754765bbf526c5b7be1591c2dbdaebd30985b65922619",
+  "sourceHash": "sha256:8c376877ed2c6fe782dcc43a336023946d999e37134c219d0849fca364395c38",
+  "runtimeHash": "sha256:fff33a6618f43230300b946aa09c9b2122c0bab57e76420af46d929d57434d63",
   "placementHash": "sha256:e1150400f5af706d9d3c06b89472dc7aac84c9fc0b21d05184e8ae7a06587356",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ram.mandir.ayodhya",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "ram.mandir.ayodhya",
     "title": "Ram Mandir, Ayodhya",
@@ -181,5 +189,279 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped podium, enclosure ranges, bridge, gate, shrine blocks and roof circles. The separate building north of the enclosure and the one south of it stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "ram.mandir.ayodhya",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -1.8,
+    "siteGrades": [
+      {
+        "name": "ram-mandir-ayodhya-precinct",
+        "elevation": 109,
+        "gradeHash": "sha256:96bb7ea6fbd88293c052f2dc9cc2990294a1ea57bea04d706bae292d03e362d1",
+        "basis": "The World's elevation still carries the uneven mound from before the temple was built, falling from about 113 m at the east range to 102 m at the west one. Photographs of November 2025 show one level paved court inside the enclosure; it is set at 109 m, about the mean of the ground under it, and runs back to the World's own ground over 45 m outside. The outer walls of the west, north and south ranges reach down to the falling ground."
+      }
+    ],
+    "footprintWays": [
+      "way/1241983860"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [
+      6899616101753712,
+      5798660560719586,
+      7481898733159006,
+      6628276250193788,
+      6955563499375680,
+      6180540763300135,
+      8694479645012391,
+      5830514519357446,
+      4940870163366851,
+      7917476082595145,
+      5546449977194330,
+      8556148798870542,
+      4672499418686910,
+      8804195072143542,
+      6888711269211611,
+      8864643800441271,
+      8666091330324163,
+      4899301858333705,
+      5950476906746156,
+      5919094668374105
+    ],
+    "siteWidthMeters": 447,
+    "graded": {
+      "supports": {
+        "podium": {
+          "modelHeight": -3,
+          "count": 816,
+          "planet": [
+            -2.99999737739563,
+            -2.99999737739563
+          ],
+          "regional": [
+            -2.99999737739563,
+            -2.99999737739563
+          ]
+        },
+        "enclosure": {
+          "modelHeight": -5,
+          "count": 357,
+          "planet": [
+            -5.728461413510786,
+            -2.705971174692195
+          ],
+          "regional": [
+            -5.728461413510786,
+            -2.705971174692195
+          ]
+        },
+        "eastGate": {
+          "modelHeight": -5.05,
+          "count": 12,
+          "planet": [
+            -5.051212464080891,
+            -5.050000429153442
+          ],
+          "regional": [
+            -5.051212464080891,
+            -5.050000429153442
+          ]
+        }
+      },
+      "base": 109,
+      "baseR": 109,
+      "structure": 109,
+      "modelMin": 103.94999694824219,
+      "modelMax": 166.64999389648438,
+      "planetGaps": [
+        -5.728461413510786,
+        -2.99999737739563,
+        0.19361010226498365
+      ],
+      "regionalGaps": [
+        -5.728461413510786,
+        -2.99999737739563,
+        0.19361010226498365
+      ],
+      "baseVertices": 1275,
+      "footings": [
+        -5.051212464080891,
+        -5.050000429153442,
+        -5.050000429153442
+      ],
+      "highestPoint": [
+        -55.525360107421875,
+        6.9393310546875
+      ],
+      "mappedParts": 25,
+      "nearby": 311
+    }
+  },
+  "fixtureHash": "sha256:6fd0c249c88527bc5a2a763dea333c77a6f9820d5d87b7d045076102ab4f3042",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23865-13850",
+      "hash": "sha256:4997aa2d2c931712a8b2465ada73ff828f19ea428cf3d85b6b8e3e725c242d80"
+    },
+    {
+      "path": "hd-15-23865-13851",
+      "hash": "sha256:d233fc348ecc9d0a1ab672b8ffebc02bf462edec248fdee3029a6ac81d37acaa"
+    },
+    {
+      "path": "world-13-5966-3462",
+      "hash": "sha256:1a9714faae149b95659ca78c660bbd97b7fb39673332fc05fe8dc6e3dc7b79a5"
+    },
+    {
+      "path": "terrarium-14-11932-6925",
+      "hash": "sha256:39751ca3029b2f4f66b0e0daa2bd6e7a4bcf074ed661474d27bb6987371d733e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:2ca42865f221cf8a12b4b295ee7c0395c119d4bd77c3c3fddbba3d839b41cc59",
+      "camera": {
+        "eye": [
+          0,
+          1159,
+          0
+        ],
+        "look": [
+          0,
+          109,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:22202507fcf75d79e9969e643da440651f01c23d590dbf0dfa35bc2d840d502f",
+      "camera": {
+        "eye": [
+          228,
+          250,
+          201
+        ],
+        "look": [
+          0,
+          127,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3bed8f4c39a436eff59a5a1a0a390691090fe518fc9a917416bb60d37993a0f7",
+      "camera": {
+        "eye": [
+          -228,
+          250,
+          -201
+        ],
+        "look": [
+          0,
+          127,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:de3ba7881ed9b45242733f627ed2c38b87451d877768867bacd2a7136553cece",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:ed374b0129ed54f0376b4edcbc37f76f4bbce8910e76c0baddfa0eded08f109d",
+          "camera": {
+            "eye": [
+              228,
+              250,
+              201
+            ],
+            "look": [
+              0,
+              127,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:9536316f10cea5cbdf2905341c11754ab6ff18bec34882457c81b66e376d22bd",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:b114fd21f57729254b0b28585378782c1d6f93272f055955d2c70e62a23151d0",
+          "camera": {
+            "eye": [
+              228,
+              250,
+              201
+            ],
+            "look": [
+              0,
+              127,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:465e5f2a4477d982924c3e15eb9e774367f76966004bdbfbb8d6e6d497580920",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a04c015655d6b8f8270a333a336426034ff0194fa86ff9b3d4e6f8c5df63e3e2",
+          "camera": {
+            "eye": [
+              228,
+              250,
+              201
+            ],
+            "look": [
+              0,
+              127,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:883fc7fba0dda99d9a90d232e1bb270c70e37162ebb659125a8f923b6b38ed3b",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:95f944c88ea463fade178e0a024099a39517f78362a9275276ca2d28d9c7bbbc",
+          "camera": {
+            "eye": [
+              228,
+              250,
+              201
+            ],
+            "look": [
+              0,
+              127,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan lines up the round west end, bridge, perimeter roof circles and eastern steps with the OSM outline at a heading of -1.8 degrees. On the 109 m court both grids carry the enclosure, east gate and podium. The small positive edge offset is over the embedded podium. Buildings beyond the north and south walls stay separate."
 }

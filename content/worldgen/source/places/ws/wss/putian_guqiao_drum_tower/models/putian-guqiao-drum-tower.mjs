@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
@@ -14,14 +15,14 @@ export const surfaces = {
   relief: { slot: 'trim', graph: 'stone_limestone', roughness: 0.93 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.31 },
 };
-const red = ['a76f61', 'aa7464', 'a0685c', 'ac7562'].map(rgb);
+const red = ['a35745', 'ac5a46', '9d5142', 'b5594b'].map(rgb);
 const tile = ['68716b', '6a736e', '65706a', '68726b', '6e756c'].map(rgb);
 const base = rgb('9f9c90'),
   pale = rgb('b4ad9e'),
   dark = rgb('70685a'),
-  glass = rgb('74675d');
+  glass = rgb('514443');
 function gateBlock(out, detail) {
-  const w = 18.8,
+  const w = 21.6,
     d = 8.7,
     span = 3.37,
     spring = 2.44,
@@ -82,7 +83,7 @@ function gateBlock(out, detail) {
     if (sign < 0) quad4(out, 'relief', u, v, t, q, pale);
     else quad4(out, 'relief', v, u, q, t, pale);
   }
-  abox(out, 'stone', [-19.12, 7.89, -8.46], [19.12, 8.27, 8.46], pale);
+  abox(out, 'stone', [-22, 7.89, -8.46], [22, 8.27, 8.46], pale);
 }
 function eaves(out, y, h, w, d, detail) {
   const n = detail === 'master' ? 13 : detail === 'district' ? 7 : 3;
@@ -130,8 +131,8 @@ function eaves(out, y, h, w, d, detail) {
   abox(
     out,
     'roof',
-    [-w * 0.614, y + h - 0.14, -d * 0.067],
-    [w * 0.614, y + h + 0.28, d * 0.067],
+    [-w * 0.625, y + h - 0.57, -d * 0.078],
+    [w * 0.625, y + h + 0.28, d * 0.078],
     tile[2],
   );
   if (detail === 'master')
@@ -149,13 +150,13 @@ function eaves(out, y, h, w, d, detail) {
     }
 }
 function hall(out, y, top, w, d, detail) {
-  abox(out, 'frame', [-w * 0.73, y, -d * 0.7], [w * 0.73, top, d * 0.7], red[1]);
+  abox(out, 'frame', [-w * 0.79, y - 0.05, -d * 0.72], [w * 0.79, top + 0.2, d * 0.72], red[1]);
   const n = detail === 'master' ? 11 : detail === 'district' ? 7 : 4;
   for (const s of [-1, 1]) {
     for (let i = 0; i < n; i++) {
       const x = -w * 0.75 + (i * 1.5 * w) / n,
         X = -w * 0.75 + ((i + 1) * 1.5 * w) / n,
-        z = s * (d * 0.7 + 0.025);
+        z = s * (d * 0.72 + 0.055);
       const a = [x + 0.17, y + 0.7, z],
         b = [X - 0.17, y + 0.7, z],
         c = [X - 0.17, top - 0.39, z],
@@ -175,11 +176,22 @@ function hall(out, y, top, w, d, detail) {
 }
 function make(out, detail) {
   gateBlock(out, detail);
-  hall(out, 8.27, 13.03, 15.1, 6.21, detail);
-  eaves(out, 12.59, 4.17, 17.6, 8.02, detail);
-  hall(out, 14.42, 17.92, 11.9, 4.91, detail);
-  eaves(out, 17.55, 4.58, 14.83, 6.82, detail);
+  for (const x of [-21.6, 3.37]) abox(out, 'stone', [x, -2, -8.67], [x + 18.23, 0.1, 8.67], base);
+  if (detail !== 'skyline')
+    for (const z of [-8.23, 8.23]) {
+      for (const y of [8.5, 9.32])
+        beam(out, 'relief', [-21.8, y, z], [21.8, y, z], 0.14, 0.15, pale);
+      const count = detail === 'master' ? 26 : 16;
+      for (let j = 0; j <= count; j++) {
+        const x = -21.7 + (43.4 * j) / count;
+        beam(out, 'relief', [x, 8.24, z], [x, 9.37, z], 0.18, 0.19, pale);
+      }
+    }
+  hall(out, 8.27, 13.03, 17.8, 6.8, detail);
+  eaves(out, 12.59, 4.17, 20.4, 8.75, detail);
+  hall(out, 14.42, 17.92, 14.2, 5.45, detail);
+  eaves(out, 17.55, 4.58, 17.3, 7.21, detail);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

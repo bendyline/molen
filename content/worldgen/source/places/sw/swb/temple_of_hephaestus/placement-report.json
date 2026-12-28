@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.temple_of_hephaestus",
   "inputHash": "sha256:38c6392a3cdf25597492b8b110c00770232d3e00fff7d9b31421729ba9719970",
+  "sourceHash": "sha256:030d001d64772a11b255414a7d134258cb62f1e906a3ad159e43feb6c94be0b6",
+  "runtimeHash": "sha256:9317e9b83de583384583c0b6bd6ebf2ea64a57f2ffb4d3e0df3cd78a97e3ee3c",
   "placementHash": "sha256:4be64cae3e6af8f56fe26728ef761d759ba0a4d997da9961531f034e40c13631",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "temple.of.hephaestus",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "temple.of.hephaestus",
     "title": "Temple of Hephaestus",
@@ -53,5 +61,165 @@
     "source": "https://www.openstreetmap.org/way/27917370",
     "note": "The anchor is the middle of the mapped temple; +X looks east over the Agora. One grade levels the hilltop under the steps. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f6f3a41ec16981bd1f867400b95ba418d63d53625a54b4bca67e84d65ba4a92f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:8ed050a4d9f199635a069ee0ac1bf92ad2d630dacc2d1bdbc94ed6240e32aa06",
+          "camera": {
+            "eye": [
+              29.51279228661335,
+              125.925,
+              135.1030998587642
+            ],
+            "look": [
+              0,
+              71,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:edf5e8bc8d939478ac7f586092d66d00aa2784537d98c287d07506652485f9af",
+          "camera": {
+            "eye": [
+              0,
+              866,
+              0
+            ],
+            "look": [
+              0,
+              71,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:654357eea685be989b442974a8da3392903c808cb711d084fabdf27e84efa653",
+          "camera": {
+            "eye": [
+              29.51279228661335,
+              125.925,
+              135.1030998587642
+            ],
+            "look": [
+              0,
+              71,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:44ac15d0cf743277d3e30ebe719d6c3d1314e16375dbe724176189e8dbc9f5c6",
+          "camera": {
+            "eye": [
+              -29.51279228661335,
+              125.925,
+              -135.1030998587642
+            ],
+            "look": [
+              0,
+              71,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:4f6adea1df50d5616b14a01cb5e8c27cbc0b62dfde24dc9eca1cb9f20b363e89",
+    "base": 66,
+    "baseR": 66,
+    "structure": 66,
+    "contacts": [
+      {
+        "maxGap": -0.000014543533325195312,
+        "half": -1,
+        "probes": 34,
+        "below": 34,
+        "maxEmbed": 1.2000114917755127,
+        "minY": 64.80000305175781
+      },
+      {
+        "maxGap": -0.000014543533325195312,
+        "half": 1,
+        "probes": 34,
+        "below": 34,
+        "maxEmbed": 1.2000114917755127,
+        "minY": 64.80000305175781
+      }
+    ],
+    "planetGaps": [
+      -1.2000114917755127,
+      -0.000014543533325195312,
+      -0.000014543533325195312
+    ],
+    "regionalGaps": [
+      -1.2000114917755127,
+      -0.000014543533325195312,
+      -0.000014543533325195312
+    ],
+    "grades": [
+      {
+        "name": "temple-of-hephaestus-terrace",
+        "hash": "sha256:11f3a3032c9f438640792a2d653200428afda918c32f82f422c86047f5c5214a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-18543-12642",
+      "hash": "sha256:ef960711861998172d55c5f5a3dce3abac2554b35990c9a2fbd5e115b28828b7"
+    },
+    {
+      "path": "world-13-4635-3160",
+      "hash": "sha256:73f779633625ba2a7d22ba5527ddfb213b3903c2223b0f18a3bdac02ac1bca69"
+    },
+    {
+      "path": "terrarium-14-9271-6321",
+      "hash": "sha256:fbd12492ddda999850b4eb2fe39a6c0e8eede7f5a2e8b9f25ea78e1ccb010c8a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Temple of Hephaestus. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long sides and stepped base follow the mapped column rows. The east end looks over the Agora. All 68 footing probes meet the existing hilltop grade. The nearby paths clear the steps."
 }

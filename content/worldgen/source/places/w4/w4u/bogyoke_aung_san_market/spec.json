@@ -6,40 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 96.15559,
-    "latitude": 16.78034
+    "longitude": 96.1555595,
+    "latitude": 16.779801
   },
-  "visualBrief": "Elongated cream market arcade with a red-edged arched entrance, stepped pitched roof and rear market-hall fingers around narrow alleys.",
+  "visualBrief": "Historic street arcade of Scott Market with a pale central clock dome, tall arched ends, open upper loggias and red metal roofs.",
   "size": [
-    100.80000305175781,
-    18.940000385046005,
-    64.29999923706055
+    145.32000732421875,
+    23.56999969482422,
+    46.97999954223633
   ],
   "actualBounds": {
     "min": [
-      -50.400001525878906,
-      -0.3400000035762787,
-      -31.799999237060547
+      -72.66000366210938,
+      0,
+      -23.059999465942383
     ],
     "max": [
-      50.400001525878906,
-      18.600000381469727,
-      32.5
+      72.66000366210938,
+      23.56999969482422,
+      23.920000076293945
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward Bogyoke Aung San Road on the south side",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward Bogyoke Aung San Road",
+    "origin": "Center of the mapped street block bounds at estimated paving height"
   },
   "sourceFacts": [
-    "Regional tourism identifies the 1926 Scott Market, covered walkways and a central dome. The ISEAS photographic report documents cream street elevations, red roof and trim, arches, and an upper arcade.",
-    "Photographs distinguish the historic frontage from the New Bogyoke market and adjacent cathedral."
+    "The mapped street wing has two levels and turns north at each end.",
+    "The cream dome above the clock and the two end arches break the otherwise continuous roofline."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -52,40 +52,46 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://travelyangon.com/heritage-buildings-and-historical-legacy-of-yangon/",
-    "https://media.rdiglobal.org/uploads/2023/08/Sustainable-Transformation-in-ASEAN.pdf#page=40",
-    "https://www.earguide.app/en/audio-guide-yangon/audio-guide-bogyoke-aung-san-market-yangon/",
-    "https://mapcarta.com/W23395611",
-    "https://whc.unesco.org/en/statesparties/mm/"
+    "https://www.openstreetmap.org/way/186939487",
+    "https://www.openstreetmap.org/way/23395611",
+    "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "https://commons.wikimedia.org/wiki/File:Bogyoke_Aung_San_Market_outside.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yangon,_Scott_Market.jpg",
+    "https://commons.wikimedia.org/wiki/File:2016_Rangun,_Market_Bogyoke_(01).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      96.15559,
-      16.78034
+      96.1555595,
+      16.779801
     ],
-    "heading": 0,
+    "heading": -0.042,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W23395611",
+    "source": "https://www.openstreetmap.org/way/186939487",
     "orientationPolicy": "approximate-visualization",
-    "note": "Use the named Scott Market way as a provisional site anchor. The historic entrance frontage is on Bogyoke Aung San Road, establishing the nominal south front. The heritage halls, exact bearing and grade require native verification."
+    "note": "OSM way 186939487 traces the original U-shaped block along the south edge of marketplace 23395611. The 145 m frontage runs slightly south of east. The north sheds beyond its inner alley remain independent."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Frontage dimensions, rear halls, dome curvature and spans are visually estimated. No commercial signage, interiors or neighbouring building is included.",
-    "The mapped retail way describes the heritage complex. It is a site reference and does not establish the exact building centroid."
+    "The southern historic block alone is modeled. Neighboring market sheds remain separate. The 23.57 m top is an estimate from two stories of about 5 m and the tower proportions in open street photos.",
+    "The bay spacing, arcade shadows, ironwork and shorter rear walls simplify the visible exterior. Signs and interiors are omitted."
   ],
   "qaCameras": [
     {
-      "name": "street-arcade-and-roofs",
+      "name": "front-and-returns",
       "position": [
-        104,
-        63,
-        128
+        111,
+        54,
+        133
       ],
       "lookAt": [
         0,
@@ -95,30 +101,44 @@
       "fov": 47
     },
     {
-      "name": "red-arch-and-loggias",
+      "name": "clock-and-loggias",
       "position": [
-        11,
-        7,
-        68
+        22,
+        12,
+        52
       ],
       "lookAt": [
         0,
-        9,
-        24
+        12,
+        19
       ],
       "fov": 47
     },
     {
-      "name": "rear-market-alleys",
+      "name": "rear-alley",
       "position": [
-        -85,
-        68,
-        -101
+        -92,
+        52,
+        -115
       ],
       "lookAt": [
         0,
+        5,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arched-end",
+      "position": [
+        -88,
+        10,
+        56
+      ],
+      "lookAt": [
+        -56,
         7,
-        -10
+        19
       ],
       "fov": 47
     }
@@ -130,25 +150,35 @@
     "errorMeters": 5,
     "surfaces": {
       "wall": {
+        "graph": "plaster_lime",
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.82
+        "roughness": 0.9,
+        "metallic": 0
       },
       "roof": {
-        "slot": "roof",
         "graph": "metal_painted",
-        "roughness": 0.69
+        "slot": "roof",
+        "roughness": 0.74,
+        "metallic": 0
       },
       "trim": {
-        "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.63
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.07
       },
       "shade": {
-        "slot": "trim",
-        "localRef": "palette:#554f48",
-        "name": "Covered shop recess",
-        "roughness": 0.82
+        "localRef": "palette:#ffffff",
+        "name": "Arcade shade",
+        "slot": "window",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "footing": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -156,25 +186,35 @@
         "export": "buildDistrict",
         "surfaces": {
           "wall": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.82
+            "roughness": 0.9,
+            "metallic": 0
           },
           "roof": {
-            "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0
           },
           "trim": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.63
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.07
           },
           "shade": {
-            "slot": "trim",
-            "localRef": "palette:#554f48",
-            "name": "Covered shop recess",
-            "roughness": 0.82
+            "localRef": "palette:#ffffff",
+            "name": "Arcade shade",
+            "slot": "window",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -183,25 +223,35 @@
         "export": "buildStreet",
         "surfaces": {
           "wall": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.82
+            "roughness": 0.9,
+            "metallic": 0
           },
           "roof": {
-            "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0
           },
           "trim": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.63
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.07
           },
           "shade": {
-            "slot": "trim",
-            "localRef": "palette:#554f48",
-            "name": "Covered shop recess",
-            "roughness": 0.82
+            "localRef": "palette:#ffffff",
+            "name": "Arcade shade",
+            "slot": "window",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -212,10 +262,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5591,
-    "vertices": 11117,
-    "materials": 4,
-    "bytes": 470096,
-    "sha256": "sha256:e21bdb4a8ae64bf6dc1a4bdd1e3514258a7dab4f2f1e4567443e5d3dfdea686e"
+    "triangles": 1682,
+    "vertices": 3386,
+    "materials": 5,
+    "bytes": 145312,
+    "sha256": "sha256:3a644167c1e34ff9994cf60d1d8d31ac3ac630e001581127f5735361360c6f7d"
   }
 }

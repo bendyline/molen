@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puente_de_occidente",
+  "kind": "static-structure",
+  "title": "Puente de Occidente",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puente_de_occidente",
+        "output": "assets/places/d3/d34/puente_de_occidente/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53287c67fb0b3988fccaf85675c85b0b74a734b49c37b78071b4db9bbffb2f3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puente_de_occidente",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

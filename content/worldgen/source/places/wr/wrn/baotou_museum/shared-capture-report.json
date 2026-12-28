@@ -1,13 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.baotou_museum",
-  "inputHash": "sha256:c432c88db5bb446eb5c2df1006c5712babcf946eb3196405faee5997a16fe561",
-  "sourceHash": "sha256:26a5483f1f05ec675d1eb17001775347978c0cf1c38c5bfbabd6915d9a3473ec",
-  "runtimeHash": "sha256:21246f928f22ac4bfceac77dc25c11e12ca602a6d4dabd50b55af7a8009b295d",
+  "inputHash": "sha256:e4fbd40f1daaaadbc7bd008f80157f59129af27ddc98299c8d7c35bb8a1ec661",
+  "sourceHash": "sha256:36366262a61b42cc402e3f2ec790c8200dba30e0eca27f341e602a9400f62547",
+  "runtimeHash": "sha256:a96b800411005b33079e33cf62c72e255889844927b08a2fc8805cd1f1cba937",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:cf227cc84d19e4ab599fad93f2c2f2e20fce179d727ac3b200e5b618b0b5d526",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
@@ -34,239 +36,347 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:600cc6815db002746fd0e49f18365ae1518091ee3fdaaff5b0fd942a1442e0ef",
+      "hash": "sha256:174b3630dd716abacacd99d7deac6762d1d6cd83caf39ffb708eeed60899a4db",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:156ba8ce47b637d5aaa5053d47cc16d23e1cc66e0aadd2a8abf0e0d544c4d0ee",
+      "hash": "sha256:9cb424890e6c6198573b233751092ed5f298f45bd04e9ca0beeee83b1afaa951",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:d2ff1070ccd585719f6f43bfdd5c45c85b9d1255ba23bd6778a61ef37f6bd739",
+      "hash": "sha256:ce4eee485b31b6f4ba0160894acbe4bfc0a47b65986103e4b789ff87b5e8c542",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:4e8b83b1795433826f30a468e8def944ca487b36efaf5e8580ba56f9a9a2d6f4",
+      "hash": "sha256:88c286ba840a35f33ec9255ed477d0f30de6ab822a63506e11f83d74c1704706",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
       }
     },
     {
       "path": "shots/shared/west-entrance.png",
-      "hash": "sha256:fa7e8667c61f08cad4605428bd90c99baa9b0c4d80a41b6f8f00f2991bdb43b1",
+      "hash": "sha256:d31b44888f4b2ac0a6dfed56cd975e6e862cc78e2cea489eac3a8faaa8fe24c7",
       "camera": {
         "name": "west-entrance",
         "position": [
@@ -283,58 +393,85 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
       }
     },
     {
       "path": "shots/shared/east-and-roof.png",
-      "hash": "sha256:7db02ec0795fe8b2683142f46723f83944026939da09425dba17de2b8f732514",
+      "hash": "sha256:ccaaee5f26caa0141b60be1beedb197f82b6482294f87b34f12b8e5e5b2475b6",
       "camera": {
         "name": "east-and-roof",
         "position": [
@@ -351,53 +488,165 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.baotou_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
         "position": [
+          -143.88756698556244,
           0,
-          0,
-          0
+          -131.89979553967714
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 1457,
+        "triangles": 737,
         "bounds": {
           "min": [
-            -57.224098205566406,
-            -1.4500000476837158,
-            -27.601499557495117
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
           ],
           "max": [
-            47.44409942626953,
-            21.448253631591797,
-            59.90999984741211
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "487aa568-0f35-4689-b6f5-cbfda86af6eb",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7a959491-dc20-45f2-ab12-dba6125a3c03",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d833dc82-ef0c-4cd1-8495-aa6b6eed7f12",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc457352-1497-4dce-a57b-90725a2739ed",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "b114eb68-ed5e-4175-ae88-0aa8033826ab"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
         },
         "loads": [
           "molen.worldgen.structure.baotou_museum"
         ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
         },
         "draws": 7,
-        "renderedTriangles": 1459
+        "renderedTriangles": 739
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:d4f99e8135b215e76b92d30e6d6ba2c747e3d424fb75ea000124f03fb77b17c1",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.baotou_museum",
+        "mode": "geographic-flat-terrain",
+        "placementId": "baotou.museum",
+        "position": [
+          -143.88756698556244,
+          0,
+          -131.89979553967714
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 737,
+        "bounds": {
+          "min": [
+            -62.01524490304291,
+            1053.3699951171875,
+            -57.552818305790424
+          ],
+          "max": [
+            29.453741608187556,
+            1076.268310546875,
+            48.48542784899473
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -62.01524431356539,
+            1053.3699999523162,
+            -57.552817903267105
+          ],
+          "max": [
+            29.45373503773649,
+            1076.2682536315917,
+            48.48542488395587
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "64163afc-34db-4355-9370-f32bf00a946c",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "07fd29ea-9ed6-4aa2-8e80-ea2cff11bbda",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "c590847b-0037-4ec0-89ee-c8611d320e1e",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f58d8828-0e08-4327-9226-4ef464c312cc",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "667949ec-ad17-400c-a2b8-4a74f0f95951"
+        },
+        "loads": [
+          "molen.worldgen.structure.baotou_museum"
+        ],
+        "selectionBounds": [
+          109.83330467351271,
+          40.639560149084716,
+          109.83633532648729,
+          40.64185983500511
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "baotou.museum"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_copper": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 739
       }
     }
   ],

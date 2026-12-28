@@ -1,786 +1,818 @@
 /**
- * Royal Hawaiian Hotel, Waikiki, 1927 (Warren and Wetmore): the pink stucco palace on the beach. A
- * six-storey spine ends in a curved gable with a painted crest towards the sea; lower wings run out from it
- * to an H, the south-east one with a pair of round gables; a square tower with an open octagonal belfry and
- * a small dome stands on the garden side.
+ * The Royal Hawaiian, Waikīkī (Warren & Wetmore, 1927), the "Pink Palace of the Pacific": a Spanish-Moorish hotel of pink
+ * stucco. A six-story spine runs from the garden to the beach with a cross block at either end; three-story wings open to
+ * the garden on the north, four-story ones to the sea on the south. A bell tower stands over the arched entrance loggia on
+ * the east side, a smaller belfry over the north block; curved gables, green awnings, lattice balconies and blue pots with
+ * agaves along the parapets. The beachside ballroom and lanais are plain low roofs.
  *
- * Frame (footprint.json): origin near the middle of the mapped plan, +Z to the beach, +X to the garden side;
- * Y = 0 is the lawn. Walls at ground level follow the mapped outline. The upper masses and all heights are
- * scaled from three photographs taken off the beach and one from the lawn, with a storey of 3.2 metres; the
- * parapet of the lower wings then comes out at the mapped 17 metres.
- * Levels: 0 skyline, 1 district, 2 street, 3 closeup.
+ * Frame (footprint.json): +Z towards the beach (nearly south), +X towards Diamond Head, Y = 0 the garden's ground, x = 0 the
+ * spine's axis. Heights and plan follow the open lidar survey. `mass` makes one block with its parapet, `rooms` one wall's
+ * windows, awnings and balconies, `crest` a curved gable. Levels: 0 skyline … 3 closeup.
  */
+export const surfaces = {
+  wall: { slot: 'wall', graph: 'stucco', roughness: 0.95 },
+  trim: { slot: 'trim', graph: 'plaster_lime', roughness: 0.9 },
+  tile: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.75 },
+  deck: { slot: 'roof', graph: 'membrane', roughness: 0.9 },
+  glass: { slot: 'window', localRef: 'palette:#2e3438', roughness: 0.25 },
+};
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
-import { abox, extrude, facade, fan, fbox, lathe, quad4, rgb, roundArch, tri, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import {
+  abox,
+  fan,
+  fbox,
+  lathe,
+  pointedArch,
+  quad4,
+  rgb,
+  roundArch,
+  tri,
+  wallFace,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+const PINK = rgb('ebb7aa'),
+  PALE = rgb('efc1b5'),
+  DEEP = rgb('d09b8c'),
+  TILE = rgb('505c5b'),
+  DECK = rgb('c4c7c3'),
+  GLASS = rgb('3a4346'),
+  SASH = rgb('41605c'),
+  SHADE = rgb('2c2b2a'),
+  AWNING = rgb('74907f'),
+  UNDER = rgb('46564e'),
+  POT = rgb('5a7296'),
+  LEAF = rgb('6f8a4c'),
+  BLUE = rgb('5b70b4'),
+  TEAL = rgb('4d7069'),
+  CREAM = rgb('ddd3bd'),
+  BROWN = rgb('7c6656'),
+  STEP = rgb('c9b9a4'),
+  GILT = CREAM;
 
-export const surfaces = {
-  stucco: { slot: 'wall', graph: 'stucco', roughness: 0.92 },
-  trim: { slot: 'trim', graph: 'stucco', roughness: 0.9 },
-  tile: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.75 },
-  flat: { slot: 'foundation', graph: 'membrane', roughness: 0.95 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25 },
-  paint: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.65 },
-};
+const flat = (out, slot, F, a, b, y, Y, d, color) =>
+  quad4(out, slot, F.P(a, y, d), F.P(b, y, d), F.P(b, Y, d), F.P(a, Y, d), color);
 
-const PINK = rgb('efaca0'),
-  PALE = rgb('f3bbae'),
-  DEEP = rgb('dc978b'),
-  TILE = rgb('5f7d80'),
-  ROOF = rgb('b9aca2'),
-  AWNING = rgb('7d9a92'),
-  TEAL = rgb('3f7d7c'),
-  GLASS = rgb('35424a'),
-  DARK = rgb('2b2c30'),
-  BLUE = rgb('6f80b4'),
-  POT = rgb('46558c'),
-  PALMS = rgb('8fa05c'),
-  CREAM = rgb('e6d8c0'),
-  FLOOR = rgb('b08a78'),
-  SHADE = rgb('a97c70');
-
-const pick = (detail, ...values) => values[detail];
-const pane = (out, slot, F, u0, u1, y0, y1, d, color) =>
-  quad4(out, slot, F.P(u0, y0, d), F.P(u1, y0, d), F.P(u1, y1, d), F.P(u0, y1, d), color);
-const box = (out, slot, x0, x1, z0, z1, y0, y1, color, options) =>
-  abox(out, slot, [Math.min(x0, x1), y0, Math.min(z0, z1)], [Math.max(x0, x1), y1, Math.max(z0, z1)], color, options);
-/** The four walls of a rectangle: south (+Z), east, north, west; u runs from the left end seen from outside. */
-const walls = (x0, x1, z0, z1) => ({
-  s: wallFace([x0, z1], [x1, z1]),
-  e: wallFace([x1, z1], [x1, z0]),
-  n: wallFace([x1, z0], [x0, z0]),
-  w: wallFace([x0, z0], [x0, z1]),
-});
-
-/** A wall whose top edge follows `profile` ([u, y] from left to right), `thick` deep behind the plane. */
-function shaped(out, F, y0, profile, thick, color, d = 0) {
-  for (let i = 0; i + 1 < profile.length; i++) {
-    const [a, ya] = profile[i],
-      [b, yb] = profile[i + 1];
-    if (b - a > 1e-4) {
-      quad4(out, 'stucco', F.P(a, y0, d), F.P(b, y0, d), F.P(b, yb, d), F.P(a, ya, d), color);
-      quad4(out, 'stucco', F.P(b, y0, d - thick), F.P(a, y0, d - thick), F.P(a, ya, d - thick), F.P(b, yb, d - thick), color);
-    }
-    quad4(out, 'trim', F.P(a, ya, d + 0.06), F.P(b, yb, d + 0.06), F.P(b, yb, d - thick - 0.06), F.P(a, ya, d - thick - 0.06), PALE);
-  }
-  const [a, ya] = profile[0],
-    [b, yb] = profile.at(-1);
-  quad4(out, 'stucco', F.P(a, y0, d - thick), F.P(a, y0, d), F.P(a, ya, d), F.P(a, ya, d - thick), color);
-  quad4(out, 'stucco', F.P(b, y0, d), F.P(b, y0, d - thick), F.P(b, yb, d - thick), F.P(b, yb, d), color);
-}
-/** Shoulders and a round head: the small gables of the wings. */
-function roundGable(half, y0, y1, steps) {
-  const r = half * 0.76,
-    arch = roundArch(1, steps).map(([u, h]) => [u * r, y0 + 0.25 + (y1 - y0 - 0.25) * h]);
-  return [[-half, y0], [-r - 0.08, y0], ...arch, [r + 0.08, y0], [half, y0]];
+/** An arched opening's outline from its left foot over the head to its right foot, as [u, y]. */
+function arch({ u = 0, half, low, spring, rise, round }, steps) {
+  const head = round ? roundArch(half, steps * 2) : pointedArch(half, rise ?? half * 1.4, steps);
+  const top = head.map(([a, y]) => [u + a, spring + y]);
+  return spring - low < 1e-3 ? top : [[u - half, low], ...top, [u + half, low]];
 }
 
-/** A canvas blind on its frame: a wedge from the wall outwards. */
-function awning(out, F, u, half, y, detail, reach = 1.05, drop = 0.75) {
-  const A = F.P(u - half, y, 0.02),
-    B = F.P(u + half, y, 0.02),
-    C = F.P(u + half, y - drop, reach),
-    D = F.P(u - half, y - drop, reach);
-  if (detail < 2) return pane(out, 'paint', F, u - half, u + half, y - drop, y, 0.12, AWNING);
-  const E = F.P(u + half, y - drop, 0.02),
-    G = F.P(u - half, y - drop, 0.02);
-  quad4(out, 'paint', D, C, B, A, AWNING);
-  tri(out, 'paint', G, D, A, AWNING);
-  tri(out, 'paint', C, E, B, AWNING);
-  if (detail === 3) {
-    quad4(out, 'paint', F.P(u - half, y - drop - 0.18, reach), F.P(u + half, y - drop - 0.18, reach), C, D, AWNING);
-    quad4(out, 'paint', G, E, C, D, rgb('5f7a74'));
-  } else quad4(out, 'paint', G, E, C, D, rgb('5f7a74'));
+/** The outline filled in: glass, or a door's darkness. */
+const pane = (out, slot, F, outline, d, color) =>
+  fan(out, slot, outline.slice().reverse().map(([u, y]) => F.P(u, y, d)), color);
+
+/** A bar standing out from a wall: its front and its two long sides. */
+function rib(out, slot, F, u0, u1, y0, y1, d0, d1, color) {
+  flat(out, slot, F, u0, u1, y0, y1, d1, color);
+  quad4(out, slot, F.P(u0, y0, d0), F.P(u0, y0, d1), F.P(u0, y1, d1), F.P(u0, y1, d0), color);
+  quad4(out, slot, F.P(u1, y0, d1), F.P(u1, y0, d0), F.P(u1, y1, d0), F.P(u1, y1, d1), color);
 }
-/** A balcony with a pierced stucco front. */
-function balcony(out, F, u, half, y, detail) {
-  if (detail < 3) return fbox(out, 'trim', F, u - half, u + half, y - 0.16, y + 0.78, 0, 0.6, PALE, { bottom: true });
-  fbox(out, 'trim', F, u - half, u + half, y - 0.16, y + 0.78, 0, 0.5, PALE, { bottom: true });
-  fbox(out, 'trim', F, u - half - 0.04, u + half + 0.04, y + 0.64, y + 0.8, 0.4, 0.58, PALE, { bottom: true });
-  pane(out, 'paint', F, u - half + 0.16, u + half - 0.16, y, y + 0.62, 0.51, rgb('b9776c'));
-  // The lattice.
-  const n = 4,
-    w = (2 * half - 0.32) / n;
+
+/** A flat strip from a to b ([u, y]) on a wall. */
+function strip(out, slot, F, a, b, d, width, color) {
+  const n = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u = (-(b[1] - a[1]) / n) * (width / 2),
+    y = ((b[0] - a[0]) / n) * (width / 2);
+  quad4(out, slot, F.P(a[0] - u, a[1] - y, d), F.P(b[0] - u, b[1] - y, d), F.P(b[0] + u, b[1] + y, d), F.P(a[0] + u, a[1] + y, d), color);
+}
+
+/** The band between two outlines of one arch, in a plane d out from the wall. */
+function band(out, slot, F, inner, outer, d, color) {
+  for (let i = 0; i + 1 < inner.length; i++)
+    quad4(out, slot, F.P(...outer[i], d), F.P(...inner[i], d), F.P(...inner[i + 1], d), F.P(...outer[i + 1], d), color);
+}
+
+/** The faces joining two outlines of one arch at depths dA and dB. */
+function reveal(out, slot, F, a, b, dA, dB, color) {
+  for (let i = 0; i + 1 < a.length; i++)
+    quad4(out, slot, F.P(...a[i], dA), F.P(...b[i], dB), F.P(...b[i + 1], dB), F.P(...a[i + 1], dA), color);
+}
+
+/** A crocket or a finial's bud: a little octahedron. */
+function knob(out, [x, y, z], r, color = PALE, slot = 'trim') {
+  lathe(out, slot, [x, z], [[y - r, 0, 0], [y, r, r], [y + r * 1.2, 0, 0]], 4, color);
+}
+
+function ring(out, F, u, y, r, d, n, width, color = PALE, slot = 'trim') {
+  const at = (i, rad) => {
+    const a = (i / n) * 2 * Math.PI;
+    return F.P(u + rad * Math.cos(a), y + rad * Math.sin(a), d);
+  };
   for (let i = 0; i < n; i++)
-    for (const k of [0, 1]) {
-      const a = u - half + 0.16 + i * w,
-        ya = k ? y + 0.62 : y,
-        yb = k ? y : y + 0.62;
-      quad4(out, 'trim', F.P(a, ya - (k ? 0.1 : 0), 0.55), F.P(a + w, yb, 0.55), F.P(a + w, yb + 0.1, 0.55), F.P(a, ya + (k ? 0 : 0.1), 0.55), PALE);
-    }
+    quad4(out, slot, at(i, r - width / 2), at(i, r + width / 2), at(i + 1, r + width / 2), at(i + 1, r - width / 2), color);
 }
 
-/**
- * One window: 'a' a tall window under a blind (balcony on the storeys in `rail`), 'n' a slit, 'c' a wide
- * casement, 't' the wide triple one of the crest bay, 'g' a plain ground-floor window.
- */
-function window(out, F, u, y, kind, detail, rail) {
-  const [w, lo, hi] = { a: [1.3, 0.25, 2.45], n: [0.46, 1.1, 2.4], c: [2.05, 1.3, 2.85], t: [3.7, 1.2, 2.75], g: [1.5, 0.9, 3.2] }[kind];
-  const h = w / 2;
-  if (detail === 0 || (detail === 1 && kind === 'n')) return;
-  pane(out, 'glass', F, u - h, u + h, y + lo, y + hi, detail === 3 ? 0.03 : 0.05, GLASS);
-  if (kind === 'a' || kind === 't') awning(out, F, u, h + 0.2, y + hi + 0.12, detail, kind === 't' ? 0.8 : 1.05, kind === 't' ? 0.5 : 0.75);
-  if (kind === 'a' && rail && detail > 1) balcony(out, F, u, 0.95, y + 0.12, detail);
-  if (detail < 3) return;
-  // The painted frame stands before the glass as strips.
-  const color = kind === 'g' ? DEEP : TEAL,
-    strip = (u0, u1, y0, y1) => pane(out, 'paint', F, u0, u1, y + y0, y + y1, 0.08, color);
-  strip(u - h - 0.07, u - h + 0.06, lo, hi);
-  strip(u + h - 0.06, u + h + 0.07, lo, hi);
-  strip(u - h, u + h, hi - 0.07, hi + 0.06);
-  if (kind === 't') for (const s of [-1, 1]) fbox(out, 'stucco', F, u + s * 1.12 - 0.14, u + s * 1.12 + 0.14, y + lo, y + hi, 0, 0.14, PINK);
-  else if (kind !== 'n') strip(u - 0.035, u + 0.035, lo, hi);
-  if (kind === 'c' || kind === 't') strip(u - h, u + h, lo + 1.05, lo + 1.12);
-  fbox(out, 'trim', F, u - h - 0.15, u + h + 0.15, y + lo - 0.14, y + lo, 0, 0.16, PALE, { bottom: true });
-  if (kind === 'c') fbox(out, 'trim', F, u - 0.75, u + 0.75, y + hi + 0.42, y + hi + 0.5, 0, 0.07, PALE);
+/** A mouldings run along a wall: a box standing out from it, open where it meets the wall. */
+const course = (out, F, a, b, y, Y, d, color = PALE, slot = 'trim') => fbox(out, slot, F, a, b, y, Y, -0.05, d, color, { bottom: true });
+
+/** A solid gable prism on a wall (a small pediment). */
+function gable(out, F, u, w, y, rise, d, color = PALE, slot = 'trim', back = -0.05) {
+  const a = [u - w, y],
+    b = [u + w, y],
+    c = [u, y + rise];
+  tri(out, slot, F.P(...a, d), F.P(...b, d), F.P(...c, d), color);
+  quad4(out, slot, F.P(...b, d), F.P(...b, back), F.P(...c, back), F.P(...c, d), color);
+  quad4(out, slot, F.P(...a, back), F.P(...a, d), F.P(...c, d), F.P(...c, back), color);
+  quad4(out, slot, F.P(...a, back), F.P(...b, back), F.P(...b, d), F.P(...a, d), color);
 }
 
-const TOP = [6, 9.2, 12.4, 15.6, 18.8]; // floor levels over the ground floor
-const WING = TOP.slice(0, 3);
-/** Rows of windows on a wall: `columns` are [u, kind]. */
-function rows(out, F, floors, columns, detail) {
-  for (const y of floors) for (const [u, kind] of columns) window(out, F, u, y, kind, detail, y > 7);
-}
-/** Columns in the hotel's rhythm (two tall windows, a slit) over a length, from both ends inwards. */
-function rhythm(length, edge = 1.9) {
-  const n = Math.max(1, Math.round((length - 2 * edge) / 3.55)),
-    step = n > 0 ? (length - 2 * edge) / n : 0;
-  return Array.from({ length: n + 1 }, (_, i) => [edge + i * step, i % 3 === 2 && i < n ? 'n' : 'a']);
-}
-/** A flat-roofed mass with a parapet and flower pots along it. */
-function mass(out, x0, x1, z0, z1, y0, y1, detail) {
-  if (detail > 1) box(out, 'stucco', x0, x1, z0, z1, y0, y1 - 0.95, PINK, { bottom: false });
-  else {
-    box(out, 'stucco', x0, x1, z0, z1, y0, y1, PINK, { bottom: false });
-    quad4(out, 'flat', [x0 + 0.35, y1 + 0.02, z1 - 0.35], [x1 - 0.35, y1 + 0.02, z1 - 0.35], [x1 - 0.35, y1 + 0.02, z0 + 0.35], [x0 + 0.35, y1 + 0.02, z0 + 0.35], ROOF);
-    return;
-  }
-  const t = 0.35,
-    r = y1 - 0.95;
-  for (const [a, b, c, d] of [[x0, x1, z1 - t, z1], [x0, x1, z0, z0 + t], [x0, x0 + t, z0 + t, z1 - t], [x1 - t, x1, z0 + t, z1 - t]])
-    box(out, 'stucco', a, b, c, d, r, y1, PINK, { bottom: false });
-  quad4(out, 'flat', [x0 + t, r + 0.02, z1 - t], [x1 - t, r + 0.02, z1 - t], [x1 - t, r + 0.02, z0 + t], [x0 + t, r + 0.02, z0 + t], ROOF);
-}
-function pots(out, F, y, us, detail) {
-  if (detail < 2) return;
-  const n = detail === 3 ? 7 : 5;
-  for (const u of us) {
-    const c = F.P(u, 0, 0.05);
-    lathe(out, 'paint', [c[0], c[2]], [[y - 0.75, 0.2, 0.2], [y - 0.2, 0.5, 0.5], [y + 0.1, 0.4, 0.4]], n, POT, { capBottom: true });
-    if (detail === 3) lathe(out, 'paint', [c[0], c[2]], [[y + 0.1, 0.2, 0.2], [y + 0.45, 0.55, 0.55], [y + 0.8, 0, 0]], 5, PALMS, { capBottom: true });
-  }
-}
-/** A hipped roof of tiles with real eaves over a rectangle. */
-function hip(out, x0, x1, z0, z1, y, rise, over, detail) {
-  const a = x0 - over, b = x1 + over, c = z0 - over, d = z1 + over,
-    along = b - a > d - c,
-    half = Math.min(b - a, d - c) / 2,
-    m = along ? (c + d) / 2 : (a + b) / 2,
-    p = along ? [a + half, y + rise, m] : [m, y + rise, c + half],
-    q = along ? [b - half, y + rise, m] : [m, y + rise, d - half],
-    A = [a, y, d], B = [b, y, d], C = [b, y, c], D = [a, y, c];
-  if (along) {
-    quad4(out, 'tile', A, B, q, p, TILE);
-    quad4(out, 'tile', C, D, p, q, TILE);
-    tri(out, 'tile', B, C, q, TILE);
-    tri(out, 'tile', D, A, p, TILE);
-  } else {
-    quad4(out, 'tile', B, C, p, q, TILE);
-    quad4(out, 'tile', D, A, q, p, TILE);
-    tri(out, 'tile', A, B, q, TILE);
-    tri(out, 'tile', C, D, p, TILE);
-  }
-  if (detail === 0) return;
-  box(out, 'trim', a + 0.05, b - 0.05, c + 0.05, d - 0.05, y - 0.16, y - 0.01, DARK);
-  if (detail < 3) return;
-  // Hips and ridge as raised courses, and rows of tiles down the slopes.
-  const course = (P, Q, w, h, color) => {
-    const dx = Q[0] - P[0], dz = Q[2] - P[2], l = Math.hypot(dx, dz) || 1, n = [(-dz / l) * w, (dx / l) * w],
-      L = (R, s, k) => [R[0] + s * n[0], R[1] + k, R[2] + s * n[1]];
-    quad4(out, 'tile', L(P, 1, 0), L(Q, 1, 0), L(Q, 0, h), L(P, 0, h), color);
-    quad4(out, 'tile', L(Q, -1, 0), L(P, -1, 0), L(P, 0, h), L(Q, 0, h), color);
-  };
-  course(p, q, 0.16, 0.2, rgb('54706f'));
-  for (const [P, Q] of [[A, along ? p : q], [B, q], [C, along ? q : p], [D, p]]) course(P, Q, 0.16, 0.18, rgb('54706f'));
-  const slope = (S, E, S2, E2) => {
-    const n = Math.max(2, Math.round(Math.hypot(E[0] - S[0], E[2] - S[2]) / 0.62));
-    for (let i = 1; i < n; i++) {
-      const t = i / n, mix = (U, V, k) => U.map((v, j) => v + (V[j] - v) * k),
-        lo = mix(S, E, t);
-      // The course ends where it meets a hip or the ridge.
-      const run = Math.hypot(E[0] - S[0], E[2] - S[2]), left = t * run, right = run - left, hipRun = half,
-        k = Math.min(1, left / hipRun, right / hipRun), inward = mix(mix(S2, E2, 0.5), mix(S, E, 0.5), 0),
-        mid = mix(S, E, 0.5), dir = [inward[0] - mid[0], 0, inward[2] - mid[2]], len = Math.hypot(dir[0], dir[2]) || 1,
-        hi = [lo[0] + (dir[0] / len) * hipRun * k, y + rise * k, lo[2] + (dir[2] / len) * hipRun * k];
-      course(lo, hi, 0.09, 0.09, i % 2 ? TILE : rgb('688789'));
-    }
-  };
-  if (along) {
-    slope(A, B, p, q);
-    slope(C, D, q, p);
-    slope(B, C, q, q);
-    slope(D, A, p, p);
-  } else {
-    slope(B, C, q, p);
-    slope(D, A, p, q);
-    slope(A, B, q, q);
-    slope(C, D, p, p);
-  }
+/** A roof (or any hipped block) from one rectangle at y to a smaller one at Y; either may shrink to a ridge line. */
+function hip(out, slot, [x0, z0, x1, z1], y, [a0, b0, a1, b1], Y, color, { top = true, topColor = color, sides = 'nesw' } = {}) {
+  const lo = [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]],
+    hi = [[a0, Y, b0], [a1, Y, b0], [a1, Y, b1], [a0, Y, b1]];
+  'nesw'.split('').forEach((s, i) => {
+    if (!sides.includes(s)) return;
+    const j = (i + 1) % 4,
+      p = [lo[j], lo[i], hi[i]];
+    if (Math.hypot(hi[i][0] - hi[j][0], hi[i][2] - hi[j][2]) > 1e-3) p.push(hi[j]);
+    fan(out, slot, p, color);
+  });
+  if (top && a1 - a0 > 1e-3 && b1 - b0 > 1e-3) quad4(out, slot, hi[3], hi[2], hi[1], hi[0], topColor);
 }
 
-/** A wall with round-headed openings through it: piers, spandrels and the undersides of the arches. */
-function arcade(out, F, { u0, u1, y0, y1, arches, thick, steps, color = PINK, band = PALE }) {
+/** A wall with round-headed openings through it: its face, the soffits, and nothing behind. */
+function arcade(out, slot, F, u0, u1, y0, y1, arches, d, depth, steps, color, inside = color) {
   let at = u0;
-  const front = 0;
-  for (const [c, r, spring] of arches) {
-    fbox(out, 'stucco', F, at, c - r, y0, y1, front - thick, front, color);
-    const pts = roundArch(r, steps);
-    for (let i = 0; i < steps; i++) {
-      const [a, ha] = pts[i], [b, hb] = pts[i + 1], P = (u, y, d) => F.P(c + u, y, d);
-      quad4(out, 'stucco', P(a, spring + ha, front), P(b, spring + hb, front), P(b, y1, front), P(a, y1, front), color);
-      quad4(out, 'stucco', P(b, spring + hb, front - thick), P(a, spring + ha, front - thick), P(a, y1, front - thick), P(b, y1, front - thick), color);
-      quad4(out, 'stucco', P(b, spring + hb, front), P(a, spring + ha, front), P(a, spring + ha, front - thick), P(b, spring + hb, front - thick), band);
-    }
-    quad4(out, 'stucco', F.P(c - r, y1, front), F.P(c + r, y1, front), F.P(c + r, y1, front - thick), F.P(c - r, y1, front - thick), color);
-    for (const s of [-1, 1]) fbox(out, 'trim', F, c + s * r - (s > 0 ? 0.12 : 0.55), c + s * r + (s > 0 ? 0.55 : 0.12), spring - 0.35, spring, front - thick - 0.06, front + 0.1, band, { bottom: true });
-    at = c + r;
+  for (const { u, half, spring } of arches) {
+    flat(out, slot, F, at, u - half, y0, y1, d, color);
+    const p = arch({ u, half, low: y0, spring, round: true }, steps);
+    for (let i = 0; i + 1 < p.length; i++) if (p[i + 1][0] - p[i][0] > 1e-6) quad4(out, slot, F.P(...p[i], d), F.P(...p[i + 1], d), F.P(p[i + 1][0], y1, d), F.P(p[i][0], y1, d), color);
+    reveal(out, slot, F, p, p, d, d - depth, inside);
+    at = u + half;
   }
-  fbox(out, 'stucco', F, at, u1, y0, y1, front - thick, front, color);
+  flat(out, slot, F, at, u1, y0, y1, d, color);
 }
 
-// ------------------------------------------------------------------ the parts
-const AX = 1.2; // axis of the seaward gable and the loggia
-/** Everything at ground level, on the mapped outline. */
-const ANNEX = [[20.7, 13], [46.2, 13], [64.8, 15.9], [63.5, 37.3], [60, 37.1], [60.3, 30.7], [49.2, 29.7], [48.9, 18.3], [20.7, 18.6]];
+/** A flight of steps in front of a wall: from depth d0 (height y1) out to d1 (height y0). */
+function flight(out, slot, F, u0, u1, y0, y1, d0, d1, n, color, foot = y0) {
+  for (let i = 0; i < n; i++) {
+    const y = y1 - ((y1 - y0) * (i + 1)) / (n + 1),
+      a = d0 + ((d1 - d0) * i) / n,
+      b = d0 + ((d1 - d0) * (i + 1)) / n;
+    fbox(out, slot, F, u0, u1, foot, y, a, b, color);
+  }
+}
 
-function ground(out, detail) {
-  const low = [
-    // The Monarch Room and its lanai on the west lawn.
-    { ring: [[-46.9, 40], [-46.9, 74.5], [-17.1, 74.5], [-17.1, 69.2], [-8.6, 60.4], [-8.7, 40]], y: 5.4 },
-    { ring: [[-61, 17.7], [-68, 27.4], [-53.9, 37.3], [-53.8, 62.3], [-46.9, 62.2], [-46.9, 26.8], [-48.5, 26.8]], y: 4.6 },
-    // Between the wings on the garden side.
-    { ring: [[11.1, 26], [11.1, 48.2], [15.4, 39.5], [33.4, 39.6], [33.4, 18.2], [20.7, 18.6], [20.7, 13], [7.7, 13], [7.7, 26]], y: 6.4 },
-    { ring: [[-14.6, -28], [-14.5, -22.3], [-10.3, -22.3], [-10.3, -28]], y: 6.4 },
-    { ring: [[-15.3, 26.7], [-7.3, 26.7], [-7.4, 16.6], [-15.3, 16.6]], y: 6.4 },
-    // The one-storey annex round the garden side and the back of the south-east wing.
-    { ring: ANNEX, y: 5 },
-  ];
-  for (const { ring, y } of low) {
-    extrude(out, 'stucco', ring, -1.2, y - 0.5, PINK, { topSlot: 'flat', topColor: ROOF });
-    if (detail === 0) continue;
-    // Parapet with a dark band of openings under it.
-    const r = ring.slice();
-    let area = 0;
-    r.forEach((p, i) => {
-      const q = r[(i + 1) % r.length];
-      area += p[0] * q[1] - q[0] * p[1];
-    });
-    if (area > 0) r.reverse();
-    r.forEach((p, i) => {
-      const F = wallFace(p, r[(i + 1) % r.length]);
-      fbox(out, 'stucco', F, 0, F.length, y - 0.5, y, -0.3, 0, PINK);
+const pick = (d, ...values) => values[d];
+const minus = (a, b) => a.map((v, i) => v - b[i]);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const mean = (points) => [0, 1, 2].map((i) => points.reduce((s, p) => s + p[i], 0) / points.length);
+
+/** A convex polygon turned so that it faces `want`; a slightly bent one keeps a normal for each of its triangles. */
+function face(out, slot, points, want, color) {
+  let n = [0, 0, 0];
+  for (let i = 1; i + 1 < points.length; i++) n = n.map((v, k) => v + cross(minus(points[i], points[0]), minus(points[i + 1], points[0]))[k]);
+  const p = dot(n, want) < 0 ? points.toReversed() : points;
+  for (let i = 1; i + 1 < p.length; i++) if (Math.hypot(...cross(minus(p[i], p[0]), minus(p[i + 1], p[0]))) > 1e-4) tri(out, slot, p[0], p[i], p[i + 1], color);
+}
+
+/** Rings of equal length joined into a convex tube whose faces look away from its axis. A function gives each side its color (-1 = the ends). */
+function tube(out, slot, rings, color, { a = true, b = true } = {}) {
+  const tint = typeof color === 'function' ? color : () => color;
+  for (let j = 0; j + 1 < rings.length; j++) {
+    const c = mean([...rings[j], ...rings[j + 1]]),
+      axis = minus(mean(rings[j + 1]), mean(rings[j])),
+      l = dot(axis, axis) || 1;
+    rings[j].forEach((_, i) => {
+      const k = (i + 1) % rings[j].length,
+        q = [rings[j][i], rings[j][k], rings[j + 1][k], rings[j + 1][i]];
+      const w = minus(mean(q), c),
+        t = dot(w, axis) / l;
+      face(out, slot, q, w.map((v, m) => v - axis[m] * t), tint(i));
     });
   }
-  // Glazed fronts of the Monarch Room under a canopy, on the lawn and the beach.
-  for (const [a, b] of [[[-46.9, 74.5], [-17.1, 74.5]], [[-8.6, 60.4], [-8.7, 49.2]], [[-17.1, 69.2], [-8.6, 60.4]], [[-46.9, 62.5], [-46.9, 74.5]]]) {
-    const F = wallFace(a, b),
-      L = F.length,
-      n = Math.max(2, Math.round(L / 3));
-    if (detail === 0) continue;
-    pane(out, 'glass', F, 0.4, L - 0.4, 0.15, 3, 0.06, GLASS);
-    if (detail < 2) continue;
-    // A sloping canvas canopy on white posts.
-    quad4(out, 'paint', F.P(0, 3.1, 2.2), F.P(L, 3.1, 2.2), F.P(L, 3.6, 0.02), F.P(0, 3.6, 0.02), CREAM);
-    quad4(out, 'paint', F.P(L, 3.04, 2.2), F.P(0, 3.04, 2.2), F.P(0, 3.54, 0.02), F.P(L, 3.54, 0.02), CREAM);
-    for (let i = 0; i <= n; i++) {
-      const u = 0.4 + ((L - 0.8) * i) / n;
-      fbox(out, 'paint', F, u - 0.07, u + 0.07, 0, 3.2, 0.06, 0.18, TEAL);
-      if (detail === 3) fbox(out, 'paint', F, u - 0.05, u + 0.05, 0, 3.12, 2, 2.1, CREAM);
+  const along = minus(mean(rings.at(-1)), mean(rings[0]));
+  if (a) face(out, slot, rings[0], along.map((v) => -v), tint(-1));
+  if (b) face(out, slot, rings.at(-1), along, tint(-1));
+}
+
+/** A straight bar of square section between two points; its ends stay open unless asked for. */
+function rod(out, slot, p, q, w, color, { h = w, caps = false } = {}) {
+  const axis = minus(q, p),
+    l = Math.hypot(...axis),
+    e = axis.map((v) => v / l);
+  let u = Math.abs(e[1]) > 0.95 ? [1, 0, 0] : cross(e, [0, 1, 0]);
+  const m = Math.hypot(...u);
+  u = u.map((v) => v / m);
+  const v = cross(u, e);
+  const ring = (c) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => c.map((x, i) => x + (u[i] * s * w) / 2 + (v[i] * t * h) / 2));
+  tube(out, slot, [ring(p), ring(q)], color, { a: caps, b: caps });
+}
+
+const box = (out, slot, x0, x1, y0, y1, z0, z1, color, bottom = true) => abox(out, slot, [x0, y0, z0], [x1, y1, z1], color, { bottom });
+
+const FLOOR = -1.4;
+/** The four walls of a block as frames, each with its length. */
+const walls = (x0, x1, z0, z1) => ({
+  s: [wallFace([x0, z1], [x1, z1]), x1 - x0],
+  n: [wallFace([x1, z0], [x0, z0]), x1 - x0],
+  e: [wallFace([x1, z1], [x1, z0]), z1 - z0],
+  w: [wallFace([x0, z0], [x0, z1]), z1 - z0],
+});
+/** A block with a flat roof at `roof` and a parapet up to `top` along the named sides, all of one closed skin. */
+function mass(out, [x0, x1, z0, z1], roof, top, sides = 'nesw', { foot = FLOOR, color = PINK } = {}) {
+  const W = walls(x0, x1, z0, z1), t = 0.4, has = (k) => (sides.includes(k) ? t : 0);
+  const [a, b, c, e] = [x0 + has('w'), x1 - has('e'), z0 + has('n'), z1 - has('s')];
+  const corner = { s: [[x0, z1], [x1, z1], [b, e], [a, e]], n: [[x1, z0], [x0, z0], [a, c], [b, c]], e: [[x1, z1], [x1, z0], [b, c], [b, e]], w: [[x0, z0], [x0, z1], [a, e], [a, c]] };
+  quad4(out, 'deck', [a, roof, e], [b, roof, e], [b, roof, c], [a, roof, c], DECK);
+  if (foot > 0) quad4(out, 'wall', [x0, foot, z0], [x1, foot, z0], [x1, foot, z1], [x0, foot, z1], color);
+  for (const k of 'nesw') {
+    const [p, q, r, s] = corner[k], at = ([x, z], y) => [x, y, z];
+    const h = sides.includes(k) ? top : roof;
+    quad4(out, 'wall', at(p, foot), at(q, foot), at(q, h), at(p, h), color);
+    if (h === top) {
+      quad4(out, 'wall', at(p, top), at(q, top), at(r, top), at(s, top), color);
+      quad4(out, 'wall', at(r, roof), at(s, roof), at(s, top), at(r, top), color);
+      continue;
     }
+    // where the parapet stops short, its two ends
+    if (Math.hypot(p[0] - s[0], p[1] - s[1]) > 0.01) quad4(out, 'wall', at(p, roof), at(s, roof), at(s, top), at(p, top), color);
+    if (Math.hypot(q[0] - r[0], q[1] - r[1]) > 0.01) quad4(out, 'wall', at(r, roof), at(q, roof), at(q, top), at(r, top), color);
   }
-  // The annex opens to the garden in wide, shaded bays under its plain upper wall.
-  for (const [a, b, bays] of [[ANNEX[2], ANNEX[1], 5], [ANNEX[1], ANNEX[0], 6]]) {
-    if (detail === 0) continue;
-    const F = wallFace(a, b),
-      n = detail === 1 ? 2 : bays,
-      bay = F.length / n;
+  return W;
+}
+/** Half of the curved gable's outline: how far in from the shoulder, how far up. */
+const CURVE = [[0, 0], [0.09, 0], [0.12, 0.13], [0.19, 0.2], [0.24, 0.42], [0.31, 0.68], [0.4, 0.92], [0.5, 1]];
+function crest(out, F, a, b, y, shoulder, top, d, { back = -0.4, front = 0 } = {}) {
+  const half = d > 1 ? CURVE : [CURVE[0], CURVE[4], CURVE[7]];
+  const line = [...half, ...half.slice(0, -1).reverse().map(([u, v]) => [1 - u, v])].map(([u, v]) => [a + u * (b - a), shoulder + v * (top - shoulder)]);
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [p, q] = [line[i], line[i + 1]];
+    if (q[0] - p[0] > 1e-6) {
+      quad4(out, 'wall', F.P(p[0], y, front), F.P(q[0], y, front), F.P(...q, front), F.P(...p, front), PINK);
+      quad4(out, 'wall', F.P(q[0], y, back), F.P(p[0], y, back), F.P(...p, back), F.P(...q, back), PINK);
+    }
+    const e = d > 1 ? 0.07 : 0;
+    quad4(out, 'trim', F.P(...p, front + e), F.P(...q, front + e), F.P(...q, back), F.P(...p, back), PALE);
+    if (d > 1) quad4(out, 'trim', F.P(p[0], p[1] - 0.2, front + e), F.P(q[0], q[1] - 0.2, front + e), F.P(...q, front + e), F.P(...p, front + e), PALE);
+  }
+  for (const [u, s] of [[a, -1], [b, 1]]) face(out, 'wall', [F.P(u, y, front), F.P(u, y, back), F.P(u, shoulder, back), F.P(u, shoulder, front)], minus(F.P(s, 0, 0), F.P(0, 0, 0)), PINK);
+}
+/** An awning over a window: a slanted wedge. */
+function awning(out, F, u, w, y, d, reach = 0.85, drop = 0.6) {
+  const [a, b] = [u - w, u + w];
+  const A = F.P(a, y, 0), B = F.P(b, y, 0), C = F.P(b, y - drop, reach), D = F.P(a, y - drop, reach);
+  quad4(out, 'trim', D, C, B, A, AWNING);
+  quad4(out, 'trim', F.P(a, y - drop, 0.03), F.P(b, y - drop, 0.03), C, D, UNDER);
+  const side = minus(F.P(1, 0, 0), F.P(0, 0, 0));
+  face(out, 'trim', [A, D, F.P(a, y - drop, 0.03)], side.map((v) => -v), UNDER);
+  face(out, 'trim', [B, C, F.P(b, y - drop, 0.03)], side, UNDER);
+}
+/** A balcony: a stucco box with a lattice, or an iron one with a rounded belly. */
+function balcony(out, F, u, y, d, iron = false, w = 1.05) {
+  if (d < 2) return;
+  if (iron) {
+    fbox(out, 'trim', F, u - w, u + w, y - 0.3, y, -0.05, 0.75, PINK, { bottom: true });
+    if (d < 3) return fbox(out, 'trim', F, u - w, u + w, y, y + 0.85, 0.66, 0.72, SHADE);
+    for (const v of [y + 0.42, y + 0.85]) fbox(out, 'trim', F, u - w, u + w, v - 0.03, v + 0.03, 0.64, 0.72, SHADE, { bottom: true });
+    for (let i = 0; i <= 8; i++) flat(out, 'trim', F, u - w + (i * 2 * w) / 8 - 0.025, u - w + (i * 2 * w) / 8 + 0.025, y, y + 0.85, 0.7, SHADE);
+    return;
+  }
+  fbox(out, 'trim', F, u - w, u + w, y - 0.35, y + 0.75, -0.05, 0.7, PINK, { bottom: true });
+  if (d < 3) return;
+  flat(out, 'trim', F, u - w + 0.15, u + w - 0.15, y - 0.08, y + 0.56, 0.75, DEEP);
+  for (let i = 0; i < 6; i++) for (const k of [0, 1]) strip(out, 'trim', F, [u - w + 0.15 + ((i + k) * (2 * w - 0.3)) / 6, y - 0.08], [u - w + 0.15 + ((i + 1 - k) * (2 * w - 0.3)) / 6, y + 0.56], 0.81, 0.09, PALE);
+}
+/** One window: dark glass, green sash, and what hangs over and under it. */
+function room(out, F, u, y, d, { half = 0.62, h = 1.65, shade = true, stand = 0 } = {}) {
+  flat(out, 'glass', F, u - half, u + half, y, y + h, 0.06, GLASS);
+  if (d < 2) return;
+  if (d > 2) {
+    flat(out, 'trim', F, u - 0.04, u + 0.04, y, y + h, 0.11, SASH);
+    for (const s of [-1, 1]) flat(out, 'trim', F, u + s * half - 0.05, u + s * half + 0.05, y, y + h, 0.12, SASH);
+    if (!stand) fbox(out, 'trim', F, u - half - 0.12, u + half + 0.12, y - 0.14, y, -0.05, 0.16, PALE, { bottom: true });
+  }
+  if (shade) awning(out, F, u, half + 0.22, y + h + 0.25, d);
+  if (stand) balcony(out, F, u, y - 0.05, d, stand > 1);
+}
+const LEVELS = [1.5, 5.1, 8.7, 12.3, 15.9, 19.5, 23.1]; // sills
+/** The rooms along a wall: windows about every four meters, a slit beside every second one. */
+function rooms(out, [F, l], floors, d, { from = 0, to = l, seed = 0, pitch = 3.9, slits = true } = {}) {
+  if (!d) return;
+  const n = Math.max(1, Math.round((to - from) / (d > 1 ? pitch : pitch * 1.4))),
+    step = (to - from) / n;
+  floors.forEach((k) => {
     for (let i = 0; i < n; i++) {
-      pane(out, 'glass', F, i * bay + 0.45, (i + 1) * bay - 0.45, 0.1, 2.9, 0.05, GLASS);
-      if (detail > 1) for (const k of [1 / 3, 2 / 3]) {
-        const u = i * bay + 0.45 + (bay - 0.9) * k;
-        pane(out, 'paint', F, u - 0.06, u + 0.06, 0.1, 2.9, 0.09, TEAL);
-      }
+      const u = from + step * (i + 0.5),
+        r = (i * 7 + k * 3 + seed) % 5;
+      const stand = r < d - 1 && k > 1 ? (k === floors[floors.length - 1] ? 2 : 1) : 0;
+      room(out, F, u - (slits ? step * 0.1 : 0), LEVELS[k], d, { shade: r !== 4 || k > 2, stand });
+      if (slits && d > 2 && (i + seed) % 2 === 0) flat(out, 'glass', F, u + step * 0.34 - 0.2, u + step * 0.34 + 0.2, LEVELS[k] + 0.35, LEVELS[k] + 1.5, 0.06, GLASS);
+    }
+  });
+}
+/** Blue pots with agaves along a parapet, the stucco scooped under each. */
+function pots(out, F, us, y, d) {
+  if (d < 2) return;
+  for (const u of d > 2 ? us : us.filter((_, i) => i % 2 === 0)) {
+    const [x, , z] = F.P(u, 0, -0.2);
+    lathe(out, 'trim', [x, z], d > 2 ? [[y - 0.15, 0.26, 0.26], [y + 0.45, 0.44, 0.44], [y + 0.85, 0.36, 0.36]] : [[y - 0.1, 0.3, 0.3], [y + 0.85, 0.42, 0.42]], d > 2 ? 8 : 4, POT);
+    if (d < 3) continue;
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.0472 + u, r = i % 2 ? 0.62 : 0.4, p = [x + r * Math.cos(a), y + (i % 2 ? 1.25 : 1.55), z + r * Math.sin(a)];
+      const [q, s] = [[x + 0.13 * Math.sin(a), y + 0.8, z - 0.13 * Math.cos(a)], [x - 0.13 * Math.sin(a), y + 0.8, z + 0.13 * Math.cos(a)]];
+      tri(out, 'trim', q, s, p, LEAF);
+      tri(out, 'trim', s, q, p, LEAF);
     }
   }
-  // Garden front beside the south-east wing: tall round-headed windows.
-  const G = wallFace([15.4, 39.5], [33.4, 39.6]);
-  if (detail > 0) for (const u of [3, 7.5, 12, 16]) {
-    if (detail > 1) fan(out, 'glass', [[u - 1.1, 0.4], [u + 1.1, 0.4], ...roundArch(1.1, 8).reverse().map(([a, h]) => [u + a, 3.6 + h])].map(([a, y]) => G.P(a, y, 0.05)), GLASS);
-    else pane(out, 'glass', G, u - 1.1, u + 1.1, 0.4, 4.4, 0.05, GLASS);
+}
+const spread = (l, n, off = 0) => Array.from({ length: n }, (_, i) => off + ((i + 0.5) * l) / n);
+/** The coat of arms: a shield on a green wreath under a crown. */
+function arms(out, F, u, y, r, d, tint = CREAM) {
+  if (d < 1) return;
+  const oval = (a, b, n, e) => Array.from({ length: n }, (_, i) => F.P(u + a * Math.cos((i / n) * 6.28318), y + b * Math.sin((i / n) * 6.28318), e));
+  fan(out, 'trim', oval(r * 0.95, r * 1.15, pick(d, 0, 6, 10, 16), 0.12), TEAL);
+  if (d < 2) return;
+  fan(out, 'trim', [[-0.5, 0.65], [-0.5, -0.2], [0, -0.75], [0.5, -0.2], [0.5, 0.65]].map(([a, b]) => F.P(u + a * r, y + b * r, 0.2)), tint);
+  strip(out, 'trim', F, [u - r * 0.25, y - r * 0.2], [u + r * 0.25, y + r * 0.35], 0.27, r * 0.28, BLUE);
+  fbox(out, 'trim', F, u - r * 0.3, u + r * 0.3, y + r * 1.0, y + r * 1.4, 0, 0.24, DEEP, { bottom: true });
+  if (d > 2) for (let i = 0; i < 10; i++) {
+    const a = i * 0.62832, p = F.P(u + r * 0.9 * Math.cos(a), y + r * 1.08 * Math.sin(a), 0.16);
+    knob(out, p, r * 0.17, i % 2 ? TEAL : SASH);
+  }
+}
+/** Three tall lights side by side under one awning, round-headed ones between little columns. */
+function triple(out, F, u, y, d, { half = 0.55, gap = 1.42, h = 2.4, round = false, shade = true } = {}) {
+  if (!d) return;
+  if (d < 2) return flat(out, 'glass', F, u - gap * 1.3, u + gap * 1.3, y, y + h, 0.06, GLASS);
+  for (const s of [-1, 0, 1]) {
+    const o = round ? arch({ u: u + s * gap, half, low: y, spring: y + h - half, round: true }, pick(d, 0, 1, 2, 4)) : [[u + s * gap - half, y], [u + s * gap - half, y + h], [u + s * gap + half, y + h], [u + s * gap + half, y]];
+    pane(out, 'glass', F, o, 0.06, GLASS);
+    if (d > 2) flat(out, 'trim', F, u + s * gap - 0.04, u + s * gap + 0.04, y, y + h - 0.1, 0.11, SASH);
+  }
+  if (d > 2) for (const s of [-1.5, -0.5, 0.5, 1.5]) rib(out, 'trim', F, u + s * gap - 0.11, u + s * gap + 0.11, y, y + h - (round ? half : 0), 0, 0.2, PALE);
+  if (shade && d > 1) awning(out, F, u, gap * 1.5 + 0.35, y + h + 0.45, d, 0.8, 0.5);
+}
+const tileHip = (out, [x0, x1, z0, z1], y, Y, ridge, d, e = 0.45) => {
+  const w = Math.min(x1 - x0, z1 - z0) / 2 + e, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+  const [rx, rz] = ridge ?? [Math.max(0, (x1 - x0) / 2 + e - w), Math.max(0, (z1 - z0) / 2 + e - w)];
+  hip(out, 'tile', [x0 - e, z0 - e, x1 + e, z1 + e], y, [mx - rx, mz - rz, mx + rx, mz + rz], Y, TILE);
+  if (d > 1) box(out, 'tile', x0 - e, x1 + e, y - 0.22, y, z0 - e, z1 + e, UNDER);
+};
+/** A square tower on a roof: walls, a row of arched lights on every side, a tiled hip. */
+function lookout(out, r, y, eave, Y, d, { n = 3, low = 2.4, half = 0.5, ridge } = {}) {
+  const [x0, x1, z0, z1] = r;
+  box(out, 'wall', x0, x1, y, eave, z0, z1, PINK, false);
+  tileHip(out, r, eave, Y, ridge, d);
+  if (!d) return;
+  for (const [F, l] of Object.values(walls(...r))) for (let i = 0; i < n; i++) {
+    const u = l / 2 + (i - (n - 1) / 2) * (half * 2 + 0.5);
+    pane(out, 'glass', F, arch({ u, half, low: eave - low, spring: eave - 0.5 - half, round: true }, pick(d, 0, 1, 2, 4)), 0.06, GLASS);
+    if (d > 2) band(out, 'trim', F, arch({ u, half, low: eave - low, spring: eave - 0.5 - half, round: true }, 4), arch({ u, half: half + 0.14, low: eave - low, spring: eave - 0.5 - half, round: true }, 4), 0.13, PALE);
   }
 }
 
-/** The loggia under the crest: three high openings to the lawn, a roofed terrace on top. */
-function loggia(out, detail) {
-  const x0 = -8.7, x1 = 11.1, zf = 48.6, zb = 43.25, top = 7.9,
-    F = wallFace([x0, zf], [x1, zf]),
-    mid = AX - x0,
-    open = [mid - 5.1, mid, mid + 5.1], h = 1.78, head = 6.1;
-  if (detail < 2) {
-    box(out, 'stucco', x0, x1, zb, zf, -1.2, top, PINK, { bottom: false });
-    if (detail === 1) for (const u of open) pane(out, 'glass', F, u - h, u + h, 0.1, head, 0.05, DARK);
+/** Wing and bar of one northern side; s = 1 to the east. */
+function northWing(out, s, d) {
+  const m = (a, b) => (s > 0 ? [a, b] : [-b, -a]);
+  const top = 16.2, roof = 14.8, back = s > 0 ? -73.5 : -74, W = mass(out, [...m(29.3, s > 0 ? 45.2 : 44.4), back, -45.9], roof, top, s > 0 ? 'new' : 'new');
+  const B = mass(out, [...m(11.2, 43.8), -46, -31.7], roof, top, s > 0 ? 'nse' : 'nsw');
+  // the splayed inner corner
+  const c = [[29.3, -50], [25.2, -46], [29.3, -46]].map(([x, z]) => [x * s, z]);
+  const cut = s > 0 ? wallFace(c[0], c[1]) : wallFace(c[1], c[0]);
+  const cl = Math.hypot(4.1, 4);
+  flat(out, 'wall', cut, 0, cl, FLOOR, top, 0, PINK);
+  fan(out, 'deck', (s > 0 ? [c[0], c[1], c[2]] : [c[0], c[2], c[1]]).map(([x, z]) => [x, top - 0.05, z]), DECK);
+  room(out, cut, cl / 2, LEVELS[3], d);
+  room(out, cut, cl / 2, LEVELS[2], d);
+  // the gable end: arms over three arched lights
+  const [F, l] = W.n;
+  crest(out, F, 2.6, l - 2.6, top - 0.05, top, top + 2.3, d);
+  arms(out, F, l / 2, 15.6, 0.95, d);
+  triple(out, F, l / 2, 10.9, d, { round: true, h: 2.6, shade: false, gap: 1.5 });
+  if (d) for (const k of [0, 1]) triple(out, F, l / 2, LEVELS[k], d, { h: 2, shade: false });
+  if (d) for (const k of [0, 1, 2, 3]) for (const u of [2.2, l - 2.2]) room(out, F, u, LEVELS[k], d);
+  const low = [0, 1, 2, 3];
+  rooms(out, s > 0 ? W.e : W.w, low, d, { seed: 1 });
+  rooms(out, s > 0 ? W.w : W.e, low, d, s > 0 ? { to: 23.4, seed: 2 } : { from: 4.2, seed: 2 });
+  const [inner, span] = B.n;
+  rooms(out, [inner, span], low, d, s > 0 ? { from: 18.7, to: 32.4, seed: 3 } : { from: 0.2, to: 14, seed: 3 });
+  rooms(out, B.s, low, d, s > 0 ? { from: 0.4, to: 25, seed: 4 } : { from: 7.4, to: 32.4, seed: 4 });
+  if (d) for (const k of low) { room(out, B.s[0], s > 0 ? 28 : 4.6, LEVELS[k], d, { half: 1.1, shade: false }); }
+  rooms(out, s > 0 ? B.e : B.w, low, d, { from: 0.4, to: 14, seed: 5 });
+  pots(out, B.s[0], spread(24, 7, s > 0 ? 1 : 7.5), top, d);
+  pots(out, (s > 0 ? W.e : W.w)[0], spread(27, 7), top, d);
+  pots(out, (s > 0 ? W.w : W.e)[0], spread(22, 6, s > 0 ? 1 : 5), top, d);
+  // on the roofs
+  lookout(out, [...m(36.7, 43.1), -39.3, -32.8], roof - 0.1, 20.9, 22.4, d, { half: 0.62, low: 2.7 });
+  if (d) box(out, 'wall', ...m(34, 39), roof - 0.1, 17, -51, -47, PALE, false);
+  const [x0, x1] = m(11.2, 15.3);
+  box(out, 'wall', x0, x1, roof - 0.1, 20.6, -42, -35.9, PINK, false);
+  hip(out, 'tile', [x0 - 0.4 * (s < 0), -42.4, x1 + 0.4 * (s > 0), -35.5], 20.6, s > 0 ? [11.2, -40, 11.3, -38] : [-11.3, -40, -11.2, -38], 22.3, TILE);
+  if (d > 1) box(out, 'tile', x0 - 0.4 * (s < 0), x1 + 0.4 * (s > 0), 20.4, 20.62, -42.4, -35.5, UNDER);
+  if (d) {
+    const P = walls(x0, x1, -42, -35.9);
+    for (const k of ['n', 's', s > 0 ? 'e' : 'w']) room(out, P[k][0], P[k][1] / 2, 17.4, d, { half: 1.15, shade: false });
+  }
+}
+
+function northBlock(out, d) {
+  const top = 26.7, W = mass(out, [-11.3, 11.3, -46.2, -31.7], 25.6, top, 'news');
+  const mid = walls(-4.3, 4.3, -47.5, -46.2);
+  box(out, 'wall', -4.3, 4.3, FLOOR, top, -47.5, -46.1, PINK, false);
+  crest(out, mid.n[0], 0, 8.6, top - 0.05, top, 28.1, d);
+  arms(out, mid.n[0], 4.3, 25.6, 1.0, d);
+  if (d) for (const k of [1, 2, 3, 4, 5]) triple(out, mid.n[0], 4.3, LEVELS[k], d, { h: 1.9, round: k === 5 });
+  if (d) flat(out, 'glass', mid.n[0], 2.6, 6, 0, 3.4, 0.06, SHADE);
+  const all = [0, 1, 2, 3, 4, 5, 6];
+  if (d) for (const u of [2, 5.2, 17.4, 20.6]) for (const k of all) room(out, W.n[0], u, LEVELS[k], d, { stand: (k + Math.round(u)) % 4 === 0 && k > 1 ? 1 : 0 });
+  for (const k of ['e', 'w']) {
+    if (d) for (const f of [4, 5, 6]) for (const u of k === 'e' ? [1.8, 12.6] : [1.9, 12.7]) room(out, W[k][0], u, LEVELS[f], d, { stand: f === 5 ? 1 : 0 });
+    if (d) room(out, W[k][0], 7.2, LEVELS[6], d);
+  }
+  pots(out, W.s[0], [1.5, 21], top, d);
+  // the small belfry over the north-west corner, a tiled stub over the other
+  belfry(out, -9.05, -43.85, 27.9, d);
+  box(out, 'wall', 6.6, 11.3, 25.5, 27.9, -46.2, -41.2, PINK, false);
+  tileHip(out, [6.6, 11.3, -46.2, -41.2], 27.9, 28.8, undefined, d, 0.3);
+}
+/** The four walls of an open bell stage, one arch in each, `w` half its width. */
+function stage(out, x, z, w, y0, y1, half, spring, d, color = PINK) {
+  const deep = w * 0.24;
+  for (const [F, l] of Object.values(walls(x - w, x + w, z - w, z + w))) {
+    if (d < 2) { flat(out, 'wall', F, 0, l, y0, y1, 0, color); flat(out, 'glass', F, l / 2 - half, l / 2 + half, y0 + 0.3, spring + half * 0.7, 0.08, SHADE); continue; }
+    arcade(out, 'wall', F, 0, l, y0, y1, [{ u: l / 2, half, spring }], 0, deep, pick(d, 0, 2, 4, 6), color);
+    arcade(out, 'wall', { ...F, P: (u, y, e) => F.P(l - u, y, e) }, deep, l - deep, y0, y1, [{ u: l / 2, half, spring }], -deep, 0.001, pick(d, 0, 2, 4, 6), color);
+    if (d > 1) for (const s of [-1, 1]) rib(out, 'trim', F, l / 2 + s * (l / 2 - 0.33) - 0.2, l / 2 + s * (l / 2 - 0.33) + 0.2, y0, y1 - 0.1, 0, 0.14, PALE);
+  }
+  quad4(out, 'wall', [x - w, y1 - 0.02, z - w], [x + w, y1 - 0.02, z - w], [x + w, y1 - 0.02, z + w], [x - w, y1 - 0.02, z + w], color);
+}
+const dome = (out, x, z, y, r, h, n, color) => lathe(out, 'trim', [x, z], [[y, r, r], [y + h * 0.45, r * 0.9, r * 0.9], [y + h * 0.8, r * 0.58, r * 0.58], [y + h, 0, 0]], n, color, { capTop: false });
+const spike = (out, x, z, y, h, r, color = PALE) => lathe(out, 'trim', [x, z], [[y, r, r], [y + h * 0.3, r * 0.9, r * 0.9], [y + h * 0.45, r * 0.45, r * 0.45], [y + h * 0.62, r * 0.75, r * 0.75], [y + h, 0, 0]], 6, color, { capTop: false });
+function belfry(out, x, z, y, d) {
+  box(out, 'wall', x - 2.25, x + 2.25, 25.5, y, z - 2.35, z + 2.35, PINK, false);
+  if (d) hip(out, 'wall', [x - 2.25, z - 2.35, x + 2.25, z + 2.35], y, [x - 1.6, z - 1.6, x + 1.6, z + 1.6], y + 0.9, PINK);
+  stage(out, x, z, 1.6, y + 0.4, 32.3, 0.72, 31, d);
+  box(out, 'trim', x - 1.95, x + 1.95, 32.3, 32.75, z - 1.95, z + 1.95, PALE);
+  dome(out, x, z, 32.7, 1.4, 1.7, pick(d, 5, 8, 12, 18), DEEP);
+  if (d > 1) {
+    for (const a of [-1, 1]) for (const b of [-1, 1]) spike(out, x + a * 1.65, z + b * 1.65, 32.7, 1.6, 0.26);
+    spike(out, x, z, 34.2, 1.0, 0.2);
+  }
+}
+
+function spine(out, d) {
+  const top = 26.7;
+  const S = mass(out, [-7.3, 7.2, -31.8, 21.6], 25.7, top, 'ew');
+  const M = mass(out, [-10.2, 9.6, -17.2, 9.4], 25.72, top, 'nesw');
+  const all = [0, 1, 2, 3, 4, 5, 6], up = [2, 3, 4, 5, 6];
+  // recessed lengths of the spine
+  rooms(out, S.w, all, d, { from: 0.4, to: 14.4, seed: 1 });
+  rooms(out, S.w, all, d, { from: 41.4, to: 53.2, seed: 2 });
+  rooms(out, S.e, up, d, { from: 0.2, to: 12, seed: 2 });
+  rooms(out, S.e, up, d, { from: 39, to: 53, seed: 0 });
+  // the entrance side and the west side: two gabled flanks and a window column between each and the middle
+  for (const [k, floors] of [['e', up], ['w', all]]) {
+    const [F, l] = M[k], mid = k === 'e' ? 13.4 : 13.2;
+    for (const [a, b] of [[0, 5.2], [l - 5.2, l]]) {
+      if (d > 1) crest(out, F, a, b, top - 0.05, top, 28.1, d);
+      if (d > 1) for (const u of [a + 0.02, b - 0.02]) rib(out, 'wall', F, u - 0.1, u + 0.1, FLOOR, top, -0.1, 0.1, PINK);
+      if (d) for (const f of floors) room(out, F, (a + b) / 2, LEVELS[f], d, { stand: f === 6 ? 2 : f === 4 ? 1 : f === 3 ? 1 : 0 });
+    }
+    if (d) for (const f of floors) for (const s of [-1, 1]) room(out, F, mid + s * 6.1, LEVELS[f], d);
+    pots(out, F, [6.6, l - 6.6], top, d);
+  }
+  // the raised block across the roof and its western gable with the great shield
+  const T = mass(out, [-10.4, 4.4, -8, 0], 30.5, 31.2, 'nsw');
+  crest(out, T.w[0], 0, 8, 31.15, 31.2, 33, d);
+  if (d) {
+    const F = T.w[0];
+    for (const f of [0, 1, 2, 3, 4, 5]) for (const u of [2.15, 4, 5.85]) {
+      flat(out, 'glass', F, u - 0.5, u + 0.5, LEVELS[f] - 0.1, LEVELS[f] + 2, 0.06, GLASS);
+      if (d > 1 && f === 5) rib(out, 'trim', F, u - 0.95, u - 0.75, LEVELS[2], 22.4, 0, 0.18, PALE);
+    }
+    if (d > 1) {
+      rib(out, 'trim', F, 6.6, 6.8, LEVELS[2], 22.4, 0, 0.18, PALE);
+      course(out, F, 0.9, 7.1, 22.4, 22.9, 0.5, DEEP);
+      for (const s of [-1, 1]) fan(out, 'trim', [[0.2, 22.95], [2.9, 22.95], [2.7, 24.6], [1.9, 25.7], [0.2, 26.4]].map(([a, b]) => F.P(4 + s * a, b, 0.16)).slice()[s > 0 ? 'slice' : 'reverse'](), DEEP);
+    }
+    arms(out, F, 4, 24.7, 1.35, d);
+    for (const [G, l] of [T.n, T.s]) for (const u of [3.4, 7.8, 11.6]) flat(out, 'glass', G, u - 0.45, u + 0.45, 27.9, 29.2, 0.06, GLASS);
+  }
+  if (d) box(out, 'wall', -9, -4.7, 25.6, 28.5, -13, -7.9, PALE, false);
+  bellTower(out, d);
+}
+/** The bell tower over the entrance. */
+function bellTower(out, d) {
+  const [x0, x1, z0, z1] = [4.2, 12.4, -8, 0], cx = 8.4, cz = -4;
+  box(out, 'wall', x0, x1, FLOOR, 32.3, z0, z1, PINK, false);
+  const W = walls(x0, x1, z0, z1), F = W.e[0];
+  const ringAt = (y, Y, e, color = PALE) => box(out, 'trim', x0 - e, x1 + e, y, Y, z0 - e, z1 + e, color);
+  if (d) ringAt(32.1, 32.45, 0.18);
+  if (d > 1) ringAt(31.3, 31.45, 0.1);
+  arms(out, F, 4, 28.2, 1.3, d);
+  if (d) {
+    triple(out, F, 4, 22.9, d, { round: true, h: 2.5, gap: 1.35 });
+    triple(out, F, 4, 19.5, d, { h: 2.3, gap: 1.35 });
+    triple(out, F, 4, 10.7, d, { round: true, h: 3, gap: 1.35 });
+    for (const u of [2.6, 4, 5.4]) flat(out, 'glass', F, u - 0.4, u + 0.4, 16.2, 17.2, 0.06, GLASS);
+  }
+  if (d > 1) balcony(out, F, 4, 19.35, d, true, 2.5);
+  if (d > 1) for (const s of [-1, 1]) { // scrolls against the flanks
+    const G = W.e[0], n = pick(d, 0, 0, 8, 14), rim = (e) => Array.from({ length: n + 1 }, (_, i) => G.P(4 + s * 4.75 + 0.72 * Math.cos((i / n) * 6.28318), 27.2 + 0.72 * Math.sin((i / n) * 6.28318), e));
+    const [f, b] = [rim(-2.75), rim(-3.2)];
+    fan(out, 'trim', f.slice(0, -1), PALE);
+    fan(out, 'trim', b.slice(0, -1).reverse(), PALE);
+    for (let i = 0; i < n; i++) quad4(out, 'trim', f[i + 1], f[i], b[i], b[i + 1], PALE);
+  }
+  // open stage with pedimented arches, buttress scrolls, lantern, dome and finial
+  stage(out, cx, cz, 2.65, 32.4, 36.7, 0.95, 34.7, d);
+  box(out, 'trim', cx - 3, cx + 3, 36.6, 37.1, cz - 3, cz + 3, PALE);
+  hip(out, 'trim', [cx - 3, cz - 3, cx + 3, cz + 3], 37.1, [cx - 1.6, cz - 1.6, cx + 1.6, cz + 1.6], 38.2, PALE);
+  if (d > 1) {
+    for (const [G, l] of Object.values(walls(cx - 2.65, cx + 2.65, cz - 2.65, cz + 2.65))) gable(out, G, l / 2, 1.5, 35.9, 0.7, 0.35, PALE);
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      spike(out, cx + a * 3.75, cz + b * 3.7, 32.4, 2.3, 0.34);
+      for (const [p, q, w] of [[[2.6, 34.6], [3.1, 33.6], 0.5], [[3.0, 33.8], [3.5, 32.7], 0.5]]) rod(out, 'trim', [cx + a * p[0], p[1], cz + b * p[0]], [cx + a * q[0], q[1], cz + b * q[0]], w, PALE, { caps: true });
+    }
+  }
+  stage(out, cx, cz, 1.35, 38, 40.4, 0.5, 39.4, d);
+  box(out, 'trim', cx - 1.6, cx + 1.6, 40.4, 40.75, cz - 1.6, cz + 1.6, PALE);
+  dome(out, cx, cz, 40.7, 1.2, 1.5, pick(d, 5, 8, 12, 18), DEEP);
+  spike(out, cx, cz, 42, 1.4, 0.3);
+  if (d > 1) for (const a of [-1, 1]) for (const b of [-1, 1]) spike(out, cx + a * 1.35, cz + b * 1.35, 40.7, 1.1, 0.2);
+}
+
+/** An opening's outline with an elliptical head. */
+const vault = ({ u, half, low, spring, rise }, n) => [[u - half, low], ...Array.from({ length: n + 1 }, (_, i) => [u - half * Math.cos((i / n) * Math.PI), spring + rise * Math.sin((i / n) * Math.PI)]), [u + half, low]];
+/** A wall with vaulted openings: the face and the soffits. */
+function vaults(out, F, a, b, y0, y1, list, d, deep, n) {
+  let at = a;
+  for (const o of list) {
+    flat(out, 'wall', F, at, o.u - o.half, y0, y1, d, PINK);
+    const p = vault({ ...o, low: y0 }, n);
+    for (let i = 0; i + 1 < p.length; i++) if (p[i + 1][0] - p[i][0] > 1e-6) quad4(out, 'wall', F.P(...p[i], d), F.P(...p[i + 1], d), F.P(p[i + 1][0], y1, d), F.P(p[i][0], y1, d), PINK);
+    reveal(out, 'wall', F, p, p, d, d - deep, PALE);
+    at = o.u + o.half;
+  }
+  flat(out, 'wall', F, at, b, y0, y1, d, PINK);
+}
+/** The name in script on the loggia: strokes on a slanted grid. */
+const SCRIPT = [
+  [[0, 0], [0.5, 2], [1.3, 1.9], [1.3, 1.3], [0.4, 1.05], [1.4, 0]], [[-0.3, 1.5], [0.3, 2.1], [0.9, 2.15]],
+  [[2.2, 0.9], [1.8, 0.5], [2.1, 0], [2.6, 0.3], [2.5, 0.8], [2.2, 0.9]],
+  [[3, 0.9], [3, 0.2], [3.5, 0.1], [3.7, 0.9], [3.3, -0.8], [2.8, -0.7], [4.2, 0.3]],
+  [[4.9, 0.8], [4.4, 0.7], [4.3, 0.1], [4.8, 0.2], [4.9, 0.8], [4.95, 0]],
+  [[5.3, 0.1], [5.6, 2], [5.8, 1.9], [5.4, 0.3], [5.7, 0]],
+  [[7.4, 0], [7.9, 2]], [[9, 2.1], [8.6, 0]], [[6.9, 0.7], [7.4, 1], [8.9, 1]],
+  [[9.8, 0.8], [9.3, 0.7], [9.2, 0.1], [9.7, 0.2], [9.8, 0.8], [9.9, 0]],
+  [[10.3, 0.9], [10.5, 0.1], [10.9, 0.7], [11.1, 0.1], [11.5, 0.9]],
+  [[12.3, 0.8], [11.8, 0.7], [11.7, 0.1], [12.2, 0.2], [12.3, 0.8], [12.4, 0]],
+  [[12.8, 0.8], [12.8, 0]], [[13.3, 0.8], [13.3, 0]],
+  [[14.3, 0.8], [13.8, 0.7], [13.7, 0.1], [14.2, 0.2], [14.3, 0.8], [14.4, 0]],
+  [[14.8, 0.8], [14.8, 0]], [[14.8, 0.5], [15.3, 0.8], [15.4, 0], [15.8, 0.1]],
+];
+function loggia(out, d) {
+  const [x0, x1, z0, z1] = [9.6, 20.7, -22, 15], F = wallFace([x1, z1], [x1, z0]), l = z1 - z0, mid = z1 + 4, base = 1.2, top = 8.1;
+  const list = [{ u: mid - 11.4, half: 2.05 }, { u: mid - 6.1, half: 2.05 }, { u: mid, half: 3.4 }, { u: mid + 6.1, half: 2.05 }, { u: mid + 11.4, half: 2.05 }].map((o) => ({ ...o, spring: 3.9, rise: 2.05 }));
+  if (d < 2) {
+    box(out, 'wall', 7, x1, FLOOR, 7.5, z0, z1, PINK, false);
+    for (const o of list) if (d) pane(out, 'glass', F, vault({ ...o, low: base }, 4), 0.06, SHADE);
   } else {
-    let at = 0;
-    for (const u of [...open, null]) {
-      const end = u === null ? x1 - x0 : u - h;
-      fbox(out, 'stucco', F, at, end, -1.2, head, -0.9, 0, PINK);
-      at = u === null ? end : u + h;
-    }
-    fbox(out, 'stucco', F, 0, x1 - x0, head, top, -0.9, 0, PINK, { bottom: true });
-    for (const [x, s] of [[x0, 1], [x1, -1]]) box(out, 'stucco', x, x + s * 0.5, zb, zf - 0.9, -1.2, top, PINK, { bottom: false });
-    box(out, 'flat', x0 + 0.5, x1 - 0.5, zb, zf - 0.9, head, head + 0.4, CREAM);
-    box(out, 'flat', x0, x1, zb, zf, -1.2, 0.08, FLOOR, { bottom: false });
-    // The lobby wall behind with its arches and steps.
-    const W = wallFace([x0, zb], [x1, zb]);
-    pane(out, 'trim', W, 0.5, x1 - x0 - 0.5, 0, head, 0.05, CREAM);
-    for (const u of open) {
-      fan(out, 'glass', [[u - 1.45, 0.1], [u + 1.45, 0.1], ...roundArch(1.45, detail === 3 ? 14 : 8).reverse().map(([a, y]) => [u + a, 3.3 + y])].map(([a, y]) => W.P(a, y, 0.1)), DARK);
-      // Blinds of clear film in the heads of the openings.
-      fbox(out, 'paint', F, u - h, u + h, 3.55, 3.75, -0.4, -0.3, TEAL, { bottom: true });
-      if (detail === 3) pane(out, 'glass', F, u - h, u + h, 3.75, head, -0.35, rgb('8fa3ac'));
-    }
-    if (detail === 3) for (let i = 0; i < 4; i++) fbox(out, 'flat', W, mid - 1.8, mid + 1.8, 0.08, 0.7 - i * 0.16, 0, 0.6 + i * 0.32, FLOOR);
-    pane(out, 'glass', F, 1.2, 2.1, 1.2, 3.4, 0.05, DARK);
+    box(out, 'trim', x0 - 0.5, x1, FLOOR, base, z0, z1, STEP, false);
+    vaults(out, F, 0, l, base, 7.5, list, 0, 0.7, pick(d, 0, 0, 8, 14));
+    // inside: the ceiling, the dim back wall with its doors, the ends
+    box(out, 'trim', x0 - 0.3, x1 - 0.1, 6.9, 7.45, z0 + 0.1, z1 - 0.1, CREAM);
+    const back = wallFace([x1 - 6.8, z1], [x1 - 6.8, z0]);
+    flat(out, 'trim', back, 0, l, base, 6.95, 0, CREAM);
+    for (const u of [mid - 11.4, mid, mid + 11.4]) flat(out, 'glass', back, u - 1.7, u + 1.7, base, 4.9, 0.06, SHADE);
+    for (const z of [z0, z1 - 0.4]) box(out, 'wall', x0, x1 - 0.02, FLOOR, 7.5, z, z + 0.4, PINK, false);
+    // the inner face of the arcade
+    const I = wallFace([x1 - 0.7, z0], [x1 - 0.7, z1]);
+    vaults(out, I, 0.4, l - 0.4, base, 7, list.map((o) => ({ ...o, u: l - o.u })).reverse(), 0, 0.001, pick(d, 0, 0, 8, 14));
   }
-  if (detail === 0) return;
-  // Terrace roof.
-  const T = wallFace([AX - 7, zf - 2.4], [AX + 7, zf - 2.4]);
-  fbox(out, 'tile', T, -0.4, 14.4, 10.1, 10.45, -3.8, 0.35, TILE, { bottom: true });
-  if (detail > 1) for (const u of [0.1, 4.6, 9.4, 13.9]) fbox(out, 'trim', T, u - 0.12, u + 0.12, 7.2, 10.1, -0.3, -0.06, CREAM);
+  mass(out, [7.1, x1, z0, z1], 7.55, top, 'nes', { foot: 7.4 });
+  if (d > 1) {
+    course(out, F, 0, l, top - 0.12, top + 0.06, 0.12);
+    for (const u of [mid - 14.1, mid - 8.75, mid - 3.75, mid + 3.75, mid + 8.75, mid + 14.1]) fbox(out, 'trim', F, u - 0.52, u + 0.52, 3.62, 3.95, -0.05, 0.14, PALE, { bottom: true });
+    for (const s of [-1, 1]) { // the painted panels beside the great arch
+      const u = mid + s * 4.35;
+      fbox(out, 'trim', F, u - 0.42, u + 0.42, 4.9, top + 0.25, -0.05, 0.42, PALE, { bottom: true });
+      flat(out, 'trim', F, u - 0.27, u + 0.27, 5.4, top - 0.2, 0.47, TEAL);
+      flat(out, 'trim', F, u - 0.17, u + 0.17, 5.5, 6.3, 0.52, BLUE);
+      if (d > 2) for (const y of [6.7, 7.15, 7.6]) knob(out, F.P(u, y, 0.5), 0.15, CREAM);
+    }
+    const k = 0.42, w = 15.8 * k * 0.9;
+    for (const line of SCRIPT) for (let i = 0; i + 1 < line.length; i++) {
+      const at = ([a, b]) => [mid - w / 2 + (a + b * 0.3) * k * 0.9, 6.75 + b * k];
+      strip(out, 'trim', F, at(line[i]), at(line[i + 1]), 0.16, 0.1, TEAL);
+    }
+    flight(out, 'trim', F, mid - 3.3, mid + 3.3, 0, base, 0, 2.8, 6, STEP, -0.6);
+    for (const s of [-1, 1]) fbox(out, 'trim', F, mid + s * 3.9 - 0.6, mid + s * 3.9 + 0.6, -0.6, base + 0.15, -0.05, 2.4, PINK);
+  }
+  // lower rooms beside it
+  mass(out, [7.1, 15.6, -31.8, -22], 7.2, 7.9, 'ne');
+  mass(out, [7.1, 13.6, 15, 21.6], 7.2, 7.9, 'e');
+  // the corridor along the south bar to the newer tower next door
+  const C = mass(out, [13.5, 59.9, 15, 21.5], 4.6, 5.1, 'new');
+  if (d) for (const u of spread(46.4, d > 1 ? 13 : 8)) pane(out, 'glass', C.n[0], arch({ u, half: 1.25, low: 0.3, spring: 2.4, round: true }, pick(d, 0, 1, 3, 5)), 0.06, SHADE);
+  const D = mass(out, [50.9, 59.6, 21.4, 36.4], 7.4, 7.9, 'esw');
+  if (d) flat(out, 'glass', D.s[0], 1, D.s[1] - 1, 0.4, 3.4, 0.06, GLASS);
+}
+/** The tiled porch on the west side. */
+function porch(out, d) {
+  const r = [-23, -12.4, -11.7, 4.7], W = walls(...r);
+  box(out, 'wall', -12.5, -10, FLOOR, 6.9, -14, 14, PINK, false);
+  if (d < 2) box(out, 'wall', r[0], r[1], FLOOR, 9, r[2], r[3], PINK, false);
+  for (const k of ['w', 'n', 's']) {
+    const [F, l] = W[k], list = (k === 'w' ? [3.2, 8.2, 13.2] : [5.3]).map((u) => ({ u, half: 1.9, spring: 4, rise: 1.9 }));
+    if (d < 2) { if (d) for (const o of list) pane(out, 'glass', F, vault({ ...o, low: 0 }, 4), 0.06, SHADE); continue; }
+    vaults(out, F, 0, l, FLOOR, 9, list, 0, 0.7, pick(d, 0, 0, 8, 12));
+    vaults(out, { P: (u, y, e) => F.P(l - u, y, e) }, 0.7, l - 0.7, FLOOR, 8.6, list.map((o) => ({ ...o, u: l - o.u })).reverse(), -0.7, 0.001, pick(d, 0, 0, 8, 12));
+  }
+  if (d > 1) {
+    box(out, 'trim', r[0] + 0.6, r[1], 7.8, 8.9, r[2] + 0.6, r[3] - 0.6, CREAM);
+    box(out, 'trim', r[0] + 0.7, r[1], FLOOR, 0.12, r[2] + 0.7, r[3] - 0.7, STEP, false);
+  }
+  tileHip(out, r, 9.05, 11.4, [2.4, 3.2], d, 0.5);
 }
 
-/** Crest of the seaward gable: a shield in a wreath over two shells under a bow. */
-function crest(out, F, u, y, detail) {
-  if (detail < 2) {
-    pane(out, 'paint', F, u - 0.8, u + 0.8, y + 2.3, y + 4.9, 0.05, TEAL);
-    pane(out, 'paint', F, u - 2.8, u + 2.8, y, y + 1.7, 0.05, BLUE);
-    return;
-  }
-  const n = detail === 3 ? 16 : 8,
-    disc = (cy, rx, ry, d, color, k = n) => fan(out, 'paint', Array.from({ length: k }, (_, i) => F.P(u + rx * Math.cos((i / k) * 2 * Math.PI), cy + ry * Math.sin((i / k) * 2 * Math.PI), d)), color);
-  // Wreath, shield, crown.
-  if (detail === 3) for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * 2 * Math.PI, c = F.P(u + 0.78 * Math.cos(a), y + 3.55 + 1.12 * Math.sin(a), 0.1);
-    lathe(out, 'paint', [c[0], c[2]], [[c[1] - 0.24, 0.05, 0.05], [c[1], 0.26, 0.18], [c[1] + 0.24, 0.05, 0.05]], 5, TEAL, { capBottom: true });
-  }
-  disc(y + 3.55, 0.95, 1.35, 0.1, TEAL);
-  disc(y + 3.55, 0.66, 0.98, 0.16, PALE);
-  fan(out, 'paint', [[-0.42, 4.1], [-0.42, 3.4], [0, 2.95], [0.42, 3.4], [0.42, 4.1]].map(([a, b]) => F.P(u + a, y + b, 0.21)), BLUE);
-  fbox(out, 'paint', F, u - 0.36, u + 0.36, y + 4.55, y + 4.95, 0, 0.24, DEEP, { bottom: true });
-  // The bow and the shells.
-  const steps = detail === 3 ? 10 : 5;
-  for (const s of [-1, 1]) {
-    const arc = (r, i) => {
-      const a = (i / steps) * (Math.PI / 2);
-      return [u + s * (1.35 + r * Math.sin(a) * 0.98), y + r * Math.cos(a)];
-    };
-    for (let i = 0; i < steps; i++) {
-      const [a, b, c, e] = [arc(1.45, i), arc(1.45, i + 1), arc(1.8, i + 1), arc(1.8, i)],
-        P = (p, d) => F.P(p[0], p[1], d),
-        turn = s > 0 ? (l) => l : (l) => l.slice().reverse();
-      quad4(out, 'paint', ...turn([P(a, 0.25), P(b, 0.25), P(c, 0.25), P(e, 0.25)]), BLUE);
-      quad4(out, 'paint', ...turn([P(e, 0.25), P(c, 0.25), P(c, 0), P(e, 0)]), BLUE);
-      quad4(out, 'paint', ...turn([P(b, 0.25), P(a, 0.25), P(a, 0), P(b, 0)]), BLUE);
+function south(out, d) {
+  const top = 26.7, all = [0, 1, 2, 3, 4, 5, 6], low = [0, 1, 2, 3, 4], up = [2, 3, 4, 5, 6];
+  const W = mass(out, [-14.3, 13.6, 21.5, 35.7], 25.8, top, 'nesw');
+  // the great gable to the sea
+  const M = mass(out, [-7.5, 6.6, 35.6, 40.9], 25.8, 28.6, 'ew');
+  const F = M.s[0], l = M.s[1], mid = l / 2;
+  fbox(out, 'wall', F, 0, l, 25.7, 28.6, -0.6, 0, PINK);
+  crest(out, F, 0, l, 28.55, 28.6, 31.3, d, { back: -0.6 });
+  if (d) {
+    for (const f of up) {
+      for (const s of [-1, 1]) room(out, F, mid + s * 4.7, LEVELS[f], d, { half: 1.1, shade: false });
+      triple(out, F, mid, LEVELS[f] - 0.15, d, { h: 1.95, gap: 1.3, half: 0.58 });
     }
-    const shell = Array.from({ length: steps + 1 }, (_, i) => arc(1.35, i));
-    fan(out, 'paint', (s > 0 ? [[u + s * 1.35, y], ...shell.slice().reverse()] : [[u + s * 1.35, y], ...shell]).map((p) => F.P(p[0], p[1], 0.1)), BLUE);
-    if (detail === 3) for (let i = 1; i < 6; i++) {
-      const a = (i / 6) * (Math.PI / 2), c = Math.cos(a), k = Math.sin(a), p = (r, o) => F.P(u + s * (1.35 + r * k * 0.98 + o * c), y + r * c - o * k, 0.15);
-      quad4(out, 'paint', p(0.15, -0.03), p(0.15, 0.03), p(1.3, 0.06), p(1.3, -0.06), rgb('9dabd6'));
-    }
+    for (const f of all) for (const u of [2.3, 4.9]) room(out, W.s[0], u, LEVELS[f], d, { stand: u < 3 && f > 1 && f < 5 ? 1 : 0, half: u < 3 ? 0.62 : 0.3, shade: u < 3 });
+    for (const f of all) for (const u of [2.3, 4.9]) room(out, W.s[0], 27.9 - u, LEVELS[f], d, { stand: u < 3 && f > 1 && f < 5 ? 1 : 0, half: u < 3 ? 0.62 : 0.3, shade: u < 3 });
   }
-  disc(y + 0.7, 0.55, 0.42, 0.14, TEAL, 8);
-  fbox(out, 'trim', F, u - 3.1, u + 3.1, y - 0.22, y, 0, 0.35, PALE, { bottom: true });
-  for (const s of [-1, 1]) fbox(out, 'paint', F, u + s * 2.55 - 0.35, u + s * 2.55 + 0.35, y - 0.95, y - 0.25, 0, 0.22, TEAL, { bottom: true });
+  if (d > 1) for (const s of [-1, 1]) rib(out, 'trim', F, mid + s * 2.35 - 0.2, mid + s * 2.35 + 0.2, 10, 25.5, 0, 0.16, PALE);
+  arms(out, F, mid, 28.9, 1.05, d);
+  if (d) for (const s of [-1, 1]) { // two blue shells over the middle window
+    const n = pick(d, 0, 3, 5, 8);
+    const at = (i) => F.P(mid + s * (1.05 + 2 * Math.sin((i / n) * 1.5708)), 25.95 + 1.55 * Math.cos((i / n) * 1.5708), 0.2);
+    for (let i = 0; i < n; i++) tri(out, 'trim', F.P(mid + s * 1.05, 25.95, 0.2), ...(s > 0 ? [at(i + 1), at(i)] : [at(i), at(i + 1)]), i % 2 ? POT : BLUE);
+  }
+  for (const k of ['e', 'w']) rooms(out, W[k], [5, 6], d, { from: 0.6, to: 13.6, seed: 2 });
+  lookout(out, [-10.1, -3, 21.6, 28.4], 25.7, 31.2, 32.9, d, { half: 0.42 });
+  lookout(out, [5.2, 9.2, 21.7, 28], 25.7, 31, 31.9, d, { half: 0.35, n: 2 });
+  // the western bar and its end pavilion under a tiled hip
+  const B = mass(out, [-39.6, -14.2, 21.7, 35.7], 18.6, 19.9, 'ns');
+  rooms(out, B.n, low, d, { seed: 1 });
+  rooms(out, B.s, up.slice(0, 3), d, { seed: 3 });
+  pots(out, B.s[0], spread(25, 7), 19.9, d);
+  pots(out, B.n[0], spread(25, 7), 19.9, d);
+  const r = [-49.7, -39.5, 19.8, 37.7], P = walls(...r);
+  box(out, 'wall', r[0], r[1], FLOOR, 21.1, r[2], r[3], PINK, false);
+  tileHip(out, r, 21.1, 23.7, undefined, d, 0.5);
+  for (const k of ['n', 's', 'w']) rooms(out, P[k], low, d, { from: 0.6, to: P[k][1] - 0.6, seed: 2, pitch: 4.4 });
+  // the eastern bar and the wing to the beach
+  const E = mass(out, [13.5, 47, 21.5, 35.7], 18.6, 19.9, 'nse');
+  rooms(out, E.n, [1, 2, 3, 4], d, { from: 8, seed: 0 });
+  rooms(out, E.s, up.slice(0, 3), d, { to: 13.4, seed: 1 });
+  rooms(out, E.e, [1, 2, 3, 4], d, { seed: 1 });
+  const G = mass(out, [31, 47.2, 35.6, 69.5], 18.6, 19.9, 'esw');
+  rooms(out, G.e, up.slice(0, 3), d, { from: 1, seed: 1 });
+  rooms(out, G.w, up.slice(0, 3), d, { from: 4.8, seed: 2 });
+  crest(out, G.s[0], 3, 13.2, 19.85, 19.9, 21.6, d);
+  arms(out, G.s[0], 8.1, 19.4, 0.8, d);
+  if (d) for (const f of [2, 3, 4]) for (const u of [2.4, 6.3, 9.9, 13.8]) room(out, G.s[0], u, LEVELS[f], d, { stand: f === 4 ? 2 : 0 });
+  pots(out, G.w[0], spread(30, 6, 4), 19.9, d);
+  pots(out, G.e[0], spread(33, 7), 19.9, d);
+  pots(out, E.n[0], spread(24, 6, 8.5), 19.9, d);
+  const cut = wallFace([26.6, 35.7], [31, 40.2]);
+  flat(out, 'wall', cut, 0, Math.hypot(4.4, 4.5), FLOOR, 19.9, 0, PINK);
+  fan(out, 'deck', [[26.6, 35.6], [31, 40.2], [31.1, 35.6]].map(([x, z]) => [x, 19.85, z]), DECK);
+  for (const f of [2, 3, 4]) if (d) room(out, cut, 3.1, LEVELS[f], d);
+  // the round turret with its cone, a machine room
+  lathe(out, 'wall', [43.2, 25.2], [[18.5, 3.7, 3.7], [21.4, 3.7, 3.7]], pick(d, 6, 8, 12, 20), PINK, { capTop: false });
+  lathe(out, 'tile', [43.2, 25.2], [[21.4, 4.1, 4.1], [25, 0, 0]], pick(d, 6, 8, 12, 20), TILE, { capTop: false, capBottom: true });
+  if (d) box(out, 'wall', 36, 39.4, 18.5, 22, 29, 32.4, PALE, false);
+  lanais(out, d);
 }
-/** The scrolled ornament over the top windows of the wing ends. */
-function scrolls(out, F, u, y, detail) {
-  if (detail < 2) return;
-  for (const s of [-1, 1]) {
-    fbox(out, 'paint', F, u + s * 0.75 - 0.42, u + s * 0.75 + 0.42, y + 0.42, y + 0.58, 0, 0.12, DEEP, { bottom: true });
-    if (detail === 3) {
-      fbox(out, 'paint', F, u + s * 1.1 - 0.08, u + s * 1.1 + 0.08, y + 0.05, y + 0.45, 0, 0.12, DEEP, { bottom: true });
-      fbox(out, 'paint', F, u + s * 0.5 - 0.08, u + s * 0.5 + 0.08, y + 0.1, y + 0.45, 0, 0.12, DEEP, { bottom: true });
-    }
+/** A long lounge on a lower wall: a dark band of windows under a shallow roof. */
+function gallery(out, [x0, x1, z0, z1], sides, d, { y = 7.3, Y = 9.7, top = 10.3 } = {}) {
+  box(out, 'wall', x0, x1, FLOOR, top - 0.35, z0, z1, PINK, false);
+  box(out, 'deck', x0 - 0.35, x1 + 0.35, top - 0.35, top, z0 - (sides.includes('n') ? 0.35 : 0), z1 + 0.35, BROWN);
+  if (!d) return;
+  const W = walls(x0, x1, z0, z1);
+  for (const k of sides) {
+    flat(out, 'glass', W[k][0], 0.3, W[k][1] - 0.3, y, Y, 0.06, GLASS);
+    if (d > 2) for (const u of spread(W[k][1], Math.round(W[k][1] / 2.2))) flat(out, 'trim', W[k][0], u - 0.06, u + 0.06, y, Y, 0.12, BROWN);
+    if (d > 1) for (const u of spread(W[k][1], Math.max(1, Math.round(W[k][1] / 6)))) flat(out, 'glass', W[k][0], u - 1.4, u + 1.4, 0.6, 3.6, 0.06, GLASS);
   }
-  fbox(out, 'paint', F, u - 0.14, u + 0.14, y, y + 1.1, 0, 0.16, TEAL, { bottom: true });
 }
-
-const HIGH = 22.9; // parapet of the spine
-const LOW = 16.9; // parapet of the wings
-/** The seaward block with the crest and the spine behind it. */
-function spine(out, detail) {
-  const xl = AX - 12.3, xr = AX + 12.3, zs = 39.9, zn = 26.8;
-  mass(out, xl, xr, zn, zs, -1.2, HIGH, detail);
-  // Steps forward to the crest bay.
-  const S = walls(AX - 8.35, AX + 8.35, 39.9, 41), C = walls(AX - 6.35, AX + 6.35, 41, 43.2);
-  box(out, 'stucco', AX - 8.35, AX + 8.35, 38, 41, -1.2, 23.3, PINK, { bottom: false });
-  box(out, 'stucco', AX - 6.35, AX + 6.35, 40.5, 43.2, -1.2, 24.6, PINK, { bottom: false });
-  const half = [[6.35, 25.2], [4.95, 25.2], [4.7, 25.85], [4, 26.05], [3.3, 26.5], [2.7, 27.25], [2.1, 27.65], [1.3, 27.95], [0, 28.1]],
-    keep = pick(detail, [0, 1, 5, 8], [0, 1, 4, 6, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8]),
-    side = keep.map((i) => half[i]),
-    profile = [...side.map(([u, y]) => [6.35 - u, y]), ...side.slice(0, -1).reverse().map(([u, y]) => [6.35 + u, y])];
-  shaped(out, C.s, 24, profile, 0.7, PINK);
-  crest(out, C.s, 6.35, 22, detail);
-  rows(out, C.s, TOP.slice(1), [[1.9, 'c'], [6.35, 't'], [10.8, 'c']], detail);
-  for (const F of [C.e, C.w]) rows(out, F, TOP.slice(1), [[1.1, 'n']], detail);
-  rows(out, S.s, TOP.slice(1), [[1, 'n'], [15.7, 'n']], detail);
-  const B = walls(xl, xr, zn, zs);
-  rows(out, B.s, TOP, [[1.9, 'a'], [22.7, 'a']], detail);
-  rows(out, B.e, TOP, [[2.2, 'a'], [6.2, 'n'], [9.6, 'a']], detail);
-  rows(out, B.w, TOP.slice(3), [[2.4, 'a'], [6.4, 'n'], [10.4, 'a']], detail);
-  rows(out, B.n, TOP.slice(3), [[2.2, 'a'], [22, 'a']], detail);
-  pots(out, B.e, HIGH, [8], detail);
-  // The spine itself.
-  const wx = -10.4, ex = 7.8, nz = -28;
-  mass(out, wx, ex, nz, zn, -1.2, 22.3, detail);
-  const W = walls(wx, ex, nz, zn);
-  rows(out, W.w, TOP, [2, 5.4, 9, 12.4].map((u, i) => [u, i === 2 ? 'n' : 'a']).concat([[39, 'a'], [42.6, 'n'], [46, 'a'], [49.6, 'a'], [53, 'a']]), detail);
-  rows(out, W.e, TOP, [2, 5.6, 9, 32, 35.6, 39, 42.6, 46.2, 50, 53].map((u, i) => [u, i % 3 === 2 ? 'n' : 'a']), detail);
-  pots(out, W.w, 22.3, [5, 12, 44, 52], detail);
-  pots(out, W.e, 22.3, [4, 36, 46], detail);
-  // Projecting bay of the west side.
-  mass(out, -12.6, wx + 0.5, -11.7, 9.1, -1.2, 22.8, detail);
-  const P = walls(-12.6, wx, -11.7, 9.1);
-  rows(out, P.w, TOP, rhythm(20.8, 2.2), detail);
-  // North block, the counterpart of the seaward one.
-  mass(out, xl, xr, -41, nz, -1.2, HIGH, detail);
-  const N = walls(xl, xr, -41, nz);
-  rows(out, N.n, TOP, [2.2, 6.2, 9.4, 12.3, 15.2, 18.4, 22.4].map((u, i) => [u, i === 2 || i === 4 ? 'n' : 'a']), detail);
-  rows(out, N.e, TOP.slice(3), [[2.4, 'a'], [6.4, 'n'], [10.4, 'a']], detail);
-  rows(out, N.w, TOP.slice(3), [[2.4, 'a'], [6.4, 'n'], [10.4, 'a']], detail);
-  // Two stair towers with tiled roofs on the seaward block.
-  for (const [x0, x1, z0, z1, y, rise, wins] of [[AX - 5.8, AX + 0.4, 30.4, 35.4, 26.4, 1.25, 1], [5, 9.2, 26.9, 31, 26, 1, 1]]) {
-    box(out, 'stucco', x0, x1, z0, z1, 21, y, PINK, { bottom: false });
-    hip(out, x0, x1, z0, z1, y + 0.1, rise, 0.35, detail === 3 ? 3 : Math.min(detail, 2));
-    if (detail < 1 || !wins) continue;
-    for (const F of Object.values(walls(x0, x1, z0, z1)))
-      for (const k of [-1, 0, 1]) {
-        const u = F.length / 2 + k * 0.92, r = 0.3, spring = y - 0.95;
-        if (detail === 1) pane(out, 'glass', F, u - r, u + r, y - 2, y - 0.7, 0.05, DARK);
-        else {
-          fan(out, 'glass', [[u - r, y - 2.1], [u + r, y - 2.1], ...roundArch(r, detail === 3 ? 8 : 4).reverse().map(([a, h]) => [u + a, spring + h])].map(([a, b]) => F.P(a, b, 0.04)), DARK);
-          if (detail === 3) fbox(out, 'trim', F, u - r - 0.1, u + r + 0.1, y - 2.24, y - 2.1, 0, 0.12, PALE, { bottom: true });
-        }
-      }
+/** A flat roof over a polygon with glazed walls. */
+function pavilion(out, pts, h, d, { glass = true, wall = PINK, fascia = CREAM } = {}) {
+  for (let i = 0; i < pts.length; i++) {
+    const [a, b] = [pts[i], pts[(i + 1) % pts.length]], F = wallFace(a, b), l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    flat(out, 'wall', F, 0, l, FLOOR, h - 0.9, 0, wall);
+    fbox(out, 'trim', F, 0, l, h - 0.95, h, -0.3, 0.25, fascia, { bottom: true });
+    if (!d || !glass || l < 3) continue;
+    flat(out, 'glass', F, 0.4, l - 0.4, 0.3, Math.min(4.2, h - 1.3), 0.06, GLASS);
+    if (d > 2) for (const u of spread(l, Math.round(l / 3))) flat(out, 'trim', F, u - 0.07, u + 0.07, 0.3, Math.min(4.2, h - 1.3), 0.12, PALE);
   }
-  if (detail > 1) for (const [x, z] of [[AX - 7.4, 38.6], [AX + 6.6, 37.4]]) {
-    lathe(out, 'paint', [x, z], [[22, 0.09, 0.09], [32, 0.04, 0.04]], detail === 3 ? 6 : 4, CREAM);
+}
+const slab = (out, tris, y, color) => tris.forEach((t) => face(out, 'deck', t.map(([x, z]) => [x, y, z]), [0, 1, 0], color));
+function lanais(out, d) {
+  // the hall with three tall openings to the lawn, a roofed terrace on top of it
+  const H = mass(out, [-10.5, 8.6, 35.7, 48.3], 7.4, 8.2, 'esw');
+  if (d) for (const u of [4.2, 9.55, 14.9]) {
+    flat(out, 'glass', H.s[0], u - 1.8, u + 1.8, 0.2, 6.4, 0.06, GLASS);
+    if (d > 1) { flat(out, 'trim', H.s[0], u - 1.8, u + 1.8, 3.7, 4, 0.12, TEAL); fbox(out, 'trim', H.s[0], u - 2, u + 2, 6.4, 6.6, -0.05, 0.14, PALE, { bottom: true }); }
   }
+  box(out, 'deck', -7.8, 6.9, 10.1, 10.45, 40.8, 46.6, BROWN);
+  for (const x of [-7.4, -2.8, 1.9, 6.5]) if (d) box(out, 'trim', x - 0.16, x + 0.16, 7.3, 10.15, 46, 46.32, CREAM, false);
+  gallery(out, [8.6, 30.9, 35.7, 41], 's', d);
+  gallery(out, [26, 31, 41, 60.6], 'w', d);
+  gallery(out, [47.2, 51, 29, 61], 'e', d);
+  const T = mass(out, [25.4, 52.4, 60.6, 75], 6.4, 7, 'nesw');
+  if (d) for (const k of ['s', 'e', 'w']) for (const u of spread(T[k][1], Math.round(T[k][1] / 4.5))) flat(out, 'glass', T[k][0], u - 1.7, u + 1.7, 0.6, 4.4, 0.06, GLASS);
+  if (d > 1) for (const k of ['s', 'e', 'w']) fbox(out, 'trim', T[k][0], 0, T[k][1], 6.7, 7.2, -0.05, 0.22, AWNING, { bottom: true });
+  mass(out, [29, 51.6, 60.5, 72], 7.6, 8, 'nesw', { foot: 6.2 });
+  // the ballroom by the beach
+  const R = [[-42.5, 74], [-53.5, 74], [-53.5, 59], [-50.5, 57], [-50.5, 45], [-43.5, 37.7], [-10.6, 37.7], [-10.6, 48], [-17, 48], [-17, 62], [-23, 62], [-29, 68], [-29, 74]].reverse();
+  pavilion(out, R, 7, d);
+  slab(out, [[[-53.5, 59], [-29, 59], [-29, 74], [-53.5, 74]], [[-53.5, 59], [-50.5, 57], [-29, 57], [-29, 59]], [[-50.5, 45], [-29, 45], [-29, 57], [-50.5, 57]], [[-50.5, 45], [-43.5, 37.7], [-29, 37.7], [-29, 45]], [[-29, 37.7], [-17, 37.7], [-17, 62], [-29, 62]], [[-29, 62], [-23, 62], [-29, 68]], [[-17, 37.7], [-10.6, 37.7], [-10.6, 48], [-17, 48]]], 6.9, DECK);
+  if (d > 1) for (const [a, b] of [[[-49, 45.5], [-31, 61.5]], [[-49.5, 57], [-38.5, 68]], [[-43.5, 41.5], [-24.5, 59.5]], [[-34, 41], [-24, 51.5]], [[-44, 41], [-34, 41]], [[-49, 46], [-49.5, 57]]]) rod(out, 'deck', [a[0], 7.2, a[1]], [b[0], 7.2, b[1]], 0.9, CREAM, { caps: true });
+  // kitchens and shops to the west
+  const K = [[-62, 60.5], [-53.4, 60.5], [-50.4, 57], [-50.4, 45], [-44, 38], [-49.8, 36.5], [-57.3, 33.5], [-62, 40]];
+  pavilion(out, K, 4.9, d, { glass: false });
+  slab(out, [[[-62, 40], [-50.4, 45], [-50.4, 57], [-53.4, 60.5], [-62, 60.5]], [[-57.3, 33.5], [-49.8, 36.5], [-44, 38], [-50.4, 45], [-62, 40]]], 4.8, DECK);
+  const Q = [[-64, 13.8], [-71, 23.2], [-57.3, 33.5], [-49.6, 37.4], [-49.6, 23]];
+  pavilion(out, Q, 7.4, d, { glass: false });
+  slab(out, [[[-64, 13.8], [-71, 23.2], [-57.3, 33.5], [-49.6, 23]], [[-57.3, 33.5], [-49.6, 37.4], [-49.6, 23]]], 7.3, DECK);
 }
 
-/** The garden front: shaped gables either side of the tower, and its open belfry. */
-function towerFront(out, detail) {
-  const cz = 7.2, ex = 10.3, x1 = 13.5, half = 3.1, body = 26.7;
-  box(out, 'stucco', 7, ex, cz - 10.3, cz + 10.3, -1.2, 21.6, PINK, { bottom: false });
-  const E = walls(7, ex, cz - 10.3, cz + 10.3).e, n = pick(detail, 2, 4, 8, 12);
-  const g = roundGable(2.9, 22.3, 23.8, n).slice(1, -1);
-  // Parapet: a round gable, then a scroll up against the tower; the same mirrored.
-  const left = [[0, 22.3], ...g.map(([u, y]) => [2.6 + u, y]), [5.9, 22.3], [6.3, 22.6], [6.6, 23.3], [7.2, 23.6], [7.2, 24.2]];
-  shaped(out, E, 21.4, left, 0.5, PINK);
-  shaped(out, E, 21.4, left.map(([u, y]) => [20.6 - u, y]).reverse(), 0.5, PINK);
-  rows(out, E, TOP, [[2.4, 'a'], [5.6, 'a'], [15, 'a'], [18.2, 'a']], detail);
-  // Penthouse across the roof, ending in a gable to the west.
-  box(out, 'stucco', -8, 5, cz - 3, cz + 2.9, 21, 25.7, PINK, { bottom: false });
-  const S = walls(-8, 5, cz - 3, cz + 2.9);
-  if (detail > 0) {
-    shaped(out, S.w, 24.8, roundGable(2.95, 25.8, 27, n).map(([u, y]) => [u + 2.95, y]), 0.4, PINK);
-    for (const F of [S.s, S.n]) {
-      pane(out, 'glass', F, 7, 9, 23.1, 24.8, 0.05, GLASS);
-      if (detail === 3) for (const u of [7, 7.97, 8.94]) fbox(out, 'paint', F, u, u + 0.06, 23.1, 24.8, 0, 0.1, TEAL);
-      pane(out, 'glass', F, 2.6, 3.4, 23.4, 24.6, 0.05, GLASS);
-    }
-  }
-  // Tower.
-  box(out, 'stucco', 4.6, x1, cz - half, cz + half, -1.2, body, PINK, { bottom: false });
-  const T = walls(4.6, x1, cz - half, cz + half);
-  if (detail > 0) for (const F of Object.values(T)) {
-    fbox(out, 'trim', F, -0.12, F.length + 0.12, body - 0.35, body, 0, 0.14, PALE, { bottom: true });
-    fbox(out, 'trim', F, -0.06, F.length + 0.06, body - 1.05, body - 0.88, 0, 0.09, PALE, { bottom: true });
-  }
-  rows(out, T.e, TOP, [[1.7, 'a'], [4.5, 'a']], detail);
-  if (detail > 0) {
-    // Crest of the tower.
-    const m = pick(detail, 0, 6, 8, 14);
-    fan(out, 'paint', Array.from({ length: m }, (_, i) => T.e.P(half + 0.68 * Math.cos((i / m) * 2 * Math.PI), 22.9 + 1.2 * Math.sin((i / m) * 2 * Math.PI), 0.08)), TEAL);
-    if (detail > 1) {
-      fan(out, 'paint', [[-0.38, 0.5], [-0.38, -0.25], [0, -0.75], [0.38, -0.25], [0.38, 0.5]].map(([a, b]) => T.e.P(half + a, 23 + b, 0.13)), PALE);
-      fbox(out, 'paint', T.e, half - 0.32, half + 0.32, 23.95, 24.45, 0, 0.16, DEEP, { bottom: true });
-    }
-    pane(out, 'glass', T.s, 1.5, 2.2, 23.4, 24.4, 0.05, GLASS);
-  }
-  belfry(out, [x1 - half, cz], body, detail);
+function build(out, d) {
+  northWing(out, 1, d);
+  northWing(out, -1, d);
+  northBlock(out, d);
+  spine(out, d);
+  loggia(out, d);
+  porch(out, d);
+  south(out, d);
+  if (d) for (const [x, z, y] of [[-10.6, 34.8, 26.7], [6.4, 36.5, 28.6]]) rod(out, 'trim', [x, 25.7, z], [x, y + 7, z], pick(d, 0, 0.3, 0.2, 0.13), CREAM, { caps: true });
 }
-function belfry(out, [cx, cz], y0, detail) {
-  const at = (F) => F, r = 2.45, w = 1.55, top = y0 + 3.7,
-    sides = [facade([cx, cz + r], [1, 0]), facade([cx + r, cz], [0, -1]), facade([cx, cz - r], [-1, 0]), facade([cx - r, cz], [0, 1])],
-    c = r * 0.62,
-    ring = [[-c, r], [c, r], [r, c], [r, -c], [c, -r], [-c, -r], [-r, -c], [-r, c]].map(([x, z]) => [cx + x, cz + z]);
-  box(out, 'trim', cx - 2.8, cx + 2.8, cz - 2.8, cz + 2.8, y0 - 0.05, y0 + 0.12, PALE, { bottom: false });
-  if (detail < 2) {
-    extrude(out, 'stucco', ring, y0, top, PALE);
-    if (detail === 1) for (const F of sides) pane(out, 'glass', F, -0.6, 0.6, y0 + 0.2, y0 + 2.8, 0.05, DARK);
-    else for (const F of sides) pane(out, 'glass', F, -0.6, 0.6, y0 + 0.2, y0 + 2.8, 0.05, DARK);
-  } else {
-    const steps = detail === 3 ? 12 : 6;
-    for (const F of sides) {
-      // An open arch in each side under a small pediment on pilasters.
-      arcade(out, at(F), { u0: -c, u1: c, y0, y1: top, arches: [[0, 0.62, y0 + 2.15]], thick: 0.45, steps, color: PALE, band: DEEP });
-      for (const s of [-1, 1]) fbox(out, 'trim', F, s * 1.12 - 0.16, s * 1.12 + 0.16, y0, y0 + 2.85, 0, 0.18, PALE);
-      const P = (u, y, d) => F.P(u, y, d);
-      fbox(out, 'trim', F, -1.4, 1.4, y0 + 2.85, y0 + 3.02, 0, 0.26, PALE, { bottom: true });
-      for (const s of [-1, 1]) {
-        const a = [s * 1.45, y0 + 3.02], b = [0, y0 + 3.62], up = 0.16,
-          q = [P(a[0], a[1], 0.26), P(b[0], b[1], 0.26), P(b[0], b[1] + up, 0.26), P(a[0], a[1] + up, 0.26)],
-          k = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1] + up, 0), P(a[0], a[1] + up, 0)],
-          t = s < 0 ? (l) => l : (l) => l.slice().reverse();
-        quad4(out, 'trim', ...t(q), PALE);
-        quad4(out, 'trim', ...t([q[3], q[2], k[2], k[3]]), PALE);
-        quad4(out, 'trim', ...t([k[0], k[1], q[1], q[0]]), DEEP);
-      }
-    }
-    // Chamfered corners with a pier, an urn on a volute before each.
-    for (let i = 1; i < 8; i += 2) {
-      const F = wallFace(ring[i], ring[(i + 1) % 8]);
-      fbox(out, 'stucco', F, 0, F.length, y0, top, -0.4, 0, PALE);
-      const o = F.P(F.length / 2, 0, 0.42);
-      lathe(out, 'trim', [o[0], o[2]], detail === 3 ? [[y0 + 0.1, 0.3, 0.3], [y0 + 1.3, 0.24, 0.24], [y0 + 1.4, 0.32, 0.32], [y0 + 1.55, 0.14, 0.14], [y0 + 2, 0.26, 0.26], [y0 + 2.35, 0.1, 0.1], [y0 + 2.7, 0, 0]] : [[y0 + 0.1, 0.3, 0.3], [y0 + 1.4, 0.24, 0.24], [y0 + 2.7, 0, 0]], detail === 3 ? 8 : 5, PALE);
-    }
-    box(out, 'flat', cx - 2.2, cx + 2.2, cz - 2.2, cz + 2.2, y0, y0 + 0.14, DEEP, { bottom: false });
-    // Obelisks at the corners of the tower.
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const o = [cx + sx * 2.72, cz + sz * 2.72];
-      lathe(out, 'trim', o, [[y0, 0.28, 0.28], [y0 + 0.45, 0.28, 0.28], [y0 + 0.5, 0.2, 0.2], [y0 + 1.6, 0.13, 0.13], [y0 + 1.85, 0, 0]], detail === 3 ? 6 : 4, PALE, { rotation: Math.PI / 4 });
-      if (detail === 3) {
-        // The scroll between obelisk and belfry.
-        const d = [-sx, -sz], q = (k, y, s) => [o[0] + d[0] * k + s * 0.09 * d[1], y, o[1] + d[1] * k - s * 0.09 * d[0]],
-          pts = [[0.15, 0.35], [0.4, 0.4], [0.6, 0.7], [0.75, 1.3]];
-        for (let i = 0; i < 3; i++) for (const s of [-1, 1]) {
-          const l = [q(pts[i][0], y0 + 0.1, s), q(pts[i + 1][0], y0 + 0.1, s), q(pts[i + 1][0], y0 + pts[i + 1][1], s), q(pts[i][0], y0 + pts[i][1], s)];
-          quad4(out, 'trim', ...(s > 0 ? l : l.reverse()), PALE);
-        }
-      }
-    }
-  }
-  // Cornice, a hollow curved roof, the little lantern with its balustrade, dome and finial.
-  const turn = Math.PI / 8, k = 1.0;
-  const R = (y, q) => [y, q * k, q * k];
-  lathe(out, 'trim', [cx, cz], detail < 2 ? [R(top, 2.6), R(top + 0.75, 2.75)] : [R(top, 2.6), R(top + 0.25, 2.6), R(top + 0.4, 2.85), R(top + 0.75, 2.85)], 8, PALE, { rotation: turn, capBottom: true });
-  lathe(out, 'stucco', [cx, cz], pick(detail, [R(top + 0.75, 2.6), R(top + 1.8, 1.35)], [R(top + 0.75, 2.7), R(top + 1.2, 1.9), R(top + 1.8, 1.4)], [R(top + 0.75, 2.75), R(top + 1.05, 2.1), R(top + 1.45, 1.6), R(top + 1.8, 1.42)], [R(top + 0.75, 2.75), R(top + 0.95, 2.3), R(top + 1.2, 1.9), R(top + 1.5, 1.6), R(top + 1.8, 1.42)]), 8, PINK, { rotation: turn });
-  const y1 = top + 1.8;
-  if (detail < 2) {
-    lathe(out, 'stucco', [cx, cz], [R(y1 - 0.1, 1.15), R(y1 + 1.75, 1.15)], detail ? 8 : 6, PALE, { rotation: turn });
-    if (detail) for (const F of [facade([cx, cz + 1.07], [1, 0]), facade([cx + 1.07, cz], [0, -1]), facade([cx, cz - 1.07], [-1, 0]), facade([cx - 1.07, cz], [0, 1])]) pane(out, 'glass', F, -0.28, 0.28, y1 + 0.4, y1 + 1.4, 0.05, DARK);
-  } else {
-    for (let i = 0; i < 8; i++) {
-      const a = turn + (i / 8) * 2 * Math.PI;
-      lathe(out, 'stucco', [cx + 1.02 * Math.cos(a), cz + 1.02 * Math.sin(a)], [[y1 - 0.1, 0.2, 0.2], [y1 + 1.6, 0.17, 0.17]], detail === 3 ? 6 : 4, PALE);
-      const b = turn + ((i + 1) / 8) * 2 * Math.PI, F = wallFace([cx + 1.05 * Math.cos(b), cz + 1.05 * Math.sin(b)], [cx + 1.05 * Math.cos(a), cz + 1.05 * Math.sin(a)]);
-      fbox(out, 'trim', F, 0.1, F.length - 0.1, y1 + 0.42, y1 + 0.52, -0.1, 0.04, PALE, { bottom: true });
-      if (detail === 3) for (const u of [0.25, 0.4, 0.55]) fbox(out, 'trim', F, u - 0.04, u + 0.04, y1 - 0.05, y1 + 0.42, -0.07, 0.01, PALE);
-    }
-    lathe(out, 'flat', [cx, cz], [R(y1 - 0.1, 1.3), R(y1 + 0.03, 1.3)], 8, DEEP, { rotation: turn });
-  }
-  const m = pick(detail, 6, 8, 12, 20);
-  lathe(out, 'trim', [cx, cz], [R(y1 + 1.55, 1.3), R(y1 + 1.72, 1.5), R(y1 + 1.9, 1.5)], detail ? 8 : 6, PALE, { rotation: turn, capBottom: true });
-  const dome = pick(detail, [0, 0.6, 1], [0, 0.6, 1], [0, 0.35, 0.65, 0.88, 1], [0, 0.2, 0.4, 0.6, 0.78, 0.92, 1]);
-  lathe(out, 'stucco', [cx, cz], dome.map((h) => [y1 + 1.88 + 1.35 * h, 1.08 * Math.sqrt(Math.max(0, 1 - h * h)), 1.08 * Math.sqrt(Math.max(0, 1 - h * h))]), m, PALE);
-  lathe(out, 'trim', [cx, cz], detail === 3 ? [[y1 + 3.15, 0.12, 0.12], [y1 + 3.45, 0.24, 0.24], [y1 + 3.75, 0.24, 0.24], [y1 + 3.85, 0.1, 0.1], [y1 + 4.45, 0, 0]] : [[y1 + 3.1, 0.2, 0.2], [y1 + 4.45, 0, 0]], detail === 3 ? 8 : 4, PALE);
-}
-
-/** The south-west wing towards the lawn, its end pavilion and the scroll where it meets the spine. */
-function southWest(out, detail) {
-  const x0 = -44.6, x1 = AX - 12.3, zs = 39.9, zn = 26.8;
-  mass(out, x0, x1, zn, zs, -1.2, LOW, detail);
-  const W = walls(x0, x1, zn, zs);
-  const cols = [[12.2, 'a'], [15.8, 'a'], [18.8, 'n'], [21.7, 'a'], [25.4, 'a'], [28.4, 'n'], [31.7, 'a']];
-  rows(out, W.s, WING, cols.map(([u, k]) => [u - 0.6, k]), detail);
-  rows(out, W.n, WING, cols.map(([u, k]) => [33.5 - u + 0.6, k]), detail);
-  pots(out, W.s, LOW, [12.5, 16.3, 22, 26.5], detail);
-  pots(out, W.n, LOW, [6, 11, 17, 21], detail);
-  // End pavilion under a hipped roof.
-  const px = x0 + 9;
-  box(out, 'stucco', x0 - 0.05, px, zn - 1.2, zs + 1.4, -1.2, 17.35, PINK, { bottom: false });
-  hip(out, x0, px, zn - 1.2, zs + 1.4, 17.45, 2.4, 0.5, detail);
-  const P = walls(x0 - 0.05, px, zn - 1.2, zs + 1.4);
-  rows(out, P.s, WING, [[4.5, 'a']], detail);
-  rows(out, P.n, WING, [[4.5, 'a']], detail);
-  rows(out, P.w, WING, [[2.4, 'a'], [7.2, 'a'], [12.6, 'a']], detail);
-  scrolls(out, P.s, 4.5, 15.6, detail);
-  scrolls(out, P.n, 4.5, 15.6, detail);
-  if (detail > 1) box(out, 'stucco', x0 + 3.4, x0 + 4.5, zn + 2.2, zn + 3.4, 17.4, 20.7, PALE);
-  // The scroll up to the six-storey block.
-  if (detail === 0) return;
-  for (const F of [facade([x1 - 1.7, zs], [1, 0]), facade([x1, zn], [-1, 0])]) {
-    const up = F.along[0] > 0, prof = [[0, LOW], [0.12, 17.5], [0.6, 17.85], [1, 18.1], [1.35, 18.8], [1.7, 19.6]];
-    shaped(out, F, LOW - 0.5, up ? prof : prof.map(([u, y]) => [1.7 - u, y]).reverse(), 0.4, PINK, up ? 0.02 : 0.02);
-  }
-}
-
-/** The south-east wing: two round gables to the beach with a tiled bay between them. */
-function southEast(out, detail) {
-  const x0 = 33.6, x1 = 50.1, zf = 70.7, zn = 18, n = pick(detail, 2, 6, 10, 18);
-  mass(out, x0 + 0.1, x1 - 0.1, zn, zf - 6, -1.2, LOW, detail);
-  const E = walls(x0 + 0.1, x1 - 0.1, zn, zf - 6);
-  rows(out, E.e, WING, rhythm(46.7 - 14, 2.4), detail);
-  rows(out, E.w, WING, rhythm(46.7 - 22, 2.4).map(([u, k]) => [u + 22, k]), detail);
-  pots(out, E.e, LOW, [3, 9, 16, 23, 30], detail);
-  pots(out, E.w, LOW, [28, 34, 41], detail);
-  // The gabled end.
-  const w = 5.9;
-  for (const x of [x0, x1 - w]) {
-    box(out, 'stucco', x, x + w, zf - 6.1, zf, -1.2, 17.2, PINK, { bottom: false });
-    const F = walls(x, x + w, zf - 6.1, zf);
-    const gable = roundGable(w / 2, 17.95, 19.4, n).map(([u, y]) => [u + w / 2, y]);
-    shaped(out, F.s, 17, gable, 0.45, PINK);
-    const outer = x === x0 ? F.w : F.e,
-      g2 = roundGable(3.05, 17.95, 19.4, n).map(([u, y]) => [u + 3.05, y]);
-    shaped(out, outer, 17, g2, 0.45, PINK);
-    if (detail > 0) box(out, 'stucco', x === x0 ? x + w - 0.45 : x, x === x0 ? x + w : x + 0.45, zf - 6.1, zf - 0.45, 17, 17.95, PINK, { bottom: false });
-    rows(out, F.s, WING, [[w / 2, 'a']], detail);
-    rows(out, outer, WING, [[3.05, 'a']], detail);
-    scrolls(out, F.s, w / 2, 15.6, detail);
-    scrolls(out, outer, 3.05, 15.6, detail);
-    if (detail > 0) pane(out, 'glass', F.s, w / 2 - 1, w / 2 + 1, 0.5, 3.6, 0.05, GLASS);
-  }
-  const a = x0 + w, b = x1 - w, zc = zf - 0.7;
-  box(out, 'stucco', a - 0.05, b + 0.05, zf - 6.1, zc, -1.2, 15.6, PINK, { bottom: false });
-  const C = wallFace([a, zc], [b, zc]), L = b - a;
-  quad4(out, 'tile', C.P(0, 15.65, 0.35), C.P(L, 15.65, 0.35), C.P(L, 17.9, -2.8), C.P(0, 17.9, -2.8), TILE);
-  quad4(out, 'tile', C.P(L, 15.65, -5.9), C.P(0, 15.65, -5.9), C.P(0, 17.9, -2.8), C.P(L, 17.9, -2.8), TILE);
-  if (detail > 1) fbox(out, 'trim', C, 0, L, 15.45, 15.63, 0, 0.35, DARK, { bottom: true });
-  if (detail === 3) for (let i = 1; i < 10; i++) {
-    const u = (L * i) / 10;
-    quad4(out, 'tile', C.P(u - 0.09, 15.72, 0.32), C.P(u, 15.8, 0.32), C.P(u, 18.02, -2.8), C.P(u - 0.09, 17.94, -2.8), rgb('688789'));
-    quad4(out, 'tile', C.P(u, 15.8, 0.32), C.P(u + 0.09, 15.72, 0.32), C.P(u + 0.09, 17.94, -2.8), C.P(u, 18.02, -2.8), rgb('54706f'));
-  }
-  if (detail > 0) for (const y of [0, ...WING]) {
-    for (const [u, h] of [[L / 2, 0.85], [L / 2 - 1.65, 0.4], [L / 2 + 1.65, 0.4]]) {
-      pane(out, 'glass', C, u - h, u + h, y + 0.6, y + 2.75, 0.05, GLASS);
-      if (detail === 3) {
-        for (const s of [-1, 1]) fbox(out, 'paint', C, u + s * h - 0.05, u + s * h + 0.05, y + 0.6, y + 2.75, 0, 0.12, TEAL);
-        fbox(out, 'paint', C, u - h, u + h, y + 2.7, y + 2.8, 0, 0.12, TEAL);
-        if (h > 0.5) fbox(out, 'paint', C, u - 0.03, u + 0.03, y + 0.6, y + 2.75, 0, 0.1, TEAL);
-      }
-    }
-    if (detail > 1) for (const u of [L / 2 - 1.05, L / 2 + 1.05]) fbox(out, 'stucco', C, u - 0.11, u + 0.11, y + 0.3, y + 3.2, 0, 0.16, PINK);
-  }
-  // Pavilion with a hipped roof where the wing turns to the spine.
-  box(out, 'stucco', 40, x1 + 0.5, zn - 0.1, 32, -1.2, 19, PINK, { bottom: false });
-  hip(out, 40, x1 + 0.5, zn - 0.1, 32, 19.1, 2.1, 0.45, detail);
-  const P = walls(40, x1 + 0.5, zn - 0.1, 32);
-  rows(out, P.e, [...WING, 15.6], [[3, 'a'], [7, 'n'], [11, 'a']], detail);
-  rows(out, P.n, [...WING, 15.6], [[2.8, 'a'], [7.8, 'a']], detail);
-  // Four storeys linking it to the spine.
-  mass(out, AX + 12.2, 40.1, 26.6, 39.4, -1.2, LOW, detail);
-  const K = walls(AX + 12.2, 40.1, 26.6, 39.4);
-  rows(out, K.s, WING, rhythm(19.8, 2.2), detail);
-  rows(out, K.n, WING, rhythm(26.7, 2.2), detail);
-  pots(out, K.s, LOW, [5, 12], detail);
-}
-
-/** The two north wings, drawn like the seaward ones without their ornament. */
-function north(out, detail) {
-  mass(out, -42.7, AX - 12.2, -44.4, -28, -1.2, LOW, detail);
-  const A = walls(-42.7, AX - 12.2, -44.4, -28);
-  rows(out, A.s, [1.6, ...WING], rhythm(31.6, 2.4), detail);
-  rows(out, A.n, [1.6, ...WING], rhythm(16.4, 2), detail);
-  mass(out, -42.7, -27.8, -71.1, -44.3, -1.2, LOW, detail);
-  const B = walls(-42.7, -27.8, -71.1, -44.3);
-  rows(out, B.e, [1.6, ...WING], rhythm(26.8, 2.4), detail);
-  rows(out, wallFace([-42.7, -71.1], [-42.7, -28]), [1.6, ...WING], rhythm(43.1, 2.4), detail);
-  rows(out, B.n, [1.6, ...WING], rhythm(14.9, 2.4), detail);
-  mass(out, AX + 12.2, 45.4, -45, -30, -1.2, LOW, detail);
-  const C = walls(AX + 12.2, 45.4, -45, -30);
-  rows(out, C.s, [1.6, ...WING], rhythm(32, 2.4), detail);
-  rows(out, C.n, [1.6, ...WING], rhythm(17, 2.4).map(([u, k]) => [u + 14.4, k]), detail);
-  mass(out, 31.2, 45.4, -70.5, -44.9, -1.2, LOW, detail);
-  const D = walls(31.2, 45.4, -70.5, -44.9);
-  rows(out, wallFace([45.4, -30], [45.4, -70.5]), [1.6, ...WING], rhythm(40.5, 2.4), detail);
-  rows(out, D.w, [1.6, ...WING], rhythm(25.6, 2.4), detail);
-  rows(out, D.n, [1.6, ...WING], rhythm(14.2, 2.4), detail);
-}
-
-/** The porte-cochere on the garden side: an arcade with the hotel's name over the wide middle arch. */
-function porte(out, detail) {
-  const x0 = 10.2, x1 = 26.8, z0 = -25.4, z1 = 12.8, top = 6.9, E = wallFace([x1, z1], [x1, z0]), L = z1 - z0;
-  if (detail < 2) {
-    box(out, 'stucco', x0 - 2.6, x1, z0, z1, -1.2, top, PINK, { bottom: false });
-    if (detail === 1) for (const [u, r] of [[4.4, 2.1], [11.2, 2.1], [L / 2, 3.1], [L - 11.2, 2.1], [L - 4.4, 2.1]]) pane(out, 'glass', E, u - r, u + r, 0.1, 4.9, 0.05, DARK);
-    return;
-  }
-  const steps = detail === 3 ? 16 : 8;
-  arcade(out, E, { u0: 0, u1: L, y0: -1.2, y1: top, arches: [[4.4, 2.1, 3], [11.2, 2.1, 3], [L / 2, 3.1, 2.35], [L - 11.2, 2.1, 3], [L - 4.4, 2.1, 3]], thick: 0.9, steps });
-  for (const [a, b] of [[[x0, z1], [x1 - 0.9, z1]], [[x1 - 0.9, z0], [x0, z0]]]) {
-    const F = wallFace(a, b);
-    arcade(out, F, { u0: 0, u1: F.length, y0: -1.2, y1: top, arches: [[4, 2.1, 3], [11.2, 2.1, 3]], thick: 0.7, steps });
-  }
-  box(out, 'flat', x0 - 2.6, x1 - 0.9, z0 + 0.7, z1 - 0.7, top - 0.9, top - 0.45, CREAM);
-  box(out, 'flat', x0 - 2.6, x1, z0, z1, -1.2, 0.08, FLOOR, { bottom: false });
-  // The shaded wall behind with its doors.
-  const W = wallFace([10.3, 12.1], [10.3, -3.1]), V = wallFace([7.8, -3.2], [7.8, -24.6]);
-  for (const F of [W, V]) pane(out, 'stucco', F, 0, F.length, 0.08, top - 0.9, 0.03, SHADE);
-  for (const [F, us] of [[W, [3, 7.6, 12.2]], [V, [3.2, 8, 13, 18]]]) for (const u of us)
-    fan(out, 'glass', [[u - 1.2, 0.1], [u + 1.2, 0.1], ...roundArch(1.2, 8).reverse().map(([a, h]) => [u + a, 3 + h])].map(([a, y]) => F.P(a, y, 0.06)), DARK);
-  // Steps, tiled panels beside the sign, and the name in script, drawn as a run of strokes.
-  for (let i = 0; i < 3; i++) fbox(out, 'flat', E, L / 2 - 3.6, L / 2 + 3.6, -0.6, 0.08 - i * 0.16 - 0.0, 0, 0.45 + i * 0.4, FLOOR);
-  for (const s of [-1, 1]) {
-    fbox(out, 'paint', E, L / 2 + s * 3.7 - 0.34, L / 2 + s * 3.7 + 0.34, 4.9, 6.6, 0, 0.12, TEAL, { bottom: true });
-    if (detail === 3) for (let i = 0; i < 4; i++) fbox(out, 'paint', E, L / 2 + s * 3.7 - 0.22, L / 2 + s * 3.7 + 0.22, 5 + i * 0.4, 5.24 + i * 0.4, 0.1, 0.17, i % 2 ? BLUE : CREAM);
-  }
-  if (detail === 3) script(out, E, L / 2, 5.85);
-  else pane(out, 'paint', E, L / 2 - 2.6, L / 2 + 2.6, 5.9, 6.2, 0.06, TEAL);
-}
-/** "Royal Hawaiian" as thin strokes in a slanted hand; [x, y] in a cell one high. */
-function script(out, F, mid, y) {
-  const G = {
-    R: [[0, 0, 0.15, 1], [0.15, 1, 0.55, 0.85], [0.55, 0.85, 0.12, 0.5], [0.12, 0.5, 0.6, 0]],
-    H: [[0, 0, 0.18, 1], [0.5, 0, 0.68, 1], [0.05, 0.5, 0.62, 0.55]],
-    o: [[0.05, 0.25, 0.2, 0.5], [0.2, 0.5, 0.38, 0.3], [0.38, 0.3, 0.2, 0], [0.2, 0, 0.05, 0.25]],
-    y: [[0.05, 0.5, 0.2, 0.05], [0.42, 0.5, 0.1, -0.45]],
-    a: [[0.36, 0.48, 0.08, 0.25], [0.08, 0.25, 0.22, 0], [0.22, 0, 0.4, 0.45], [0.36, 0.48, 0.42, 0]],
-    l: [[0.05, 0, 0.25, 1]],
-    w: [[0.02, 0.5, 0.12, 0], [0.12, 0, 0.28, 0.4], [0.28, 0.4, 0.38, 0], [0.38, 0, 0.52, 0.5]],
-    i: [[0.08, 0, 0.16, 0.5]],
-    n: [[0.04, 0, 0.12, 0.5], [0.12, 0.42, 0.32, 0.48], [0.32, 0.48, 0.36, 0]],
+/** From far away: the blocks up to their parapets, the hips and the two towers. */
+function skyline(out) {
+  const block = (x0, x1, z0, z1, y, color = PINK, foot = FLOOR) => box(out, 'wall', x0, x1, foot, y, z0, z1, color, false);
+  const low = (x0, x1, z0, z1, y, slot = 'deck') => {
+    block(x0, x1, z0, z1, y - 0.05);
+    quad4(out, slot, [x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], DECK);
   };
-  const W = { R: 0.66, H: 0.78, o: 0.44, y: 0.44, a: 0.48, l: 0.24, w: 0.58, i: 0.22, n: 0.44, ' ': 0.4 },
-    text = [...'Royal Hawaiian'],
-    total = text.reduce((s, c) => s + W[c], 0),
-    k = 0.92;
-  let u = mid - (total * k) / 2;
-  for (const c of text) {
-    for (const [a, b, e, f] of G[c] ?? []) {
-      const p = [u + a * k, y + b * k * 0.9], q = [u + e * k, y + f * k * 0.9], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(-(q[1] - p[1]) / l) * 0.04, ((q[0] - p[0]) / l) * 0.04];
-      quad4(out, 'paint', F.P(p[0] - n[0], p[1] - n[1], 0.08), F.P(q[0] - n[0], q[1] - n[1], 0.08), F.P(q[0] + n[0], q[1] + n[1], 0.08), F.P(p[0] + n[0], p[1] + n[1], 0.08), TEAL);
-    }
-    u += W[c] * k;
+  for (const s of [1, -1]) {
+    const m = (a, b) => (s > 0 ? [a, b] : [-b, -a]);
+    low(...m(29.3, 44.8), -73.7, -45.9, 15.8);
+    low(...m(11.2, 43.8), -46, -31.7, 15.8);
+    block(...m(36.7, 43.1), -39.3, -32.8, 20.9, PINK, 15);
+    tileHip(out, [...m(36.7, 43.1), -39.3, -32.8], 20.9, 22.4, undefined, 0);
+    block(...m(11.2, 15.3), -42, -35.9, 21.4, PINK, 15);
   }
+  low(-11.3, 11.3, -47, -31.7, 26.4);
+  low(-7.3, 7.2, -31.8, 21.6, 26.4);
+  low(-10.2, 9.6, -17.2, 9.4, 26.45);
+  low(-10.4, 4.4, -8, 0, 31.2);
+  block(4.2, 12.4, -8, 0, 32.4);
+  hip(out, 'trim', [5.6, -6.8, 11.2, -1.2], 32.4, [6.4, -6, 10.4, -2], 37.4, PINK);
+  hip(out, 'trim', [6.9, -5.5, 9.9, -2.5], 37.4, [8.3, -4.1, 8.5, -3.9], 42.6, PINK);
+  hip(out, 'trim', [-10.9, -45.7, -7.2, -42], 26.4, [-10.4, -45.2, -7.7, -42.5], 33, PINK);
+  hip(out, 'trim', [-10.4, -45.2, -7.7, -42.5], 33, [-9.1, -43.9, -9, -43.8], 34.9, PINK);
+  low(-14.3, 13.6, 21.5, 35.7, 26.4);
+  block(-7.5, 6.6, 35.6, 40.9, 29.6);
+  for (const [r, y, Y] of [[[-10.1, -3, 21.6, 28.4], 31.2, 32.9], [[5.2, 9.2, 21.7, 28], 31, 31.9]]) {
+    block(...r, y, PINK, 26);
+    tileHip(out, r, y, Y, undefined, 0);
+  }
+  low(-39.6, -14.2, 21.7, 35.7, 19.6);
+  block(-49.7, -39.5, 19.8, 37.7, 21.1);
+  tileHip(out, [-49.7, -39.5, 19.8, 37.7], 21.1, 23.7, undefined, 0);
+  low(13.5, 47, 21.5, 35.7, 19.6);
+  low(31, 47.2, 35.6, 69.5, 19.6);
+  low(7.1, 20.7, -31.8, 21.4, 8);
+  low(20.6, 59.9, 15, 21.5, 5);
+  low(50.9, 59.6, 21.4, 36.4, 7.8);
+  block(-23, -12.4, -11.7, 4.7, 9);
+  tileHip(out, [-23, -12.4, -11.7, 4.7], 9.05, 11.4, [2.4, 3.2], 0, 0.5);
+  low(-10.5, 8.6, 35.7, 48.3, 8.2);
+  low(8.6, 31, 35.7, 41, 10.3);
+  low(25.4, 52.4, 41, 75, 8);
+  low(-53, -29, 38, 74, 6.9);
+  low(-29.1, -10.6, 37.7, 60, 6.9);
+  low(-62, -49.6, 23, 60, 5.6);
 }
+const OVER = undefined;
 
-function build(out, detail) {
-  ground(out, detail);
-  loggia(out, detail);
-  spine(out, detail);
-  towerFront(out, detail);
-  southWest(out, detail);
-  southEast(out, detail);
-  north(out, detail);
-  porte(out, detail);
-}
+const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: OVER });
+const raw = {
+  skyline,
+  district: (out) => build(out, 1),
+  street: (out) => build(out, 2),
+  closeup: (out) => build(out, 3),
+};
+export { raw };
+export const buildSkyline = wrap(raw.skyline, 1000);
+export const buildDistrict = wrap(raw.district, 4000);
+export const buildStreet = wrap(raw.street, 16000);
+export const buildCloseup = wrap(raw.closeup, 64000);
 
-const wrap = (detail, maxTriangles) => layered(outward((out) => build(out, detail), { maxTriangles }), { over: ['flat', 'stucco', 'trim', 'tile', 'glass', 'paint'] });
-export const buildSkyline = wrap(0, 1000);
-export const buildDistrict = wrap(1, 4000);
-export const buildStreet = wrap(2, 16000);
-export const buildCloseup = wrap(3, 64000);

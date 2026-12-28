@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.luanda_multisports_pavilion",
-  "status": "pending",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "inputHash": "sha256:4e07313e88b0fe8cbc0840716036de6aab0343a14cb46c30513d7dddeedd8133",
-  "sourceHash": "sha256:cce52c9ecf82a6cfffeb17e7dfa1be9054c00da395be61292c2052bdbfb4e77c",
-  "runtimeHash": "sha256:20f61ed348e7e06429afef1e98c3734ad2c81f8f396381916873c0cc99543f5a",
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:fb5d97aa7bd345b795f0027a220059db5c6b6c31f3d6f87734e1fde52f7ea382",
+  "sourceHash": "sha256:ccfc8e2aa2a4b1ca18aa2cb10e28ad7ec0ff1927b35b805d2ddc72de55fc1643",
+  "runtimeHash": "sha256:24a89f4e92bf8ac1640dc27158830955115ac52cce4daf92afbcecf2aed67c53",
   "visualReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:53cb5ab5d9354ee60a4fec7b764af3bd820afde4a9bb9d39238404905a20bed4",
+    "status": "passed",
+    "captureReportHash": "sha256:9b85e32006709d1e8fd0f60e75ee6113d05395cf1f781ccad288867ce69c8d90",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -21,11 +21,11 @@
       "shots/fabric-facets.png",
       "shots/perimeter-entry.png"
     ],
-    "notes": "A low rounded rectangular hall with folded upright sails, a recessed glass ring and a pale roof with small rooflights. The geometry is clean: closed roof, sails with open slots, stairs that join the podium, no holes or stray parts in the turntable. Whether it looks like the real arena could not be checked, because no openly licensed photograph was found."
+    "notes": "A continuous dark glazed band wraps the base. Upright sails tighten at the corners and open toward the lower entrances. Four rows of eight lights punctuate the rounded roof."
   },
   "sharedSurfaceReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:5e409c21830ce8110f5fecfc07785ae2e72fedbb0767d09074635453631b4e18",
+    "status": "passed",
+    "captureReportHash": "sha256:e3d472e4e666e99779190d27b9f22e620c2d3c8573591c03e9feff8df041499f",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -34,13 +34,14 @@
       "shots/shared/canvas-envelope.png",
       "shots/shared/roof-and-glazed-base.png",
       "shots/shared/fabric-facets.png",
-      "shots/shared/perimeter-entry.png"
+      "shots/shared/perimeter-entry.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "With the shared materials the sails are pale warm gray, the glass is dull blue-gray and the podium light stone. The slots show brown walls behind them. Nothing flickers or misses its material."
+    "notes": "The warm grey fabric and pale roof read lighter than the interior and blue-grey glazing. The alternating profiles remain visible around the rounded corners."
   },
   "mediumFiReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:e9da4c77eb2c8b96e2bc3246d12a9102b8e5b848e770c51efbad3332d534a091",
+    "status": "passed",
+    "captureReportHash": "sha256:e42cd8b156615f691e4c278eaef38dcc529a6debf2026e5cd0de86baaddf33c4",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -64,84 +65,81 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "The hall keeps its rounded outline and the dark glass ring from the street to the skyline. The two far levels drop the slots and then the single sails, which shows only close by. The step between the two nearest levels is not visible."
+    "notes": "Openings coalesce into a pale screen over the dark base by district range. The rounded corners and low broad proportions persist through the skyline view."
   },
-  "captureReportHash": "sha256:53cb5ab5d9354ee60a4fec7b764af3bd820afde4a9bb9d39238404905a20bed4",
   "fidelityReview": {
+    "status": "passed",
     "target": "medium-fi",
-    "status": "pending",
-    "scope": "Outside of the indoor arena at Kilamba with its podium, stairs and landings",
-    "notes": "Plan size and corner shape follow the mapped outline. Height, sails, entrances, rooflights and colors come from the earlier model and are not confirmed by any open source, so the appearance stays pending."
+    "notes": "The published 156 modules, 32 skylights, gross screen area and roof area set the principal proportions. Both terrain grids meet the podium. The shorter north stair clears the neighboring low roof without removing that feature.",
+    "scope": "Outside of the indoor arena at Kilamba with its podium, stairs and landings"
   },
-  "imageryReview": {
-    "status": "pending",
-    "sourceRecord": "reference-rights/open-review.md",
-    "notes": "OpenStreetMap way 502884435 for the outline, Wikipedia for the opening date and the number of seats. No open photograph."
-  },
+  "captureReportHash": "sha256:9b85e32006709d1e8fd0f60e75ee6113d05395cf1f781ccad288867ce69c8d90",
   "runtimeLodReview": {
-    "status": "pending",
-    "recipeHash": "sha256:7089e0d4d3b293ff045c36d67b23e258260b93538d3f38f94340479277899310",
+    "status": "passed",
+    "recipeHash": "sha256:d90e3743e609bc0261d10816c16f41ef559b3fe6bb2f90608d18c5d63991882f",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:47d025206e8e3b597adb96f83cb53481a365de6d3473889855568fdbe193d93f",
+        "hash": "sha256:7038ed1e91222999f5b7fe00deb529346cc04835b96b9ce1ca9f599ae411cf69",
         "bytes": 74532,
-        "gzipBytes": 15495,
-        "triangles": 1000,
-        "cpuBytes": 67236,
-        "gpuBytes": 67236,
+        "gzipBytes": 15892,
+        "triangles": 999,
+        "cpuBytes": 67232,
+        "gpuBytes": 67232,
         "errorMeters": 3.2,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:486b98797cf3c332d8b1626103f03f59eedbe42f95f2c0e930f000f0c244028e",
-        "bytes": 282808,
-        "gzipBytes": 71496,
+        "hash": "sha256:233ef0907834e50892e140e999cd794e05220aa8c0dd484a8e5c16f0a49bd26c",
+        "bytes": 282056,
+        "gzipBytes": 69822,
         "triangles": 4000,
-        "cpuBytes": 275460,
-        "gpuBytes": 275460,
+        "cpuBytes": 274704,
+        "gpuBytes": 274704,
         "errorMeters": 2.5,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ce5ff668eaceb20612158332480a437caa5f6c5506fc98bb1dab05dff0aa6b23",
-        "bytes": 1143268,
-        "gzipBytes": 320593,
-        "triangles": 15456,
-        "cpuBytes": 1135876,
-        "gpuBytes": 1135876,
+        "hash": "sha256:ed1b5be6ecb7a6a2ad1ecde55a7621e22aac56b287877056051297ead2030bd6",
+        "bytes": 1160828,
+        "gzipBytes": 321214,
+        "triangles": 15700,
+        "cpuBytes": 1153428,
+        "gpuBytes": 1153428,
         "errorMeters": 2.3,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:ceeb40d2b1529984c6ee66f634593cc136590faa1051896ae234bbdee6cae1cb",
-        "bytes": 1427092,
-        "gzipBytes": 381556,
-        "triangles": 19559,
-        "cpuBytes": 1419692,
-        "gpuBytes": 1419692,
+        "hash": "sha256:48eded6dff381b8b4aa74a0c425742509a5cc21c9fe3e7e409c218b25abc10f7",
+        "bytes": 1448644,
+        "gzipBytes": 382602,
+        "triangles": 19886,
+        "cpuBytes": 1441236,
+        "gpuBytes": 1441236,
         "errorMeters": 0,
         "drawCalls": 6
       }
     ]
   },
-  "validation": {
-    "completed": true,
-    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/perimeter-entry.png, medium-fi/canvas-envelope.png",
-    "currentFramesInspected": 38
+  "validationSupplement": {
+    "purpose": "Exterior update on the previously reviewed footing",
+    "inspectedFrames": [
+      "plan.png",
+      "south.png",
+      "north.png"
+    ],
+    "hash": "sha256:35fc1a20fb0c204f2786ae4880b5869e73e156968ddb8f8c933700d5a7bfe3a5",
+    "sourceHash": "sha256:ccfc8e2aa2a4b1ca18aa2cb10e28ad7ec0ff1927b35b805d2ddc72de55fc1643",
+    "placementHash": "sha256:6f7fcdf73fd510e8ee8c621a5a92517d159ef2623a46003f7a60b109ea03654e",
+    "notes": "A continuous dark glazed band wraps the base. Upright sails tighten at the corners and open toward the lower entrances. Four rows of eight lights punctuate the rounded roof."
   },
-  "limitations": [
-    "No openly licensed photograph of the arena was found.",
-    "That the wide public stair is on the north side is not confirmed by an open source.",
-    "The site grades under the arena are being replaced; the ground must be checked again afterwards."
-  ],
   "geographicReview": {
     "inputHash": "sha256:4e07313e88b0fe8cbc0840716036de6aab0343a14cb46c30513d7dddeedd8133",
     "sourceHash": "sha256:cce52c9ecf82a6cfffeb17e7dfa1be9054c00da395be61292c2052bdbfb4e77c",
@@ -156,5 +154,19 @@
     "report": "placement-report.json",
     "reportHash": "sha256:ce5bed83a5f40a7cc5f6bbb79897f2dbe912134f9bbdcdbffdb74eee2418c2f4",
     "notes": "The hall covers mapped way 502884435 with an overlap of 0.928 and no road or other building lies inside. The ground at the foot of the wide stair is within 0.1 m of the model's zero, and 1.8 to 2.2 m above it beside the other landings, just below their floor. Podium and stairs go 1.5 m deeper, so no edge floats. This holds for the present site grades. The outline is nearly the same when turned by half; the side entrance facing the mapped loop road in the west speaks for the present direction."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "A bright rounded roof on Sentinel-2 corroborates the pale finish and the plan. The screen shade and lower glazing use muted estimates."
+  },
+  "limitations": [
+    "No openly licensed street view confirmed the screen profile, façade colours or door positions.",
+    "The north stair uses the gap between podium and adjacent roof in the open building layer. The small roof has uncertain purpose."
+  ],
+  "validation": {
+    "completed": true,
+    "viewing": "Portable, shared and medium-fi frames inspected on contact sheets. Hashes checked against the current reports and files.",
+    "currentFramesInspected": 39
   }
 }

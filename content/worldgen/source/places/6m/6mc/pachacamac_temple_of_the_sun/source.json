@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pachacamac_temple_of_the_sun",
+  "kind": "static-structure",
+  "title": "Temple of the Sun, Pachacamac",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pachacamac_temple_of_the_sun",
+        "output": "assets/places/6m/6mc/pachacamac_temple_of_the_sun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5a3339488ff63bed40758397e04b5eaf56d5157c78d2d98a5e1cae232c9e34c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pachacamac_temple_of_the_sun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

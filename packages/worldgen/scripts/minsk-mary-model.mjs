@@ -1,4 +1,5 @@
 /** Minsk Holy Name: pale plaster twin towers, curved gable and projecting entrance balcony. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1082,10 +1083,11 @@ function build(target, d = 4) {
   facade(out, face, d, hs);
   if (d >= 1) for (const h of hs) panel(face, h, d);
 }
+const surfaceOrder = { over: ['trim', 'roof'] };
 export const buildMinskMarySkyline = (o) => build(o, 0),
   buildMinskMaryDistrict = (o) => build(o, 1),
-  buildMinskMaryStreet = (o) => build(o, 2),
-  buildMinskMaryCloseup = (o) => build(o, 3);
+  buildMinskMaryStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildMinskMaryCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const minskMaryStudy = {
   id: 'cathedral_of_the_holy_name_of_saint_virgin_mary',

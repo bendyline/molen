@@ -5,161 +5,297 @@
   "sourceHash": "sha256:f6e70008b12ab8c526df17d6950a5b21a6b3be1465b128b4a02cc7f1858bf094",
   "runtimeHash": "sha256:52a71b024ce5972dd5911c31c3c1dbbaee92606c27f92c2317b41a39832084ca",
   "placementHash": "sha256:c766bece0391f2c170e509dfd396ae7a1e32f5b86f7b1ab69fd3b73b4f735a37",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "reichstag",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "reichstag",
-    "status": "preview",
+  "entry": {
+    "id": "reichstag",
+    "title": "Reichstag building",
+    "asset": "molen.worldgen.structure.reichstag",
+    "anchor": [
+      13.376111111111111,
+      52.51861111111111
+    ],
+    "heading": -1.5707963267948966,
     "datum": "terrain",
-    "heading": -90,
-    "baseElevation": 37.61,
-    "groundAtAnchor": 43.27,
-    "siteGrades": [],
-    "planM2": 12817,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.882,
-      "modelOutsideMapped": 0.12,
-      "centroidOffsetM": 3.2,
-      "buildings": [
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        13.374871050627926,
+        52.51859673813232
+      ],
+      "modelHeight": 0,
+      "basis": "Unraised west forecourt beyond the entrance steps; DGM1 reveals the previous [1.6,64] point was on the raised stair landing."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261012.pmtiles",
+    "note": "Local Structure preview: current Reichstag exterior with glass dome, four towers and two open courtyards. Independent Berlin DGM1 terrain and forecourt reference; source qa.json records completed review when available."
+  },
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.882,
+        "modelOutsideMapped": 0.12,
+        "centroidOffsetM": 3.2,
+        "buildings": [
+          {
+            "osm": "relation/2201742",
+            "id": 52776560334990,
+            "areaM2": 11304,
+            "covered": 1
+          },
+          {
+            "osm": "relation/8990774",
+            "id": 52776567124022,
+            "areaM2": 11304,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824761",
+            "id": 35184492913593,
+            "areaM2": 1097,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824755",
+            "id": 35184492913587,
+            "areaM2": 215,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824765",
+            "id": 35184492913597,
+            "areaM2": 211,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824767",
+            "id": 35184492913599,
+            "areaM2": 211,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824756",
+            "id": 35184492913588,
+            "areaM2": 201,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824757",
+            "id": 35184492913589,
+            "areaM2": 79,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824764",
+            "id": 35184492913596,
+            "areaM2": 79,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824753",
+            "id": 35184492913585,
+            "areaM2": 78,
+            "covered": 1
+          },
+          {
+            "osm": "way/120824768",
+            "id": 35184492913600,
+            "areaM2": 78,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/2201742",
-          "id": 52776560334990,
-          "areaM2": 11304,
-          "covered": 1
+          "id": 35185349483149,
+          "osm": "way/977394317",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 3
         },
         {
-          "osm": "relation/8990774",
-          "id": 52776567124022,
-          "areaM2": 11304,
-          "covered": 1
+          "id": 35185676657592,
+          "osm": "way/1304568760",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 30
         },
         {
-          "osm": "way/120824761",
-          "id": 35184492913593,
-          "areaM2": 1097,
-          "covered": 1
+          "id": 35184464526815,
+          "osm": "way/92437983",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/120824755",
-          "id": 35184492913587,
-          "areaM2": 215,
-          "covered": 1
+          "id": 35184511207034,
+          "osm": "way/139118202",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 11
         },
         {
-          "osm": "way/120824765",
-          "id": 35184492913597,
-          "areaM2": 211,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824767",
-          "id": 35184492913599,
-          "areaM2": 211,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824756",
-          "id": 35184492913588,
-          "areaM2": 201,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824757",
-          "id": 35184492913589,
-          "areaM2": 79,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824764",
-          "id": 35184492913596,
-          "areaM2": 79,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824753",
-          "id": 35184492913585,
-          "areaM2": 78,
-          "covered": 1
-        },
-        {
-          "osm": "way/120824768",
-          "id": 35184492913600,
-          "areaM2": 78,
-          "covered": 1
+          "id": 35184796504015,
+          "osm": "way/424415183",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 12
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Reichstag building — level ground beneath the building",
+      "anchor": [
+        13.376111111111111,
+        52.51861111111111
+      ],
+      "heading": -1.5707963267948966,
+      "bounds": [
+        -79,
+        -63,
+        82,
+        96
+      ],
+      "blend": 48,
+      "elevation": 37.6,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u3/u33/reichstag/placement-report.json",
+      "basis": "Hold the floor at 37.6 m throughout the building and west stairs, following the sampled forecourt height of 37.61 m. The raw terrain buries the southeast entrance by several metres. Estimated level. Allow 10 m outside the rounded model bounds."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 260,
+    "original": {
+      "foundationPlanet": [
+        -9.648999631260494,
+        -4.763491803891839,
+        -0.35098313588969177
+      ],
+      "foundationRegional": [
+        -10.258372204969191,
+        -5.604792525720313,
+        -0.32232670960206633
+      ],
+      "base": 37.60836267083164,
+      "baseR": 37.04239076365229,
+      "structure": 37.60836267083164,
+      "modelMin": 36.00836264698978,
+      "modelMax": 88.30836343377109,
+      "planetGaps": [
+        -9.648999631260494,
+        -4.763491803891839,
+        -0.35098313588969177
+      ],
+      "regionalGaps": [
+        -10.258372204969191,
+        -5.604792525720313,
+        -0.32232670960206633
+      ],
+      "baseVertices": 3420,
+      "mappedParts": 11,
+      "nearby": 16
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -1.600000023841858,
+        -1.600000023841858,
+        0
+      ],
+      "foundationRegional": [
+        -1.600000023841858,
+        -1.600000023841858,
+        0
+      ],
+      "base": 37.599965929985046,
+      "baseR": 37.599965929985046,
+      "structure": 37.599965929985046,
+      "modelMin": 35.99996590614319,
+      "modelMax": 88.2999666929245,
+      "planetGaps": [
+        -1.600000023841858,
+        -1.600000023841858,
+        0
+      ],
+      "regionalGaps": [
+        -1.600000023841858,
+        -1.600000023841858,
+        0
+      ],
+      "baseVertices": 3420,
+      "mappedParts": 11,
+      "nearby": 16
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35185349483149,
-        "osm": "way/977394317",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 3
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:1356ae0c9ff8f25c33d82685df8d6aa47de755a1800198774467e7b7e5cb36c5"
       },
       {
-        "id": 35185676657592,
-        "osm": "way/1304568760",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 30
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:11c44fe25223e2927df0b1812ca0b12e0892c5d4437d8f1bb6a0cedb52999bec"
       },
       {
-        "id": 35184464526815,
-        "osm": "way/92437983",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 10
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:ac698047196b8f302a89ba3999ca642da4bd4654f693dd679d857792a4f409df"
       },
       {
-        "id": 35184511207034,
-        "osm": "way/139118202",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 11
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:2ba3a87adb71e0b5915e3b939a1b526a33dd4a73cc2fd2f1058c3709e31305a2"
       },
       {
-        "id": 35184796504015,
-        "osm": "way/424415183",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 12
+        "view": "isolated/south.png",
+        "hash": "sha256:7af9bbbd8ce3d180fed11486967089bcff9d5df07315fae33748fcf554b03c88"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:1729d537a0808700098b0d683c4aad82a5f3336fbfd3f4a5b529a2f12788940d"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.81,
-      "gapP95": -0.35,
-      "gapMax": 18.19,
-      "zeroMin": -8.27,
-      "zeroP50": -3.42,
-      "zeroMax": -0.34,
-      "floatingRimShare": 0.02
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 37.04,
-      "groundAtAnchor": 42.94,
-      "gapP50": -5.71,
-      "gapMax": 17.54,
-      "zeroMin": -8.73,
-      "zeroP50": -4.24,
-      "zeroMax": -0.31,
-      "floatingRimShare": 0.02
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-17601-10746",
+        "hash": "sha256:9311d99e6db93d1c8bc1f986e8012328ad7354666c2c010dda57b7f226acf413"
+      },
+      {
+        "path": "world-13-4400-2686",
+        "hash": "sha256:a3a41c04ad54677b74f113f1f795046094823a215a4e445e55c25ab116afe99b"
+      },
+      {
+        "path": "terrarium-14-8800-5373",
+        "hash": "sha256:c6e76f9bb72b5f142fe0c2af58e23511e6c945407ca4bb6f5e71c4b47aaa6a9c"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped building (relation 2201742 with its equal part 8990774, 11304 m²) goes together with the four corner towers, their flag platforms and the dome; the model has all of them in the same places, overlap 0.882, centres 3.2 m apart because the great stairs in the west are not part of the mapped outline. A service way (1304568760) crosses the foot of these stairs over 30 m. The ground is wrong: the open terrain carries the building's own roof as a hill. At the great stairs in the west it lies 0.3 to 3.1 m above the floor level (37.6 m), but it rises to 4.3 m above it at the north side, 6.4 m at the south and 8.3 m at the southeast corner, so the lower storey with the north, south and east entrances is buried. The open lawn to the west lies at 36 to 37.6 m and the ground 100 m east at 35.5 m; a level grade at 37.6 m is needed under the building."
+  "notes": "The dome, four corner towers and paired courtyards follow relation 2201742. The visitor stairs face the open west lawn. The lowered terrain reveals the lower windows at the southeast corner and both side entrances. In the isolated west view the bottom step meets the forecourt. The grade extends 16 m beyond the west end to include the off-building height reference. Way 1304568760 crosses the foot of the stairs in plan and was not rendered here."
 }

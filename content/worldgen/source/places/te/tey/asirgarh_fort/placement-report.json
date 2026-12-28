@@ -1,69 +1,505 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.asirgarh_fort",
-  "inputHash": "sha256:0aeb362741a9d2ea7b95ee61963882c22f811e740046c4a36cab24f3a7411770",
-  "sourceHash": "sha256:7f255ced97cd3444721e85de3f0d8eb166fbd006adf2b938ca7297c618f3630c",
-  "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+  "inputHash": "sha256:d7c5d32a84e4f2fdf6c442cefb2dc640be2df3dde03ef40299db9bbcaef4299b",
+  "sourceHash": "sha256:fbb42e6e47426b4ca6631348c36ca4a68a7ce6cf20fbe60193b3b5f6b1854bc8",
+  "runtimeHash": "sha256:8d4a3d1bf2d5240984369a60851477ac9869f2644b53f590d7f8420f900da057",
   "placementHash": "sha256:a4e37146d4d20fa3988a18dc3077596ed00cb9c3a373503e9ec5867488ed4e32",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "asirgarh-fort",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "asirgarh-fort",
+    "title": "Asirgarh Fort",
+    "asset": "molen.worldgen.structure.asirgarh_fort",
+    "anchor": [
+      76.29335,
+      21.47065
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        76.29335,
+        21.47065
+      ],
+      "modelHeight": 0,
+      "basis": "Original elevation at the summit placement anchor."
+    },
+    "bounds": [
+      76.2840006370276,
+      21.467139766410295,
+      76.29851039955649,
+      21.47383118339871
+    ],
+    "minLevel": 13,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap named Asirgarh Fort summit and reservoirs.",
+      "wikidata": "Q3630501",
+      "featureIds": [
+        "way/379876762",
+        "way/1031942515",
+        "way/1031942516",
+        "way/1031942503",
+        "way/1031942504",
+        "way/1031942505",
+        "way/379876763",
+        "way/1031942507",
+        "node/9510021028"
+      ],
+      "identities": {
+        "name": "Asirgarh Fort",
+        "wikidataId": "Q3630501",
+        "way": 379876762,
+        "upperGate": 9510021028
+      },
+      "names": [
+        "Asirgarh Fort"
+      ],
+      "scope": "OpenStreetMap way 379876762 traces 74 controls of the named summit fort. Mapped node 9510021028 locates an upper gate, and three mapped ponds locate the larger reservoir embankments. The matched 1880 Asirgad plate constrains lower west wall lines and interior layout."
+    },
+    "source": "https://www.openstreetmap.org/way/379876762",
+    "note": "The 1880 government field account describes rough fourteen-foot summit walls and round towers above the scarp. The Indian cultural resource survey records three levels and a stepped western gateway with a pointed arch. The Archaeological Survey identifies the twin-minaret black-stone mosque and the triple-arched gate to its courtyard."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 257 × 257 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The views include a draped overlay of mapped water. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. This selection also includes wall crowns below the summit datum. For contact, the separate footing audit compares the extended bottoms on both grids and samples the changed edges at intervals of at most 1.5 m. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "asirgarh-fort",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 641.01,
-    "groundAtAnchor": 641.01,
-    "siteGrades": [],
-    "planM2": 5771,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.261,
-      "modelOutsideMapped": 0.7,
-      "centroidOffsetM": 61.1,
-      "buildings": [
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Asirgarh Fort — mosque court",
+        "elevation": 664,
+        "gradeHash": "sha256:577a0b93cd36511e10e8597345bb12af57570432ecef66b242076906237d6a18",
+        "basis": "Keep the mosque court on one terrace near the median corner elevation of 664 m on the two grids. The rounded plan is based on OpenStreetMap way 1031942515. The twin minarets remain on the prayer hall side."
+      },
+      {
+        "name": "Asirgarh Fort — upper gate",
+        "elevation": 620,
+        "gradeHash": "sha256:6c4fe48126641170249317f8cc9bf7eac92c0e35dafb567d9341e1695aa76b91",
+        "basis": "The mapped gate at node 9510021028 is 20.96 m below the 641 m summit control on the source relief grid. Keep the opening at about 620 m to clear the steep western approach. Rise eastward to the retained hut where its ground spans 625 to 633 m."
+      }
+    ],
+    "footprintWays": [
+      "way/1031942515"
+    ],
+    "siteWidthMeters": 2150,
+    "ungraded": {
+      "base": 641.00691676,
+      "baseR": 640.96996188,
+      "structure": 641.00691676,
+      "modelMin": 421.61004639,
+      "modelMax": 685.19689941,
+      "planetGaps": [
+        -36.15994594,
+        4.47815823,
+        28.03966466
+      ],
+      "regionalGaps": [
+        -32.94342188,
+        4.58116434,
+        16.92984104
+      ],
+      "baseVertices": 36402,
+      "footings": [
+        -19.80651046,
+        -19.80651046,
+        -19.80651046
+      ],
+      "highestPoint": [
+        533.31774902,
+        74.9888916
+      ],
+      "mappedParts": 1,
+      "nearby": 58
+    },
+    "graded": {
+      "base": 641.00691676,
+      "baseR": 640.96996188,
+      "structure": 641.00691676,
+      "modelMin": 421.61004639,
+      "modelMax": 685.19689941,
+      "planetGaps": [
+        -41.25352991,
+        4.59329094,
+        28.03966466
+      ],
+      "regionalGaps": [
+        -32.94342188,
+        4.5628387,
+        16.92984104
+      ],
+      "baseVertices": 36402,
+      "footings": [
+        -19.80651046,
+        -19.80651046,
+        -19.80651046
+      ],
+      "highestPoint": [
+        533.31774902,
+        74.9888916
+      ],
+      "mappedParts": 1,
+      "nearby": 58
+    }
+  },
+  "fixtureHash": "sha256:404b8d5a8bc2704e2e6c9a2caa41dd925012d16933a27712006c2d72aa97ccbd",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23327-14381",
+      "hash": "sha256:f88ded8f47f0f54ff55c5f900fe6b595e89d5cf102370ba42367c010096374b4"
+    },
+    {
+      "path": "hd-15-23327-14382",
+      "hash": "sha256:bdcdf602d0d214b39685c9b2b187bfe472212caa4f89536a9f45f10f6827e620"
+    },
+    {
+      "path": "hd-15-23327-14383",
+      "hash": "sha256:96ebf920c466cc6fc3931d2c2426886d7a8a175782e0d757c6d2202a6185d762"
+    },
+    {
+      "path": "hd-15-23328-14381",
+      "hash": "sha256:df800142d976ca1c27ba6297d68d3abd356a92c5577931eee2b8d0386fa98e53"
+    },
+    {
+      "path": "hd-15-23328-14382",
+      "hash": "sha256:d55beba8eede718fe0525f6e05fdaf3a3d888c939c9a3d4373e4f930c7043a2e"
+    },
+    {
+      "path": "hd-15-23328-14383",
+      "hash": "sha256:94a0483b00775a10267a981127208124e88acd49556b520d98f2ade0963dc524"
+    },
+    {
+      "path": "hd-15-23329-14381",
+      "hash": "sha256:c6bb87b9cb9e5b3ab751ed8ce6b9f6b52fa83582361d8d1d52ef4ea2a2157531"
+    },
+    {
+      "path": "hd-15-23329-14382",
+      "hash": "sha256:6dbbdbc62ab5bff8a817407c3f1f567300972b96010eaf7f0664bf3c5188ddf6"
+    },
+    {
+      "path": "hd-15-23329-14383",
+      "hash": "sha256:6dbbdbc62ab5bff8a817407c3f1f567300972b96010eaf7f0664bf3c5188ddf6"
+    },
+    {
+      "path": "world-13-5831-3595",
+      "hash": "sha256:6f065bf31db8d02f91076f1b8c333fe6dda880a8c542b05540f97c4caaadea52"
+    },
+    {
+      "path": "world-13-5832-3595",
+      "hash": "sha256:6a0793c08bfda0a7befefeaffaebb6f56c4655b1f59b4c07eee60b76d893f27b"
+    },
+    {
+      "path": "terrarium-14-11663-7190",
+      "hash": "sha256:08bc1f164ac8e31c23b0a69f0ce3c5e89cd2f94fb214f22174a8706db7dc8e76"
+    },
+    {
+      "path": "terrarium-14-11664-7190",
+      "hash": "sha256:4b9f58e6a6eb78781f16a57551b06f71eed455a95e11061ed821bde1ff31dac5"
+    },
+    {
+      "path": "terrarium-14-11663-7191",
+      "hash": "sha256:b777c04b1401f531036ae9e2bc292dce694289edb2074d1fa8e74ecd569e8720"
+    },
+    {
+      "path": "terrarium-14-11664-7191",
+      "hash": "sha256:8a54378c79a3ef4e22eb69845d9a16a618b1b42769d4b35229bf061cdc787198"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:86db4d7dafe0f4c5fee69452621cef3593ca1b91eda3f1fcb126b4a6721a7414",
+      "camera": {
+        "eye": [
+          -390,
+          1161.00691676,
+          1130
+        ],
+        "look": [
+          0,
+          724.85691676,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:359165055633dcf043fe4950c42716abb634af50c09d559cb51a79c05d7632eb",
+      "camera": {
+        "eye": [
+          0,
+          1691.00691676,
+          0
+        ],
+        "look": [
+          0,
+          641.00691676,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f0598fa7e3cd841b9ce21c1484c2225e9cb0d2a265c4ec046a94a4be43c60ac3",
+      "camera": {
+        "eye": [
+          -390,
+          1161.00691676,
+          1130
+        ],
+        "look": [
+          0,
+          724.85691676,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0aa47282c721755314a83e46c41391e6d7d77ebc90d47348a385acb538112eaa",
+      "camera": {
+        "eye": [
+          390,
+          1161.00691676,
+          -1130
+        ],
+        "look": [
+          0,
+          724.85691676,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:75564a2e7e64893c2887284204df2e214b21c727c5a5e41cfd88d9a2f75c4fbe",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
         {
-          "osm": "way/1031942515",
-          "id": 35185404031347,
-          "areaM2": 2567,
-          "covered": 0.67
+          "path": "skyline.png",
+          "hash": "sha256:358f0ba0f64712079a23f3e33530b2d113ff51b0a41b51d945f8b299e9608e5a",
+          "camera": {
+            "eye": [
+              -390,
+              1161.00691676,
+              1130
+            ],
+            "look": [
+              0,
+              724.85691676,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:684835f6c4d579c2d016ef37ca39fdad1248f7f7a3b64981a47f02b282055352",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:6d8026175fa9c72f282610406ae21428127feaadf500f0de56384013890fe39a",
+          "camera": {
+            "eye": [
+              -390,
+              1161.00691676,
+              1130
+            ],
+            "look": [
+              0,
+              724.85691676,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0.04,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.73,
-      "gapP95": 5.78,
-      "gapMax": 16.94,
-      "zeroMin": -27.73,
-      "zeroP50": 42.92,
-      "zeroMax": 202.77,
-      "floatingRimShare": 0.38
+    {
+      "level": "street",
+      "variantHash": "sha256:c75782bd8c1ce875159a0daa87f8af65eb95860fe0113cf4f71c9db7786eaf07",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:b07983b5ba59084f9a1d1f8d5b2a5755a68e834000129f4923fa58447e6efde1",
+          "camera": {
+            "eye": [
+              -390,
+              1161.00691676,
+              1130
+            ],
+            "look": [
+              0,
+              724.85691676,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 640.97,
-      "groundAtAnchor": 640.97,
-      "gapP50": -1.35,
-      "gapMax": 5,
-      "zeroMin": -27.11,
-      "zeroP50": 40.76,
-      "zeroMax": 201.13,
-      "floatingRimShare": 0.07
+    {
+      "level": "closeup",
+      "variantHash": "sha256:12e49afb42cb0796e20cd383f43862edce2155deac7f6577ee32f21fae40a19e",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1caf46f38bfd549ed7acbb3776345579bb01f5289cbc833117826a7d089b965b",
+          "camera": {
+            "eye": [
+              -390,
+              1161.00691676,
+              1130
+            ],
+            "look": [
+              0,
+              724.85691676,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "footingAudit": {
+    "comparison": "The test identifies extended feet at unchanged plan coordinates and samples each bottom edge at intervals of at most 1.5 m. It excludes other parts of the structure.",
+    "loweredVertices": 9012,
+    "edgeSamples": 17642,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 15.47935272,
+        "x": 529.94836426,
+        "z": 71.23722839,
+        "drop": 19,
+        "above": 14704
+      },
+      "after": {
+        "max": -3.52064728,
+        "x": 529.94836426,
+        "z": 71.23722839,
+        "drop": 19,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 1.9989025,
+        "x": 532.30072021,
+        "z": 76.55565643,
+        "drop": 19,
+        "above": 7748
+      },
+      "after": {
+        "max": -8.79297271,
+        "x": 201.57437515,
+        "z": 33.22816944,
+        "drop": 9.00000024,
+        "above": 0
+      }
     }
   },
-  "notes": "The one mapped building on the hill goes, the mosque (way/1031942515, 2567 m²), and the model has the mosque there. It is narrower than the map: a strip of about 14 m on the west and the gate block on the south have no counterpart in the model. The walls follow the edge of the plateau, clear of the road. Their feet were fitted to the regional terrain (7 % open there, at most 5 m). On the planet terrain the cliff edge runs differently, and 38 % of the wall feet hang in the air, mostly 0.5 to 8 m along the south and south-east edge and up to 17 m at the eastern tip, while the northern walls are 6 to 7 m deeper in the ground than needed. The mosque is in the ground so far that only the upper 4 to 7 m of its walls show. The walls need much deeper feet, or heights taken from the planet terrain."
+  "beforeFrame": {
+    "sourceHash": "sha256:732f64ada223ce3daff2eea82c197f250a03a783dacc541e9818ba06f676c212",
+    "runtimeHash": "sha256:dc6389c34762d8bac89a564ba74b4b2e139fa560029391a11439da6093ab54b5",
+    "fixtureHash": "sha256:404b8d5a8bc2704e2e6c9a2caa41dd925012d16933a27712006c2d72aa97ccbd",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:0ab0c41fb5ba45205e6f926e9ee92077a83953e19cd97017fda29ddff8c155a9",
+    "camera": {
+      "eye": [
+        -390,
+        1161.00691676,
+        1130
+      ],
+      "look": [
+        0,
+        724.85691676,
+        0
+      ]
+    }
+  },
+  "lowerViews": {
+    "fixtureHash": "sha256:ee664a1f95c4863c00ecf7a91e65425a626b5b3b2aaceb447806bd4778023296",
+    "frames": [
+      {
+        "path": "side-0.png",
+        "hash": "sha256:64fac12bcae3a2950ca48ad13d897f324424214b9d052390cbaef7f210ed9375",
+        "camera": {
+          "eye": [
+            115,
+            678.80207107,
+            -209
+          ],
+          "look": [
+            66,
+            672.80000453,
+            -217
+          ]
+        }
+      },
+      {
+        "path": "side-1.png",
+        "hash": "sha256:6cea969ad4caec35f27d1a100d5fedacc71682a633bf5265c8f8849d99384558",
+        "camera": {
+          "eye": [
+            -410,
+            628.50104618,
+            -71
+          ],
+          "look": [
+            -377,
+            629.17101568,
+            -77
+          ]
+        }
+      },
+      {
+        "path": "side-2.png",
+        "hash": "sha256:5647f032ff2fc28ca22aaff1fb28a8d2523c021dc768ac955e7bed33edc53f8b",
+        "camera": {
+          "eye": [
+            662,
+            551.97820877,
+            64
+          ],
+          "look": [
+            530,
+            613.57635525,
+            76
+          ]
+        }
+      },
+      {
+        "path": "side-3.png",
+        "hash": "sha256:9affd178ed27e4b07273db0efd278d9bbdd5a7d6724f543111f1f262f6da5771",
+        "camera": {
+          "eye": [
+            -298,
+            564.65151116,
+            234
+          ],
+          "look": [
+            -319,
+            593.19618603,
+            122
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "The ramparts follow the named summit circuit and the three mapped reservoirs. The east bastion and the west approach now meet the slope on both grids. Where the terrain models disagree along the scarp, the northern wall sits above the higher profile. More foundation can therefore show against the lower profile. The two gate piers, arch and western steps are clear and the small neighboring structure stays on the rising slope. The court fits way 1031942515 and the hall, nine arches and twin minarets stand above it. The rough stone and dark prayer hall retain their contrast. All levels keep the main circuit and the simplified skyline omits the low reservoir rims."
 }

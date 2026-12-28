@@ -93,7 +93,7 @@ function rail(o, points, radius, far = false) {
 function platform(o, x, level) {
   const near = ['street', 'closeup'].includes(level),
     close = level === 'closeup',
-    count = { skyline: 8, district: 10, street: 16, closeup: 32 }[level],
+    count = { skyline: 6, district: 10, street: 16, closeup: 32 }[level],
     n = frame(x).across.map((v) => -v),
     t = frame(x).tangent,
     center = p(x, 6, -10.7),
@@ -149,8 +149,8 @@ function supports(o, level) {
       ]) {
         const a = p(x, 0.8, side * 3.1),
           b = p(x + dx, 5.6, z);
-        if (far) ribbon(o, a, b, 0.5);
-        else stroke(o, 'steel', [a, b], (t) => 0.3 - t * 0.1, white, level === 'closeup' ? 10 : 6);
+        if (far) stroke(o, 'steel', [a, b], 0.32, white, 3);
+        else stroke(o, 'steel', [a, b], (t) => 0.3 - t * 0.1, white, level === 'closeup' ? 10 : level === 'district' ? 4 : 6);
       }
   }
   for (const x of [-half, half]) {
@@ -162,16 +162,16 @@ function supports(o, level) {
       const s = x < 0 ? x + 1 : x - 1,
         A = p(s, 1, side * 1.5),
         B = p(s, 5.58, side * 3.2);
-      if (far) ribbon(o, A, B, 0.4);
+      if (far) stroke(o, 'steel', [A, B], 0.28, white, 3);
       else stroke(o, 'steel', [A, B], (t) => 0.22 - 0.06 * t, white, 6);
     }
   }
 }
 function canopy(o, level) {
-  if (level === 'skyline') return;
+  const far = level === 'skyline';
   const near = level === 'street' || level === 'closeup',
     close = level === 'closeup',
-    step = level === 'district' ? 16 : 7;
+    step = far ? 28 : level === 'district' ? 16 : 7;
   for (let x = -110; x < 110; x += step) {
     const end = Math.min(110, x + step - 0.2),
       leaves = close ? 3 : 1;
@@ -183,7 +183,7 @@ function canopy(o, level) {
           points = [p(x, Y(za), za), p(end, Y(za), za), p(end, Y(zb), zb), p(x, Y(zb), zb)];
         face(
           o,
-          Math.floor((x + half) / step) % 3 === 0 ? 'mesh' : 'glass',
+          far ? 'steel' : Math.floor((x + half) / step) % 3 === 0 ? 'mesh' : 'glass',
           points,
           Math.floor((x + half) / step) % 3 === 0 ? [0.66, 0.69, 0.66] : [0.52, 0.66, 0.68],
         );
@@ -199,8 +199,8 @@ function build(out, level) {
     xs = stations(
       -half,
       half,
-      { skyline: 18, district: 10, street: 4, closeup: 2 }[level],
-      pods.flatMap((x) => [x - 1.5, x + 1.5]),
+      { skyline: 24, district: 10, street: 4, closeup: 2 }[level],
+      far ? [] : pods.flatMap((x) => [x - 1.5, x + 1.5]),
     );
   loft(
     o,
@@ -216,8 +216,8 @@ function build(out, level) {
       paving,
       [0, 1, 0],
     );
-  const step = { skyline: 14, district: 5.6, street: 6, closeup: 2.4 }[level],
-    stationsHelix = stations(-half, half, step, [
+  const step = { skyline: 14, district: 8.5, street: 6, closeup: 2.4 }[level],
+    stationsHelix = stations(-half, half, step, far ? [] : [
       -123.35,
       -111,
       111,
@@ -228,11 +228,19 @@ function build(out, level) {
     [6, 5.4, 8.4, 73.6, 1, white],
     [5, 4.7, 7.7, 51.4, -1, polished],
   ])
-    for (const j of far ? [0, Math.floor(count / 2)] : Array.from({ length: count }, (_, i) => i)) {
+    for (const j of far ? (count === 6 ? [0, 3] : [0]) : Array.from({ length: count }, (_, i) => i)) {
       const points = stationsHelix.map((x) => helixPoint(x, j, count, r, cy, pitch, hand));
-      if (far || level === 'district')
-        for (let i = 1; i < points.length; i++) ribbon(o, points[i - 1], points[i], 0.273, color);
-      else stroke(o, 'steel', points, 0.1365, color, close ? 12 : 6);
+      // Coarse triangular tubes preserve the helix from every direction.
+      // The two helical systems meet in common bearings. Use one stainless
+      // finish where the low-sided terminal sections coincide.
+      stroke(
+        o,
+        'steel',
+        points,
+        far ? 0.33 : level === 'district' ? 0.18 : 0.1365,
+        near ? color : white,
+        close ? 12 : near ? 6 : 3,
+      );
       if (near)
         for (let x = -half + 2; x < half - 2; x += close ? 10 : 40) {
           const a = helixPoint(x, j, count, r, cy, pitch, hand),

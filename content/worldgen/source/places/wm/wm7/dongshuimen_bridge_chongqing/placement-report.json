@@ -1,0 +1,462 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dongshuimen_bridge_chongqing",
+  "inputHash": "sha256:a4bef62f3e80c095bb2b07f88a4605d4e79ea8b16fc6456eca4b361e1dbcdc6a",
+  "sourceHash": "sha256:ebe0b07bf7f6af581cc414cfdf40700f9c226a9629fd21b4e32b1cfab0878285",
+  "runtimeHash": "sha256:daf23beceeb79a039660ea4bf5b18ab9fe665b807c9e201bc334446a9055e78e",
+  "placementHash": "sha256:c173ad73374ff41375cd0d3e4da3f0636c0d0afb4acae207ca3fb1c664f55f5a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chongqing.dongshuimen.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "chongqing.dongshuimen.bridge",
+    "title": "Dongshuimen Bridge",
+    "asset": "molen.worldgen.structure.dongshuimen_bridge_chongqing",
+    "anchor": [
+      106.587537075,
+      29.56057245
+    ],
+    "heading": -0.2956616375196654,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q17001296",
+      "names": [
+        "Dongshuimen Bridge",
+        "东水门长江大桥"
+      ]
+    },
+    "replaceFootprint": false,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1255686315",
+    "note": "The signed axis runs from Yuzhong to Nan’an on OSM way 1255686315. End the 858 m steel truss at the paired Nan’an approach nodes 381 m east along this axis and carry the extra 100 m into the straight Yuzhong viaduct. Replace only the upper twin carriageways and the lower Line 6 crossing. Keep bank streets and both rail tunnels mapped.",
+    "elevation": 150,
+    "minLevel": 14,
+    "bounds": [
+      106.58259,
+      29.5593,
+      106.59152,
+      29.56202
+    ],
+    "replaceRoads": {
+      "length": 858.3,
+      "width": 24,
+      "outline": [
+        [
+          -477,
+          -12
+        ],
+        [
+          381.3,
+          -12
+        ],
+        [
+          381.3,
+          12
+        ],
+        [
+          -477,
+          12
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -477,
+          0
+        ],
+        [
+          381,
+          0
+        ]
+      ],
+      "deckHeights": [
+        82,
+        101
+      ],
+      "deckProfile": [
+        [
+          -477,
+          82,
+          0
+        ],
+        [
+          381,
+          101,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184905512476
+      ],
+      "approachFeatureIds": [
+        35184669058701
+      ],
+      "additionalDecks": [
+        {
+          "length": 758,
+          "width": 16,
+          "outline": [
+            [
+              -375,
+              -8
+            ],
+            [
+              383,
+              -8
+            ],
+            [
+              383,
+              8
+            ],
+            [
+              -375,
+              8
+            ]
+          ],
+          "bridgeFeatureIds": [
+            35184699823267
+          ]
+        }
+      ]
+    }
+  },
+  "method": "Checked OSM alignment and actual road clipping per level 15 tile, transformed the retained lanes and emitted bridge connections into the local ground scene and checked the deck seams at low angle. The sea views include native water polygons at sea level. Foundations are checked against both viewer heights and a second grid with regional elevations. Surrounding buildings and unrelated roads are omitted. Join tuples give feature identifier, absolute elevation, east and south offsets.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1255686315",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. The signed axis runs from Yuzhong to Nan’an on OSM way 1255686315. End the 858 m steel truss at the paired Nan’an approach nodes 381 m east along this axis and carry the extra 100 m into the straight Yuzhong viaduct. Replace only the upper twin carriageways and the lower Line 6 crossing. Keep bank streets and both rail tunnels mapped."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2096d5101f33a4de18465b5d73a57979d34453ae23dfe48f4288c6d523817d18",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:c3a8718dc2b77fb2d1a582e0a0cbcba0835d1a6145ba9c083956d18f00b32653",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:69f78412b8e025d19a3af9ff79a2791fe7f22efd762751eea08a6eba88b331c7",
+          "camera": {
+            "eye": [
+              327.44087956616283,
+              421.18737854003905,
+              970.3929567156782
+            ],
+            "look": [
+              -45.91725928871458,
+              222.68393615722655,
+              -13.985896446526207
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:6be481eab3beb8a4bc78cd11de1f57a483d01f3c8aa01db0c9f7ecea7107eb91",
+          "camera": {
+            "eye": [
+              0,
+              1200,
+              0
+            ],
+            "look": [
+              0,
+              150,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:cb2e34dea44528b6a8769ce6bbf90b47cfaf21d5a7b4953a75664f4b93baec65",
+          "camera": {
+            "eye": [
+              327.44087956616283,
+              421.18737854003905,
+              970.3929567156782
+            ],
+            "look": [
+              -45.91725928871458,
+              222.68393615722655,
+              -13.985896446526207
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:22e18984c8952bb5456916df63742603743739b9f34d462accf0b76a54f7fd4c",
+          "camera": {
+            "eye": [
+              -359.60815916740853,
+              408.546494140625,
+              -1105.8527438110168
+            ],
+            "look": [
+              -45.91725928871458,
+              200.70972290039063,
+              -13.985896446526207
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:c68e0d30d6441ac433a745782e6f57871ee9a4cfde6e49ba1578d02fe107ad3d",
+          "camera": {
+            "eye": [
+              -510.87871770878763,
+              244,
+              -121.11125378025315
+            ],
+            "look": [
+              -443.8668397909076,
+              232,
+              -135.19699898308667
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:36bc66d7911516406f85da090e5e46969e4ebee8f4d0aecf04e1849be07aaef4",
+          "camera": {
+            "eye": [
+              392.5345788525088,
+              266,
+              156.14930164776132
+            ],
+            "look": [
+              352.98893078199336,
+              249,
+              107.51657893267021
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:b450cd8b9ab9684de8d99a154b963debbdecd764559b9446e7b4f41f4cac0caf",
+          "camera": {
+            "eye": [
+              -229.0296711139125,
+              388,
+              799.9783808012895
+            ],
+            "look": [
+              -46.87386885722947,
+              235,
+              -14.277269289162168
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:ab70a75b729a944d588c31a8de3a9b66f53cc2a6392403b4c709d9e4280b26f7",
+          "camera": {
+            "eye": [
+              -297.6705578893439,
+              236,
+              -96.93935715614563
+            ],
+            "look": [
+              -238.65213748405685,
+              241,
+              -77.91763134420106
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadGrades": [
+      {
+        "feature": 35184905512476,
+        "hash": "sha256:f72aba4c5ee41ba8623ca19fa1d7b4eeeeebad86336e3b2db620bf03364ff5e0"
+      },
+      {
+        "feature": 35184905512476,
+        "hash": "sha256:c6d04284edc879558d9dd5a59e2fc5c74208bcfb2d8aec50d780d9e6cbf565fb"
+      },
+      {
+        "feature": 35184669058701,
+        "hash": "sha256:c5b1b16ff4c7edb7b34ba2730e3a36ee171fb38a14f23a05cefdbf3c2c6912df"
+      },
+      {
+        "feature": 35184669058701,
+        "hash": "sha256:ec6466494bb5b24635e8efa5190ae7c9bb0d6d5e32da77dbe5385b77eb0241ba"
+      }
+    ],
+    "deckJoins": [
+      [
+        35184905512476,
+        232,
+        -457.5795002759864,
+        -134.79317881814814
+      ],
+      [
+        35184905512476,
+        232.0000000000027,
+        -455.12341094195455,
+        -142.85679427497985
+      ],
+      [
+        35184669058701,
+        251,
+        363.43961484127476,
+        115.41977131769418
+      ],
+      [
+        35184669058701,
+        251,
+        366.78233059878755,
+        104.44526233172257
+      ]
+    ],
+    "features": [],
+    "bottomRanges": [
+      [
+        -30.745501196837722,
+        -11.216822196524618,
+        -8.956756282441575
+      ],
+      [
+        -30.43966477603135,
+        -12.307554667994282,
+        -9.933676018540382
+      ]
+    ],
+    "controls": [],
+    "priorControls": [],
+    "headingRadians": -0.2956616375196654,
+    "base": 150,
+    "baseR": 150,
+    "structure": 150,
+    "baseVertices": 132,
+    "planetGaps": [
+      -30.745501196837722,
+      -11.216822196524618,
+      -8.956756282441575
+    ],
+    "regionalGaps": [
+      -30.43966477603135,
+      -12.307554667994282,
+      -9.933676018540382
+    ],
+    "waterSamples": [
+      157.05460441427908,
+      166.882096493355,
+      232.4303023331188
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6521-3391",
+      "hash": "sha256:6e1409ca0fd6ecc57b2d949aff3c150633cf251df45c2ed9d147117d34372220"
+    },
+    {
+      "path": "hd-15-26084-13564",
+      "hash": "sha256:6a1facdc5c4cc2730d46fee9484e9f4db096b8278b9bf84d470b63f6d220c160"
+    },
+    {
+      "path": "hd-15-26084-13565",
+      "hash": "sha256:fce26c6d3554c4fc814acfe257e8265ef7b57ad59c98c67bb18e737be63cad8f"
+    },
+    {
+      "path": "hd-15-26084-13566",
+      "hash": "sha256:5477bd6dd9befba06f422462dc205f2960d13d43b3019a5651d94966b587b9f4"
+    },
+    {
+      "path": "hd-15-26085-13564",
+      "hash": "sha256:9ee848f4a47d74537df0d8e6b3b6060133a8be5127bcb530460a2166825d2ff7"
+    },
+    {
+      "path": "hd-15-26085-13565",
+      "hash": "sha256:df52e4992a79a335cb9150367131c4bbc515e0fbea0a2cff1cbf0d8db7ae8daa"
+    },
+    {
+      "path": "hd-15-26085-13566",
+      "hash": "sha256:04be7d5b58fbb4c44b00c23d493a7e9c7727b027fb6d8ba7e2a9e365935de1b5"
+    },
+    {
+      "path": "hd-15-26086-13564",
+      "hash": "sha256:f962f66d1b8d34c224f05f21ddd4ddc8f6e815d1b5f5ba7110d59f2f0d6362ee"
+    },
+    {
+      "path": "hd-15-26086-13565",
+      "hash": "sha256:9ab97d14a6f0da574ac1c0405b82dd576cc30189cb9b8f7af071498c2cf4acd9"
+    },
+    {
+      "path": "hd-15-26086-13566",
+      "hash": "sha256:876025a98f1bd6a06dbc7dd6ff39af756e33920503f4d81c5d5ba890423f3037"
+    },
+    {
+      "path": "14-13042-6782.png",
+      "hash": "sha256:02fadd3f180e76b7ae42a8df5a326648e79959abd41ff9f09e0a207b3c5d224e"
+    },
+    {
+      "path": "14-13043-6782.png",
+      "hash": "sha256:77f466a81a36d9a58c8c5041bebc4691c5ffdfcb7445d7556b4b77520e1c8cdb"
+    },
+    {
+      "path": "14-13042-6783.png",
+      "hash": "sha256:54fa74e000a5de41b3c40b647f5f95282e1bc22ba206bd031f29195befe9d936"
+    },
+    {
+      "path": "14-13043-6783.png",
+      "hash": "sha256:ada5186a357518fb40495ffad6491c739e1f63dbbc5ffc114f8020964008c844"
+    },
+    {
+      "path": "prior-dongshuimen_bridge_chongqing-terrain.json",
+      "hash": "sha256:46248ec02e5fbb4a8681c395e7ddb4a5956a757fd81968f3881f0f0913e1aa9d"
+    },
+    {
+      "path": "vis-dongshuimen_bridge_chongqing-terrain.json",
+      "hash": "sha256:eff343adca5b5d0214b3520f78b9fd4b4993a513bf442b41217cae2b20994353"
+    },
+    {
+      "path": "vis-dongshuimen_bridge_chongqing.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "cn-audit-road.mjs",
+      "hash": "sha256:14f7618ab22cdf4835a232f76be7bfeed2b526103e8808b32064b695123bd64b"
+    }
+  ],
+  "notes": "Both west lanes meet at 232 m, both east lanes at 251 m. A 0.3 m paved lip covers the offset east nodes. The separate rail deck replaces only the crossing between tunnels. Sampled upper approach slopes remain below 6.8 percent. The native Yuzhong tunnel threshold on one lane is 0.57 m below the uncut surface. The Nan’an road appears as an embankment. Both piers penetrate both terrain grids. The 158 m illustrative river plane shows local exposed terrain strips, with original terrain and water samples unchanged."
+}

@@ -1,7 +1,7 @@
 /** Taipei Guest House: original Western mansion, without its Japanese bungalow or gardens. */
 import './install-deterministic-math.mjs';
 import earcut from 'earcut';
-import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { beam, normalFor, normalize } from './authored-structure-mesh.mjs';
 import { B, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -66,7 +66,7 @@ function polygon(o, s, ring, y0, y1, c) {
         [b[0], y1, b[1]],
         [a[0], y1, a[1]],
       ],
-      [b[1] - a[1], 0, a[0] - b[0]],
+      normalize([b[1] - a[1], 0, a[0] - b[0]]),
       c,
     );
   }
@@ -100,7 +100,7 @@ function round(o, s, x, z, y0, y1, r0, r1, c, n = 8) {
         [x + r1 * Math.cos(b), y1, z + r1 * Math.sin(b)],
         [x + r1 * Math.cos(a), y1, z + r1 * Math.sin(a)],
       ],
-      [Math.cos((a + b) / 2), (r0 - r1) / (y1 - y0), Math.sin((a + b) / 2)],
+      normalize([Math.cos((a + b) / 2), (r0 - r1) / (y1 - y0), Math.sin((a + b) / 2)]),
       c,
     );
   }

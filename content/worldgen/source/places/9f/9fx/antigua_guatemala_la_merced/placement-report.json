@@ -1,0 +1,361 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.antigua_guatemala_la_merced",
+  "inputHash": "sha256:08fdbb11126c6202be667794fba4a8150d443ed5b6e7c46a28607e997a0f8ca8",
+  "sourceHash": "sha256:1a1f663e4e98ef93c1d27e5710e676839e83e5496a31bd2f0feaaee57d7e7656",
+  "runtimeHash": "sha256:f9a402f422b49f5aac2cbeae2233eff26c8dfd19fbdfe6a1109eb17d64eda0d4",
+  "placementHash": "sha256:e19ea73564fa17c9b43d11c838ef6c00585517a9b6f11c5be2cdff19ceaeadcc",
+  "entry": {
+    "id": "antigua.guatemala.la.merced",
+    "title": "Iglesia de La Merced, Antigua Guatemala",
+    "asset": "molen.worldgen.structure.antigua_guatemala_la_merced",
+    "anchor": [
+      -90.734338,
+      14.561238
+    ],
+    "heading": -1.570796,
+    "datum": "sea-level",
+    "elevation": 1538.1,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q6446470",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.9,
+          -28.9
+        ],
+        [
+          -7,
+          -28.9
+        ],
+        [
+          -7,
+          -38.3
+        ],
+        [
+          9.2,
+          -38.3
+        ],
+        [
+          9.2,
+          -29
+        ],
+        [
+          22.7,
+          -29
+        ],
+        [
+          22.7,
+          -10
+        ],
+        [
+          19.8,
+          -10
+        ],
+        [
+          19.8,
+          44.6
+        ],
+        [
+          -16.9,
+          44.6
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -16.9,
+            -28.9
+          ],
+          [
+            -7,
+            -28.9
+          ],
+          [
+            -7,
+            -38.3
+          ],
+          [
+            9.2,
+            -38.3
+          ],
+          [
+            9.2,
+            -29
+          ],
+          [
+            22.7,
+            -29
+          ],
+          [
+            22.7,
+            -10
+          ],
+          [
+            19.8,
+            -10
+          ],
+          [
+            19.8,
+            44.6
+          ],
+          [
+            -16.9,
+            44.6
+          ]
+        ],
+        [
+          [
+            -1,
+            65
+          ],
+          [
+            3,
+            65
+          ],
+          [
+            3,
+            69
+          ],
+          [
+            -1,
+            69
+          ]
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -90.7349784,
+      14.5610337,
+      -90.7339825,
+      14.5613901
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/90965463",
+    "note": "Y = 0 is the pavement before the door at 1538.1 m, graded level (terrain/site-grades.json). The outline follows the mapped church; the convent on the north side stays. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -1.570796,
+    "anchor": [
+      -90.734338,
+      14.561238
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          0,
+          68,
+          -0.3,
+          0.3,
+          0.3
+        ],
+        [
+          2,
+          68,
+          -0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0,
+          66,
+          -0.3,
+          0.3,
+          0.3
+        ],
+        [
+          2,
+          66,
+          -0.3,
+          0.3,
+          0.3
+        ],
+        [
+          -2.25,
+          40.43,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          2.25,
+          40.43,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -2.6,
+          40.37,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          2.6,
+          40.37,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -7.72,
+          42.08,
+          -0.3,
+          -0.3,
+          -0.3
+        ],
+        [
+          -5.68,
+          42.08,
+          -0.3,
+          -0.3,
+          -0.3
+        ],
+        [
+          -4.32,
+          42.08,
+          -0.3,
+          -0.3,
+          -0.3
+        ],
+        [
+          -2.28,
+          42.08,
+          -0.3,
+          -0.3,
+          -0.3
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.1998605728149414,
+          "half": -1,
+          "probes": 41,
+          "below": 41,
+          "maxEmbed": 1.9999094009399414,
+          "minY": 1536
+        },
+        {
+          "maxGap": 0.30008459091186523,
+          "half": 1,
+          "probes": 53,
+          "below": 49,
+          "maxEmbed": 1.9999094009399414,
+          "minY": 1536
+        }
+      ],
+      "base": 1538.1,
+      "baseR": 1538.1,
+      "structure": 1538.1,
+      "modelMin": 1536,
+      "modelMax": 1565.699951171875,
+      "planetGaps": [
+        -1.9999094009399414,
+        -1.4999094009399414,
+        0.40006017684936523
+      ],
+      "regionalGaps": [
+        -1.9999094009399414,
+        -1.4999094009399414,
+        0.40006017684936523
+      ],
+      "baseVertices": 397,
+      "mappedParts": 0,
+      "nearby": 117
+    },
+    "siteGrades": [
+      "antigua-guatemala-la-merced-floor"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 8125,
+          "z": 15044
+        }
+      ],
+      "gridHash": "sha256:ec2fdd55b1bbe9c3f3cd2f3383813b3668324344730be15957195e034e8191e4",
+      "withinFiveCentimetresOrBelow": 15,
+      "count": 15,
+      "largestSignedDeltaMetres": -1.56
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8125-15044",
+      "hash": "sha256:e5819180b08fda1c52c88b5c8dac09f397e25ff01ce7825bf3626c173041d25f"
+    },
+    {
+      "path": "world-13-2031-3761",
+      "hash": "sha256:abc732d454151bf57240157569cae75178e76a73fab836de6a07a697b023af18"
+    },
+    {
+      "path": "terrarium-14-4062-7522",
+      "hash": "sha256:ca8cc000b7986f41ec5ba688c2c64904813358023e4ead09900c3ce5bac033e0"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:26edebf5f434182bafc64887c8850c4cb4a178e7fc34c3ef1a7a511b54ee39d4",
+      "camera": {
+        "eye": [
+          0,
+          2338.1,
+          0
+        ],
+        "look": [
+          0,
+          1546.74,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:fcbf0861ffd7774131434d2c3bd922515b65a54a1c306b47836c5402e2c8a659",
+      "camera": {
+        "eye": [
+          -220.31996976021856,
+          1641.6504,
+          92.53447199944665
+        ],
+        "look": [
+          0,
+          1546.74,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d868dfae755d757ee3984d6bda789dc8dec46eb551cd7f998ebbf3d670f5601b",
+      "camera": {
+        "eye": [
+          220.31996976021856,
+          1641.6504,
+          -92.53447199944665
+        ],
+        "look": [
+          0,
+          1546.74,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The nave runs east from the cross. The convent stays separate. The deepest supports meet the road-graded surface. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

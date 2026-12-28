@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.votive_temple_of_maipu",
+  "kind": "static-structure",
+  "title": "Votive Temple of Maipú, Santiago de Chile",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.votive_temple_of_maipu",
+        "output": "assets/places/66/66j/votive_temple_of_maipu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:162f7d8fcf22532f6442a0bf3cb792a2d390334682f1b13ea6354ccd132a86ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "votive_temple_of_maipu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

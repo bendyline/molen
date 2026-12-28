@@ -1,4 +1,5 @@
 /** Süleymaniye: opposed semi-domes, four minarets and a domed pointed court. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1039,9 +1040,9 @@ function build(target, d) {
   fountain(out, face, d);
   for (const m of plans.minarets) minaret(face, m, d);
 }
-export const buildSuleymaniyeSkyline = (o) => build(o, 0),
-  buildSuleymaniyeDistrict = (o) => build(o, 1),
-  buildSuleymaniyeStreet = (o) => build(o, 2),
+export const buildSuleymaniyeSkyline = layered((o) => build(o, 0)),
+  buildSuleymaniyeDistrict = layered((o) => build(o, 1)),
+  buildSuleymaniyeStreet = layered((o) => build(o, 2)),
   buildSuleymaniyeCloseup = (o) => build(o, 3);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const suleymaniyeStudy = {

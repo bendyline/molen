@@ -6,15 +6,15 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.71593,
-    "latitude": 26.57494
+    "longitude": 106.715938,
+    "latitude": 26.5749445
   },
-  "visualBrief": "An elevated gray-tiled timber pavilion above a white stone bridge landing on the Nanming River.",
+  "visualBrief": "A three-tier timber tower has a square, upturned roof on each level, a narrow finial and twelve light stone columns around its lowest room.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the draft walking axis. Verify bridge deck, riverbank transitions and exposed stone contact before activating."
+    "note": "Local X points east-northeast across the stone columns, toward the separate footbridge."
   },
   "sourceFacts": {
     "site": "Nanming River",
@@ -23,24 +23,29 @@
     "reportedPavilionHeightMeters": 20,
     "stoneColumns": 12
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
     "https://english.guiyang.gov.cn/2024-12/23/c_1112813.htm",
     "https://english.guiyang.gov.cn/nanming/2026-07/23/c_1199679.htm",
-    "https://mapcarta.com/W1058249912",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1058249912",
+    "https://www.openstreetmap.org/way/1058249915",
+    "https://www.openstreetmap.org/way/459593027",
+    "https://commons.wikimedia.org/wiki/File:Jiaxiu_Pavilion%2C_Guiyang.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jiaxiu_pavilion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jiaxiu_Pavilion_in_Guiyang.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jiaxiu_Pavilion_85329-Guiyang_%2848696945641%29.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      106.71593,
-      26.57494
+      106.715938,
+      26.5749445
     ],
-    "heading": 0,
+    "heading": 0.394,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1058249912",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named OSM building way locates the historic pavilion on Fuyu Bridge, separate from the temple and modern urban fabric."
+    "note": "Fit the roof and stone landing to the shared center of archived OSM ways 1058249912 and 1058249915. The current online outline lies about 6 m southeast of that center. Follow the archive to preserve the neighboring pedestrian way and Fuyu Bridge. The approach spans stay separate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -72,11 +77,6 @@
             "graph": "stone_marble",
             "roughness": 0.89
           },
-          "pier": {
-            "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.93
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -87,50 +87,49 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the mapped square roof with a side of about 15 m. Allow 20 m from the terrace to the finial. Estimate a 3.4 m retaining wall at the river from its proportion to the colonnade. The three eaves rise at the corners, with a small central spire. Gold marks suggest the plaques on the two main elevations. The neighboring bridge, temple, exact inscriptions and fine railing reliefs are omitted."
   ],
   "qaCameras": [
     {
       "name": "pavilion-and-stone-landing",
       "position": [
-        54,
-        28,
-        81
+        23,
+        14,
+        34
       ],
       "lookAt": [
         0,
-        13,
+        12,
         0
       ],
       "fov": 47
     },
     {
-      "name": "timber-eaves-and-bridge",
+      "name": "timber-eaves-and-stone-columns",
       "position": [
-        22,
-        7,
-        46
+        11,
+        6,
+        20
       ],
       "lookAt": [
         0,
-        9,
-        9
+        11,
+        0
       ],
       "fov": 53
     },
     {
       "name": "pavilion-over-riverward-edge",
       "position": [
-        -46,
-        50,
-        -64
+        -20,
+        28,
+        -33
       ],
       "lookAt": [
         0,
-        14,
+        10,
         0
       ],
       "fov": 47
@@ -140,28 +139,23 @@
     "optimize": false
   },
   "size": [
-    39.43000030517578,
-    21.459999084472656,
-    18.920000076293945
+    15.800000190734863,
+    26.389999389648438,
+    15.800000190734863
   ],
   "actualBounds": {
     "min": [
-      -13,
-      0,
-      -10.199999809265137
+      -7.900000095367432,
+      -3,
+      -7.900000095367432
     ],
     "max": [
-      26.43000030517578,
-      21.459999084472656,
-      8.720000267028809
+      7.900000095367432,
+      23.389999389648438,
+      7.900000095367432
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.tile_glazed",
       "slot": "roof",
@@ -184,10 +178,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6230,
-    "vertices": 16426,
-    "materials": 6,
-    "bytes": 669784,
-    "sha256": "sha256:c11f85ad0299cf94e4466f915ac559799e372cccd0511a9ffe86e5dcab9a3b5d"
+    "triangles": 5874,
+    "vertices": 15712,
+    "materials": 5,
+    "bytes": 639368,
+    "sha256": "sha256:09efed45ffc109c9369c0b04b5301d381f2b56ef7e81e0e1426b3d6eb872c822"
   }
 }

@@ -94,7 +94,10 @@ export interface CreateTerrainPackageSemanticLayersOptions
   landcoverLayer?: TerrainPackageSemanticLayerStyle;
   waterLayer?: TerrainPackageSemanticLayerStyle;
   featuresLayer?: TerrainPackageSemanticLayerStyle;
-  /** Edit native decoded features before overzoom, grading and rendering consume them. */
+  /**
+   * Edit native decoded features before overzoom, grading and rendering consume them.
+   * Detail streets get a separate roads-only call with their level as sourceMaxLevel.
+   */
   transformFeatures?: (
     tile: TerrainSemanticTile,
     address: TerrainPyramidTileAddress,
@@ -398,15 +401,20 @@ export async function createTerrainPackageSemanticLayers(
     featuresSource = withDryBeds(featuresSource);
     if (landcoverSource !== undefined) landcoverSource = withDryBeds(landcoverSource);
   }
-  if (transformFeatures && featuresSource && semantics.features) {
-    const source = featuresSource;
-    const sourceMaxLevel = semantics.features.maxLevel;
-    featuresSource = {
+  const editNative = (
+    source: TerrainPackageSemanticSource,
+    sourceMaxLevel: number,
+  ): TerrainPackageSemanticSource => {
+    if (!transformFeatures) return source;
+    return {
       async load(address, signal) {
         const tile = await source.load(address, signal);
         return tile && !signal.aborted ? transformFeatures(tile, address, sourceMaxLevel) : tile;
       },
     };
+  };
+  if (featuresSource && semantics.features) {
+    featuresSource = editNative(featuresSource, semantics.features.maxLevel);
   }
   // A street mapped as a tunnel only where it passes beneath bridges is the street under them,
   // for every reader of the road tiles alike: the grading, the bores, the painter, traffic.
@@ -465,12 +473,16 @@ export async function createTerrainPackageSemanticLayers(
     semantics.buildingDetail.level <= packageMaxLevel
   ) {
     const level = semantics.buildingDetail.level;
-    featuresSource = createRoadDetailTerrainSemanticSource(featuresSource, detailStreets, {
-      level,
-      tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
-      cacheSize: scaledTileCache(48, decodedTileCache),
-      onMissing: missed,
-    });
+    featuresSource = createRoadDetailTerrainSemanticSource(
+      featuresSource,
+      editNative(detailStreets, level),
+      {
+        level,
+        tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
+        cacheSize: scaledTileCache(48, decodedTileCache),
+        onMissing: missed,
+      },
+    );
     detailMinLevel = level;
   }
   // Standing water is staged on the tiles the water and feature layers read (and the harbors and

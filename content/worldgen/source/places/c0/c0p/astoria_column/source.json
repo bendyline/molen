@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.astoria_column",
+  "kind": "static-structure",
+  "title": "Astoria Column",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.astoria_column",
+        "output": "assets/places/c0/c0p/astoria_column/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2622fa85ea4410531a37ffec18c9871212f646b12866af3efc7df697ff61d2f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "astoria_column",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

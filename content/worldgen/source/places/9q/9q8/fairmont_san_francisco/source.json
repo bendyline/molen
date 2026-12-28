@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fairmont_san_francisco",
+  "kind": "static-structure",
+  "title": "Fairmont San Francisco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fairmont_san_francisco",
+        "output": "assets/places/9q/9q8/fairmont_san_francisco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2acdff64fb9c8d37d10e0949a0ed39f060f5bd0c42b738df3943f4a096019067"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fairmont_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

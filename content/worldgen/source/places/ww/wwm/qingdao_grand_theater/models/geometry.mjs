@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.9, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.86, metallic: 0 },
@@ -100,8 +101,8 @@ function canopyWidth(s) {
   return 67.5 + 12.3 * Math.cos(s * Math.PI * 0.54) + 3.6 * Math.cos(2.8 * s + 0.6);
 }
 function cloud(out, tier) {
-  const nx = tier === 2 ? 64 : tier === 1 ? 32 : 17;
-  const rows = tier === 2 ? 18 : tier === 1 ? 9 : 5;
+  const nx = tier === 2 ? 64 : tier === 1 ? 32 : 14;
+  const rows = tier === 2 ? 18 : tier === 1 ? 9 : 4;
   const at = (i, j, under = 0) => {
     const s = -1 + (2 * i) / nx,
       t = -1 + (2 * j) / rows;
@@ -136,7 +137,7 @@ function cloud(out, tier) {
   for (let i = 0; i < nx; i++)
     for (let j = 0; j < rows; j++) {
       const p = [at(i, j, 1.29), at(i + 1, j, 1.29), at(i + 1, j + 1, 1.29), at(i, j + 1, 1.29)];
-      if (tier === 0 && j > 0 && j < rows - 1) continue;
+
       face(out, 'roof', p, [0.58, 0.63, 0.62]);
     }
 }
@@ -149,6 +150,20 @@ function theater(out, tier) {
   );
   for (const data of hallData) hall(out, data, tier);
   cloud(out, tier);
+  // The south arrival photograph shows a continuous glazed foyer and projecting roof ribs.
+  box(out, 'glass', [-52, 4.52, 52.9], [52, 28, 54.4], glass[0]);
+  if (tier !== 0) {
+    for (let y = 6; y < 28; y += 2.5)
+      box(out, 'trim', [-52.1, y, 54.39], [52.1, y + 0.19, 54.65], shade);
+    for (let x = -48; x <= 48; x += 8)
+      box(out, 'trim', [x - 0.12, 4.6, 54.42], [x + 0.12, 28, 54.78], shade);
+    for (let x = -90; x <= 90; x += tier === 2 ? 3 : 6) {
+      const s = x / 91.8,
+        z = canopyWidth(s) + 2.6 * Math.sin(3.3 * s),
+        y = canopyHeight(s, 1);
+      box(out, 'trim', [x - 0.35, y - 1.5, z - 1.7], [x + 0.35, y + 0.4, z + 2], silver[1]);
+    }
+  }
   const steps = tier === 2 ? 14 : tier === 1 ? 7 : 4;
   for (let k = 0; k < steps; k++) {
     const z = 67 + (20.4 * k) / steps,
@@ -174,6 +189,6 @@ function theater(out, tier) {
     box(out, 'stone', [-19, 4.53, -62], [19, 8.91, 43], stone);
   }
 }
-export const buildModel = (out) => theater(out, 2);
-export const buildDistrict = (out) => theater(out, 1);
-export const buildSkyline = (out) => theater(out, 0);
+export const buildModel = outward((out) => theater(out, 2));
+export const buildDistrict = outward((out) => theater(out, 1));
+export const buildSkyline = outward((out) => theater(out, 0));

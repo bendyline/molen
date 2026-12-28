@@ -1,0 +1,355 @@
+{
+  "id": "santa_fe_depot_san_diego",
+  "planId": "santa_fe_depot_san_diego",
+  "title": "Santa Fe Depot (San Diego)",
+  "assetId": "molen.worldgen.structure.santa_fe_depot_san_diego",
+  "wikidataId": "Q3097668",
+  "category": "railway station",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.1695573,
+    "latitude": 32.716996
+  },
+  "visualBrief": "San Diego's Mission Revival railway station of 1915 by Bakewell and Brown: a round-arched porch 17 m wide between two belfries with domes of blue and gold tiles, a long waiting hall with small clerestory windows, an arcade along the tracks, the blue \"Santa Fe\" sign on the roof and the former baggage building beyond a patio.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9m/9mu/santa_fe_depot_san_diego/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Santa_Fe_Depot_(San_Diego)",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoQL2_2014/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3211723_ne_11_060_20240506",
+    "https://commons.wikimedia.org/wiki/File:San_Diego_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Union_Station,_SD_west_side_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Santa_Fe_Depot.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Diego_Santa_Fe_Depot_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:San_Diego_Santa_Fe_Depot_02.JPG",
+    "https://commons.wikimedia.org/wiki/File:San_Diego_Santa_Fe_Depot_04.JPG",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "dimensions": [
+    {
+      "fact": "Opened 8 March 1915; architects Bakewell and Brown; Mission Revival and Spanish Colonial Revival; the forecourt was taken down in 1954; the baggage building is a museum since 2007.",
+      "source": "https://en.wikipedia.org/wiki/Santa_Fe_Depot_(San_Diego)"
+    },
+    {
+      "fact": "Hall roof 15.4 m at the ridge and 11.5 m at the eaves; arcade eaves 5.3 m, ridge 7.9 m; belfries 12.6 m to the foot of the bell stage, 17.7 m to its cornice, 26.4 m to the ball; gables of the patio 12 and 13 m; the sign's top 19.6 m; all plan lines.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoQL2_2014/"
+    },
+    {
+      "fact": "Roof layout, the open patio between the two halves, the white flat roof north of the hall and the sign on the ridge.",
+      "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3211723_ne_11_060_20240506"
+    },
+    {
+      "fact": "Width and height of the great arch, its window and five doors, scaled from the front by the distance between the belfries.",
+      "source": "https://commons.wikimedia.org/wiki/File:San_Diego_3.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.7,
+    "anchor": [
+      -117.1695573,
+      32.716996
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The mapped ground under the station lies between 5.3 and 6.0 m, almost level; the walls go 1.2 m into it.",
+    "bounds": [
+      -117.1697751,
+      32.7163103,
+      -117.1693374,
+      32.7176799
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.4,
+          -76
+        ],
+        [
+          -7.9,
+          -76
+        ],
+        [
+          -7.9,
+          -57.8
+        ],
+        [
+          20.2,
+          -57.8
+        ],
+        [
+          20.6,
+          76.2
+        ],
+        [
+          -20.4,
+          76.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/27154273",
+    "notes": "The outline takes the mapped station and its belfries out and leaves the museum's box at the north-east corner."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9m/9mu/santa_fe_depot_san_diego/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      },
+      "glazed": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "glazed": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "glazed": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "glazed": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        3,
+        2.2,
+        112
+      ],
+      "lookAt": [
+        0,
+        9,
+        72
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-the-tracks",
+      "position": [
+        -52,
+        3,
+        104
+      ],
+      "lookAt": [
+        -8,
+        9,
+        50
+      ],
+      "fov": 50
+    },
+    {
+      "name": "arcade",
+      "position": [
+        -30,
+        2,
+        -2
+      ],
+      "lookAt": [
+        -12,
+        6,
+        60
+      ],
+      "fov": 58
+    },
+    {
+      "name": "from-kettner-boulevard",
+      "position": [
+        48,
+        14,
+        98
+      ],
+      "lookAt": [
+        4,
+        8,
+        30
+      ],
+      "fov": 48
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -62,
+        46,
+        96
+      ],
+      "lookAt": [
+        0,
+        6,
+        8
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "No photograph shows the lower storey on Kettner Boulevard whole: its windows and doors there, and the arches of the baggage building's east side, follow the upper row's spacing.",
+    "The arcade is drawn with 13 bays on each side of the patio, near the real spacing. The great window's bars, the lettering over the doors and the coloured wall tiles are simplified or left out.",
+    "The museum's modern box at the north end, the platforms, fences, palms and the fountain in front stay the map's."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20,
+      -1.2000000476837158,
+      -74.86000061035156
+    ],
+    "max": [
+      19.899999618530273,
+      26.350000381469727,
+      75.02999877929688
+    ]
+  },
+  "size": [
+    39.89999961853027,
+    27.550000429153442,
+    149.88999938964844
+  ],
+  "mesh": {
+    "triangles": 25491,
+    "vertices": 51087,
+    "materials": 5,
+    "bytes": 2148256,
+    "sha256": "sha256:602ecfcb641a69bea116796dd2951dca935bcf286aeb950c43a31062de4e97e5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

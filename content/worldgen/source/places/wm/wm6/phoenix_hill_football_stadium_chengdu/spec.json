@@ -10,28 +10,28 @@
     "longitude": 104.07589,
     "latitude": 30.76913
   },
-  "visualBrief": "Asymmetric silver open-bowl football venue above a broad approach podium, with a curved ETFE roof ring, woven facade and yellow-blue seating.",
+  "visualBrief": "A silver football bowl on a raised platform. Its undulating rim opens onto a light blue canopy, a dark upper seating tier and yellow lower seats.",
   "size": [
     285,
-    64.00035095214844,
+    66.61246109008789,
     322
   ],
   "actualBounds": {
     "min": [
       -142.5,
-      0,
+      -3,
       -161
     ],
     "max": [
       142.5,
-      64.00035095214844,
+      63.61246109008789,
       161
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X across the soccer pitch",
-    "front": "+Z approximately south-southeast along the pitch axis and park approach",
+    "longitudinal": "+X runs across the pitch.",
+    "front": "+Z points south-southeast along pitch way 1077631197.",
     "origin": "Grade beneath the mapped center of the professional football pitch"
   },
   "sourceFacts": {
@@ -56,11 +56,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
       "slot": "trim",
       "uv": "repeats"
@@ -77,27 +72,31 @@
     "https://www.cnass.cn/upload/gjgfenhui/file/20230419/1681895946960163.pdf#page=3",
     "https://www.istructe.org/IStructE/media/Public/TSE-Archive/2023/Structural-Awards-2023-Awards-special.pdf#page=23",
     "https://www.cdrcfc.com.cn/Stadium_Introduction",
-    "https://mapcarta.com/W1077631197",
     "https://en.wikipedia.org/wiki/Phoenix_Hill_Football_Stadium",
-    "https://whc.unesco.org/en/list/1001/maps/"
+    "https://www.openstreetmap.org/relation/18144039",
+    "https://www.openstreetmap.org/way/1077631197",
+    "https://commons.wikimedia.org/wiki/File:Phoenix_Hill_Sports_Park_Football_Stadium_in_Chengdu%2C_Sichuan%2C_China.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E5%87%A4%E5%87%B0%E5%B1%B1%E4%BD%93%E8%82%B2%E5%85%AC%E5%9B%AD%E4%B8%93%E4%B8%9A%E8%B6%B3%E7%90%83%E5%9C%BA_Chengdu_Fenghuangshan_Sports_Park-football_stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E5%87%A4%E5%87%B0%E5%B1%B1%E4%BD%93%E8%82%B2%E5%85%AC%E5%9B%AD_Chengdu_Fenghuangshan_Sports_Park_Gymnasium.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/VV/2026/11/S2C_48RVV_20261129_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/VV/2026/11/S2A_48RVV_20261128_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/VV/2026/11/S2A_48RVV_20261121_1_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       104.07589,
       30.76913
     ],
-    "heading": 0.1,
+    "heading": 0.174,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1077631197",
-    "note": "Uses named OSM soccer pitch way 1077631197, inside the standalone football bowl and about 26 m from the general stadium point. +Z is approximately along the nominal south-southeast pitch axis. The selected rotation and platform contact await exact mapped verification. Terrain tile 15/25857/13438 is absent locally."
+    "source": "https://www.openstreetmap.org/relation/18144039",
+    "note": "Use the football stadium relation 18144039 and align the field to the signed long edges on pitch way 1077631197. Keep the separate indoor arena to the northwest."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Roof structural height and two alternative footprint scopes are recorded in the cited engineering publications. Model uses approximately 242 by 202 m outer roof envelope and a larger partly rounded ground podium.",
-    "The bowl, open roof, brocade-like facade and project seating colors are modeled at medium-fi. Details of the roof cable network and angle remain approximate.",
-    "Adjacent indoor sports arena and connecting club are outside this football venue asset. Native platform slope remains pending."
+    "Approximate exterior. Use the published 242 by 202 m upper stadium extent inside the larger mapped envelope. Estimate an elliptical public platform using the 322 by 285 m structural dimensions. Raise its surface 7 m above the park. Give the roof a varying side height with a crest near 64 m. Simplify the facade weave to rows of offset highlights. The stands and cable layout are approximate. The connecting building and adjacent arena remain separate."
   ],
   "qaCameras": [
     {
@@ -169,9 +168,10 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.58,
-        "metallic": 0.1
+        "localRef": "palette:#769ace",
+        "name": "blue ETFE daylight canopy",
+        "roughness": 0.44,
+        "metallic": 0.06
       },
       "glazing": {
         "slot": "window",
@@ -227,9 +227,10 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.58,
-            "metallic": 0.1
+            "localRef": "palette:#769ace",
+            "name": "blue ETFE daylight canopy",
+            "roughness": 0.44,
+            "metallic": 0.06
           },
           "glazing": {
             "slot": "window",
@@ -267,10 +268,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9290,
-    "vertices": 18412,
+    "triangles": 9266,
+    "vertices": 18364,
     "materials": 8,
-    "bytes": 778636,
-    "sha256": "sha256:ec0f0ad3b9391f277c3ccbd60ba1a99806ee3ef9b55377204d667efcc755c3df"
+    "bytes": 776532,
+    "sha256": "sha256:b11bf7f589ec1c2e3cab3beaab43f24da34a90315478cf4ab98dd1920297c057"
   }
 }

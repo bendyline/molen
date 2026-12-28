@@ -36,7 +36,7 @@ function bodyPoint(a, span, depth, shift, y) {
 function mainShell(out, n, detail) {
   const boundary = (a, r, off) => {
     const h = 23.2 + (lift(a) - 23.2) * r + 3.2 * (1 - r) * r;
-    return bodyPoint(a, 79 * r, 42 * r, -2.1, h + off);
+    return bodyPoint(a, 69 * r, 42 * r, -2.1, h + off);
   };
   const levels = detail === 'master' ? [0.02, 0.23, 0.46, 0.66, 0.84, 1] : [0.02, 0.4, 0.72, 1];
   for (let i = 0; i < n; i++) {
@@ -69,21 +69,21 @@ function glazingWall(out, n, detail) {
   for (let i = 0; i < n; i++) {
     const a = (i * 2 * Math.PI) / n,
       b = ((i + 1) * 2 * Math.PI) / n;
-    const p = bodyPoint(a, 69, 36, -2.12, 1.12),
-      q = bodyPoint(b, 69, 36, -2.12, 1.12);
-    const r = bodyPoint(b, 73, 38, -2.12, lift(b) - 0.65),
-      s = bodyPoint(a, 73, 38, -2.12, lift(a) - 0.65);
+    const p = bodyPoint(a, 64, 36, -2.12, 1.12),
+      q = bodyPoint(b, 64, 36, -2.12, 1.12);
+    const r = bodyPoint(b, 67, 38, -2.12, lift(b) - 0.65),
+      s = bodyPoint(a, 67, 38, -2.12, lift(a) - 0.65);
     const slot = Math.sin(a) > -0.2 ? 'glass' : 'wall';
     quad4(out, slot, p, s, r, q, slot === 'glass' ? glazing[i % 5] : white[i % 4]);
     if (detail === 'skyline') continue;
-    const P = bodyPoint(a, 69.07, 36.06, -2.12, 1.13),
-      S = bodyPoint(a, 73.07, 38.06, -2.12, lift(a) - 0.7);
+    const P = bodyPoint(a, 64.07, 36.06, -2.12, 1.13),
+      S = bodyPoint(a, 67.07, 38.06, -2.12, lift(a) - 0.7);
     beam(out, 'trim', P, S, 0.16, 0.2, shadow);
     if (detail === 'master' && slot === 'glass') {
       for (const f of [0.28, 0.58, 0.79]) {
         const along = (A, B) => A.map((v, i) => v + (B[i] - v) * f);
-        const Q = bodyPoint(b, 69.08, 36.06, -2.12, 1.1),
-          R = bodyPoint(b, 73.08, 38.06, -2.12, lift(b) - 0.7);
+        const Q = bodyPoint(b, 64.08, 36.06, -2.12, 1.1),
+          R = bodyPoint(b, 67.08, 38.06, -2.12, lift(b) - 0.7);
         beam(out, 'fair', along(P, S), along(Q, R), 0.15, 0.15, shadow);
       }
     }
@@ -92,7 +92,7 @@ function glazingWall(out, n, detail) {
 function publicCanopy(out, detail) {
   const n = detail === 'master' ? 28 : detail === 'district' ? 15 : 8;
   function a(u, f, low) {
-    const x = (2 * u - 1) * 75.4;
+    const x = (2 * u - 1) * 67.4;
     const front = 42.3 + 11.6 * Math.sin(u * Math.PI);
     const y =
       12.03 + 2.7 * Math.sin(u * Math.PI) + 0.4 * Math.sin(u * Math.PI * 2) - 0.48 * f - low;
@@ -119,8 +119,38 @@ function publicCanopy(out, detail) {
   for (let i = 0; i < nPosts; i++) {
     const u = 0.1 + (i * 0.8) / (nPosts - 1),
       b = a(u, 0.67, 0.82);
-    const p = [b[0] - 0.65, 1.16, b[2] - 2.7];
+    const p = [b[0] - 0.65, 1.08, b[2] - 2.7];
     beam(out, 'fair', p, b, 0.56, 0.62, white[3]);
+  }
+}
+// The two rounded roof parts on ways 965280388 and 965280389 rise in
+// sequence behind the entrance canopy in the Commons view from Yuhua Road.
+// Use estimated arch heights and panel divisions above the common lobby.
+function vault(out, detail, rear) {
+  const count = detail === 'master' ? 28 : detail === 'district' ? 14 : 7;
+  const front = rear ? -15 : 24;
+  const back = rear ? -45 : -14;
+  const sample = (i, z) => {
+    const angle = (i * Math.PI) / count;
+    return [12 + (rear ? 35 : 33) * Math.cos(angle), 17 + (rear ? 29 : 18) * Math.sin(angle), z];
+  };
+  for (let i = 0; i < count; i++) {
+    const a = sample(i, front),
+      b = sample(i + 1, front);
+    const c = sample(i + 1, back),
+      d = sample(i, back);
+    quad4(out, 'roof', a, b, c, d, zinc[i % 4]);
+    tri(out, 'wall', [12, 16, front], a, b, white[i % 4]);
+    tri(out, 'wall', [12, 16, back], c, d, white[i % 4]);
+    if (detail !== 'skyline') {
+      beam(out, 'fair', a, b, 1.1, 1.2, white[0]);
+      if (detail === 'master') {
+        beam(out, 'fair', d, a, 0.24, 0.36, white[0]);
+        if (i % 2 && a[1] > 24) {
+          beam(out, 'trim', [a[0], 22, front], a, 0.42, 0.64, shadow);
+        }
+      }
+    }
   }
 }
 function make(out, detail) {
@@ -131,9 +161,9 @@ function make(out, detail) {
     'base',
     [0, -2.15],
     [
-      [0, 82, 56],
-      [0.31, 82, 56],
-      [1.12, 79.7, 52.8],
+      [0, 69, 52],
+      [0.31, 69, 52],
+      [1.12, 68.8, 51.8],
     ],
     plinthSegments,
     base,
@@ -141,6 +171,10 @@ function make(out, detail) {
   mainShell(out, count, detail);
   glazingWall(out, count, detail);
   publicCanopy(out, detail);
+  // Back the rear vault down to the plinth where it projects past the elliptical lobby.
+  abox(out, 'wall', [-22.8, 1.02, -44.95], [46.8, 17.1, -24], white[2]);
+  vault(out, detail, true);
+  vault(out, detail, false);
   for (let i = 0; i < 6; i++)
     abox(out, 'base', [-54.8, 0, 50.6 + i * 0.58], [54.8, 1.1 - i * 0.162, 51.24 + i * 0.58], base);
 }

@@ -1,5 +1,7 @@
 # Kyiv Polytechnic Institute Main Building
 
-I. Kitner and the Polytechnic Institute building project designed this historic university building in Beresteiskyi Avenue, Kyiv. The exterior model depicts long red-brick academic range, two taller stepped towers with dark roofs, banded stone details and closely set arched windows.
+Pale brick academic range with twin octagonal turrets, low green roofs, stepped gables and closely set segmental arches. The outer wings enclose a lawn.
 
-The public campus map and a geotagged exterior photograph locate this building. The center is a preliminary campus control. No floorplan or operating details are modeled.
+The geometry uses rounded OSM ranges. Eaves of about 13 m and 17 m are estimates based on two and three tall window tiers. The turrets reach roughly twice the wing height. Tile height defaults of 8, 11 and 14 m appear too low for the high windows and spires. Ornamental brickwork, the rear doors and roof junctions are simplified. See the [site controls](site-reference.json) and [open reference register](reference-rights.json). The earlier draft evidence records the superseded trial placement.
+
+Run `node content/worldgen/source/places/u8/u8v/kyiv_polytechnic_main_building/models/generate.mjs` to regenerate the portable model.

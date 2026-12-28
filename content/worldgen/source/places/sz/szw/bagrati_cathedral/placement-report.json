@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bagrati_cathedral",
   "inputHash": "sha256:23d3a56c1193ce2795b5524dc67fc4848c9a5bacb2cb7d4996ecbfc9ba2974b7",
+  "sourceHash": "sha256:327c98dd034fdeff6386c38ee952c02476d9a884bf5094a7ec85fee7d5fde7e5",
+  "runtimeHash": "sha256:964575e506052d1e0363a82a900e6252bb2bf60e3ffc3b166d11ecbfa3013877",
   "placementHash": "sha256:8a862442d3324488f31f3185617a2ae24604c6e2f3c55386dacbd3f4464a2526",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bagrati.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "bagrati.cathedral",
     "title": "Bagrati Cathedral",
@@ -187,5 +195,207 @@
     "source": "https://www.openstreetmap.org/way/305121337",
     "note": "+X is east and +Z south; the dome stands at (0.45, -0.8). Y = 0 is the church floor at 210 m, graded level in terrain/site-grades.json; the bell tower's walls go down 6 m into the slope. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d10efb045438fdb2a404bf2254ffb7875ab5b7e81d13e81803177588dd2e60db",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d3eccfa11d2a0f16ec01255de4119c56d37750bc469daefb50c3c613c3d9023b",
+          "camera": {
+            "eye": [
+              60.8328,
+              278.0748,
+              144.84
+            ],
+            "look": [
+              0,
+              215.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:6754c1828ebd20ddca7434582c37338330e3c4535d2f159fa154075deec82229",
+          "camera": {
+            "eye": [
+              0,
+              1010,
+              0
+            ],
+            "look": [
+              0,
+              215.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:57027ae1546eb3a4837872df0b5fda73ec182fee1c5b807250bfa8f5241b7927",
+          "camera": {
+            "eye": [
+              60.8328,
+              278.0748,
+              144.84
+            ],
+            "look": [
+              0,
+              215.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a53adfc19dfddab3f1c0709d9fc3844bc3f9bda9a525bd0dbbab814a78c25fc4",
+          "camera": {
+            "eye": [
+              -60.8328,
+              278.0748,
+              -144.84
+            ],
+            "look": [
+              0,
+              215.68,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:84660745342d23712de4607a948a3ecc40fb5b4d09b7000fff58d1adb4b33ecc",
+    "supportBasis": "The church walls start at −1.8 m and the bell tower and wall at −6 m. All 168 footing probes engage. Higher rubble texture and projecting bands below the church datum sit on the tower wall.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -1.8,
+        -6
+      ],
+      "readingHash": "sha256:bd63946eb6c86042898df3d2172564cdaa7d50afe131c626221e30e88c49e98c",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 134,
+          "below": 134,
+          "maxGap": -1.5983314594811873,
+          "maxEmbed": 5.709972147876215
+        },
+        {
+          "half": 1,
+          "probes": 34,
+          "below": 34,
+          "maxGap": -1.784663360002014,
+          "maxEmbed": 1.7999964952468872
+        }
+      ],
+      "reportHash": "sha256:0829fd2efa960159ac94e2c866377aa2f82ce747d139ed9a0a879efe2bedb67f"
+    },
+    "base": 210,
+    "baseR": 210,
+    "structure": 210,
+    "contacts": [
+      {
+        "maxGap": 1.863463088533308,
+        "half": -1,
+        "probes": 277,
+        "below": 163,
+        "maxEmbed": 5.709972147876215,
+        "minY": 204
+      },
+      {
+        "maxGap": 0.006216884777359155,
+        "half": 1,
+        "probes": 138,
+        "below": 34,
+        "maxEmbed": 1.7999964952468872,
+        "minY": 208.1999969482422
+      }
+    ],
+    "planetGaps": [
+      -5.709972147876215,
+      0.000006556510925292969,
+      3.935324358332309
+    ],
+    "regionalGaps": [
+      -5.753306342696078,
+      0.000006556510925292969,
+      3.8707673751584935
+    ],
+    "grades": [
+      {
+        "name": "bagrati-cathedral-church",
+        "hash": "sha256:9c0a80430873b6b0d936b792a423e12d56919cfe520be3a57ce6552c622530c9"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-20270-12129",
+      "hash": "sha256:4b8c14491cdf511e79fc8b42cc1f9f7fe8239631aa11102bb51640b56e9cc617"
+    },
+    {
+      "path": "hd-15-20270-12130",
+      "hash": "sha256:bc31081b0816a354d66aee4eee05af827940f2d5211d626191ff580b26440341"
+    },
+    {
+      "path": "hd-15-20271-12129",
+      "hash": "sha256:03f0fafd148433af26241c9cfa5312515b8ed2e85974988e18c5f42a2344005c"
+    },
+    {
+      "path": "hd-15-20271-12130",
+      "hash": "sha256:4955be4def14f89e0756ad47917d14036630fc69a4874e2c017d5a66af1848a1"
+    },
+    {
+      "path": "world-13-5067-3032",
+      "hash": "sha256:0f2dd44aaaaffeec7556d9c04987edf33f91c0176d9772bb32d1897b3e44fd17"
+    },
+    {
+      "path": "terrarium-14-10135-6064",
+      "hash": "sha256:bb335ffbf4a687075b60bf59b2b59fa2256a3bd29b7a84fd65e33971823f0312"
+    },
+    {
+      "path": "terrarium-14-10135-6065",
+      "hash": "sha256:9fd853cddca4e9758399726e571eaf50bb3bfe3c3c0f212e8cf72ae3057b708f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Bagrati Cathedral. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The plan places the crossing within the mapped nave and the separate belfry southwest of it. The church occupies the level area and the bell tower steps down the slope. Both bases engage the terrain."
 }

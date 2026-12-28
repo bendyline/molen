@@ -1,202 +1,154 @@
-/** Low Lyallpur Museum wings and the striped brick arch with pale cupolas. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  box,
-  profile,
-  quad,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-
+/** A general brick civic facade on the small mapped museum candidate. */
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 export const surfaces = {
-  paving: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.9 },
-  wall: { graph: 'stone_limestone', slot: 'wall', metallic: 0, roughness: 0.89 },
-  roof: { graph: 'concrete_plain', slot: 'roof', metallic: 0, roughness: 0.84 },
-  trim: { graph: 'metal_painted', slot: 'trim', metallic: 0.32, roughness: 0.58 },
+  base: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.91 },
+  brick: { graph: 'brick', slot: 'wall', metallic: 0, roughness: 0.9 },
+  roof: { graph: 'concrete_plain', slot: 'roof', metallic: 0, roughness: 0.88 },
+  trim: { graph: 'stone_limestone', slot: 'trim', metallic: 0, roughness: 0.85 },
   glass: {
     localRef: 'palette:#ffffff',
-    name: 'set-back gallery windows and transoms',
     slot: 'window',
-    metallic: 0.082,
-    roughness: 0.47,
+    name: 'shaded gallery lights',
+    metallic: 0.12,
+    roughness: 0.45,
   },
   door: {
     localRef: 'palette:#ffffff',
-    name: 'recessed dark timber entrance',
     slot: 'door',
+    name: 'timber door and rails',
     metallic: 0,
-    roughness: 0.76,
+    roughness: 0.8,
   },
 };
-const brick = [0.58, 0.36, 0.28],
-  clay = [0.64, 0.42, 0.32],
-  darkBrick = [0.47, 0.29, 0.235];
-const pale = [0.82, 0.77, 0.65],
-  plaster = [0.74, 0.71, 0.63],
-  clayRoof = [0.59, 0.39, 0.31];
-const wood = [0.33, 0.24, 0.19],
-  dark = [0.3, 0.34, 0.34],
-  stone = [0.63, 0.61, 0.56];
-const tint = (c, f) => c.map((v) => v * f);
-function face(out, key, points, dir, color) {
-  const n = normalFor(...points.slice(0, 3));
-  const p = n.reduce((sum, x, i) => sum + x * dir[i], 0) >= 0 ? points : [...points].reverse();
-  if (p.length === 3)
-    out.addTriangle(
+const red = [0.66, 0.41, 0.335],
+  rust = [0.565, 0.31, 0.25],
+  clay = [0.725, 0.48, 0.38],
+  lintel = [0.8, 0.73, 0.62],
+  dark = [0.295, 0.335, 0.35],
+  oak = [0.32, 0.226, 0.174],
+  stone = [0.59, 0.555, 0.49];
+// Rounded opening. Its brick arch closes against the wall and the dark transom.
+function entrance(out, level) {
+  const steps = level === 2 ? 18 : 10;
+  const r = 1.45,
+    R = 1.82,
+    y = 2.83,
+    back = 9.66,
+    front = 10.19;
+  const point = (a, d, z) => [Math.cos(a) * d, y + Math.sin(a) * d, z];
+  for (let i = 0; i < steps; i++) {
+    const a = (i * Math.PI) / steps,
+      b = ((i + 1) * Math.PI) / steps,
+      mid = (a + b) / 2;
+    const key = i % 2 === 0 ? clay : red;
+    quad(
+      out,
+      'brick',
+      [point(a, r, front), point(a, R, front), point(b, R, front), point(b, r, front)],
+      [0, 0, 1],
       key,
+    );
+    quad(
+      out,
+      'brick',
+      [point(a, R, front), point(a, R, back), point(b, R, back), point(b, R, front)],
+      [Math.cos(mid), Math.sin(mid), 0],
+      key,
+    );
+    quad(
+      out,
+      'brick',
+      [point(a, r, back), point(a, r, front), point(b, r, front), point(b, r, back)],
+      [-Math.cos(mid), -Math.sin(mid), 0],
+      rust,
+    );
+    out.addTriangle(
+      'glass',
       'palette:#ffffff',
-      p,
-      normalFor(...p),
+      [[0, y, 9.74], point(a, r, 9.74), point(b, r, 9.74)],
+      [0, 0, 1],
       [
         [0, 0],
         [1, 0],
-        [1, 1],
+        [0, 1],
       ],
-      color,
-    );
-  else quad(out, key, p, normalFor(...p.slice(0, 3)), color);
-}
-function opening(out, tier, x, z, w, spring, rise, bottom, top, main = false) {
-  const depth = main ? 2.0 : 0.38;
-  const rows = (main ? [8, 15, 26] : [4, 8, 13])[tier],
-    tintA = main ? pale : clay,
-    tintB = main ? darkBrick : brick;
-  const arch = (t, r, extra, z0) => [
-    x - r * Math.cos(t),
-    spring + (rise + extra) * Math.sin(t),
-    z0,
-  ];
-  const d = [0, 0, 1];
-  box(
-    out,
-    main ? 'door' : 'glass',
-    [x - w, bottom, z - depth - 0.22],
-    [x + w, spring, z - depth],
-    main ? wood : dark,
-  );
-  for (let j = 0; j < rows; j++) {
-    const a = (j * Math.PI) / rows,
-      b = ((j + 1) * Math.PI) / rows;
-    const lowA = arch(a, w, 0, z),
-      lowB = arch(b, w, 0, z);
-    const highA = arch(a, w + 0.23, 0.24, z),
-      highB = arch(b, w + 0.23, 0.24, z);
-    face(out, 'wall', [lowA, lowB, highB, highA], d, j % 3 === 0 ? tintA : tintB);
-    face(
-      out,
-      'wall',
-      [highA, highB, [highB[0], top, z], [highA[0], top, z]],
-      d,
-      tint(brick, 0.96 + 0.026 * (j % 5)),
-    );
-    face(
-      out,
-      'wall',
-      [lowA, lowB, arch(b, w, 0, z - depth), arch(a, w, 0, z - depth)],
-      [0, -1, 0],
-      tintB,
-    );
-    face(
-      out,
-      main ? 'door' : 'glass',
-      [[x, spring, z - depth], arch(a, w, 0, z - depth), arch(b, w, 0, z - depth)],
-      d,
-      main ? wood : dark,
+      dark,
     );
   }
   for (const s of [-1, 1]) {
-    const x0 = x + s * (w + 0.1);
-    const x1 = x + s * (w + 0.39);
-    box(out, 'wall', [Math.min(x0, x1), bottom, z - depth], [Math.max(x0, x1), spring, z], clay);
+    const x = s * 1.635;
+    box(out, 'brick', [x - 0.185, 0.3, 9.65], [x + 0.185, 2.83, 10.19], red);
+    box(out, 'trim', [x - 0.255, 2.61, 9.645], [x + 0.255, 2.805, 10.26], lintel);
   }
-  if (tier > 0 && main) {
+  box(out, 'door', [-1.45, 0.32, 9.645], [1.45, 2.83, 9.745], oak);
+  if (level === 2)
+    for (const x of [-0.69, 0.69]) {
+      box(out, 'glass', [x - 0.516, 1.19, 9.73], [x + 0.516, 2.5, 9.81], dark);
+      box(out, 'door', [x - 0.035, 1.17, 9.8], [x + 0.035, 2.53, 9.858], oak);
+      box(out, 'trim', [x - 0.04, 0.82, 9.73], [x + 0.04, 1.12, 9.835], lintel);
+    }
+}
+function build(out, level) {
+  const block = (slot, x, y, z, X, Y, Z, c) => box(out, slot, [x, y, z], [X, Y, Z], c);
+  block('base', -6.29, 0, -10.42, 6.29, 0.32, 9.78, stone);
+  block('brick', -6.05, 0.32, -10.22, 6.05, 8.19, 9.68, red);
+  block('roof', -6.24, 8.19, -10.41, 6.24, 8.45, 9.89, lintel);
+  block('brick', -2.25, 8.45, 8.34, 2.25, 9.12, 9.8, rust);
+  block('trim', -2.38, 9.12, 8.24, 2.38, 9.31, 9.91, lintel);
+  block('base', -2.23, 0, 9.78, 2.23, 0.16, 10.44, stone);
+  block('base', -2.12, 0.16, 9.78, 2.12, 0.32, 10.15, lintel);
+  entrance(out, level);
+  for (const s of [-1, 1]) {
+    for (const ax of [2.14, 5.76]) {
+      const x = s * ax;
+      block('brick', x - 0.19, 0.32, 9.6, x + 0.19, 8.19, 9.96, rust);
+    }
+    for (const y of [1.39, 5.29]) {
+      const x = s * 3.95;
+      block('glass', x - 0.84, y, 9.656, x + 0.84, y + 1.84, 9.74, dark);
+      block('trim', x - 0.95, y - 0.17, 9.63, x + 0.95, y, 9.855, lintel);
+      block('brick', x - 0.98, y + 1.84, 9.62, x + 0.98, y + 2.1, 9.81, rust);
+      if (level > 0) block('door', x - 0.05, y + 0.01, 9.725, x + 0.05, y + 1.83, 9.8, oak);
+    }
+  }
+  block('glass', -1.31, 5.4, 9.64, 1.31, 7.09, 9.75, dark);
+  if (level > 0) {
+    for (const x of [-0.44, 0.44])
+      block('trim', x - 0.056, 5.38, 9.74, x + 0.056, 7.13, 9.805, lintel);
+    block('trim', -1.49, 5.19, 9.635, 1.49, 5.4, 9.89, lintel);
+    block('trim', -1.5, 7.09, 9.636, 1.5, 7.29, 9.9, lintel);
+    block('brick', -6.12, 4.18, -10.29, 6.12, 4.39, 9.732, rust);
     for (const s of [-1, 1]) {
-      const dx = s * 0.075;
-      box(
-        out,
-        'trim',
-        [x + dx - 0.025, bottom, z - depth],
-        [x + dx + 0.025, spring, z - depth + 0.055],
-        darkBrick,
-      );
+      for (let j = -2; j <= 2; j++) {
+        const z = 3.68 * j - 0.27;
+        for (const y of [1.79, 5.63]) {
+          const side = (slot, a, b, z1, z2, Y, H, c) =>
+            block(slot, s === 1 ? a : -b, Y, z1, s === 1 ? b : -a, Y + H, z2, c);
+          side('glass', 6.028, 6.105, z - 0.82, z + 0.82, y, 1.4, dark);
+          side('trim', 6.025, 6.2, z - 0.92, z + 0.92, y - 0.15, 0.15, lintel);
+          if (level === 2) {
+            side('brick', 6.03, 6.16, z - 0.94, z + 0.94, y + 1.4, 0.22, clay);
+            side('door', 6.09, 6.158, z - 0.042, z + 0.042, y + 0.03, 1.34, oak);
+          }
+        }
+      }
+    }
+    for (const x of [-3.8, 0, 3.8])
+      for (const y of [1.78, 5.59]) {
+        block('glass', x - 0.835, y, -10.28, x + 0.835, y + 1.4, -10.196, dark);
+        block('trim', x - 0.96, y - 0.16, -10.37, x + 0.96, y, -10.198, lintel);
+      }
+    if (level === 2) {
+      for (const s of [-1, 1])
+        for (let j = -2; j <= 3; j++) {
+          const x = s * 6.08,
+            z = 3.68 * j - 2.11;
+          block('brick', x - 0.092, 0.32, z - 0.155, x + 0.092, 8.19, z + 0.155, rust);
+        }
+      for (const y of [7.61, 7.89]) block('brick', -6.16, y, -10.34, 6.16, y + 0.14, 9.83, clay);
     }
   }
 }
-function block(out, tier, side) {
-  const left = side < 0;
-  const x0 = left ? -25.2 : 6.6,
-    x1 = left ? -6.6 : 25.2;
-  const z = 10.23;
-  box(out, 'wall', [x0, 0.58, -16.15], [x1, 9.17, z - 0.49], brick);
-  box(out, 'roof', [x0 - 0.24, 9.13, -16.4], [x1 + 0.24, 9.49, z + 0.08], clayRoof);
-  box(out, 'wall', [x0, 9.48, z - 0.5], [x1, 9.93, z + 0.12], clay);
-  const count = [4, 6, 7][tier];
-  for (let i = 0; i < count; i++) {
-    const x = x0 + ((x1 - x0) * (i + 0.5)) / count;
-    opening(out, tier, x, z, 0.75, 5.95, 0.62, 1.75, 7.4);
-    if (tier > 0) {
-      box(out, 'wall', [x - 1.07, 0.84, z + 0.05], [x - 0.93, 8.95, z + 0.29], clay);
-      box(out, 'glass', [x - 0.52, 7.86, z - 0.22], [x + 0.52, 8.54, z + 0.035], dark);
-      box(out, 'wall', [x - 0.72, 1.63, z - 0.03], [x + 0.72, 1.77, z + 0.28], pale);
-    }
-  }
-  for (const y of [1.21, 7.39, 9.05]) {
-    box(
-      out,
-      'wall',
-      [x0 - 0.03, y, z - 0.22],
-      [x1 + 0.03, y + 0.19, z + 0.24],
-      y === 7.39 ? clay : pale,
-    );
-  }
-}
-function front(out, tier) {
-  box(out, 'paving', [-25.8, 0, -16.9], [25.8, 0.61, 13.2], stone);
-  box(out, 'wall', [-6.62, 0.58, -16.4], [6.62, 11.95, 9.8], brick);
-  box(out, 'wall', [-7.0, 0.58, 9.75], [-3.24, 11.87, 13.57], brick);
-  box(out, 'wall', [3.24, 0.58, 9.75], [7.0, 11.87, 13.57], brick);
-  opening(out, tier, 0, 13.61, 3.27, 5.37, 3.14, 0.75, 11.42, true);
-  box(out, 'wall', [-7.25, 11.37, 9.72], [7.25, 11.94, 13.81], clay);
-  box(out, 'roof', [-7.42, 11.87, 9.55], [7.42, 12.19, 13.99], clayRoof);
-  for (const s of [-1, 1]) {
-    const x = s * 5.39,
-      z = 12.54;
-    const layers = [
-      [11.98, 0.93, 0.93, 'wall', pale],
-      [12.47, 0.87, 0.87, 'wall', pale],
-      [12.58, 0.89, 0.89, 'roof', plaster],
-      [13.18, 0.64, 0.64, 'roof', pale],
-      [13.51, 0.23, 0.23, 'roof', plaster],
-      [13.65, 0.032, 0.032, 'trim', darkBrick],
-    ];
-    profile(
-      out,
-      tier === 0 ? [layers[0], layers[2], layers[4], layers[5]] : layers,
-      [5, 10, 19][tier],
-      [x, z],
-    );
-    box(out, 'wall', [x - 0.26, 0.56, 13.45], [x + 0.26, 11.1, 13.86], clay);
-    box(out, 'wall', [x - 0.34, 8.91, 13.43], [x + 0.34, 9.21, 13.91], pale);
-  }
-  for (let i = 0; i < 4; i++) {
-    box(
-      out,
-      'paving',
-      [-5.9 + i * 0.19, i * 0.14, 13.13],
-      [5.9 - i * 0.19, (i + 1) * 0.14, 17.96 - i * 0.93],
-      stone,
-    );
-  }
-  if (tier > 0) {
-    const count = tier === 2 ? 13 : 8;
-    for (let i = 0; i < count; i++) {
-      const x = -6.55 + (13.1 * (i + 0.5)) / count;
-      box(out, 'wall', [x - 0.08, 11.34, 13.76], [x + 0.08, 11.67, 13.895], pale);
-    }
-  }
-}
-function build(out, tier) {
-  front(out, tier);
-  for (const side of [-1, 1]) block(out, tier, side);
-}
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
 export const buildMaster = (out) => build(out, 2);
+export const buildDistrict = (out) => build(out, 1);
+export const buildSkyline = (out) => build(out, 0);

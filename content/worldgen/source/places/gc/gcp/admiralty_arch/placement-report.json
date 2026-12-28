@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.admiralty_arch",
-  "inputHash": "sha256:7c9f61f764ca91005bb6898560557779a058bcc360a8fdfe28624d2ac53eb36c",
+  "inputHash": "sha256:23b5f7789533de68b4ac9b44bb3f16af25ce0c108adb6650a737fd2e4fca1d69",
+  "sourceHash": "sha256:21da0feff0476b5fb9fe14d9d9e5b114991c05da4189448f36c60339fdcade95",
+  "runtimeHash": "sha256:173563f22ef1daf45227b8875067631152dbaaa7436782e0c9fe45993b9cd59e",
   "placementHash": "sha256:0d738943bb8deba56bc1882e2f58f276f7c3aed73aa3a0ef58efaba436cb21e9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "admiralty.arch",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "admiralty.arch",
     "title": "Admiralty Arch, London",
@@ -163,5 +171,233 @@
     "source": "https://www.openstreetmap.org/relation/17074208",
     "note": "The anchor lies in the middle way; +Z looks down The Mall. The carriageways and footways of The Mall run through the arches at ground level. The covered bridge to the Admiralty at the east side stays a mapped building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:40ba7111de6488780279a336e0570195198c32e10f312f6a7e6aeabf1761f581",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:57c8f90df8ba917721a088724e10a6eb0d8eb47e2982e14a9ff12de1e8586954",
+          "camera": {
+            "eye": [
+              0,
+              3506.9,
+              0
+            ],
+            "look": [
+              0,
+              13.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bc6e4a634314354aa01557dda4843ca5602aee25599c07882221bc76bc952f6b",
+          "camera": {
+            "eye": [
+              -96.96955702747437,
+              83.604,
+              148.08587017637905
+            ],
+            "look": [
+              0,
+              13.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:decd4bb722483646636c84cf50202eded91712d98db4e2ce773e2ad379a2c625",
+          "camera": {
+            "eye": [
+              96.96955702747437,
+              83.604,
+              -148.08587017637905
+            ],
+            "look": [
+              0,
+              13.3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2c86f7d9e758f0edbb52dff4d7f9f53b6d7122346c36aa7706c5bafd3226f8f2",
+          "camera": {
+            "eye": [
+              -51.400316285103784,
+              9.9,
+              34.66997960471414
+            ],
+            "look": [
+              0,
+              16.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:63054a04b3466769ae578f1fc809da24dc6402ecf632f83747dd86b606de0a8a",
+          "camera": {
+            "eye": [
+              -28.245785039118278,
+              9.9,
+              8.196073909130032
+            ],
+            "look": [
+              -2.1977629988868848,
+              14.9,
+              3.894847596597809
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:451ed2a9b9b14615f00ef1c6d6f4b4d689a0ba8bb0e3f72a5ea928f6dc3ec0b9",
+          "camera": {
+            "eye": [
+              46.9267705296568,
+              11.9,
+              -41.302278480211406
+            ],
+            "look": [
+              0,
+              15.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:090a1ae50363763ba89db38a038b1923b9d01412506ce58033c2d62663607075",
+          "camera": {
+            "eye": [
+              -104.01976871801081,
+              71.9,
+              -2.2108179146052365
+            ],
+            "look": [
+              0,
+              11.9,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:f4c135138ad2c66839b6c939b3bac6d7090c3784c308ec45276becab3df919ec",
+    "features": [
+      "way 31142588",
+      "way 107945685",
+      "way 140469329",
+      "way 140469338",
+      "way 140469340",
+      "way 140514702",
+      "way 151297128",
+      "way 183993059",
+      "way 228853238",
+      "way 369241364",
+      "way 825208756",
+      "way 846145099",
+      "way 1242515127",
+      "way 1242515128",
+      "way 1242515129",
+      "way 1242515130",
+      "way 1242515131",
+      "relation 17074208"
+    ],
+    "base": 6.9,
+    "baseR": 6.9,
+    "structure": 6.9,
+    "contacts": [
+      {
+        "maxGap": -3.398280036973688,
+        "half": -1,
+        "probes": 83,
+        "below": 83,
+        "maxEmbed": 4.333558719008465,
+        "minY": 3.5
+      },
+      {
+        "maxGap": -0.8991886286676163,
+        "half": 1,
+        "probes": 92,
+        "below": 92,
+        "maxEmbed": 3.399997591972351,
+        "minY": 3.5
+      }
+    ],
+    "planetGaps": [
+      -4.333558719008465,
+      -3.2812958312654246,
+      0.050002217292785645
+    ],
+    "regionalGaps": [
+      -4.423203139785414,
+      -3.347668969587744,
+      0.050002217292785645
+    ],
+    "grades": [
+      {
+        "name": "Whitehall eastern precinct",
+        "hash": "sha256:d6be4b5457582ece21d35ad0cc07a80720e447b83987ebd6bf6ac8c0b00183b8"
+      },
+      {
+        "name": "Whitehall park-side precinct",
+        "hash": "sha256:5c50c588d22a73b2c3aed2a0d4abc799b3dee510c3f49ff88885de683f81d880"
+      },
+      {
+        "name": "national-gallery-london",
+        "hash": "sha256:8cc4c0dd94b2b1c8c7584d927108d26db519470bc3bded539c7779e1b5c4e85a"
+      },
+      {
+        "name": "trafalgar-square",
+        "hash": "sha256:0b8cac4d38f2c17b5823bbbd93ac91ad2aa02def015be00f04ee66cf60c55355"
+      },
+      {
+        "name": "admiralty-arch",
+        "hash": "sha256:3e93b874d66de0c64e1854b4bd8523cc963b89dd9226eca9de64074bab4279ee"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16372-10896",
+      "hash": "sha256:e1ed95d40ec85365a5005e11cb54460dcc5decc95957006643b03155382b4feb"
+    },
+    {
+      "path": "world-13-4093-2724",
+      "hash": "sha256:f18acf9878e9320a0443b41a75c3d224a087007d286c1251e0d8376e541c1c5f"
+    },
+    {
+      "path": "terrarium-14-8186-5448",
+      "hash": "sha256:c0a6bf4d3d683cc02a80e826eafb59a9d807fd6c1e9b704d8bf2daa5b2b695d3"
+    }
+  ],
+  "notes": "The central opening sits on the Mall axis. Both wings follow the mapped curve and the neighbouring blocks remain outside the passages. All 175 low points reach both grids at the 6.9 m placement."
 }

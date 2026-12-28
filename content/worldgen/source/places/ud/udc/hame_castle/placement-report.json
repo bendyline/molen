@@ -2,151 +2,407 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hame_castle",
   "inputHash": "sha256:79189b242ca416bdc56a1af2d7a8f06b2db272460f24ff71afd851e79ae419b9",
-  "sourceHash": "sha256:0802f3c26d37a7b521bb37e0d06ff4fecde6ed58841dbe2f8895e37c1d1f3557",
-  "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+  "sourceHash": "sha256:7b258d6d7b05f8bacaa71a073da4e8e826f4eb6984e8034fade2e9dbf26e3b88",
+  "runtimeHash": "sha256:448bb1d6580b20b704cb610261d400ce1b93dae51a6bd2797007b77e9863a36c",
   "placementHash": "sha256:06ccdc2c84867829dc8e6e9d84c1865d0b9cb7b0dce0ab40149729561a0e446b",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "hame-castle",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "hame-castle",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "hame-castle",
+    "title": "Häme Castle",
+    "asset": "molen.worldgen.structure.hame_castle",
+    "anchor": [
+      24.4598186,
+      61.0035132
+    ],
     "heading": 0,
-    "baseElevation": 107.05,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 107.05,
-    "siteGrades": [],
-    "planM2": 3930,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.895,
-      "modelOutsideMapped": 0.1,
-      "centroidOffsetM": 0.5,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        24.4598186,
+        61.0035132
+      ],
+      "modelHeight": 0,
+      "basis": "Unmodified terrain reference at the inner castle grounds; contact at each mapped building is sampled locally."
+    },
+    "bounds": [
+      24.458760392371122,
+      61.00311218157664,
+      24.46100142160494,
+      61.00404364310608
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap Hämeen linna castle relation and exterior parts",
+      "wikidata": "Q1012561",
+      "featureIds": [
+        "way/439776539",
+        "way/113896630",
+        "way/15484969",
+        "way/15485058",
+        "way/88317931",
+        "way/186677379",
+        "way/439776540",
+        "way/439776541",
+        "way/591331187",
+        "way/591331188"
+      ],
+      "identities": {
+        "name": "Hämeen linna",
+        "relation": 15882655,
+        "wikidataId": "Q1012561"
+      },
+      "names": [
+        "Häme Castle",
+        "Hämeen linna"
+      ],
+      "scope": "Named OSM multipolygon relation 15882655 and its mapped open courtyard, seven other building and wall roles as listed in the native footprint bundle, and the OSM-mapped perimeter of the 1559 cannon tower. Roof zones subdivide the intact building plans."
+    },
+    "source": "https://www.openstreetmap.org/relation/15882655",
+    "note": "The exact original behind the published Qualla lake view and the independently cleared south view show the fieldstone plinth, brick keep, twin square hipped towers, lower brick outbuildings, and round stone cannon tower beneath a shallow pyramidal roof. The conservation report supplies the separate perimeter and bakery building identities and their construction history."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z12 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The 14 mapped parts go, the main castle, the ring of outer buildings and the round cannon tower (way 186677379, 481 m²); all lie on their outlines, overlap 0.895, centres 0.5 m apart. The ground does not fit. The published terrain rounds the hill off. In the Finnish survey the lake side of the cannon tower stands 9 to 11.6 m below the yard, here only 3 to 5 m below it, so that just the uppermost 1.3 to 3.3 m of its 10 m wall show under the roof; on the regional terrain it is covered up to the roof. In the yard the feet of the main castle hang 0.4 to 0.9 m free over about 10 m each at the west and the north corner (up to 2.7 m on the regional terrain). It needs the heights of that survey, which are in its bundle (yard 93.9 m), as a site grade.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.895,
+        "modelOutsideMapped": 0.1,
+        "centroidOffsetM": 0.5,
+        "buildings": [
+          {
+            "osm": "way/15484969",
+            "id": 35184387573801,
+            "areaM2": 1201,
+            "covered": 1
+          },
+          {
+            "osm": "relation/15882655",
+            "id": 52776574015903,
+            "areaM2": 888,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/439776541",
+            "id": 35184811865373,
+            "areaM2": 573,
+            "covered": 1
+          },
+          {
+            "osm": "way/88317931",
+            "id": 35184460406763,
+            "areaM2": 507,
+            "covered": 1
+          },
+          {
+            "osm": "way/15485058",
+            "id": 35184387573890,
+            "areaM2": 340,
+            "covered": 1
+          },
+          {
+            "osm": "way/790959786",
+            "id": 35185163048618,
+            "areaM2": 251,
+            "covered": 1
+          },
+          {
+            "osm": "way/790959783",
+            "id": 35185163048615,
+            "areaM2": 167,
+            "covered": 1
+          },
+          {
+            "osm": "way/790959785",
+            "id": 35185163048617,
+            "areaM2": 161,
+            "covered": 1
+          },
+          {
+            "osm": "way/790959784",
+            "id": 35185163048616,
+            "areaM2": 93,
+            "covered": 1
+          },
+          {
+            "osm": "way/439776537",
+            "id": 35184811865369,
+            "areaM2": 78,
+            "covered": 1
+          },
+          {
+            "osm": "way/439776538",
+            "id": 35184811865370,
+            "areaM2": 78,
+            "covered": 1
+          },
+          {
+            "osm": "way/1040593074",
+            "id": 35185412681906,
+            "areaM2": 61,
+            "covered": 0.91
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/15484969",
-          "id": 35184387573801,
-          "areaM2": 1201,
-          "covered": 1
+          "id": 35185163048614,
+          "osm": "way/790959782",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 11
         },
         {
-          "osm": "relation/15882655",
-          "id": 52776574015903,
-          "areaM2": 888,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/439776541",
-          "id": 35184811865373,
-          "areaM2": 573,
-          "covered": 1
-        },
-        {
-          "osm": "way/88317931",
-          "id": 35184460406763,
-          "areaM2": 507,
-          "covered": 1
-        },
-        {
-          "osm": "way/15485058",
-          "id": 35184387573890,
-          "areaM2": 340,
-          "covered": 1
-        },
-        {
-          "osm": "way/790959786",
-          "id": 35185163048618,
-          "areaM2": 251,
-          "covered": 1
-        },
-        {
-          "osm": "way/790959783",
-          "id": 35185163048615,
-          "areaM2": 167,
-          "covered": 1
-        },
-        {
-          "osm": "way/790959785",
-          "id": 35185163048617,
-          "areaM2": 161,
-          "covered": 1
-        },
-        {
-          "osm": "way/790959784",
-          "id": 35185163048616,
-          "areaM2": 93,
-          "covered": 1
-        },
-        {
-          "osm": "way/439776537",
-          "id": 35184811865369,
-          "areaM2": 78,
-          "covered": 1
-        },
-        {
-          "osm": "way/439776538",
-          "id": 35184811865370,
-          "areaM2": 78,
-          "covered": 1
-        },
-        {
-          "osm": "way/1040593074",
-          "id": 35185412681906,
-          "areaM2": 61,
-          "covered": 0.91
+          "id": 35184411308520,
+          "osm": "way/39219688",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 5
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35185163048614,
-        "osm": "way/790959782",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 11
-      },
-      {
-        "id": 35184411308520,
-        "osm": "way/39219688",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
+        "name": "Häme Castle — terrain beneath the castle",
+        "anchor": [
+          24.4598186,
+          61.0035132
+        ],
+        "heading": 0,
+        "bounds": [
+          -74,
+          -74,
+          80,
+          64
+        ],
+        "blend": 38,
+        "elevation": 111.43,
+        "surfaceSpacing": 2,
+        "reference": "Contains National Land Survey of Finland Elevation model 2 m data, delivered November 2026. CC BY 4.0. CC BY 4.0 https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m content/worldgen/source/places/ud/udc/hame_castle/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Follow the 93.93 m N2000 court and the slope to the lakeside tower. Add a uniform 17.5 m viewer offset, matching the survey lake elevation of 79.9 m to the surrounding open terrain at about 97.4 m east of the castle. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          78,
+          70
+        ],
+        "gridHash": "sha256:80398b5c8892c3b89623e6fa7e7a1978ac310534ca254e1ed6041f30314d40f8"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "terrainZoom": 12,
-      "gapP50": -2.63,
-      "gapP95": 0.13,
-      "gapMax": 0.87,
-      "zeroMin": -1.06,
-      "zeroP50": 1.08,
-      "zeroMax": 5.22,
-      "floatingRimShare": 0.03
+    "support": {
+      "runtimeHash": "sha256:448bb1d6580b20b704cb610261d400ce1b93dae51a6bd2797007b77e9863a36c",
+      "datum": 111.43,
+      "spacing": 0.5,
+      "edgeCells": 1403,
+      "edgeStats": [
+        -1.42,
+        2.82,
+        14.46,
+        16.4,
+        19.4,
+        20.46
+      ],
+      "withinOneMeter": [
+        -1.43,
+        -0.25,
+        0.07,
+        0.51,
+        12.58,
+        14.43
+      ],
+      "above12cm": 128
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 110.06,
-      "groundAtAnchor": 110.06,
-      "gapP50": -2.85,
-      "gapMax": 2.67,
-      "zeroMin": -4.33,
-      "zeroP50": 0.98,
-      "zeroMax": 7.66,
-      "floatingRimShare": 0.05
-    }
+    "impact": {
+      "radius": 162.68988905276197,
+      "landmarks": [],
+      "water": {
+        "sampled": 2,
+        "affected": 2,
+        "changeRange": [
+          -3.5,
+          2.11
+        ],
+        "features": [
+          {
+            "id": 3029223,
+            "kind": "water",
+            "low": -3.5,
+            "high": 1.89,
+            "elevation": [
+              97.49,
+              101.13
+            ]
+          },
+          {
+            "id": 158678772,
+            "kind": "water",
+            "low": -2.84,
+            "high": 2.11,
+            "elevation": [
+              97.65,
+              106.71
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 15,
+        "affected": 15,
+        "changeRange": [
+          -3.34,
+          5.39
+        ]
+      },
+      "buildings": {
+        "sampled": 11,
+        "affected": 10,
+        "changeRange": [
+          -2.63,
+          4.19
+        ]
+      }
+    },
+    "gridWidthMeters": 218,
+    "original": {
+      "foundationPlanet": [
+        -7.200475584374772,
+        0.6472712234431128,
+        3.423154616275724
+      ],
+      "foundationRegional": [
+        -7.752296162352195,
+        -0.44480118859746653,
+        6.723123750662808
+      ],
+      "base": 107.05167055130005,
+      "baseR": 110.05514860153198,
+      "structure": 107.05167055130005,
+      "modelMin": 95.39276885986328,
+      "modelMax": 131.22698974609375,
+      "planetGaps": [
+        -7.200475584374772,
+        0.7803751973290218,
+        4.04570993974221
+      ],
+      "regionalGaps": [
+        -7.752296162352195,
+        -0.07251560711665661,
+        7.676721773123745
+      ],
+      "baseVertices": 6757,
+      "mappedParts": 12,
+      "nearby": 11
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.27932240160635047,
+        4.856146386990986,
+        10.083121379857857
+      ],
+      "foundationRegional": [
+        -0.27932240160635047,
+        4.856146386990986,
+        10.083121379857857
+      ],
+      "base": 111.43000423908234,
+      "baseR": 111.43000423908234,
+      "structure": 111.43000423908234,
+      "modelMin": 99.77110290527344,
+      "modelMax": 135.60531616210938,
+      "planetGaps": [
+        -0.27932240160635047,
+        5.13322313313779,
+        11.036719402318795
+      ],
+      "regionalGaps": [
+        -0.27932240160635047,
+        5.13322313313779,
+        11.036719402318795
+      ],
+      "baseVertices": 6757,
+      "mappedParts": 12,
+      "nearby": 11
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:8520f3eca1d2ff847703b501fc997395a635893f80bfde0a4ac367a941ef16dd"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:e2ca135a6f0118418b3d2653fc0d219c9ba3d576f101fa4b89a76d317103e624"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:7cf5b956e627fcc104ff6c8a5c5b4b6dcaa71edb5327db4dbaaa8b3209ab5955"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:653aebb58447c4b62014bb816147e46ce4c71f7bba60d72b570ae952dbbba8b5"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:88acc9f09ee1540fb819056a872331865c7e553db04836cdb7091c0324b77f0a"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:343f01c6509d0418859836d84565134f5efd76699bfda8bf0e37b41c021f2887"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18610-9330",
+        "hash": "sha256:4e3a27f2b1f6449edb56e9b49431652b12c2f4680d63a82cfb28d1cdeedd79a7"
+      },
+      {
+        "path": "world-12-2326-1166",
+        "hash": "sha256:cad6ef4fb9a86076a1afc6386cba592bfb50e56802bf445e898cac351fe1785f"
+      },
+      {
+        "path": "terrarium-14-9305-4665",
+        "hash": "sha256:c6beae6232ecd199e6c5ccc97c556f06c7311e0defc7d14284dcfa178abeaec0"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m",
+        "attribution": "Contains National Land Survey of Finland Elevation model 2 m data, delivered November 2026. CC BY 4.0.",
+        "license": "CC BY 4.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/ud/udc/hame_castle/terrain-grid.json",
+        "hash": "sha256:50eb10f4163cff913b2aebc02681c913d824679262c3ebf218afff1cc1ccf603"
+      }
+    ]
   },
-  "notes": "The 14 mapped parts go, the main castle, the ring of outer buildings and the round cannon tower (way 186677379, 481 m²); all lie on their outlines, overlap 0.895, centres 0.5 m apart. The ground does not fit. The published terrain rounds the hill off. In the Finnish survey the lake side of the cannon tower stands 9 to 11.6 m below the yard, here only 3 to 5 m below it, so that just the uppermost 1.3 to 3.3 m of its 10 m wall show under the roof; on the regional terrain it is covered up to the roof. In the yard the feet of the main castle hang 0.4 to 0.9 m free over about 10 m each at the west and the north corner (up to 2.7 m on the regional terrain). It needs the heights of that survey, which are in its bundle (yard 93.9 m), as a site grade."
+  "notes": "The diagonal courtyard and the round cannon tower agree with the mapped ranges, including way 15484969 and relation 15882655. The east view now shows the exposed lower tower wall to the lake. The west buildings remain separate. The constant offset to match the local water surface preserves the Finnish survey relief. The figure in the viewer is not an absolute survey elevation. The planet comparison uses zoom 12 because the zoom 13 tile is missing."
 }

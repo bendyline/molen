@@ -1,0 +1,281 @@
+{
+  "water": {
+    "fixtureHash": "sha256:1be79a4b0c1a5908a5a45e662a651ca00e6d92b3c2a865601236a84936d0166d",
+    "levels": [
+      386.62697019577024
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.xian_silk_road_international_conference_center",
+  "inputHash": "sha256:66844a43ecc6066e5edbe5c5081f3cc146fa32f057e73a9fa87e5ec7e5df2834",
+  "sourceHash": "sha256:594fe27e813c190ab819de640526774602d5007af6f08ae11566f3163c766f00",
+  "runtimeHash": "sha256:89af6446ff90788b5daa781dc6413be4f828ea01b5080b076241f62d2977ab90",
+  "placementHash": "sha256:6bd1b2e76d96f788d6ba4d27eecd93cf70ebb81b92b360c6c30e1186ccbca7e7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "xian.silk.road.international.conference.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "xian.silk.road.international.conference.center",
+    "title": "Xi’an Silk Road International Conference Center",
+    "asset": "molen.worldgen.structure.xian_silk_road_international_conference_center",
+    "anchor": [
+      109.05414,
+      34.32818
+    ],
+    "heading": 0.162,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/837448656",
+      "featureIds": [
+        "way/837448656"
+      ],
+      "names": [
+        "Xi’an Silk Road International Conference Center",
+        "西安国际会议中心"
+      ],
+      "maxDistance": 105
+    },
+    "source": "https://www.openstreetmap.org/way/837448656",
+    "note": "Use the mapped commercial hall on the island. Align the south approach to the rotated grid. Treat the irregular mapped walls as the enclosed core, keeping the documented 200 m square roof above the colonnade. Estimate the recesses and stair depth. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "minLevel": 14,
+    "elevation": 389.8,
+    "buildingCutout": {
+      "outline": [
+        [
+          -104,
+          -106
+        ],
+        [
+          120,
+          -106
+        ],
+        [
+          120,
+          -79
+        ],
+        [
+          104,
+          -79
+        ],
+        [
+          104,
+          113
+        ],
+        [
+          -53,
+          113
+        ],
+        [
+          -53,
+          123
+        ],
+        [
+          -72,
+          123
+        ],
+        [
+          -72,
+          113
+        ],
+        [
+          -104,
+          113
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the hall and synthetic buildings intersecting the podium and approach stair."
+    },
+    "bounds": [
+      109.05280028,
+      34.32700688,
+      109.05547972,
+      34.32935312
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:61cc5b477b919455c3808a59e07c78282998dce7bb476d04db3cab2c0c28510a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:45b3c0326dcaec50878ad8a86b329d3d669630b7c39c2d0ec2e58e28f338cc4c",
+          "camera": {
+            "eye": [
+              0,
+              3889.8,
+              0
+            ],
+            "look": [
+              0,
+              410.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:653421b80732fc55a09be32da66d29d2397b61c6e907a31abfaf11fbd8bd3fb2",
+          "camera": {
+            "eye": [
+              304.2260654429361,
+              638.1292,
+              485.6494326060212
+            ],
+            "look": [
+              0,
+              410.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cdde4419f5097d50c268102be0b170c1ddbd14994204502ad6f37f7def272037",
+          "camera": {
+            "eye": [
+              -304.2260654429361,
+              638.1292,
+              -485.6494326060212
+            ],
+            "look": [
+              0,
+              410.52,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3f18646f628833f06f6d707178883a7e43817e9ae2ff1ca007b2423746420d16",
+          "camera": {
+            "eye": [
+              198.2775394800712,
+              468.8,
+              153.02293075787304
+            ],
+            "look": [
+              0,
+              407.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:7cfe4cce2a6da6a5beb3e6fcdee48cc285a26a6f1409573a8ca7f8b9a9b70520",
+          "camera": {
+            "eye": [
+              33.77863847971166,
+              398.8,
+              132.28379939530367
+            ],
+            "look": [
+              10.64529452107357,
+              405.8,
+              65.13584039958033
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:77ed9cf2d472d6887b50c54ec1e090eb1bfcadba986611af58df323732affe87",
+          "camera": {
+            "eye": [
+              -169.65724597116468,
+              508.8,
+              -157.70040865349625
+            ],
+            "look": [
+              0,
+              407.8,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/837448656 v3"
+    ],
+    "base": 389.8,
+    "baseR": 389.8,
+    "structure": 389.8,
+    "contacts": [
+      {
+        "maxGap": -1.4599401950836182,
+        "half": -1,
+        "probes": 10,
+        "below": 10,
+        "maxEmbed": 1.4599401950836182,
+        "minY": 388.29998779296875
+      },
+      {
+        "maxGap": -1.459938759348688,
+        "half": 1,
+        "probes": 10,
+        "below": 10,
+        "maxEmbed": 1.4599401950836182,
+        "minY": 388.29998779296875
+      }
+    ],
+    "planetGaps": [
+      -1.4599401950836182,
+      -1.4599401950836182,
+      -1.459938759348688
+    ],
+    "regionalGaps": [
+      -1.4599416308185482,
+      -1.4599401950836182,
+      -1.4599401950836182
+    ],
+    "grades": [
+      {
+        "name": "Xi’an Silk Road International Conference Center entrance and foundation",
+        "hash": "sha256:98a435e90bac442751449ed867672d623814df055e20260633e056c8032b90d3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26310-13053",
+      "hash": "sha256:62ca82eba2bb3ad5ba700e500c1567881ca9e71e2f55da63591fe54c29c8defd"
+    },
+    {
+      "path": "world-13-6577-3263",
+      "hash": "sha256:710eb3389f4740fa79a7a69175056d06b81239435617f35dfca28eac2f6b6501"
+    },
+    {
+      "path": "terrarium-14-13155-6526",
+      "hash": "sha256:c250fac135b960e3794a6e295829392a552b85435c0077e165e540bfc3a88d1c"
+    }
+  ],
+  "notes": "Use the mapped commercial hall on the island. Align the south approach to the rotated grid. Treat the irregular mapped walls as the enclosed core, keeping the documented 200 m square roof above the colonnade. Estimate the recesses and stair depth. The revised placement shows a dry podium between two inlets with a clear approach from the south. All 20 sampled foundations are embedded."
+}

@@ -1,4 +1,5 @@
 /** Freiburg Minster: open western lattice spire, tiled nave/choir and twin eastern cock turrets. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1104,10 +1105,11 @@ function build(out, d) {
   ])
     rose(face, d, edge(transept, n));
 }
-export const buildFreiburgMinsterSkyline = (o) => build(o, 0),
-  buildFreiburgMinsterDistrict = (o) => build(o, 1),
-  buildFreiburgMinsterStreet = (o) => build(o, 2),
-  buildFreiburgMinsterCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['trim', 'roof'] };
+export const buildFreiburgMinsterSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildFreiburgMinsterDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildFreiburgMinsterStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildFreiburgMinsterCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],

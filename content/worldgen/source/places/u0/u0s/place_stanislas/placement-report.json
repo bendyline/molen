@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.place_stanislas",
   "inputHash": "sha256:35b5d41234308e999b4d0e1e5158062c6ddfdf6078c3ec7c832932b366ee41d7",
+  "sourceHash": "sha256:d85d9595b2d9af43606987dd434c79222587b0f3600fb7980efb5ce9556a2404",
+  "runtimeHash": "sha256:f0d97af20eaa4da04804d487953200ba3eb5f8d53b62075a86cb7f2d2cb01e37",
   "placementHash": "sha256:1faec4ea4f775bc75fe84a22e7fa874276ee8d0e61f16ca0a45eef4bae77d7d5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "place.stanislas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "place.stanislas",
     "title": "Place Stanislas",
@@ -289,5 +297,209 @@
     "source": "https://www.openstreetmap.org/relation/300751",
     "note": "The origin is near the middle of the square; +Z runs to the town hall (south-southeast), +X to the opera, -Z along the Rue Héré to its arch. Y = 0 is the paving at the foot of the fronts, 200.3 m in reality, and stands at 202.6 m here. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b941dbc5fc6ea161b3400da8041ae642e93c6ad517f59575825033820bd0006c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:3a08db4a9ea114f457efb60fa5c0359afd98a9e761c468eb714cf0714eabe30b",
+          "camera": {
+            "eye": [
+              484.7523964603742,
+              487.3636,
+              443.6896052986638
+            ],
+            "look": [
+              0,
+              226.35999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:11832df2edb10d2b24fb889cc8993a6aaa2942d5376dbe836c316a2d8847cba9",
+          "camera": {
+            "eye": [
+              0,
+              1002.6,
+              0
+            ],
+            "look": [
+              0,
+              226.35999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bfa423ab4efa0d93f8bc96243e5d3adfb143740c895a292d6c8a487fc2ea6585",
+          "camera": {
+            "eye": [
+              484.7523964603742,
+              487.3636,
+              443.6896052986638
+            ],
+            "look": [
+              0,
+              226.35999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:71b7661a019240ab94501ec5b7c9356af13a27773c7ec03c8ec75a5f7fcfc4ca",
+          "camera": {
+            "eye": [
+              -484.7523964603742,
+              487.3636,
+              -443.6896052986638
+            ],
+            "look": [
+              0,
+              226.35999999999999,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:55692f6a4d00c6a1629b91a978b68602d2a7b74f94a411026a4001698c9f4be0",
+    "supportBasis": "The rear range has a continuous stone perimeter down to −4 m. All 43 probes below −3.95 m engage. The −3.3 m interior court covers and the −0.75 m roundels on the rear elevation are above that footing.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:246218b040dba3fa27fdb16d8e78bc3f16a4e60331ccb5af1abe1712d0b6d25f",
+      "datumLimit": -3.95,
+      "contacts": [
+        {
+          "maxGap": -0.5144019850761197,
+          "half": -1,
+          "probes": 23,
+          "below": 23,
+          "maxEmbed": 3.7810526111638865,
+          "minY": 198.60000610351562
+        },
+        {
+          "maxGap": -0.4283837085458799,
+          "half": 1,
+          "probes": 20,
+          "below": 20,
+          "maxEmbed": 3.610131736257017,
+          "minY": 198.60000610351562
+        }
+      ],
+      "reportHash": "sha256:8d3b1edb266489511ee3f47c13eba292823b00f7db1eb3475535358229425be5"
+    },
+    "base": 202.6,
+    "baseR": 202.6,
+    "structure": 202.6,
+    "contacts": [
+      {
+        "maxGap": 0.9367721118310328,
+        "half": -1,
+        "probes": 323,
+        "below": 150,
+        "maxEmbed": 3.7810526111638865,
+        "minY": 198.60000610351562
+      },
+      {
+        "maxGap": 0.8016050237088166,
+        "half": 1,
+        "probes": 350,
+        "below": 163,
+        "maxEmbed": 3.610131736257017,
+        "minY": 198.60000610351562
+      }
+    ],
+    "planetGaps": [
+      -3.7810526111638865,
+      0.01022414659291826,
+      1.2999142204184864
+    ],
+    "regionalGaps": [
+      -3.7810526111638865,
+      0.01022414659291826,
+      1.2999142204184864
+    ],
+    "grades": [
+      {
+        "name": "place-stanislas",
+        "hash": "sha256:1c4c1ccf569b531f5b6462be6d49c04ab9b91af1e3dd819bfe10d22753a5187e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16946-11295",
+      "hash": "sha256:1b4c3a6d2db922b032ed7acb6a5a18f3629398aefb890d260706d19119345f14"
+    },
+    {
+      "path": "hd-15-16946-11296",
+      "hash": "sha256:b45d4467034baded07c1ec0ddb0e85fc82ff7407983a511b974fe1edec205228"
+    },
+    {
+      "path": "hd-15-16947-11295",
+      "hash": "sha256:c68277486823113da261ded36f1bfb2d43228fdf8846a90cc12ac35d6dd6323b"
+    },
+    {
+      "path": "hd-15-16947-11296",
+      "hash": "sha256:a7448cfb1c6481250b46fe9a713f2f40793683a39ae6ccdb41f620fa3b996ad7"
+    },
+    {
+      "path": "world-13-4236-2823",
+      "hash": "sha256:47e41d524446e91c17f82aff18c6e9617a9d956732add55283090ad064001346"
+    },
+    {
+      "path": "world-13-4236-2824",
+      "hash": "sha256:a22a4b114874d8aad102cd0fda3f9fe521cd9691661ba695f9ba863e9f2b04a3"
+    },
+    {
+      "path": "terrarium-14-8473-5647",
+      "hash": "sha256:afb61cc86454ac43bc9b3d00571b0ccf2d08900a4355723864b27fed42231251"
+    },
+    {
+      "path": "terrarium-14-8473-5648",
+      "hash": "sha256:25b3ae440b068922e7c8b6df51d56919876c558d032ffc5a3cc601df2f42d142"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Place Stanislas. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The hall closes the south-southeast end of the plaza and the opera occupies the east. The axial street continues toward the arch. The graded paving is slightly below model zero and the perimeter walls engage both grids."
 }

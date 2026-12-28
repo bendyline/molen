@@ -1,0 +1,272 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dragon_tower_harbin",
+  "inputHash": "sha256:4d129608d076aae2e0dd366bd8f850f74a7bc5c4b8e4b8f72ad35b36c1cb2721",
+  "sourceHash": "sha256:aed1bef583d1138b15f36b9c35c8591e2acf26d24f86a4153b3d86d0adbf6066",
+  "runtimeHash": "sha256:e52c84c792a483bdf27cb95e0c423b791db047a1b33061f0e4310fc1cfef7352",
+  "placementHash": "sha256:7cd6a28513ac8bedd51f125f00eb1a549751766428368df84856e727884c52ff",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "dragon.tower.harbin",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "dragon.tower.harbin",
+    "title": "Dragon Tower, Harbin",
+    "asset": "molen.worldgen.structure.dragon_tower_harbin",
+    "anchor": [
+      126.67424,
+      45.74617
+    ],
+    "heading": 0.11,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/340062164",
+      "featureIds": [
+        "way/340062164",
+        "way/340061646",
+        "way/705653038"
+      ],
+      "names": [
+        "Dragon Tower, Harbin",
+        "龙塔"
+      ],
+      "maxDistance": 105,
+      "wikidata": "Q129194"
+    },
+    "source": "https://www.openstreetmap.org/way/340062164",
+    "note": "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate. Discard the peak in the elevation data at the tower. The south, east and west approaches at about 100 m from the anchor read 142 to 147 m on both grids. Estimate 144 m and blend back over 54 m.",
+    "minLevel": 14,
+    "elevation": 144,
+    "buildingCutout": {
+      "outline": [
+        [
+          -125.04,
+          -98.8
+        ],
+        [
+          115.7,
+          -99.6
+        ],
+        [
+          111.33,
+          12.26
+        ],
+        [
+          59.81,
+          12.32
+        ],
+        [
+          64.77,
+          85.2
+        ],
+        [
+          -55.54,
+          85.9
+        ],
+        [
+          -62.34,
+          4.67
+        ],
+        [
+          -119.13,
+          4.9
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The two tower ways and large layer 1 outline describe one landmark. Preserve the southern wrapping building."
+    },
+    "bounds": [
+      126.67318443,
+      45.74533013,
+      126.67529557,
+      45.74700987
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:02c9fb5ade7f5b19c77452a24c82cf905868a10d141cbbc5319ba6dc9fb55028",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f7749621a636361bc8dbd04c4402a47346150aacfd75144b3faa7c21cc7e92d2",
+          "camera": {
+            "eye": [
+              0,
+              3644,
+              0
+            ],
+            "look": [
+              0,
+              153.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:838b8ea02258370f132e27f0fba33ac8d201b87ed609a4be46fe8223d5e8410d",
+          "camera": {
+            "eye": [
+              127.45496423480043,
+              257.6178,
+              229.13306841341287
+            ],
+            "look": [
+              0,
+              153.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:2537e7bbabd75132da605bf249bbb4b53be5b59815f9f2313584eb7faadaf5ce",
+          "camera": {
+            "eye": [
+              -127.45496423480043,
+              257.6178,
+              -229.13306841341287
+            ],
+            "look": [
+              0,
+              153.48,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:c3c50e1b56d0fd0f5d4930972c0a2fd1fb954ba1968c43b163d0d01b62c01999",
+          "camera": {
+            "eye": [
+              250.41677793692216,
+              289,
+              399.9267899599753
+            ],
+            "look": [
+              0,
+              302,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:5d130336ecca33067e70d5801e87f24bb46429d183123fb0c9854a6ef9124890",
+          "camera": {
+            "eye": [
+              63.77918435710383,
+              171,
+              76.46054958436122
+            ],
+            "look": [
+              0,
+              203,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:8b597042182bbaeeb89a0e3dfb4efd24d8ba5ed4151260f95bed9237f4764875",
+          "camera": {
+            "eye": [
+              -133.42422978195492,
+              345,
+              -133.15770690084778
+            ],
+            "look": [
+              0,
+              342,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/340062164 v2",
+      "way/340061646 v6",
+      "way/705653038 v3",
+      "way/340061647 v2"
+    ],
+    "base": 144,
+    "baseR": 144,
+    "structure": 144,
+    "contacts": [
+      {
+        "maxGap": -1.4599841833114624,
+        "half": -1,
+        "probes": 17,
+        "below": 17,
+        "maxEmbed": 1.4599841833114624,
+        "minY": 142.5
+      },
+      {
+        "maxGap": -1.4599841833114624,
+        "half": 1,
+        "probes": 15,
+        "below": 15,
+        "maxEmbed": 1.4599841833114624,
+        "minY": 142.5
+      }
+    ],
+    "planetGaps": [
+      -1.4599841833114624,
+      -1.4599841833114624,
+      -1.4599841833114624
+    ],
+    "regionalGaps": [
+      -1.4599841833114624,
+      -1.4599841833114624,
+      -1.4599841833114624
+    ],
+    "grades": [
+      {
+        "name": "Dragon Tower, Harbin entrance and foundation",
+        "hash": "sha256:b3be7586e90cbaae7a6515ab7e26c23961a7ffd70ebc89759eed96e0188b30c5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27914-11690",
+      "hash": "sha256:8ef2155ab95a3d491dddb6bd5931dab2bfb64f40be52eead8060dcf72e322b0d"
+    },
+    {
+      "path": "world-13-6978-2922",
+      "hash": "sha256:37a6cf026bf86218988593facca725d8eac4c0b383c3dcbe78b4964e648b0a52"
+    },
+    {
+      "path": "terrarium-14-13957-5845",
+      "hash": "sha256:c57da7909473d63101840d623712a710de8903b8db063d0e65d7b596403388d4"
+    }
+  ],
+  "notes": "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate. Reduced the trial datum from 156.7 to 144 m to remove the steep false rise. The southern building remains clear and all 32 base probes stay covered."
+}

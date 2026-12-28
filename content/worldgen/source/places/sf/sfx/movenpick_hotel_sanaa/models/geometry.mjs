@@ -1,4 +1,3 @@
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -18,11 +17,11 @@ export const surfaces = {
 
 const limestone = [0.82, 0.76, 0.64];
 const sandstone = [0.79, 0.69, 0.56];
-const brick = [0.61, 0.35, 0.3];
+const brick = [0.67, 0.47, 0.36];
 const brow = [0.6, 0.54, 0.47];
 const gray = [0.54, 0.55, 0.51];
 const glass = [0.21, 0.39, 0.43];
-const turquoise = [0.29, 0.46, 0.49];
+const turquoise = [0.31, 0.42, 0.45];
 const shade = [0.19, 0.28, 0.3];
 
 function face(out, x0, x1, y0, y1, z, slot, tint, side = 1) {
@@ -36,135 +35,83 @@ function face(out, x0, x1, y0, y1, z, slot, tint, side = 1) {
   quad(out, slot, order, [0, 0, side], tint);
 }
 
-function wing(out, side, detail) {
-  const at = (x) => side * x;
-  const interval = (x0, x1) => [Math.min(at(x0), at(x1)), Math.max(at(x0), at(x1))];
-  const bounds = (slot, a, b, tint) => {
-    const [x0, x1] = interval(a[0], b[0]);
-    box(out, slot, [x0, a[1], a[2]], [x1, b[1], b[2]], tint);
-  };
-  const modules = [
-    [17.1, 34.4, 34.6, 27.43, 7, 'redstone', brick],
-    [34.4, 50.3, 31.5, 23.92, 6, 'limestone', limestone],
-    [50.3, 65.9, 25.3, 20.13, 5, 'limestone', sandstone],
-    [65.9, 75.2, 21.1, 16.1, 4, 'redstone', brick],
-  ];
-  for (const [a, b, z, y, floors, material, tint] of modules) {
-    bounds(material, [a, 0.62, -22.65], [b, y, z], tint);
-    bounds('trim', [a - 0.18, y - 0.83, -22.9], [b + 0.18, y + 0.24, z + 0.39], sandstone);
-    const [west, east] = interval(a, b);
-    for (let floor = 0; floor < floors; floor++) {
-      const base = 2.43 + 3.39 * floor;
-      const depth = z + 0.051;
-      const win = (left, right) => {
-        face(out, left, right, base + 0.68, base + 2.64, depth, 'glazing', glass);
-        face(out, left, right, base + 0.68, base + 2.64, -22.705, 'glazing', shade, -1);
-      };
-      if (!detail) {
-        win(west + 1.59, east - 1.59);
-        continue;
-      }
-      const bays = detail > 1 ? Math.round((east - west) / 3.1) : Math.round((east - west) / 4.0);
-      for (let i = 0; i < bays; i++) {
-        const w = (east - west) / bays;
-        const x = west + w * (i + 0.5);
-        win(x - 0.31 * w, x + 0.31 * w);
-        if (detail > 1) {
-          face(
-            out,
-            x - 0.36 * w,
-            x + 0.36 * w,
-            base + 0.56,
-            base + 0.68,
-            depth + 0.05,
-            'trim',
-            limestone,
-          );
-        }
-      }
-      face(out, west + 0.1, east - 0.1, base + 2.94, base + 3.18, depth + 0.08, 'trim', limestone);
-    }
-  }
-}
-
-function atrium(out, detail) {
-  box(out, 'redstone', [-19.26, 0.62, -24.2], [19.26, 37.12, 28.55], brick);
-  box(out, 'trim', [-19.5, 36.24, -24.55], [19.5, 37.56, 28.86], sandstone);
-  box(out, 'redstone', [-15.92, 37.56, -18.1], [15.92, 40.17, 25.56], brick);
-  box(out, 'trim', [-16.1, 39.77, -18.21], [16.1, 40.37, 25.75], limestone);
-  box(out, 'glazing', [-11.32, 4.23, 28.31], [11.32, 31.48, 29.02], turquoise);
-  for (const [a, b] of [
-    [-16.57, -12.12],
-    [12.12, 16.57],
-  ]) {
-    box(out, 'limestone', [a, 3.88, 28.38], [b, 33.97, 29.4], limestone);
-  }
-  const contour = (i) => [
-    9.44 * Math.cos((Math.PI * i) / 12),
-    31.47 + 5.43 * Math.sin((Math.PI * i) / 12),
-    28.62,
-  ];
-  for (let i = 0; i < 12; i++) {
-    out.addTriangle(
-      'glazing',
-      'palette:#ffffff',
-      [[0, 31.47, 28.62], contour(i), contour(i + 1)],
-      [0, 0, 1],
-      [
-        [0.5, 0],
-        [1, 1],
-        [0, 1],
-      ],
-      glass,
-    );
-  }
-  const count = [4, 6, 9][detail];
-  for (let i = 1; i < count; i++) {
-    const x = -11.31 + (22.62 * i) / count;
-    face(out, x - 0.064, x + 0.064, 4.23, 31.48, 29.068, 'aluminum', gray);
-  }
-  for (let i = 0; i < 9; i++) {
-    const y = 4.45 + i * 3.04;
-    face(out, -11.34, 11.34, y, y + 0.14, 29.05, 'aluminum', gray);
-    face(out, -15.7, 15.7, y + 0.3, y + 2.44, -24.274, 'glazing', shade, -1);
-    if (detail) {
-      for (const x of [-17.93, 17.93]) {
-        face(out, x - 0.53, x + 0.53, y + 0.29, y + 2.49, 28.62, 'glazing', shade);
-      }
-    }
-  }
-}
-
-function entry(out, detail) {
-  box(out, 'base', [-18.52, 0, 27], [18.52, 0.64, 47.31], brow);
-  box(out, 'glazing', [-13.79, 0.64, 28.54], [13.79, 5.32, 30.22], shade);
-  const roof = [
-    [-18.35, 5.28, 43.44],
-    [18.35, 5.28, 43.44],
-    [18.35, 6.65, 28.21],
-    [-18.35, 6.65, 28.21],
-  ];
-  quad(out, 'aluminum', roof, normalFor(...roof.slice(0, 3)), gray);
-  box(out, 'aluminum', [-18.41, 4.99, 43.28], [18.41, 5.29, 43.61], gray);
-  for (const x of [-16.38, -5.46, 5.46, 16.38]) {
-    box(out, 'trim', [x - 0.42, 0.63, 42.03], [x + 0.42, 5.28, 42.77], limestone);
-  }
-  if (detail) {
-    for (let i = 1; i < 5; i++) {
-      const y = 5.28 + (1.37 * i) / 5;
-      const z = 43.44 - (15.23 * i) / 5;
-      box(out, 'aluminum', [-18.43, y, z - 0.073], [18.43, y + 0.08, z + 0.073], gray);
-    }
-  }
-}
-
+// +X points north, +Z east. The ridges are simplified from the HD outline
+// and broad roof patches on Sentinel-2. The north annex stays native.
 function building(out, detail) {
-  box(out, 'base', [-76.47, 0, -24.81], [76.47, 0.63, 35.14], brow);
-  for (const sign of [-1, 1]) wing(out, sign, detail);
-  atrium(out, detail);
-  entry(out, detail);
+  const modules = [
+    [-74.8, -45.9, -25.3, 0.43, 5],
+    [-46.6, -24.2, -1.21, 18.25, 7],
+    [-24.44, -12.1, -5.86, 20.52, 8],
+    [-12.32, 12.38, -10.65, 20.81, 9],
+    [12.06, 26.2, -16.82, 13.81, 8],
+    [25.89, 46.71, 1.33, 19.07, 7],
+    [46.42, 67.6, 3.18, 14.32, 6],
+    [67.52, 82.24, 5.21, 12.57, 4],
+  ];
+  for (const [i, [a, b, u, v, n]] of modules.entries()) {
+    const y = i === 0 ? 7.35 : i === 1 ? 5.97 : i === 2 ? 4.12 : 3.15,
+      h = y + 3.58 * n + 0.92;
+    const [slot, color] =
+      i % 3 === 0 ? ['redstone', brick] : ['limestone', i % 2 ? sandstone : limestone];
+    box(out, 'base', [a, 0, u], [b, y + 0.19, v], brow);
+    box(out, slot, [a + 0.01, y + 0.11, u + 0.01], [b - 0.01, h, v - 0.01], color);
+    box(out, 'trim', [a - 0.15, h - 0.62, u - 0.18], [b + 0.15, h + 0.33, v + 0.18], limestone);
+    for (let k = 0; k < n; k++) {
+      const lo = y + 0.95 + 3.58 * k,
+        nb = detail === 0 ? 1 : Math.round((b - a) / (detail > 1 ? 3.9 : 5.6)),
+        w = (b - a) / nb;
+      for (let j = 0; j < nb; j++) {
+        const x = a + w * (j + 0.5),
+          r = w * (detail ? 0.29 : 0.41);
+        if (i !== 3) face(out, x - r, x + r, lo, lo + 1.95, v + 0.07, 'glazing', glass);
+        face(out, x - r, x + r, lo, lo + 1.95, u - 0.07, 'glazing', shade, -1);
+        if (detail === 2 && i !== 3)
+          face(out, x - r - 0.17, x + r + 0.17, lo - 0.19, lo - 0.01, v + 0.12, 'trim', limestone);
+      }
+      if (detail && i !== 3)
+        face(out, a + 0.1, b - 0.1, lo + 2.3, lo + 2.6, v + 0.12, 'trim', limestone);
+    }
+    if (detail && [0, 1, 5, 7].includes(i)) {
+      const x = i < 2 ? a : b;
+      for (let k = 0; k < n; k++)
+        for (let z = u + 1.88; z < v - 1; z += 4) {
+          const lo = y + 0.95 + 3.58 * k;
+          box(out, 'glazing', [x - 0.06, lo, z - 0.92], [x + 0.06, lo + 1.95, z + 0.92], glass);
+        }
+    }
+  }
+  // Nine guest levels on the taller central range and a generic sheltered approach.
+  box(out, 'aluminum', [-9.88, 36.64, -6.18], [9.83, 38.74, 16.2], gray);
+  box(out, 'glazing', [-9.89, 3.27, 20.71], [9.91, 34.82, 21.12], turquoise);
+  for (let k = 0; k <= 9; k++) {
+    const y = 3.29 + 3.45 * k;
+    face(out, -9.84, 9.85, y, y + 0.19, 21.17, 'trim', limestone);
+  }
+  for (let x = -8; x <= 8; x += detail ? 2 : 4)
+    face(out, x - 0.09, x + 0.09, 3.32, 34.82, 21.21, 'aluminum', gray);
+  for (const [a, b] of [
+    [-18.3, -11.5],
+    [-1.1, 11.62],
+  ]) {
+    box(out, 'base', [a, 0, 20.22], [b, 3.33, 30.21], brow);
+    box(out, 'limestone', [a + 0.11, 3.29, 20.25], [b - 0.13, 10.86, 30.16], sandstone);
+    box(out, 'trim', [a - 0.11, 10.65, 20.34], [b + 0.12, 11.44, 30.35], limestone);
+    for (const y of [5.07, 7.83])
+      face(out, a + 0.56, b - 0.52, y, y + 2.18, 30.21, 'glazing', glass);
+  }
+  box(out, 'base', [-11.71, 0, 20.31], [-0.9, 4.35, 30.32], brow);
+  box(out, 'aluminum', [-11.52, 7.55, 20.43], [-1.07, 8.09, 30.47], gray);
+  for (const x of [-10, -2.6])
+    box(out, 'trim', [x - 0.28, 3.22, 29.06], [x + 0.28, 7.62, 29.58], limestone);
+  for (let i = 0; i < 2; i++)
+    box(
+      out,
+      'base',
+      [-10.46, 2.37, 30.25 + i * 0.36],
+      [-4.86, 4.17 - i * 0.18, 30.66 + i * 0.36],
+      brow,
+    );
 }
-
 export const buildSkyline = (out) => building(out, 0);
 export const buildDistrict = (out) => building(out, 1);
 export const buildMaster = (out) => building(out, 2);

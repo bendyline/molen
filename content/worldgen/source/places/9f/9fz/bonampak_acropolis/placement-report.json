@@ -1,0 +1,316 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bonampak_acropolis",
+  "inputHash": "sha256:3d38fe1ee8e91a9d1987de8254e9c019850e5325bd12214742bf163c078b4de7",
+  "sourceHash": "sha256:96283be871daffbae3d52ab0715914c548d11caeea93cf36af75ed0df943f5a1",
+  "runtimeHash": "sha256:2d81c3ac5c81bc6fb86fac148f5729ba944aae8173e6da3338d824ffa4aaa1e3",
+  "placementHash": "sha256:280b3a9a402b2f970a1beee7770fc04e4bd9e2ad547dc06434baa2be46fb9d79",
+  "entry": {
+    "id": "bonampak.acropolis",
+    "title": "Bonampak",
+    "asset": "molen.worldgen.structure.bonampak_acropolis",
+    "anchor": [
+      -91.0649062,
+      16.703729
+    ],
+    "heading": 2.455678,
+    "datum": "sea-level",
+    "elevation": 294,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q605455",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -61,
+          -60
+        ],
+        [
+          34,
+          -60
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          30,
+          14
+        ],
+        [
+          42,
+          48
+        ],
+        [
+          44,
+          100
+        ],
+        [
+          24,
+          118
+        ],
+        [
+          -12,
+          121
+        ],
+        [
+          -34,
+          119
+        ],
+        [
+          -38,
+          96
+        ],
+        [
+          -59,
+          88
+        ],
+        [
+          -62,
+          0
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -91.0655094,
+      16.7029635,
+      -91.0639525,
+      16.7046874
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/333073284",
+    "note": "Y = 0 is the plaza at 294 m; the hill rises behind the masonry (terrain/site-grades.json). The outline clears the Acropolis and the plaza, the forest round them stays. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 2.455678,
+    "anchor": [
+      -91.0649062,
+      16.703729
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -13.5,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -10.7,
+          46.6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -13.5,
+          43.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -10.7,
+          43.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -51.2,
+          -11,
+          -1,
+          -1.13,
+          -1.13
+        ],
+        [
+          -50,
+          -11,
+          -1,
+          -1.13,
+          -1.13
+        ],
+        [
+          -40.8,
+          -11,
+          -1,
+          -1.13,
+          -1.13
+        ],
+        [
+          -39.6,
+          -11,
+          -1,
+          -1.13,
+          -1.13
+        ],
+        [
+          -36,
+          -7.6,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -16.4,
+          -7.6,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -16.4,
+          -8.35,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -36,
+          -8.35,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.9999997615814209,
+          "half": -1,
+          "probes": 183,
+          "below": 183,
+          "maxEmbed": 20.985602739940987,
+          "minY": 290
+        },
+        {
+          "maxGap": -1.200011968612671,
+          "half": 1,
+          "probes": 57,
+          "below": 57,
+          "maxEmbed": 19.00097261755377,
+          "minY": 290
+        }
+      ],
+      "base": 294,
+      "baseR": 294,
+      "structure": 294,
+      "modelMin": 290,
+      "modelMax": 321.1000061035156,
+      "planetGaps": [
+        -20.985602739940987,
+        -2.999999761581421,
+        -0.9999997615814209
+      ],
+      "regionalGaps": [
+        -20.985602739940987,
+        -2.999999761581421,
+        -0.9999997615814209
+      ],
+      "baseVertices": 774,
+      "mappedParts": 0,
+      "nearby": 7
+    },
+    "siteGrades": [
+      "bonampak-acropolis-plaza"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 8094,
+          "z": 14841
+        },
+        {
+          "level": 15,
+          "x": 8095,
+          "z": 14841
+        }
+      ],
+      "gridHash": "sha256:eaf9f4b8794c0036435764568b8758fa8cd93650ab1a02a76c3e5e469bb4aa5c",
+      "withinFiveCentimetresOrBelow": 64,
+      "count": 64,
+      "largestSignedDeltaMetres": -4.29
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8094-14841",
+      "hash": "sha256:6dd3f81221e552b5b7483dd5c570cdcfd1f548e50045dced7211822decdd73c2"
+    },
+    {
+      "path": "hd-15-8095-14841",
+      "hash": "sha256:49c5b2bdb4fdab465de7958671f388e90f9bc7e53e1f07f5619b79b5be8752fb"
+    },
+    {
+      "path": "world-13-2023-3710",
+      "hash": "sha256:c50fae3ef5d3530dfa55dedc3de94952cc5c6ed1c393ad51b0595006e2fe2fda"
+    },
+    {
+      "path": "terrarium-14-4047-7420",
+      "hash": "sha256:61feca243da71fed0fc0b5ab51a38fc4d327dbf09d67d90290303c3ee766f2ac"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:cbe01d279706e104f57e3db341c83edd69124a98be9aa398c94b8179246f5d54",
+      "camera": {
+        "eye": [
+          0,
+          1094,
+          0
+        ],
+        "look": [
+          0,
+          308.48,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5b88600346cdc9f77dd7ab7c26dce68249c519b6a346236803ae4a7b7498e3f7",
+      "camera": {
+        "eye": [
+          113.8618935031262,
+          467.5428,
+          -383.9579421453901
+        ],
+        "look": [
+          0,
+          308.48,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:25fa3dae13020a429e64982ec9f609a3786a0bca2ffdcf5d78a1fc1a3563da0e",
+      "camera": {
+        "eye": [
+          -113.8618935031262,
+          467.5428,
+          383.9579421453901
+        ],
+        "look": [
+          0,
+          308.48,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The stair rises from the plaza into the hill. The mapped mounds remain in the open approach. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

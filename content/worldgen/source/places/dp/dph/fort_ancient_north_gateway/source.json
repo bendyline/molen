@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_ancient_north_gateway",
+  "kind": "static-structure",
+  "title": "Fort Ancient — North Fort gateway and Twin Mounds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_ancient_north_gateway",
+        "output": "assets/places/dp/dph/fort_ancient_north_gateway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b7a1294087550e18ff8681adc3a25e1887b9142689946acad068a53e2d9a2e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_ancient_north_gateway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.jokhang",
   "inputHash": "sha256:305b015d86702efdca810e9acfe848a95d92366c44a875c9e317a17e9e7563f3",
+  "sourceHash": "sha256:b81b6a4763bb6d127d22791c06161fd37e6415cce8a2d11a7d91cc77d597db3e",
+  "runtimeHash": "sha256:7fe900259a54c9d68b680ea666761b22671c736db86533652b8fae09d1e6b80c",
   "placementHash": "sha256:56b977282fbabbb7d36b966b37a14eaabe737feba76fd20bd8a380617c955704",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "jokhang",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "jokhang",
     "title": "Jokhang",
@@ -359,5 +367,247 @@
     "source": "https://www.openstreetmap.org/relation/2358701",
     "note": "The anchor stands on the axis through portal and courtyard as mapped, over the west part of the main temple; +Z runs west to the square and +X south. Y = 0 is the paving of the square at 3,657 m. The World's elevation rolls between 3,654 and 3,663 m here, where the old town is level, so the grade \"Jokhang, Lhasa\" in terrain/site-grades.json levels it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/relation/2358701",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The anchor stands on the axis through portal and courtyard as mapped, over the west part of the main temple; +Z runs west to the square and +X south. Y = 0 is the paving of the square at 3,657 m. The World's elevation rolls between 3,654 and 3,663 m here, where the old town is level, so the grade \"Jokhang, Lhasa\" in terrain/site-grades.json levels it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6eb742e99319cc2899b941c8f9f5cb1e66f83b4b193152dfaffd9ba90b129942",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:0dde50d75031700ca690c739257565f502c50ed77364bd95725cefd1e58efe83",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:96b7b1b77d570b866550f8c0dceae83203ef5ede873e1f65f23dc5984cd5e27e",
+          "camera": {
+            "eye": [
+              0,
+              4707,
+              0
+            ],
+            "look": [
+              0,
+              3657,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:616fbfa6b9217dfa794bf704ee16988340aeba33e272f62c0e734896494bc2ac",
+          "camera": {
+            "eye": [
+              -213.233248436277,
+              3708.971700153351,
+              161.57763964509383
+            ],
+            "look": [
+              -23.704996917669142,
+              3667.470500164032,
+              15.035078165984341
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:80a0d462e3ed3059f186034ddfbe8f22276c5ce99027da56ce9a86d7a29798f1",
+          "camera": {
+            "eye": [
+              193.1778564310617,
+              3702.84880027771,
+              -125.64579227077965
+            ],
+            "look": [
+              -23.704996917669142,
+              3664.305000114441,
+              15.035078165984341
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:93a63104d981b643b92d80fcb49affae32a77cc203483e5694dba6e7ab94c121",
+          "camera": {
+            "eye": [
+              -178.06309164654905,
+              3660,
+              29.68937856364635
+            ],
+            "look": [
+              -97.95319668573157,
+              3661.6265000724793,
+              15.035102429917103
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:c1466b74a25448b83afd135eb775e92ba5e74d2f9304566c739b27f4dc3d57a4",
+          "camera": {
+            "eye": [
+              138.46867384212584,
+              3662,
+              -72.8904745568901
+            ],
+            "look": [
+              46.63539456178144,
+              3660.896000061035,
+              -10.365644741552268
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:d7d1114631d7e424ec6e4ca73fabe8d383bf93d6ae91a5f75530b8abf8dc5fed",
+          "camera": {
+            "eye": [
+              -64.7368910427722,
+              3804.4456999969484,
+              32.62019152006724
+            ],
+            "look": [
+              -23.704996917669142,
+              3664.305000114441,
+              15.035078165984341
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:8e217a6e91b68506143b9755f20b8cfa232f414f1be011637446c3fc6279140c",
+          "camera": {
+            "eye": [
+              -47.151758627634756,
+              3662,
+              131.9793568396252
+            ],
+            "look": [
+              -23.704986795958234,
+              3662.8440000915525,
+              46.007749445889914
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      52776560491949,
+      8534196084233054,
+      8433839730923430,
+      7710505750228811,
+      6012581805160283,
+      52776560491949
+    ],
+    "bottomRanges": [
+      [
+        -1.1999564170837402,
+        -1.1999564170837402,
+        -1.1999564170837402
+      ],
+      [
+        -1.1999564170837402,
+        -1.1999564170837402,
+        -1.1999564170837402
+      ]
+    ],
+    "controls": [],
+    "headingRadians": -1.570796,
+    "base": 3657,
+    "baseR": 3657,
+    "structure": 3657.0000488758087,
+    "baseVertices": 633,
+    "planetGaps": [
+      -1.1999564170837402,
+      -0.000005245208740234375,
+      -0.000005245208740234375
+    ],
+    "regionalGaps": [
+      -1.1999564170837402,
+      -0.000005245208740234375,
+      -0.000005245208740234375
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Jokhang, Lhasa",
+        "hash": "sha256:08e75976e697ae90db969f2d95b924eb39db21a6b03073d126d132a053db722c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6169-3388",
+      "hash": "sha256:3b1e63d76c48dfa6c76dbc7d42b1aaebbfed7283cadabc614d2a39887fc12a51"
+    },
+    {
+      "path": "hd-15-24678-13555",
+      "hash": "sha256:24d6745806510f72f4933afd35dbacd382077dfd7f912fc95bde44bd63104e9b"
+    },
+    {
+      "path": "hd-15-24679-13555",
+      "hash": "sha256:b8fa5bb8edd22a8d3457083dedbd193b383639987eea263e14153826d51fe004"
+    },
+    {
+      "path": "14-12339-6777.png",
+      "hash": "sha256:528c36052dd6006e811b273189b7f1888a69c4b2a74229f163554066c2ab8923"
+    },
+    {
+      "path": "vis-jokhang-terrain.json",
+      "hash": "sha256:b0eb6589eca5463d763ed92269b6779c79d25258f969b763bea893c8385f2c67"
+    },
+    {
+      "path": "vis-jokhang.json",
+      "hash": "sha256:af13f503675e757cfd12c63abebec4b8886aa2b09c9d1ec1b119523e8bf9f7b8"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The west gate and successive courts align with OSM relation 2358701. Five unique covered features include the temple split at a tile edge and the four blocks on the public square. The Commons view from the roof resolves the walled enclosure, poles and burners and shows paving where the fourth block would stand. Both terrain grids place the square at 3,657 m with 1.2 m embedded walls and a level approach under the poles. The asymmetric mapped south ranges remain separate from the forecourt."
 }

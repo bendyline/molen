@@ -1,0 +1,383 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jinjiang_second_sports_center_arena",
+  "inputHash": "sha256:5f0f33f9ae1638fdc672af63706bc48840923da2636118504b91571678da193c",
+  "sourceHash": "sha256:c8168dbc81f4629f12465bf7206b70919c105b07d67b5391e3f5c90081aab856",
+  "runtimeHash": "sha256:138fd9778fad199f06ab92adad463f4c28ff161618fe4993f1a5b35bb244de04",
+  "placementHash": "sha256:01bc4888748a01c4efa90d2d22c129bb6c448933564b604a7e5394c37fd0eced",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "jinjiang.second.sports.center.arena",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "jinjiang.second.sports.center.arena",
+    "title": "Jinjiang Second Sports Center Arena",
+    "asset": "molen.worldgen.structure.jinjiang_second_sports_center_arena",
+    "anchor": [
+      118.6335,
+      24.8412
+    ],
+    "heading": 1.72,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1071438118",
+    "note": "Use the longer southern sports hall immediately west of the lake. The smaller hall on way 1071438119 remains separate.",
+    "elevation": 4,
+    "mapIdentity": {
+      "names": [
+        "Jinjiang Second Sports Center Arena"
+      ],
+      "osmFeature": "way/1071438118"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -117,
+          -94
+        ],
+        [
+          117,
+          -94
+        ],
+        [
+          117,
+          94
+        ],
+        [
+          -117,
+          94
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1071438118 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      118.632387863,
+      24.840017159,
+      118.634612137,
+      24.842382841
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1071438118",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the longer southern sports hall immediately west of the lake. The smaller hall on way 1071438119 remains separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f104bae44adb459a2332abf6cdd9c1dec8444c8c5dcf4132dcc82eb8c7fa0ec1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3b055bf4ba17ff293bf7c66af4d944bfdef7d95203c52647e0bd3d1a7136619e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:ac7f4b8ceb813d5654ff8b8c9f6a1755b70decc793c2363ec3909a8447ecb087",
+          "camera": {
+            "eye": [
+              182.03526459830934,
+              69.96146880149841,
+              -188.30174370205586
+            ],
+            "look": [
+              5.536830229051336,
+              21.768269033432006,
+              -3.8660059212443705
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:cb189aeb0f6f7319f12698a056c5afb18716273a7e55f6234dc0a88284ede50d",
+          "camera": {
+            "eye": [
+              0,
+              1054,
+              0
+            ],
+            "look": [
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:17b7d84217285caee85cf1bc7112e50789759b25c086414fa3d97c617be9151d",
+          "camera": {
+            "eye": [
+              182.03526459830934,
+              69.91780029296875,
+              -188.30174370205586
+            ],
+            "look": [
+              5.536830229051336,
+              21.724600524902343,
+              -3.8660059212443705
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:96b74816722b0a904b9c66f61b6dd083ac28c51e9acf6384f083efcc35a36319",
+          "camera": {
+            "eye": [
+              -200.71423487749797,
+              66.90640075683594,
+              178.72599701963662
+            ],
+            "look": [
+              5.536830229051336,
+              16.366000366210937,
+              -3.8660059212443705
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:e7c1851c2d58c8abae0b5fdc1d2bb13f6c90469835eca4f5eada640582152888",
+          "camera": {
+            "eye": [
+              146.79656170357939,
+              9,
+              -35.21263227887422
+            ],
+            "look": [
+              37.182255201776776,
+              17,
+              -5.589266330203274
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:7252a92d24f8a187c4fa60b94ae6d6ea04fd26312b01e3508bfa2beedf2da1de",
+          "camera": {
+            "eye": [
+              -57.57187630637343,
+              12,
+              186.12600317678246
+            ],
+            "look": [
+              -17.45141224228285,
+              14,
+              73.61201132118251
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:b45ed8193ce6c2d36c8a3f38b1409dcfa12389d7a54565b328b8c4d919fb57c0",
+          "camera": {
+            "eye": [
+              -101.6517039703167,
+              255.54999999999998,
+              -43.876885485766856
+            ],
+            "look": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:5b5d4767fbac6bf5d7f05af4d6d4b26fef882dbde846896d2be7a06e7484c038",
+          "camera": {
+            "eye": [
+              45.18789444851126,
+              13,
+              -154.6858076725535
+            ],
+            "look": [
+              12.803630342060755,
+              17,
+              -72.9133530299071
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185443526950
+    ],
+    "bottomRanges": [
+      [
+        -2.8258885367274615,
+        -2.0000081062316895,
+        -1.329434799471187
+      ],
+      [
+        -2.8112711406445214,
+        -2.0000081062316895,
+        -1.6619950929527931
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        81.89999999999999,
+        0,
+        0,
+        0
+      ],
+      [
+        -81.89999999999999,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        65.8,
+        0,
+        0
+      ],
+      [
+        0,
+        -65.8,
+        0.001,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        -0.044
+      ],
+      [
+        81.89999999999999,
+        0,
+        0.046,
+        0.389
+      ],
+      [
+        -81.89999999999999,
+        0,
+        1.984,
+        1.806
+      ],
+      [
+        0,
+        65.8,
+        0,
+        -0.258
+      ],
+      [
+        0,
+        -65.8,
+        0,
+        -0.044
+      ]
+    ],
+    "headingRadians": 1.72,
+    "base": 4,
+    "baseR": 4,
+    "structure": 4,
+    "baseVertices": 1218,
+    "planetGaps": [
+      -2.8258885367274615,
+      -2.0000081062316895,
+      -1.329434799471187
+    ],
+    "regionalGaps": [
+      -2.8112711406445214,
+      -2.0000081062316895,
+      -1.6619950929527931
+    ],
+    "waterSamples": [
+      3.060818394440844,
+      3.1809056522919263,
+      4.48205342242386
+    ],
+    "grades": [
+      {
+        "name": "Jinjiang Second Sports Center Arena entrance grade",
+        "hash": "sha256:08e6be3f9fc1ec251ca9e8f6ef49e9f47c8da33589d379ce3ec1369f0a4efa5d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6795-3512",
+      "hash": "sha256:87fee204098cce4b5caa430c301c5f39652b379402d8423d79845045453059ef"
+    },
+    {
+      "path": "hd-15-27182-14048",
+      "hash": "sha256:4973107f991d4aeada9d58f8927c7eb255a80c91a172efb3a26a27e92adf2200"
+    },
+    {
+      "path": "14-13591-7024.png",
+      "hash": "sha256:285223a6b80b6e6307a305e92ca9e1475b01311bb676b51a3e4285bfaa4f5575"
+    },
+    {
+      "path": "prior-jinjiang_second_sports_center_arena-terrain.json",
+      "hash": "sha256:09c4280c88fb45093d237fb42b1dfcf32fd43a777748fb1ac167da8661e1ef23"
+    },
+    {
+      "path": "vis-jinjiang_second_sports_center_arena-terrain.json",
+      "hash": "sha256:ed84a3a2ee30d45253b362334bdff6bababc15de33030fe752554e01a7e8727d"
+    },
+    {
+      "path": "vis-jinjiang_second_sports_center_arena.json",
+      "hash": "sha256:a0218e16d2d3d07da95ad15a36afeea15e6d5bc15de9e449a71fd05bdcfe08c5"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Moved the arena to the larger southern footprint immediately west of the lake. The archived arena alone is masked. The reduced apron gives all five controls within a centimeter on both grids and leaves lake samples and neighboring landmarks unchanged."
+}

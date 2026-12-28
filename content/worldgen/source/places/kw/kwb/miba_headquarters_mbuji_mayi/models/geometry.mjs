@@ -1,7 +1,4 @@
-import {
-  beam,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -76,76 +73,57 @@ function windowRun(out, x0, x1, y0, y1, z, count, detail) {
   }
 }
 
-function fascia(out) {
-  const text = 'MINIERE DE BAKWANGA';
-  const y = 5.71;
-  const z = 14.62;
-  const width = 25.4;
-  const height = 0.72;
-  const stroke = 0.068;
-  lettering(out, text, { width, height, y, z, color: sign, slot: 'frame', stroke });
-  const extra = {
-    W: [
-      [0, 1],
-      [0.2, 0],
-      [0.47, 0.68],
-      [0.74, 0],
-      [1, 1],
-    ],
-    G: [
-      [0.93, 0.86],
-      [0.72, 1],
-      [0.2, 1],
-      [0, 0.82],
-      [0, 0.16],
-      [0.19, 0],
-      [0.87, 0],
-      [1, 0.22],
-      [1, 0.5],
-      [0.52, 0.5],
-    ],
-  };
-  const advance = width / text.length;
-  for (const [i, char] of [...text].entries()) {
-    const shape = extra[char];
-    if (!shape) continue;
-    const p = ([u, v]) => [(i - text.length / 2) * advance + u * advance * 0.75, y + height * v, z];
-    for (let j = 1; j < shape.length; j++)
-      beam(out, 'frame', p(shape[j - 1]), p(shape[j]), stroke, stroke, sign);
-  }
-}
-
+// Retain only the connected T-shaped office carrying the named office point.
+// The short roof to the northwest and the back courts remain native.
 function office(out, detail) {
-  box(out, 'concrete', [-28.4, 0, -15.3], [28.4, 0.22, 17.9], stone);
-  box(out, 'brick', [-26, 0.21, -11.7], [26, 5.04, 9.66], brick);
-  box(out, 'plaster', [-26.27, 0.24, -12], [-14.8, 4.79, 10.55], wall);
-  box(out, 'plaster', [14.8, 0.24, -12], [26.27, 4.79, 10.55], wall);
-  box(out, 'plaster', [-14.62, 4.6, -10.81], [14.62, 6.56, 11.45], wall);
-  box(out, 'plaster', [-14.91, 6.32, -11.14], [14.91, 6.71, 11.77], cream);
-  skirt(out, -26.58, 26.58, -12.32, 10.81, 4.79, 5.91);
-  skirt(out, -14.55, 14.55, -10.9, 11.41, 6.66, 7.66);
-  box(out, 'plaster', [-13.64, 4.81, 9.52], [13.64, 5.45, 14.88], cream);
-  box(out, 'plaster', [-13.55, 5.38, 10.42], [13.55, 6.53, 14.6], wall);
-  box(out, 'frame', [-12.9, 5.47, 14.584], [12.9, 6.484, 14.616], frame);
-  box(out, 'concrete', [-13.6, 0.19, 9.52], [13.6, 0.83, 15.11], stone);
-  for (const x of [-12.61, -6.53, 6.53, 12.61]) {
-    box(out, 'plaster', [x - 0.33, 0.81, 12.62], [x + 0.33, 4.94, 13.39], cream);
-  }
-  windowRun(out, -12.4, 12.4, 1.32, 4.45, 9.686, detail ? 8 : 5, detail);
-  windowRun(out, -25.59, -15.18, 1.58, 4.15, 10.58, detail ? 4 : 3, detail);
-  windowRun(out, 15.18, 25.59, 1.58, 4.15, 10.58, detail ? 4 : 3, detail);
-  box(out, 'glass', [-20.36, 1.92, -12.021], [20.36, 3.92, -11.91], glass);
-  if (detail)
-    for (let i = 1; i < 15; i++) {
-      const x = -20.3 + (40.6 * i) / 15;
-      box(out, 'plaster', [x - 0.136, 1.89, -12.12], [x + 0.136, 3.98, -11.984], wall);
+  const part = (a, b, c, d, h) => {
+    box(out, 'concrete', [a, 0, b], [c, 4.31, d], stone);
+    box(out, 'plaster', [a + 0.06, 4.24, b + 0.06], [c - 0.06, h, d - 0.06], wall);
+    box(out, 'plaster', [a - 0.04, h - 0.18, b - 0.07], [c + 0.04, h + 0.11, d + 0.06], cream);
+    box(out, 'roof', [a - 0.15, h, b - 0.13], [c + 0.15, h + 0.14, d + 0.15], tin);
+    skirt(out, a - 0.14, c + 0.14, b - 0.12, d + 0.14, h + 0.11, h + 1.08);
+  };
+  part(-24.9, -1.51, 19.81, 14.5, 8.89);
+  part(19.74, 3.48, 30.75, 14.4, 8.32);
+  part(4.09, -23.61, 19.84, -1.34, 8.52);
+  box(out, 'brick', [7.45, 0, -27.42], [12.12, 7.83, -23.49], brick);
+  box(out, 'roof', [7.21, 7.76, -27.58], [12.31, 8.11, -23.42], tin);
+  // Center the canopy where the office faces the nearest paved service lane.
+  box(out, 'concrete', [-6.37, 3.41, 14.46], [6.37, 4.31, 17.74], stone);
+  for (let i = 0; i < 3; i++)
+    box(
+      out,
+      'concrete',
+      [-6.51 - i * 0.17, 3.34, 17.68 + i * 0.37],
+      [6.51 + i * 0.17, 4.17 - i * 0.16, 18.11 + i * 0.37],
+      stone,
+    );
+  box(out, 'brick', [-6.76, 7.35, 14.22], [6.76, 8.71, 17.98], brick);
+  box(out, 'plaster', [-6.93, 8.66, 14.27], [6.93, 8.95, 18.09], cream);
+  for (const x of [-5.83, -2.45, 2.45, 5.83])
+    box(out, 'plaster', [x - 0.2, 4.22, 16.94], [x + 0.2, 7.47, 17.38], cream);
+  windowRun(out, -5.81, 5.81, 4.33, 7.34, 14.52, 6, detail);
+  windowRun(out, -23.54, -7.13, 5.42, 7.29, 14.49, 6, detail);
+  windowRun(out, 7.13, 18.59, 5.42, 7.29, 14.49, 4, detail);
+  windowRun(out, 21.1, 29.48, 5.42, 7.29, 14.4, 3, detail);
+  if (!detail) return;
+  for (const x of [-23, -19, -15, -11, -7, -3, 1])
+    box(out, 'glass', [x - 1.12, 5.51, -1.51], [x + 1.12, 7.22, -1.4], glass);
+  for (const u of [-24.87, 19.79, 30.73])
+    for (const z of u === 19.79 ? [-20.3, -15.8, -11.3, -6.8] : [5.9, 9.28, 12.43]) {
+      box(out, 'glass', [u - 0.05, 5.57, z - 0.89], [u + 0.05, 7.25, z + 0.89], glass);
     }
-  for (let i = 0; i < (detail ? 5 : 3); i++) {
-    box(out, 'concrete', [-9.52, 0.2, 14.91], [9.52, 0.34 + 0.12 * i, 17.64 - i * 0.52], stone);
-  }
-  if (detail === 2) fascia(out);
+  if (detail === 2)
+    lettering(out, 'MIBA', {
+      width: 5.8,
+      height: 0.72,
+      y: 7.69,
+      z: 18.04,
+      color: sign,
+      slot: 'frame',
+      stroke: 0.095,
+    });
 }
-
 export const buildSkyline = (out) => office(out, 0);
 export const buildDistrict = (out) => office(out, 1);
 export const buildMaster = (out) => office(out, 2);

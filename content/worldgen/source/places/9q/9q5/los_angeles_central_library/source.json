@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.los_angeles_central_library",
+  "kind": "static-structure",
+  "title": "Los Angeles Central Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.los_angeles_central_library",
+        "output": "assets/places/9q/9q5/los_angeles_central_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f78f28f4171ff64fe43a7b226ddece375f91a30e98dc5ba39f7f7e231b74e0a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "los_angeles_central_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

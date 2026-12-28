@@ -1,4 +1,5 @@
 /** Original complete Madrid Atocha historic and modern passenger ensemble. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -50029,6 +50030,6 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   mark('both-complete-modern-roof-fields-and-shared-rooflights');
 }
 export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationDistrict = layered((o) => buildStationLevel(o, 'district'));
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'));
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'));

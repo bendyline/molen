@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.stade_tp_mazembe",
-  "inputHash": "sha256:bde8cc3425b63626a7968f7ce161283a56430ee4e84848917b268e28f1a4bf06",
+  "inputHash": "sha256:1e74dc1b9cba51063a88882bf39ef3343593f99addbe534a48937fb5524459bf",
   "sourceHash": "sha256:d87e41ff6ce2d5be27bbf5335a2068551f229277347df68c13e05e097cf36bd1",
   "runtimeHash": "sha256:726bcebdbca9649c7468b730b1c275fc75168cf01d3a5830db6ccb3b22dd29d7",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": null,
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:ceac878fda05318861e09ae5e23a70583a54193918ffb16b61aee014baf0cd16",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -30,50 +31,70 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:81d147a7b9c4b7caae812778c6d395cdd65a0d2e3e0bf362ebda45ce62c8f839",
+      "hash": "sha256:74855f8514a06d7ca2543cb8f29ffd04c61fb03a5fe3214421bed0170b87ba10",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -81,55 +102,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:3530fceff6fbedabcf12870f03eeabea7b3c18d3d2c26d3152f2e114370b3d68",
+      "hash": "sha256:8aef4f5d406cbffd46583d908bfa9916dce4a7d7a0165c2513fa7e7afad42b41",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -137,55 +178,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:d5b110c88dfe5753abbd8032c37fe79d71e4d2007e1c455bd4e51ce38005b63b",
+      "hash": "sha256:191767fa28faddb1f088d3ed5fe3f4fa742ff50d32fdb49eed5e6f417b59e0c9",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -193,55 +254,75 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0b0474094ccb03c38af293e07f0ed7e59392c0a748b908652bac147db54f9a82",
+      "hash": "sha256:de0b987f248ab377db9abb4b99db9960d43c3aa4ddbd03bb984ae94af00e3c29",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -249,12 +330,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/bowl-from-the-southeast.png",
-      "hash": "sha256:fbe5bcdc9be085d109f90e09cea1f26c0de2603b7ee95e3f522f49feb2656a48",
+      "hash": "sha256:b98804bbac3e2a1525f1c05e7963990907f1801884bfb666944fdd01b0cdbdab",
       "camera": {
         "name": "bowl-from-the-southeast",
         "position": [
@@ -271,43 +352,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -315,12 +416,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/main-stand-from-outside.png",
-      "hash": "sha256:eb88f489038b80498f8af096ee0814451e0841f66d1f6a59ab17c9683c1230e6",
+      "hash": "sha256:65028f5f74789656b3153873b13d0ab2bb285e006cf76c7df6657accb00031e5",
       "camera": {
         "name": "main-stand-from-outside",
         "position": [
@@ -337,43 +438,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -381,12 +502,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/pitch-and-main-stand.png",
-      "hash": "sha256:ed8ac6f42fad7a5c5c41329e48d0804321841616574e100f66f808f123d6ceee",
+      "hash": "sha256:498d3ed68418260fe9bff805fa7075f72ba9d6009746da11970a5a72dc15d93e",
       "camera": {
         "name": "pitch-and-main-stand",
         "position": [
@@ -403,43 +524,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -447,12 +588,12 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
       }
     },
     {
       "path": "shots/shared/outer-wall-and-gates.png",
-      "hash": "sha256:05ff00f4b1af2a2fa4032355b0d32c5a74c5d20cd5c2727160526c06742fda20",
+      "hash": "sha256:40198013a3c5e7143359484f0a5517706772cb2e0f7a2a9a8494568e51caf59e",
       "camera": {
         "name": "outer-wall-and-gates",
         "position": [
@@ -469,43 +610,63 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.stade_tp_mazembe",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
         "position": [
           0,
-          0,
+          1240.5,
           0
         ],
-        "heading": 0,
+        "heading": 0.4632,
         "meshes": 7,
         "triangles": 7924,
         "bounds": {
           "min": [
-            -69.19999694824219,
-            -3.603123664855957,
-            -81.13638305664062
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
           ],
           "max": [
-            61.99245834350586,
-            43.599998474121094,
-            81.13638305664062
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "aad6cf7d-03ec-430e-b4fe-91208fdb9e0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5dffb6ea-da83-4ae2-83f9-0bc8cf7916d8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c1e98c05-2a4d-42e7-802e-c54ab570b1b9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8a846688-13f8-4675-8845-2e3832d50bcc"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
         },
         "loads": [
           "molen.worldgen.structure.stade_tp_mazembe"
         ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_corrugated": 1,
@@ -513,7 +674,83 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 7926
+        "renderedTriangles": 7972
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:5f87f2185055d66d9cd7d12126d862e0164800e1fc2319fa3d5a263b7f7b6797",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.stade_tp_mazembe",
+        "mode": "geographic-flat-terrain",
+        "placementId": "stade.tp.mazembe",
+        "position": [
+          0,
+          1240.5,
+          0
+        ],
+        "heading": 0.4632,
+        "meshes": 7,
+        "triangles": 7924,
+        "bounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -89.98491500270941,
+            1236.896876335144,
+            -98.6276466478572
+          ],
+          "max": [
+            90.15435447127577,
+            1284.099998474121,
+            99.2178406404262
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "538abbb5-d28f-4d65-83bf-c0c9b20c27ef",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "378d0230-01bd-40ec-a9aa-06e8ef90757a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e065b4fb-6bb2-4e2d-bdd1-056497c5133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c0362178-1b31-4224-a020-c1cb8d957a21"
+        },
+        "loads": [
+          "molen.worldgen.structure.stade_tp_mazembe"
+        ],
+        "selectionBounds": [
+          27.488129450731098,
+          -11.679531292686017,
+          27.49047774926891,
+          -11.677231605676225
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "stade.tp.mazembe"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 8,
+        "renderedTriangles": 7972
       }
     }
   ],
@@ -523,8 +760,11 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
-    "unchanged": true
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": true,
+    "visibleCapped": false,
+    "unchanged": false
   },
   "errors": [],
   "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."

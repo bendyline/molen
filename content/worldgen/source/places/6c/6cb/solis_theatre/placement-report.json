@@ -1,0 +1,276 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.solis_theatre",
+  "inputHash": "sha256:830fd142f0ae3efcb72624ad2f0efa7e9ae445b1ac8e25d244e542fa7e1233d3",
+  "sourceHash": "sha256:16279d4b51c3b692e817c87db6b1f6c6c75fe352e1ac1018f82d8e9a9905db34",
+  "runtimeHash": "sha256:f0e7980a6a45f39373bbd9c5353c6ec2e6aff013ba7f5353cc55c9a6558d57dc",
+  "placementHash": "sha256:d533998735f239592ddcc3cbd43bedcf7f253f4edd9e100cbba88e89e158d87f",
+  "entry": {
+    "id": "solis.theatre",
+    "title": "Solís Theatre",
+    "asset": "molen.worldgen.structure.solis_theatre",
+    "anchor": [
+      -56.2010107,
+      -34.9078604
+    ],
+    "heading": -2.780309,
+    "datum": "sea-level",
+    "elevation": 27,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q1570788",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -32,
+          45.5
+        ],
+        [
+          32,
+          45.5
+        ],
+        [
+          32,
+          -40.5
+        ],
+        [
+          -32,
+          -40.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -56.2015148,
+      -34.9083031,
+      -56.200526,
+      -34.9073756
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/16099422",
+    "note": "Y = 0 is the forecourt, at 27 m; the walls run down 3 to 5 m at the back. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -2.780309,
+    "anchor": [
+      -56.2010107,
+      -34.9078604
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          23.96,
+          -38.27,
+          -0.35,
+          3.93,
+          3.93
+        ],
+        [
+          23.64,
+          -38.27,
+          -0.35,
+          3.92,
+          3.92
+        ],
+        [
+          20.01,
+          -38.46,
+          -0.35,
+          3.86,
+          3.86
+        ],
+        [
+          20.01,
+          -38.27,
+          -0.35,
+          3.85,
+          3.85
+        ],
+        [
+          19.69,
+          -38.27,
+          -0.35,
+          3.84,
+          3.84
+        ],
+        [
+          16.06,
+          -38.27,
+          -0.35,
+          3.76,
+          3.76
+        ],
+        [
+          15.74,
+          -38.27,
+          -0.35,
+          3.75,
+          3.75
+        ],
+        [
+          20.59,
+          -38.36,
+          -0.48,
+          3.74,
+          3.74
+        ],
+        [
+          29.87,
+          -32.71,
+          -0.4,
+          3.71,
+          3.71
+        ],
+        [
+          29.87,
+          -32.39,
+          -0.4,
+          3.69,
+          3.69
+        ],
+        [
+          16.64,
+          -38.36,
+          -0.48,
+          3.65,
+          3.65
+        ],
+        [
+          15.16,
+          -38.36,
+          -0.48,
+          3.62,
+          3.62
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 3.1806529512707584,
+          "half": -1,
+          "probes": 192,
+          "below": 37,
+          "maxEmbed": 6.426855919164154,
+          "minY": 20.5
+        },
+        {
+          "maxGap": 3.931357650066502,
+          "half": 1,
+          "probes": 236,
+          "below": 53,
+          "maxEmbed": 6.421671467162014,
+          "minY": 20.5
+        }
+      ],
+      "base": 27,
+      "baseR": 27,
+      "structure": 27,
+      "modelMin": 20.5,
+      "modelMax": 52.599998474121094,
+      "planetGaps": [
+        -6.426855919164154,
+        1.5087056873517213,
+        3.982625210765832
+      ],
+      "regionalGaps": [
+        -6.426855919164154,
+        1.5087056873517213,
+        3.982625210765832
+      ],
+      "baseVertices": 2754,
+      "mappedParts": 3,
+      "nearby": 18
+    },
+    "siteGrades": [
+      "solis-theatre-streets"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11268,
+          "z": 19778
+        }
+      ],
+      "gridHash": "sha256:57f9d50b8b993a43bbc997e2ad574807e9ddbb5b021b2aee6e671ab4bea04d0a",
+      "withinFiveCentimetresOrBelow": 34,
+      "count": 34,
+      "largestSignedDeltaMetres": -1.95
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11268-19778",
+      "hash": "sha256:82fe485937ab6f512467c6e24b21966855860d61225e5badafe1fb3a94d51f0e"
+    },
+    {
+      "path": "world-13-2817-4944",
+      "hash": "sha256:b081b9b43f3d5fd08ad0d84005307e631f9fc7e7802128cbcc2aaf1093b5f1d4"
+    },
+    {
+      "path": "terrarium-14-5634-9889",
+      "hash": "sha256:07e3c5eb89b82f94e857efc6dba6d3fd3df981d8e100a0a25d4c50e2c23bb722"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:e6026c99c3e3cc7ac46499d4817ffbc3bffa2dc3fc693bc7f7e38205e90adf1c",
+      "camera": {
+        "eye": [
+          0,
+          827,
+          0
+        ],
+        "look": [
+          0,
+          32.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7c119e21567d6446629c1b91a2a7b8b876aba2a916240670a3177ba1bb7c175f",
+      "camera": {
+        "eye": [
+          -108.10303282576075,
+          95.0748,
+          -113.98679506729056
+        ],
+        "look": [
+          0,
+          32.68,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:411a015a33858ae05dfc84decb6e61c43f917cbea9f186ccfded2783acdfa359",
+      "camera": {
+        "eye": [
+          108.10303282576075,
+          95.0748,
+          113.98679506729056
+        ],
+        "look": [
+          0,
+          32.68,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The rounded corners flank the open forecourt. The exposed lower rear wall follows the drop away from the entrance. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

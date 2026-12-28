@@ -1,6 +1,8 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
+  extrude,
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
@@ -12,82 +14,102 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.92 },
   window: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.22, metallic: 0.24 },
 };
-const warm = ['bcb5a5', 'c4bead', 'c5bdb0', 'c9c1ae', 'b9b3a4'].map(rgb);
+const warm = ['d2c6ad', 'cfc4ad', 'd3c8b0', 'cfc5b2', 'd2c6b0'].map(rgb);
 const stone = rgb('aeac9e');
-const shadow = rgb('6b6e64');
-const glass = ['66848a', '65818a', '577278', '627b83', '74929a'].map(rgb);
+
+const glass = ['46575d', '455963', '475b62', '44565c', '4a5e66'].map(rgb);
 const gray = rgb('919b97');
-const slabs = [
-  { lo: [-53, 3.7, -42], hi: [53, 9.7, 35], omit: [0, 3] },
-  { lo: [-49, 10.5, -40], hi: [44, 15.7, 34], omit: [0] },
-  { lo: [-43, 16.6, -37], hi: [43, 22.25, 30], omit: [0, 1] },
-  { lo: [-36, 22.8, -31], hi: [31, 28.8, 26], omit: [0] },
+// The upper block follows the stepped edge of OSM relation 21455399.
+// The lower reading rooms occupy the three cutbacks. Both are approximate.
+const upper = [
+  [-39, -50],
+  [-9, -50],
+  [1, -9],
+  [40, -19],
+  [40, 25],
+  [-5, 37],
+  [-3, 45],
+  [-22, 50],
+  [-39, 50],
+  [-39, 18],
+  [-13, 12],
+  [-19, -11],
+  [-39, -6],
 ];
-function ledge(out, slab, detail) {
-  const { lo, hi, omit } = slab;
-  const corners = [
-    [lo[0], hi[2]],
-    [lo[0], lo[2]],
-    [hi[0], lo[2]],
-    [hi[0], hi[2]],
-  ];
-  const wall = (a, b, u, y) => [a[0] + (b[0] - a[0]) * u, y, a[1] + (b[1] - a[1]) * u];
-  for (let side = 0; side < 4; side++) {
-    const a = corners[side],
-      b = corners[(side + 1) % 4];
-    const count = detail === 'master' ? 16 : detail === 'district' ? 8 : 4;
-    for (let i = 0; i < count; i++) {
-      const p = i / count,
-        q = (i + 1) / count;
-      const recess = omit.includes(side) && Math.abs((p + q) * 0.5 - 0.52) < 0.27;
-      const face = recess ? 'window' : 'facade';
-      const palette = recess ? glass : warm;
-      const y = lo[1] + 0.05,
-        Y = hi[1] - 0.15;
-      quad4(
-        out,
-        face,
-        wall(a, b, p, y),
-        wall(a, b, p, Y),
-        wall(a, b, q, Y),
-        wall(a, b, q, y),
-        palette[(i + side) % palette.length],
-      );
-      if (detail !== 'skyline' && recess)
-        beam(out, 'trim', wall(a, b, p, y), wall(a, b, p, Y), 0.13, 0.15, gray);
+const lower = [
+  [-39, -50],
+  [40, -50],
+  [40, 50],
+  [-39, 50],
+];
+function gallery(out, ring, level, height, detail, phase) {
+  const slabs = [level, level + (height - level) * 0.6, height];
+  for (let i = 0; i < ring.length; i++) {
+    const [x, z] = ring[i],
+      [u, v] = ring[(i + 1) % ring.length];
+    const length = Math.hypot(u - x, v - z);
+    const count = Math.max(
+      1,
+      Math.round(length / (detail === 'skyline' ? 10 : detail === 'district' ? 4 : 1.35)),
+    );
+    function p(k, y) {
+      return [x + ((u - x) * k) / count, y, z + ((v - z) * k) / count];
+    }
+    for (let j = 0; j < (detail === 'skyline' ? 1 : 2); j++) {
+      const y = slabs[j],
+        h = detail === 'skyline' ? height : slabs[j + 1];
+      for (let k = 0; k < count; k++) {
+        const slit =
+          detail !== 'skyline' &&
+          ((k + i * 4 + j * 5 + phase) % (detail === 'district' ? 5 : 11) === 1 ||
+            (length > 28 && k === count - 1));
+        quad4(
+          out,
+          slit ? 'window' : 'facade',
+          p(k, y),
+          p(k, h),
+          p(k + 1, h),
+          p(k + 1, y),
+          slit ? glass[(k + i) % 5] : warm[(k * 7 + i + j) % 5],
+        );
+        if (slit && detail === 'master')
+          for (let m = 1; m <= 2; m++)
+            beam(
+              out,
+              'trim',
+              p(k, y + ((h - y) * m) / 3),
+              p(k + 1, y + ((h - y) * m) / 3),
+              0.1,
+              0.11,
+              gray,
+            );
+      }
     }
   }
-  abox(
-    out,
-    'roof',
-    [lo[0] - 0.31, hi[1] - 0.04, lo[2] - 0.33],
-    [hi[0] + 0.33, hi[1] + 0.28, hi[2] + 0.3],
-    warm[2],
-  );
-  abox(
-    out,
-    'facade',
-    [lo[0] - 0.1, lo[1] - 0.19, lo[2] - 0.2],
-    [hi[0] + 0.11, lo[1] + 0.1, hi[2] + 0.2],
-    warm[0],
-  );
+  extrude(out, 'roof', ring, height, height + 0.18, stone);
 }
 function build(out, detail) {
-  abox(out, 'base', [-58, 0, -45], [57, 0.42, 42], stone);
-  abox(out, 'window', [-49, 0.42, -37], [48, 4.0, 37], glass[2]);
-  abox(out, 'window', [-37, 3.65, -24], [36, 28.4, 22], glass[0]);
-  for (const slab of slabs) ledge(out, slab, detail);
-  abox(out, 'window', [-15, 28.5, -11], [21, 29.6, 14], glass[2]);
-  abox(out, 'roof', [-15.6, 29.6, -11.55], [21.55, 29.94, 14.57], stone);
+  abox(out, 'base', [-40, 0, -51], [41, 0.38, 51], stone);
+  abox(out, 'window', [-37, 0.37, -49], [38, 6.15, 48], glass[2]);
+  extrude(out, 'facade', lower, 5.96, 6.2, warm[1], { bottom: true });
+  gallery(out, lower, 6.2, 13.6, detail, 3);
+  gallery(out, upper, 13.78, 28.7, detail, 8);
+  abox(out, 'window', [-11, 28.8, -6], [28, 29.6, 22], glass[1]);
+  abox(out, 'roof', [-11.3, 29.6, -6.3], [28.3, 29.94, 22.3], stone);
   if (detail !== 'skyline') {
-    for (let x = -48; x < 49; x += 4.4)
-      beam(out, 'trim', [x, 0.44, 37.1], [x, 3.86, 37.1], 0.13, 0.15, gray);
-    for (const y of [9.8, 15.9, 22.3]) {
-      abox(out, 'trim', [-14, y, 27], [12, y + 0.13, 33.7], gray);
-      abox(out, 'base', [-11, y - 0.04, 24.4], [14, y + 0.16, 31.0], shadow);
+    for (let side of [-1, 1]) {
+      for (let k = -35; k <= 36; k += 5.8) {
+        const z = side === 1 ? 48.06 : -49.06;
+        beam(out, 'trim', [k, 0.39, z], [k, 6, z], 0.14, 0.15, gray);
+        if (k > 0) abox(out, 'facade', [k - 0.32, 0.37, 49.1], [k + 0.32, 5.99, 49.76], warm[1]);
+      }
+      for (let z = -47; z <= 47; z += 6) {
+        const x = side === 1 ? 38.06 : -37.06;
+        beam(out, 'trim', [x, 0.39, z], [x, 6, z], 0.14, 0.15, gray);
+      }
     }
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

@@ -5,6 +5,12 @@
   "sourceHash": "sha256:db1ab9f866d7c192434286c2c41ca109d20a32282a0d05fb33e05e5205966b4d",
   "runtimeHash": "sha256:80ae79f30b6c9e08431f8c41aaf0ea6a4cae6822d235ab7848980a1172e491dc",
   "placementHash": "sha256:f05e65523c78a7c002522f2a3025ae22cd15254966d43fcf620e2d8712ea5095",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "china.world.trade.center.tower.iii",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "china.world.trade.center.tower.iii",
     "title": "China World Trade Center Tower III",
@@ -27,23 +33,70 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=116.4512,39.9100,116.4535,39.9120",
     "note": "Fresh exact Q2006129 way 116944490 independently confirms the individual 330 m/74-level China World Tower A rectangular footprint, unchanged from the cached 58.465 by 52.803 m ring within 0.002 m rounding. Retain anchor [116.45236545,39.91097545] and heading -1.568897708342: native +X north bearing 359.89 degrees, -Z east bearing 89.89 degrees for the hotel, and +Z west bearing 269.89 degrees for offices. SOM explicitly documents office entrance west and hotel entrance east, supplying the signed cardinal control that the rectangle alone lacks. Primary architect whole/base/fin/canopy photographs and facade-consultant pages 10/11 were actually inspected. Authored body half dimensions 28.65/25.8 m sit about 0.6 m inside the exact mapped rectangle; chamfers/recesses simplify its ring and projecting diamond fins/canopies intentionally extend beyond it. Entrance sides are documented but centered offsets, vestibule positions, widths and canopy extents are illustrative photo reconstructions, not surveyed. Separate ballroom/retail annexes, mall, road skywalk, fountains, Tower B and actual terrain/plaza grade remain outside this individual tower. Flat geographic capture certifies relative footprint and facing only. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "china.world.trade.center.tower.iii",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "china.world.trade.center.tower.iii",
     "status": "preview",
     "datum": "terrain",
-    "heading": -89.9,
-    "baseElevation": 43.31,
-    "groundAtAnchor": 43.31,
-    "siteGrades": [],
-    "planM2": 3961,
-    "footprint": {
+    "headingRadians": -1.568897708342,
+    "siteGrades": [
+      "China World Trade Center Tower III — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:d40e9e035233c4cedbec855bc9075cd4ee1b1733c2c3ce1256602e7e6e7c6058",
+    "sizeMeters": 195,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 43.307,
+      "regionalBaseMeters": 43.996,
+      "vertices": 768,
+      "planetGapMeters": [
+        -1.66,
+        0,
+        1.234
+      ],
+      "regionalGapMeters": [
+        -1.541,
+        -0.359,
+        1.737
+      ]
+    },
+    "after": {
+      "baseMeters": 43.3,
+      "regionalBaseMeters": 43.3,
+      "vertices": 768,
+      "planetGapMeters": [
+        0,
+        0,
+        0.08
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0.08
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.764,
       "modelOutsideMapped": 0.23,
@@ -56,36 +109,46 @@
           "covered": 0.99
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.91,
-      "gapP95": 1.13,
-      "gapMax": 1.26,
-      "zeroMin": -1.74,
-      "zeroP50": -0.91,
-      "zeroMax": 1.26,
-      "floatingRimShare": 0.24
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 44,
-      "groundAtAnchor": 44,
-      "gapP50": -0.92,
-      "gapMax": 1.9,
-      "zeroMin": -1.94,
-      "zeroP50": -0.92,
-      "zeroMax": 1.9,
-      "floatingRimShare": 0.33
     }
   },
-  "notes": "The setting takes away way 116944490 (3,083 m2), the mapped tower of 330 m; the shafts agree within a metre. The overlap is 0.764 because the model also has the glass canopies of the hotel entrance in the east and the office entrance in the west, 7 to 14 m deep, and the projecting fins, which the map leaves out. The retail blocks in the north and northeast stay. Pending because the ground slopes through the plan from northwest to southeast: at the office side it covers the foot by 1.3 to 1.7 m, but under the hotel canopy and the eastern half of the south front it lies 0.4 to 1.3 m below the base (1.9 m on the regional terrain), and the model has nothing under its base there. A level plaza at the drawn base of 43.3 m would close the gap."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-6745-3103",
+        "hash": "sha256:3f8695e285a02baf67671a62883e2a416f20d72bc5c4328c5ef1aa2e32101c0c"
+      },
+      {
+        "path": "world-13-6745-3104",
+        "hash": "sha256:e03a9f7cf40624cc48542546a145cefb954ccbc108bd540590f4947ac8c4b66f"
+      },
+      {
+        "path": "hd-15-26983-12415",
+        "hash": "sha256:8a4bbd1c6c83d6ff405060a9385bd7263f620562e9062dd347cf2489d10f9589"
+      },
+      {
+        "path": "14-13491-6207.png",
+        "hash": "sha256:b3bd40ffc499ea0f84a86842a739c95727d10dfa1a385cdbbd155595c2f7f09a"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:c1b86e6226c625a287f069215f05a4346056703924bac06df25cd2a1c939dc3a"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:c7de6c82f052ffae2652ca6b5c9966bd0301351bdcc3bebb6718e21dead18ac1"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:ceab476e7d409fc73d88420cde50e591488dee3f7607b0b8b0c27a28230736c6"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:2376609b1b5e499f3af3e59fb084e73c9c8debea6a78f7ddfdd70162433ef8ed"
+      }
+    ]
+  },
+  "notes": "The shaft follows OSM way 116944490. Both entrance canopies extend beyond the map rectangle, with a clear gap to the adjacent block on the east. In the south view the previously buried office apron is visible and meets the plaza. The north view is obstructed by a neighbouring roof. The lowest geometry reaches the corrected ground across the tower, with trim up to 8 cm above it."
 }

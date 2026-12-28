@@ -295,7 +295,15 @@ for (const asset of [
     build = (await import(pathToFileURL(resolve(definition.module)).href))[definition.export];
     if (typeof build !== 'function') throw new Error(`${asset.id}: missing source geometry export`);
   }
-  build(wrap(builder, used, asset.componentMap));
+  const surfaceBuilder = wrap(builder, used, asset.componentMap);
+  // The three stepped mouldings must clear the mapped stone caps at 3.4, 15.1 and 16.9 m.
+  if (asset.id === 'ferdowsi_mausoleum')
+    surfaceBuilder.corniceRises = new Map([
+      [3.25, 0.18],
+      [14.8, 0.33],
+      [16.8, 0.13],
+    ]);
+  build(surfaceBuilder);
   const mesh = builder.finalize();
   asset.decorateMesh?.(mesh);
   if (asset.groundNormalize) {
@@ -416,6 +424,7 @@ for (const asset of [
     reviewStatus: 'source-geometry; visual verification required',
     importOptions: { optimize: false },
     qaCameras: asset.cameras,
+    ...(asset.runtimeLodOverlay ? { runtimeLodOverlay: asset.runtimeLodOverlay } : {}),
   };
   if (reviewScope) {
     Object.assign(spec, {

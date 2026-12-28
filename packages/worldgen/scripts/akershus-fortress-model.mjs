@@ -649,7 +649,8 @@ function building(o, t, d) {
           : t.kind === 'red'
             ? 'red'
             : 'brick';
-  rect(q, 0, t.base, 0, t.width, t.eave - t.base, t.depth, col, slot);
+  const bottom = t.footing ?? t.base;
+  rect(q, 0, bottom, 0, t.width, t.eave - bottom, t.depth, col, slot);
   hip(
     q,
     t.width + 0.6,
@@ -730,9 +731,8 @@ function wall(o, a, b, lo, top, d) {
   } else rect(e.q, 0, lo, 0, e.length, top - lo, 2.8, 'stone', 'stone');
   if (d >= 2) rect(e.q, 0, top, 0, e.length, 0.6, 3.4, 'stone', 'stone');
 }
-function terrain(o, d) {
-  const c = frame.controls,
-    r =
+function terrain(o, d, c) {
+  const r =
       d === 0
         ? [0, 4, 8, 10, 11, 12, 14, 15, 20, 22, 23, 24].map((i) => c.outerBoundary[i])
         : c.outerBoundary,
@@ -772,19 +772,26 @@ function terrain(o, d) {
   prism(o, c.royalBastion, 4, 12, 'stone', 'stone');
   cap(o, c.royalBastion, 12.01, 'lawn', 'foliage');
 }
-function fortress(o, d) {
-  const c = frame.controls;
-  terrain(o, d);
+function fortress(o, d, mapped) {
+  const c = mapped ?? frame.controls;
+  terrain(o, d, c);
   castle(o, d);
   const boundary =
-    d === 0
+    d === 0 && !mapped
       ? [0, 4, 8, 10, 11, 12, 14, 15, 20, 22, 23, 24].map((i) => c.outerBoundary[i])
       : c.outerBoundary;
   for (let i = 0; i < boundary.length; i++) {
     const a = boundary[i],
       b = boundary[(i + 1) % boundary.length],
       z = (a[1] + b[1]) / 2,
-      top = z < -200 ? 8 : z < -90 ? 11 : 14;
+      top = mapped
+        ? 13 + Math.max(c.ground(...a), c.ground(...b))
+        : z < -200
+          ? 8
+          : z < -90
+            ? 11
+            : 14,
+      bottom = mapped ? Math.min(c.ground(...a), c.ground(...b)) - 1 : 0;
     // Actual entrance opening replaces the matching east segment; no solid wall across it.
     if (a === c.outerBoundary[11]) {
       const e = edge(o, a, b),
@@ -792,17 +799,33 @@ function fortress(o, d) {
         mid = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
         u = [(b[0] - a[0]) / e.length, (b[1] - a[1]) / e.length],
         half = c.easternGate.width / 2;
-      wall(o, a, [mid[0] - u[0] * half, mid[1] - u[1] * half], 0, top, d);
-      wall(o, [mid[0] + u[0] * half, mid[1] + u[1] * half], b, 0, top, d);
-      portal(local(o, ...mid, Math.atan2(-(b[1] - a[1]), b[0] - a[0])), 10, 3, top, d, half, 3.3);
-    } else wall(o, a, b, 0, top, d);
+      wall(o, a, [mid[0] - u[0] * half, mid[1] - u[1] * half], bottom, top, d);
+      wall(o, [mid[0] + u[0] * half, mid[1] + u[1] * half], b, bottom, top, d);
+      const road = mapped ? c.ground(...mid) + 7 : 0;
+      portal(
+        local(o, ...mid, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), road),
+        10,
+        3,
+        top - road,
+        d,
+        half,
+        3.3,
+      );
+    } else wall(o, a, b, bottom, top, d);
   }
   for (let i = 0; i < c.upperTerrace.length; i++)
     wall(o, c.upperTerrace[i], c.upperTerrace[(i + 1) % c.upperTerrace.length], 12, 14, d);
   for (const key of ['resistanceMuseum', 'corpsDeGarde', 'skarpenordMagazine', 'redHouse'])
     building(o, c[key], d);
   for (const t of c.outerBuildings) building(o, t, d);
-  if (d >= 1) {
+  if (mapped && d >= 1) {
+    const t = c.corpsDeGarde,
+      q = local(o, ...t.center);
+    rect(q, 0, t.base - 1, 4, 9, 1.5, 3, 'cream', 'plaster');
+    hip(local(q, 0, 4), 10, 4, t.eave, t.eave + 1.8);
+    for (const x of [-4, -2, 0, 2, 4])
+      rect(q, x, t.base + 0.5, 4, 0.5, 6.5, 0.6, 'cream', 'plaster');
+  } else if (d >= 1) {
     // Broad colonnade is the guardhouse's identity feature; no ornamental capitals.
     const t = c.corpsDeGarde,
       q = local(o, ...t.center);
@@ -822,7 +845,7 @@ function fortress(o, d) {
       'stone',
     );
   }
-  if (d >= 2) {
+  if (!mapped && d >= 2) {
     for (const pond of c.ponds) {
       const loop = Array.from({ length: 12 }, (_, i) => {
         const a = (i * 2 * Math.PI) / 12;
@@ -863,8 +886,8 @@ function fortress(o, d) {
     }
   }
 }
-export const buildAkershusRuntime = (o, level = 'closeup') =>
-  fortress(o, { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3);
+export const buildAkershusRuntime = (o, level = 'closeup', mapped) =>
+  fortress(o, { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3, mapped);
 export const buildAkershusSkyline = (o) =>
   fortress(
     Object.fromEntries(

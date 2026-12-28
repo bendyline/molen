@@ -511,7 +511,8 @@ function roof(o, d) {
 }
 function build(o, _frame, d = 3) {
   for (const [i, f] of faces.entries()) wall(o, f, i, d);
-  flat(o, 'wall', P, F, false);
+  // Keep the floor and veranda heights fixed over a 2.3 m fall to the southeast.
+  prism(o, 'wall', P, F - 2.55, F);
   balconies(o, d);
   roof(o, d);
 }

@@ -1,0 +1,165 @@
+{
+  "id": "vjetrenica_cave",
+  "title": "Vjetrenica Cave",
+  "assetId": "molen.worldgen.structure.vjetrenica_cave",
+  "quallaRank": 93,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 17.98379087,
+    "latitude": 42.84586028
+  },
+  "visualBrief": "A low karst portal, barred threshold, paired railings and stepped visitor walk at the mouth of Wind Cave.",
+  "referencePages": [
+    "https://qualla.com/a/vjetrenica-cave-wp",
+    "https://qualla.com/a/vjetrenica-cave-wp",
+    "https://www.openstreetmap.org/node/1607521748",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9010/6029.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sr/srs/vjetrenica_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Assume a 9 m opening with a broad vault and a 2.6 m visitor path. The gate, rails and step counts illustrate the threshold."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.886774063110352,
+      -1.1039999723434448,
+      -11.81502914428711
+    ],
+    "max": [
+      11.162049293518066,
+      7.535162448883057,
+      7.90662145614624
+    ]
+  },
+  "size": [
+    21.048823356628418,
+    8.639162421226501,
+    19.72165060043335
+  ],
+  "mesh": {
+    "triangles": 28844,
+    "vertices": 85908,
+    "materials": 1,
+    "bytes": 3440360,
+    "sha256": "sha256:7b3f1563765b35b39c6601fedd3157e5eafb8cc60ab647f2073c03552e889c64"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4.644860690320883,
+        10.161692945957185,
+        21.668513134845334
+      ],
+      "lookAt": [
+        0.6376376152038574,
+        3.215581238269806,
+        -1.9542038440704346
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -15.570432576408013,
+        8.47778707742691,
+        18.503965653327594
+      ],
+      "lookAt": [
+        0.6376376152038574,
+        3.215581238269806,
+        -1.9542038440704346
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        0.8207349109281099,
+        33.10491040468216,
+        4.147208263912945
+      ],
+      "lookAt": [
+        0.6376376152038574,
+        3.215581238269806,
+        -1.9542038440704346
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.1039999723434448,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.6376376152038574,
+        3.215581238269806,
+        -1.9542038440704346
+      ]
+    },
+    "cameraYaw": -0.67
+  }
+}

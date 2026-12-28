@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.louisiana_state_capitol",
+  "kind": "static-structure",
+  "title": "Louisiana State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.louisiana_state_capitol",
+        "output": "assets/places/9v/9vr/louisiana_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cd3d39afaada470d89ac79e97d73d78015a2bbdf542cdeed49179188cf0c917"
+      }
+    ],
+    "generators": [
+      {
+        "id": "louisiana_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

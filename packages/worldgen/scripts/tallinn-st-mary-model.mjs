@@ -1,4 +1,5 @@
 /** Tallinn St. Mary: mapped basilica/chapels and two-bulb western open-lantern spire. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -870,9 +871,9 @@ function build(out, d) {
   entranceSteps(face, d);
 }
 export const buildTallinnMarySkyline = (o) => build(o, 0),
-  buildTallinnMaryDistrict = (o) => build(o, 1),
-  buildTallinnMaryStreet = (o) => build(o, 2),
-  buildTallinnMaryCloseup = (o) => build(o, 3);
+  buildTallinnMaryDistrict = layered((o) => build(o, 1)),
+  buildTallinnMaryStreet = layered((o) => build(o, 2)),
+  buildTallinnMaryCloseup = layered((o) => build(o, 3));
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],

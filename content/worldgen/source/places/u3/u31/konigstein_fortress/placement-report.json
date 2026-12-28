@@ -5,181 +5,498 @@
   "sourceHash": "sha256:30148e0984b27b8aba20b777f65241b00a497db7ffe567d4c1e5f7af12d2e32b",
   "runtimeHash": "sha256:b016a27ae212b5b537995bb291adf1143671122994b41d0975f12c6f2621f37e",
   "placementHash": "sha256:fbf2f36d195e7365c345c37fba6a4074c4e14eccd2495d41ce40297eeac51f80",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "konigstein-fortress",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "konigstein-fortress",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "konigstein-fortress",
+    "title": "Königstein Fortress",
+    "asset": "molen.worldgen.structure.konigstein_fortress",
+    "anchor": [
+      14.0585,
+      50.9191
+    ],
     "heading": 0,
-    "baseElevation": 356.76,
-    "groundAtAnchor": 356.76,
-    "siteGrades": [],
-    "planM2": 14862,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.645,
-      "modelOutsideMapped": 0.35,
-      "centroidOffsetM": 49,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        14.0585,
+        50.9191
+      ],
+      "modelHeight": 0,
+      "basis": "Saxon DGM 1 m nadir on the central fortress plateau."
+    },
+    "bounds": [
+      14.054096202226457,
+      50.91747942845359,
+      14.062277300739852,
+      50.92111559135487
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap Königstein Fortress named polygon (ODbL 1.0)",
+      "wikidata": "Q700562",
+      "featureIds": [
+        "osm/way/36973311",
+        "osm/way/23267112",
+        "osm/way/23267114",
+        "osm/way/23267124",
+        "osm/way/23267125",
+        "osm/way/23267127",
+        "osm/way/23267128",
+        "osm/way/23267129",
+        "osm/way/23267130",
+        "osm/way/23267131",
+        "osm/way/23267132",
+        "osm/way/23267134",
+        "osm/way/23267136",
+        "osm/way/23267145",
+        "osm/way/23267773",
+        "osm/way/26555210",
+        "osm/way/26555283",
+        "osm/way/26555378",
+        "osm/way/30284053",
+        "osm/way/36971392",
+        "osm/way/68284570",
+        "osm/way/174900960",
+        "osm/way/174900968",
+        "osm/way/174900970",
+        "osm/way/174900971",
+        "osm/way/174900974",
+        "osm/way/174900975",
+        "osm/way/174901013",
+        "osm/way/321584584",
+        "osm/way/358641218",
+        "osm/way/439809393",
+        "osm/way/439809399",
+        "osm/way/1001463985",
+        "osm/way/1002626538",
+        "osm/way/1299955592",
+        "osm/way/1299955601",
+        "osm/way/1299969708",
+        "osm/way/1299979306",
+        "osm/way/1300853183",
+        "osm/way/1300881082",
+        "osm/way/1300901092",
+        "osm/way/1300938856",
+        "osm/way/1300938861",
+        "osm/way/1302241956",
+        "osm/way/1302276348",
+        "osm/way/1302276351",
+        "osm/way/1302286602",
+        "osm/way/1533591801",
+        "osm/way/1534007361",
+        "osm/way/1534015405",
+        "osm/way/1535595586",
+        "osm/way/1535616148",
+        "osm/way/23267144",
+        "osm/way/439809414",
+        "osm/way/494992716",
+        "osm/way/494992717",
+        "osm/way/1000527946",
+        "osm/way/1300938853",
+        "osm/way/1300951927",
+        "osm/way/1300951928"
+      ],
+      "identities": {
+        "name": "Festung Königstein",
+        "wikidataId": "Q700562",
+        "wayIds": [
+          36973311
+        ]
+      },
+      "names": [
+        "Königstein Fortress",
+        "Festung Königstein"
+      ],
+      "scope": "The named 163-control fortress perimeter, 51 mapped buildings and walls, and eight mapped western approach ways guide the exterior."
+    },
+    "source": "https://api.openstreetmap.org/api/0.6/way/36973311/full.json",
+    "note": "The original Saxony DGM1 elevation controls wall and building contact. The Qualla Friedrichsburg and CC0 Georgenburg originals help set silhouette and visible finish."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 385 by 385 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "All 51 mapped buildings of the plateau under the model go (16911 m²), and the model has a body for each. With them go the four gate works in the west (Hornravelin, Grabenschere, Georgenbastion and the gate block way 1302241956), which the model shows as low parapets along the same outlines. Overlap 0.645; the rest of the model is rampart. The ground is wrong: the open terrain rounds the table mountain off. The model follows the Saxon 1 m survey, in which the plateau is nearly level behind sheer walls, but here the terrain falls away from the centre, so that 64 % of the rim hangs free, 3.5 m at the median and up to 26 m at the eastern ramparts (22 m on the regional terrain). The long building way 23267128 west of the centre hangs up to 8.6 m free. The plateau needs its survey heights as a site grade.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.645,
+        "modelOutsideMapped": 0.35,
+        "centroidOffsetM": 49,
+        "buildings": [
+          {
+            "osm": "way/23267128",
+            "id": 35184395355960,
+            "areaM2": 1467,
+            "covered": 1
+          },
+          {
+            "osm": "way/1002357257",
+            "id": 35185374446089,
+            "areaM2": 1450,
+            "covered": 1
+          },
+          {
+            "osm": "way/174900970",
+            "id": 35184546989802,
+            "areaM2": 1074,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/26555210",
+            "id": 35184398644042,
+            "areaM2": 940,
+            "covered": 1
+          },
+          {
+            "osm": "way/23267112",
+            "id": 35184395355944,
+            "areaM2": 799,
+            "covered": 1
+          },
+          {
+            "osm": "way/26555283",
+            "id": 35184398644115,
+            "areaM2": 748,
+            "covered": 1
+          },
+          {
+            "osm": "way/1001187143",
+            "id": 35185373275975,
+            "areaM2": 744,
+            "covered": 1
+          },
+          {
+            "osm": "way/36971392",
+            "id": 35184409060224,
+            "areaM2": 554,
+            "covered": 1
+          },
+          {
+            "osm": "way/174900974",
+            "id": 35184546989806,
+            "areaM2": 552,
+            "covered": 0.94
+          },
+          {
+            "osm": "way/1302519161",
+            "id": 35185674607993,
+            "areaM2": 515,
+            "covered": 1
+          },
+          {
+            "osm": "way/23267132",
+            "id": 35184395355964,
+            "areaM2": 494,
+            "covered": 1
+          },
+          {
+            "osm": "way/23267127",
+            "id": 35184395355959,
+            "areaM2": 492,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/23267128",
-          "id": 35184395355960,
-          "areaM2": 1467,
-          "covered": 1
+          "id": 35184376542460,
+          "osm": "way/4453628",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 350
         },
         {
-          "osm": "way/1002357257",
-          "id": 35185374446089,
-          "areaM2": 1450,
-          "covered": 1
+          "id": 35184395355976,
+          "osm": "way/23267144",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 54
         },
         {
-          "osm": "way/174900970",
-          "id": 35184546989802,
-          "areaM2": 1074,
-          "covered": 0.97
+          "id": 35184395355978,
+          "osm": "way/23267146",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 93
         },
         {
-          "osm": "way/26555210",
-          "id": 35184398644042,
-          "areaM2": 940,
-          "covered": 1
+          "id": 35184409059426,
+          "osm": "way/36970594",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 32
         },
         {
-          "osm": "way/23267112",
-          "id": 35184395355944,
-          "areaM2": 799,
-          "covered": 1
+          "id": 35184409059808,
+          "osm": "way/36970976",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 13
         },
         {
-          "osm": "way/26555283",
-          "id": 35184398644115,
-          "areaM2": 748,
-          "covered": 1
+          "id": 35184409060369,
+          "osm": "way/36971537",
+          "kind": "steps",
+          "level": "tunnel",
+          "insideM": 11
         },
         {
-          "osm": "way/1001187143",
-          "id": 35185373275975,
-          "areaM2": 744,
-          "covered": 1
-        },
-        {
-          "osm": "way/36971392",
-          "id": 35184409060224,
-          "areaM2": 554,
-          "covered": 1
-        },
-        {
-          "osm": "way/174900974",
-          "id": 35184546989806,
-          "areaM2": 552,
-          "covered": 0.94
-        },
-        {
-          "osm": "way/1302519161",
-          "id": 35185674607993,
-          "areaM2": 515,
-          "covered": 1
-        },
-        {
-          "osm": "way/23267132",
-          "id": 35184395355964,
-          "areaM2": 494,
-          "covered": 1
-        },
-        {
-          "osm": "way/23267127",
-          "id": 35184395355959,
-          "areaM2": 492,
-          "covered": 1
+          "id": 35184551414549,
+          "osm": "way/179325717",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 15
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184376542460,
-        "osm": "way/4453628",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 350
-      },
-      {
-        "id": 35184395355976,
-        "osm": "way/23267144",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 54
-      },
-      {
-        "id": 35184395355978,
-        "osm": "way/23267146",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 93
-      },
-      {
-        "id": 35184409059426,
-        "osm": "way/36970594",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 32
-      },
-      {
-        "id": 35184409059808,
-        "osm": "way/36970976",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 13
-      },
-      {
-        "id": 35184409060369,
-        "osm": "way/36971537",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 11
-      },
-      {
-        "id": 35184551414549,
-        "osm": "way/179325717",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 15
+        "name": "Königstein Fortress — terrain beneath the castle",
+        "anchor": [
+          14.0585,
+          50.9191
+        ],
+        "heading": 0,
+        "bounds": [
+          -325,
+          -245,
+          285,
+          205
+        ],
+        "blend": 50,
+        "elevation": 357.4,
+        "surfaceSpacing": 3,
+        "reference": "© GeoBasis-DE / GeoSN (2025), dl-de/by-2-0 https://www.geodaten.sachsen.de/downloadbereich-digitale-hoehenmodelle-4851.html content/worldgen/source/places/u3/u31/konigstein_fortress/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Restore the plateau beneath the ramparts. The steep outer cliff is generalized within one sample. Where the 2 m surface changes by over 5 m in 8 m, use the highest nearby sample within 4 m (8 m on the southwest cliff and at the west gate where the coarse grid would otherwise lose the edge) to keep the cliff beneath the ramparts. Resample the local 2 m grid every 5 m and round to centimetres.",
+        "gridSize": [
+          123,
+          91
+        ],
+        "gridHash": "sha256:b83fde1591cded148fb44ff279dbabebc16203267fb9a4f785112a935e38ef8f"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 3.53,
-      "gapP95": 17.09,
-      "gapMax": 25.84,
-      "zeroMin": -3.56,
-      "zeroP50": 17.7,
-      "zeroMax": 63.37,
-      "floatingRimShare": 0.64
+    "support": {
+      "runtimeHash": "sha256:b016a27ae212b5b537995bb291adf1143671122994b41d0975f12c6f2621f37e",
+      "datum": 357.4,
+      "spacing": 0.5,
+      "edgeCells": 14125,
+      "edgeStats": [
+        -34.81,
+        -1.92,
+        -0.2,
+        0.19,
+        3.06,
+        21
+      ],
+      "withinOneMeter": [
+        -34.81,
+        -1.98,
+        -0.26,
+        -0.18,
+        0.22,
+        2.48
+      ],
+      "above12cm": 208
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 356.06,
-      "groundAtAnchor": 356.06,
-      "gapP50": 3.34,
-      "gapMax": 21.96,
-      "zeroMin": -5.26,
-      "zeroP50": 17.11,
-      "zeroMax": 65.1,
-      "floatingRimShare": 0.62
-    }
+    "impact": {
+      "radius": 477.12681752339176,
+      "landmarks": [],
+      "water": {
+        "sampled": 4,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 57,
+        "affected": 41,
+        "changeRange": [
+          -27.85,
+          32.44
+        ]
+      },
+      "buildings": {
+        "sampled": 115,
+        "affected": 88,
+        "changeRange": [
+          -14.56,
+          22.89
+        ]
+      }
+    },
+    "gridWidthMeters": 820,
+    "original": {
+      "foundationPlanet": [
+        -18.74768789935706,
+        6.116581076841612,
+        30.015852013194262
+      ],
+      "foundationRegional": [
+        -18.563468033644085,
+        6.465691696547992,
+        30.589030515472587
+      ],
+      "base": 356.7592203617096,
+      "baseR": 356.05573654174805,
+      "structure": 356.7592203617096,
+      "modelMin": 295.2903747558594,
+      "modelMax": 373.2456359863281,
+      "planetGaps": [
+        -18.74768789935706,
+        6.034077391828532,
+        30.015852013194262
+      ],
+      "regionalGaps": [
+        -18.563468033644085,
+        6.344864524411378,
+        30.589030515472587
+      ],
+      "baseVertices": 35075,
+      "mappedParts": 12,
+      "nearby": 115
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -30.42742840004439,
+        0.21699245676768442,
+        20.433178219961746
+      ],
+      "foundationRegional": [
+        -30.42742840004439,
+        0.21699245676768442,
+        20.433178219961746
+      ],
+      "base": 357.39997029304504,
+      "baseR": 357.39997029304504,
+      "structure": 357.39997029304504,
+      "modelMin": 295.9311218261719,
+      "modelMax": 373.8863830566406,
+      "planetGaps": [
+        -30.42742840004439,
+        0.24130671036846252,
+        20.433178219961746
+      ],
+      "regionalGaps": [
+        -30.42742840004439,
+        0.24130671036846252,
+        20.433178219961746
+      ],
+      "baseVertices": 35075,
+      "mappedParts": 12,
+      "nearby": 115
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:524b55332f83139f3f895d84e534057bec1d759eaf7ea6f6d150830883b23daa"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:bea5f3157c104f9eb87b2db13c35527df7d8918cc5c89a1f612daa8d0a3990e4"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:cccb3068a73a7dae9a5b99ae58b5bac440f47e3241f48aadb1e18e9442749b2e"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:254c6c1501996ad72f3d867d6c19457022b9abc360760752dca33518be5fc9bb"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:2ad02961b00a3906b4966639e0acdeef590b732b35aae4193a414b22df7b3bf0"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:5468fe69102a4fe7e63eaf36fc4143c46803c91d6a920f19c037d175fcd7f68a"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17663-10981",
+        "hash": "sha256:85f93c3c22247792f131fac5d22e8ee1833831c0f0ecfefbdff1d5e089f811ef"
+      },
+      {
+        "path": "hd-15-17663-10982",
+        "hash": "sha256:4ca1d50e32a04f0709beca6b77a2c81e24cb0afc0a3ff7d68f1ae443474636ab"
+      },
+      {
+        "path": "hd-15-17664-10981",
+        "hash": "sha256:174d53004464ef2f01a926bbf6154d85aca4c234717305a98f9cbde3e305ecd2"
+      },
+      {
+        "path": "hd-15-17664-10982",
+        "hash": "sha256:a01759c9cce63ca76a93c47001cd77598c67a9fbd024d4b44e26bacaaba0b7bc"
+      },
+      {
+        "path": "world-13-4415-2745",
+        "hash": "sha256:7cc0370a4a1cd6722ddd4b237763cd464937f7d33d99acb27ae3e6fa5b03e386"
+      },
+      {
+        "path": "world-13-4416-2745",
+        "hash": "sha256:e466c37a319d8b0b9ca2bea3a58940cd0da23d949a73220117247370b7cf19ed"
+      },
+      {
+        "path": "terrarium-14-8831-5490",
+        "hash": "sha256:c7bbae0cd2787b771f83e037d7991fda4547b50b4031203b36fc5ba023b9330f"
+      },
+      {
+        "path": "terrarium-14-8832-5490",
+        "hash": "sha256:cc85504e4aa74c0d7c02a88d2743c1eb424f772ba1d2e2f5c709717943bc2a57"
+      },
+      {
+        "path": "terrarium-14-8831-5491",
+        "hash": "sha256:712c7712c1314c86b0be84eb843ddfb49344f9453684807fc2934902eda6dcfa"
+      },
+      {
+        "path": "terrarium-14-8832-5491",
+        "hash": "sha256:6329a0ad75670f7a45a3acd5e767dfa65569ffb7a2aae158a06869e17caa8411"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.geodaten.sachsen.de/downloadbereich-digitale-hoehenmodelle-4851.html",
+        "attribution": "© GeoBasis-DE / GeoSN (2025), dl-de/by-2-0",
+        "license": "© GeoBasis-DE / GeoSN (2025), dl-de/by-2-0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u3/u31/konigstein_fortress/terrain-grid.json",
+        "hash": "sha256:161b88e731c7f35e58e84085395f6799e8d2d5a05708395cbf3299b689f166f8"
+      }
+    ]
   },
-  "notes": "All 51 mapped buildings of the plateau under the model go (16911 m²), and the model has a body for each. With them go the four gate works in the west (Hornravelin, Grabenschere, Georgenbastion and the gate block way 1302241956), which the model shows as low parapets along the same outlines. Overlap 0.645; the rest of the model is rampart. The ground is wrong: the open terrain rounds the table mountain off. The model follows the Saxon 1 m survey, in which the plateau is nearly level behind sheer walls, but here the terrain falls away from the centre, so that 64 % of the rim hangs free, 3.5 m at the median and up to 26 m at the eastern ramparts (22 m on the regional terrain). The long building way 23267128 west of the centre hangs up to 8.6 m free. The plateau needs its survey heights as a site grade."
+  "notes": "The long building on way 23267128 stands on the west plateau with the mapped ranges to the north and east. The original profile shows the eastern rampart hanging well above the slope. The revised profile follows the cliff to the bastions, and the buildings meet the plateau. The steep rock lip is an approximation from the upper surveyed heights. Small local differences remain around projections and the gate works."
 }

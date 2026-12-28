@@ -1,4 +1,5 @@
 /** 'luxembourg_palace': complete principal palace, three courts, eight roof pavilions and two clock cupolas. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -687,6 +688,6 @@ export function buildLuxembourgLevel(output, level) {
   }
 }
 export const buildLuxembourgSkyline = (o) => buildLuxembourgLevel(o, 'skyline');
-export const buildLuxembourgDistrict = (o) => buildLuxembourgLevel(o, 'district');
-export const buildLuxembourgStreet = (o) => buildLuxembourgLevel(o, 'street');
+export const buildLuxembourgDistrict = layered((o) => buildLuxembourgLevel(o, 'district'));
+export const buildLuxembourgStreet = layered((o) => buildLuxembourgLevel(o, 'street'));
 export const buildLuxembourgCloseup = (o) => buildLuxembourgLevel(o, 'closeup');

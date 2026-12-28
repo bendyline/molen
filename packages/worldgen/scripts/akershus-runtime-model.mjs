@@ -35,6 +35,83 @@ export function akershusGround(x, z) {
     (at(0, 0) * (1 - fx) + at(1, 0) * fx) * (1 - fz) + (at(0, 1) * (1 - fx) + at(1, 1) * fx) * fz
   );
 }
+// Mapped building envelopes in the retained east/south frame, see review-scope.json.
+function range(x, z, width, depth, angle, height, rise, kind) {
+  const base = akershusGround(x, z) + 8;
+  return {
+    center: [x, z],
+    width,
+    depth,
+    angle: (angle * Math.PI) / 180,
+    base,
+    footing: base - 5,
+    eave: base + height,
+    roof: base + height + rise,
+    kind,
+  };
+}
+const mapped = {
+  ground: akershusGround,
+  upperTerrace: [
+    [-51, -50],
+    [-37, -55],
+    [21, -51],
+    [30, -27],
+    [23, -9],
+    [29, 30],
+    [23, 61],
+    [-25, 57],
+    [-45, 27],
+    [-52, -4],
+  ],
+  royalBastion: [
+    [-54, -68],
+    [-41, -95],
+    [10, -105],
+    [34, -87],
+    [25, -70],
+  ],
+  outerBoundary: [
+    [-63, -281],
+    [-27, -282],
+    [0, -269],
+    [62, -270],
+    [86, -281],
+    [154, -246],
+    [135, -209],
+    [116, -190],
+    [104, -162],
+    [93, -159],
+    [91, -124],
+    [90, -105],
+    [87, -84],
+    [89, -78],
+    [83, -34],
+    [77, 6],
+    [77, 54],
+    [49, 67],
+    [27, 65],
+    [-29, 65],
+    [-47, 35],
+    [-54, 5],
+    [-59, -43],
+    [-63, -92],
+    [-63, -180],
+  ],
+  easternGate: { center: [88, -92], width: 6 },
+  resistanceMuseum: range(-36, -121, 31, 12, 9, 6, 7.5, 'timber-brick'),
+  corpsDeGarde: range(-11, -64, 9, 7, 0, 7, 6, 'cream'),
+  skarpenordMagazine: range(-43, -194, 22, 12, -42, 13, 7, 'stone'),
+  redHouse: range(117, -253, 60, 12, -26, 7, 6, 'red'),
+  outerBuildings: [
+    range(75, -194, 59, 11, -39, 12, 9, 'cream'),
+    range(91, -227, 40, 16, -26, 12, 6, 'cream'),
+    range(22, -222, 34, 18, -35, 11, 7, 'brick'),
+    range(83, -122, 78, 10, 87, 12, 7, 'cream'),
+    range(74, -63, 42, 12, 75, 10, 6, 'cream'),
+    range(95, -57, 41, 12, 78, 10, 6, 'cream'),
+  ],
+};
 function reviewed(o, level) {
   const far = level === 'skyline';
   function emit(s, r, p, n, _uv, c) {
@@ -43,7 +120,7 @@ function reviewed(o, level) {
     const ps = p.map(([x, y, z]) => [
         x,
         n[1] < 0.98 && y === bottom && (y === 0 || (s === 'stone' && [4, 7, 12].includes(y)))
-          ? Math.min(y - 8, akershusGround(x, z) - 1.5)
+          ? Math.min(y - 8, akershusGround(x, z) - 3)
           : y - 8,
         z,
       ]),
@@ -67,6 +144,7 @@ function reviewed(o, level) {
   buildAkershusRuntime(
     Object.fromEntries(['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [k, emit])),
     level,
+    mapped,
   );
 }
 export const buildAkershusReviewedMaster = layered(

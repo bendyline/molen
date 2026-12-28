@@ -13,8 +13,8 @@ export const surfaces = {
   cap: { slot: 'trim', graph: 'stone_granite', roughness: 0.91 },
   band: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.8 },
 };
-const light = ['bab7aa', 'c4c0b1', 'aaa89d', 'b3b0a4'].map(rgb);
-const steps = ['a5a497', 'b1ac9e', 'aaa89b'].map(rgb);
+const light = ['c6c3be', 'cbc9c4', 'bcbab7', 'bebebf'].map(rgb);
+const steps = ['999998', 'a7a6a3', '9c9b98'].map(rgb);
 const dark = ['909084', '969080', 'a99e8e', '8f8677'].map(rgb);
 const flag = ['a07062', '896459', '985e51', 'ae7666'].map(rgb);
 function rectangular(y, w, d, z) {
@@ -143,6 +143,33 @@ function make(out, detail) {
   );
   for (const sign of [-1, 1]) wallRelief(out, sign, detail);
   crown(out, detail);
+  if (detail !== 'skyline') {
+    // Hand-drawn straight strokes for 八一南昌起义纪念塔. The open
+    // square view by Liuxingy establishes the order and the gold color.
+    const lettering = [
+      '32 25 08,51 65 88',
+      '04 84',
+      '01 81,40 43,18 13 73 78 68,24 35,64 55,25 65,26 66,45 48',
+      '30 60 63 23 20 30,21 61,14 74 78 18 14,16 76',
+      '01 31,10 14,03 33,05 08,24 27,25 35,07 28 88,41 71 74 44 47 77 86',
+      '30 52,70 65 47 08,11 25 47 88',
+      '20 02 22,32 04 34,06 36,41 71 74 44 47 77 86',
+      '03 40 83,32 42,23 63 55,16 08,26 28 68 67,45 56,76 88',
+      '02 22,10 17,08 26,31 81,40 42,70 72,33 52 83,44 74,35 75 78 38 35',
+    ];
+    for (const [row, lines] of lettering.entries()) {
+      const project = (pt) => {
+        const y = 38.2 - row * 2.52 - (Number(pt[1]) - 4) * 0.21;
+        const z = y > 36.4 ? 3.71 - (y - 36.4) * 0.069 : 4.5 - (y - 14.58) * 0.036;
+        return [(Number(pt[0]) - 4) * 0.21, y, z + 0.11];
+      };
+      for (const line of lines.split(',')) {
+        const points = line.split(' ').map(project);
+        for (let k = 1; k < points.length; k++)
+          beam(out, 'band', points[k - 1], points[k], 0.12, 0.12, rgb('ad8443'));
+      }
+    }
+  }
   if (detail === 'master') {
     for (const x of [-2.15, 2.15]) {
       beam(out, 'relief', [x, 16.2, 4.4], [x * 0.84, 43.1, 3.34], 0.13, 0.14, dark[2]);

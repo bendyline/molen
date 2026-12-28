@@ -5,23 +5,76 @@
   "sourceHash": "sha256:6fa305994b43e4e5448168a99508198a3f7a27922ff110744a9898910d9188b9",
   "runtimeHash": "sha256:54be1b4ea66ea1e0ce82e8cac1249a2a1399a7d4f4ab0abb7b250f135f3fd547",
   "placementHash": "sha256:03d27abad23515f190a248867b58989c54b720160e6e7a0bc2422110a8f50879",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "beijing-ancient-observatory",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "beijing-ancient-observatory",
     "status": "preview",
     "datum": "terrain",
-    "heading": 1.4,
-    "baseElevation": 49.95,
-    "groundAtAnchor": 51.96,
-    "siteGrades": [],
-    "planM2": 1591,
-    "footprint": {
+    "headingRadians": 0.023754520196140157,
+    "siteGrades": [
+      "Beijing Ancient Observatory — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:b49e479c12ec02277df6c99dfc9e3f117bde30654d875f3b0e8be9283614d5aa",
+    "sizeMeters": 175,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 49.948,
+      "regionalBaseMeters": 49.601,
+      "vertices": 1158,
+      "planetGapMeters": [
+        -2.009,
+        -0.035,
+        4.041
+      ],
+      "regionalGapMeters": [
+        -2.479,
+        -0.348,
+        4.846
+      ]
+    },
+    "after": {
+      "baseMeters": 49.95,
+      "regionalBaseMeters": 49.95,
+      "vertices": 1158,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.609,
       "modelOutsideMapped": 0.39,
@@ -34,44 +87,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184396565011,
-        "osm": "way/24476179",
-        "kind": "residential",
-        "level": "ground",
-        "insideM": 16
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.19,
-      "gapP95": 3.57,
-      "gapMax": 4.1,
-      "zeroMin": -2.01,
-      "zeroP50": 0.19,
-      "zeroMax": 4.1,
-      "floatingRimShare": 0.46
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 49.6,
-      "groundAtAnchor": 51.09,
-      "gapP50": 0.73,
-      "gapMax": 4.87,
-      "zeroMin": -2.83,
-      "zeroP50": 0.73,
-      "zeroMax": 4.87,
-      "floatingRimShare": 0.54
     }
   },
-  "notes": "The setting takes away way 412429961 (968 m2), the mapped platform, which the model covers completely with the same stepped outline. The three low halls in the west, 564 m2, are not mapped, and the museum block north of them stays. The platform stands well: ground from 0.2 m under to 2 m over its foot, 0.9 m over it at the south wall. Pending because of the halls: the ground falls away to the northwest, 0.5 m under the base beside the gate and 4.1 m under the far corner, so all three hang in the air (up to 4.9 m on the regional terrain). A level court at the base height of 49.95 m would cure it; the street south of the site lies at 49.4 to 49.8 m. A mapped lane also crosses the court for 16 m."
+  "capture": {
+    "fixtureHash": "sha256:865e5b2ee81da819e2a4d0aded22b9c63bd2eef7db29464379f4d8f8cd883f95",
+    "sourceTiles": [
+      {
+        "path": "world-13-6745-3104",
+        "hash": "sha256:e03a9f7cf40624cc48542546a145cefb954ccbc108bd540590f4947ac8c4b66f"
+      },
+      {
+        "path": "hd-15-26981-12416",
+        "hash": "sha256:2496f9e9e05871aaeb956843ed1396336c6c342fad2bc6c39fe1cc4017c53d45"
+      },
+      {
+        "path": "14-13490-6208.png",
+        "hash": "sha256:ced7b30ba66879a970b6586ed232b990b50a840960ec94ec001113f7d58205e1"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:0ef9beca03e452e8f7897fc77da5f375362c4a1cdbac81e59658aa7e82f38b0b"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:be4b5c8aee080f9afafdea3bf12a523e41d6c848901265db3803aafad809a5cf"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:40f25b0045031fa7e523fb46b0d20e0ace4ab78c426b0d7ef583c262cd147584"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:bc14093fe4adcb57f150503b48527b4455bc9a16c232a0e2249d845c10a7cdc4"
+      }
+    ]
+  },
+  "notes": "The stepped stone platform matches way 412429961. The three small halls extend west into the courtyard, clear of the mapped buildings. The new grade seats the northwest halls, exposes the south wall and meets the foot of the red doorway on the opposite side."
 }

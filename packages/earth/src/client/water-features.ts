@@ -6,6 +6,7 @@ import {
   type TerrainSemanticMeshOptions,
   type TerrainSemanticTileRenderer,
   type TerrainWaterFeatureStyle,
+  terrainWaterSurfaceHeight,
   unionTerrainPolygons,
 } from '@bendyline/molen-terrain/client';
 import {
@@ -36,6 +37,8 @@ interface WaterStageSplit {
 type EarthWaterFeature = TerrainWaterFeatureStyle & {
   split?: WaterStageSplit;
   stageOutline?: TerrainSemanticRing;
+  /** Keep automatic staging on other basins of the same mapped feature. */
+  preserveOutsideStage?: true;
   shoreline?: TerrainSemanticRing;
   exclude?: TerrainSemanticRing;
   join?: number;
@@ -47,6 +50,7 @@ export type EarthWaterFeatures = ReadonlyMap<string, EarthWaterFeature>;
 
 // A tile can contain both sides of a pool boundary under the same source feature ID.
 const insideStageOutline = new WeakMap<TerrainSemanticPolygon, boolean>();
+const outsideSource = new WeakMap<TerrainSemanticPolygon, TerrainSemanticPolygon>();
 
 const finite = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
@@ -105,6 +109,7 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
       hidePolygons,
       split,
       stageOutline,
+      preserveOutsideStage,
       shoreline,
       join,
       exclude,
@@ -122,6 +127,8 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
         exclude === undefined) ||
       (elevation !== undefined && (!finite(elevation) || split !== undefined)) ||
       (stageOutline !== undefined && (id < 0 || !finite(elevation) || hidePolygons === true)) ||
+      (preserveOutsideStage !== undefined &&
+        (preserveOutsideStage !== true || stageOutline === undefined || exclude !== undefined)) ||
       (hideLines !== undefined && hideLines !== true) ||
       (hidePolygons !== undefined && hidePolygons !== true) ||
       (shoreline !== undefined && (id >= 0 || !finite(elevation) || hidePolygons === true)) ||
@@ -144,6 +151,7 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
       ...(hidePolygons === true ? { hidePolygons } : {}),
       ...(split === undefined ? {} : { split: readStageSplit(split) }),
       ...(stageOutline === undefined ? {} : { stageOutline: readShoreline(stageOutline) }),
+      ...(preserveOutsideStage === true ? { preserveOutsideStage } : {}),
       ...(shoreline === undefined ? {} : { shoreline: readShoreline(shoreline) }),
       ...(exclude === undefined ? {} : { exclude: readShoreline(exclude) }),
       ...(typeof join === 'number' ? { join } : {}),
@@ -192,6 +200,16 @@ export function authoredWaterHeights(waterFeatures: EarthWaterFeatures) {
     polygon: TerrainSemanticPolygon,
     tile: WaterTile,
   ): number | undefined => waterStage(waterFeatures.get(String(feature.id)), polygon, tile);
+}
+
+/** A local stage can cover only one of many lakes in an OSM relation. */
+export function excludesAutomaticWaterStage(
+  features: EarthWaterFeatures,
+  feature: TerrainWaterFeature,
+): boolean {
+  if (feature.id === undefined) return false;
+  const style = features.get(String(feature.id));
+  return style !== undefined && !style.preserveOutsideStage;
 }
 
 /** The authored height of a polygon of water, by which side of a split or outline it lies on. */
@@ -399,6 +417,7 @@ export function withEarthWaterShorelines(
         const id = String(feature.id);
         const mask = masks.get(id);
         const stage = stages.get(id);
+        const preserve = stage !== undefined && waterFeatures?.get(id)?.preserveOutsideStage;
         if (!mask && !stage) return feature;
         const remaining =
           mask && feature.polygons
@@ -408,10 +427,13 @@ export function withEarthWaterShorelines(
           stage && remaining
             ? remaining.flatMap((polygon) => {
                 const { inside, outside } = partitionTerrainPolygon(polygon, stage);
+                // Keep the polygon identity (and the staged level attached to it) in other basins.
+                if (preserve && !inside.length) return [polygon];
                 for (const area of inside) insideStageOutline.set(area, true);
                 const unstaged = outside.map((area) => {
                   const originalLevel = area === polygon ? { ...area } : area;
                   insideStageOutline.set(originalLevel, false);
+                  if (preserve) outsideSource.set(originalLevel, polygon);
                   return originalLevel;
                 });
                 return [...inside, ...unstaged];
@@ -462,11 +484,27 @@ export function earthWaterMeshOptions(
     waterFeatureStyle: (feature, surface) => {
       const style = feature.id === undefined ? undefined : waterFeatures.get(String(feature.id));
       if (style?.shoreline) return { elevation: style.elevation };
-      if (style?.stageOutline)
+      if (style?.stageOutline) {
+        // A clipped remnant no longer carries the automatic stage. Read the uncut polygon
+        // with the Earth renderer's ordinary surface offset before applying the local edit.
+        const original = surface && outsideSource.get(surface.polygon);
+        if (original && surface && style.preserveOutsideStage)
+          return {
+            ...style,
+            elevation: terrainWaterSurfaceHeight(
+              original,
+              surface.context,
+              0.65,
+              terrain.surface?.seaLevel ?? 0,
+              undefined,
+              feature.class,
+            ),
+          };
         return {
           ...style,
           elevation: surface ? waterStage(style, surface.polygon, surface.context) : undefined,
         };
+      }
       if (!style?.split || !surface) return style;
 
       return { ...style, elevation: waterStage(style, surface.polygon, surface.context) };

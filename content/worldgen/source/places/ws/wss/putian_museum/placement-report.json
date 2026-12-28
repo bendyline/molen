@@ -1,0 +1,329 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.putian_museum",
+  "inputHash": "sha256:0c932d5f1f6c87bafa34ab7c3c5dcd5a0f0300b7f8e56f024981141145610312",
+  "sourceHash": "sha256:04f58fbe53693ff3fb08b59b2d2c0fca944eaef9e522f9c5de54e8bf7752601f",
+  "runtimeHash": "sha256:62a80fa4541b3afccb9b5eeb2385b9091c1dc4f0a30e4ff016ff42aae7697381",
+  "placementHash": "sha256:443630e0c40ec11b544b1b4bf3a8156c6f26ede2ed8a9c30fef94d345b5d9236",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "putian.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "putian.museum",
+    "title": "Putian Museum",
+    "asset": "molen.worldgen.structure.putian_museum",
+    "anchor": [
+      119.0124883,
+      25.4609021
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1424329960",
+      "names": [
+        "Putian Museum",
+        "Putian City Museum",
+        "莆田市博物馆",
+        "莆田博物馆"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1424329960",
+    "note": "Use the two rounded lobes of the museum outline. Place the broader lobe at the southern end.",
+    "elevation": 6,
+    "buildingCutout": {
+      "outline": [
+        [
+          -44.8,
+          -91.8
+        ],
+        [
+          44.8,
+          -91.8
+        ],
+        [
+          44.8,
+          91.8
+        ],
+        [
+          -44.8,
+          91.8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1424329960 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      119.012022665,
+      25.46005948,
+      119.012953935,
+      25.46174472
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1424329960",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Use the two rounded lobes of the museum outline. Place the broader lobe at the southern end."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c0b6409ca4e38fb34609924b063171341445c0d794adf16ad4d2999fd417557b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9f7a6a2be8af36315dd2cf2e35dc6c437fb49d457320a017ee96228e4b0ba93e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:840c1800b73eb1e0b93db521469d75f2c5b5184de7869636315b2ba26580fb95",
+          "camera": {
+            "eye": [
+              0,
+              1056,
+              0
+            ],
+            "look": [
+              0,
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7b101a8cc693e878a2d806d5294f5562ac5c49dcb53722c0feb1e7dfc84e2445",
+          "camera": {
+            "eye": [
+              134.73075103759766,
+              58.58933893203735,
+              174.332709274292
+            ],
+            "look": [
+              -0.03899955749511719,
+              18.616199245452883,
+              0.030498504638671875
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:956894093657b43ea07bdc83982b625ca8dafee62e8d0ff80ccf66ff6854eddf",
+          "camera": {
+            "eye": [
+              -129.4179601287842,
+              54.55595848083496,
+              -199.42873237609865
+            ],
+            "look": [
+              -0.03899955749511719,
+              14.801999473571778,
+              0.030498504638671875
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:0e0f395a75a4d7150e411945e132230e5b9cc0ee629b5bb8582594523fcba69b",
+          "camera": {
+            "eye": [
+              22.275,
+              13,
+              148.5
+            ],
+            "look": [
+              0,
+              21,
+              45
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:da7aa04ce1a672e15a7810f33e74b2359ce9b66d6b60b0792fbd0653ada0a56b",
+          "camera": {
+            "eye": [
+              -148.5,
+              13,
+              -89.1
+            ],
+            "look": [
+              -19.35,
+              21,
+              -22.5
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:f2e6770a49906c216a4c3e821e89b77ac0d51cefee23598dbc06c12e4e854c12",
+          "camera": {
+            "eye": [
+              37.125,
+              253.5,
+              -74.25
+            ],
+            "look": [
+              0,
+              11,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:5f56c2019e2f6faa9efc617d99e25c89ce0a8cb96b3ddafcba71729cf38db2ae",
+          "camera": {
+            "eye": [
+              148.5,
+              13,
+              59.400000000000006
+            ],
+            "look": [
+              21.5,
+              21,
+              22.5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185796418792
+    ],
+    "bottomRanges": [
+      [
+        -7.15720972012889,
+        -4.020585480531054,
+        -2.043668508529663
+      ],
+      [
+        -8.24073618057264,
+        -4.15295484415185,
+        -2.0427673147860332
+      ]
+    ],
+    "controls": [
+      [
+        -1,
+        48,
+        -0.976,
+        -0.28
+      ],
+      [
+        19,
+        -65,
+        1.332,
+        1.957
+      ],
+      [
+        13,
+        -14,
+        -0.401,
+        -0.233
+      ],
+      [
+        39,
+        48,
+        -1.08,
+        -0.624
+      ],
+      [
+        3,
+        -65,
+        1.469,
+        2.325
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 6,
+    "baseR": 6,
+    "structure": 6,
+    "baseVertices": 891,
+    "planetGaps": [
+      -7.15720972012889,
+      -4.020585480531054,
+      -2.043668508529663
+    ],
+    "regionalGaps": [
+      -8.24073618057264,
+      -4.120392287744039,
+      -2.0427673147860332
+    ],
+    "waterSamples": [
+      5.959448202333874,
+      8.68673657485499,
+      16.632292255994344
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6804-3496",
+      "hash": "sha256:cb3b8642dda51d1d2e0b673034657430d9f0886cbab27f3ded3637748eb31224"
+    },
+    {
+      "path": "hd-15-27216-13986",
+      "hash": "sha256:f5072d8805178f14ed37e27fbe83a8881e192e281b078cb94c9e4d087bfb46a1"
+    },
+    {
+      "path": "14-13608-6993.png",
+      "hash": "sha256:24ba21821e8fde8557b9fa5dddf52590c75bd3821b8512fe0c66fadaec77c817"
+    },
+    {
+      "path": "vis-putian_museum-terrain.json",
+      "hash": "sha256:b3ba6176a6542cb19defb273973406c24999080f8911541046854a507f94c38d"
+    },
+    {
+      "path": "vis-putian_museum.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Relocated both halls to way 1424329960. Native controls from 1.08 m below to 2.325 m above the 6 m datum leave more than 2 m of embedded base on both surfaces. The high north side meets the raised plinth. Water and surrounding terrain remain unchanged."
+}

@@ -40,6 +40,7 @@ const structures = plan.buildings.map((b) => {
     ...b,
     c,
     r,
+    pad: plan.yardFit.offsets[b.id] ?? 0,
     height:
       Number(b.tags.height) ||
       Number(b.tags['building:levels']) * 4 ||
@@ -78,8 +79,13 @@ function shell(out, slot, rings, col) {
       quad(out, slot, ps, normalFor(...ps), col);
     }
 }
-function cylinder(out, c, r, y, h, col, n, slot = 'metal', d = 0) {
-  const heights = d === 3 ? [y, y + h * 0.49, y + h * 0.495, y + h] : [y, y + h];
+// Keep the plant on its common service-road datum. The terrain grids dip by up
+// to 6 m below this level. Extend only members that meet the yard.
+const footing = -7.5;
+function cylinder(out, c, r, y, h, col, n, slot = 'metal', d = 0, pad = 0) {
+  const base = y <= 0 ? y + footing : y;
+  y += pad;
+  const heights = d === 3 ? [base, y + h * 0.49, y + h * 0.495, y + h] : [base, y + h];
   const rings = heights.map((v) => radialRing(v, r, r, n, c));
   for (let i = 1; i < rings.length; i++)
     shell(out, slot, [rings[i - 1], rings[i]], i === 2 ? steel : col);
@@ -87,7 +93,7 @@ function cylinder(out, c, r, y, h, col, n, slot = 'metal', d = 0) {
     out,
     slot,
     rings[0].map((p) => [p[0], p[2]]),
-    y,
+    base,
     col,
     false,
   );
@@ -95,10 +101,11 @@ function cylinder(out, c, r, y, h, col, n, slot = 'metal', d = 0) {
 }
 function tank(out, b, d, index) {
   const n = [4, 6, 10, 20][d],
-    top = cylinder(out, b.c, b.r, -0.3, b.height + 0.3, pale, n, 'metal', d);
+    top = cylinder(out, b.c, b.r, -0.3, b.height + 0.3, pale, n, 'metal', d, b.pad),
+    h = b.height + b.pad;
   const rise = Math.min(1.5, b.r * 0.045);
   for (let i = 0; i < n; i++)
-    tri(out, 'metal', [top[i], top[(i + 1) % n], [b.c[0], b.height + rise, b.c[1]]], roof);
+    tri(out, 'metal', [top[i], top[(i + 1) % n], [b.c[0], h + rise, b.c[1]]], roof);
   if (d > 1 && index < 10) {
     const angle = -0.9,
       dx = Math.cos(angle),
@@ -109,14 +116,14 @@ function tank(out, b, d, index) {
       beam(
         out,
         'steel',
-        [x - dz * sign * 0.32, 0, z + dx * sign * 0.32],
-        [x - dz * sign * 0.32, b.height + 0.9, z + dx * sign * 0.32],
+        [x - dz * sign * 0.32, footing, z + dx * sign * 0.32],
+        [x - dz * sign * 0.32, h + 0.9, z + dx * sign * 0.32],
         0.12,
         0.12,
         dark,
       );
     if (d === 3)
-      for (let y = 0.4; y < b.height; y += 0.6)
+      for (let y = b.pad + 0.4; y < h; y += 0.6)
         beam(
           out,
           'steel',
@@ -126,12 +133,12 @@ function tank(out, b, d, index) {
           0.085,
           steel,
         );
-    const vent = cylinder(out, b.c, 0.36, b.height + rise, 0.65, steel, 6, 'steel');
+    const vent = cylinder(out, b.c, 0.36, h + rise, 0.65, steel, 6, 'steel');
     cap(
       out,
       'steel',
       vent.map((p) => [p[0], p[2]]),
-      b.height + rise + 0.65,
+      h + rise + 0.65,
       steel,
     );
   }
@@ -202,10 +209,11 @@ function gableRoof(out, r, h) {
 function hall(out, b, d) {
   let r = b.outline;
   if (area(r) > 0) r = [...r].reverse();
-  const h = b.height,
-    rs = [-0.25, h].map((y) => r.map((p) => [p[0], y, p[1]]));
+  const h = b.height + b.pad,
+    trimY = b.height * 0.7 + b.pad,
+    rs = [footing - 0.25, h].map((y) => r.map((p) => [p[0], y, p[1]]));
   shell(out, 'wall', rs, ochre);
-  cap(out, 'base', r, -0.25, concrete, false);
+  cap(out, 'base', r, footing - 0.25, concrete, false);
   if (r.length === 4 || b.tags['building:roof'] === 'gabled') gableRoof(out, r, h);
   else cap(out, 'metal', r, h, roof);
   if (d < 3) return;
@@ -226,8 +234,8 @@ function hall(out, b, d) {
       beam(
         out,
         'steel',
-        [x - dx * 1.4, h * 0.7, z - dz * 1.4],
-        [x + dx * 1.4, h * 0.7, z + dz * 1.4],
+        [x - dx * 1.4, trimY, z - dz * 1.4],
+        [x + dx * 1.4, trimY, z + dz * 1.4],
         0.7,
         0.12,
         dark,
@@ -284,7 +292,7 @@ function process(out, c, d, index) {
         beam(
           out,
           'steel',
-          [p[0] + r + 0.6, 0, p[1] + sign * 0.34],
+          [p[0] + r + 0.6, footing, p[1] + sign * 0.34],
           [p[0] + r + 0.6, h, p[1] + sign * 0.34],
           0.1,
           0.1,
@@ -296,15 +304,15 @@ function process(out, c, d, index) {
     const x = c[0] + i * 18,
       z = c[1] - 20;
     for (const side of [-1, 1])
-      beam(out, 'steel', [x, 0, z + side * 5], [x, 8, z + side * 5], 0.35, 0.35, steel);
+      beam(out, 'steel', [x, footing, z + side * 5], [x, 8, z + side * 5], 0.35, 0.35, steel);
     beam(out, 'steel', [x, 8, z - 5], [x, 8, z + 5], 0.4, 0.4, steel);
   }
   for (const off of [-2, 0, 2])
     beam(
       out,
       'steel',
-      [c[0], 8.5, c[1] - 20 + off],
-      [c[0] + 54, 8.5, c[1] - 20 + off],
+      [c[0], 8.4, c[1] - 20 + off],
+      [c[0] + 54, 8.4, c[1] - 20 + off],
       0.45,
       0.45,
       steel,
@@ -312,7 +320,7 @@ function process(out, c, d, index) {
   for (let i = 0; i < 3; i++) {
     const x = c[0] + i * 11,
       z = c[1] + 19;
-    B(out, 'base', x, 0, z, 3, 2.4, 9, concrete);
+    B(out, 'base', x, footing, z, 3, 2.8 - footing, 9, concrete);
     const n = d === 3 ? 16 : 8,
       rs = [-6, 6].map((v) =>
         Array.from({ length: n }, (_, k) => {
@@ -329,7 +337,7 @@ function process(out, c, d, index) {
   }
 }
 function build(out, _frame, d = 3) {
-  const selectedTanks = d === 0 ? tanks.slice(0, 26) : d === 1 ? tanks.slice(0, 112) : tanks,
+  const selectedTanks = d === 0 ? tanks.slice(0, 48) : d === 1 ? tanks.slice(0, 112) : tanks,
     selectedHalls = d === 0 ? halls.slice(0, 12) : d === 1 ? halls.slice(0, 24) : halls;
   for (let i = 0; i < selectedTanks.length; i++) tank(out, selectedTanks[i], d, i);
   for (const b of selectedHalls) hall(out, b, d);
@@ -378,6 +386,6 @@ export const abadanRefineryModel = {
     'Full original native ways/nodes locate204tagged oil-storage tanks and74other mapped structures. Tagged heights/levels are retained; missing heights, small roof falls, ladders, hall openings and material colors are photographic medium-fi estimates. Fine components retire in distant LODs while large tank-farm groups and principal halls remain.',
     'Two Qualla-published NIOC photographs explicitly dated1970-09 and carrying PD Iran control industrial form/material typology. The native plan is current mapping, not a claim that every1970equipment item survives unchanged. Original pixels are not textures.',
     'Three compact process-column/rack/vessel groups in the open process quarter are photographic interpretations of intrinsic refinery equipment absent from mapping. Their exact locations, inventory, pipe routing and heights are approximate, not an engineering or current as-built survey. No branded labels, people, flame/smoke or active process simulation.',
-    'The site spans about2.8by3.1km. Host terrain and foundation contact use one approximate shared dry-yard datum; source terrain is preserved and no whole-site platform or blanket ground cutout is introduced. City, hospital, airport and detached river industry are excluded.',
+    'The site spans about 2.8 by 3.1 km. The shared dry-yard datum follows a western service road. Estimated footings extend 7.5 m below it to cover local terrain depressions. The northwest halls and central process yard have level terraces. Estimated pad offsets of 1 to 5 m keep other low structures above local rises. City, hospital, airport and detached river industry are excluded.',
   ],
 };

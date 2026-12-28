@@ -59,6 +59,10 @@ function body(out, detail) {
           [236.5, 24],
           [248.9, 23.7],
           [255.5, 23.4],
+          [267, 21.9],
+          [285, 17.6],
+          [295, 12.2],
+          [301.8, 5.8],
         ]
       : [
           [0, 27.0],
@@ -66,6 +70,10 @@ function body(out, detail) {
           [125, 25.5],
           [236.5, 24],
           [255.5, 23.4],
+          [267, 21.9],
+          [285, 17.6],
+          [295, 12.2],
+          [301.8, 5.8],
         ];
   const point = (ring, [y, r]) => [ring[0] * r, y, ring[1] * r];
   for (const [j, low] of yBands.slice(0, -1).entries()) {
@@ -76,11 +84,12 @@ function body(out, detail) {
         b = point(second, low),
         c = point(second, high),
         d = point(first, high);
-      const color = panes[(i + Math.floor(j / 3)) % panes.length];
+      const color = low[0] > 255 ? dark : panes[(i + Math.floor(j / 3)) % panes.length];
       tri(out, 'glass', b, a, d, color);
       tri(out, 'glass', b, d, c, color);
     }
   }
+  // The rounded crown continues the tower envelope almost to its 303 m tip.
   const cap = yBands.at(-1);
   for (let i = 0; i < rounded.length; i++) {
     const next = (i + 1) % rounded.length;
@@ -115,40 +124,36 @@ function body(out, detail) {
 }
 function build(out, detail) {
   const sides = detail === 'master' ? 24 : detail === 'district' ? 14 : 8;
-  abox(out, 'base', [-32, 0, -41], [43, 0.62, 24], stone);
-  abox(out, 'wall', [-25, 0.62, -35], [41, 15.8, 21], stone);
-  abox(out, 'glass', [-25.11, 3.6, -35.08], [41.11, 14.4, 21.1], dark);
+  abox(out, 'base', [-30, 0, -36], [34, 0.62, 21.5], stone);
+  abox(out, 'wall', [-25, 0.62, -35], [33, 15.8, 21], stone);
+  abox(out, 'glass', [-25.11, 3.6, -35.08], [33.11, 14.4, 21.1], dark);
   for (const y of [2.95, 7.1, 10.7, 14.65]) {
-    abox(out, 'trims', [-25.31, y, -35.13], [41.31, y + 0.26, 21.27], silver);
+    abox(out, 'trims', [-25.31, y, -35.13], [33.31, y + 0.26, 21.27], silver);
   }
-  abox(out, 'wall', [-23.8, 15.5, -33.8], [39.6, 19.0, 20.1], pale);
+  abox(out, 'wall', [-23.8, 15.5, -33.8], [31.6, 19.0, 20.1], pale);
   body(out, detail);
+  if (detail !== 'skyline') {
+    for (const vertex of rounded) {
+      const top = [
+        [252, 23.65],
+        [267, 22.1],
+        [285, 17.8],
+        [295, 12.4],
+        [301.85, 5.95],
+      ].map(([y, r]) => [vertex[0] * r, y, vertex[1] * r]);
+      for (let i = 1; i < top.length; i++)
+        beam(out, 'trims', top[i - 1], top[i], 0.43, 0.53, silver);
+    }
+  }
   ring(
     out,
     'crown',
     [
-      [254.9, 5.7],
-      [259.6, 5.4],
-      [264.1, 3.92],
-      [271.7, 2.49],
-      [284.4, 1.73],
-      [296.0, 0.8],
-      [303.0, 0.19],
+      [301.7, 2.7],
+      [303, 0.65],
     ],
     sides,
     roof,
-  );
-  ring(
-    out,
-    'trims',
-    [
-      [262.5, 4.96],
-      [264.5, 4.08],
-      [271.8, 2.55],
-    ],
-    sides,
-    pale,
-    false,
   );
 }
 export const buildMaster = (out) => build(out, 'master');

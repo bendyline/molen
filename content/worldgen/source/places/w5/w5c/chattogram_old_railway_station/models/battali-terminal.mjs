@@ -1,8 +1,4 @@
-import {
-  quad4,
-  rgb,
-  tri,
-} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { quad4, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -18,7 +14,8 @@ const red = rgb('a65145'),
 const tile = rgb('80706b'),
   shadow = rgb('50423c'),
   grey = rgb('a5978e');
-const hx = 28.12,
+// The current occupied outline includes end bays beyond the published 56.24 m hall.
+const hx = 36.7,
   hz = 5.185;
 
 function portal(out, x, y, z, half, r, shoulder, crown, cap, steps, tier) {
@@ -71,26 +68,26 @@ function main(out, tier) {
   box(out, 'trim', [-hx - 0.14, 5.12, -hz - 0.04], [hx + 0.14, 5.38, hz + 0.22], band);
   box(out, 'trim', [-hx - 0.17, 8.94, -hz - 0.16], [hx + 0.17, 9.3, hz + 0.17], band);
   box(out, 'roof', [-hx - 0.03, 9.12, -hz - 0.09], [hx + 0.03, 9.42, hz + 0.06], tile);
-  box(out, 'wall', [-3.5, 0.45, 2.5], [3.5, 12.58, 5.52], red);
-  box(out, 'trim', [-3.73, 11.88, 2.27], [3.73, 12.2, 5.73], band);
-  box(out, 'wall', [-2.9, 12.56, 2.19], [2.9, 13.18, 5.82], darkRed);
+  box(out, 'wall', [-6.2, 0.4, 2.5], [6.2, 12.58, 10.8], red);
+  box(out, 'trim', [-6.4, 11.88, 2.27], [6.4, 12.2, 11.03], band);
+  box(out, 'wall', [-6.1, 12.56, 2.19], [6.1, 12.82, 10.94], darkRed);
   for (const side of [-1, 1]) {
-    const x = side * 26.92;
+    const x = side * 35.4;
     box(out, 'wall', [x - 1.23, 5.38, 2.57], [x + 1.23, 10.63, 5.61], darkRed);
     box(out, 'trim', [x - 1.39, 10.58, 2.4], [x + 1.39, 10.9, 5.79], band);
-    for (let i = 0; i < 5; i++) {
-      const xx = side * (5.93 + i * 4.31);
+    for (let i = 0; i < 7; i++) {
+      const xx = side * (8.21 + i * 4.02);
       portal(
         out,
         xx,
         0.45,
         4.78,
-        2.155,
-        1.45,
+        2.01,
+        1.5,
         2.17,
         3.53,
         5.13,
-        tier === 2 ? 13 : tier === 1 ? 8 : 4,
+        tier === 2 ? 13 : tier === 1 ? 8 : 3,
         tier,
       );
       if (tier)
@@ -100,30 +97,77 @@ function main(out, tier) {
         }
     }
   }
-  const n = tier ? 11 : 5;
-  for (let i = 0; i < n; i++) {
-    const a = (Math.PI * i) / n,
-      b = (Math.PI * (i + 1)) / n;
-    const center = [0, 2.95, 5.55],
-      p = [1.6 * Math.cos(a), 2.95 + 1.2 * Math.sin(a), 5.55],
-      q = [1.6 * Math.cos(b), 2.95 + 1.2 * Math.sin(b), 5.55];
-    tri(out, 'shade', center, p, q, shadow);
+  box(out, 'base', [-6.36, 0, 5.37], [6.36, 0.41, 11.04], grey);
+  box(out, 'trim', [-6.27, 5.2, 5.46], [6.27, 5.45, 11.01], band);
+  for (const side of [-1, 1]) {
+    const x = side * 4;
+    inset(out, x, 0.44, 10.85, 2.8, 2.85, 1, 0);
+    quad4(
+      out,
+      'shade',
+      [x - 1.4, 3.23, 10.87],
+      [x + 1.4, 3.23, 10.87],
+      [x + 0.57, 4.35, 10.87],
+      [x - 0.57, 4.35, 10.87],
+      shadow,
+    );
+    if (tier) {
+      inset(out, x, 7, 10.84, 1.6, 2, 1, tier);
+      const bx = side * 9.5;
+      box(out, 'trim', [bx - 2.9, 5.48, 5.1], [bx + 2.9, 5.7, 6.48], band);
+      box(out, 'roof', [bx - 3, 8.29, 5.1], [bx + 3, 8.55, 6.57], tile);
+      box(out, 'trim', [bx - 2.92, 6.55, 6.35], [bx + 2.92, 6.72, 6.48], grey);
+      for (let i = -4; i <= 4; i++) {
+        const u = bx + i * 0.69;
+        box(out, 'trim', [u - 0.055, 5.66, 6.3], [u + 0.055, i % 2 === 0 ? 8.34 : 6.6, 6.41], grey);
+      }
+    }
   }
-  box(out, 'shade', [-1.6, 0.45, 5.527], [1.6, 2.95, 5.563], shadow);
-  box(out, 'trim', [-2.63, 5.5, 5.44], [2.63, 5.8, 6.35], band);
-  if (tier) for (const xx of [-1.52, 0, 1.52]) inset(out, xx, 8.53, 5.54, 0.82, 2.38, 1, tier);
+  // Three visible faces of the projecting stair turret carry pointed lights.
   profile(
     out,
     [
-      [13.18, 1.51, 1.25],
-      [13.47, 1.65, 1.34, 'trim', band],
-      [14.02, 1.28, 1.09, 'roof', tile],
-      [14.55, 0.66, 0.6, 'roof', tile],
-      [14.92, 0.15, 0.15, 'roof', tile],
+      [0, 1.92, 1.92],
+      [5.25, 1.92, 1.92, 'wall', red],
+      [5.45, 2.03, 2.03, 'trim', band],
+      [5.65, 1.92, 1.92, 'wall', red],
+      [12.85, 1.92, 1.92, 'wall', red],
+      [13.25, 2.04, 2.04, 'trim', band],
+      [13.5, 1.86, 1.86, 'wall', red],
+      [14.05, 1.72, 1.72, 'roof', tile],
+      [14.7, 1.13, 1.13, 'roof', tile],
+      [15.1, 0.12, 0.12, 'roof', tile],
     ],
-    tier === 2 ? 14 : 8,
-    [0, 4.05],
+    8,
+    [0, 10.8],
   );
+  if (tier)
+    for (const y of [1.25, 6.7])
+      for (const angle of [-0.785, 0, 0.785]) {
+        const point = (u, v) => [
+          Math.sin(angle) * 1.94 + u * Math.cos(angle),
+          y + v,
+          10.8 + Math.cos(angle) * 1.94 - u * Math.sin(angle),
+        ];
+        quad4(
+          out,
+          'shade',
+          point(-0.44, 0),
+          point(0.44, 0),
+          point(0.44, 2.1),
+          point(-0.44, 2.1),
+          shadow,
+        );
+        quad4(
+          out,
+          'shade',
+          point(-0.44, 2.1),
+          point(0.44, 2.1),
+          point(0.16, 2.5),
+          point(-0.16, 2.5),
+          shadow,
+        );
+      }
 }
 
 export const buildMaster = (out) => main(out, 2);

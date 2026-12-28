@@ -88,6 +88,23 @@ it('accepts a reusable type with current rules, inspected native levels and nega
   expect(result?.rules).toEqual(['map.type']);
   expect(result?.example).toBe(1);
 });
+it('accepts missing local integration frames only under a signed rule report', async () => {
+  const archived = fixture((f, report) => {
+    Object.assign(f.qa.categoryReview, {
+      reviewedOn: '2026-12-26',
+      notes: 'Checked all mounted levels and recovery.',
+    });
+    f.readImage = async () => undefined;
+    for (const run of report.reports)
+      run.frames[0].path = `shots/site-integration/${run.level}.png`;
+  });
+  expect(await reviewedCategoryRules(archived)).toBeDefined();
+  archived.readImage = async () => Buffer.from('changed');
+  expect(await reviewedCategoryRules(archived)).toBeUndefined();
+  archived.readImage = async () => undefined;
+  archived.qa.categoryReview.reportHash = 'bad';
+  expect(await reviewedCategoryRules(archived)).toBeUndefined();
+});
 it.each([
   [
     'unique source',

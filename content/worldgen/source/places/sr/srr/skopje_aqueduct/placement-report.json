@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.skopje_aqueduct",
-  "inputHash": "sha256:182eec5f732e6abe486bc239227339f6620c7cc62e83104e062ae1d4fbe90413",
-  "sourceHash": "sha256:37f35f02a87299e6a6f02c0c21ee3771275587ea40e2bf76dde9ce2c340ebf10",
-  "runtimeHash": "sha256:8b6aa058da9ed1761b2f15a6c85c7e5974f93b99ae172eb62409c1ba9c27afcf",
-  "placementHash": "sha256:d3ba58e5a95cf8e08ce2f6e582ac7596cba222241a55b8548c6e4aee5b04b736",
+  "inputHash": "sha256:9dc7d9ced08ee48336c239d6cfe9e3de42df255969603f11bce349f5a7430c2f",
+  "sourceHash": "sha256:84f2aceeaf6f46f30ffa0a8c94d4ca55d30f72cd0659c04e9b0506fa988a9ce8",
+  "runtimeHash": "sha256:b6d1f13d737e8bf679fb806cd05082a8751a3de8e3c456ff2dc62069c7bbec7c",
+  "placementHash": "sha256:645899184d19e39231c13df29531fc5de501386e4a99bb51617c5b2307794992",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "skopje.aqueduct",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "skopje.aqueduct",
     "title": "Skopje Aqueduct",
@@ -22,66 +28,13 @@
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "groundCutout": {
-      "outline": [
-        [
-          -168.47679139758458,
-          1.3687609726513612
-        ],
-        [
-          -92.7202074726324,
-          -14.908609689337851
-        ],
-        [
-          -1.5567475953215593,
-          -32.5683610858586
-        ],
-        [
-          30.510063588021033,
-          -41.07043103461095
-        ],
-        [
-          133.30924667337447,
-          -21.597732448553096
-        ],
-        [
-          168.00275642613323,
-          1.1704581790755282
-        ],
-        [
-          169.5390215738668,
-          -1.1704581790755282
-        ],
-        [
-          134.3788253266255,
-          -24.244919551446905
-        ],
-        [
-          30.406770411978968,
-          -43.939788965389056
-        ],
-        [
-          -2.1825124046784405,
-          -35.2991929141414
-        ],
-        [
-          -93.2806145273676,
-          -17.65210231066215
-        ],
-        [
-          -169.06498660241544,
-          -1.3687609726513612
-        ]
-      ],
-      "basis": "Narrow mapped arcade opening for coarse ground; bounded visualization contact correction, not a survey."
-    },
     "terrainReference": {
       "anchor": [
         21.419381625,
         42.02235405
       ],
-      "modelHeight": 0,
-      "basis": "Approximate base from the standard PMTiles centre sample; bounded arcade placement shares this reference."
+      "modelHeight": 0.4,
+      "basis": "The ground at the middle of the mapped channel line meets the piers 0.4 m above their zero. Photographs show the arches springing about 2 m above the ground at the bends and at ground level at the south-east end; the open elevation data dip 1.5 m deeper between, so this height shares the error. Stone footings reach 2.2 m below zero."
     },
     "bounds": [
       21.418165796187846,
@@ -92,75 +45,163 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/180360206",
-    "note": "The single inspected picture confirms the single-tier stone arcade, radial brick arches, upper relief openings and narrow open conduit. Retained mapped350.7703m bent channel line and standard PMTiles named aqueduct POIs establish location and the north/northwest native+X frame. The narrow outline is the conduit, not the full2.2m piers. The retained385.8m source length includes reconstructed17.5149m end ramps. Standard PMTiles centre274.8112m is an approximate working base; surrounding field samples vary several metres and do not resolve each footing. A bounded2m contact corridor follows the mapped bends and source1m rise, blending back to raw field by8m. Viewer ground opening remains within the arcade. Exact present conservation repairs and footing precision are not certified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The single-tier arcade follows the mapped bent channel line (350.8 m) and its two reconstructed end ramps (17.5 m each). The channel rises 1 m from south-east to north. In the middle of the arcade the ground of the elevation data sinks up to 0.8 m below the feet of the piers, where stone footings carry them; at the south-east end it rises to the springing of the arches, as photographs show it. The ground runs through under the arches. Exact present conservation repairs and pier footings are not certified."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "skopje.aqueduct",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "skopje.aqueduct",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 104,
-    "baseElevation": 274.93,
-    "groundAtAnchor": 274.93,
-    "siteGrades": [],
-    "planM2": 1294,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:896e0886b8bd0afb4c9c35c1d269d32084dd82df9a0cb10fccc824bc8b3228da",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1f13f5b90b7d23ab092798ed4fc6f440304fc9422b967878f804897e11600052",
+          "camera": {
+            "eye": [
+              0,
+              1074.5263644218444,
+              0
+            ],
+            "look": [
+              0,
+              294.1263644218445,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b01de27b6743a996674ff5a4ca72e0fc96f5d2f9b43855abae260de3bcd82317",
+          "camera": {
+            "eye": [
+              434.16150228454234,
+              509.4323644218445,
+              -324.60523253642924
+            ],
+            "look": [
+              0,
+              294.1263644218445,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5ec80de85c8882dda8c730f2388868f7fc8f0788a2be125d94eaa21a975b3aeb",
+          "camera": {
+            "eye": [
+              -434.16150228454234,
+              509.4323644218445,
+              324.60523253642924
+            ],
+            "look": [
+              0,
+              294.1263644218445,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184434394428,
-        "osm": "way/62305596",
-        "kind": "track",
-        "level": "ground",
-        "insideM": 3
-      },
-      {
-        "id": 35184595511251,
-        "osm": "way/223422419",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 5
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.24,
-      "gapP95": 1.04,
-      "gapMax": 1.15,
-      "zeroMin": -3.43,
-      "zeroP50": -0.91,
-      "zeroMax": 0.57,
-      "floatingRimShare": 0.29
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 274.79,
-      "groundAtAnchor": 274.79,
-      "gapP50": -0.15,
-      "gapMax": 1.09,
-      "zeroMin": -3.43,
-      "zeroP50": -0.8,
-      "zeroMax": 0.52,
-      "floatingRimShare": 0.29
+    "isolated": {
+      "fixtureHash": "sha256:4ac2686c87efa7c13323cd0a2d87b512ea663cf9cd3fa8de1676095f04200933",
+      "inspectedFrames": [
+        {
+          "path": "south.png",
+          "hash": "sha256:e39f6ff82c3c9652df0d13a732f7ac3446d242434339c169255ff1ea8e7c41cd",
+          "camera": {
+            "eye": [
+              358.8244828603195,
+              280.0263644218445,
+              -157.8258232990542
+            ],
+            "look": [
+              0,
+              278.0263644218445,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:82baec176f88542d981f4a938561417bf6d55b6fbe0bff0c2a4dd17297daa3f4",
+          "camera": {
+            "eye": [
+              -358.8244828603195,
+              280.0263644218445,
+              157.8258232990542
+            ],
+            "look": [
+              0,
+              278.0263644218445,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The planet tiles read for this plan hold no building on the aqueduct, so nothing is removed here; in map data that draws the channel as a building (way/180360206, 375 m²) that block now goes with the model. The arcade follows its bends clear of all houses, with one track and one path passing under it. The ground is not right: around the bend near the middle, for about 80 m to the north and 55 m to the south-east of it, the piers end 0.3 to 1.15 m above the terrain (29 % of the rim), equally on the regional terrain. The far south-east end is 1.5 to 3.4 m below it. The arcade needs a site grade along that middle part of about 275.6 m on the planet terrain, or longer piers."
+  "checks": {
+    "featureIds": [],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 124,
+        "below": 124,
+        "maxEmbed": 5.659630553358056,
+        "minY": 272.3261413574219
+      },
+      {
+        "half": 1,
+        "probes": 112,
+        "below": 112,
+        "maxEmbed": 3.7059267388799526,
+        "minY": 272.822998046875
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        -5.7486251042964795,
+        -3.1057340749666764,
+        -1.455109229144
+      ],
+      "regional": [
+        -5.792548911207177,
+        -2.998795595455249,
+        -1.511642643119103
+      ]
+    },
+    "mapFrameHash": "sha256:85181733f305129fddbf50c634569d8a704e9676ab364fc934f08db538dcb7ff",
+    "lowerSamples": 222,
+    "base": 274.5263644218445,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-18333-12161",
+      "hash": "sha256:502f54f706155818c11f2908cbe29b85ec7adac6943bf3f8fc6258f2dbaf7d9a"
+    },
+    {
+      "path": "world-13-4583-3040",
+      "hash": "sha256:3f313ec6d18195e241ba7d3c549860bf5328193890f8f99e16132ecc1de39cbe"
+    },
+    {
+      "path": "terrarium-14-9166-6080",
+      "hash": "sha256:0c5f281641c810a19856a01708e81d3898fa66d8f2cc5378c2b2f1f4df5be2da"
+    }
+  ],
+  "notes": "The bends of the single arcade follow the stored line of OSM way 180360206. The buildings southwest of the channel stay clear and there is no second building along the arcade. The low views show continuous contact and progressively shorter openings toward the southeast. The sampled lower footings extend at least 1.45 m into each grid. The two ramp lengths remain estimates."
 }

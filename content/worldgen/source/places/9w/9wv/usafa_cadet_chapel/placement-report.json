@@ -1,0 +1,225 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.usafa_cadet_chapel",
+  "inputHash": "sha256:67f021c702ff138c2fd57743124201699ead039a9793093560abdefb3a70673e",
+  "sourceHash": "sha256:ee6bed66851b69c7eb9ad884f3472b546560c673ab52e2e1a8f289b0e6fa6d09",
+  "runtimeHash": "sha256:56ba595dc09d69de2758e322c46eacb87e9b67a284fb8a45878ccffe4ddef21e",
+  "placementHash": "sha256:46226b6dcdfe6dcd4fb2ac8505d82e6c03c2aac419b8eb84ed345d52e081fdca",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "usafa.cadet.chapel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "usafa.cadet.chapel",
+    "title": "United States Air Force Academy Cadet Chapel",
+    "asset": "molen.worldgen.structure.usafa_cadet_chapel",
+    "anchor": [
+      -104.89038,
+      39.008446
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 2188.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q7889201",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.6,
+          -46.5
+        ],
+        [
+          22.3,
+          -46.5
+        ],
+        [
+          22.3,
+          73.8
+        ],
+        [
+          -34.4,
+          73.8
+        ],
+        [
+          -34.4,
+          50
+        ],
+        [
+          -21.6,
+          50
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -104.8907777,
+      39.0077819,
+      -104.8901222,
+      39.0088644
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/ (building 35184529105588 in the zoom-15 tiles)",
+    "note": "Middle of the chapel at the anchor, +Z to the entrance stair (south). Y = 0 is the podium's paving, level with the lawn on the west; its retaining wall shows on the north, east and south. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184529105588 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:2bb8581d01d53aec3df1d555a70c58880b6222e50bf0581ebef9f69e81eb8beb",
+  "fixtureHash": "sha256:0545a365188b1503c782c0a08129d8070962afa7bc97f7c411cd1ff7a0e7347f",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a744125201ac57993aa6f390b944a40ecc8582c30700703515ee65d57195bfe6",
+      "camera": {
+        "eye": [
+          0,
+          3238.5,
+          0
+        ],
+        "look": [
+          0,
+          2188.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:19d64330347a180aa6406da163d81e255fbea826a72bdb1f66bc63749ed392eb",
+      "camera": {
+        "eye": [
+          84.22000026702881,
+          2242.4618296051026,
+          130.3992021179199
+        ],
+        "look": [
+          -6.050000190734863,
+          2208.62713432312,
+          13.650001525878906
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:370f952a1ffc9dd400bc2260ce2b1bd5404c8feeb0dbb1ba2805c5fdcac1c313",
+      "camera": {
+        "eye": [
+          -92.70920063018798,
+          2246.0059060668946,
+          -119.94959915161135
+        ],
+        "look": [
+          -6.050000190734863,
+          2202.5421867370605,
+          13.650001525878906
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:6995db4f2aadf14ff5377e390259f08a8e3db8641c2120dfcef7e90e08df49d8",
+      "camera": {
+        "eye": [
+          4,
+          2191.5,
+          96
+        ],
+        "look": [
+          0,
+          2210.5,
+          20
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:7cea16becbf4e4b8008d6ce4858b487bb510d9761d45e7c998b1cbed4f344df4",
+      "camera": {
+        "eye": [
+          -72,
+          2193.5,
+          72
+        ],
+        "look": [
+          0,
+          2208.5,
+          6
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 222,
+    "resolution": 137,
+    "buildingPieces": 4,
+    "removedBuildingIds": [
+      35184529105588
+    ],
+    "identifiedFeatures": [
+      35184529105588
+    ],
+    "bottomRanges": [
+      [
+        -6.7132777805773,
+        -4.265970334818121,
+        -2.0070905337388467
+      ],
+      [
+        -7.78163476381269,
+        -5.821363640657637,
+        -2.4158495627284537
+      ]
+    ],
+    "baseVertices": 922,
+    "modelMin": 2181.5,
+    "modelMax": 2235.307373046875,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1709-3130",
+      "hash": "sha256:5a5f1f8fdb490ea8da57c848bfd0d97d54c47c41c87a46a9e251bb9eaa81d193"
+    },
+    {
+      "path": "hd-15-6836-12522",
+      "hash": "sha256:a417c7a8040a497455ba7eb6c6817715e072ee4fb7b84d04ecc193ac0adf6db8"
+    },
+    {
+      "path": "14-3418-6261.png",
+      "hash": "sha256:3669532b9d673db843060bc0396948d3c2dae46ff27bbd4eeb36c9a9eb1f3968"
+    }
+  ],
+  "notes": "The north-south ridge tracks the mapped chapel with entry steps south. The single footprint clears and the sloped ground exposes the podium edge below the stair while burying the base."
+}

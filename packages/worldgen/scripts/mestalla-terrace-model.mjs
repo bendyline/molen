@@ -195,7 +195,28 @@ export function buildMestallaStadium(face, detail, r) {
     } else {
       // Sloping exposed upper rakers connect the facade to the high uncovered terraces.
       bar('dark', body(a, H0 - 13, 0.985), at(0.98, a, 40), detail > 1 ? 0.7 : 1.1);
-      if (i % 2 === 0)
+      if (detail === 2) {
+        // Keep the alternating pale 64-bay screen pattern along the coarser
+        // wall. Clip each screen to the current facet at its two ends.
+        const start = (64 * i) / n,
+          end = (64 * (i + 1)) / n;
+        for (let bay = 2 * Math.floor(start / 2); bay < end; bay += 2) {
+          const left = Math.max(0, (bay + 0.17 - start) / (end - start));
+          const right = Math.min(1, (bay + 0.83 - start) / (end - start));
+          if (right <= left) continue;
+          const top = (t) => H0 + t * (H1 - H0) - 13;
+          f(
+            'panel',
+            [
+              map(left, 3, -1.17),
+              map(right, 3, -1.17),
+              map(right, top(right), -1.17),
+              map(left, top(left), -1.17),
+            ],
+            no,
+          );
+        }
+      } else if (i % 2 === 0)
         f(
           'panel',
           [

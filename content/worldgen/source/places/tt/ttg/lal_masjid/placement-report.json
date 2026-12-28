@@ -1,62 +1,303 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lal_masjid",
-  "inputHash": "sha256:258708059a0ea7cbd1ffcdd6863c41d4ec9bb4f5d84c179865c8dbaa8f341fcb",
-  "sourceHash": "sha256:c890d67e5bfe97f958fa199007765a8c470a0660e959f154cdb9afc5224ab4b2",
-  "runtimeHash": "sha256:336baae85e6b8414084cd1f4542e0cd1bb63b8607ab7b0347c9e3196f9eaa910",
-  "placementHash": "sha256:e9cee37e2fefb7ac4b1019cdfd91db30c05e2dd4125227e969fd09b7f2511597",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:d616fd1580b7d00d5a03887966f5f1ac49d07302025abc2ad6ac27e49d001da0",
+  "sourceHash": "sha256:b376e134b286d243631ed12fb4a8f56441911803b3b47dd4ca2a3c0770363635",
+  "runtimeHash": "sha256:1f20aa2e6ddb37cc2b837039ddf93ec7ca707a0e5d82c7d87505224646e2bf4f",
+  "placementHash": "sha256:0e2cd556598c52e7f6878a314959925696ffe55a73d585afd2b7a0dcffd2431b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "lal-masjid",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "lal-masjid",
+    "title": "Lal Masjid",
+    "asset": "molen.worldgen.structure.lal_masjid",
+    "anchor": [
+      73.0869722,
+      33.7128611
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 555.169385,
+    "bounds": [
+      73.08647640145968,
+      33.71226633909151,
+      73.08788859853817,
+      33.713352864747115
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q915851",
+      "names": [
+        "Lal Masjid",
+        "Lal Masjid",
+        "Markazi Jāmi Masjid Islamabad",
+        "لال مسجد"
+      ],
+      "maxDistance": 88
+    },
+    "source": "https://www.openstreetmap.org/way/25315033",
+    "note": "The two mapped footprints, OSM ways 1596763149 and 1596763502, set the hall and vestibule within compound 25315033. The dome is centered above the hall. Its 30 ft width and both minarets retain the existing dimensions. The east court leaves room for the neighboring sheds. The fence follows the open sections of the compound edges. The compound grade uses the original 555.17 m datum."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The plan overlays the two current OSM ways in pink and the published HD polygons in blue. The pink outlines are independently loaded because the HD tile uses local building IDs. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "lal-masjid",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 555.17,
-    "groundAtAnchor": 555.24,
-    "siteGrades": [],
-    "planM2": 1842,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Lal Masjid — level ground beneath the building",
+        "elevation": 555.169385,
+        "gradeHash": "sha256:f8cc51b587f8b3f299cee7388810c450fcd7e3059935f4ffa954e944a73aa575",
+        "basis": "Use the recorded 555.17 m compound datum for the prayer hall, entrance paving and railings. The court depth and levels are estimates."
+      }
+    ],
+    "footprintWays": [
+      "way/1596763149",
+      "way/1596763502"
+    ],
+    "siteWidthMeters": 203,
+    "ungraded": {
+      "base": 555.169385,
+      "baseR": 555.169385,
+      "structure": 555.169385,
+      "modelMin": 553.76940918,
+      "modelMax": 573.59936523,
+      "planetGaps": [
+        -3.8844142,
+        -0.48688865,
+        0.19475274
+      ],
+      "regionalGaps": [
+        -4.62774784,
+        -0.43994999,
+        0.21544552
+      ],
+      "baseVertices": 435,
+      "footings": [
+        -3.73332302,
+        -1.67388635,
+        -1.27747703
+      ],
+      "highestPoint": [
+        54.25994873,
+        10.26799774
+      ],
+      "mappedParts": 0,
+      "nearby": 44
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.56,
-      "gapP95": 0.71,
-      "gapMax": 1.23,
-      "zeroMin": -3.07,
-      "zeroP50": -0.79,
-      "zeroMax": 1.38,
-      "floatingRimShare": 0.11
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 555.17,
-      "groundAtAnchor": 555.28,
-      "gapP50": -1.09,
-      "gapMax": 0.66,
-      "zeroMin": -3.82,
-      "zeroP50": -1.09,
-      "zeroMax": 0.49,
-      "floatingRimShare": 0.02
+    "graded": {
+      "base": 555.169385,
+      "baseR": 555.169385,
+      "structure": 555.169385,
+      "modelMin": 553.76940918,
+      "modelMax": 573.59936523,
+      "planetGaps": [
+        -1.39996457,
+        -0.57483029,
+        0.04601932
+      ],
+      "regionalGaps": [
+        -1.39996457,
+        -0.57483029,
+        0.04601932
+      ],
+      "baseVertices": 435,
+      "footings": [
+        -1.39996457,
+        -1.39996457,
+        -1.39996457
+      ],
+      "highestPoint": [
+        16.91240692,
+        -5.27759552
+      ],
+      "mappedParts": 0,
+      "nearby": 44
     }
   },
-  "notes": "The published map tiles have no building at this mosque, so nothing is drawn in it today and the plan shows none going. OpenStreetMap now has two outlines there (ways 1596763149, 957 m2, and 1596763502, 467 m2, traced from satellite data); they are the hall and the vestibule that the model shows, 0.74 and 0.86 covered by an earlier measurement, and with the setting on they will go when newer tiles bring them. The market rows to the south-east are clear of the model. The plan of the model is a reconstruction, not a survey. The hall stands well, its west side 2 to 2.6 m in the rising ground. The paved entrance court does not: it is a thin plate near the zero level, 555.2 m, the ground falls to 554.5 m at its outer end, and the edge hangs mostly 0.7 m and up to 1.23 m over 53 m; on the regional terrain only 8 m by the steps hang 0.6 m. The court needs a skirt about 1.5 m deep."
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23036-13121",
+      "hash": "sha256:189a9092abd88c48f0c909387906cde7b401469c667281866ee98666e9e2e6c3"
+    },
+    {
+      "path": "world-13-5759-3280",
+      "hash": "sha256:1b674e1356c32de7cf38020ca5294c9a29c531614ae52e23399383eb342587fd"
+    },
+    {
+      "path": "terrarium-14-11518-6560",
+      "hash": "sha256:83a179672644e997ad34b824dade8156f4699201d684d7476aad11f9d25ac474"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:3aecdd8f4ea0c48353911809f08eadba41fb4965d881afc4c8e1a48d5a39fb01",
+      "camera": {
+        "eye": [
+          -77.14,
+          618.099385,
+          95.41
+        ],
+        "look": [
+          0,
+          563.086385,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:ff19afc3a3aa107c45c80b40190c07ea2bb8e020f1a904b46cc3e8857d065782",
+      "camera": {
+        "eye": [
+          0,
+          1605.169385,
+          0
+        ],
+        "look": [
+          0,
+          555.169385,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d5732f8dff8559887ba3e9b9381c4d1bb2138e0c66296dd6676018fbdb74fcbf",
+      "camera": {
+        "eye": [
+          -77.14,
+          618.099385,
+          95.41
+        ],
+        "look": [
+          0,
+          563.086385,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0480b85650a45f3646666a9923932a3cb778ce82f56734f3d570d016d2cf1122",
+      "camera": {
+        "eye": [
+          77.14,
+          618.099385,
+          -95.41
+        ],
+        "look": [
+          0,
+          563.086385,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:74fce90200d3d424ed971d541786b346d6c0111f44bd21bb6a64ecb5174ce922",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:b46d31301051ec428403beb94e09219fe217618c323c88042ec2badbe7c6baf1",
+          "camera": {
+            "eye": [
+              -77.14,
+              618.099385,
+              95.41
+            ],
+            "look": [
+              0,
+              563.086385,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:bcc9c752bbe609181dcce2e51e5163112cc771c15185b005afe7d3d527bcb848",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:62c8251bc091c894e8b7e526ca622a9c2dd9c46b9fdb945d6edfd08e162704e8",
+          "camera": {
+            "eye": [
+              -77.14,
+              618.099385,
+              95.41
+            ],
+            "look": [
+              0,
+              563.086385,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:459501b0a947dbf8e192fbe87cb5f408479fe8d6a933c2cfe5156e36db4c38a0",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:c2b78865be61765355dd9ecba66ca20acd0347a607565b230046ab47131a5c84",
+          "camera": {
+            "eye": [
+              -77.14,
+              618.099385,
+              95.41
+            ],
+            "look": [
+              0,
+              563.086385,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:f17987144acaffba63ea4655f5be0053c495e69ca0e05238820689f65f5e7344",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:907324254cc9fa0693755e810be21c54c20503acc2c7cf0bbcb3c7f96074e73d",
+          "camera": {
+            "eye": [
+              -77.14,
+              618.099385,
+              95.41
+            ],
+            "look": [
+              0,
+              563.086385,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The prayer hall follows way 1596763149. Way 1596763502 gives the adjoining vestibule, with the smaller recess simplified. All four detail levels show the teal dome over the hall and paired minarets at the entry. The revised footprint clears the sheds, and the southeast market remains separate. The paved approach and low railings meet the level ground. Ground samples at +0.046 m are the paving joints."
 }

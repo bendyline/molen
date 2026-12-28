@@ -1,0 +1,283 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.seoul_city_hall_extension",
+  "inputHash": "sha256:1461f1bd0221fbb565a968b4edc05c07a4cf270b5e8c6aa5c4ba2a343e05af5d",
+  "sourceHash": "sha256:c1239a015da838d5b089d1f52fe8ce314dfeb4d5bb40d4741c94f119bce805e8",
+  "runtimeHash": "sha256:6eebbcc2f52db75b46192415700e1d825f5fdc8d508d16f4c8fad71d10f7048a",
+  "placementHash": "sha256:4de72a7bfab250549da2f9fc7bdad5333af4d790a5b04417396444e5260792cf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "seoul.city.hall.extension",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "seoul.city.hall.extension",
+    "title": "Seoul City Hall (new building)",
+    "asset": "molen.worldgen.structure.seoul_city_hall_extension",
+    "anchor": [
+      126.97842182500001,
+      37.56668960032673
+    ],
+    "heading": 0.012280908821268565,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "osmFeature": "way/198561926",
+      "names": [
+        "Seoul City Hall",
+        "서울특별시청"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/198561926",
+    "note": "The 106 by 49 m contemporary hall is registered to the four long-edge control nodes of the named OpenStreetMap outline. Its low south approach and higher west approach are separate thresholds. The nearby Seoul Metropolitan Library remains an independent map feature.",
+    "elevation": 35.65,
+    "bounds": [
+      126.97780861005052,
+      37.566455508971885,
+      126.97903503994951,
+      37.56692369094594
+    ],
+    "minLevel": 14,
+    "buildingCutout": {
+      "outline": [
+        [
+          -53.8,
+          -25.4
+        ],
+        [
+          53.8,
+          -25.4
+        ],
+        [
+          53.8,
+          25.4
+        ],
+        [
+          -53.8,
+          25.4
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Contemporary hall and nested roof drawn as one model. Retain the independent library and its roof features."
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at zero within 1 mm for the flat bases of Incheon Tri-Bowl and Seoul City Hall) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2bd618c5df76f8d6a274a921cdd0b62486839a5ae6e5c8d5aa7239bfab8b0a24",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e0f82d9fcfed68b10074a85a63fadb34ff3691363c753e4925dc93793be3a04f",
+          "camera": {
+            "eye": [
+              0,
+              3535.65,
+              0
+            ],
+            "look": [
+              0,
+              44.89,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5f002d22b12302827b99720d66b99a245b5d662c114f35bb5d37cb3002c7c18a",
+          "camera": {
+            "eye": [
+              101.8464924548421,
+              146.3914,
+              234.3869389339043
+            ],
+            "look": [
+              0,
+              44.89,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b74782d99fbf639481ab05b28a52b2ec7eab6fb67e49bc7d47717f96edec212a",
+          "camera": {
+            "eye": [
+              -101.8464924548421,
+              146.3914,
+              -234.3869389339043
+            ],
+            "look": [
+              0,
+              44.89,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b634f2a864d6d39d6ef3dc150eeba0f91f955c1b272d166c249ae20a8f3070c1",
+          "camera": {
+            "eye": [
+              -94.11382887784197,
+              78.65,
+              154.16739997143455
+            ],
+            "look": [
+              0.09824480096806688,
+              64.65,
+              7.9993967246963535
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:123af01ed426d6c5b66f63770906836da46817d694f0064bb0ea0e7f6e6984a6",
+          "camera": {
+            "eye": [
+              25.017479984132756,
+              41.65,
+              82.69900661582047
+            ],
+            "look": [
+              3.1962633736972665,
+              69.65,
+              15.961951649029682
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:77488c119587b739c46fb59528b56bdf74d6a0a3173aaabf8a6536398d0fbd07",
+          "camera": {
+            "eye": [
+              95.71550287435842,
+              125.65,
+              -105.1833756327904
+            ],
+            "look": [
+              0,
+              59.65,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:93276c8086566f4616017071c37fb3ed9dde2c94104e47fd1a6abf6ad25e4ff6",
+          "camera": {
+            "eye": [
+              11.453552700934795,
+              38.65,
+              36.862123250389544
+            ],
+            "look": [
+              8.708129222047017,
+              37.75,
+              16.894332938951177
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:6e9fad5c918817a8d8f4afd5ff9a362a79166a0560d458bd986ba620a98ebef3",
+          "camera": {
+            "eye": [
+              -67.95803035955598,
+              45.65,
+              3.834854579989701
+            ],
+            "look": [
+              -49.9839489292312,
+              44.65,
+              1.6139545966374622
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/198561926 v28",
+      "way/768398467 v5"
+    ],
+    "base": 35.65,
+    "baseR": 35.65,
+    "structure": 35.65,
+    "contacts": [
+      {
+        "maxGap": -6.618177851693645,
+        "half": -1,
+        "probes": 6,
+        "below": 6,
+        "maxEmbed": 7.998389465914215,
+        "minY": 35.650001525878906
+      },
+      {
+        "maxGap": -0.09998524188995361,
+        "half": 1,
+        "probes": 6,
+        "below": 6,
+        "maxEmbed": 9.619850440836672,
+        "minY": 35.650001525878906
+      }
+    ],
+    "planetGaps": [
+      -9.796513312256366,
+      -6.618177851693645,
+      -0.09998524188995361
+    ],
+    "regionalGaps": [
+      -10.292281918370463,
+      -6.7751946663534,
+      -0.09998524188995361
+    ],
+    "grades": [
+      {
+        "name": "Seoul City Hall south doorway and courtyard",
+        "hash": "sha256:a51c2b01b8737b15ae51e7a6469cad05fd22e4f66144db1de5f52ce9caa450e0"
+      },
+      {
+        "name": "Seoul City Hall west landing",
+        "hash": "sha256:e0b5d7ee058cd966df7f942924d0e8433c44d7cb8035f91db80db9b4ab3352a6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27941-12689",
+      "hash": "sha256:4f5a8fb902bc7c7baec0d73c9a1950d82dd3e276b2eaa722adb7d7a7d6ffc3d8"
+    },
+    {
+      "path": "world-13-6985-3172",
+      "hash": "sha256:d17071476b7cedd4e8e3673452d56b33be809c3989b25f831e7105a1c9f95539"
+    },
+    {
+      "path": "terrarium-14-13970-6344",
+      "hash": "sha256:935ac8dcfdda415344b331c303cbb7ed4912bc9d62559549ea080fcd34de47ad"
+    }
+  ],
+  "notes": "Align the long eave with the north edge of the mapped new hall. The stone library on the plaza is separate. The high west sidewalk and low south entrance have different elevations. All 12 slab controls now bear on both grids. The west sidewalk rises to 7.24 m against a 7.32 m landing. The low front entrance remains clear at 0.38 m with the approach at 0.10 m."
+}

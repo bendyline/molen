@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.metropolitano_stadium",
-  "inputHash": "sha256:52ffb8d5520587136c2a83c355706707f737670c6e3af7da7d5dfe1fd326f6af",
+  "inputHash": "sha256:f7ca30911141f535a842258db527422b1cd1d9841dada91212837ca4ff20dd2a",
+  "sourceHash": "sha256:649e869f99a6655b9ee1cf5983f1f29f1d988a29438fb749d56a2d2e3ed64d4d",
+  "runtimeHash": "sha256:fefd5110e42bb5851c6e5f455b790b6b3c34638dc2d2873536dc50a72b4783b2",
   "placementHash": "sha256:b4641b907abf6514126e09586cc2db419aba6339440ffed11dd8543b781a7523",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "metropolitano.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "metropolitano.stadium",
     "title": "Metropolitano Stadium",
@@ -378,5 +386,184 @@
     "source": "https://www.openstreetmap.org/relation/7525256",
     "note": "The origin is the middle of the pitch and +X runs along it to the south goal. Y = 0 is the plaza. The model replaces the mapped stadium, the plaza deck west of it, which the map carries as a building, and the round kiosks on that deck, which it draws again. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6171fa5f00f06870960928ba2fe63b50b67c446cafa87b2456b0b0f09e337325",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a503fc3a4019c0e97106f6acdd5c2a71968bca14345e69191a2f864def920b0b",
+          "camera": {
+            "eye": [
+              0,
+              1472,
+              0
+            ],
+            "look": [
+              0,
+              692.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fbeaeb8ac66b1a5db9f5a7eb6de014bdaab274142b98a6dde6b82e8d139497f0",
+          "camera": {
+            "eye": [
+              -486.17127293754453,
+              920.8086,
+              305.4759818683746
+            ],
+            "look": [
+              0,
+              692.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:44fd435de07ebd4cac00a5284a57aa498f8a9c82125af7f09f059b1912c5ccae",
+          "camera": {
+            "eye": [
+              486.17127293754453,
+              920.8086,
+              -305.4759818683746
+            ],
+            "look": [
+              0,
+              692.76,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7260621e790d36f0bb759dd2045c666ee83e1b1f653fed76217f4692a69a8cf8",
+          "camera": {
+            "eye": [
+              -130.62215824564905,
+              673.7,
+              49.90843390899592
+            ],
+            "look": [
+              -100.68543822091306,
+              674,
+              40.91995271579255
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:d8222b6ab912139c9a34a8e7e7d6192e6728380037436d51eab510675efaf5b4",
+          "camera": {
+            "eye": [
+              10.386663241060901,
+              674,
+              167.54138959289074
+            ],
+            "look": [
+              11.297640111305528,
+              675,
+              117.73004428740957
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:00632736a847e4b267cf3a030fe3e62c900bbd60b57662d95edcd6a640d33dc8",
+    "features": [
+      "relation 7525256",
+      "way 197397519",
+      "way 1210293005",
+      "way 1210293006",
+      "way 1210293004",
+      "way 1210293007",
+      "way 1210108611",
+      "way 1210293008",
+      "way 1210108609",
+      "way 1210108612",
+      "way 1210108610",
+      "tile 6839682874881325",
+      "way 1210108614",
+      "tile 6179375222320412",
+      "way 1210108613",
+      "relation 7525259"
+    ],
+    "base": 672,
+    "baseR": 672,
+    "structure": 672,
+    "contacts": [
+      {
+        "maxGap": -1.19999098777771,
+        "half": -1,
+        "probes": 1674,
+        "below": 1674,
+        "maxEmbed": 9.09999132156372,
+        "minY": 662.8999996185303
+      },
+      {
+        "maxGap": -1.19999098777771,
+        "half": 1,
+        "probes": 1648,
+        "below": 1648,
+        "maxEmbed": 9.09999132156372,
+        "minY": 662.8999996185303
+      }
+    ],
+    "planetGaps": [
+      -9.09999132156372,
+      -5.328562259674072,
+      0.05000906065106392
+    ],
+    "regionalGaps": [
+      -9.09999132156372,
+      -5.328562259674072,
+      0.05000906065106392
+    ],
+    "groundOpening": true,
+    "grades": [
+      {
+        "name": "Metropolitano Stadium",
+        "hash": "sha256:dd38b5734addd5206b9ef19d586e122be42351179be0b44c3c62a9ef4ff1f983"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16056-12353",
+      "hash": "sha256:3f299ab274ada80c99d30a76dbe06b071e28563f7bf3b39bf36a32b40ad194ee"
+    },
+    {
+      "path": "world-13-4014-3088",
+      "hash": "sha256:4bcc17e51ea88d81284ffb790d952219b9164c6aa54135a802963813fc27e599"
+    },
+    {
+      "path": "terrarium-14-8028-6176",
+      "hash": "sha256:3880210d0af8d30ba149260ba827bab238117e73f3b7ee1d7250f1785cb776e7"
+    }
+  ],
+  "notes": "The stadium and detached gate buildings fit the mapped compound. Both endpoints of the terrain lifecycle check passed. The graded stage shows the gates at ground level, with the pitch below the rim. All 3322 low points reach both surfaces."
 }

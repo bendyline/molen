@@ -9,20 +9,20 @@
     "longitude": 129.03223,
     "latitude": 35.10129
   },
-  "visualBrief": "Slender ivory hilltop observation shaft, wide glazed octagonal deck under a flaring canopy and a ringed spire.",
+  "visualBrief": "The pale shaft rises above the dark tiled pavilion. Eight strong white piers frame the darker upper windows. The projecting eave and narrow spire are grey in daylight. Evening light changes the trim from green to purple.",
   "size": [
-    20.100000381469727,
-    120.44999998807907,
-    20.100000381469727
+    28.899999618530273,
+    120.47999998927116,
+    20.199999809265137
   ],
   "actualBounds": {
     "min": [
-      -10.050000190734863,
-      -0.44999998807907104,
-      -10.050000190734863
+      -10.149999618530273,
+      -0.47999998927116394,
+      -10.149999618530273
     ],
     "max": [
-      10.050000190734863,
+      18.75,
       120,
       10.050000190734863
     ]
@@ -30,11 +30,11 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z nominal public threshold toward the Yongdusan Park plaza",
-    "origin": "Building center at assumed grade"
+    "origin": "Site origin at entrance level"
   },
   "sourceFacts": [
-    "Busan Metropolitan City and the Korea Tourism Organization identify the 120 m observation tower on the summit garden of Yongdusan Park.",
-    "The daylight view shows a pale tapering cylindrical shaft, octagonal observation pod, dark glazing and a pagoda-like shallow roof with an ornamental spire."
+    "Yongdusan Park, observation tower, height 120 m.",
+    "Round the center of the 120 m tower way to five decimals. The south wall of the enclosing lobby runs 18 m east and 7 to 8 m north. Face the entrance perpendicular to it. Include the attached low base and keep the separate octagonal pavilion to the east."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -60,10 +60,16 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/480601129",
+    "https://www.openstreetmap.org/way/690176797",
+    "https://www.openstreetmap.org/way/690176796",
     "https://www.busan.go.kr/eng/park09",
-    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=84864",
-    "https://commons.wikimedia.org/wiki/File:Busan_Tower,_October_2019_02.jpg",
-    "https://mapcarta.com/W480601129"
+    "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Busan,_with_Busan_Tower_in_the_middle._South_Korea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_Tower_and_Yongdusan_Park_20200522_003.jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_seen_from_the_Jagalchi_Observation_Deck.jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_Tower_Busan_(45023982594).jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_Tower_Busan_(45023979954).jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_Tower_Busan_(45023977584).jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -71,16 +77,17 @@
       129.03223,
       35.10129
     ],
-    "heading": 0.7853981633974483,
+    "heading": 0.4145,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W480601129",
+    "source": "https://www.openstreetmap.org/way/480601129",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named tower way 480601129 provides the structure location. The rotationally symmetric shaft allows a broad southeast approach facing for the estimated lower lobby. Summit slab level and final native footprint remain pending."
+    "note": "Round the center of the 120 m tower way to five decimals. The south wall of the enclosing lobby runs 18 m east and 7 to 8 m north. Face the entrance perpendicular to it. Include the attached low base and keep the separate octagonal pavilion to the east. Use the level 44 m entrance grade, estimated between the center readings from Qualla and Terrarium."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Crown profile, glazing, shaft diameter and adjoining ticket-level base dimensions are exterior photographic estimates. The hill, galleries and separate park structures are excluded."
+    "Estimate the two storey entrance wings from the common lobby outline. Use the radius of the mapped tower for the shaft hall and add one window bay for the gallery overhang. Each face gets four panes at close range.",
+    "Exterior approximation. The thresholds and supports are estimated, with no interior circulation model."
   ],
   "qaCameras": [
     {
@@ -110,6 +117,20 @@
         0
       ],
       "fov": 44
+    },
+    {
+      "name": "park-entry",
+      "position": [
+        5,
+        2,
+        27
+      ],
+      "lookAt": [
+        4,
+        4,
+        0
+      ],
+      "fov": 54
     }
   ],
   "runtimeLodOverlay": {
@@ -216,10 +237,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1376,
-    "vertices": 2544,
+    "triangles": 1472,
+    "vertices": 2736,
     "materials": 5,
-    "bytes": 111340,
-    "sha256": "sha256:4eb257fbabcc11db376ccdda6a2297ffd6f9dc9225958e79d624960d7af11223"
+    "bytes": 119388,
+    "sha256": "sha256:e6ba41609f902d285174fa8a5ae624e67f9cdfe51aae618775d3bbd3e9a5ed7b"
   }
 }

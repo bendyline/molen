@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_breakers",
+  "kind": "static-structure",
+  "title": "The Breakers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_breakers",
+        "output": "assets/places/dr/drm/the_breakers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb9ccfcbe9e0d84004acc8993cebbdfa73e8e9385ca855295dd4d4930f468854"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_breakers",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

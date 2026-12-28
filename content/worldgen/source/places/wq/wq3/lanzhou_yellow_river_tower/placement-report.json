@@ -1,0 +1,276 @@
+{
+  "water": {
+    "fixtureHash": "sha256:df9faa0050218faeea81a61ab3341eb367389fbf907f31626755021928ce17f5",
+    "levels": [
+      1524.120752768924
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lanzhou_yellow_river_tower",
+  "inputHash": "sha256:6a76c20ba7aa8bb3b33e440b0fda2df6016658707a97c01fa5bf8937c8ad8022",
+  "sourceHash": "sha256:7c0c3e64010ced19324d0623581143a11df083e091d56e64cef222782465a7f9",
+  "runtimeHash": "sha256:6bda740f4480565e9e19f5ec6cfb82831679f765004d95fe936deb9a5afc884f",
+  "placementHash": "sha256:1d795f019345ef033acaeaf158c8a98b4734f2644188bab26cfb7ab6e4567391",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lanzhou.yellow.river.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "lanzhou.yellow.river.tower",
+    "title": "Lanzhou Yellow River Tower",
+    "asset": "molen.worldgen.structure.lanzhou_yellow_river_tower",
+    "anchor": [
+      103.70903,
+      36.08103
+    ],
+    "heading": 0.008,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/588216063",
+      "featureIds": [
+        "way/588216063"
+      ],
+      "names": [
+        "Lanzhou Yellow River Tower",
+        "黄河楼"
+      ],
+      "maxDistance": 105
+    },
+    "source": "https://www.openstreetmap.org/way/588216063",
+    "note": "Use the riverside 45 m square tower footprint with the entry on the landward side. Reduce the old podium to the mapped width. Approximate seven exterior roof tiers beneath the 93.39 m crest and place the stair toward the mapped steps. Both center samples are below the adjoining water. Use the staged local water level of 1524.12 m with an estimated 1.88 m dry margin for the raised riverbank.",
+    "minLevel": 14,
+    "elevation": 1526,
+    "buildingCutout": {
+      "outline": [
+        [
+          -24,
+          -24
+        ],
+        [
+          24,
+          -24
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          31,
+          24
+        ],
+        [
+          31,
+          63
+        ],
+        [
+          -8,
+          63
+        ],
+        [
+          -8,
+          26
+        ],
+        [
+          -24,
+          26
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the tower and synthetic building across the mapped approach."
+    },
+    "bounds": [
+      103.70869237,
+      36.08060565,
+      103.70936763,
+      36.08145435
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7d30033b182d5d35e8dbed6a4f1e0d4cba0d72d628f803ed5b7f7dcbbbcd5c88",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4c4b92bd0980db108ad805ecf9d4eb1c59b8629d0f0fc5f7bacf4652db5c6ecd",
+          "camera": {
+            "eye": [
+              0,
+              5026,
+              0
+            ],
+            "look": [
+              0,
+              1538.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6be840c5d36b2209765ff517566c414d9f949b8f3b8ff48281c71688c76d29cc",
+          "camera": {
+            "eye": [
+              139.69478535468542,
+              1679.408,
+              325.29286295384406
+            ],
+            "look": [
+              0,
+              1538.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0321e783235113366e3342180b04bb80dcf0ab5131410b534b715fd02b695c24",
+          "camera": {
+            "eye": [
+              -139.69478535468542,
+              1679.408,
+              -325.29286295384406
+            ],
+            "look": [
+              0,
+              1538.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:d444b346b7812f36376da5a61fd66f20437bbfa77fa36b15d818200b0f558c94",
+          "camera": {
+            "eye": [
+              97.1089161550886,
+              1578,
+              138.2275602156964
+            ],
+            "look": [
+              0,
+              1568,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:6bb17a1bc4af8f1431c90c1f61ff39454508816a287b9328471f44b29dc2833a",
+          "camera": {
+            "eye": [
+              42.678648753857864,
+              1542,
+              84.66128359849517
+            ],
+            "look": [
+              0.06399931733551786,
+              1551,
+              7.999744001365331
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c025784be8ce5684ad77cb2939c46c260a812041d1d580cf109d118483937925",
+          "camera": {
+            "eye": [
+              -86.94923786004314,
+              1630,
+              -118.30819935895248
+            ],
+            "look": [
+              0,
+              1587,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/588216063 v4",
+      "way/697171973 v1",
+      "way/697171968 v2",
+      "way/435105887 v12"
+    ],
+    "base": 1526,
+    "baseR": 1526,
+    "structure": 1526,
+    "contacts": [
+      {
+        "maxGap": -1.4599089622497559,
+        "half": -1,
+        "probes": 44,
+        "below": 44,
+        "maxEmbed": 1.4599089622497559,
+        "minY": 1524.5
+      },
+      {
+        "maxGap": -1.4599089622497559,
+        "half": 1,
+        "probes": 44,
+        "below": 44,
+        "maxEmbed": 1.4599089622497559,
+        "minY": 1524.5
+      }
+    ],
+    "planetGaps": [
+      -1.4599089622497559,
+      -1.4599089622497559,
+      -1.4599089622497559
+    ],
+    "regionalGaps": [
+      -1.4599089622497559,
+      -1.4599089622497559,
+      -1.4599089622497559
+    ],
+    "grades": [
+      {
+        "name": "Lanzhou Yellow River Tower entrance and foundation",
+        "hash": "sha256:99790c1f548d0fa0cbffea4505d2c7980c3ffe8293d6b813b148507dbe2e941c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-25823-12858",
+      "hash": "sha256:b00878fded5968231cd19cd060e831d1a3f79c43b0ef40dc21946ddb8dffece4"
+    },
+    {
+      "path": "world-13-6455-3214",
+      "hash": "sha256:d41192919cc23c30efca10c61b3465b6d1b036816207a9c1c8d2ede6ff4e2207"
+    },
+    {
+      "path": "terrarium-14-12911-6429",
+      "hash": "sha256:63eb780c0e93fc75ab6e4f4e43b00f6e4d9c2b50affd0853fb6bc083542c3b26"
+    }
+  ],
+  "notes": "Use the riverside 45 m square tower footprint with the entry on the landward side. Reduce the old podium to the mapped width. Approximate seven exterior roof tiers beneath the 93.39 m crest and place the stair toward the mapped steps. The 1526 m platform stands above the staged water. The landward stair stops well short of both carriageways to the south. All 88 foundation checks reach grade."
+}

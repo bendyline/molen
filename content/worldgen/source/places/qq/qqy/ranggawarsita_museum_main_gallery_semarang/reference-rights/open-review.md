@@ -17,3 +17,11 @@ Searches of Wikimedia Commons by name and by position (400 m) and of Panoramax f
 - Two storeys, 5.8 m to the eaves: taken from the text on the exhibition buildings; it may not apply to this one.
 - Joglo roof to 11.35 m: a steep middle over a shallow skirt, as the style has it. No measure.
 - Porch, steps and window bays: assumed.
+
+## Daylight check, 2026-12-26
+
+The named building has a red-brown roof area at 10 m resolution. Tile colour is a muted red, with a representative pale façade and evenly repeated shade windows. The imagery does not resolve the function of the named block. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_49MDN_20261203_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/M/DN/2026/12/S2B_49MDN_20261203_0_L2A/TCI.tif)
+- [S2A_49MDN_20261021_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/M/DN/2026/10/S2A_49MDN_20261021_0_L2A/TCI.tif)
+- [S2B_49MDN_20261014_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/M/DN/2026/10/S2B_49MDN_20261014_0_L2A/TCI.tif)

@@ -1,0 +1,347 @@
+{
+  "id": "painted_ladies",
+  "planId": "painted_ladies",
+  "title": "Painted Ladies",
+  "assetId": "molen.worldgen.structure.painted_ladies",
+  "wikidataId": "Q1418042",
+  "category": "residential",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.4327779,
+    "latitude": 37.7762672
+  },
+  "visualBrief": "Postcard Row on Alamo Square: six Queen Anne houses of one design, 710 to 720 Steiner Street, each in its own paint, stepping up the hill with a stair and porch at one side, a two-storey bay at the other and a decorated gable to the street, and at the corner the builder's own house, number 722, with a turret under a tall cone.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/painted_ladies/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Painted_ladies",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20220518",
+    "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_(22248920295).jpg",
+    "https://commons.wikimedia.org/wiki/File:Painted_Ladies_of_Frisco_02.JPG",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "dimensions": [
+    {
+      "fact": "The houses at 710-720 Steiner Street were built between 1892 and 1896 by Matthew Kavanaugh, who lived next door in the 1892 house at 722.",
+      "source": "https://en.wikipedia.org/wiki/Painted_ladies"
+    },
+    {
+      "fact": "Ridges 11.7, 12.5, 13.2, 13.7, 14.3 and 14.8 m above Y = 0 from number 720 up to number 710, eaves 3.4 m lower; the houses are 6.8 to 7.1 m wide and about 16 m deep; ridge of number 722 at 12.5 m, turret 12.4 m.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "The sidewalk climbs about 0.6 m from each house to the next, 4.4 m in all.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "Bodies in warm grey, olive grey, yellow with red, white with lilac, pale blue, and brown grey with cream and gold; red and lilac stairs; number 720 is built the other way round, its stair beside that of 718.",
+      "source": "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg"
+    },
+    {
+      "fact": "Gables with a framed attic window between two painted triangles, turned finials, a dentil cornice; bays with panels under the windows; arched porches on 720, 716 and 712, spindle friezes on 718, 714 and 710; checkered gable with a gilded fan on 710.",
+      "source": "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg"
+    },
+    {
+      "fact": "Number 722: green shingles over boards, a maroon frieze with a scroll, garlands under the turret's ledge, a glazed porch with a balcony, a red door.",
+      "source": "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_(22248920295).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 64,
+    "anchor": [
+      -122.4327779,
+      37.7762672
+    ],
+    "heading": -1.413717,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 64.0 m above sea level in the World, near the sidewalk before number 716; each stair, garage and wall starts from the sidewalk at its own house, 1.4 m or more under the ground, and the back walls go down to the lower ground of the yards.",
+    "bounds": [
+      -122.432922,
+      37.776019,
+      -122.4325768,
+      37.7765353
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -28,
+          -13.7
+        ],
+        [
+          26.6,
+          -13.7
+        ],
+        [
+          26.6,
+          8.4
+        ],
+        [
+          -28,
+          8.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/261412879",
+    "notes": "The outline takes out the seven mapped houses 710 to 722 Steiner Street; number 700 above them and the houses on Grove Street behind stay the map's own."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9q/9q8/painted_ladies/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.85
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "shingle_asphalt",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "row",
+      "position": [
+        2,
+        5,
+        46
+      ],
+      "lookAt": [
+        -1,
+        6.5,
+        2
+      ],
+      "fov": 64
+    },
+    {
+      "name": "from-the-square",
+      "position": [
+        34,
+        9,
+        40
+      ],
+      "lookAt": [
+        2,
+        7,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "corner-house",
+      "position": [
+        -30,
+        3.2,
+        21
+      ],
+      "lookAt": [
+        -20,
+        4.6,
+        2
+      ],
+      "fov": 62
+    },
+    {
+      "name": "three-fronts",
+      "position": [
+        10,
+        3.6,
+        20
+      ],
+      "lookAt": [
+        8,
+        7,
+        4
+      ],
+      "fov": 66
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -30,
+        38,
+        38
+      ],
+      "lookAt": [
+        -1,
+        7,
+        -3
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "Windows of the back and of the side walls and the shape of the rear wings are set by likeness; only their heights and outlines come from the lidar and the aerial photograph.",
+    "The smallest ornament (turned balls, scrolls, stained glass) is reduced to plain shapes; the street trees, planting, lamps and garden walls are left out.",
+    "Paints follow photographs of 2013; the houses are repainted from time to time."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.09000015258789,
+      -6.400000095367432,
+      -13.5600004196167
+    ],
+    "max": [
+      26.239999771118164,
+      16.299999237060547,
+      8.34000015258789
+    ]
+  },
+  "size": [
+    53.329999923706055,
+    22.69999933242798,
+    21.90000057220459
+  ],
+  "mesh": {
+    "triangles": 26499,
+    "vertices": 52469,
+    "materials": 5,
+    "bytes": 2210052,
+    "sha256": "sha256:3929ab4a40c2af16fe0ef055618effb6d72508777183b4d12d90ce91e4ffe95a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

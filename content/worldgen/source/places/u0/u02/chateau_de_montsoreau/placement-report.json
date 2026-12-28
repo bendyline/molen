@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chateau_de_montsoreau",
-  "inputHash": "sha256:a46e53508a604fafdacc5f3e67feb4a5c16bff1b38c9b7d60fb4029e0fb6274c",
-  "sourceHash": "sha256:545b3950f0000b764e16c017048f9e40e96d1164d98cc15b38c5078ab5049c2f",
-  "runtimeHash": "sha256:98a0eef07996d9e35acec0bbed615b3d9b57733daa47ced3d2638c1da676b12d",
+  "inputHash": "sha256:db48641cfac81b8719e32d6ad7f49411540ed208399971f242c36d70b6dee6f8",
+  "sourceHash": "sha256:61348d12a312e90931e2062be77e197aefe4bdb26a9e6a0d830afc5e303067e2",
+  "runtimeHash": "sha256:be2c714f900c4b743afb35944c4b716e2680c9d1a81a1efc0e9ee2a1635bd446",
   "placementHash": "sha256:7dfb9f0fee1e9e0965c479d936e99c857a0b1737f3fa7478b6e099e44aefd97c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chateau.de.montsoreau",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "chateau.de.montsoreau",
     "title": "Château de Montsoreau",
@@ -27,85 +33,265 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=0.0606,47.2149,0.0638,47.2162",
     "note": "Fresh exact Q1143049 OSM castle way 175416989 matches the cached precinct ring within 0.002 m. Its northern occupied building is independently traced as cadastral-derived way 135334005, sharing the distinctive river-edge tower notches and stair projections with the precinct. Retain anchor [0.062337562,47.21556495] and heading -0.502994439024: native +X ENE bearing 61.18 degrees, -Z NNW river bearing 331.18 degrees, +Z SSE courtyard bearing 151.18 degrees. Regional inventory explicitly places the main range and two square towers on the north platform edge, west pointed stair and east Renaissance stair on the courtyard face; north/court photographs verify the asymmetric arrangement. Reviewed occupied ranges use the actual northern mapped dimensions, shift the courtyard wall about 2.8 m north, move both stair towers to the mapped recesses, shorten the west return and shift/shorten the east return to its mapped footprint. Court floor and retaining boundary follow the southern precinct with an open top, not a building extrusion. Adjacent southern structures and eastern platform projection are not castle roof masses. No guessed rectangle facing or occupied-footprint stretch. Actual road/terrain grade and lower moat profiles are unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "chateau.de.montsoreau",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "chateau.de.montsoreau",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -28.8,
-    "baseElevation": 35.88,
-    "groundAtAnchor": 35.88,
-    "siteGrades": [],
-    "planM2": 2689,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.494,
-      "modelOutsideMapped": 0.5,
-      "centroidOffsetM": 3.5,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The three mapped parts of the castle now go: the river range with its square towers (way 135334005, 773 m2), the building along the south-west edge (way 135333982, 424 m2) and the one in the south-east corner (way 135334126, 178 m2). The model has the range on its outline; over the other two and the open court lies the model's court platform, which the map does not show as a building, therefore the overlap of 0.49. The road by the river stays clear. The base does not fit the slope: it is one flat plane at 35.9 m, half-way up. Along the river front and the ends of the range, some 113 m, it hangs in the air, 8.5 to 12 m on the north side, where the ground is at 24 to 27 m, while the ground in the south stands 7 to 10 m above it, up to 5.6 m over the court floor. The regional terrain says the same. The north walls have to reach down to the river road, about 12 m deeper, and the court needs a level of its own.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.494,
+        "modelOutsideMapped": 0.5,
+        "centroidOffsetM": 3.5,
+        "buildings": [
+          {
+            "osm": "way/135334005",
+            "id": 35184507422837,
+            "areaM2": 773,
+            "covered": 0.96
+          },
+          {
+            "osm": "way/135333982",
+            "id": 35184507422814,
+            "areaM2": 424,
+            "covered": 1
+          },
+          {
+            "osm": "way/135334126",
+            "id": 35184507422958,
+            "areaM2": 178,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/135334005",
-          "id": 35184507422837,
-          "areaM2": 773,
-          "covered": 0.96
-        },
-        {
-          "osm": "way/135333982",
-          "id": 35184507422814,
-          "areaM2": 424,
-          "covered": 1
-        },
-        {
-          "osm": "way/135334126",
-          "id": 35184507422958,
-          "areaM2": 178,
-          "covered": 1
+          "id": 35184507476368,
+          "osm": "way/135387536",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 5
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184507476368,
-        "osm": "way/135387536",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
+        "name": "Château de Montsoreau — castle grounds",
+        "anchor": [
+          0.062337562,
+          47.21556495
+        ],
+        "heading": -0.502994439024,
+        "bounds": [
+          -30,
+          -16,
+          34,
+          28
+        ],
+        "blend": 11,
+        "elevation": 35.88,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md Qualla World 2026-10 planet terrain at zoom 13, https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json, checked 2026-12-26.",
+        "basis": "Estimate the courtyard grade from the planet anchor at 35.88 m. Hold the platform at that grade north of the anchor, then rise evenly to 40.25 m at local Z = 18 m, 13 cm below the court paving. The bank below the river range retains its slope.",
+        "gridSize": [
+          33,
+          23
+        ],
+        "gridHash": "sha256:a5d18524b2e2c562f384a890b0ac7a213a5bf0bee606dbbbcc6cd29e02d879ea"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 2.36,
-      "gapP95": 11.83,
-      "gapMax": 12.05,
-      "zeroMin": -10.13,
-      "zeroP50": 2.36,
-      "zeroMax": 12.05,
-      "floatingRimShare": 0.54
+    "support": {
+      "runtimeHash": "sha256:be2c714f900c4b743afb35944c4b716e2680c9d1a81a1efc0e9ee2a1635bd446",
+      "datum": 35.88,
+      "spacing": 0.3204499912261963,
+      "edgeCells": 737,
+      "edgeStats": [
+        -13,
+        0.35,
+        20.42,
+        27.54,
+        37.76,
+        38.68
+      ],
+      "withinOneMeter": [
+        -13,
+        -4.37,
+        -0.84,
+        0,
+        0,
+        0
+      ],
+      "above12cm": 0
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 32.93,
-      "groundAtAnchor": 32.93,
-      "gapP50": 2.53,
-      "gapMax": 9.69,
-      "zeroMin": -13.06,
-      "zeroP50": 2.53,
-      "zeroMax": 9.69,
-      "floatingRimShare": 0.55
-    }
+    "impact": {
+      "radius": 59.54829972383762,
+      "landmarks": [],
+      "water": {
+        "sampled": 1,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 19,
+        "affected": 2,
+        "changeRange": [
+          -2.98,
+          7.36
+        ]
+      },
+      "buildings": {
+        "sampled": 52,
+        "affected": 1,
+        "changeRange": [
+          0,
+          1.65
+        ]
+      }
+    },
+    "gridWidthMeters": 174,
+    "original": {
+      "foundationPlanet": [
+        -14.941979655251771,
+        6.407020641993995,
+        11.934654379075255
+      ],
+      "foundationRegional": [
+        -15.27802942108815,
+        6.199977190962045,
+        9.645329155607897
+      ],
+      "base": 35.88081896305084,
+      "baseR": 32.933592796325684,
+      "structure": 35.88081896305084,
+      "modelMin": 22.880818963050842,
+      "modelMax": 74.28082048892975,
+      "planetGaps": [
+        -14.941979655251771,
+        6.407020641993995,
+        11.934654379075255
+      ],
+      "regionalGaps": [
+        -15.27802942108815,
+        6.199977190962045,
+        9.645329155607897
+      ],
+      "baseVertices": 3493,
+      "mappedParts": 3,
+      "nearby": 52
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -13,
+        0,
+        11.894595058565983
+      ],
+      "foundationRegional": [
+        -13,
+        0,
+        11.824373309653538
+      ],
+      "base": 35.87999939918518,
+      "baseR": 35.87999939918518,
+      "structure": 35.87999939918518,
+      "modelMin": 22.87999939918518,
+      "modelMax": 74.28000092506409,
+      "planetGaps": [
+        -13,
+        0,
+        11.894595058565983
+      ],
+      "regionalGaps": [
+        -13,
+        0,
+        11.824373309653538
+      ],
+      "baseVertices": 3493,
+      "mappedParts": 3,
+      "nearby": 52
+    },
+    "fixtureHash": "sha256:7ad46224321fc6a4ffd520ae0522b8418a60b717cf7024191700205db6bfbb54",
+    "isolatedFixtureHash": "sha256:241e97c3790b49b0f390599028396781674e573207fafab7089ef2159155e8b8",
+    "waterFixtureHash": "sha256:5d37b44266564bf80bb5815ee5286471e83de2ab39936aae5cb1db68b854783a",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:7d67d2066ce93005c960a6f35506680b26aaa2b2f43cd115b49efba25f6c8e48"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:cbfa25f9f3307797da7c42cafb8cda25cd6eea1226edd3c83857290dd5ea10a4"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:3dee81134daf62c2b8434a741fe417b312d26e0ff417923a63b120255173112a"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:1f386cdfa7d8e0cfc13a7b05d5c1f65b81b1ab58c445a1e9f7fed5ec52fe84e0"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:965b6bb347e4df1969f8ddc7f6a3322919660e2b6de0cb68dafd89aa3c5ed7e9"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:4eb90695d89ba9525448c033f97cb6cf211c27c56d922e0ad9b33eac247a1c1d"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:3acad4f4ae2e4c31d96d3f4add4c314c068fc796318eeaa6001c2f7bc3626252"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:b77a880b39c151aa9fb98562c26b3bbd1d2d4dde74aef3ad530d5f7c403566c6"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16389-11496",
+        "hash": "sha256:92cc18b4d97580f4b4983c55bfd32211ae68867dd19919b9b8f40c6ea267108c"
+      },
+      {
+        "path": "world-13-4097-2874",
+        "hash": "sha256:6b76dab9d97dc49a27969e2aaccdde974959c014424537af4522d78db0e1937e"
+      },
+      {
+        "path": "terrarium-14-8194-5748",
+        "hash": "sha256:8c4e13e01c8e9d5247ca6e4438cd16916c1784ca76396608f932eb42f33f28e3"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights"
+      }
+    ]
   },
-  "notes": "The three mapped parts of the castle now go: the river range with its square towers (way 135334005, 773 m2), the building along the south-west edge (way 135333982, 424 m2) and the one in the south-east corner (way 135334126, 178 m2). The model has the range on its outline; over the other two and the open court lies the model's court platform, which the map does not show as a building, therefore the overlap of 0.49. The road by the river stays clear. The base does not fit the slope: it is one flat plane at 35.9 m, half-way up. Along the river front and the ends of the range, some 113 m, it hangs in the air, 8.5 to 12 m on the north side, where the ground is at 24 to 27 m, while the ground in the south stands 7 to 10 m above it, up to 5.6 m over the court floor. The regional terrain says the same. The north walls have to reach down to the river road, about 12 m deeper, and the court needs a level of its own."
+  "notes": "The limestone river range covers way 135334005 and the separate square towers stand above the Loire bank. The new footings extend to 22.88 m. The east and west views show the court platform following the hill instead of disappearing into it. The court represents the two mapped returns in plan only. All edge samples find support within one metre. The river road remains below the towers and the water stays clear. The access south of the platform rises to the court with an estimated slope. Neighboring houses remain separate."
 }

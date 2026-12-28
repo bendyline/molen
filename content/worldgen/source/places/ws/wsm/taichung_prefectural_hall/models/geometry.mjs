@@ -1216,6 +1216,8 @@ function build(out, tier) {
     rear(half, tier);
     mainRoof(half, tier);
   }
+  if (tier > 0) for(const offset of [-3,3])
+    lathe(out, 'metal', [axis.x+offset,axis.z-1.32], [[13,.075,.075],[23.4,.045,.045]], tier > 2 ? 6 : 3, pole,{capTop:true});
   if (tier > 0)
     lathe(out, 'metal', [axis.x, axis.z - 0.9], [[14.4, 0.07, 0.07], [24.4, 0.045, 0.045]], tier > 1 ? 6 : 3, pole, { capTop: true });
 }

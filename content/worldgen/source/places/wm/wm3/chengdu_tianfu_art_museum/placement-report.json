@@ -1,0 +1,367 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chengdu_tianfu_art_museum",
+  "inputHash": "sha256:d2d24a8ee283cc274dd59fc2f6e3f9872d7e1e33fcb78ad2755221d71c61a990",
+  "sourceHash": "sha256:e748818c834ade9954b193037c89988dec757af565b0130f1b28ab6545e109ce",
+  "runtimeHash": "sha256:dda12af9ca9b7f0ab38c875afc556c0e1156c94b22223cb8f2274348398ebf3c",
+  "placementHash": "sha256:53abd9023e3f202d7989f6e138e26d5b7cab563a0aa2e18c5646e52db030a7e2",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chengdu.tianfu.art.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "chengdu.tianfu.art.museum",
+    "title": "Chengdu Tianfu Art Museum",
+    "asset": "molen.worldgen.structure.chengdu_tianfu_art_museum",
+    "anchor": [
+      104.0220055,
+      30.7155005
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1006680024",
+    "note": "Center the gallery between the fingers on the north side of the southern court of OSM way 1006680024. Use the upper outline on way 1252323707 to shape the white gallery roof. The two southwestern lobes face Yinggui Lake.",
+    "elevation": 509.2,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Chengdu Tianfu Art Museum"
+      ],
+      "osmFeature": "way/1006680024"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -71,
+          -59
+        ],
+        [
+          92,
+          -59
+        ],
+        [
+          92,
+          101
+        ],
+        [
+          -71,
+          101
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1006680024 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      104.021023294,
+      30.714575235,
+      104.022987706,
+      30.716425765
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1006680024",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Center the gallery between the fingers on the north side of the southern court of OSM way 1006680024. Use the upper outline on way 1252323707 to shape the white gallery roof. The two southwestern lobes face Yinggui Lake."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:64a42b9737f946b5a37a4bb2c96764518e510a775a2d861ef6d1a631a11c2b43",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:4607e46306372817e34d23966e9e52ceaebadb7c2ae93d26f49be6edc897f08a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:4b9e8164d1f5cc3e3edd78e0280ef9c5239f5c6cb160bca784f6b767847794e0",
+          "camera": {
+            "eye": [
+              121.50557136535645,
+              549.0087442779541,
+              166.1692453765869
+            ],
+            "look": [
+              9.807292938232422,
+              517.1968482589722,
+              21.706138610839844
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:0f5367597db445782911c76a15c6c5f56132f37296d8ba9776d62b7591680c35",
+          "camera": {
+            "eye": [
+              0,
+              1559.2,
+              0
+            ],
+            "look": [
+              0,
+              509.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:0bc1c7220cbe52affb476b677f5f4dac1c56c6e014129140ed64d3697ec72408",
+          "camera": {
+            "eye": [
+              121.50557136535645,
+              549.2882535362244,
+              166.1692453765869
+            ],
+            "look": [
+              9.807292938232422,
+              517.4763575172424,
+              21.706138610839844
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:7a5d037e85a67a825da65a186c23f746a57d9d52bba839a247da73d372a66f38",
+          "camera": {
+            "eye": [
+              -97.42305435180664,
+              544.779280166626,
+              -143.60731346130373
+            ],
+            "look": [
+              9.807292938232422,
+              514.9742029190063,
+              21.706138610839844
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:c8d568b23239330957a224b2ee80ba79dea7b9fbc5afa68964f2b745ab0a1472",
+          "camera": {
+            "eye": [
+              -97,
+              514.2,
+              127
+            ],
+            "look": [
+              -18,
+              517.2,
+              19
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:3c255cc52f176c2c85e93233642b3407d9c29f1afff25e33b7818eddd1b11acc",
+          "camera": {
+            "eye": [
+              136,
+              515.2,
+              48
+            ],
+            "look": [
+              44,
+              518.2,
+              16
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:544041f2f1c43ce18e7c4b63459f7cbba524d04dd0c8c628d30b27ef93a21fe8",
+          "camera": {
+            "eye": [
+              37,
+              698.2,
+              -123
+            ],
+            "look": [
+              0,
+              515.2,
+              21
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:6710239ea70a32b22414fa6ce1aa9281f574dce0bf0df3e3b14c85d29eafabe9",
+          "camera": {
+            "eye": [
+              18,
+              513.2,
+              108
+            ],
+            "look": [
+              0,
+              520.2,
+              12
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185378768856,
+      35185624412539
+    ],
+    "bottomRanges": [
+      [
+        -4.3690163006599505,
+        -3.264734983444214,
+        -1.2809433937072754
+      ],
+      [
+        -4.804062576971319,
+        -3.300050735473633,
+        -1.3000168800354004
+      ]
+    ],
+    "controls": [
+      [
+        -49,
+        28,
+        -0.235,
+        -0.2
+      ],
+      [
+        0,
+        0,
+        -0.28,
+        -0.2
+      ],
+      [
+        58,
+        -22,
+        0.441,
+        -0.069
+      ],
+      [
+        42,
+        66,
+        -2.219,
+        -2.158
+      ]
+    ],
+    "priorControls": [
+      [
+        -49,
+        28,
+        0.348,
+        0.905
+      ],
+      [
+        0,
+        0,
+        0,
+        0.08
+      ],
+      [
+        58,
+        -22,
+        1.083,
+        0.629
+      ],
+      [
+        42,
+        66,
+        -1.868,
+        -1.889
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 509.2,
+    "baseR": 509.2,
+    "structure": 509.20001220703125,
+    "baseVertices": 1146,
+    "planetGaps": [
+      -4.3690163006599505,
+      -3.2631885207449614,
+      -1.2809433937072754
+    ],
+    "regionalGaps": [
+      -4.804062576971319,
+      -3.300050735473633,
+      -1.3000168800354004
+    ],
+    "waterSamples": [
+      506.1033494448859,
+      508.77872962117,
+      510.1548849747114
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6463-3360",
+      "hash": "sha256:58efd8f719dbfcdc73140a7937eb73f0ac77584fc65857ae172315f9d6a78ba8"
+    },
+    {
+      "path": "hd-15-25852-13443",
+      "hash": "sha256:8ee13666e45b5e416dc1aec15f6a5f47a2b20cf5e0f7b8d274d7f3a1f800fddd"
+    },
+    {
+      "path": "14-12926-6721.png",
+      "hash": "sha256:387905046340aa37a6e1f08702b63bf3ba1c733d5c1a8544b25568378db6c27f"
+    },
+    {
+      "path": "prior-chengdu_tianfu_art_museum-terrain.json",
+      "hash": "sha256:f2e121190b9f68df21c41973226fdce313153b61d047061cb9dcf47b8635a34e"
+    },
+    {
+      "path": "vis-chengdu_tianfu_art_museum-terrain.json",
+      "hash": "sha256:f2e121190b9f68df21c41973226fdce313153b61d047061cb9dcf47b8635a34e"
+    },
+    {
+      "path": "vis-chengdu_tianfu_art_museum.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The revised center and restricted west edge replace just the two mapped layers. The neighboring southwest footprints remain clear and the lake keeps its original elevations. Footings extend more than 1.28 m into both terrain grids while the terrace remains visible."
+}

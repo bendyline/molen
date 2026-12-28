@@ -193,7 +193,7 @@ function buildRelief(builder, stride, tolerance) {
 }
 
 export const buildMaster = outward((builder) => buildRelief(builder, 1, 0), { ground: ['rock', 'slopes'] });
-export const buildSkyline = outward((builder) => buildRelief(builder, 32, 14), { ground: ['rock', 'slopes'] });
-export const buildDistrict = outward((builder) => buildRelief(builder, 12, 4), { ground: ['rock', 'slopes'] });
-export const buildStreet = outward((builder) => buildRelief(builder, 4, 1), { ground: ['rock', 'slopes'] });
-export const buildCloseup = outward((builder) => buildRelief(builder, 2, 0.35), { ground: ['rock', 'slopes'] });
+export const buildSkyline = outward((builder) => buildRelief(builder, 32, 14), { maxTriangles: 1000 });
+export const buildDistrict = outward((builder) => buildRelief(builder, 12, 4), { maxTriangles: 4000 });
+export const buildStreet = outward((builder) => buildRelief(builder, 4, 1), { maxTriangles: 16000 });
+export const buildCloseup = outward((builder) => buildRelief(builder, 2, 0.35), { maxTriangles: 64000 });

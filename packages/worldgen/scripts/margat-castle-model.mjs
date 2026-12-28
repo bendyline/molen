@@ -7,8 +7,7 @@ import { cross, normalFor } from './authored-structure-mesh.mjs';
 const source = new URL('../../../content/worldgen/source/places/sy/sy1/margat/', import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
-  fit = read('pmtiles-fit.json'),
-  means = read('surface-means.json');
+  fit = read('pmtiles-fit.json');
 const scope = read('review-scope.json');
 const palette = {
   basalt: '#b3b0a3',
@@ -55,15 +54,14 @@ const area = (p) =>
     return sum + a[0] * b[1] - a[1] * b[0];
   }, 0);
 const ccw = (p) => (area(p) < 0 ? [...p].reverse() : p);
-function writer(target, detail) {
-  return (surface, polygon, targetNormal, tint = colors[surface]) => {
+function writer(target) {
+  return (surface, polygon, targetNormal, c = colors[surface]) => {
     let p = polygon.map((v) => v.map(Math.fround));
     if (
       targetNormal &&
       normalFor(p[0], p[1], p[2]).reduce((s, v, i) => s + v * targetNormal[i], 0) < 0
     )
       p = p.reverse();
-    const c = detail === 0 ? tint.map((v, i) => v * means[surface][i]) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const tri = [p[0], p[i], p[i + 1]],
         raw = cross(
@@ -297,7 +295,7 @@ function niche(face, center, u, width, height, y, inset, detail) {
   }
 }
 function build(target, detail) {
-  const face = writer(target, detail),
+  const face = writer(target),
     r = frame.reconstruction,
     buildings = frame.geometry.rawFeatures;
   const sides = [6, 12, 24, 32, 80][detail],

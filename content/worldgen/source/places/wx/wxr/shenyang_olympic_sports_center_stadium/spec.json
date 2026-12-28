@@ -16,7 +16,7 @@
     "Broad stairs and stepped approach at the south forecourt"
   ],
   "sourceFacts": {
-    "heightMeters": 49.8,
+    "heightMeters": 66,
     "estimatedHeight": true,
     "capacity": 60000,
     "completionYear": 2007,
@@ -27,19 +27,19 @@
   },
   "actualBounds": {
     "min": [
-      -133.739013671875,
-      0,
+      -133.68467712402344,
+      -1.600000023841858,
       -159.4392852783203
     ],
     "max": [
-      133.739013671875,
-      49.79999923706055,
+      133.68467712402344,
+      66.11429595947266,
       175.8000030517578
     ]
   },
   "size": [
-    267.47802734375,
-    49.79999923706055,
+    267.3693542480469,
+    67.71429598331451,
     335.2392883300781
   ],
   "nativeAxes": {
@@ -72,24 +72,44 @@
     }
   ],
   "referencePages": [
-    "https://www.axscom.jp/english/project/no03011/",
-    "https://www.olympedia.org/venues/829",
-    "https://www.changguan.cn/news_view_11518.html",
-    "https://sports.cctv.cn/20080327/104556.shtml",
+    "https://www.openstreetmap.org/way/543779646",
+    "https://www.openstreetmap.org/relation/9090848",
+    "https://www.openstreetmap.org/way/543779480",
+    "https://www.openstreetmap.org/way/543779487",
+    "https://www.openstreetmap.org/way/543779493",
+    "https://www.openstreetmap.org/way/543779525",
+    "https://www.openstreetmap.org/way/543779552",
+    "https://www.openstreetmap.org/way/543779566",
+    "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D0%A8%D1%8D%D0%BD%D1%8C%D1%8F%D0%BD2.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%98%B3%E5%A5%A5%E4%BD%93%E4%B8%AD%E5%BF%83.JPG",
     "https://commons.wikimedia.org/wiki/File:Shenyang_Olympic_Sports_Center_Stadium_drone_view_1.jpg",
     "https://commons.wikimedia.org/wiki/File:Shenyang_Olympic_Sports_Center_Stadium_drone_view_2.jpg",
-    "https://mapcarta.com/W543779646"
+    "https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%98%B3%E5%A5%A5%E4%BD%93%E4%B8%AD%E5%BF%8304522.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/9/S2A_51TWG_20260911_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2B_51TWG_20261014_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2C_51TWG_20261019_0_L2A/TCI.tif",
+    "https://www.axscom.jp/english/project/no03011/",
+    "https://www.olympedia.org/venues/829",
+    "https://www.changguan.cn/news_view_11518.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
+    "datum": "sea-level",
+    "elevation": 44.4,
+    "bounds": [
+      123.45561473,
+      41.7372986,
+      123.45926527,
+      41.7407014
+    ],
     "anchor": [
       123.45744,
       41.739
     ],
-    "heading": -0.03489995,
+    "heading": -0.054,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/543779646",
-    "note": "The named stadium outline supplies the center. Two independent geotagged viewpoints bracket the southern public forecourt, and architectural reporting identifies three shell sections each to the east and west. Local +Z faces the south forecourt approximately."
+    "note": "Follow the mapped north-south oval, about 268 by 346 m. Center the south stair on its short end. Three shell sections on each side rise toward the playing field. Approximate the high inner edge at about a quarter of the width and the exterior rim at half that. Estimate the truss and seat row spacing."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -242,10 +262,19 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The modeled outer radii, roof rise, track and pitch markings and support intervals use exterior estimates and conventional field sizes.",
-    "Includes the main stadium, both roof shells and south stairs. Separate gymnasium, tennis courts and natatorium are outside this asset.",
-    "Native vector alignment, street grade and roof datum remain open."
+    "Follow the mapped north-south oval, about 268 by 346 m. Center the south stair on its short end. Three shell sections on each side rise toward the playing field. Approximate the high inner edge at about a quarter of the width and the exterior rim at half that. Estimate the truss and seat row spacing.",
+    "The overhead photographs show silver white sweeping shells, shadowed lattice ends and blue seating. The open satellite views confirm the oval and red running track. The dark lower glazing separates the canopy from the entry apron."
   ],
+  "mediumFiContext": {
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        23,
+        0
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "south-overview",
@@ -292,14 +321,14 @@
     {
       "name": "inside-canopy",
       "position": [
-        49,
-        55,
-        28
+        34,
+        31,
+        50
       ],
       "lookAt": [
-        120,
-        35,
-        30
+        -84,
+        42,
+        0
       ],
       "fov": 56
     }
@@ -308,10 +337,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 10696,
-    "vertices": 21272,
+    "triangles": 11616,
+    "vertices": 23112,
     "materials": 5,
-    "bytes": 897428,
-    "sha256": "sha256:c488b8da26a70bbe277dbf9fa0fe0194fafa4694f24b6a5b07dba1ba4a530304"
+    "bytes": 974728,
+    "sha256": "sha256:a36804aa3f9c11d63c53f1e8b0828d3b3decf6fa39505cbb6739c7a8f3a39731"
   }
 }

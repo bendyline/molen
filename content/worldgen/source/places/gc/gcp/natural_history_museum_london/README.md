@@ -25,3 +25,7 @@ Alfred Waterhouse's Romanesque museum of 1873-80 on Cromwell Road: a front of 20
 - The gallery roofs, the service blocks behind them, the Darwin Centre and the Exhibition Road buildings are simplified, with heights estimated from one aerial photograph; the 1935 front has an approximate order of columns.
 - The curved carriage ramps beside the steps, railings, gate piers, the west lodge and the garden are left out. Terracotta animals are plain finials.
 - Colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying natural-history-museum-london. The grid follows the model axes and measures metres relative to 7.3 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

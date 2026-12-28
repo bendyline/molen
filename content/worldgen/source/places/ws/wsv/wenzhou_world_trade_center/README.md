@@ -1,7 +1,5 @@
 # Wenzhou World Trade Center
 
-A tall blue-gray office tower with tapered upper stories, a prominent side spine and a pointed crown above a commercial base.
+Blue gray glazed office tower rising to a symmetric pointed cap with continuous vertical spines.
 
-CTBUH publishes architectural height and exterior images. The broad facade composition, pedestal and architectural tip are rebuilt from public photography.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

@@ -1,11 +1,5 @@
-# Mövenpick Hotel Sana’a exterior review
+# Hotel exterior
 
-The turquoise central atrium, stepped nine-storey exterior and red and buff masonry reflect the documented original building. The current condition remains unverified following damage and the announced restoration study.
+Replace the draft wide slab with eight joined rectangular ranges following the stepped HD roof. The long diagonal through the center and the narrowest ends are simplified to allow habitable room depths. Retain the detached north annex. Use nine floors about 3.6 m apart, stepping down about one floor per wing segment. Space windows at about four metres and give the center a generic glazed hotel lobby. Use muted local earth and stone tones, a light flat roof like the bright roof patch and cool glazing. No commercial image, photograph or plan informed this reconstruction.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:61348768d8bc60e12db3cf387936af2330d67668272657af97b99c534d3a2bc0
-
-Staged runtime hash sha256:f651ad0287ed94eb03f35615c94292b476e0d7109dc61c49c2940d24cb2d4a63
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+OSM hotel grounds 237754334 and hotel node 262468802 locate the principal north-south slab. The orientation, stepped ends, depth of about 20 to 26 m in the larger ranges and forecourt on the east agree with the open HD footprint and Copernicus Sentinel-2 roof patches to within about one pixel (10 m). +Z faces east. The annex at the north and the small detached block in the approach remain native. The guest wings, entrance, elevations and original appearance are estimates. Current condition and use remain uncertain. Estimate the finish between the 2334 m world and 2333 m regional approach elevations beneath the east canopy, ending the transition before the detached block. Step the foundation heights along the rest of the slab to retain the hillside. The foundation reaches 3.73 m below the approach to support both wings on the slope. The nearby detached structure remains outside both the mask and the grade.

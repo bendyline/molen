@@ -493,15 +493,18 @@ function ruins(o, d) {
 }
 function stairs(o, d) {
   if (d < 1) return;
+  // Keep the estimated north flight west of the retained courtyard building
+  // (OSM way 1392276721), with its landing against the mapped north wall.
   for (const [x, z, y, len] of [
-    [23, -42, 12, 12],
+    [17, -54, 12, 12],
     [-10, -39, 12, 10],
-    [-9, 15, 12, 11],
+    [-9, 19, 12, -9],
   ]) {
     const n = d === 1 ? 4 : d === 2 ? 12 : 20;
+    const rise = y / n;
     for (let i = 0; i < n; i++) {
-      const t = (i + 1) / n;
-      box(o, 'trim', x, y * t - 0.18, z + len * (1 - t), 1.8, 0.18, len / n);
+      const t = (i + 0.5) / n;
+      box(o, 'trim', x, rise * i, z + len * (1 - t), 1.8, rise, Math.abs(len) / n);
     }
     if (d >= 2)
       for (const dx of [-1, 1]) {

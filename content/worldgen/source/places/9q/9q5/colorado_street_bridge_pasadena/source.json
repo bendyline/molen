@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.colorado_street_bridge_pasadena",
+  "kind": "static-structure",
+  "title": "Colorado Street Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.colorado_street_bridge_pasadena",
+        "output": "assets/places/9q/9q5/colorado_street_bridge_pasadena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8272f0cafc72e5aaaa23f1386bd1d119e9e7dd6506f0bbcf01d82847f4edba3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "colorado_street_bridge_pasadena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

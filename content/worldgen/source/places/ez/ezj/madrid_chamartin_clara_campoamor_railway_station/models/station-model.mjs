@@ -1,4 +1,5 @@
 /** Original complete Madrid-Chamartín permanent passenger ensemble. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -25041,7 +25042,10 @@ function flatRange(o, c, poly, y0, top, s = 'stone', doors = false) {
       }
     }
   }
-  solid(o, c, poly, top - 0.28, top, 'roof');
+  // Lower ranges meet the upper passenger floor at 9 m. Keep their finish flush
+  // with that stone slab when separating coplanar details on the reduced levels.
+  const floor = top === 9 && (c === cfg.district || c === cfg.street);
+  solid(o, c, poly, top - 0.28, top, floor ? 'stone' : 'roof');
 }
 function terminalBase(o, c) {
   if (c === cfg.skyline) {
@@ -25376,6 +25380,6 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   mark('all-eleven-open-platform-canopy-strips');
 }
 export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
+export const buildStationDistrict = layered((o) => buildStationLevel(o, 'district'));
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'));
 export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');

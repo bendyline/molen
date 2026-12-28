@@ -1,0 +1,412 @@
+{
+  "id": "georgia_state_capitol",
+  "planId": "georgia_state_capitol",
+  "title": "Georgia State Capitol",
+  "assetId": "molen.worldgen.structure.georgia_state_capitol",
+  "wikidataId": "Q1509326",
+  "category": "government",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.38813,
+    "latitude": 33.74905
+  },
+  "visualBrief": "Edbrooke and Burnham's limestone capitol of 1884-1889 in Atlanta. A cross-shaped building of four storeys: long fronts to the north and south with pedimented corner pavilions, a west arm to Washington Street with a six-column Corinthian portico over a rusticated arcade of square piers, and an east arm with a porch and stair. Pilasters, tall windows under small gables, round-headed windows in the west arm, a dentilled cornice and a parapet run round it. In the middle a stepped square base carries a flaring drum, a balustrade, a ring of columns with square and round windows, and the ribbed gold-leaf dome with its open lantern and the statue of Miss Freedom.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dj/djg/georgia_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ga_m_3308421_ne_16_030_20251011",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol,_Atlanta,_West_view_20160716_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_(55239719646).jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_(55239963344).jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_(3927365984).jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_-_Atlanta_Georgia_(3491664639).jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia-state-capitol-dome.jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_2019a.jpg",
+    "https://commons.wikimedia.org/wiki/File:GA_State_Capitol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Georgia_State_Capitol_03.JPG",
+    "https://en.wikipedia.org/wiki/Georgia_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline of the building 107.7 x 85 m with its arms and pavilions, dome part about 20 m across (35184485130564, 35184908842264)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Length 347 ft 9 in (106 m) north to south, depth through the centre 272 ft 4.5 in (83 m), dome 75 ft (22.9 m) across, rotunda 187 ft 4 in high inside from the second floor; built 1884-1889; architects Edbrooke and Burnham",
+      "source": "https://en.wikipedia.org/wiki/Georgia_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 320,
+    "anchor": [
+      -84.38813,
+      33.74905
+    ],
+    "heading": -2.139774,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -84.3887169,
+      33.7485073,
+      -84.3875546,
+      33.7495978
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -53.2,
+          -29.2
+        ],
+        [
+          -14.4,
+          -29.2
+        ],
+        [
+          -14.4,
+          -31
+        ],
+        [
+          -10.6,
+          -31
+        ],
+        [
+          -10.6,
+          -48
+        ],
+        [
+          11.4,
+          -48
+        ],
+        [
+          11.4,
+          -31
+        ],
+        [
+          15,
+          -31
+        ],
+        [
+          15,
+          -28.6
+        ],
+        [
+          53.3,
+          -28.6
+        ],
+        [
+          53.3,
+          -9
+        ],
+        [
+          58,
+          -9
+        ],
+        [
+          58,
+          10.6
+        ],
+        [
+          53.3,
+          10.6
+        ],
+        [
+          53.3,
+          30.4
+        ],
+        [
+          19.8,
+          30.4
+        ],
+        [
+          19.8,
+          34
+        ],
+        [
+          14.6,
+          34
+        ],
+        [
+          14.6,
+          50.8
+        ],
+        [
+          -14.6,
+          50.8
+        ],
+        [
+          -14.6,
+          34
+        ],
+        [
+          -20.4,
+          34
+        ],
+        [
+          -20.4,
+          29.8
+        ],
+        [
+          -53.2,
+          29.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Mapped outline of the capitol with its dome, and the east stair the map leaves out"
+    },
+    "source": "https://www.openstreetmap.org/#map=18/33.74905/-84.38813",
+    "notes": "The anchor is the dome's axis and the heading follows the mapped walls: the portico looks to Washington Street, a little south of west. The ground is level to within a metre (319.2-320.2 m) and falls 1.5 m to the east, so nothing is graded and the foundations go down 2.6 m, 4 m under the east stair."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dj/djg/georgia_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.34,
+        "metallic": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.34,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.34,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.34,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -45,
+        28,
+        150
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "south-west",
+      "position": [
+        105,
+        45,
+        95
+      ],
+      "lookAt": [
+        5,
+        25,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "dome",
+      "position": [
+        -35,
+        62,
+        60
+      ],
+      "lookAt": [
+        0,
+        55,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portico",
+      "position": [
+        -20,
+        9,
+        85
+      ],
+      "lookAt": [
+        0,
+        14,
+        30
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "No published outside height was found: levels are scaled from photographs by the mapped widths, the statue's top at 76.3 m within about 1.5 m.",
+    "The north and south fronts are drawn alike but for the entrance blocks; the east arm is seen only partly in the photographs.",
+    "Basement windows are square-headed where the real ones have flat arches; capitals, hoods and the carved seal in the pediment are plain shapes.",
+    "Miss Freedom is a simple figure with a raised arm. Rooftop plant, flags, the monuments and the fences of the grounds are left out.",
+    "Colors are estimated from photographs: warm grey Indiana limestone, dark lantern, bright gold leaf."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -51.95000076293945,
+      -4,
+      -46
+    ],
+    "max": [
+      55,
+      76.30000305175781,
+      48.75
+    ]
+  },
+  "size": [
+    106.95000076293945,
+    80.30000305175781,
+    94.75
+  ],
+  "mesh": {
+    "triangles": 45920,
+    "vertices": 91542,
+    "materials": 5,
+    "bytes": 3849788,
+    "sha256": "sha256:2f0935dd740602a945bc266deec01df9f8509e64e151027418615f8c222294f0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

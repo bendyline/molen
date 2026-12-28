@@ -1,0 +1,257 @@
+{
+  "id": "fanjingshan",
+  "title": "Fanjingshan",
+  "assetId": "molen.worldgen.structure.fanjingshan",
+  "quallaRank": 91,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.691703,
+    "latitude": 27.909997
+  },
+  "visualBrief": "Red Clouds Golden Summit on Fanjingshan. A deep cleft separates the two Buddhist halls at the top of the spire.",
+  "referencePages": [
+    "https://qualla.com/a/fanjingshan-wp",
+    "https://qualla.com/fanjingshan/",
+    "https://en.wikipedia.org/wiki/Fanjingshan",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26277/13736.png",
+    "https://www.openstreetmap.org/node/7491142475/history/3",
+    "https://www.openstreetmap.org/way/1346205312/history/1",
+    "https://www.openstreetmap.org/way/1346205313/history/1",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13138/6868.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "hall": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "tiles": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wk/wkv/fanjingshan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The focus is the named Buddhist pinnacle south of the story coordinate. The 2,570 m high point of the larger mountain is outside this model.",
+    "The DEM smooths away the pinnacle. Its roughly 100 m rise, narrow cleft, supporting ribs, bridge and ledges are interpreted. The two temple plans follow mapped positions, with estimated heights and eaves."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -151,
+      -160,
+      -160
+    ],
+    "max": [
+      151,
+      103.7770004272461,
+      160
+    ]
+  },
+  "size": [
+    302,
+    263.7770004272461,
+    320
+  ],
+  "mesh": {
+    "triangles": 45588,
+    "vertices": 136764,
+    "materials": 4,
+    "bytes": 5473436,
+    "sha256": "sha256:769f942de04a27fd38e21c061bd9ebaa35186b42f5a428f28cc57534925fd82a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        192.34890024648257,
+        151.08850021362306,
+        313.72902411789806
+      ],
+      "lookAt": [
+        0,
+        -28.111499786376953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        39.61389972546142,
+        51.88850021362305,
+        394.8176527823206
+      ],
+      "lookAt": [
+        0,
+        -28.111499786376953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        66.57064523547571,
+        426.288500213623,
+        64.65438262741694
+      ],
+      "lookAt": [
+        0,
+        -28.111499786376953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -160,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -28.111499786376953,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

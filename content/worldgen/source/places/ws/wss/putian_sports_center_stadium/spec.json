@@ -6,38 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 119.02355,
-    "latitude": 25.43842
+    "longitude": 119.0243551,
+    "latitude": 25.4399575
   },
-  "visualBrief": "A local athletics and football bowl with exposed exterior structure, a roof over main stands and a visible running track.",
+  "visualBrief": "Running track and green pitch beneath the open bowl, with a broad white canopy on the west and a slimmer cover opposite.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the approximate public stand approach. Confirm the principal outdoor bowl footprint before setting exact yaw."
+    "note": "+Z follows the long track axis toward the south end of the sports center."
   },
   "sourceFacts": {
     "modelScope": "principal outdoor stadium"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://tyj.fujian.gov.cn/zwgk/gsgg/201805/P020180511570194709053.pdf#page=1",
-    "https://www.nfty.com.cn/index.php?a=index&aid=1157&c=View&m=home",
     "https://www.sport.gov.cn/n14471/n14484/n14521/c682882/content.html",
-    "https://mapcarta.com/W1424332851",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1424332850",
+    "https://www.openstreetmap.org/way/1424332851",
+    "https://www.openstreetmap.org/relation/19513636",
+    "https://www.openstreetmap.org/way/1424332849",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PP/2026/12/S2B_50RPP_20261203_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/PP/2026/11/S2A_50RPP_20261130_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/R/QP/2026/11/S2A_50RQP_20261130_1_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      119.02355,
-      25.43842
+      119.0243551,
+      25.4399575
     ],
-    "heading": 0,
+    "heading": 0.05,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1424332851",
+    "source": "https://www.openstreetmap.org/relation/19513636",
     "sourceDocument": "site-reference.json",
-    "note": "Named sports campus anchors the historic provincial games stadium. It is different from the indoor sports hall and associated training facilities at the same campus."
+    "note": "Center the stadium above the track in the northern half of sports center 1424332851. Use the two bright sideline roofs in the Sentinel images."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,10 +93,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the 132 by 204 m mapped pitch and track envelope to center the red oval. Estimate a 26 m rise for the larger canopy from about one tenth of the stadium length. The west roof is broader and brighter in the 10 m open images. Use generic gray seating, supports and concrete surrounds. Omit the separate indoor arena."
   ],
   "qaCameras": [
     {
@@ -142,20 +145,20 @@
     "optimize": false
   },
   "size": [
-    262.83599853515625,
-    30.735977172851562,
-    189.98641967773438
+    189.98641967773438,
+    29.635976791381836,
+    262.83599853515625
   ],
   "actualBounds": {
     "min": [
-      -131.41799926757812,
-      0,
-      -95.98759460449219
+      -93.99882507324219,
+      -2,
+      -131.41799926757812
     ],
     "max": [
-      131.41799926757812,
-      30.735977172851562,
-      93.99882507324219
+      95.98759460449219,
+      27.635976791381836,
+      131.41799926757812
     ]
   },
   "sharedSurfaces": [
@@ -186,10 +189,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8634,
-    "vertices": 20182,
+    "triangles": 8644,
+    "vertices": 20064,
     "materials": 7,
-    "bytes": 834272,
-    "sha256": "sha256:6519f360a1ee622e19d1da254ec92ef1b17a3560815dd3b1a54c661adbdb7633"
+    "bytes": 830144,
+    "sha256": "sha256:ca3f80fd992ace149686e5a8720cffc0d68cd72886cf78cbf6cf3cfb99b86e28"
   }
 }

@@ -1,4 +1,5 @@
 /** 'casale_triclinium': Triapsidal Triclinium conservation shelter, Villa Romana del Casale. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -98,7 +99,7 @@ function build(out, detail) {
   };
   buildCasaleTriclinium(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildCasaleTricliniumSkyline = (o) => build(o, 0),
+export const buildCasaleTricliniumSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
   buildCasaleTricliniumDistrict = (o) => build(o, 1),
   buildCasaleTricliniumStreet = (o) => build(o, 2),
   buildCasaleTricliniumCloseup = (o) => build(o, 3);

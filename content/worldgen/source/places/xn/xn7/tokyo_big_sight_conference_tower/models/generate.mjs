@@ -140,6 +140,8 @@ await json('spec.json', {
   limitations: limits,
   qaCameras: [
     { name: 'entrance-plaza', ...landmarkCamera },
+    { name: 'canopy', position: [4, 8.1, 58], lookAt: [0, 14.7, 31], fov: 63 },
+    { name: 'station-link', position: [130, 62, 255], lookAt: [85, 8, 160], fov: 61 },
     { name: 'rear-approach', position: [-102, 62, -131], lookAt: [0, 26, 0], fov: 41 },
     { name: 'roof-separation', position: [100, 158, -119], lookAt: [0, 24, 1], fov: 39 },
   ],

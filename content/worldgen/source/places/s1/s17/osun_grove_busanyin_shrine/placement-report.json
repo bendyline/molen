@@ -4,29 +4,30 @@
   "inputHash": "sha256:553370327c415d2287f03798032e2a6261e2b680357a537c4a7f2da126d46dc7",
   "sourceHash": "sha256:6c8b2a5a179d034ba5c48d67df629936431463db631b86bf87dc3ca23e4a092d",
   "runtimeHash": "sha256:3e579adb6be16bad1fbfcfee67e1df1ce995f3818c53bdaad07f69bb63997447",
-  "placementHash": "sha256:d1d62b798f978832b2745ada06a87be22d37e1d7c46c14f4d34e35b6d7b4dfe8",
+  "placementHash": "sha256:28da359e8d1a49a1d7c87bc71b1960d7910aba9e3379506ee244235f26fbe77f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "osun.grove.busanyin.shrine.2015",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "osun.grove.busanyin.shrine.2015",
     "title": "Búsanyìn Shrine · circa 2015",
     "asset": "molen.worldgen.structure.osun_grove_busanyin_shrine",
     "anchor": [
-      4.5562635,
-      7.758579
+      4.556245,
+      7.758633
     ],
-    "heading": -0.347607,
-    "scale": [
-      0.691335,
-      0.691335,
-      1.490359
-    ],
+    "heading": -0.3852751,
     "datum": "sea-level",
-    "elevation": 305.631,
+    "elevation": 305.6,
     "orientation": "fixed",
     "bounds": [
-      4.5561516103200095,
-      7.758446243220306,
-      4.556377575510585,
-      7.758688868659113
+      4.5561160496,
+      7.7585200685,
+      4.5563820777,
+      7.7587275435
     ],
     "minLevel": 16,
     "replaceFootprint": false,
@@ -38,63 +39,298 @@
       "validFrom": "2015-01-01",
       "validUntil": "2016-01-01"
     },
-    "source": "https://artsandculture.google.com/asset/busanyin-shrine-flood-and-erosion-study-cdr-engineering/RAEgf5BAIoI1FA",
-    "note": "The centre of the published CyArk scan bounds sets the site and the north-oriented conservation plan sets the river-facing direction. The standing exterior follows the 2015 photographs. The scale is estimated from the published plan. The placed elevation uses the viewer terrain datum."
+    "source": "https://api.datacite.org/dois/10.26301/m729-3g55",
+    "note": "This 2015-only reconstruction uses the CC0 DataCite point for the Busanyin Shrine project, northeast of the central grove. Treat it as a site position with uncertain precision. Face the porch perpendicular to the adjacent River Osun segment, OSM way 545159780 v3. Use the authored model in metres without axis stretching. The shrine stood before the 2019 flood. Its current state is outside this reconstruction."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "osun.grove.busanyin.shrine.2015",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. Use the represented date for the historical placement and grade. The plan shows the OSM River Osun centreline and HD building outlines. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
+    "terrainFit": {
+      "viewingDate": "2015-01-01",
+      "riverSegment": [
+        [
+          4.5552898,
+          7.7584457
+        ],
+        [
+          4.5576179,
+          7.7575102
+        ]
+      ],
+      "localXZ": [
+        [
+          -89.79985751541047,
+          58.9171053620788
+        ],
+        [
+          187.30360420249434,
+          58.917104325757386
+        ]
+      ],
+      "minimumRiverAxisSetbackAfterBlendM": 41.8
+    },
     "placement": "osun.grove.busanyin.shrine.2015",
     "status": "historical",
     "datum": "sea-level",
-    "heading": -19.9,
-    "baseElevation": 305.63,
-    "groundAtAnchor": 305.43,
+    "headingDegrees": -22.07464,
     "siteGrades": [
-      "Búsanyìn Shrine historical pad"
+      {
+        "name": "Búsanyìn Shrine historical pad",
+        "elevation": 305.64,
+        "gradeHash": "sha256:116798ecbc75ab7213cc1b86be7c5cc44d6d35b077b43649da1a08e1e747663b",
+        "basis": "Level the dated shrine footprint near the midpoint of Qualla (307 m) and Terrarium (304.44 m) at the open DataCite location. Keep its edge and blend well inland of the OSM river centreline, on the wooded side of the channel in Sentinel-2. The 2015 water level and exact pad height are unknown."
+      }
     ],
-    "planM2": 297,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "footprintWays": [],
+    "mappedControls": [
+      "way/545159780 v3",
+      "DataCite DOI 10.26301/m729-3g55, geographic point"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 140,
+    "ungraded": {
+      "supports": {},
+      "base": 305.6,
+      "baseR": 305.6,
+      "structure": 305.6,
+      "modelMin": 305.6180114746094,
+      "modelMax": 316.5799865722656,
+      "planetGaps": [
+        -2.0853722642068533,
+        -1.1804495253409186,
+        1.1190711347528577
+      ],
+      "regionalGaps": [
+        -1.2685506215686928,
+        0.7312300377309384,
+        3.4926881288138247
+      ],
+      "baseVertices": 153,
+      "footings": [
+        -2.0853722642068533,
+        -1.052160540594059,
+        1.1190711347528577
+      ],
+      "highestPoint": [
+        -8.995708465576172,
+        -10.014850616455078
+      ],
+      "mappedParts": 0,
+      "nearby": 4
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.21,
-      "gapP95": 0.21,
-      "gapMax": 0.21,
-      "zeroMin": 0.2,
-      "zeroP50": 0.2,
-      "zeroMax": 0.2,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 305.63,
-      "groundAtAnchor": 305.43,
-      "gapP50": 0.21,
-      "gapMax": 0.21,
-      "zeroMin": 0.2,
-      "zeroP50": 0.2,
-      "zeroMax": 0.2,
-      "floatingRimShare": 0
+    "graded": {
+      "supports": {},
+      "base": 305.6,
+      "baseR": 305.6,
+      "structure": 305.6,
+      "modelMin": 305.6180114746094,
+      "modelMax": 316.5799865722656,
+      "planetGaps": [
+        -0.022030353546142578,
+        -0.022030353546142578,
+        0.03689908981323242
+      ],
+      "regionalGaps": [
+        -0.022030353546142578,
+        -0.022030353546142578,
+        0.03689908981323242
+      ],
+      "baseVertices": 153,
+      "footings": [
+        -0.022030353546142578,
+        -0.022030353546142578,
+        -0.02202511687050901
+      ],
+      "highestPoint": [
+        2.4048233032226562,
+        7.334632873535156
+      ],
+      "mappedParts": 0,
+      "nearby": 4
     }
   },
-  "notes": "The shrine stands evenly on its own level pad, 0.21 m above it, with nothing mapped in its plan. Its place, turn and scale still rest on a CyArk scan and a museum page without an open licence. The open survey of 2016 does not list this shrine among its 49 points, and on that survey's map the present spot lies northeast of the grove and of its buffer zone; it is also outside the mapped grove, way 425244620. The UNESCO mission report of 2024 calls it a shrine of the grove on the river bank, so the present spot is doubtful as well as unlicensed. A move by a written rule would leave its site grade behind."
+  "fixtureHash": "sha256:a8cfe610e5b6a06bfe9ea0b3d301c87d4e46f5288d9ac24741359b79917e90a3",
+  "sourceTiles": [
+    {
+      "path": "hd-15-16798-15675",
+      "hash": "sha256:f6be46fa5038047e5a4e93509d480b16dd078dcf654148bac961279e7d8bc3e9"
+    },
+    {
+      "path": "world-13-4199-3918",
+      "hash": "sha256:4ef2282d2985dfa347407be62745ebf961d8df90f0a7b4c610b078fd52ae0119"
+    },
+    {
+      "path": "terrarium-14-8399-7837",
+      "hash": "sha256:202abe965750f77f9d2ee5d773534e677c1db910ea45e2f93dc1ad8478591937"
+    },
+    {
+      "path": "osun_grove_busanyin_shrine-area.json",
+      "hash": "sha256:360f5b24578a47d1e0e9e88f22cc1fc8a7486d8b35c8352626014a7e89855513"
+    },
+    {
+      "path": "m729-3g55.json",
+      "hash": "sha256:f47f397cd64afda0a174810f8ba5f3b14fc8ead005a2b549c2079be9401d8763"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:bd820822193e1319d6717d5cab8e53ee55eba9fa0cf1a11050ecda36316831f3",
+      "camera": {
+        "eye": [
+          -5,
+          311.6,
+          32
+        ],
+        "look": [
+          0,
+          309.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:5487d245094f7b3fcae9ec75f118477400d46dc9bb3c39dbcab98b1b338ed78b",
+      "camera": {
+        "eye": [
+          0,
+          1355.6,
+          0
+        ],
+        "look": [
+          0,
+          305.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:619722af999b6f1aaacc0e75f6d039c62038ef8612482276a5161578e631ade7",
+      "camera": {
+        "eye": [
+          -5,
+          311.6,
+          32
+        ],
+        "look": [
+          0,
+          309.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ac077df84b81d07e28e0b0c609b6a4bbd8c0450bdd1b17f91aaa3c03010d1255",
+      "camera": {
+        "eye": [
+          5,
+          311.6,
+          -32
+        ],
+        "look": [
+          0,
+          309.6,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:4e49f0c52b032e55df24ba4bf50515cddc4e8757a72db7dc59397ecc937ac6b1",
+      "fixtureHash": "sha256:8fedb51aa567718716170733244af8740799ebf6edf0c5c80171900219068397",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:f064bea11094ca96daabe10dac1242744e40416adf573cec1326d6b02d841b61",
+          "camera": {
+            "eye": [
+              -5,
+              311.6,
+              32
+            ],
+            "look": [
+              0,
+              309.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:4f6ad10c10fa4bbd04a4f4a578ced8015e471cbdf1491baf9e874239fc98a781",
+      "fixtureHash": "sha256:8fedb51aa567718716170733244af8740799ebf6edf0c5c80171900219068397",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:2d111627a6474421df155ed44ffa6b61049e3eb1142eb2334be82e4b1a167b23",
+          "camera": {
+            "eye": [
+              -5,
+              311.6,
+              32
+            ],
+            "look": [
+              0,
+              309.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:a6f25aeab58df03ed876fc34098daccc23e17066fd27af3519703c7202e1f262",
+      "fixtureHash": "sha256:8fedb51aa567718716170733244af8740799ebf6edf0c5c80171900219068397",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:f277e486261bd1ab9f9efcb6413ca8c2a457fec01df165e3f261aab3c1003462",
+          "camera": {
+            "eye": [
+              -5,
+              311.6,
+              32
+            ],
+            "look": [
+              0,
+              309.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:6cdd536ef71b004f4abb6aeb04f66cdba0461f5fcf98281f76605db4c60a48a7",
+      "fixtureHash": "sha256:8fedb51aa567718716170733244af8740799ebf6edf0c5c80171900219068397",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:369f75b4e3e8adee7347ed3995a292ce90fe6642fadc275dcc5682a34e29f0da",
+          "camera": {
+            "eye": [
+              -5,
+              311.6,
+              32
+            ],
+            "look": [
+              0,
+              309.6,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The CC0 DataCite point identifies the shrine project northeast of the central grove. It is a site reference with uncertain precision. The OSM centreline lies 58.9 m in front of the porch along its new axis. Sentinel-2 shows a channel with wooded banks along that reach. Keep the completed exterior at native metre scale for 2015 only. Both grids now seat the floor, with the step clear and rear edge supported. The pad and its full transition stay more than 40 m from the mapped river axis. The exact 2015 bank line is unknown."
 }

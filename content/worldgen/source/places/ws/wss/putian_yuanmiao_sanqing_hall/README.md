@@ -1,7 +1,5 @@
 # Yuanmiao Temple Sanqing Hall
 
-A low historic Taoist hall with deep flared dark tile eaves, carved roof ridges, red-timber post rhythm and a pale stone entrance terrace.
+A broad single-storey timber hall with terracotta eaves sweeping up at the ends, pale posts, dark doors and central steps.
 
-Official provincial historical accounts identify the current preserved Sanqing Hall. The facade, roof pitches and terrace follow built photographs.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

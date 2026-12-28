@@ -1,0 +1,260 @@
+{
+  "id": "niagara_falls",
+  "title": "Niagara Falls",
+  "assetId": "molen.worldgen.structure.niagara_falls",
+  "quallaRank": 8,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.07562,
+    "latitude": 43.077305
+  },
+  "visualBrief": "Horseshoe Falls between Table Rock and Terrapin Point. The upper river curls into a ribbed turquoise curtain and a band of whitewater at the head of the lower gorge.",
+  "referencePages": [
+    "https://qualla.com/a/niagara-falls-wk",
+    "https://qualla.com/niagara-falls/",
+    "https://en.wikipedia.org/wiki/Horseshoe_Falls",
+    "https://en.wikipedia.org/wiki/Terrapin_Point",
+    "https://en.wikipedia.org/wiki/Table_Rock,_Niagara_Falls",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9185/12030.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9186/12030.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9185/12031.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9186/12031.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4593/6015.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.24,
+        "metallic": 0
+      },
+      "foam": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.63,
+        "metallic": 0
+      },
+      "trees": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dp/dpx/niagara_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.63,
+            "metallic": 0
+          },
+          "trees": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.63,
+            "metallic": 0
+          },
+          "trees": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "foam": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.63,
+            "metallic": 0
+          },
+          "trees": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "This model covers Horseshoe Falls in the Niagara system. The American and Bridal Veil Falls lie outside this patch.",
+    "Approximate 820 m crest fitted between the two points. Terrarium water pixels merge both river levels. The water datum is estimated at 149 m above and 98 m below from adjacent terrain and the published 51 m drop.",
+    "The plunge line, wave detail, vegetation and bank boundaries are schematic. Water and spray are static opaque geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -450,
+      -63,
+      -450
+    ],
+    "max": [
+      450,
+      45,
+      450
+    ]
+  },
+  "size": [
+    900,
+    108,
+    900
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186880,
+    "sha256": "sha256:0486a18c28bcdc9e78ee23a1c0fccbd897619ebd383823163c7422dc1e1fa008"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -154.3691534517085,
+        666,
+        -1032.5241713696598
+      ],
+      "lookAt": [
+        0,
+        -9,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        149.86944855957896,
+        180,
+        -1051.3720313896729
+      ],
+      "lookAt": [
+        0,
+        -9,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        -149.9268040912898,
+        1269,
+        -337.16902795922994
+      ],
+      "lookAt": [
+        0,
+        -9,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -63,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -9,
+        0
+      ]
+    },
+    "cameraYaw": 2.79
+  }
+}

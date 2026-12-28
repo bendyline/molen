@@ -1,0 +1,234 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.war_memorial_opera_house",
+  "inputHash": "sha256:52179421cafe9dee92f6b914185e7bfd6c806f8c7176bd364408c10424fd7824",
+  "sourceHash": "sha256:9f6e1c5620108884535c88bd1e0939ed0b8fe16542a1d25b4b9275e0e9219dae",
+  "runtimeHash": "sha256:6b3374984d9202210d909442a2f31d08ece8fc78bb40e1e0ce986f3d14b71099",
+  "placementHash": "sha256:d913a2c5b5df687eee41037e31f042d7ff64a5be31e14e145f81f86985c93471",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "war.memorial.opera.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "war.memorial.opera.house",
+    "title": "War Memorial Opera House",
+    "asset": "molen.worldgen.structure.war_memorial_opera_house",
+    "anchor": [
+      -122.4209338,
+      37.7785699
+    ],
+    "heading": 1.733112,
+    "datum": "sea-level",
+    "elevation": 20.3,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2915772",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -40.4,
+          -53.6
+        ],
+        [
+          70.4,
+          -53.6
+        ],
+        [
+          70.4,
+          60.2
+        ],
+        [
+          -40.4,
+          60.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.4216643,
+      37.7781332,
+      -122.4201844,
+      37.7792826
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/32865161",
+    "note": "The outline takes the mapped building out. The model carries the memorial court and the corner gardens as low kerbed beds, so that the box round it keeps invented street houses off the ground between the opera house and the Veterans Building; the World draws the drive round the court itself. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/32865161",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:30c12ae2af4737292d88b7ae9f5c0e06eb948ee8cc9d3f64fb47c5107b13c7bd",
+  "fixtureHash": "sha256:698825e92e095a7610b6fb4c509d62dead9ed204f4ffe9858aa8954d3d1587b8",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:0d9321e499a7e59e5aa0e8e9cc8b7231a7f7d5db6ca23300661b2c4f8eb48dd8",
+      "camera": {
+        "eye": [
+          0,
+          1070.3,
+          0
+        ],
+        "look": [
+          0,
+          20.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:23731f206dd86cb3a2ba258fd5d2352b9f890b1fd0e4cda47c3b1e4e711854ee",
+      "camera": {
+        "eye": [
+          95.3732247104715,
+          72.89600002288819,
+          -116.31151782472222
+        ],
+        "look": [
+          1.0671056967408958,
+          40.42399967193603,
+          -15.141472813247798
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:06ec39fc4126101d4368d3a2e9059304a591db27ad30405c98d953dc934d4791",
+      "camera": {
+        "eye": [
+          -109.37030659907991,
+          76.89199966430664,
+          85.2411008267079
+        ],
+        "look": [
+          1.0671056967408958,
+          34.339999771118165,
+          -15.141472813247798
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:b23308e8c44851918805bf2d97011abf40a97c1b57bcc25eab2fad1ae7389e07",
+      "camera": {
+        "eye": [
+          108.91180055065786,
+          22.8,
+          -27.96819087488005
+        ],
+        "look": [
+          0,
+          35.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:69976662009a523512a8dc2c9aa26e23a67c36509310e7297e3c99bf1e35f0de",
+      "camera": {
+        "eye": [
+          102.74941174014452,
+          22.8,
+          58.15976605054609
+        ],
+        "look": [
+          21.67636063573311,
+          34.3,
+          8.61019103096093
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 209,
+    "resolution": 137,
+    "buildingPieces": 41,
+    "removedBuildingIds": [
+      35184404953993
+    ],
+    "identifiedFeatures": [
+      35184404953993
+    ],
+    "bottomRanges": [
+      [
+        -3.3798436902789035,
+        -2.617370848947644,
+        -1.6803452940263242
+      ],
+      [
+        -3.400821235241665,
+        -2.868938402313688,
+        -2.0052537818079372
+      ]
+    ],
+    "baseVertices": 2100,
+    "modelMin": 17.299999237060547,
+    "modelMax": 67.0999984741211,
+    "grades": [
+      {
+        "name": "san-francisco-city-hall-ground",
+        "hash": "sha256:aec6cbd4363c54029dfb95503b0ffdb2c5f466eada93eb076e63c3e9a81549e3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1310-3166",
+      "hash": "sha256:a65d84249a0fcf634239c09358361fe54249d987265303b4c84a9ab3d407b4e9"
+    },
+    {
+      "path": "hd-15-5240-12664",
+      "hash": "sha256:a60c8d9055759b9a6423dec79747c209fcb68c9c399e29404e41b7f5feeb6f8a"
+    },
+    {
+      "path": "hd-15-5240-12665",
+      "hash": "sha256:1ffffe0ebc05e985cbaf44c412d4d365d0d0f4044b8ba32a5bcd274377e74b66"
+    },
+    {
+      "path": "hd-15-5241-12664",
+      "hash": "sha256:a151c51785edf94f43360f20c66ecec002f8816342c4b07a17352fefe6218bd8"
+    },
+    {
+      "path": "hd-15-5241-12665",
+      "hash": "sha256:960d926d8760dd6170674120ea400b2548ec5e9effcf70cb6e7e2452a3a25bd7"
+    },
+    {
+      "path": "14-2620-6332.png",
+      "hash": "sha256:ce0b351ecc23ded7fd2cd68f6c016d52cf779d3466451c1fbd5a5e720fd81f2e"
+    }
+  ],
+  "notes": "The arcade faces east toward Van Ness with the court on the north side. The single mapped building clears and the approach steps and low garden edges meet the rising ground."
+}

@@ -1,0 +1,197 @@
+{
+  "id": "mcafee_knob",
+  "title": "McAfee Knob",
+  "assetId": "molen.worldgen.structure.mcafee_knob",
+  "quallaRank": 107,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.03669,
+    "latitude": 37.39278
+  },
+  "visualBrief": "The high ledge and narrow crown of Catawba Mountain. Overlapping rock beds cantilever out above the north face.",
+  "referencePages": [
+    "https://qualla.com/a/mcafee-knob-wp",
+    "https://qualla.com/mcafee-knob/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9098/12709.png",
+    "https://www.openstreetmap.org/node/7561144837/history/3",
+    "https://www.openstreetmap.org/node/356573174/history/6",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4549/6354.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "woodland": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnx/mcafee_knob/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The public DEM rounds off the cliff edge. This reconstruction sharpens the drop at the mapped overlook and leaves the free end of the upper bed unsupported.",
+    "The projection length, bedding thickness, outline and fracture pattern of the rock and extent of foliage are visual estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -61,
+      -84,
+      -65
+    ],
+    "max": [
+      61,
+      7.140748977661133,
+      65
+    ]
+  },
+  "size": [
+    122,
+    91.14074897766113,
+    130
+  ],
+  "mesh": {
+    "triangles": 43662,
+    "vertices": 130986,
+    "materials": 2,
+    "bytes": 5241376,
+    "sha256": "sha256:1c6b23af9e9363cd3478b20844cdaeda65c704ad8f34d98345638422da8a593f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        78.14174072513354,
+        34.37037448883058,
+        127.45241604789608
+      ],
+      "lookAt": [
+        0,
+        -38.429625511169434,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        16.093146763468702,
+        -5.929625511169434,
+        160.39467144281775
+      ],
+      "lookAt": [
+        0,
+        -38.429625511169434,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        27.044324626912005,
+        146.17037448883056,
+        26.265842942388133
+      ],
+      "lookAt": [
+        0,
+        -38.429625511169434,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -84,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -38.429625511169434,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -5,23 +5,76 @@
   "sourceHash": "sha256:4f055cc96494d868f36370486e0f2568449e9806332e4800b9f7f7a39fdbce12",
   "runtimeHash": "sha256:72d1488068a2c7b6732e95ea77892175eb15a38954efdb3565882b9291c93622",
   "placementHash": "sha256:839c90dcc2f49673f4b34f664eb3058b071bfb49b5311904039a0589e41f8574",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "taipei-guest-house",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "taipei-guest-house",
     "status": "preview",
     "datum": "terrain",
-    "heading": -14.3,
-    "baseElevation": 14.42,
-    "groundAtAnchor": 16.24,
-    "siteGrades": [],
-    "planM2": 2033,
-    "footprint": {
+    "headingRadians": -0.25,
+    "siteGrades": [
+      "Taipei Guest House — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:b5813f34880cc044e64f51cf19dd53290df0afc468f6da5787591220f8aeecb6",
+    "sizeMeters": 190,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 14.415,
+      "regionalBaseMeters": 15.08,
+      "vertices": 2088,
+      "planetGapMeters": [
+        -3.399,
+        -3.399,
+        -0.724
+      ],
+      "regionalGapMeters": [
+        -2.684,
+        -2.151,
+        -1.118
+      ]
+    },
+    "after": {
+      "baseMeters": 14.4,
+      "regionalBaseMeters": 14.4,
+      "vertices": 2088,
+      "planetGapMeters": [
+        -0.8,
+        -0.8,
+        -0.8
+      ],
+      "regionalGapMeters": [
+        -0.8,
+        -0.8,
+        -0.8
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.881,
       "modelOutsideMapped": 0.1,
@@ -52,58 +105,42 @@
           "covered": 0.14
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184451695732,
-        "osm": "way/79606900",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 11
-      },
-      {
-        "id": 35184604767577,
-        "osm": "way/232678745",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
-        "id": 35185241849921,
-        "osm": "way/869761089",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 8
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.11,
-      "gapP95": 0.9,
-      "gapMax": 10.68,
-      "zeroMin": -2.6,
-      "zeroP50": -1.77,
-      "zeroMax": 0.16,
-      "floatingRimShare": 0.09
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 15.08,
-      "groundAtAnchor": 16.78,
-      "gapP50": -1.68,
-      "gapMax": 10.9,
-      "zeroMin": -1.92,
-      "zeroP50": -1.02,
-      "zeroMax": -0.1,
-      "floatingRimShare": 0.09
     }
   },
-  "notes": "The setting takes away ways 1050800283 (1,513 m2) and 1050800284 (366 m2), the mansion and its garden range, which stood as grey blocks inside the arcades. The model covers both, overlap 0.881 and centre offset 1.5 m; a strip of about 33 m2 beside the northeast bay lies outside. The Japanese house and the service buildings in the west stay. The south entrance is right: the ground there is 0.2 to 1.1 m over the base, and the red dots are the arches of the carriage porch and the veranda. The high gap of 10.7 m is an eave. Pending for the garden side: the ground stands 2.6 m over the base along the whole north front, so the terrace of the rounded bay, 1.2 m high, and the foot of the loggia are under it. The open Taiwan 20 m bare-ground model shows the site level at 5.2 to 5.5 m; the drawn base is 14.4 m."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-6861-3507",
+        "hash": "sha256:706c398b66d1af0045dd65a69b16d622b074a425bd8c95ab1a98c9afdcce150f"
+      },
+      {
+        "path": "hd-15-27444-14028",
+        "hash": "sha256:67ea6c9674f53732feb988f79792b15f827fef1125eab6baacd293aa79599d5f"
+      },
+      {
+        "path": "14-13722-7014.png",
+        "hash": "sha256:0cc0e48ff0b5c5fa1a192e0c0bf49ffd7b8f947c7295b37362fe58d787b332d2"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:873f87d10e845cde906e39627edd76b7029ea823e7a50f96a5f069467fb41bb1"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:553ee82bfc16dcaec8ec52a7632a866d899ba6c2e8283e7540fbbf2b48dc0166"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:f569463fc867372d715329b9342b2fa281de1ae1103f8fa1188e3e8a0beae324"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:543584284e07e79dc5bf92f3d023f8de82478e349b91eff33033b45e337a0a6c"
+      }
+    ]
+  },
+  "notes": "The south approach now matches the garden front. The north view shows the rounded terrace steps and the full row of loggia openings. The footings reach 0.8 m below the corrected surface. The plan follows OSM ways 1050800283 and 1050800284, with the rounded bay to the northwest. The western service buildings remain separate."
 }

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.british_columbia_parliament_buildings",
+  "kind": "static-structure",
+  "title": "British Columbia Parliament Buildings",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.british_columbia_parliament_buildings",
+        "output": "assets/places/c2/c28/british_columbia_parliament_buildings/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04153921e7317c91a6abcf123c74c910da06a00dc528655956432562f9f06a4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "british_columbia_parliament_buildings",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

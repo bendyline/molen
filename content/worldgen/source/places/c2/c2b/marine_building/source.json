@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marine_building",
+  "kind": "static-structure",
+  "title": "Marine Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marine_building",
+        "output": "assets/places/c2/c2b/marine_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c88428be637cbc50757f8055729214726e643de47fa1f79674b42ac57ae8e57c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marine_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

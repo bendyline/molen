@@ -11,8 +11,7 @@ const source = new URL(
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
   frame = read('map-frame.json'),
   r = frame.reconstruction,
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
       const v = parseInt(s, 16) / 255;
@@ -38,7 +37,7 @@ function build(out, detail) {
     if (first.reduce((n, v, k) => n + v * target[k], 0) < 0) ps = ps.toReversed();
     const tile = role === 'roof' ? 0.5 : role === 'wall' ? 0.6 : 1.5,
       tint = palette[role],
-      color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
+      color = tint;
     if (
       detail &&
       ps.length === 4 &&

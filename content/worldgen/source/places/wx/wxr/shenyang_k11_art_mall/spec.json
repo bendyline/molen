@@ -6,16 +6,15 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 123.43161352,
-    "latitude": 41.74868118
+    "longitude": 123.4322964,
+    "latitude": 41.748495
   },
   "visualBrief": [
-    "Broad asymmetric waterfront retail mass",
-    "Pale-gold and silver wavy bands around recessed glass",
-    "Tall central opening and raised planted roof terraces"
+    "Approximate retail wing on the K11 pedestrian grid",
+    "Generic double wave over a recessed glazed entry"
   ],
   "sourceFacts": {
-    "heightMeters": 43.8,
+    "heightMeters": 42.05,
     "heightEstimated": true,
     "retailSpaceSquareMeters": 260000,
     "retailLevels": 7,
@@ -23,20 +22,20 @@
   },
   "actualBounds": {
     "min": [
-      -132.5,
-      0,
-      -69.98890686035156
+      -111.75,
+      -1.5360000133514404,
+      -34.269187927246094
     ],
     "max": [
-      132.5,
-      43.79999923706055,
-      87.30000305175781
+      73.75,
+      42.04800033569336,
+      110.31600189208984
     ]
   },
   "size": [
-    265,
-    43.79999923706055,
-    157.28890991210938
+    185.5,
+    43.5840003490448,
+    144.58518981933594
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -68,25 +67,37 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/node/12685702601",
+    "https://www.openstreetmap.org/way/1138310232",
+    "https://www.openstreetmap.org/way/1312386518",
+    "https://www.openstreetmap.org/way/1312386519",
+    "https://www.openstreetmap.org/way/1312386520",
+    "https://www.openstreetmap.org/way/1229838677",
+    "https://www.openstreetmap.org/node/11404870625",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/9/S2A_51TWG_20260911_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2B_51TWG_20261014_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/WG/2026/10/S2C_51TWG_20261019_0_L2A/TCI.tif",
     "https://www.nwcl.com.cn/en/property/developments/shenyang-new-world-centre",
-    "https://www.eternit.com.cn/Case/detail/id/394.html",
-    "https://award.kinpan.com/webvotedetails/index/2018091715050231178897f49c512c0",
-    "https://www.archina.com/index.php?a=works&g=ela&id=8976&m=index",
-    "https://www.amap.com/place/B0FFG0H7DP",
-    "https://lbs.amap.com/faq/advisory/others/39838",
-    "https://github.com/googollee/eviltransform",
-    "https://www.amap.com/place/B0FFH6UPQC"
+    "https://award.kinpan.com/webvotedetails/index/2018091715050231178897f49c512c0"
   ],
   "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      123.43161352,
-      41.74868118
+    "status": "preview",
+    "datum": "sea-level",
+    "elevation": 46.9,
+    "bounds": [
+      123.43030484,
+      41.74700841,
+      123.43428796,
+      41.74998159
     ],
-    "heading": 0,
+    "anchor": [
+      123.4322964,
+      41.748495
+    ],
+    "heading": -0.8,
     "groundModelY": 0,
-    "source": "https://www.amap.com/place/B0FFG0H7DP",
-    "note": "Amap named K11 entrance was approximately transformed from GCJ-02 to WGS84. The design dossier shows the principal shopping-center opening on the south plaza. Whole-wing center and axis remain unverified."
+    "source": "https://www.openstreetmap.org/node/12685702601",
+    "note": "Anchor on the K11 retail point. Orient the building on the diagonal pedestrian grid. The roughly 208 by 166 m block lies between the perimeter walks, south of the service road and west of the hotel. Allow setbacks on all sides. Use six visible floors around 6 m each and a raised mechanical band for an estimated 42 m. Internal walking lines represent circulation through the shopping complex. Exact tenancy and the division from adjacent exhibition space remain uncertain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -239,64 +250,73 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Outline, roof heights, decorative accent placement and terraces are photo-based interpretations.",
-    "Only the adjoining mall retail envelope is represented. The separately described New World Expo wing and high-rise towers are outside the authored geometry.",
-    "The mall point is a location control rather than a surveyed footprint centroid."
+    "Anchor on the K11 retail point. Orient the building on the diagonal pedestrian grid. The roughly 208 by 166 m block lies between the perimeter walks, south of the service road and west of the hotel. Allow setbacks on all sides. Use six visible floors around 6 m each and a raised mechanical band for an estimated 42 m. Internal walking lines represent circulation through the shopping complex. Exact tenancy and the division from adjacent exhibition space remain uncertain.",
+    "The three Sentinel crops show a broad grey green roof and pale edges on the diagonal site. Use dark cool glass with lighter bands as a generic retail facade. Neither exterior colors nor the exact curves are resolved at 10 m. Estimate a shallow double wave over the entry."
   ],
+  "mediumFiContext": {
+    "scale": 2.55,
+    "focus": {
+      "center": [
+        -19,
+        18,
+        31
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "south-plaza",
       "position": [
-        152,
+        133,
         118,
-        268
+        298
       ],
       "lookAt": [
-        0,
+        -19,
         20,
-        0
+        30
       ],
       "fov": 52
     },
     {
       "name": "upper-terraces",
       "position": [
-        -156,
+        -175,
         197,
-        -197
+        -167
       ],
       "lookAt": [
-        0,
+        -19,
         17,
-        0
+        30
       ],
       "fov": 52
     },
     {
       "name": "recessed-centre",
       "position": [
-        55,
+        36,
         12,
-        133
+        163
       ],
       "lookAt": [
-        7,
+        -12,
         20,
-        61
+        91
       ],
       "fov": 52
     },
     {
       "name": "swept-wing",
       "position": [
-        154,
+        135,
         28,
-        104
+        134
       ],
       "lookAt": [
-        96,
+        77,
         22,
-        51
+        81
       ],
       "fov": 55
     }
@@ -308,7 +328,7 @@
     "triangles": 2848,
     "vertices": 5696,
     "materials": 5,
-    "bytes": 242448,
-    "sha256": "sha256:a4b93100d1fd8a45b1df721875a2ba68f2d90e6a681fb10b961b11e662953c3a"
+    "bytes": 242472,
+    "sha256": "sha256:9149ce0a1a3753c333d53f21cee62dcf4a9282b45a87d24c6520fb3bff6eb2a6"
   }
 }

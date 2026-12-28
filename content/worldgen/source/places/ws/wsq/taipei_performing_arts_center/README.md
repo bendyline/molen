@@ -1,3 +1,5 @@
 # Taipei Performing Arts Center
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. A raised corrugated-glass cube supports a pale silver globe, a steep folded Grand Theatre and a rectangular Blue Box above a public plaza. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z projects east-northeast from the cube through the Globe Playhouse.
+Use the core of way 829910653 as origin. Its east normal points to the Globe Playhouse, with the larger theatre projecting south. Include the six mapped parts and leave the adjacent station visible. The center grids dip to -1.04 and -0.52 m. Estimate the plaza at 3 m from the rounded median of eight Qualla samples 75 m from the center (1 to 6 m). Use the mapped widths for the wings and the published cantilever for the stage. Space the glass courses evenly and simplify the rib spacing at distance. Represent the rear service volumes as dark risers.
+
+See reference-rights/sources.json for footprint versions and image attribution.

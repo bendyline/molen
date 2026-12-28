@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theatro_municipal_de_sao_paulo",
+  "kind": "static-structure",
+  "title": "Theatro Municipal, São Paulo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theatro_municipal_de_sao_paulo",
+        "output": "assets/places/6g/6gy/theatro_municipal_de_sao_paulo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3b8f8a1e9c115d3298b7b1cbc2710fc06230fef24045b5c74622a5a5be8a20b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "theatro_municipal_de_sao_paulo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

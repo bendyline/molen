@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pyramid_mountain_clallam_county_washington",
+  "kind": "static-structure",
+  "title": "Pyramid Mountain (Clallam County, Washington)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pyramid_mountain_clallam_county_washington",
+        "output": "assets/places/c0/c0x/pyramid_mountain_clallam_county_washington/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c70a07cfa769bb11d8fcd66bad96fad3b960afec3bb9f64c4f1a630943d3c178"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pyramid_mountain_clallam_county_washington",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

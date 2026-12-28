@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.somnath_temple",
   "inputHash": "sha256:68c6d53b6520d23aef4d6e84cabbb0e526a40b83b3dbd0985fb693c17bef6c16",
+  "sourceHash": "sha256:799840bc4c9720dddfb1a6d3dfa0424e1390c2307a1e2625b02a70b9c2a98ac6",
+  "runtimeHash": "sha256:5f795918b7e346b2f32e34bd87a092282ae3fe23e939fb72d9c6ace562ad7eb9",
   "placementHash": "sha256:6532d60ead514e0a15baf2cb407838ec24d524a8f0a031805369f31c1de67316",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "somnath.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "somnath.temple",
     "title": "Somnath Temple",
@@ -155,5 +163,233 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped temple and the mapped gate; the small buildings between them stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "somnath.temple",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -0.6,
+    "siteGrades": [
+      {
+        "name": "somnath-temple-garden",
+        "elevation": 17.4,
+        "gradeHash": "sha256:b69d0a6130d39334f391cb02ecc0f89f05d9d0f4c4f8399da00b11bd2aef2470",
+        "basis": "The World's elevation runs from 20 m under the front hall to 10 m under the sanctum. The aerial photograph shows the temple and its gate in one level garden behind a sea wall, with the shore road well below; the garden is set at 17.4 m, about the mean of the ground under it, and runs back to the World's own ground over 30 m."
+      }
+    ],
+    "footprintWays": [
+      "way/387205455"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [
+      7642102768408188,
+      5221736887155211,
+      7744800101259026,
+      5300815594549740
+    ],
+    "siteWidthMeters": 337,
+    "graded": {
+      "base": 17.4,
+      "baseR": 17.4,
+      "structure": 17.4,
+      "modelMin": 15.899999618530273,
+      "modelMax": 70.80000305175781,
+      "planetGaps": [
+        -1.5000267028808594,
+        -1.2000255584716797,
+        -1.2000255584716797
+      ],
+      "regionalGaps": [
+        -1.5000267028808594,
+        -1.2000255584716797,
+        -1.2000255584716797
+      ],
+      "baseVertices": 768,
+      "footings": [
+        -1.5000267028808594,
+        -1.5000267028808594,
+        -1.5000267028808594
+      ],
+      "highestPoint": [
+        34.044769287109375,
+        -32.74528503417969
+      ],
+      "mappedParts": 5,
+      "nearby": 130
+    }
+  },
+  "fixtureHash": "sha256:8869755fab13c11c1b95f8ac938498be1041350633cceb82f260046442592eae",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22791-14439",
+      "hash": "sha256:5b402fc58ec776ed401ac2da03a328f13b2e1655e2ac2661a41a2a6f35a00985"
+    },
+    {
+      "path": "hd-15-22792-14439",
+      "hash": "sha256:767720c352fde36438341d3c70f7f237217ee45e2495ae59c88056891a296b36"
+    },
+    {
+      "path": "world-13-5697-3609",
+      "hash": "sha256:2dc34c4f5e1505c78c009878ceb2052b33f7340ebfed601dd19aea3be65b1493"
+    },
+    {
+      "path": "world-13-5698-3609",
+      "hash": "sha256:7b947aa51e1917b2d085128941547e26b0b21d955c360a1b86637ae1957b54ee"
+    },
+    {
+      "path": "terrarium-14-11395-7219",
+      "hash": "sha256:6000c96722a48d2a8329398cf0f7aa09873f578f4e96e7fc315ec975114b0227"
+    },
+    {
+      "path": "terrarium-14-11396-7219",
+      "hash": "sha256:e1fef6d2bd2a7fd8b60647c5725f38a95dbbfb7d05c61e55686f98e9ca90ac67"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:17e50ee23ba0a6c307bdcc2046e54c46f940481cdb6db857fb4c5b1ee6a43644",
+      "camera": {
+        "eye": [
+          0,
+          1067.4,
+          0
+        ],
+        "look": [
+          0,
+          17.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0a396fe706175f2f8bbec0ae1d998b20ef8697c34dd5a75c6725bc418aa2414d",
+      "camera": {
+        "eye": [
+          95,
+          72.4,
+          118
+        ],
+        "look": [
+          0,
+          38.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:32ac2ef0fc0892896465e28cd957168eeaa86c05a920898538dc99c9e647b9d0",
+      "camera": {
+        "eye": [
+          -95,
+          72.4,
+          -118
+        ],
+        "look": [
+          0,
+          38.4,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:d005ed8000f3dc871e59ff5a3582794ca059b4d852c368eca1987fca83e3bda3",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:b8647ff456b4ab13fb89811858787d33283e9ede1ab0b5b0efccde2c99fc8b47",
+          "camera": {
+            "eye": [
+              95,
+              72.4,
+              118
+            ],
+            "look": [
+              0,
+              38.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:e359f2d80fe6e4fb385fdf9d1e3191c33758b28542bce3ca4dd616bc7f5a22f3",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:9001d31c18cab22bc0d0c19cb0f05dd7d7db0f26153b3c1b94c53c5e20219b2f",
+          "camera": {
+            "eye": [
+              95,
+              72.4,
+              118
+            ],
+            "look": [
+              0,
+              38.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:321bfff441a3bfc5b3b69b8c87e2538f5a33febdc6cf3dcd5bfa9b2f96eff34e",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:2238c3238f11cc47f222ea2294b7b12e1e7f25749ccf5dbd10b13b916c206f6c",
+          "camera": {
+            "eye": [
+              95,
+              72.4,
+              118
+            ],
+            "look": [
+              0,
+              38.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:57f1e5b4025f91f0c84aa90516b3982b9a7115d64a1f6c9a583b80a3ae4830c4",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:7949414cc8a70b62156e06a38b110b0ec31aa548af1607ddbf35fe26d621e229",
+          "camera": {
+            "eye": [
+              95,
+              72.4,
+              118
+            ],
+            "look": [
+              0,
+              38.4,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan follows three linked bays just inland of the southwestern shore. The separate gate occupies the rectangular outline northeast of the main hall. Other small footprints in the file are context. The garden grade embeds both bases on both grids, leaving all stairs clear and the coast below. Small buildings near the gate remain visible."
 }

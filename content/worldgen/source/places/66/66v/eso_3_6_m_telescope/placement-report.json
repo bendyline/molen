@@ -1,0 +1,461 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.eso_3_6_m_telescope",
+  "inputHash": "sha256:ecff6ec3deb8c41ba234009655daa6811387d321d202f208de4a328ec891195b",
+  "sourceHash": "sha256:40e424488478a4ae2fdde8208c5f48a0608449ed4cb3164843493dc1f2b94f65",
+  "runtimeHash": "sha256:666515c1b721dff36b2ef4639429ee3a391a7bfb9127f62bcbb5f4347aac4c2d",
+  "placementHash": "sha256:db67f228b5bfb23eb4a98babe7b32b75f079a6f9a51d0e2b15d2b7fedb80bb93",
+  "entry": {
+    "id": "eso.3.6.m.telescope",
+    "title": "ESO 3.6 m Telescope",
+    "asset": "molen.worldgen.structure.eso_3_6_m_telescope",
+    "anchor": [
+      -70.731713,
+      -29.260982
+    ],
+    "heading": 3.141593,
+    "datum": "sea-level",
+    "elevation": 2402.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q74784",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          16.4,
+          0
+        ],
+        [
+          15.15,
+          6.28
+        ],
+        [
+          11.6,
+          11.6
+        ],
+        [
+          6.28,
+          15.15
+        ],
+        [
+          0,
+          16.4
+        ],
+        [
+          -6.28,
+          15.15
+        ],
+        [
+          -11.6,
+          11.6
+        ],
+        [
+          -15.15,
+          6.28
+        ],
+        [
+          -16.4,
+          0
+        ],
+        [
+          -15.15,
+          -6.28
+        ],
+        [
+          -11.6,
+          -11.6
+        ],
+        [
+          -6.28,
+          -15.15
+        ],
+        [
+          0,
+          -16.4
+        ],
+        [
+          6.28,
+          -15.15
+        ],
+        [
+          11.6,
+          -11.6
+        ],
+        [
+          15.15,
+          -6.28
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            16.4,
+            0
+          ],
+          [
+            15.15,
+            6.28
+          ],
+          [
+            11.6,
+            11.6
+          ],
+          [
+            6.28,
+            15.15
+          ],
+          [
+            0,
+            16.4
+          ],
+          [
+            -6.28,
+            15.15
+          ],
+          [
+            -11.6,
+            11.6
+          ],
+          [
+            -15.15,
+            6.28
+          ],
+          [
+            -16.4,
+            0
+          ],
+          [
+            -15.15,
+            -6.28
+          ],
+          [
+            -11.6,
+            -11.6
+          ],
+          [
+            -6.28,
+            -15.15
+          ],
+          [
+            0,
+            -16.4
+          ],
+          [
+            6.28,
+            -15.15
+          ],
+          [
+            11.6,
+            -11.6
+          ],
+          [
+            15.15,
+            -6.28
+          ]
+        ],
+        [
+          [
+            9.3,
+            29.1
+          ],
+          [
+            8.52,
+            32
+          ],
+          [
+            6.4,
+            34.12
+          ],
+          [
+            3.5,
+            34.9
+          ],
+          [
+            0.6,
+            34.12
+          ],
+          [
+            -1.52,
+            32
+          ],
+          [
+            -2.3,
+            29.1
+          ],
+          [
+            -1.52,
+            26.2
+          ],
+          [
+            0.6,
+            24.08
+          ],
+          [
+            3.5,
+            23.3
+          ],
+          [
+            6.4,
+            24.08
+          ],
+          [
+            8.52,
+            26.2
+          ]
+        ],
+        [
+          [
+            -1.4,
+            33.4
+          ],
+          [
+            2.8,
+            42.4
+          ],
+          [
+            -7.4,
+            47.6
+          ],
+          [
+            -11.6,
+            37.8
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -70.7318819,
+      -29.2611296,
+      -70.7315441,
+      -29.2605537
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/136106925",
+    "note": "Y = 0 is the levelled summit; a grade of its own levels it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 3.141593,
+    "anchor": [
+      -70.731713,
+      -29.260982
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          11.53,
+          9.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9.2,
+          11.53,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -9.2,
+          11.53,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.53,
+          9.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -11.53,
+          -9.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -9.2,
+          -11.53,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9.2,
+          -11.53,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11.53,
+          -9.2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          3.5,
+          33.65,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1.05,
+          29.1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          14.75,
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          14.46,
+          1.63,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.999854564666748,
+          "half": -1,
+          "probes": 76,
+          "below": 76,
+          "maxEmbed": 5.999854564666748,
+          "minY": 2396.5
+        },
+        {
+          "maxGap": -0.999854564666748,
+          "half": 1,
+          "probes": 128,
+          "below": 128,
+          "maxEmbed": 5.999854564666748,
+          "minY": 2396.5
+        }
+      ],
+      "base": 2402.5,
+      "baseR": 2402.5,
+      "structure": 2402.5,
+      "modelMin": 2396.5,
+      "modelMax": 2442.4599609375,
+      "planetGaps": [
+        -5.999854564666748,
+        -0.999854564666748,
+        0.05019426345825195
+      ],
+      "regionalGaps": [
+        -5.999854564666748,
+        -0.999854564666748,
+        0.05019426345825195
+      ],
+      "baseVertices": 1428,
+      "mappedParts": 0,
+      "nearby": 5
+    },
+    "siteGrades": [
+      "eso-3-6-m-telescope-summit",
+      "new-technology-telescope-platform"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9945,
+          "z": 19171
+        }
+      ],
+      "gridHash": "sha256:3d548c6ab647facb87d9ac59a1ab754e48e4405326749c5e53cfddb073ca8b66",
+      "withinFiveCentimetresOrBelow": 74,
+      "count": 74,
+      "largestSignedDeltaMetres": -5.74
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9945-19171",
+      "hash": "sha256:e7b541b7cb4e9e2d1ce27c3bad25243a83d453a63b076aae5f1612a4c1f2b4f5"
+    },
+    {
+      "path": "world-13-2486-4792",
+      "hash": "sha256:cc215ab1169d7f399c29a04f42d583b16ed99a6156a709cc40eea2f8aa693321"
+    },
+    {
+      "path": "terrarium-14-4972-9585",
+      "hash": "sha256:29c9a88393b000fe5c1d3f693fbb08a797de1815d238feec5ac16e25b7aa3629"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a1fc3d9b6472674f4aeaf24ff2909e1251f6cc8096f7b1c84a0c1e0b7954511d",
+      "camera": {
+        "eye": [
+          0,
+          3202.5,
+          0
+        ],
+        "look": [
+          0,
+          2407.54,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e031eda52bf081ff37c89378e96832b0cef8dc497a53695339a3d52b3dea9fea",
+      "camera": {
+        "eye": [
+          -53.97844452063652,
+          2462.9044,
+          -128.5199813013236
+        ],
+        "look": [
+          0,
+          2407.54,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1d01274f78cbf61fc612eb112cb8d610df35a5d40f1d746d7d04a36a86f3e9f3",
+      "camera": {
+        "eye": [
+          53.97844452063652,
+          2462.9044,
+          128.5199813013236
+        ],
+        "look": [
+          0,
+          2407.54,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The paired towers sit on the same summit pad. The raised passage clears the ground between them. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

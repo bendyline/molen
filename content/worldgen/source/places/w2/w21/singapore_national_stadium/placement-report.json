@@ -1,0 +1,304 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.singapore_national_stadium",
+  "inputHash": "sha256:dd0015349454520d03fb45503e31499744e6464112434065b8badb7a2e71ad79",
+  "sourceHash": "sha256:6b1e0f919ba73a446dc5212a2b83744cace9b3a5b73edcb13fd876be1e36b108",
+  "runtimeHash": "sha256:593045e2f71bb3f1d44c261cea69c75ab382e3ae2ce6c6dfa3e808105a4b98dc",
+  "placementHash": "sha256:6eaac7d3eb86fc2ee6ac6e6fdf148a2a42be8d8bbb88388b0e7319a59e149467",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "singapore.national.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "singapore.national.stadium",
+    "title": "Singapore National Stadium",
+    "asset": "molen.worldgen.structure.singapore_national_stadium",
+    "anchor": [
+      103.87435,
+      1.30444
+    ],
+    "heading": -0.86,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/182827369",
+    "note": "Center the stadium on OSM way 182827369. The opening faces Kallang Basin to the southwest. The two mapped top roof pieces give a heading near −0.86 radians, uncertain by about 3 degrees. The 5.3 m local grade approximates the lower approaches. Keep the surrounding sports halls, mall and indoor arena.",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q4201688",
+      "featureIds": [
+        "way/182827369"
+      ],
+      "names": [
+        "National Stadium"
+      ],
+      "scope": "The circular stadium only."
+    },
+    "elevation": 5.3,
+    "minLevel": 13
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:01c41e99f5480179d108d1410749bf9015660b297be0a5397b7fef982a119de3",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:a51d3fe0c81a6067223277d93250f2ffcb62c2d013529e91f762860309f42042",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:5803f712e03e936dc4fb133448bf73dfa43a60e0008557dd16b7d5b4d1ff7367",
+          "camera": {
+            "eye": [
+              -340,
+              120,
+              303
+            ],
+            "look": [
+              0,
+              35,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2902905fd4b551663463f30d6a428a84100f5f7d317f9b02bbd8a7d523ed3403",
+          "camera": {
+            "eye": [
+              0,
+              1055.3,
+              0
+            ],
+            "look": [
+              0,
+              5.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:0fbfff664ed7531ebee2bf19d04ff5f42d012b97f2d0acc78d6f355d437651b5",
+          "camera": {
+            "eye": [
+              -340,
+              120,
+              303
+            ],
+            "look": [
+              0,
+              35,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:74e647351ebdd7576bedceb17505ca6de00c8baaf1e9880f999d341bfe3f8385",
+          "camera": {
+            "eye": [
+              285,
+              75,
+              -229
+            ],
+            "look": [
+              0,
+              35,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:0f8635ec301b4bd9ee2ea3d400471ba778b2240b398d310afad2f83a9dd50fca",
+          "camera": {
+            "eye": [
+              -244,
+              19,
+              115
+            ],
+            "look": [
+              -84,
+              26,
+              63
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:1747974c092ded530ebe8799d249e134cf4e888912fbdd5cb8d5cae3c03cbc61",
+          "camera": {
+            "eye": [
+              30,
+              212,
+              171
+            ],
+            "look": [
+              -4,
+              37,
+              0
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:defb50d774615154226f15b71b05a617f6904dd7f2eb9ff2d68d8502ad51069f",
+          "camera": {
+            "eye": [
+              -189,
+              42,
+              -150
+            ],
+            "look": [
+              -94,
+              45,
+              -97
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:b7aeb4b3212bce31708828aff8bc5d76554876ccd7fa49f293a772ab6bea7734",
+          "camera": {
+            "eye": [
+              -320,
+              55,
+              196
+            ],
+            "look": [
+              0,
+              42,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184554916201,
+      35184902816505,
+      35184902816508,
+      35184902816509,
+      35184902816510,
+      35184902816511,
+      35184902816512,
+      35184902816513,
+      35184902816514,
+      35184902816515,
+      35184902816516,
+      35184902816517,
+      35184902816518,
+      35184902816519,
+      35184902816520,
+      35184902816525,
+      35184902816534,
+      35184902816544,
+      35184902816552,
+      35184902816557,
+      35184902816558,
+      35184902816559
+    ],
+    "headingRadians": -0.86,
+    "base": 5.3,
+    "baseR": 5.3,
+    "structure": 5.3,
+    "baseVertices": 1944,
+    "planetGaps": [
+      0.00001459121704083799,
+      0.00001459121704083799,
+      0.00001459121704083799
+    ],
+    "regionalGaps": [
+      0.00001459121704083799,
+      0.00001459121704083799,
+      0.00001459121704083799
+    ],
+    "waterSamples": [
+      0.36491507588311833,
+      4.808396100997925,
+      4.808396100997925
+    ],
+    "grades": [
+      {
+        "name": "Singapore National Stadium, arena and apron",
+        "hash": "sha256:1ce1cb219b466c3d7869e42acef7c30c87d1aeee43896c25667537432e5b1419"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6459-4066",
+      "hash": "sha256:6e75fdc10dc1dcf5179114f73fd203e00192df4a424deee64f48a931903ae5b1"
+    },
+    {
+      "path": "hd-15-25838-16265",
+      "hash": "sha256:00421a8ae6349e4dcde9c6d82b02dec74eed5047abd668c69a188c04b64da1b4"
+    },
+    {
+      "path": "hd-15-25839-16265",
+      "hash": "sha256:789e0c00084e52c7c99a9fe96a27e5d2db747a9c64473240b86ab049904df854"
+    },
+    {
+      "path": "14-12919-8132.png",
+      "hash": "sha256:b73e0caba8502be4d54525a204b75f44804b2ba068d3ce861c2703390382ea86"
+    },
+    {
+      "path": "prior-stadium-terrain.json",
+      "hash": "sha256:50fdd35693326cbb162c611a89547c2a9a0af6f60f5d9bf032cfbec095f86dea"
+    },
+    {
+      "path": "vis-singapore_national_stadium-terrain.json",
+      "hash": "sha256:981286a580d2b5913cb7bace905d3d11391b19dcba39c86c8e5ae7c8f95ef7a3"
+    },
+    {
+      "path": "vis-singapore_national_stadium.json",
+      "hash": "sha256:01bdfaf4591a38f9bf19665d6f4c63b57eef20739f5880ad810ba18537f599a1"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The center is within 0.5 m of the bounds center of OSM way 182827369. A 155 m disk covers 95.2% of the mapped block on a 1 m grid. The facing edges of parts 530727673 and 530727676 put the 82 m opening toward Kallang Basin at −0.86 radians. The computed replacement includes the stadium and 21 mapped roof parts, with no mall, indoor arena or aquatic center. Both grids seat all 1,944 low vertices within 1 mm of the estimated 5.3 m terrace. The stairs land on the apron, and the waterfront samples are unchanged. The approaching paths and exact panel positions are approximate."
+}

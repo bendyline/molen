@@ -1,4 +1,5 @@
 /** 'halberdiers_quarters_topkapi_palace': Notched service range, narrow timber court and pierced chimney cowls. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -97,8 +98,9 @@ function build(out, detail) {
   };
   buildTopkapiHalberdiers(emit, detail, r);
 }
+const surfaceOrder = { over: ['wood', 'roof'] };
 export const buildTopkapiHalberdiersSkyline = (o) => build(o, 0),
-  buildTopkapiHalberdiersDistrict = (o) => build(o, 1),
+  buildTopkapiHalberdiersDistrict = layered((o) => build(o, 1), surfaceOrder),
   buildTopkapiHalberdiersStreet = (o) => build(o, 2),
   buildTopkapiHalberdiersCloseup = (o) => build(o, 3);
 export const topkapiHalberdiersStudy = {

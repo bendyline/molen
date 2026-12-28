@@ -1,0 +1,418 @@
+{
+  "id": "kansas_city_union_station",
+  "planId": "kansas_city_union_station",
+  "title": "Kansas City Union Station",
+  "assetId": "molen.worldgen.structure.kansas_city_union_station",
+  "wikidataId": "Q7886071",
+  "category": "station",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -94.5853579,
+    "latitude": 39.084728
+  },
+  "visualBrief": "Kansas City's Beaux-Arts station of 1914: a tall limestone Grand Hall whose front has three great round arches between giant banded columns under a deep cornice and tiled gable, lower two-storey wings with end pavilions, the long waiting room running north over the tracks, and Science City's gray sawtooth roof beside it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yu/kansas_city_union_station/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Kansas_City,_MO_Union_Station_(3557621442).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kansas_City_Union_Station,_from_the_tower_(14635653101).jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior,_Union_Station_(Kansas_City)_-_DSC07825.JPG",
+    "https://commons.wikimedia.org/wiki/File:Jrb_kansas_city_union_station_downtown_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Union_Station_(7638155320).jpg",
+    "https://en.wikipedia.org/wiki/Kansas_City_Union_Station"
+  ],
+  "dimensions": [
+    {
+      "fact": "Grand Hall ceiling 95 ft (29 m); 850,000 sq ft",
+      "source": "https://en.wikipedia.org/wiki/Kansas_City_Union_Station"
+    },
+    {
+      "fact": "The Grand Hall's front is 80.8 m wide, the whole front with its wings 155 m, the waiting room 50.5 m wide and reaching 111 m north of the hall",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Entablature at 24.2 m, cornice 29.6 m, roof ridge 40 m, wings 13 to 17 m: scaled from the mapped 80.8 m front over a frontal photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Kansas_City,_MO_Union_Station_(3557621442).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 242.9,
+    "anchor": [
+      -94.5853579,
+      39.084728
+    ],
+    "heading": 0.310669,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement before the front (242.9 m in the World's elevation data). The ground falls about 5 m toward the tracks in the north, as it does in reality; walls go to -6.2 m, so nothing is levelled.",
+    "bounds": [
+      -94.586653,
+      39.0843628,
+      -94.5843781,
+      39.086167
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -38.5,
+          19.7
+        ],
+        [
+          -38.5,
+          17.2
+        ],
+        [
+          -79.2,
+          17.2
+        ],
+        [
+          -79.2,
+          5.9
+        ],
+        [
+          -108,
+          5.9
+        ],
+        [
+          -108,
+          -29.7
+        ],
+        [
+          -79,
+          -29.7
+        ],
+        [
+          -79,
+          -43.7
+        ],
+        [
+          -92.2,
+          -51.8
+        ],
+        [
+          -92.8,
+          -68.2
+        ],
+        [
+          -78,
+          -77.3
+        ],
+        [
+          -65,
+          -69.7
+        ],
+        [
+          -63.6,
+          -69.7
+        ],
+        [
+          -63.6,
+          -76.6
+        ],
+        [
+          -59,
+          -76.6
+        ],
+        [
+          -59,
+          -144.8
+        ],
+        [
+          -23.4,
+          -144.8
+        ],
+        [
+          -23.4,
+          -158.2
+        ],
+        [
+          30.4,
+          -158.2
+        ],
+        [
+          30.4,
+          -47.6
+        ],
+        [
+          45.8,
+          -47.6
+        ],
+        [
+          45.8,
+          -31.2
+        ],
+        [
+          83.4,
+          -31.2
+        ],
+        [
+          83.4,
+          17.2
+        ],
+        [
+          45.8,
+          17.2
+        ],
+        [
+          45.8,
+          19.7
+        ],
+        [
+          31.6,
+          19.7
+        ],
+        [
+          31.6,
+          24.6
+        ],
+        [
+          18.6,
+          24.6
+        ],
+        [
+          18.6,
+          19.7
+        ],
+        [
+          -10.9,
+          19.7
+        ],
+        [
+          -10.9,
+          24.6
+        ],
+        [
+          -24.1,
+          24.6
+        ],
+        [
+          -24.1,
+          19.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Origin inside the Grand Hall, +Z the front toward Pershing Road, +X toward Main Street. The outline runs 1.5 m or more outside every mapped part of the station, Science City, the theater block and the glass pavilion."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9yu/kansas_city_union_station/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.85
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "the-front",
+      "position": [
+        3.6,
+        14,
+        125
+      ],
+      "lookAt": [
+        3.6,
+        17,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-memorial",
+      "position": [
+        -90,
+        70,
+        170
+      ],
+      "lookAt": [
+        -8,
+        10,
+        -20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "the-arches",
+      "position": [
+        26,
+        4,
+        48
+      ],
+      "lookAt": [
+        2,
+        14,
+        16
+      ],
+      "fov": 55
+    },
+    {
+      "name": "science-city",
+      "position": [
+        -135,
+        55,
+        -150
+      ],
+      "lookAt": [
+        -20,
+        8,
+        -70
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Carving is reduced to discs, blocks and plain courses; interiors are not built and the windows are dark.",
+    "The backs of the wings and the north end of the waiting room are simplified; no photograph of them was found.",
+    "Science City's walls are plain and its height (9.6 m to the eaves) is estimated.",
+    "The platforms, the footbridge over the tracks and the glazed link to the east are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -106.4000015258789,
+      -6.199999809265137,
+      -156.83999633789062
+    ],
+    "max": [
+      81.75,
+      42.599998474121094,
+      23.15999984741211
+    ]
+  },
+  "size": [
+    188.1500015258789,
+    48.79999828338623,
+    179.99999618530273
+  ],
+  "mesh": {
+    "triangles": 31225,
+    "vertices": 61881,
+    "materials": 4,
+    "bytes": 2605120,
+    "sha256": "sha256:62e15e68b9cad95ba406a9af0c244e6672edd496789eeccb6e9da2405a0f13d3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

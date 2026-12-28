@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -648,8 +649,8 @@ function build(out, level) {
   spire(out, level);
 }
 
-export const buildSkyline = (out) => distant(out, false);
-export const buildDistrict = (out) => distant(out, true);
+export const buildSkyline = layered((out) => distant(out, false));
+export const buildDistrict = layered((out) => distant(out, true));
 export const buildStreet = (out) => build(out, 2);
 export const buildCloseup = (out) => build(out, 3);
 export const buildMaster = (out) => build(out, 4);

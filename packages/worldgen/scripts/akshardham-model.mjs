@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { akshardhamCandidateId, buildAkshardham } from './akshardham-mandir-model.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -64,9 +65,9 @@ function build(out, d) {
   );
 }
 export const buildAkshardhamSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
-  buildAkshardhamDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
-  buildAkshardhamStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
-  buildAkshardhamCloseup = outward((o) => build(o, 3));
+  buildAkshardhamDistrict = layered(outward((o) => build(o, 1), { maxTriangles: 4000 })),
+  buildAkshardhamStreet = layered(outward((o) => build(o, 2), { maxTriangles: 16000 })),
+  buildAkshardhamCloseup = layered(outward((o) => build(o, 3)));
 export const akshardhamStudy = {
   id: 'akshardham',
   key: 'akshardham',

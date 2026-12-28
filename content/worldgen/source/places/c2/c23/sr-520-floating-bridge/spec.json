@@ -11,7 +11,7 @@
   "importOptions": {
     "optimize": false
   },
-  "visualBrief": "Original stylized floating-section study: segmented longitudinal and stability pontoons, 20-foot raised deck, six lanes, median, north side path and railings. Water-level center pivot, +X east along bridge, -Z north toward path, +Y up. Approach spans use the viewer's procedural bridge renderer.",
+  "visualBrief": "Original stylized floating-section study: segmented longitudinal and stability pontoons, 20-foot raised deck, six lanes, median, north side path railings and four terminal sentinels. Water-level center pivot, +X east along bridge, -Z north toward path, +Y up. Approach spans use the viewer's procedural bridge renderer.",
   "qaCameras": [
     {
       "name": "deck-and-path",
@@ -47,32 +47,49 @@
         60
       ],
       "lookAt": [
-        1130,
-        4,
+        1142,
+        12,
         0
       ]
     },
     {
       "name": "whole-section",
       "position": [
-        900,
-        260,
-        820
+        310,
+        580,
+        2020
       ],
       "lookAt": [
         0,
         0,
         0
       ]
+    },
+    {
+      "name": "west-sentinels",
+      "position": [
+        -1240,
+        20,
+        -52
+      ],
+      "lookAt": [
+        -1156,
+        11,
+        1
+      ]
     }
   ],
   "mediumFiContext": {
-    "scale": 2,
-    "far": 3200,
+    "scale": 1.65,
+    "far": 4500,
+    "groundY": -30,
+    "water": {
+      "path": "water-review.json"
+    },
     "focus": {
       "center": [
+        1100,
         0,
-        5,
         0
       ]
     }

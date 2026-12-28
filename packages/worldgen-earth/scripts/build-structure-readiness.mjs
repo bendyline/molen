@@ -24,9 +24,19 @@ import { readStructurePlacements } from './placement-sources.mjs';
 import { readinessRefresh } from './readiness-refresh.mjs';
 import { readinessSourceIdentity } from './readiness-source-identity.mjs';
 import { reviewedCategoryRules } from './reviewed-category-rules.mjs';
+import {
+  currentSupplement,
+  retainedPreviews,
+  reviewedFramesMatch,
+  supplementPath,
+} from './reviewed-frames.mjs';
 import { reviewedNativeWater } from './reviewed-native-water.mjs';
 import { reviewedProposalPlacement } from './reviewed-proposal-placement.mjs';
-import { nativePointSourcePath, reviewedSourceMapFrame } from './reviewed-source-map-frame.mjs';
+import {
+  nativePointSourcePath,
+  reviewedOrientationFrame,
+  reviewedSourceMapFrame,
+} from './reviewed-source-map-frame.mjs';
 import { subterraneanIdentityResolved } from './reviewed-subterranean-placement.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -57,15 +67,7 @@ async function imageFiles(directory) {
       throw error;
     },
   );
-  const paths = [];
-  for (const entry of entries) {
-    const path = `${directory}/${entry.name}`;
-    if (entry.isDirectory() && entry.name === 'shots') paths.push(...(await imageFiles(path)));
-    else if (entry.isDirectory() && directory.includes('/shots'))
-      paths.push(...(await imageFiles(path)));
-    else if (entry.isFile() && /\.(png|webp|jpg)$/i.test(entry.name)) paths.push(path);
-  }
-  return paths;
+  return retainedPreviews(entries).map((name) => `${directory}/${name}`);
 }
 const collectionPath = 'content/worldgen/source/structure-catalog/collections.json';
 const collectionBytes = await bytes(collectionPath);
@@ -114,7 +116,6 @@ async function modelReadiness(candidate, geo) {
   const sourceManifest = sourceManifestBytes ? JSON.parse(sourceManifestBytes) : undefined;
   const qa = reviewBytes ? JSON.parse(reviewBytes) : undefined;
   const spec = specBytes ? JSON.parse(specBytes) : undefined;
-  const capture = captureBytes ? JSON.parse(captureBytes) : undefined;
   // Reviews bind to the model's inputs, not to GLB bytes, so a rebuild on any machine keeps them.
   const inputHash = sourceManifest
     ? await modelInputHash(resolve(root, sourceDirectory), asset)
@@ -127,33 +128,65 @@ async function modelReadiness(candidate, geo) {
   const reviewMatches = Boolean(source && runtime && accepted.has(qa?.inputHash));
   // A model hash alone does not bind a review to the actual renders the reviewer saw.
   // Keep the report and every reviewed frame in the evidence chain as well.
-  const reviewedFrames = qa?.visualReview?.inspectedFrames ?? [];
-  let capturesMatch = Boolean(
-    captureBytes &&
-      matchesEvidenceText(captureBytes, qa?.captureReportHash) &&
+  const readImage = (path) => bytes(`${sourceDirectory}/${path}`);
+  const documents = sourceManifest?.files?.documents ?? [];
+  const supplementBytes = documents.includes('review-supplement.json')
+    ? await bytes(`${sourceDirectory}/review-supplement.json`)
+    : undefined;
+  const supplement = currentSupplement({
+    supplement: supplementBytes && JSON.parse(supplementBytes),
+    reviewBytes,
+    source,
+    runtime,
+    sidecar,
+    inputHash,
+  });
+  const readSupplementImage = (path) => readImage(supplementPath(path));
+  // Only the indicated scopes use new reports. In particular, a new visual
+  // inspection cannot grant geographic, identity or fidelity approval.
+  const visual = supplement?.visualReview;
+  const portableBytes = visual
+    ? await bytes(`${sourceDirectory}/capture-supplement.json`)
+    : captureBytes;
+  const capture = portableBytes ? JSON.parse(portableBytes) : undefined;
+  const currentCapture = (report) =>
+    report?.assetId === asset &&
+    report.inputHash === inputHash &&
+    report.sourceHash === supplement.sourceHash &&
+    report.runtimeHash === supplement.runtimeHash;
+  const capturesMatch = Boolean(
+    portableBytes &&
+      matchesEvidenceText(
+        portableBytes,
+        visual ? visual.captureReportHash : qa?.captureReportHash,
+      ) &&
+      (!visual || currentCapture(capture)) &&
       accepted.has(capture?.inputHash) &&
-      reviewedFrames.length > 0,
+      (await reviewedFramesMatch(
+        visual ?? qa?.visualReview,
+        capture?.frames,
+        visual ? readSupplementImage : readImage,
+      )),
   );
-  for (const path of reviewedFrames) {
-    const frame = capture?.frames?.find((entry) => entry.path === path);
-    const image = frame ? await bytes(`${sourceDirectory}/${path}`) : undefined;
-    if (!image || hash(image) !== frame.hash) capturesMatch = false;
-  }
-  const sharedCaptureBytes = await bytes(`${sourceDirectory}/shared-capture-report.json`);
+  const secondary = supplement?.sharedSurfaceReview;
+  const sharedReview = secondary ?? qa?.sharedSurfaceReview;
+  const sharedCaptureBytes = await bytes(
+    `${sourceDirectory}/${secondary ? 'shared-capture-supplement' : 'shared-capture-report'}.json`,
+  );
   const sharedCapture = sharedCaptureBytes ? JSON.parse(sharedCaptureBytes) : undefined;
-  const sharedFrames = qa?.sharedSurfaceReview?.inspectedFrames ?? [];
   const needsSharedReview = (spec?.sharedSurfaces?.length ?? 0) > 0;
   let sharedMatches = Boolean(
     sharedCaptureBytes &&
-      matchesEvidenceText(sharedCaptureBytes, qa?.sharedSurfaceReview?.captureReportHash) &&
+      matchesEvidenceText(sharedCaptureBytes, sharedReview?.captureReportHash) &&
+      (!secondary ||
+        (currentCapture(sharedCapture) && sharedCapture.placementHash === placementHash)) &&
       accepted.has(sharedCapture?.inputHash) &&
-      sharedFrames.length > 0,
+      (await reviewedFramesMatch(
+        sharedReview,
+        sharedCapture?.frames,
+        secondary ? readSupplementImage : readImage,
+      )),
   );
-  for (const path of sharedFrames) {
-    const frame = sharedCapture?.frames?.find((entry) => entry.path === path);
-    const image = frame ? await bytes(`${sourceDirectory}/${path}`) : undefined;
-    if (!image || hash(image) !== frame.hash) sharedMatches = false;
-  }
   for (const graph of Object.values(sharedCapture?.materialGraphs ?? {})) {
     const data = await bytes(`content/worldgen/${graph.path}`);
     if (!matchesEvidenceText(data, graph.hash)) sharedMatches = false;
@@ -176,6 +209,7 @@ async function modelReadiness(candidate, geo) {
       readImage: (path) => bytes(`${sourceDirectory}/${path}`),
     }));
   const proposalMapPath = spec?.geographicProposal?.mapEvidence;
+  const proposalSupplement = supplement?.geographicReview ? supplement : undefined;
   const proposalReviewed =
     reviewMatches &&
     placement?.status === 'proposal' &&
@@ -188,8 +222,13 @@ async function modelReadiness(candidate, geo) {
       sidecar,
       qa,
       reportBytes: await bytes(`${sourceDirectory}/placement-report.json`),
+      supplement: proposalSupplement,
+      recheckBytes:
+        proposalSupplement && documents.includes('placement-recheck.json')
+          ? await bytes(`${sourceDirectory}/placement-recheck.json`)
+          : undefined,
       mapBytes: await bytes(`${sourceDirectory}/${proposalMapPath}`),
-      readImage: (path) => bytes(`${sourceDirectory}/${path}`),
+      readImage,
     }));
   const geographicReviewed =
     reviewMatches &&
@@ -199,37 +238,63 @@ async function modelReadiness(candidate, geo) {
     qa.geographicReview?.status === 'passed' &&
     qa.geographicReview?.placementHash === placementHash;
   const fidelityTarget = spec?.fidelityTarget === 'medium-fi' ? 'medium-fi' : 'maximum';
+  const extraContext = supplement?.mediumFiReview;
   const mediumFiReviewed =
     fidelityTarget === 'medium-fi' &&
     sidecar &&
     (await reviewedMediumFi({
-      qa,
-      reportBytes: await bytes(`${sourceDirectory}/medium-fi-report.json`),
+      qa: extraContext ? supplement : qa,
+      reportBytes: await bytes(
+        `${sourceDirectory}/${extraContext ? 'medium-fi-supplement' : 'medium-fi-report'}.json`,
+      ),
       sidecar,
-      readImage: (path) => bytes(`${sourceDirectory}/${path}`),
+      readImage: extraContext ? readSupplementImage : readImage,
     }));
+  const fidelity =
+    fidelityTarget === 'medium-fi' && extraContext && supplement.fidelityReview
+      ? supplement.fidelityReview
+      : qa?.fidelityReview;
   const fidelityReviewed =
     reviewMatches &&
-    qa.fidelityReview?.target === fidelityTarget &&
+    fidelity?.target === fidelityTarget &&
     (fidelityTarget !== 'medium-fi' || mediumFiReviewed) &&
-    qa.fidelityReview?.status === 'passed' &&
-    typeof qa.fidelityReview?.notes === 'string' &&
-    qa.fidelityReview.notes.trim().length > 0;
+    fidelity?.status === 'passed' &&
+    typeof fidelity.notes === 'string' &&
+    fidelity.notes.trim().length > 0;
   const sourceFrameBytes =
       spec?.geographicProposal?.mapGeometrySource === 'map-frame.json'
         ? await bytes(`${sourceDirectory}/map-frame.json`)
         : undefined,
     nativePointFile = nativePointSourcePath(sourceFrameBytes);
-  const localFrame = reviewedSourceMapFrame({
-    frameBytes: sourceFrameBytes,
-    nativeNodeBytes: nativePointFile
-      ? await bytes(`${sourceDirectory}/${nativePointFile}`)
-      : undefined,
-    sourceManifest,
-    spec,
-    placement,
-    geographicReviewed,
-  });
+  const orientation = supplement?.orientationReview;
+  const correctedFrame =
+    orientation &&
+    secondary &&
+    sharedReviewed &&
+    reviewedOrientationFrame({
+      review: orientation,
+      placementHash,
+      capture: sharedCapture,
+      originalFrame: sourceFrameBytes,
+      placementReport: await bytes(`${sourceDirectory}/placement-report.json`),
+      frameBytes: await bytes(`${sourceDirectory}/map-frame-supplement.json`),
+      sourceManifest,
+      spec,
+      placement,
+      geographicReviewed,
+    });
+  const localFrame =
+    correctedFrame ||
+    reviewedSourceMapFrame({
+      frameBytes: sourceFrameBytes,
+      nativeNodeBytes: nativePointFile
+        ? await bytes(`${sourceDirectory}/${nativePointFile}`)
+        : undefined,
+      sourceManifest,
+      spec,
+      placement,
+      geographicReviewed,
+    });
   const recommendation = reviewedById.get(candidate.id);
   const rejected =
     recommendation?.original.wikidataId === candidate.wikidataId ? recommendation : undefined;
@@ -237,6 +302,8 @@ async function modelReadiness(candidate, geo) {
     spec?.geographicProposal?.status === 'native-terrain-and-hydrology'
       ? 'models/landscape.json'
       : 'models/lake-terrain.json';
+  const waterSupplement =
+    supplement?.nativeWaterReview && documents.includes('native-water-supplement.jpg');
   const nativeWater =
     reviewMatches &&
     rejected?.reasonCode === 'natural-feature' &&
@@ -245,11 +312,13 @@ async function modelReadiness(candidate, geo) {
     !hasUsableStructurePlacement(placement) &&
     reviewedNativeWater({
       spec,
-      qa,
+      qa: waterSupplement ? supplement : qa,
       anchor: geo.referenceAnchor,
       waterFeatures: waterFeatures.features,
       mapBytes: await bytes(`${sourceDirectory}/${nativeMap}`),
-      previewBytes: await bytes(`${sourceDirectory}/native-preview.webp`),
+      previewBytes: await bytes(
+        `${sourceDirectory}/${waterSupplement ? 'native-water-supplement.jpg' : 'native-preview.webp'}`,
+      ),
     });
   const blockers = [];
   if (
@@ -265,7 +334,7 @@ async function modelReadiness(candidate, geo) {
       geographicReviewed,
       sharedReviewed,
       runtimeHash: sidecar?.hash,
-      inspectedFrames: sharedFrames,
+      inspectedFrames: sharedReview?.inspectedFrames ?? [],
       capture: sharedCapture,
     })
   )
@@ -339,8 +408,10 @@ async function modelReadiness(candidate, geo) {
       ...(localFrame
         ? {
             sourceFrame: {
-              path: `${sourceDirectory}/map-frame.json`,
-              hash: spec.geographicProposal.mapGeometryHash,
+              path: `${sourceDirectory}/${correctedFrame ? orientation.mapGeometrySource : 'map-frame.json'}`,
+              hash: correctedFrame
+                ? orientation.mapGeometryHash
+                : spec.geographicProposal.mapGeometryHash,
               sourceUrl: localFrame.sourceUrl,
             },
           }
@@ -368,6 +439,7 @@ async function modelReadiness(candidate, geo) {
       placementHash,
     },
     visualQa: {
+      ...(supplement ? { supplement: `${sourceDirectory}/review-supplement.json` } : {}),
       captureFiles: images.map(plainPath),
       captureFilesExist: images.length > 0,
       reviewedCaptureHashesMatch: capturesMatch,
@@ -378,13 +450,16 @@ async function modelReadiness(candidate, geo) {
       target: fidelityTarget,
       hashBoundReviewPassed: fidelityReviewed,
       declaredQuality: spec?.quality ?? null,
-      notes: qa?.fidelityReview?.notes ?? null,
+      notes: fidelity?.notes ?? null,
     },
     sharedSurfaceQa: {
       required: needsSharedReview,
       reviewedCaptureHashesMatch: sharedMatches,
       hashBoundReviewPassed: sharedReviewed,
-      captureFiles: sharedCapture?.frames?.map((frame) => `${sourceDirectory}/${frame.path}`) ?? [],
+      captureFiles:
+        sharedCapture?.frames?.map(
+          ({ path }) => `${sourceDirectory}/${secondary ? supplementPath(path) : path}`,
+        ) ?? [],
     },
     ...(rejected
       ? {

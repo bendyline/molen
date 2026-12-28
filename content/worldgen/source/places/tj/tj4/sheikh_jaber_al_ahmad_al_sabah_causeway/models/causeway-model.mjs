@@ -404,6 +404,56 @@ function deck(out, section, lane, d) {
       if (sides[k - 1] !== sides[k]) across(breaks[k], sides[k - 1] ? -1 : 1, false);
 }
 
+// A short off-axis cap follows the girder where a surface road occupies
+// the usual pier position. Five northbound caps span both roads
+// and bear on the corresponding southbound shafts.
+function roadSupport(out, section, lane, row, head, d) {
+  const [station, x, z, y, dx, dz, floor] = row;
+  const deckRow = at(lane, station);
+  const soffit = y - depth(section, lane, station, false);
+  const across = head.acrossTo !== undefined;
+  const height = across ? 1.87 : 1.55;
+  const top = soffit + 0.065;
+  const bearing = top - height / 2;
+  const shaftTop = top - height + 0.25;
+  const n = [4, 6, 8, 12, 14][d];
+  const ring = (h, r) =>
+    Array.from({ length: n }, (_, j) => {
+      const angle = (2 * Math.PI * j) / n;
+      return [x + Math.cos(angle) * r, h, z - Math.sin(angle) * r];
+    });
+  loft(out, 'concrete', [ring(floor, 1.46), ring(shaftTop, 1.37)], color.pier);
+  let a, b;
+  if (across) {
+    const mate = section.lanes[1].piers[head.acrossTo];
+    const rise = mate[3] - y;
+    a = point(row, 1.57, bearing - y);
+    b = [mate[1], bearing + rise, mate[2]];
+  } else {
+    const offset = (deckRow[2] - z) * dx - (deckRow[1] - x) * dz;
+    a = point(row, Math.min(-1.56, offset - 2.6), bearing - y);
+    b = point(row, Math.max(1.56, offset + 2.6), bearing - y);
+  }
+  beam(out, 'concrete', a, b, 3.08, height, color.cap);
+}
+
+// The native approach joins at deck height above the sloping bank. Leave
+// room for its road surface, carrying the shoulder across the skew cut.
+function approachSeat(out, lane) {
+  const { length, halfWidth, drop, depth } = lane.approachSeat;
+  const end = lane.centerline.at(-1);
+  const y = -drop - depth / 2;
+  beam(
+    out,
+    'concrete',
+    point(end, 0, y, -0.28),
+    point(end, 0, y, length),
+    2 * halfWidth,
+    depth,
+    color.concrete,
+  );
+}
+
 function pier(out, section, lane, row, d) {
   const [, x, z, y, dx, dz, foundation] = row;
   const steel = lane.steel.some(([a, b]) => row[0] >= a - 0.01 && row[0] <= b + 0.01);
@@ -678,9 +728,12 @@ export function buildCausewaySection(out, level, id) {
           ? 2
           : 1;
     for (let j = 0; j < lane.piers.length; j++) {
-      if (j % stride === 0 || j === lane.piers.length - 1)
-        pier(out, section, lane, lane.piers[j], d);
+      if (j % stride !== 0 && j !== lane.piers.length - 1) continue;
+      const head = lane.roadCrossheads?.find((h) => h.pier === j);
+      if (head) roadSupport(out, section, lane, lane.piers[j], head, d);
+      else pier(out, section, lane, lane.piers[j], d);
     }
+    if (lane.approachSeat) approachSeat(out, lane);
     // On the narrow ramps the pale parapets are a large part of the view, so they stay to the last level.
     if (d >= 1 || small) parapet(out, lane, d);
     if (d >= 2) marking(out, lane, d);

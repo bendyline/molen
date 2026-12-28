@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bracken_cave",
+  "kind": "static-structure",
+  "title": "Bracken Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bracken_cave",
+        "output": "assets/places/9v/9v6/bracken_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1dd803133afd1fa4768bba910097c1928688d84d411f7c63deed3cc485ae55c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bracken_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

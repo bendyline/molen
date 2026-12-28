@@ -55,6 +55,12 @@ bundle.
    `node packages/worldgen/scripts/generate-lighthouse-models.mjs --ids=roter_sand`.
 3. For a new bundle, regenerate `index-structure-sources.mjs`, then import with
    `node packages/worldgen/scripts/import-and-register-structures.mjs --ids=roter_sand`.
+   After editing a placement or terrain, run
+   `node packages/worldgen-earth/scripts/build-placement-catalogs.mjs` before capturing.
+   It checks the shared terrain files and validates the placements. For a bridge, keep each
+   numeric OSM way ID together with its Protomaps ID (`way + 2 ** 45`) in the same deck's
+   `bridgeFeatureIds` or `approachFeatureIds`. Update the recipe too if it supplies those IDs.
+   For terrain formatting alone, run `pnpm exec biome check content/earth/terrain`.
 4. Capture portable and viewer/shared-material views, inspect the actual images, and record
    QA bound to the model's `inputHash` (the readiness ledger lists it per model). Check walls,
    roofs and distinctive accents against the daylight references at the same time. For older
@@ -64,12 +70,23 @@ bundle.
    commercial map imagery (see [Commercial map imagery](../../ASSET-PACKS.md#commercial-map-imagery)). A flat test terrain capture
    verifies transforms, not real terrain or tides.
 5. Regenerate the source and authoring indexes, readiness ledger and galleries. The commands are
-   listed below. `pnpm source:check` checks the source bundles and authoring index. Refresh the
-   ledger with `--ids=` for the models you changed: captured `shots/` stay on the machine that
-   took them, so a full rebuild in another checkout unbinds every review whose frames it lacks.
+   listed below. `pnpm source:check` checks the source bundles and authoring index. Use
+   `--ids=` for a partial refresh. Run the readiness builder without that flag to refresh
+   the full ledger, then with `--check` to verify it.
 6. Run `pnpm assets:build` and `pnpm assets:check`, review the changed metadata, and run the
    repository checks. The owner commits the source; there is no lock file. CI builds the bundle
    for the new inputs and publishes it from `main`.
+
+Keep the original approval and its reports. For an approved review, the checker can verify
+missing local frames under `shots/` and `medium-fi/` against the signed-off report and its
+recorded frame hashes. It still checks each available image against its hash. A missing
+report, a missing required preview or mismatched image bytes fail the check.
+
+If an older review lacks required views, capture and inspect the missing scope against the
+current model. Register `review-supplement.json` and its reports in the bundle's documents.
+The supplement records the original review hash, current model inputs and both GLB hashes.
+Store its local frames in `shots/supplement/` or `medium-fi/supplement/`. The checker uses
+the supplement only for the reviewed scopes and keeps the full checklist for each.
 
 ```sh
 node packages/worldgen/scripts/index-structure-sources.mjs

@@ -1,0 +1,974 @@
+{
+  "id": "baluarte_bridge",
+  "planId": "baluarte_bridge",
+  "title": "Baluarte Bridge",
+  "assetId": "molen.worldgen.structure.baluarte_bridge",
+  "wikidataId": "Q805835",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.759993,
+    "latitude": 23.534124
+  },
+  "visualBrief": "The cable-stayed bridge that carries the Durango-Mazatlan motorway over the gorge of the Baluarte river since 2012-2013, 403 m above the water: a 520 m span between two concrete pylons, whose legs spread like a V under the road and lean together above it into twin shafts, 152 stays in fans on both sides, a deck of green steel in the middle and of concrete beside the pylons, tall two-legged piers on both slopes, the mouth of the tunnel at the eastern end and twin viaducts on hammerhead piers in the west.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9s/9sh/baluarte_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pte_Baluarte_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico7.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_carretera_Durango-Mazatlán.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baluarte_Bridge_(24396380090).jpg",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Baluarte_Bridge",
+    "https://www.openstreetmap.org/way/144357250"
+  ],
+  "dimensions": [
+    {
+      "fact": "Length 1,124 m, main span 520 m, 12 supports, 403 m above the river, 152 stays, four lanes, slope up to 5 %",
+      "source": "https://en.wikipedia.org/wiki/Baluarte_Bridge"
+    },
+    {
+      "fact": "The western shaft appears about 66 pixels above deck across an apparent span of about 350 pixels in the gorge photo scaled to 640 pixels wide. Adopt 100 m above deck, rounding 520 × 66 / 350 to tens of metres. Perspective makes this approximate.",
+      "source": "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico1.jpg"
+    },
+    {
+      "fact": "The photo shows green girders inside the span, pale end sections and paired concrete legs. Allow roughly one tenth of the span at each end, rounded to 50 m, with 100 steel bays in the remaining 420 m. Model the crosshead bottom two girder depths below the road, the gap between pier legs at about two thirds of deck width, and the V opening from roughly 35 m below deck. Fit feet to terrain.",
+      "source": "https://commons.wikimedia.org/wiki/File:Puente_Baluarte,_Mexico5.jpg"
+    },
+    {
+      "fact": "Line of both carriageways, from the tunnel to the western shelf",
+      "source": "https://www.openstreetmap.org/way/144357250"
+    },
+    {
+      "fact": "Places of the pylons and piers: fitted to two photographs and to a winter satellite scene, held to the published lengths",
+      "source": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1000,
+    "anchor": [
+      -105.759993,
+      23.534124
+    ],
+    "heading": 0.395437,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 1,000 m above the sea. Pylons and piers go down 5 to 7 m below the lowest ground of the World at their feet; the eastern abutment and the western shelf are graded under the road.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "source": "https://www.openstreetmap.org/way/144357250",
+    "notes": "Origin at the middle of the main span, +X to Durango. replaceRoads takes both mapped carriageways of the bridge off; the road meets the map at 1,082.4 m in the west and runs into the mapped tunnel at 1,144.6 m in the east.",
+    "bounds": [
+      -105.7689789,
+      23.5306458,
+      -105.754982,
+      23.537424
+    ],
+    "replaceRoads": {
+      "length": 1451.98,
+      "width": 15,
+      "outline": [
+        [
+          -916.9,
+          -149.7
+        ],
+        [
+          -899.81,
+          -149.7
+        ],
+        [
+          -880.35,
+          -148.78
+        ],
+        [
+          -864.81,
+          -147.12
+        ],
+        [
+          -848.67,
+          -144.12
+        ],
+        [
+          -831.55,
+          -139.71
+        ],
+        [
+          -815.9,
+          -134.81
+        ],
+        [
+          -797.95,
+          -128.38
+        ],
+        [
+          -778.83,
+          -120.2
+        ],
+        [
+          -759.17,
+          -110.32
+        ],
+        [
+          -738.8,
+          -98.87
+        ],
+        [
+          -720.57,
+          -87.63
+        ],
+        [
+          -688.9,
+          -67.08
+        ],
+        [
+          -664.97,
+          -51.32
+        ],
+        [
+          -644.91,
+          -38.99
+        ],
+        [
+          -598.5,
+          -17.69
+        ],
+        [
+          -579.17,
+          -11.23
+        ],
+        [
+          -559.43,
+          -6.6
+        ],
+        [
+          -539.75,
+          -3.64
+        ],
+        [
+          -515,
+          -3.05
+        ],
+        [
+          420,
+          -3.05
+        ],
+        [
+          440.13,
+          -2.55
+        ],
+        [
+          460.23,
+          -1.34
+        ],
+        [
+          480.28,
+          0.46
+        ],
+        [
+          501.78,
+          2.46
+        ],
+        [
+          500.39,
+          17.4
+        ],
+        [
+          478.91,
+          15.4
+        ],
+        [
+          459.11,
+          13.62
+        ],
+        [
+          439.49,
+          12.44
+        ],
+        [
+          419.99,
+          11.95
+        ],
+        [
+          -515.01,
+          11.95
+        ],
+        [
+          -540.96,
+          11.31
+        ],
+        [
+          -562.26,
+          8.13
+        ],
+        [
+          -583.27,
+          3.19
+        ],
+        [
+          -604.33,
+          -3.87
+        ],
+        [
+          -651.69,
+          -25.61
+        ],
+        [
+          -673.03,
+          -38.68
+        ],
+        [
+          -697.1,
+          -54.52
+        ],
+        [
+          -728.63,
+          -74.97
+        ],
+        [
+          -746.4,
+          -85.93
+        ],
+        [
+          -766.23,
+          -97.08
+        ],
+        [
+          -785.17,
+          -106.6
+        ],
+        [
+          -803.45,
+          -114.42
+        ],
+        [
+          -820.7,
+          -120.59
+        ],
+        [
+          -835.65,
+          -125.29
+        ],
+        [
+          -851.93,
+          -129.48
+        ],
+        [
+          -866.99,
+          -132.28
+        ],
+        [
+          -881.45,
+          -133.82
+        ],
+        [
+          -900.19,
+          -134.7
+        ],
+        [
+          -916.9,
+          -134.7
+        ]
+      ],
+      "deckHeights": [
+        82.35,
+        144.55
+      ],
+      "deckEndpoints": [
+        [
+          -916.9,
+          -142.2
+        ],
+        [
+          501.09,
+          9.93
+        ]
+      ],
+      "deckProfile": [
+        [
+          -916.9,
+          82.35,
+          -142.2
+        ],
+        [
+          -900,
+          82.56,
+          -142.2
+        ],
+        [
+          -880.9,
+          82.79,
+          -141.3
+        ],
+        [
+          -865.9,
+          82.97,
+          -139.7
+        ],
+        [
+          -850.3,
+          83.16,
+          -136.8
+        ],
+        [
+          -833.6,
+          83.37,
+          -132.5
+        ],
+        [
+          -818.3,
+          83.55,
+          -127.7
+        ],
+        [
+          -800.7,
+          83.77,
+          -121.4
+        ],
+        [
+          -782,
+          84.05,
+          -113.4
+        ],
+        [
+          -762.7,
+          84.42,
+          -103.7
+        ],
+        [
+          -742.6,
+          84.8,
+          -92.4
+        ],
+        [
+          -724.6,
+          85.14,
+          -81.3
+        ],
+        [
+          -693,
+          85.84,
+          -60.8
+        ],
+        [
+          -669,
+          86.66,
+          -45
+        ],
+        [
+          -648.3,
+          87.37,
+          -32.3
+        ],
+        [
+          -601.41,
+          89.43,
+          -10.78
+        ],
+        [
+          -581.22,
+          90.44,
+          -4.02
+        ],
+        [
+          -560.84,
+          91.46,
+          0.77
+        ],
+        [
+          -540.35,
+          92.48,
+          3.84
+        ],
+        [
+          -515,
+          93.75,
+          4.45
+        ],
+        [
+          420,
+          140.5,
+          4.45
+        ],
+        [
+          439.81,
+          141.49,
+          4.95
+        ],
+        [
+          459.67,
+          142.48,
+          6.14
+        ],
+        [
+          479.59,
+          143.48,
+          7.93
+        ],
+        [
+          501.09,
+          144.55,
+          9.93
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184516446082,
+        144357250
+      ],
+      "additionalDecks": [
+        {
+          "length": 1450.18,
+          "width": 15,
+          "outline": [
+            [
+              -913.79,
+              -160.1
+            ],
+            [
+              -899.62,
+              -159.69
+            ],
+            [
+              -884.04,
+              -158.56
+            ],
+            [
+              -859.66,
+              -155.6
+            ],
+            [
+              -833.38,
+              -150.08
+            ],
+            [
+              -808.81,
+              -142.91
+            ],
+            [
+              -785.49,
+              -133.96
+            ],
+            [
+              -771.84,
+              -128
+            ],
+            [
+              -760.23,
+              -122.19
+            ],
+            [
+              -723.15,
+              -101.64
+            ],
+            [
+              -675.75,
+              -71.72
+            ],
+            [
+              -657.81,
+              -59.79
+            ],
+            [
+              -639.33,
+              -48
+            ],
+            [
+              -595.51,
+              -26.06
+            ],
+            [
+              -576.72,
+              -19.79
+            ],
+            [
+              -557.74,
+              -15.33
+            ],
+            [
+              -539.05,
+              -12.51
+            ],
+            [
+              -514.99,
+              -11.95
+            ],
+            [
+              420.01,
+              -11.95
+            ],
+            [
+              440.51,
+              -11.44
+            ],
+            [
+              460.89,
+              -10.22
+            ],
+            [
+              481.09,
+              -8.4
+            ],
+            [
+              502.61,
+              -6.4
+            ],
+            [
+              501.22,
+              8.54
+            ],
+            [
+              479.72,
+              6.54
+            ],
+            [
+              459.77,
+              4.74
+            ],
+            [
+              439.87,
+              3.55
+            ],
+            [
+              420,
+              3.05
+            ],
+            [
+              -515,
+              3.05
+            ],
+            [
+              -540.24,
+              2.44
+            ],
+            [
+              -560.58,
+              -0.61
+            ],
+            [
+              -580.84,
+              -5.37
+            ],
+            [
+              -601.66,
+              -12.38
+            ],
+            [
+              -646.47,
+              -34.8
+            ],
+            [
+              -665.99,
+              -47.21
+            ],
+            [
+              -683.85,
+              -59.08
+            ],
+            [
+              -730.85,
+              -88.76
+            ],
+            [
+              -767.37,
+              -109.01
+            ],
+            [
+              -778.16,
+              -114.4
+            ],
+            [
+              -791.11,
+              -120.04
+            ],
+            [
+              -813.59,
+              -128.69
+            ],
+            [
+              -837.02,
+              -135.52
+            ],
+            [
+              -862.14,
+              -140.8
+            ],
+            [
+              -885.56,
+              -143.64
+            ],
+            [
+              -900.38,
+              -144.71
+            ],
+            [
+              -914.21,
+              -145.1
+            ]
+          ],
+          "deckHeights": [
+            82.39,
+            144.6
+          ],
+          "deckEndpoints": [
+            [
+              -914,
+              -152.6
+            ],
+            [
+              501.91,
+              1.07
+            ]
+          ],
+          "deckProfile": [
+            [
+              -914,
+              82.39,
+              -152.6
+            ],
+            [
+              -900,
+              82.56,
+              -152.2
+            ],
+            [
+              -884.8,
+              82.74,
+              -151.1
+            ],
+            [
+              -860.9,
+              83.03,
+              -148.2
+            ],
+            [
+              -835.2,
+              83.35,
+              -142.8
+            ],
+            [
+              -811.2,
+              83.64,
+              -135.8
+            ],
+            [
+              -788.3,
+              83.93,
+              -127
+            ],
+            [
+              -775,
+              84.18,
+              -121.2
+            ],
+            [
+              -763.8,
+              84.39,
+              -115.6
+            ],
+            [
+              -727,
+              85.09,
+              -95.2
+            ],
+            [
+              -679.8,
+              86.29,
+              -65.4
+            ],
+            [
+              -661.9,
+              86.91,
+              -53.5
+            ],
+            [
+              -642.9,
+              87.56,
+              -41.4
+            ],
+            [
+              -598.59,
+              89.57,
+              -19.22
+            ],
+            [
+              -578.78,
+              90.56,
+              -12.58
+            ],
+            [
+              -559.16,
+              91.54,
+              -7.97
+            ],
+            [
+              -539.65,
+              92.52,
+              -5.04
+            ],
+            [
+              -515,
+              93.75,
+              -4.45
+            ],
+            [
+              420,
+              140.5,
+              -4.45
+            ],
+            [
+              440.19,
+              141.51,
+              -3.95
+            ],
+            [
+              460.33,
+              142.52,
+              -2.74
+            ],
+            [
+              480.41,
+              143.52,
+              -0.93
+            ],
+            [
+              501.91,
+              144.6,
+              1.07
+            ]
+          ],
+          "includeConnectedApproaches": true,
+          "bridgeFeatureIds": [
+            35184909447742,
+            537358910,
+            35184564448911,
+            192360079
+          ]
+        }
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9s/9sh/baluarte_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 1.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-gorge",
+      "position": [
+        -60,
+        30,
+        520
+      ],
+      "lookAt": [
+        20,
+        130,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "eastern-pylon-and-tunnel",
+      "position": [
+        120,
+        190,
+        330
+      ],
+      "lookAt": [
+        330,
+        135,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "on-the-road",
+      "position": [
+        -330,
+        106,
+        3.6
+      ],
+      "lookAt": [
+        -200,
+        113,
+        4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "western-piers",
+      "position": [
+        -760,
+        60,
+        190
+      ],
+      "lookAt": [
+        -440,
+        75,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-high-above",
+      "position": [
+        -900,
+        700,
+        900
+      ],
+      "lookAt": [
+        -60,
+        90,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The World's gorge is filled in: its river lies about 80 m too high and the ground under the tall western piers up to 55 m, so the bridge stands some 305 m over the water instead of 403 m, and the piers are shorter by what the ground hides.",
+    "The road's height above the sea is not published. It is set so that the pylons stand on the World's ground at both rims (1,132.5 m and 1,106.5 m) with the published slope of 5 %; both ends then meet the World's ground.",
+    "Places of the piers are good to about 10 m (the third one from the tunnel stands 9 m farther west than fitted, clear of the mapped track under the bridge), the spans of the side parts are evened out, and the places of the stays follow their number and the length of the deck.",
+    "The western viaducts (hammerhead piers 40 m apart) are drawn from one photograph; their length follows the mapped bridge. The real tunnel begins some 50 m farther east than the mapped one; the mouth stands where the map has it.",
+    "Lettering over the tunnel, signs, dampers of the stays and the inspection walks are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -916.9000244140625,
+      13,
+      -157.5479736328125
+    ],
+    "max": [
+      534,
+      232.5,
+      30
+    ]
+  },
+  "size": [
+    1450.9000244140625,
+    219.5,
+    187.5479736328125
+  ],
+  "mesh": {
+    "triangles": 24270,
+    "vertices": 48556,
+    "materials": 3,
+    "bytes": 2041648,
+    "sha256": "sha256:e4be9cc2f339b982eed3fb947df45304c264772d84f6467068310afc72d1b8f5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

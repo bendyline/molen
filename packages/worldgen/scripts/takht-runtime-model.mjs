@@ -458,6 +458,16 @@ function fortification(o) {
 /** Coordinates reconstructed from Huff's phase plans; individual rooms remain roofless. */
 function sanctuary(o) {
   const sky = o.detail === 'skyline';
+  if (!fine(o)) {
+    // Carry the three paved rooms across the distant levels as contiguous flags.
+    for (const bounds of [
+      [55, 11, 74, 30],
+      [42, -27, 84, -7],
+      [83, 43, 94, 60],
+    ]) {
+      cap(o, [rectangle(...bounds)], base + 0.06, 'travertine', pale);
+    }
+  }
   if (sky) {
     for (const [a, b, h, w] of [
       [[36, -46], [153, -46], 2.5, 3],

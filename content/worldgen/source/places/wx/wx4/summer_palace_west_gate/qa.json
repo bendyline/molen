@@ -77,19 +77,19 @@
     "notes": "The reviewed mesh binds shared material graphs and releases its geometry on unload. Deliberately failed loads preserve the original map."
   },
   "geographicReview": {
-    "inputHash": "sha256:f9c6b09a021b62d52eefabd6e4ce6d40388beefe0a8d9ae0519d39c09434cc62",
-    "sourceHash": "sha256:1dc39359d68cdf7f4e32c22b2986351551db47b43022724475f7d05df062a0a5",
-    "runtimeHash": "sha256:c85027472967af6ceaec25198376c6d90a7b85f2041aae486bc953157b73eb13",
-    "placementHash": "sha256:e6ca96c42269c4b7ce96086d09b90719be8a14089d6f0cf88a5f4d7fcdc21e25",
-    "reviewedOn": "2026-12-25",
-    "reviewedBy": "Claude",
-    "status": "pending",
+    "inputHash": "sha256:c51a2d44eef0698e079e3df26a8d9cd4a13008e80e2680aceede6e4f79b955ee",
+    "sourceHash": "sha256:f2f307f15e510a42b366ebad25c237878c14e49c191b104760b0f4831463aa83",
+    "runtimeHash": "sha256:474e3ea931aa07dfaad493422ca3acfa331386460110e91c39fa1cbff317f8d7",
+    "placementHash": "sha256:eb1024fbbb9c783605f9e52928e8c6d38b5471103f54e5eb30827a6abe7912eb",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "status": "passed",
     "placementId": "summer.palace.west.gate",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:e64366d4ce88c0980ff89cb37e45f044aeb4856add23954c088147012b1152ce",
-    "notes": "The gatehouse stands across the mapped way to the west entrance, its front with the lions to the west-southwest; the ticket building replaces the two mapped blocks south of it (ways 638771233, 225 m2, and 638771234, 67 m2) without remainder, and the bridge lies on the mapped footbridge way 24804798, of which the 37.7 m over the canal are left out. The gate itself is well set: base 51 m, floor 52.0 m, ground at its middle 52.3 m on the planet terrain and 51.5 m on the regional one. Pending because of the canal crossing. The model copied a false bank: its deck climbs from 54.7 m in the west to 56.7 m in the east. On the planet terrain the ground is drawn at 52.8 m in the west and 57.0 m in the east, on the regional terrain at 51.5 and 52.5 m, where the east end stands 4 m in the air. The paved walk between gate and bridge hangs 0.2 to 1.5 m over the ground (up to 2.6 m on the regional terrain). The bare-ground model GEDTM30 has 50 to 52 m for both banks. The site needs level ground of about 51 m, and then the bridge deck and the walk must be made level in the recipe."
+    "reportHash": "sha256:4f2ad8d6920f0dad3bb0ba26095604b09f6bd652dc6876deb1df97580f0d5672",
+    "notes": "Align the gate with the service road where it meets the park footway. Center the bridge on the next mapped segment, 37.7 m long. Use three roughly four-meter gate bays and a bridge of similar width. The paired lions, low shelter and exact details are generic park entrance estimates. The two mapped ticket buildings constrain their own outlines. At the 51.07 m datum the gate and approaches meet the roughly 51 m bank on both ends. The pale span crosses the mapped channel in plan. Clearances under the rails and over the canal are intentional. The 51.29 m walking surface is 29 cm above bank grade at the toes. The duplicate road span is removed, without approach hints in the sampled tile."
   },
   "fidelityReview": {
     "status": "passed",
@@ -355,5 +355,179 @@
         "drawCalls": 8
       }
     ]
+  },
+  "validationSupplement": {
+    "format": "molen/structure-qa@1",
+    "assetId": "molen.worldgen.structure.summer_palace_west_gate",
+    "status": "completed",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c51a2d44eef0698e079e3df26a8d9cd4a13008e80e2680aceede6e4f79b955ee",
+    "sourceHash": "sha256:f2f307f15e510a42b366ebad25c237878c14e49c191b104760b0f4831463aa83",
+    "runtimeHash": "sha256:474e3ea931aa07dfaad493422ca3acfa331386460110e91c39fa1cbff317f8d7",
+    "captureReportHash": "sha256:66bdd88c0ed4d3fd4176a7e5996744b36be0443624c7f4a64478fd3bc3c8067b",
+    "visualReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:66bdd88c0ed4d3fd4176a7e5996744b36be0443624c7f4a64478fd3bc3c8067b",
+      "inspectedFrames": [
+        "preview.png",
+        "shots/turntable/angle_0.png",
+        "shots/turntable/angle_1.png",
+        "shots/turntable/angle_2.png",
+        "shots/turntable/angle_3.png",
+        "shots/site.png",
+        "shots/detail.png",
+        "shots/reverse.png",
+        "shots/elevated.png"
+      ],
+      "notes": "The tiled gate, screening bays, red doors and long pale crossing form one approach. The simpler skyline keeps the roof and span. Treat the small buildings and gate details as representative. Compared with File:Garden of Harmonious Pleasures in the Summer Palace.JPG."
+    },
+    "sharedSurfaceReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:36829bf379487b6e7ccad4b1c4f92ecd2830f2ba089d935355e6e80c4bd0bcff",
+      "inspectedFrames": [
+        "shots/shared/angle-0.png",
+        "shots/shared/angle-1.png",
+        "shots/shared/angle-2.png",
+        "shots/shared/angle-3.png",
+        "shots/shared/site.png",
+        "shots/shared/detail.png",
+        "shots/shared/reverse.png",
+        "shots/shared/elevated.png",
+        "shots/shared/placement.png"
+      ],
+      "notes": "Checked the bounded placement and all shared views with reflections. Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details. The flat stage isolates the materials. See the graded views in the placement report for contact."
+    },
+    "mediumFiReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:fea5532c6fb84d0a2e736539a6012a92efef35819b8cecf2633c0c450f8fa478",
+      "inspectedFrames": [
+        "medium-fi/street-noon-economy.png",
+        "medium-fi/street-noon-high.png",
+        "medium-fi/street-late-economy.png",
+        "medium-fi/street-late-high.png",
+        "medium-fi/block-noon-economy.png",
+        "medium-fi/block-noon-high.png",
+        "medium-fi/block-late-economy.png",
+        "medium-fi/block-late-high.png",
+        "medium-fi/skyline-noon-economy.png",
+        "medium-fi/skyline-noon-high.png",
+        "medium-fi/skyline-late-economy.png",
+        "medium-fi/skyline-late-high.png",
+        "medium-fi/silhouette.png",
+        "medium-fi/site.png",
+        "medium-fi/detail.png",
+        "medium-fi/reverse.png",
+        "medium-fi/elevated.png",
+        "medium-fi/transition-skyline.png",
+        "medium-fi/transition-district.png",
+        "medium-fi/transition-street.png",
+        "medium-fi/transition-closeup.png"
+      ],
+      "notes": "Checked noon and late light, economy and high modes, the silhouette and the four level transitions. Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details."
+    },
+    "imageryReview": {
+      "status": "passed",
+      "scope": "Compared the available open imagery with the portable and shared captures. Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details.",
+      "references": [
+        {
+          "title": "File:Garden of Harmonious Pleasures in the Summer Palace.JPG",
+          "credit": "Tojan76",
+          "url": "https://commons.wikimedia.org/wiki/File:Garden_of_Harmonious_Pleasures_in_the_Summer_Palace.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "date": "2013-07-03 15:38:11",
+          "readOn": "2026-12-26",
+          "referenceImageHash": "sha256:4b4eb4195096ac6d105c15751fe0835db4c44582c05466a2578cb07e38bcd6d5",
+          "observation": "Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details."
+        },
+        {
+          "title": "File:颐和园谐趣园 - panoramio.jpg",
+          "credit": "caoyadong",
+          "url": "https://commons.wikimedia.org/wiki/File:%E9%A2%90%E5%92%8C%E5%9B%AD%E8%B0%90%E8%B6%A3%E5%9B%AD_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "date": "17 June 2012 (original upload date)",
+          "readOn": "2026-12-26",
+          "referenceImageHash": "sha256:c45950bfd7cdbee7aaeec69e9b4c98f0ff63b9e91a85171700ca776cd4748dd9",
+          "observation": "Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details."
+        }
+      ]
+    },
+    "fidelityReview": {
+      "status": "passed",
+      "target": "medium-fi",
+      "notes": "The tiled gate, screening bays, red doors and long pale crossing form one approach. The simpler skyline keeps the roof and span. Treat the small buildings and gate details as representative."
+    },
+    "runtimeLodReview": {
+      "status": "passed",
+      "recipeHash": "sha256:c912c61fef6df6d8293f5a0b045766d02816a583666cbdd7c0b0fb45b48c21f8",
+      "levels": [
+        {
+          "name": "skyline",
+          "file": "model.skyline.glb",
+          "hash": "sha256:30f21e8aad3e478eb9aa01168b5665bbcc175eb2c50c2c106dba02ef7947484f",
+          "bytes": 81644,
+          "gzipBytes": 15700,
+          "triangles": 956,
+          "cpuBytes": 74244,
+          "gpuBytes": 74244,
+          "errorMeters": 3.2,
+          "drawCalls": 6
+        },
+        {
+          "name": "district",
+          "file": "model.district.glb",
+          "hash": "sha256:2979a30134e61076c81a2db4bcd18b0353673a8423629ab4c19500afb5490277",
+          "bytes": 314984,
+          "gzipBytes": 68146,
+          "triangles": 3824,
+          "cpuBytes": 305148,
+          "gpuBytes": 305148,
+          "errorMeters": 1.3,
+          "drawCalls": 8
+        },
+        {
+          "name": "street",
+          "file": "model.street.glb",
+          "hash": "sha256:e518e58cc9d7e395883d4725a1984a77f1543a7f5591dea1aee76728c2b3ffd9",
+          "bytes": 874908,
+          "gzipBytes": 168729,
+          "triangles": 10812,
+          "cpuBytes": 865044,
+          "gpuBytes": 865044,
+          "errorMeters": 0.48,
+          "drawCalls": 8
+        },
+        {
+          "name": "closeup",
+          "file": "model.closeup.glb",
+          "hash": "sha256:172deef714b37b686eeb31a5f2b3e2c876f8ecaa48ee299269373045b126f811",
+          "bytes": 1311844,
+          "gzipBytes": 274934,
+          "triangles": 17292,
+          "cpuBytes": 1301940,
+          "gpuBytes": 1301940,
+          "errorMeters": 0.15,
+          "drawCalls": 8
+        }
+      ],
+      "notes": "All levels meet the triangle budgets. Skyline to closeup triangle counts are 956, 3824, 10812, 17292. Same-park palette only. The Garden of Harmonious Pleasures shows grey tiles, subdued red timber and light stone. Use these tones for a generic gate and parapet. The satellite crops resolve the tree-lined approach, too coarse for the gate details."
+    },
+    "geographicReview": {
+      "inputHash": "sha256:c51a2d44eef0698e079e3df26a8d9cd4a13008e80e2680aceede6e4f79b955ee",
+      "sourceHash": "sha256:f2f307f15e510a42b366ebad25c237878c14e49c191b104760b0f4831463aa83",
+      "runtimeHash": "sha256:474e3ea931aa07dfaad493422ca3acfa331386460110e91c39fa1cbff317f8d7",
+      "placementHash": "sha256:eb1024fbbb9c783605f9e52928e8c6d38b5471103f54e5eb30827a6abe7912eb",
+      "reviewedOn": "2026-12-26",
+      "reviewedBy": "Codex",
+      "status": "passed",
+      "placementId": "summer.palace.west.gate",
+      "groundContactVerified": true,
+      "approximateGeographicPreview": true,
+      "report": "placement-report.json",
+      "reportHash": "sha256:4f2ad8d6920f0dad3bb0ba26095604b09f6bd652dc6876deb1df97580f0d5672",
+      "notes": "Align the gate with the service road where it meets the park footway. Center the bridge on the next mapped segment, 37.7 m long. Use three roughly four-meter gate bays and a bridge of similar width. The paired lions, low shelter and exact details are generic park entrance estimates. The two mapped ticket buildings constrain their own outlines. At the 51.07 m datum the gate and approaches meet the roughly 51 m bank on both ends. The pale span crosses the mapped channel in plan. Clearances under the rails and over the canal are intentional. The 51.29 m walking surface is 29 cm above bank grade at the toes. The duplicate road span is removed, without approach hints in the sampled tile."
+    }
   }
 }

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rideau_hall",
+  "kind": "static-structure",
+  "title": "Rideau Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rideau_hall",
+        "output": "assets/places/f2/f24/rideau_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:180e574c939f171325d9d3d9c26c527c1a02a5876b52e0056f3d7eacf320981b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rideau_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

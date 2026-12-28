@@ -17,9 +17,9 @@ export const surfaces = {
 
 const pale = [0.84, 0.87, 0.87];
 const steel = [0.43, 0.48, 0.50];
-const blue = [0.31, 0.48, 0.65];
-const aqua = [0.43, 0.67, 0.67];
-const green = [0.48, 0.62, 0.46];
+const blue = [0.08, 0.32, 0.55];
+const aqua = [0.12, 0.47, 0.52];
+const green = [0.23, 0.48, 0.36];
 const yellow = [0.62, 0.54, 0.32];
 const gray = [0.5, 0.51, 0.48];
 const coolingConcrete = [0.54, 0.48, 0.41];
@@ -205,19 +205,32 @@ function lighting(out) {
   }
 }
 
+// Three estimated bent locations under the landing. Keep the takeoff gap open.
+// The low ends pass through both sampled terrain grids at each leg.
+function landingSupports(out, sky) {
+ for(const [x,y,w,base] of [[1.5,20.15,8,-10],[19,16.9,11,-5],[39,7.25,13,-4]]) {
+   if(sky && x===19)continue;
+   for(const side of [-1,1]){
+    beam(out,'steel',[x,base,side*(w-2)],[x,y-.56,side*w],.92,.92,steel);
+    if(!sky)beam(out,'steel',[x,base+1,side*(w-2)],[x,y-1.16,-side*w],.42,.42,steel);
+   }
+   if(!sky)beam(out,'steel',[x,y-1.07,-w-1],[x,y-1.07,w+1],.82,.85,steel);
+ }
+}
 function venue(out, tier) {
   const master = tier === 'master';
   const sky = tier === 'skyline';
   run(out, sky ? approach.filter((_, i) => [0, 1, 4, 7, 9, 11].includes(i)) : approach, master);
   run(out, sky ? landing.filter((_, i) => [0, 2, 4, 6, 9].includes(i)) : landing, master);
   startTower(out, !sky);
+  landingSupports(out, sky);
   supportingRibbon(out);
-  spanBracing(out, [-65, 54.7, 5.1, 3.25, -2.1], [-45, 31.0, 5.8, 11.5, -8.5], master);
+  spanBracing(out, [-65, 54.7, 5.1, 3.25, -2.35], [-45, 31.0, 5.8, 11.5, -8.5], master);
   if (!sky) spanBracing(out, [-37, 20.9, 6.1, 5.15, -9.7], [-17, 12.1, 7.05, 10.75, -9.7], master);
   stands(out, master ? 8 : sky ? 1 : 3);
   if (!sky) lighting(out);
   for (const tower of site.layout.coolingTowers)
-    coolingTower(out, tower, master ? 32 : sky ? 12 : 20, master ? 13 : sky ? 3 : 7);
+    coolingTower(out, tower, master ? 32 : sky ? 11 : 19, master ? 13 : sky ? 3 : 7);
 }
 
 export const buildMaster = outward((out) => venue(out, 'master'), { grade: -7 });

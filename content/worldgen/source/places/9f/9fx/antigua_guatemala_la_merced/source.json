@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.antigua_guatemala_la_merced",
+  "kind": "static-structure",
+  "title": "Iglesia de La Merced, Antigua Guatemala",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.antigua_guatemala_la_merced",
+        "output": "assets/places/9f/9fx/antigua_guatemala_la_merced/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a1f663e4e98ef93c1d27e5710e676839e83e5496a31bd2f0feaaee57d7e7656"
+      }
+    ],
+    "generators": [
+      {
+        "id": "antigua_guatemala_la_merced",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

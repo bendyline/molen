@@ -1,16 +1,5 @@
-# Haicang Bridge geometry review
+# Haicang Bridge geometry
 
-Reviewed December 1, 2026. Inspected seven offline views. The 230–648–230 m suspension silhouette, paired portal towers, six-lane deck, main cables and hangers read across scales. Towers, shoulders and anchor blocks remain schematic. The chart axis midpoint and eastward sign are documented; individual pylon seats, host road joins, local ocean reference and browser views remain pending.
+Use the east channel midpoint between the two tower positions in the open 3 December 2026 Sentinel-2 image. Fit the centerline to the two mapped trunk roads, OSM ways [68757189 v9](https://www.openstreetmap.org/way/68757189/history/9) and [129252344 v8](https://www.openstreetmap.org/way/129252344/history/8). Both directions share a single archived road identifier. At 10 m resolution the two bright tower bases lie about 65 pixels apart between the island and the eastern bank. Estimate their midpoint 19 pixels east of the draft position and snap laterally to the center between OSM carriageways.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 976 |
-| District | 3,400 |
-| Street | 6,568 |
-| Closeup | 9,280 |
-
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral water plane.
-
-Centers the modeled east-channel 230 + 648 + 230 m suspension crossing on the Fujian Maritime Safety Administration corridor midpoint. Individual tower seats and host road/water linkage still require native verification. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:1932f446fbebe3e453eebab22dc441f1ac4c82a7ca7a39dc85f8ab2cee2c8318`.
+The grade is approximate. Set the 135 m towers just above the mean saddle height and estimate the roadway crest at 60 m, a little below mid-height in the open shipyard view. Ease to 53 m at each road joint. Interior construction, precise anchorage dimensions and ship clearance are outside scope. Model only the east-channel crossing. The curved approaches continue on mapped viaducts. Match the deck surface to both graded carriageways at the joints. Place the central crossbeam above the road and bend the cable down to about 12 m over midspan. The 9 m foundation extension provides overlap on both elevation grids.

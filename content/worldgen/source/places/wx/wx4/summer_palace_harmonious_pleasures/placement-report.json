@@ -1,10 +1,24 @@
 {
+  "water": {
+    "fixtureHash": "sha256:fbca4905eb1611671ed4c2169818d24f96badbc64bebc811659317b1ff83afae",
+    "levels": [
+      51.04998888969421,
+      49.57
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_harmonious_pleasures",
-  "inputHash": "sha256:a6162de160f26de4570bd2a4b10d99267f660bdebbe8630d8987cbc28fe6b865",
-  "sourceHash": "sha256:a60c4a3003086b9e2ffb30f8cee8aa95b1e4e5e3c8c79d5977127a22b56021a6",
-  "runtimeHash": "sha256:b8327724480162dd1f6c1feec392bd1438a782eb5185a0797016e89ee1a67d15",
-  "placementHash": "sha256:ca72a8f8050a80d4cc09a7e4f2001d00e4ff3fd0ffeedc817e7c86d8084fbc5e",
+  "inputHash": "sha256:38f519423c62ad0947122ac1cc2e1bb8dfaaca9d4df99c3a955f772bebf522d3",
+  "sourceHash": "sha256:f897e764e76774d6e823774c8fbed75cecae000d70d3c39cfde07cc042d7557b",
+  "runtimeHash": "sha256:9473aae86c1eca33baee7c1c6f91f1e611a1276511f9a4aebea4d859d4b1db7a",
+  "placementHash": "sha256:fb09b79ad99a7a140d9c988013a5adf54ec61dd0f72a695d19fcc264556514a6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "summer.palace.harmonious.pleasures",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "summer.palace.harmonious.pleasures",
     "title": "Summer Palace · Garden of Harmonious Pleasures",
@@ -15,7 +29,7 @@
     ],
     "heading": 1.3813115122361785,
     "datum": "sea-level",
-    "elevation": 56,
+    "elevation": 52.8,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q4132",
@@ -397,63 +411,63 @@
         ]
       ],
       "deckHeights": [
-        -0.129,
-        0.863
+        -0.4,
+        -0.4
       ],
       "deckProfile": [
         [
           4.31125,
-          -0.129,
+          -0.4,
           16.40762
         ],
         [
           6.01141,
-          0.0494,
+          -0.3208,
           16.40762
         ],
         [
           7.71156,
-          0.2102,
+          -0.2592,
           16.40762
         ],
         [
           9.41172,
-          0.3534,
+          -0.2152,
           16.40762
         ],
         [
           11.11187,
-          0.479,
+          -0.1888,
           16.40762
         ],
         [
           12.81203,
-          0.587,
+          -0.18,
           16.40762
         ],
         [
           14.51219,
-          0.6774,
+          -0.1888,
           16.40762
         ],
         [
           16.21234,
-          0.7502,
+          -0.2152,
           16.40762
         ],
         [
           17.9125,
-          0.8054,
+          -0.2592,
           16.40762
         ],
         [
           19.61265,
-          0.843,
+          -0.3208,
           16.40762
         ],
         [
           21.31281,
-          0.863,
+          -0.4,
           16.40762
         ]
       ],
@@ -483,118 +497,286 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The pond follows its native vector shoreline. The Bridge of Knowing the Fish includes a tiled stone gate, seven low beam openings and its balustrades. Covered walks and terrace heights are interpreted from the visible ranges and the standard terrain. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The pond follows its native vector shoreline. The Bridge of Knowing the Fish includes a tiled stone gate, seven low beam openings and its balustrades. Covered walks are interpreted from the visible ranges. The heights of the pond, its banks and the halls are estimates from an open bare-earth model. The base puts the water line of the model on the pond, drawn at 51.0 m on the site grade."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "summer.palace.harmonious.pleasures",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "summer.palace.harmonious.pleasures",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 79.1,
-    "baseElevation": 56,
-    "groundAtAnchor": 54.68,
-    "siteGrades": [],
-    "planM2": 1819,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.619,
-      "modelOutsideMapped": 0.38,
-      "centroidOffsetM": 3.6,
-      "buildings": [
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/412745920",
-          "id": 35184784834752,
-          "areaM2": 368,
-          "covered": 1
-        },
-        {
-          "osm": "way/1409207394",
-          "id": 35185781296226,
-          "areaM2": 150,
-          "covered": 1
-        },
-        {
-          "osm": "way/412745921",
-          "id": 35184784834753,
-          "areaM2": 120,
-          "covered": 1
-        },
-        {
-          "osm": "way/412745923",
-          "id": 35184784834755,
-          "areaM2": 118,
-          "covered": 1
-        },
-        {
-          "osm": "way/1409207396",
-          "id": 35185781296228,
-          "areaM2": 117,
-          "covered": 1
-        },
-        {
-          "osm": "way/412745919",
-          "id": 35184784834751,
-          "areaM2": 114,
-          "covered": 1
-        },
-        {
-          "osm": "way/1409207395",
-          "id": 35185781296227,
-          "areaM2": 84,
-          "covered": 1
-        },
-        {
-          "osm": "way/727039766",
-          "id": 35185099128598,
-          "areaM2": 59,
-          "covered": 0.97
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:99d0211c1603e1f9ea3ac8d1c5848e448f9bbc6ac03e7f74065e6fb271ebfd50",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:0cf7fc3ae0705ab5dcbc0793e4673b7bf58bb7e005fcea5ce334cd4bf1776f9f",
+          "camera": {
+            "eye": [
+              0,
+              3552.8,
+              0
+            ],
+            "look": [
+              0,
+              63.879999999999995,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7df963115fd31de65d6b7c142549008e95922967f7d7cea3efb92fa8208aa1ab",
+          "camera": {
+            "eye": [
+              299.83417268000653,
+              185.5938,
+              -63.32558657869701
+            ],
+            "look": [
+              0,
+              63.879999999999995,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cf44fa8408be294bcae451123872e8fdb5c5ebac8e2af49fe814527e27d1fcf1",
+          "camera": {
+            "eye": [
+              -299.83417268000653,
+              185.5938,
+              63.32558657869701
+            ],
+            "look": [
+              0,
+              63.879999999999995,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184397303004,
-        "osm": "way/25214172",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 87
-      }
-    ],
-    "roadsReplaced": 1,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.54,
-      "gapP95": 0.67,
-      "gapMax": 1.33,
-      "zeroMin": -2.06,
-      "zeroP50": 0,
-      "zeroMax": 4.04,
-      "floatingRimShare": 0.1
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 56,
-      "groundAtAnchor": 55.75,
-      "gapP50": -1.13,
-      "gapMax": 0.89,
-      "zeroMin": -2,
-      "zeroP50": -0.67,
-      "zeroMax": 3.73,
-      "floatingRimShare": 0.03
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:444f66d45813ab936440687d2a863da5761eb7fd5c8bb01d3cbbde4eb95a353b",
+          "camera": {
+            "eye": [
+              64,
+              90.8,
+              81.00000000000001
+            ],
+            "look": [
+              -3.9999999999999996,
+              53.8,
+              -21
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:fb76f516eabbff9d76017ae99cf4a529ced786a010a1c582e135c9d284ea9f59",
+          "camera": {
+            "eye": [
+              34,
+              57.099999999999994,
+              13.999999999999998
+            ],
+            "look": [
+              3,
+              52.8,
+              -12.000000000000002
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:5d1701a4f880e730450b1e7cf3e7d4b3ba2a667d71568f880d985e5ebaab7f05",
+          "camera": {
+            "eye": [
+              -52.99999999999999,
+              71.8,
+              -18
+            ],
+            "look": [
+              2,
+              53.8,
+              3.0000000000000004
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:28e19a04793dcbf6a2fa5d2852ee52d0d40d9d8cfa911aa61b1b140a079c22ce",
+          "camera": {
+            "eye": [
+              21,
+              148.8,
+              71.99999999999999
+            ],
+            "look": [
+              -6.000000000000002,
+              54.8,
+              -17
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:0760522e98d2e88255dc2bc2c14fb301f2e5568b5dd9c8e501a96e8b41a4e8fe",
+          "camera": {
+            "eye": [
+              17.906514818177005,
+              54.599999999999994,
+              7.507111765946165
+            ],
+            "look": [
+              16.843740168243976,
+              52.25,
+              -2.8789611224683833
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The garden stands at the northeast corner of the park, its covered walks and pavilions round the mapped pond; the eight mapped buildings (59 to 368 m2) are replaced without remainder, and the stone footbridge lies on the mapped bridge way 341357975 (17.0 m), which is left out. Pending because the heights do not fit together. The base of 56 m puts the model's pond at 54.23 m; the pond is drawn at 53.68 m on the planet terrain and at 51.54 m on the regional one. Beside the water the viewer lowers the ground, so the covered walk and the pond hall in the north hang up to 1.9 m, the hall in the northwest 1.2 m, and the west end of the footbridge stands 2.4 m over the ground without a path that joins it. On the regional terrain nearly the whole garden hangs, by up to 4.1 m. No single base height helps: at 54.6 m nothing would hang more than 0.5 m, but the pond would stand 0.85 m too high at the quays. The site needs ground of its own. The bare-ground model GEDTM30 has 51 m at the pond and 52 to 54 m around it; the base would then be about 52.8 m."
+  "checks": {
+    "deckEnds": [
+      [
+        52.4,
+        52.23,
+        52.23
+      ],
+      [
+        52.4,
+        52.24,
+        52.24
+      ]
+    ],
+    "roadTest": {
+      "columns": [
+        "feature",
+        "bridge",
+        "fromM",
+        "toM",
+        "lateralM"
+      ],
+      "connectionsKey": "Unique feature and joins [absolute elevation, local X, local Z] in meters",
+      "before": [
+        [
+          35184713446807,
+          1,
+          0,
+          17,
+          0
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184397303004,
+          [
+            52.4,
+            21.31,
+            16.41
+          ]
+        ]
+      ]
+    },
+    "features": [
+      "way/341357975 v5"
+    ],
+    "base": 52.8,
+    "baseR": 52.8,
+    "structure": 52.8,
+    "contacts": [
+      {
+        "maxGap": 1.009261352098335,
+        "half": -1,
+        "probes": 403,
+        "below": 112,
+        "maxEmbed": 1.3700011491775541,
+        "minY": 50.62999992370605
+      },
+      {
+        "maxGap": 2.08528307912961,
+        "half": 1,
+        "probes": 591,
+        "below": 175,
+        "maxEmbed": 1.8974954684453706,
+        "minY": 50.45000009536743
+      }
+    ],
+    "planetGaps": [
+      -1.8974954684453706,
+      0.4599989235401125,
+      2.177176079987973
+    ],
+    "regionalGaps": [
+      -1.8974954684453706,
+      0.4599989235401125,
+      2.177176079987973
+    ],
+    "groundLifecycle": {
+      "applicable": true,
+      "hiddenRestored": true,
+      "visibleOpen": false,
+      "visibleCapped": true,
+      "unchanged": true
+    },
+    "grades": [
+      {
+        "name": "Back Lake of the Summer Palace, eastern part",
+        "hash": "sha256:58a96681034bc6f1c536b4008382c57e03bd8fdf06f5ba2607c4237a1ce2adf8"
+      },
+      {
+        "name": "Northern shore of Kunming Lake, Summer Palace, near the buildings",
+        "hash": "sha256:1aa27a74a01a5987f9f4934a52522031576f81c2db4bdacb593e2de330a1dbe6"
+      },
+      {
+        "name": "Garden of Harmonious Pleasures, Summer Palace",
+        "hash": "sha256:b6c3b3a58a22dd657b8e231aa9e126fe299b1dde69bb5ff2b579dc1817e815b0"
+      },
+      {
+        "name": "Longevity Hill and the northern shore of Kunming Lake",
+        "hash": "sha256:3a7e8a5c9391a43fbc4af7fa112aa1c1ab1730c29d9ac6963199a7f9c1b9b8d3"
+      },
+      {
+        "name": "Northern slope of Longevity Hill and the Back Lake",
+        "hash": "sha256:26ce837062eff3edbc1baae1512ee9596b5e668e930d86a5942177f0bf22cf18"
+      },
+      {
+        "name": "Summer Palace lakes from afar",
+        "hash": "sha256:3d2512a25be68ea8d1f2c4d3215f4b15d3c2908f00034b315a51486ea3d9d3f6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26967-12405",
+      "hash": "sha256:6cb79099e57c4cfb93b30bf54377c9918ae2364259055823622ec1ae7696921e"
+    },
+    {
+      "path": "world-13-6741-3101",
+      "hash": "sha256:9be1cb8b384cf854f9c0465407f3d1fd870132e703ff03279c2a2a69d6be29b8"
+    },
+    {
+      "path": "terrarium-14-13483-6202",
+      "hash": "sha256:b6821031b01f6b7ba7319625c1ff9405fd25065c87772ba7abb1405134c6bf49"
+    }
+  ],
+  "notes": "The pond follows the mapped shoreline. Use the eight mapped halls and the 17 m crossing. Divide the central 12 m into seven low openings with a short landing at either end. Treat carving, bay counts and exact paving widths as estimates. All eight hall centers fall on the plinths. The 51.05 m pond sits below the 52.8 m datum. Ground at the two ends of the Bridge of Knowing Fish is 17 and 16 cm below its walking surface, a single step. The open span accounts for high points over water. The crossing replaces one mapped bridge with a 52.4 m footway join."
 }

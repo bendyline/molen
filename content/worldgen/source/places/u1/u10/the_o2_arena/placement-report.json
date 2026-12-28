@@ -1,8 +1,23 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:6ce661ba458f55d7cd06f8069ad3d6d2c6e61d470ea1acfaa224fcfaac7f62f5",
+    "levels": [
+      2.15
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.the_o2_arena",
-  "inputHash": "sha256:750251351be21f5f617f50b05235142c7c00aa85ec7de29adf3ff1963a337ad1",
+  "inputHash": "sha256:6058c6b7f0a3f4c2e500e52daafa0f730ea5ae94c41c09d3763a168161506f1e",
+  "sourceHash": "sha256:030e376dd0941253c20b96d6e6091d0255c44dbf0dee875d31dc86ca5391b771",
+  "runtimeHash": "sha256:ef34ce58b5092d4aad64c2c3ca354ab66d7e6ace7b47ea64c4424847f5a30fd6",
   "placementHash": "sha256:f69f0e938080bbce4b4f73f3aff89a9a60bcea652651307eed7cff31b510ea90",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "the.o2.arena",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "the.o2.arena",
     "title": "The O2 Arena",
@@ -1409,5 +1424,236 @@
     "source": "https://www.openstreetmap.org/relation/1895281",
     "note": "Origin at the crown, +X east, +Z south. The structure repeats every 30 degrees; the first mast stands 23.75 degrees south of east. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:28b5ce42e3de0298f2ec3cf4df37380fd545f61ba4d3aff64d3e29ab5bee1e50",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9a05cee977994fbe055c804dbdcefa46f2a533c3daaab8f7e54159822989846c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1c86dd3a5a58423d189bba6ebc6b685c74aa8369c1fdece0fdcd5a7fa2069b30",
+          "camera": {
+            "eye": [
+              0,
+              3505.5,
+              0
+            ],
+            "look": [
+              0,
+              33.900000000000006,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:45922966352d050934f8dcb441c440689ec1a9868559ffd9af670135b7d73cf3",
+          "camera": {
+            "eye": [
+              304.164,
+              345.874,
+              724.2
+            ],
+            "look": [
+              0,
+              33.900000000000006,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ce9b1eefe784524581fad0ba24dfcd384ca1103b18fe373492466962c0df5aec",
+          "camera": {
+            "eye": [
+              -304.164,
+              345.874,
+              -724.2
+            ],
+            "look": [
+              0,
+              33.900000000000006,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:61f50203ac6f1adfb8ef174027ed33c0830a8b516ae679495fe2e23190b657ea",
+          "camera": {
+            "eye": [
+              -420,
+              23.5,
+              190
+            ],
+            "look": [
+              0,
+              43.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:43e8e11981361ce60c1e118e8d73333db6ba660f9dbc8fd439505112c6a541d6",
+          "camera": {
+            "eye": [
+              330,
+              100.5,
+              40
+            ],
+            "look": [
+              0,
+              30.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:ff4d6c8cabfbfcda8a22b0a6bb9420a4295c80949e51543108bd0af517266852",
+          "camera": {
+            "eye": [
+              -185,
+              67.5,
+              175
+            ],
+            "look": [
+              -70,
+              29.5,
+              88
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f251d6d66ecbe29eeb46396637ff2eed22c3df6f16a8db114883a27d287e914b",
+          "camera": {
+            "eye": [
+              130,
+              11.5,
+              190
+            ],
+            "look": [
+              78,
+              23.5,
+              110
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:d3d2149a2bb00fbdc2dc8208dc9711ac7ef328db6db00fae78e4b75b49e0be37",
+          "camera": {
+            "eye": [
+              105,
+              67.5,
+              215
+            ],
+            "look": [
+              10,
+              47.5,
+              20
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:dc4ea5543faa3ad4fc5cd1c8eca2c1db40c4c22d29bdc7b6474e7631ff266c81",
+    "features": [
+      "relation/1895281 v20"
+    ],
+    "base": 5.5,
+    "baseR": 5.5,
+    "structure": 5.5,
+    "contacts": [
+      {
+        "maxGap": -0.01653431608281153,
+        "half": -1,
+        "probes": 511,
+        "below": 511,
+        "maxEmbed": 2.7363702032102992,
+        "minY": 2.837894916534424
+      },
+      {
+        "maxGap": -0.1155338493903173,
+        "half": 1,
+        "probes": 415,
+        "below": 415,
+        "maxEmbed": 2.7836123676569287,
+        "minY": 2.8377621173858643
+      }
+    ],
+    "planetGaps": [
+      -2.8833911418914795,
+      -2.2653868198394775,
+      -0.1169593334197998
+    ],
+    "regionalGaps": [
+      -2.7836123676569287,
+      -2.2555864008296567,
+      -0.01653431608281153
+    ],
+    "grades": [
+      {
+        "name": "North-east bank under a plant tower of The O2",
+        "hash": "sha256:512367e11b4d761f29029f68be5393bf44dd1aa28cf4aaec70841be59529d45f"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16383-10896",
+      "hash": "sha256:b0409e378a7484b74edd3fc72a85cbdc3873a075e1ad7c737edbe683d8f1eae6"
+    },
+    {
+      "path": "hd-15-16383-10897",
+      "hash": "sha256:050f4468d1f9f63d4aee50f696260c2b1df1d75d0a0b418456cb1137c8fcc646"
+    },
+    {
+      "path": "hd-15-16384-10896",
+      "hash": "sha256:a3671f54ada24b7f35dadcc104d745dfc5f21346a59e9ee3e5cfc27da0356379"
+    },
+    {
+      "path": "hd-15-16384-10897",
+      "hash": "sha256:54d349b17b753bcc8ee87b44ae9a18382e2a251a8fd8b7836f42a48ae0d747dd"
+    },
+    {
+      "path": "world-13-4095-2724",
+      "hash": "sha256:dab6fc92f3002d835f12c4d22e6ff4c2549335bd96bd7831614b2e25818ceff6"
+    },
+    {
+      "path": "world-13-4096-2724",
+      "hash": "sha256:d8e19d837a70193892ca7070344b8373a37d1f635fdbfd8e2f4556d224b2db98"
+    },
+    {
+      "path": "terrarium-14-8191-5448",
+      "hash": "sha256:fc385ed2530066b0306cd0e0a7e737db8bf30328a26ff93b7b2240dfb9e246ce"
+    },
+    {
+      "path": "terrarium-14-8192-5448",
+      "hash": "sha256:efc9510facddb55d14005f2d9686b782f33122476c0d7448e77a8f45c5946694"
+    }
+  ],
+  "notes": "The mast array is oriented with the first mast about 24 degrees south of east. The peninsula water stays outside the dome. The graded perimeter at 5.5 m and separate northeast support cover all 926 contacts. The neighboring entrance buildings screen part of the roof from street level."
 }

@@ -1,4 +1,5 @@
 /** Dresden Castle: native connected palace, three courts, Hausmann tower and long arcade. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -1510,14 +1511,13 @@ function courtFountain(o, d) {
   surface(q, 'glass', rect(0, y + 0.64, 3.7, 0.03), 0.3, rgb('607774'));
 }
 function paving(o, d) {
-  if (d !== 3) return;
   for (const ring of components.main.slice(1)) {
-    const ps = clean(ring, 0.04),
+    const ps = clean(ring, d === 3 ? 0.04 : 0.65),
       ids = earcut(ps.flat());
     for (let i = 0; i < ids.length; i += 3)
       subdivide(
         ids.slice(i, i + 3).map((j) => ps[j]),
-        8,
+        d === 3 ? 8 : 40,
         (p) => {
           const q = p.map(([x, z]) => [x, sample(x, z) + 0.065, z]);
           let lift = 0;
@@ -1702,6 +1702,7 @@ function build(o, d) {
     skyline(o);
     return;
   }
+  if (d === 1 || d === 2) paving(o, d);
   if (d === 1) {
     skyline(o);
     for (const b of bodies)
@@ -1755,9 +1756,18 @@ function build(o, d) {
   paving(o, d);
 }
 export const dresdenClose = (o) => build(o, 3),
-  dresdenStreet = outward((o) => build(o, 2), { grade: -2, open: ['canopy'], maxTriangles: 16000 }),
+  dresdenStreet = outward((o) => build(o, 2), {
+    grade: -2,
+    open: ['canopy'],
+    maxTriangles: 16000,
+    dropUnseen: true,
+  }),
   dresdenDistrict = outward((o) => build(o, 1), { grade: -2, open: ['canopy'] }),
   dresdenSkyline = outward((o) => build(o, 0), { grade: -2, open: ['canopy'], maxTriangles: 1000 });
+export const dresdenDetailed = layered(
+  outward(dresdenClose, { grade: -2, open: ['canopy'], maxTriangles: 64000, dropUnseen: true }),
+  { over: ['trim', 'roof'], grade: -2 },
+);
 const surfaces = {
   stone: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.96, metallic: 0 },
@@ -1820,6 +1830,7 @@ export const dresdenCastleModel = {
     authoredLevels: {
       district: { export: 'dresdenDistrict', errorMeters: 3, surfaces },
       street: { export: 'dresdenStreet', errorMeters: 1.5, surfaces },
+      closeup: { export: 'dresdenDetailed', errorMeters: 0.5, surfaces },
     },
   },
   limitations: [

@@ -239,7 +239,7 @@ function wallPanel(out, slot, p, normal, tint) {
 }
 
 function wallLine(out, raw, { height, width, picture = false, outer = false }, lod) {
-  const line = simplify(raw, [12.9, 4.6, 1.28, 0.33][lod]);
+  const line = simplify(raw, [17, 4.6, 1.28, 0.33][lod]);
   const midpoint = mean(geometry.outline);
   const [first, last] = line.reduce(
     (longest, next, i) => {
@@ -261,7 +261,8 @@ function wallLine(out, raw, { height, width, picture = false, outer = false }, l
     const nx = (next[1] - prev[1]) / len;
     const nz = (prev[0] - next[0]) / len;
     const y = ground(x, z);
-    const base = y - 1.6,
+    // The northeast wall crosses a dip 3.3 m below the old base.
+    const base = y - 5.6,
       top = y + height;
     const nxOut = nx * sideSign,
       nzOut = nz * sideSign;
@@ -711,8 +712,8 @@ function shell(
       const len = Math.hypot(u - x, v - z);
       if (len < 0.11) continue;
       const n = [((v - z) / len) * sign, 0, ((x - u) / len) * sign];
-      const lo = Math.min(base, ground(x, z) - 0.54),
-        end = Math.min(base, ground(u, v) - 0.54);
+      const lo = Math.min(base, ground(x, z) - 0.54) - 1.5,
+        end = Math.min(base, ground(u, v) - 0.54) - 1.5;
       face(
         out,
         slot,
@@ -774,7 +775,7 @@ function hall(out, id, lod) {
     d = Math.max(...depths);
   const y = average(ring) + 1.6;
   const roof = y + 6.9;
-  upright(o, 'base', (a + b) / 2, (c + d) / 2, b - a, d - c, y - 2.1, y, colors.trim);
+  upright(o, 'base', (a + b) / 2, (c + d) / 2, b - a, d - c, y - 3.6, y, colors.trim);
   upright(
     o,
     'trim',
@@ -911,13 +912,12 @@ const principalBuildings = [
 ];
 
 function buildings(out, lod) {
-  for (const [id, height, slot, tint, roof] of lod === 0
-    ? principalBuildings.slice(0, 6)
-    : principalBuildings) {
+  // Keep every court at the far level by simplifying the longer outlines.
+  for (const [id, height, slot, tint, roof] of principalBuildings) {
     const ring = shape(id);
     const floor = average(ring) + 0.92 + (id === 605420150 ? 1.73 : 0);
     if (lod === 0 && ring.length > 8) {
-      const sub = simplify([...ring, ring[0].map((v) => v + 0.0001)], 1.3).slice(0, -1);
+      const sub = simplify([...ring, ring[0].map((v) => v + 0.0001)], 4).slice(0, -1);
       shell(out, sub, floor, height, slot, tint, { roof });
     } else
       shell(out, ring, floor, height, slot, tint, {

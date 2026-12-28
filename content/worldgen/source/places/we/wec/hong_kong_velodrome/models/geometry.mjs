@@ -38,9 +38,10 @@ const white = [
 const silver = [0.59, 0.63, 0.62];
 const seam = [0.39, 0.46, 0.47];
 const blue = [
-  [0.24, 0.36, 0.4],
-  [0.29, 0.43, 0.47],
-  [0.31, 0.43, 0.44],
+  [0.052, 0.064, 0.08],
+  [0.079, 0.097, 0.113],
+  [0.065, 0.077, 0.102],
+  [0.082, 0.103, 0.123],
 ];
 function face(out, slot, q, color) {
   quad(out, slot, q, normalFor(...q.slice(0, 3)), color);
@@ -48,12 +49,12 @@ function face(out, slot, q, color) {
 function capPoint(a, t) {
   const x = Math.cos(a),
     z = Math.sin(a);
-  const length = 73 + 4 * z - 5 * x;
-  const width = 48.7 + 4 * x;
+  const length = 72 + 2 * z - 1.45 * x;
+  const width = 51.5 + 1.9 * x;
   return [
     Math.sign(x) * Math.pow(Math.abs(x), 0.88) * length * t + 6 * (1 - t),
     28.7 - 16.2 * Math.pow(t, 2.7) + x * t * 2.5,
-    z * width * t + 3.7 * t,
+    z * width * t + 1.35 * t,
   ];
 }
 function cape(out, detail) {
@@ -105,7 +106,7 @@ function cape(out, detail) {
 }
 function lowerHall(out, detail) {
   const n = { master: 64, district: 32, skyline: 16 }[detail];
-  loft(out, 'foundation', [radialRing(0, 75, 53, n), radialRing(1.88, 72.9, 52.6, n)], stone);
+  loft(out, 'foundation', [radialRing(-0.625, 73, 53, n), radialRing(1.88, 72.9, 52.6, n)], stone);
   const view = (y, t) =>
     Array.from({ length: n }, (_, i) => {
       const [x, , z] = capPoint((-2 * Math.PI * i) / n, t);
@@ -125,10 +126,10 @@ function lowerHall(out, detail) {
       out,
       'trim',
       [
-        raised(middle[i], -0.09),
-        raised(middle[k], -0.09),
-        raised(middle[k], 0.08),
-        raised(middle[i], 0.08),
+        raised(middle[i], -0.78),
+        raised(middle[k], -0.78),
+        raised(middle[k], 0.82),
+        raised(middle[i], 0.82),
       ],
       silver,
     );
@@ -160,18 +161,24 @@ function lowerHall(out, detail) {
       silver,
     );
   }
-  box(out, 'foundation', [-30, 0, 33], [30, 2.85, 58], stone);
-  for (let i = 0; i < 6; i++)
-    box(out, 'foundation', [-20, 0, 55 + i * 1.24], [20, 2.78 - i * 0.39, 56.3 + i * 1.24], stone);
+  box(out, 'foundation', [-30, -0.625, 33], [30, 2.85, 58], stone);
+  for (let i = 0; i < 15; i++)
+    box(
+      out,
+      'foundation',
+      [-20, -0.625, 58 + i * 0.33],
+      [20, 2.7 - i * 0.18, 58.34 + i * 0.33],
+      stone,
+    );
   box(out, 'foundation', [-68.7, 3.3, 39], [-26, 4.25, 44.7], stone);
-  box(out, 'wall', [-62.9, 0.2, 39.2], [-60.3, 3.6, 44.4], stone);
+  box(out, 'wall', [-62.9, -0.625, 39.2], [-60.3, 3.6, 44.4], stone);
   if (detail === 'skyline') return;
   for (const x of [-31, -19, 19, 31])
     beam(out, 'trim', [x, 2.83, 49], [x + 1.6, 9.5, 49], 0.28, 0.49, silver);
   loft(
     out,
     'lawn',
-    [radialRing(0, 18, 10, 18, [51, 51]), radialRing(1.42, 17, 9, 18, [51, 51])],
+    [radialRing(-0.625, 18, 10, 18, [51, 51]), radialRing(1.42, 17, 9, 18, [51, 51])],
     [0.37, 0.43, 0.28],
   );
 }

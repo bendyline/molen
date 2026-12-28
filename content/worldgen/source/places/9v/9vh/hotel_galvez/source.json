@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_galvez",
+  "kind": "static-structure",
+  "title": "Hotel Galvez",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_galvez",
+        "output": "assets/places/9v/9vh/hotel_galvez/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4aca7dbf56961fa7689f69fdd413752e8558bc94a681872db9789d6defee14e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_galvez",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

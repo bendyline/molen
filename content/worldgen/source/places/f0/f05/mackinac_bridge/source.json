@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mackinac_bridge",
+  "kind": "static-structure",
+  "title": "Mackinac Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mackinac_bridge",
+        "output": "assets/places/f0/f05/mackinac_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b02337925bf3eac20538edee5147e328bd3cec9133a6759f060ea380d1f3e058"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mackinac_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

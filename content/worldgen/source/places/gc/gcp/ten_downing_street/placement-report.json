@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ten_downing_street",
-  "inputHash": "sha256:f30ce24588293deb01cfd7b60e05fceba6df2a4a14114ecedac7bccd589280b9",
+  "inputHash": "sha256:815cbcf1c165464aee34c41a67a200f37107dbb217951d3102498ab73f5fadc1",
+  "sourceHash": "sha256:a5c36d6ee8ed628a8fde8ebe7175638a91c45c181ebe429852f2f479d6ad89cc",
+  "runtimeHash": "sha256:c3676b8a17da135196f839b96ab2abe244fd36527ebcc3a614fc4f5a36712ef5",
   "placementHash": "sha256:073a10cf02c29f25de9ddae8254bef8951bf8daeee7d62c175eca9e1c3bc8297",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ten.downing.street",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "ten.downing.street",
     "title": "10 Downing Street, London",
@@ -117,5 +125,209 @@
     "source": "https://www.openstreetmap.org/relation/1879842",
     "note": "North up: +Z is the front on Downing Street. The model stands for three mapped buildings, Nos. 10, 11 and 12; No. 9 and the Cabinet Office stay as mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:485b6f012268b0b4a4de0f2a8a4cf78c66f7e161260be7380310cbf79f805c65",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:443ceb3a768e4caec8544cd076d3990c8abe7efdda24e732d2344afb4fbf9676",
+          "camera": {
+            "eye": [
+              0,
+              3504.5,
+              0
+            ],
+            "look": [
+              0,
+              10.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:df2ea578c1c3ee001f2d8bfe157be11764bc27bd3119b9c94e99721b395c7685",
+          "camera": {
+            "eye": [
+              68.544,
+              81.204,
+              163.2
+            ],
+            "look": [
+              0,
+              10.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c0ba960c4bce11ab743cc5d99e19babe86eaeffaf37181dc368383f3a4373b6d",
+          "camera": {
+            "eye": [
+              -68.544,
+              81.204,
+              -163.2
+            ],
+            "look": [
+              0,
+              10.9,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:59aca5d1558b9754d40394e7093c2eb93b9b8dfb6f923929b2c09a98534398dc",
+          "camera": {
+            "eye": [
+              34,
+              10.5,
+              34
+            ],
+            "look": [
+              2,
+              10.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:9c283a8988099ae7a57ef37b079b07edcc64db39b23ab7a966def52764cf0cc7",
+          "camera": {
+            "eye": [
+              13.5,
+              6.9,
+              10.5
+            ],
+            "look": [
+              11.3,
+              7.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2b3f818d974e4492f3ec5f57e1c7c154d4c595f580f35fade760117ffaefa2c1",
+          "camera": {
+            "eye": [
+              -24,
+              18.5,
+              -75
+            ],
+            "look": [
+              2,
+              9.5,
+              -20
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:c5cb9c60d001945295e57e50afedc998d13ab32896f7e724252690c7ee2f00dc",
+          "camera": {
+            "eye": [
+              -50,
+              52.5,
+              48
+            ],
+            "look": [
+              -2,
+              8.5,
+              -14
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:ddd2a39485ca3f05f9b13820b60b09a9a497508c40511bad95b798ba0ca57918",
+    "features": [
+      "way 37743391",
+      "way 105957600",
+      "way 1084667003",
+      "way 1105485949",
+      "relation 78291",
+      "relation 1879842"
+    ],
+    "base": 4.5,
+    "baseR": 4.5,
+    "structure": 4.5,
+    "contacts": [
+      {
+        "maxGap": 1.1198038744879568,
+        "half": -1,
+        "probes": 63,
+        "below": 23,
+        "maxEmbed": 2.3072843949819344,
+        "minY": 2.0999999046325684
+      },
+      {
+        "maxGap": 1.0434669230493228,
+        "half": 1,
+        "probes": 155,
+        "below": 47,
+        "maxEmbed": 2.482860805983364,
+        "minY": 2.0999999046325684
+      }
+    ],
+    "planetGaps": [
+      -2.482860805983364,
+      0.5518726360453456,
+      0.7590914984268693
+    ],
+    "regionalGaps": [
+      -2.6123620254364823,
+      0.8024532942919222,
+      1.1751362718422342
+    ],
+    "grades": [
+      {
+        "name": "Whitehall eastern precinct",
+        "hash": "sha256:d6be4b5457582ece21d35ad0cc07a80720e447b83987ebd6bf6ac8c0b00183b8"
+      },
+      {
+        "name": "Whitehall park-side precinct",
+        "hash": "sha256:5c50c588d22a73b2c3aed2a0d4abc799b3dee510c3f49ff88885de683f81d880"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16372-10896",
+      "hash": "sha256:e1ed95d40ec85365a5005e11cb54460dcc5decc95957006643b03155382b4feb"
+    },
+    {
+      "path": "world-13-4093-2724",
+      "hash": "sha256:f18acf9878e9320a0443b41a75c3d224a087007d286c1251e0d8376e541c1c5f"
+    },
+    {
+      "path": "terrarium-14-8186-5448",
+      "hash": "sha256:c0a6bf4d3d683cc02a80e826eafb59a9d807fd6c1e9b704d8bf2daa5b2b695d3"
+    }
+  ],
+  "notes": "The black front faces south across Downing Street. The brick return encloses the rear court and a close view shows the threshold. The camera passes through the opposite building in one detail view. The lower rear sashes stand higher than the terrain, with the masonry continuing below. All 70 footing points reach both grids."
 }

@@ -145,7 +145,7 @@ function officeBlocks(out, tier) {
       metalFacade(out, plan[side], plan[(side + 1) % 4], ...y, tier, idx * 3 + side);
     }
   }
-  box(out, 'base', [-26, 0, -26], [26, 0.24, 27], concrete);
+  box(out, 'base', [-26, -1.8, -26], [26, 0.24, 27], concrete);
   box(out, 'metal', [-21, 0.24, -21], [21, 3.88, 21], tint(darkSteel, 0.9));
   for (const x of [-20.8, 19.7])
     for (const z of [-20.5, 20.5]) {

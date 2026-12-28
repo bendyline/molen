@@ -90,8 +90,12 @@ function detail(destination, mode) {
     silver,
   );
   if (mode !== 'skyline') {
-    for (let ring = 0; ring < selectCount(57, 24, 8); ring++) {
-      const r = 1.51 + (ring * (3.77 - 1.51)) / selectCount(57, 24, 8),
+    // A coarser annulus represents several narrow stainless inlays.
+    // Keep the combined visible width of the 57 inlays on the dark base.
+    const rings = selectCount(57, 24, 8);
+    const width = (0.018 * 57) / rings;
+    for (let ring = 0; ring < rings; ring++) {
+      const r = 1.51 + (ring * (3.77 - 1.51)) / rings,
         count = selectCount(120, 64, 24);
       for (let j = 0; j < count; j++) {
         const a = (-tau * j) / count,
@@ -100,7 +104,7 @@ function detail(destination, mode) {
         face(
           out,
           'stainless',
-          [p(r, a), p(r, b), p(r + 0.018, b), p(r + 0.018, a)].reverse(),
+          [p(r, a), p(r, b), p(r + width, b), p(r + width, a)].reverse(),
           silver,
         );
       }

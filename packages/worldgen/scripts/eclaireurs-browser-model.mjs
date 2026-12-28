@@ -146,25 +146,6 @@ export function buildEclaireursMaster(out) {
 export function buildEclaireursDistrict(out) {
   buildEclaireursDetail(out, 'district');
 }
-export function buildEclaireursSkyline(destination) {
-  const means = {
-      plaster: [0.856015, 0.827728, 0.727643],
-      metal: [0.908889, 0.908889, 0.908889],
-      wood: [0.825128, 0.825128, 0.825128],
-    },
-    out = Object.fromEntries(
-      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-        k,
-        (s, r, p, n, uv, c) =>
-          destination[k](
-            s,
-            r,
-            p,
-            n,
-            uv,
-            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-          ),
-      ]),
-    );
+export function buildEclaireursSkyline(out) {
   buildEclaireursDetail(out, 'skyline');
 }

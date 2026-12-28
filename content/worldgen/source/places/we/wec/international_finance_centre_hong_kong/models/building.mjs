@@ -329,7 +329,7 @@ function hotels(out, detail) {
   slab(out, 0, [[-182.6, -57.3], [-183.6, -49.1], [-172.2, -46], [-161.1, -35.1], [-152.7, -41.3], [-145.9, -46.3], [-154.2, -58.4], [-168.3, -53.3]], 204.9, 213.5, { storey: 3.4 });
   // The oval base: bands of stone and glass, a terrace with pools and planting.
   const base = outwardRing(OVAL);
-  wallRun(out, 'stone', [...base, base[0]], -1.2, DECK + 1, GRANITE);
+  wallRun(out, 'stone', [...base, base[0]], -4.2, DECK + 1, GRANITE);
   cap(out, 'roof', base, DECK, PAVING);
   if (detail === 0) return;
   base.forEach((a, i) => {

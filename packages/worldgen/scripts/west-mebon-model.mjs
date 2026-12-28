@@ -1,4 +1,5 @@
 /** 'west_mebon': West Mebon's specific pictured east gateways, pool wall and causeway. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -77,9 +78,9 @@ function build(out, detail) {
   buildWestMebonRemains(emit, detail, r, sampleWestMebonTerrain);
 }
 export const buildWestMebonSkyline = (o) => build(o, 0),
-  buildWestMebonDistrict = (o) => build(o, 1),
-  buildWestMebonStreet = (o) => build(o, 2),
-  buildWestMebonCloseup = (o) => build(o, 3);
+  buildWestMebonDistrict = layered((o) => build(o, 1)),
+  buildWestMebonStreet = layered((o) => build(o, 2)),
+  buildWestMebonCloseup = layered((o) => build(o, 3));
 export const westMebonStudy = {
   id: 'west_mebon',
   key: 'west_mebon',

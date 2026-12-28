@@ -23,7 +23,7 @@ export const surfaces = {
 const white = [0.86, 0.88, 0.84],
   stone = [0.62, 0.63, 0.58],
   silver = [0.67, 0.71, 0.69];
-const glass = [0.18, 0.3, 0.33],
+const glass = [0.21, 0.26, 0.31],
   green = [0.29, 0.47, 0.26],
   brick = [0.51, 0.3, 0.27],
   seat = [0.31, 0.44, 0.5];
@@ -39,7 +39,7 @@ function surface(out, key, pts, dir, color) {
 function petals(out, tier) {
   const divisions = [2, 4, 8][tier],
     rows = [0, 0.45, 0.75, 1];
-  const addRows = [0, 0.16, 0.31, 0.45, 0.56, 0.66, 0.75, 0.88, 1];
+  const addRows = [0, 0.23, 0.45, 0.6, 0.75, 0.88, 1];
   const stations = tier === 2 ? addRows : rows;
   const down = ([x, y, z]) => [x, y - 1.14, z];
   const n = 28;
@@ -67,7 +67,23 @@ function petals(out, tier) {
           tint(white, 0.955 + 0.017 * (i % 4) + 0.01 * (k % 2)),
         );
         if (tier === 2) surface(out, 'roof', points.map(down), [0, -1, 0], tint(silver, 0.94));
+
         const d = normal(((i + 0.5) * tau) / n);
+        if (j === stations.length - 2 && tier === 2) {
+          const blade = (u, h) => {
+            const [x, y, z] = p(u, 1);
+            const depth = h + 7 * (1 - 4 * u * (1 - u));
+            return [x * 0.998, y - depth, z * 0.998];
+          };
+          for (let h = 1.2; h < 9; h += 2.8)
+            surface(
+              out,
+              'lip',
+              [blade(a, h), blade(b, h), blade(b, h + 0.82), blade(a, h + 0.82)],
+              d,
+              white,
+            );
+        }
         if (j === 0)
           surface(
             out,
@@ -84,14 +100,14 @@ function petals(out, tier) {
     const t = ((i + 0.5) * tau) / n;
     const footing = ring(t, 136.5, 148.2, 9.15);
     for (const u of [0.21, 0.79]) {
-      beam(out, 'concrete', footing, down(p(u, 0.95)), 2.4, 2.7, stone);
+      beam(out, 'concrete', footing, down(p(u, 0.95)), 2.4, 2.7, white);
     }
   }
 }
 function concourse(out, tier) {
   const n = [17, 32, 75][tier];
   const refs = [
-    [149, 157, 0],
+    [149, 157, -1.5],
     [157, 162, 2.5],
     [155, 160, 4.4],
     [151, 157, 6.5],

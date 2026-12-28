@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hernando_de_soto_bridge",
+  "kind": "static-structure",
+  "title": "Hernando de Soto Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hernando_de_soto_bridge",
+        "output": "assets/places/9y/9yp/hernando_de_soto_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9674c2da0beaca9c186225d21dca375073baaed41c4b4e51d12185ca56aa7435"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hernando_de_soto_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/9yp.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9yp.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/9yp.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9yp.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-90.0576,35.153093 --radius=200 --features=4720317646398311 --anchor=-90.0616037,35.153093 --heading=0"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    -90.0616037,
+    35.153093
+  ],
+  "heading": 0,
+  "headingBasis": "0 deg counterclockwise from east",
+  "groundAtAnchor": 62.33,
+  "groundRelative": {
+    "min": 7.17,
+    "max": 8.09
+  },
+  "features": [
+    {
+      "id": "4720317646398311",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/8186/12962",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              339.95,
+              -63.53
+            ],
+            [
+              338.24,
+              -46.93
+            ],
+            [
+              331.65,
+              -47.66
+            ],
+            [
+              333.61,
+              -64.26
+            ],
+            [
+              339.95,
+              -63.53
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            8.09,
+            7.32,
+            7.17,
+            8.09,
+            8.09
+          ]
+        }
+      ]
+    }
+  ]
+}

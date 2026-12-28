@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.estadio_azteca",
-  "inputHash": "sha256:903e46b912aa7931c6489790906452e6588386c2ab0954d8701672fd76054429",
+  "inputHash": "sha256:303b049c8bcac06d8e2a5edc94e2a1f6f7bac4e642c356e59c6c1991399aa127",
+  "sourceHash": "sha256:692d3a7894ebe3754f7b7c68af5601d527670283398510fac54c64f9a2c98ee2",
+  "runtimeHash": "sha256:81245da545ea9675797bb26d9c1736f3e33630b6ad24a9069b4520d16bbc8095",
   "placementHash": "sha256:ba7971e287ea66fbd30aedad6fd613d6060a4ab6a48eb72ac734c3dd0298e7c8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "estadio.azteca",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "estadio.azteca",
     "title": "Estadio Azteca",
@@ -793,5 +801,148 @@
     "source": "https://www.openstreetmap.org/relation/8774593",
     "note": "Drawn with the turf along Z (its northern end is turned 6.4 degrees to the east). Y = 0 is the ring road at the feet of the columns, 2250 m. A second grade keeps the ground 1 m under the turf. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:893934d844fca6be5d9cfad36c998bf08ae402810d8ac0055ff8a3ee04ced7f6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:fa10da4be4df96da0e4181174ffab5eb403b5734597208b58f0ba2088cfeb2b7",
+          "camera": {
+            "eye": [
+              0,
+              3050,
+              0
+            ],
+            "look": [
+              0,
+              2269.36,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:28af7aad84dab5286b2a653bb137d03dcc3362275c897c483a58742d5662b53f",
+          "camera": {
+            "eye": [
+              151.02346006060299,
+              2482.0296,
+              513.7159280679191
+            ],
+            "look": [
+              0,
+              2269.36,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0bfe878b7a7c51e211adbd6ec1b54a07f230c7b6a81526e961f9afe6930406d4",
+          "camera": {
+            "eye": [
+              -151.02346006060299,
+              2482.0296,
+              -513.7159280679191
+            ],
+            "look": [
+              0,
+              2269.36,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:9e30dff96de93c1fe145e7fb655bc7c25f7297a08e56c7f0fa9b1680cbbca4d8",
+    "features": [
+      "relation 8774593",
+      "relation 9715516"
+    ],
+    "base": 2250,
+    "baseR": 2250,
+    "structure": 2250,
+    "contacts": [
+      {
+        "maxGap": -0.000057697296142578125,
+        "half": -1,
+        "probes": 254,
+        "below": 254,
+        "maxEmbed": 2.3471607278124793,
+        "minY": 2248.800048828125
+      },
+      {
+        "maxGap": -0.000057697296142578125,
+        "half": 1,
+        "probes": 379,
+        "below": 379,
+        "maxEmbed": 7.499984399808,
+        "minY": 2248.800048828125
+      }
+    ],
+    "planetGaps": [
+      -7.499984399808,
+      -1.1998319625854492,
+      -0.000057697296142578125
+    ],
+    "regionalGaps": [
+      -7.499984399808,
+      -1.1998319625854492,
+      -0.000057697296142578125
+    ],
+    "grades": [
+      {
+        "name": "estadio-azteca-ground",
+        "hash": "sha256:fc420be80d1279b4441557d7938d10a1086888e3252ce8b1ec8c180059a4b61a"
+      },
+      {
+        "name": "estadio-azteca-pitch",
+        "hash": "sha256:e5560d229ff02d252f58011d8d49ccc29c0eebd468cf3d13678ce92310b19883"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-7358-14592",
+      "hash": "sha256:a46c84a422bb6e903a2eb5352e58c2184f9942478338b95a02ffd4a9f4a947a5"
+    },
+    {
+      "path": "hd-15-7358-14593",
+      "hash": "sha256:fd429620e96dcf77fe807f4ef6ba8835c6b352c1041ffce9e74a03f05231b353"
+    },
+    {
+      "path": "hd-15-7359-14592",
+      "hash": "sha256:7ccf3ec7b04869350792d137f9b75988ed6d05ade77b42e8e11d397f2aa09ca8"
+    },
+    {
+      "path": "hd-15-7359-14593",
+      "hash": "sha256:9d88d3363949cb596d8286631e96e24f0f43d6b80b40fd482c8eee227a0585b7"
+    },
+    {
+      "path": "world-13-1839-3648",
+      "hash": "sha256:e0ad2e82b1c7e64323b7d15711d83001f039305e101787a28d363d90963653cf"
+    },
+    {
+      "path": "terrarium-14-3679-7296",
+      "hash": "sha256:6f69d8b0f1e34efb6ecd055459140e9521bc34648f6dfeef78275414ba3352ac"
+    }
+  ],
+  "notes": "The oval follows the mapped axis and clears the neighboring blocks. The two grades carry the exterior walks and the lowered pitch separately. The pitch edge sits at the lower plane to sampling precision."
 }

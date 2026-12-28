@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.odeon_of_herodes_atticus",
+  "kind": "static-structure",
+  "title": "Odeon of Herodes Atticus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.odeon_of_herodes_atticus",
+        "output": "assets/places/sw/swb/odeon_of_herodes_atticus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a9aeff8092cc4378305c4d9cc3864b89c82c5c79b18ce4638e156b8a691bf47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "odeon_of_herodes_atticus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

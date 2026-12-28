@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { runtimeLodFixture } from './fixtures/runtime-lod-fixture.mjs';
+import { cross, nearest, radialProbes, sub } from './fixtures/tower-rays.mjs';
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { MeshBufferBuilder } from '../../worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../worldgen/scripts/architectural-surface-authoring.mjs';
@@ -59,27 +60,6 @@ function decode(b) {
   );
   return { g, values, triangles, doorTriangles, windowTriangles };
 }
-const sub = (a, b) => a.map((v, i) => v - b[i]),
-  dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
-  cross = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
-function nearest(ts, o, d) {
-  return ts.reduce((best, p) => {
-    const a = sub(p[1], p[0]),
-      b = sub(p[2], p[0]),
-      h = cross(d, b),
-      det = dot(a, h);
-    if (Math.abs(det) < 1e-8) return best;
-    const q = sub(o, p[0]),
-      u = dot(q, h) / det,
-      v = dot(d, cross(q, a)) / det,
-      t = dot(b, cross(q, a)) / det;
-    return u < -1e-7 || v < -1e-7 || u + v > 1 + 1e-7 || t <= 1e-5 ? best : Math.min(best, t);
-  }, Infinity);
-}
 
 it('reproduces the preserved Ping An master and verifies independent signed map parts and road', async () => {
   const m = await read(`${source}/map-frame.json`),
@@ -130,19 +110,24 @@ it('retains notched taper, closed occupied roof, genuinely open crown, pyramid a
   );
   expect(canopy).toHaveLength(2);
   for (const t of canopy) expect(cross(sub(t[1], t[0]), sub(t[2], t[0]))[1]).toBeGreaterThan(0);
+  const envelope = radialProbes(
+    master,
+    [5.4, 77.3, 147.4, 222.6, 295.6, 365.3, 439.6, 511.4, 553.3],
+    {
+      radius: 60,
+      count: 32,
+      offset: 0.271,
+    },
+  );
   for (const level of asset.runtimeLods.levels) {
     const { triangles, g } = decode(await readFile(`${runtime}/${level.file}`)),
       allowance = { skyline: 1.5, district: 0.75, street: 0.3, closeup: 0.1 }[level.name];
-    for (const y of [5.4, 77.3, 147.4, 222.6, 295.6, 365.3, 439.6, 511.4, 553.3])
-      for (let i = 0; i < 32; i++) {
-        const a = ((i + 0.271) * Math.PI * 2) / 32,
-          o = [60 * Math.cos(a), y, 60 * Math.sin(a)],
-          d = [-Math.cos(a), 0, -Math.sin(a)],
-          target = nearest(master, o, d),
-          hit = nearest(triangles, o, d);
-        expect(Number.isFinite(target)).toBe(true);
-        expect(Math.abs(hit - target), `${level.name} ${y}/${i}`).toBeLessThan(allowance);
-      }
+    for (const { y, k, o, d, target } of envelope) {
+      expect(Number.isFinite(target)).toBe(true);
+      expect(Math.abs(nearest(triangles, o, d) - target), `${level.name} ${y}/${k}`).toBeLessThan(
+        allowance,
+      );
+    }
     for (const y of [574, 579, 584, 588])
       for (const [o, d] of [
         [

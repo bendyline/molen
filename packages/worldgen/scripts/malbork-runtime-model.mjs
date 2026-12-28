@@ -793,7 +793,7 @@ function highCastle(out) {
       [0.66, 0.23, 0.18],
     );
   // Eastern church termination and Klesza tower have independent mapped outlines.
-  if (o.detail !== 'skyline') hall(o, 698944531, 19, 8, { rows: 3 });
+  hall(o, 698944531, 19, 8, { rows: 3 });
   if (near(o)) {
     const f = frame(o, 0, 0, 73.7, 0);
     for (const x of [-6.5, 0, 6.5]) {
@@ -860,7 +860,7 @@ function dansker(out) {
           face(f, 'brick', q, stone);
         }
     }
-  if (o.detail !== 'skyline') hall(out, 62682241, 9, 2.8, { base: 5, rows: 1 });
+  hall(out, 62682241, 9, 2.8, { base: 5, rows: 1 });
 }
 function middleCastle(out) {
   const o = grounded(out, out.detail, -3.8),
@@ -1050,7 +1050,13 @@ function lowerCastle(o) {
     9,
     4.5,
   );
-  if (o.detail !== 'skyline') {
+  if (o.detail === 'skyline') {
+    for (const [id, h, r] of [
+      [432786363, 10, 4],
+      [432786364, 14, 6],
+    ])
+      hall(o, id, h, r, { hipped: true, rows: 2 });
+  } else {
     for (const [id, h, r] of [
       [62682246, 8, 6],
       [62682251, 4.5, 4],
@@ -1284,7 +1290,7 @@ export const buildMalborkReviewedSkyline = outward(
             p,
             n,
             u,
-            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+            c.map((v, i) => v * (0.55 + 0.45 * (means[s]?.[i] ?? 1))),
           ),
       ]),
     );

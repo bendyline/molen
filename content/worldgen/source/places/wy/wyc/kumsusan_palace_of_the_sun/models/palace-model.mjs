@@ -1,4 +1,5 @@
 /** Kumsusan's six mapped stone masses and north forecourt. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import {
@@ -963,7 +964,7 @@ export function buildPalaceLevel(out, level) {
   banner(out, d);
 }
 export const buildMaster = (out) => buildPalaceLevel(out, 'master');
-export const buildSkyline = (out) => buildPalaceLevel(out, 'skyline');
+export const buildSkyline = layered((out) => buildPalaceLevel(out, 'skyline'));
 export const buildDistrict = (out) => buildPalaceLevel(out, 'district');
 export const buildStreet = (out) => buildPalaceLevel(out, 'street');
 export const buildCloseup = (out) => buildPalaceLevel(out, 'closeup');

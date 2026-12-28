@@ -1,4 +1,5 @@
 /** st_urban_tower: restored square belfry, steep flared pyramid and open rounded-corner arcade. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -84,10 +85,10 @@ function build(out, detail) {
   };
   buildUrbanTower(emit, detail, r, sampleUrbanTerrain);
 }
-export const buildUrbanSkyline = (o) => build(o, 0),
-  buildUrbanDistrict = (o) => build(o, 1),
-  buildUrbanStreet = (o) => build(o, 2),
-  buildUrbanCloseup = (o) => build(o, 3);
+export const buildUrbanSkyline = layered((o) => build(o, 0)),
+  buildUrbanDistrict = layered((o) => build(o, 1)),
+  buildUrbanStreet = layered((o) => build(o, 2)),
+  buildUrbanCloseup = layered((o) => build(o, 3));
 export const urbanStudy = {
   id: 'st_urban_tower',
   key: 'st_urban_tower',
@@ -97,7 +98,7 @@ export const urbanStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildUrbanCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.palenque",
-  "inputHash": "sha256:ac76eb7d19a37f69d24b5441285b73735af3549012276132859a18e660c8000c",
+  "inputHash": "sha256:4510e145939aaa746deda529ad50f63a0c8d17f27e5d0767977c7803a3c861d7",
+  "sourceHash": "sha256:c0be2103ae1da90ca3878792a93802d8912d712e24fb8cecdf9760245563019f",
+  "runtimeHash": "sha256:8c220aef1006c8dab50f04ea5a773b1a76a2683f2969b9a7ce6856fb0bdd38b9",
   "placementHash": "sha256:f9c13409aec9f95d953cd657d6ba942fd89ef67310756d7aa88bfa97985d34f5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "palenque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "palenque",
     "title": "Palenque",
@@ -549,5 +557,221 @@
     "source": "https://www.openstreetmap.org/way/160083150",
     "note": "Drawn on the axes of Maudslay's plan (its top is 15 degrees east of north). Y = 0 is the plaza at the foot of the Palace, levelled at 149 m; the plaza of the Cross group stands 16 m higher. The model keeps clear of the Temple of the Inscriptions and its ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4af52f5c9cf7709fe4ad5f1dc0b0a51d32d3822417e5d48fb628af9f3363fdd1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:9d18ae1995042346457b3ddd0bf72d5947f87a2b4d0896162695e129f20373ee",
+          "camera": {
+            "eye": [
+              0,
+              3649,
+              0
+            ],
+            "look": [
+              0,
+              182.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:4a428627cb8f6fc2b4aee55cbe5854f09c92837d953fdf291e8320b4a2ee8d2c",
+          "camera": {
+            "eye": [
+              125.23917287230567,
+              549.7783999999999,
+              916.3582960043635
+            ],
+            "look": [
+              0,
+              182.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:71d0c9001ea4c3fca8f8c7deb9e179bbab134460f3bf34869ca4d0fde0932574",
+          "camera": {
+            "eye": [
+              -125.23917287230567,
+              549.7783999999999,
+              -916.3582960043635
+            ],
+            "look": [
+              0,
+              182.44,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e38bc69edaafa972079d556a71f4c687f8b6fad9007443a978780866b1e0f059",
+          "camera": {
+            "eye": [
+              -103.40980320586405,
+              177,
+              18.878893000503744
+            ],
+            "look": [
+              -7.209770072235834,
+              157,
+              -4.002401217455902
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:87fe4d074d9b712267d72630ba805584775fff02a5f2e547186cb8caa698bde1",
+          "camera": {
+            "eye": [
+              -31.12633897226463,
+              187,
+              -96.33873064444892
+            ],
+            "look": [
+              -1.9318518533176023,
+              157,
+              -0.5176373410345749
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:8bff67f835be2ec308a2f08950d5cad94e569614b651ad3ea62dc7dbd68afb60",
+          "camera": {
+            "eye": [
+              43.88150898688794,
+              197,
+              203.2840701310205
+            ],
+            "look": [
+              83.59593008664342,
+              171,
+              120.7506541305223
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:84bf169416617b1db1d7c9913f33373a890ff225aa6efd5786eb3180910e7de7",
+          "camera": {
+            "eye": [
+              94.65082751439036,
+              191,
+              141.31249361199852
+            ],
+            "look": [
+              8.01842213694983,
+              157,
+              28.03042822422934
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:159b4b09c4d3747a8009dc523474249661a7247faa078b45c8793eeaa07e431a",
+    "features": [
+      "way 160083150",
+      "way 160083175",
+      "way 160083176",
+      "way 160083189",
+      "way 160083183",
+      "way 160083185"
+    ],
+    "base": 149,
+    "baseR": 149,
+    "structure": 149,
+    "contacts": [
+      {
+        "maxGap": 4.807652612988477,
+        "half": -1,
+        "probes": 265,
+        "below": 218,
+        "maxEmbed": 9.863166580047618,
+        "minY": 131
+      },
+      {
+        "maxGap": 14.368559114303935,
+        "half": 1,
+        "probes": 351,
+        "below": 159,
+        "maxEmbed": 7.070213743479599,
+        "minY": 127.19999694824219
+      }
+    ],
+    "planetGaps": [
+      -9.863166580047618,
+      1.5451401279126458,
+      12.584076416426797
+    ],
+    "regionalGaps": [
+      -9.863166580047618,
+      1.6658607333235977,
+      14.368559114303935
+    ],
+    "grades": [
+      {
+        "name": "palenque-plazas",
+        "hash": "sha256:52bac7e0fa363272bc00cc6cfafd3d3849274bc0c8e64ec48bc010ad426f8917"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8005-14766",
+      "hash": "sha256:632fb67118afe8e3ba687e7e0a90f6c5399a945717d5abb43df0f41f8e7fc98f"
+    },
+    {
+      "path": "hd-15-8005-14767",
+      "hash": "sha256:721557603d222f6ed35edca2b3e7c18ba13825fff92028726ec41d7a1cf978f0"
+    },
+    {
+      "path": "hd-15-8006-14766",
+      "hash": "sha256:b8100446ed2709610459d8328e64f3a0e758ab706eb45229f27be1fc0633f923"
+    },
+    {
+      "path": "hd-15-8006-14767",
+      "hash": "sha256:832ef6e3d6fb34f6a017104186214b76ecde609a8349baf396488326aa25842e"
+    },
+    {
+      "path": "world-13-2001-3691",
+      "hash": "sha256:85f5bf189eed53359c27f703df64833b6ec42aabf67783cec2e8f0fac916a589"
+    },
+    {
+      "path": "terrarium-14-4002-7383",
+      "hash": "sha256:f520398bbd446a5286afd5ba1efb7340826b08ba2bbbc96c6d34214bd727cde7"
+    },
+    {
+      "path": "terrarium-14-4003-7383",
+      "hash": "sha256:dcc8463d68360e2bec2aed51163552f1374ba27603a977d1d4b264b87c927644"
+    }
+  ],
+  "notes": "The plaza grid brings the palace stair to the 149 m base. The Cross temples occupy the higher bench to one side. Stepped bases meet the hillside in both directions. Upper terraces account for many low vertices above the common plaza datum. Adjacent structures beyond the palace remain separate."
 }

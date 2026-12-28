@@ -1,0 +1,307 @@
+{
+  "id": "swedish_eso_submillimetre_telescope",
+  "planId": "swedish_eso_submillimetre_telescope",
+  "title": "Swedish-ESO Submillimetre Telescope",
+  "assetId": "molen.worldgen.structure.swedish_eso_submillimetre_telescope",
+  "wikidataId": "Q3506473",
+  "category": "observatory",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.732373,
+    "latitude": -29.263464
+  },
+  "visualBrief": "The Swedish-ESO Submillimetre Telescope (SEST) at the southern end of La Silla in the Atacama Desert, Chile (1987, closed in 2003): a mirrored dish of 15 m with a small secondary mirror on four bent legs and a cone of struts behind it, on a fork over a low white house of sheet metal, on a terrace behind a wall of rubble stone.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/66/66v/swedish_eso_submillimetre_telescope/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:SEST_at_La_Silla_(ib-la-silla10).jpg",
+    "https://commons.wikimedia.org/wiki/File:SEST_on_La_Silla_(eso0912c).jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/677874528",
+    "https://www.eso.org/public/teles-instr/lasilla/swedish/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Place and size of the base",
+      "source": "https://www.openstreetmap.org/way/677874528"
+    },
+    {
+      "fact": "Dish 15 m across",
+      "source": "https://www.eso.org/public/teles-instr/lasilla/swedish/"
+    },
+    {
+      "fact": "House about 7.4 m wide and 2.9 m high, middle of the dish about 9.7 m over the terrace: measured on the photograph against the 15 m dish",
+      "source": "https://commons.wikimedia.org/wiki/File:SEST_at_La_Silla_(ib-la-silla10).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2371.2,
+    "anchor": [
+      -70.732373,
+      -29.263464
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -70.7324183,
+      -29.2635036,
+      -70.7323277,
+      -29.2634244
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.4,
+          -4.4
+        ],
+        [
+          4.4,
+          -4.4
+        ],
+        [
+          4.4,
+          4.4
+        ],
+        [
+          -4.4,
+          4.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/677874528",
+    "notes": "Y = 0 is the terrace; a grade of its own levels it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/66/66v/swedish_eso_submillimetre_telescope/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_corrugated",
+        "roughness": 0.6
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.18,
+        "metalness": 0.6
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.18,
+            "metalness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.18,
+            "metalness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.18,
+            "metalness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        12,
+        3,
+        34
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "side",
+      "position": [
+        34,
+        10,
+        8
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "back",
+      "position": [
+        -20,
+        14,
+        -26
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "mirror",
+      "position": [
+        8,
+        12,
+        18
+      ],
+      "lookAt": [
+        0,
+        10,
+        2
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The back of the dish, the fork and the stair are simplified: no open photograph of that side was found.",
+    "The dish looks south, 20 degrees up, as on the photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.5,
+      -5,
+      -5.04587459564209
+    ],
+    "max": [
+      13.550000190734863,
+      17.729257583618164,
+      10.34000015258789
+    ]
+  },
+  "size": [
+    21.050000190734863,
+    22.729257583618164,
+    15.38587474822998
+  ],
+  "mesh": {
+    "triangles": 5764,
+    "vertices": 11776,
+    "materials": 4,
+    "bytes": 495996,
+    "sha256": "sha256:11556a0db3ee3e67e81be23caced80b1dc4588f984a4bf484447488d7ce12547"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

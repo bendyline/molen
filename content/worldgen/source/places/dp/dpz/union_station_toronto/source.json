@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.union_station_toronto",
+  "kind": "static-structure",
+  "title": "Union Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.union_station_toronto",
+        "output": "assets/places/dp/dpz/union_station_toronto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28787698172a8c15a8b4669dbeb2d9a420df7053a185d4aa456b1de4e3e675ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "union_station_toronto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

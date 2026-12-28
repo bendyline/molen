@@ -10,28 +10,28 @@
     "longitude": 114.26249,
     "latitude": 22.31305
   },
-  "visualBrief": "A long white convex helmet roof above a low glazed hall, with a sweeping canopy and bridge landing at the approach.",
+  "visualBrief": "Bright silver-white cladding above a deeply shaded dark strip and near-black ground floor. A paler projecting band separates the two long ribbons of glazing.",
   "size": [
-    153.10345458984375,
-    28.98996353149414,
-    115.5
+    146.4499969482422,
+    29.61496353149414,
+    115.95999908447266
   ],
   "actualBounds": {
     "min": [
-      -78.10345458984375,
-      0,
+      -73.44999694824219,
+      -0.625,
       -53
     ],
     "max": [
-      75,
+      73,
       28.98996353149414,
-      62.5
+      62.959999084472656
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X across the nominated Po Hong Road approach",
-    "front": "+Z approximately southwest toward the Po Hong Road and park arrival side",
+    "longitudinal": "+X northeast along the oval",
+    "front": "+Z southeast toward the open park",
     "origin": "Grade beneath the mapped indoor cycling hall"
   },
   "sourceFacts": {
@@ -63,29 +63,40 @@
     }
   ],
   "referencePages": [
-    "https://www.archsd.gov.hk/en/exhibition/hong-kong-velodrome.html",
-    "https://hkie.org.hk/ea/en/project/187",
-    "https://www.2025nationalgames.gov.hk/en/ng/hongkongvelodrome.html",
-    "https://mapcarta.com/W205732254",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/205732254",
+    "https://www.openstreetmap.org/way/825364107",
+    "https://www.openstreetmap.org/way/1073721571",
+    "https://www.openstreetmap.org/way/1073721577",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Velodrome_Exterior_view_201405.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Velodrome_View1_201405.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tseung_Kwan_O_Town_Park_Grass_Area_view1_201405.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tseung_Kwan_O_Town_Park_Artificial_Lake_201405.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tseung_Kwan_O_Town_Park_Pano_201405.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Velodrome_front.jpg",
+    "https://www.archsd.gov.hk/en/exhibition/hong-kong-velodrome.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       114.26249,
       22.31305
     ],
-    "heading": -0.65,
+    "heading": 0.8368,
+    "source": "https://www.openstreetmap.org/way/205732254",
+    "bounds": [
+      114.26146708,
+      22.31209323,
+      114.26351292,
+      22.31400677
+    ],
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W205732254",
-    "note": "OSM cycling facility way 205732254 identifies the indoor arena. The −0.65 rad initial bearing estimates the Po Hong Road arrival side from official project maps and views. Exact axis, bridge and lawn geometry remain approximate. Terrain tile 15/26784/14299 is absent locally."
+    "note": "Fit the long axis of the 145 by 109 m oval to the northeast direction of way 205732254. Face the long glazed band toward the park footway southeast of the hall. Keep the park paths outside the building mask. Average the two center readings of 7.25 and 7.87 m and round to the nearest 5 cm."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Main helmet envelope, longitudinal roof seams, transparent-looking ground floor and sloping entrance approach interpret documented architectural form. Precise building dimensions are modeled estimates.",
-    "The nearby Tseung Kwan O outdoor Sports Ground is a separate facility. The velodrome includes only an immediate bridge fragment and stairs.",
-    "Exact siting, levels at the outdoor arrival and native material response await native review."
+    "Fit a rounded cap to the mapped ellipse. Use roughly one third of the height for the two entrance strips, with shallow vertical ribs on the outer skin. Represent the end footbridges only at their landings.",
+    "Approximate exterior. Interior rooms, signs and adjoining street furniture are omitted."
   ],
   "qaCameras": [
     {
@@ -129,8 +140,25 @@
         16
       ],
       "fov": 55
+    },
+    {
+      "name": "park-side",
+      "position": [
+        -6,
+        3.4,
+        82
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 58
     }
   ],
+  "mediumFiContext": {
+    "scale": 1.75
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/we/wec/hong_kong_velodrome/models/geometry.mjs",
@@ -227,10 +255,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2860,
-    "vertices": 5268,
+    "triangles": 2968,
+    "vertices": 5484,
     "materials": 6,
-    "bytes": 227548,
-    "sha256": "sha256:26711abecdaae85716c75ddce3daaf24f152fb4065885a1dc6cb71d8c5171c2d"
+    "bytes": 236636,
+    "sha256": "sha256:2d440c4537e76c455171a8629a5804ca1a921854778d8148e4a39a8a7201911a"
   }
 }

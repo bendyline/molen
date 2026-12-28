@@ -9,12 +9,11 @@
     "longitude": 44.23237,
     "latitude": 15.36206
   },
-  "visualBrief": "A symmetrical nine-storey hilltop hotel with a deep turquoise glazed axis, reddish masonry towers, pale patterned horizontal banding, and tiered lower guestroom wings.",
+  "visualBrief": "Long north-south hotel on a hill, with a higher nine-storey center, stepped guest wings and a sheltered eastern entry.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named hotel node sits on the documented Dahr Himyar hilltop site. The selected presentation side faces the forecourt provisionally. The model represents the photographed original exterior. Exact current alterations and hilltop grade remain draft."
+    "front": "+Z toward the east forecourt",
+    "origin": "Foundation datum 3.73 m below the estimated approach"
   },
   "sourceFacts": {
     "propertySquareMeters": 60000,
@@ -22,24 +21,172 @@
     "completed": 2006,
     "rehabilitationStudyAnnounced": 2025
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Simplified from the principal HD footprint at the mapped hotel point and the broad roof patches in Sentinel-2. No architectural photograph is used.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/237754334/history/5",
+    "https://www.openstreetmap.org/node/262468802/history/3",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
     "https://www.mouawadcs.com/portfolios/movenpick-hotel-building/",
     "https://mouawad-edde.com/catalogue.pdf#page=123",
-    "https://mapcarta.com/N262468802",
-    "https://www.api-magazine.investinyemen.org/en/blog/movenpick-hotel-sanaa-announces-international-consultants-will-rehabilitate-hotel"
+    "https://www.api-magazine.investinyemen.org/en/blog/movenpick-hotel-sanaa-announces-international-consultants-will-rehabilitate-hotel",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "movenpick.hotel.sanaa",
+    "title": "Mövenpick Hotel Sana’a",
+    "asset": "molen.worldgen.structure.movenpick_hotel_sanaa",
     "anchor": [
-      44.23237,
-      15.36206
+      44.2322156,
+      15.3620367
     ],
-    "heading": -1.12,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/N262468802",
-    "sourceDocument": "site-reference.json",
-    "note": "The named hotel node sits on the documented Dahr Himyar hilltop site. The selected presentation side faces the forecourt provisionally. The model represents the photographed original exterior. Exact current alterations and hilltop grade remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "heading": 1.5708,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/237754334",
+    "mapIdentity": {
+      "osmFeature": "node/262468802",
+      "names": [
+        "Mövenpick Hotel Sana’a"
+      ]
+    },
+    "note": "OSM hotel grounds 237754334 and hotel node 262468802 locate the principal north-south slab. The orientation, stepped ends, depth of about 20 to 26 m in the larger ranges and forecourt on the east agree with the open HD footprint and Copernicus Sentinel-2 roof patches to within about one pixel (10 m). +Z faces east. The annex at the north and the small detached block in the approach remain native. The guest wings, entrance, elevations and original appearance are estimates. Current condition and use remain uncertain.",
+    "elevation": 2330,
+    "buildingCutout": {
+      "outline": [
+        [
+          25.328,
+          0.798
+        ],
+        [
+          82.335,
+          5.117
+        ],
+        [
+          88.093,
+          21.24
+        ],
+        [
+          82.047,
+          20.952
+        ],
+        [
+          82.623,
+          13.179
+        ],
+        [
+          73.122,
+          12.315
+        ],
+        [
+          72.834,
+          16.921
+        ],
+        [
+          80.608,
+          17.497
+        ],
+        [
+          79.744,
+          27.574
+        ],
+        [
+          72.546,
+          26.998
+        ],
+        [
+          66.788,
+          10.875
+        ],
+        [
+          10.932,
+          30.741
+        ],
+        [
+          -0.872,
+          29.877
+        ],
+        [
+          -4.039,
+          20.376
+        ],
+        [
+          -10.949,
+          19.8
+        ],
+        [
+          -11.813,
+          31.317
+        ],
+        [
+          -18.147,
+          31.029
+        ],
+        [
+          -22.178,
+          19.512
+        ],
+        [
+          -47.226,
+          17.785
+        ],
+        [
+          -46.075,
+          1.949
+        ],
+        [
+          -75.73,
+          -0.354
+        ],
+        [
+          -73.714,
+          -25.402
+        ],
+        [
+          -48.954,
+          -34.328
+        ],
+        [
+          -44.635,
+          -21.947
+        ],
+        [
+          -44.059,
+          -30.009
+        ],
+        [
+          -36.861,
+          -29.433
+        ],
+        [
+          -37.437,
+          -23.387
+        ],
+        [
+          -44.059,
+          -21.084
+        ],
+        [
+          -46.075,
+          6.268
+        ],
+        [
+          26.768,
+          -19.644
+        ]
+      ],
+      "minimumCoverage": 0.82,
+      "basis": "Follow only HD building 8113313048181654 containing the named hotel point. Retain the north annex, the separate building east of the canopy and the small western structure."
+    },
+    "bounds": [
+      44.23189487,
+      15.36135551,
+      44.23250828,
+      15.36282895
+    ],
+    "groundModelY": 3.73,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -134,8 +281,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The L-shaped north annex and small detached structures are represented by native building footprints. The full hotel complex covers a larger area.",
+    "Colors, number and heights of steps down from the nine-storey central block, canopy and fenestration are estimates. Current condition and operation remain uncertain after reported damage."
   ],
   "qaCameras": [
     {
@@ -169,33 +316,33 @@
     {
       "name": "close-detail",
       "position": [
-        34,
-        11,
-        75
+        -21,
+        9,
+        51
       ],
       "lookAt": [
-        0,
-        16,
-        26
+        -4,
+        8,
+        23
       ],
-      "fov": 45
+      "fov": 48
     }
   ],
   "size": [
-    152.94000244140625,
-    40.369998931884766,
-    72.1200008392334
+    157.33999633789062,
+    38.7400016784668,
+    56.5
   ],
   "actualBounds": {
     "min": [
-      -76.47000122070312,
+      -74.94999694824219,
       0,
-      -24.809999465942383
+      -25.479999542236328
     ],
     "max": [
-      76.47000122070312,
-      40.369998931884766,
-      47.310001373291016
+      82.38999938964844,
+      38.7400016784668,
+      31.020000457763672
     ]
   },
   "sharedSurfaces": [
@@ -226,10 +373,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1918,
-    "vertices": 3848,
+    "triangles": 3196,
+    "vertices": 6392,
     "materials": 6,
-    "bytes": 165316,
-    "sha256": "sha256:61348768d8bc60e12db3cf387936af2330d67668272657af97b99c534d3a2bc0"
+    "bytes": 272236,
+    "sha256": "sha256:ea28eca54ad5331a01fb963989b4cffa32be6467ea80b08ec3ccc257a4b9f4a3"
   }
 }

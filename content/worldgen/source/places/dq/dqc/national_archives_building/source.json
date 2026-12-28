@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_archives_building",
+  "kind": "static-structure",
+  "title": "National Archives Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_archives_building",
+        "output": "assets/places/dq/dqc/national_archives_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:630624d279c8db37967e07f2870229409dae2436c947865341345ada6a17dc97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_archives_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

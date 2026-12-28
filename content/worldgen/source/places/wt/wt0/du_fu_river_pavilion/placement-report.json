@@ -1,0 +1,346 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.du_fu_river_pavilion",
+  "inputHash": "sha256:5cd7a2cf6272c1dd2183d78f00366c788accd510f6966801d372da3c9559363a",
+  "sourceHash": "sha256:82de5f2c385e7290f6eb9be76ee4795b4f00e5b791581420e3a1ab181ec2b70d",
+  "runtimeHash": "sha256:e0aa4cf306b2582058447fbd1ae5ea5258ae68fc468df9adfd7216a5a99db934",
+  "placementHash": "sha256:fc125a10a4558f76753b916469f814011f6d2a4e523d2e29172980cd5f34c53f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "du.fu.river.pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "du.fu.river.pavilion",
+    "title": "Du Fu River Pavilion",
+    "asset": "molen.worldgen.structure.du_fu_river_pavilion",
+    "anchor": [
+      112.9630603,
+      28.1884571
+    ],
+    "heading": 1.55,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Du Fu River Pavilion",
+        "Du Fu Jiang Ge",
+        "杜甫江阁",
+        "杜甫江閣"
+      ],
+      "osmFeature": "way/1304229071"
+    },
+    "source": "https://www.openstreetmap.org/way/1304229071",
+    "note": "Place the pavilion on the mapped riverbank west of the viewpoint in the geotagged photograph. Align its sides with the long edge of the footprint.",
+    "elevation": 32,
+    "buildingCutout": {
+      "outline": [
+        [
+          -19,
+          -16
+        ],
+        [
+          20,
+          -16
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          -19,
+          29
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Mask the archived river pavilion and its two constituent roofs, displaced about 13 m east relative to current OSM way 1304229071. Keep the adjacent pavilions and arcades."
+    },
+    "bounds": [
+      112.962740175,
+      28.188256521,
+      112.963380425,
+      28.188657679
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1304229071",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Place the pavilion on the mapped riverbank west of the viewpoint in the geotagged photograph. Align its sides with the long edge of the footprint."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:556847d08f199892bd92ddf9081039a9d00e76c2ffac9a16a04922abe1dd4548",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:34748f25e1c40096141711f9db9c4c6a8c79eda61d12ac0777b9d2f395e08fd2",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:fd436fc8fce250b977a62d65511694331b6dc51c3351a8b19666cb6f9540520b",
+          "camera": {
+            "eye": [
+              0,
+              1082,
+              0
+            ],
+            "look": [
+              0,
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a324375ac18e897476e2dee335613094103fc54cd0a21bc5e648c75401f4c3c3",
+          "camera": {
+            "eye": [
+              56.143124671618054,
+              65.54239868164062,
+              -38.14826086528659
+            ],
+            "look": [
+              4.499026938852106,
+              47.024199409484865,
+              0.09357672511391593
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d596b822084e6cd3a69566d7f4430a70e868a07dd2dc77df164095e170ba0314",
+          "camera": {
+            "eye": [
+              -54.44818819047837,
+              70.43399848937989,
+              36.61087440133886
+            ],
+            "look": [
+              4.499026938852106,
+              42.4819995880127,
+              0.09357672511391593
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:e65f95d5197151c963f9dc4d03cb765354501a335a98d54bb56c890c48d9b8db",
+          "camera": {
+            "eye": [
+              68.00609079267936,
+              38,
+              0.41426452642092815
+            ],
+            "look": [
+              0.999783764189357,
+              46,
+              0.020794827803092428
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:3c64037c091fa493775bedc6d07cc91e5c359a0dac15283842619f87794a6aff",
+          "camera": {
+            "eye": [
+              -22.343943107401437,
+              34,
+              35.543047230270055
+            ],
+            "look": [
+              -4.63939202652298,
+              42,
+              6.654963683164244
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:1b550ca6de748cc5137691c2b6165f90c8592d89bd9a9f13dd3d93bd2d16f1b3",
+          "camera": {
+            "eye": [
+              -17.808954305180592,
+              120,
+              -9.372360778159877
+            ],
+            "look": [
+              0,
+              37,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:f7331d332e9b995787f090e2004161a6952fa2d4cad17778901bf4f5c81d901b",
+          "camera": {
+            "eye": [
+              15.145500005238068,
+              34,
+              -35.69276999045232
+            ],
+            "look": [
+              4.654988147375299,
+              42,
+              -7.404801506306262
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185676317903,
+      35185676317904,
+      35185676317905,
+      35185676317903,
+      35185676317904,
+      35185676317905
+    ],
+    "bottomRanges": [
+      [
+        -6.987315656285546,
+        -4.67899355716213,
+        -2.9202052325151726
+      ],
+      [
+        -7.1636939539387186,
+        -3.7342111363177537,
+        -2.4122811627571537
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        -0.061,
+        -0.006
+      ],
+      [
+        16,
+        13,
+        1.753,
+        1.886
+      ],
+      [
+        -16,
+        13,
+        0.26,
+        -0.045
+      ],
+      [
+        -16,
+        -13,
+        -1.891,
+        -2.286
+      ],
+      [
+        16,
+        -13,
+        -0.179,
+        -1.019
+      ]
+    ],
+    "headingRadians": 1.55,
+    "base": 32,
+    "baseR": 32,
+    "structure": 32,
+    "baseVertices": 432,
+    "planetGaps": [
+      -6.987315656285546,
+      -5.200708333413786,
+      -2.9202052325151726
+    ],
+    "regionalGaps": [
+      -7.1636939539387186,
+      -5.003955564249964,
+      -2.4122811627571537
+    ],
+    "waterSamples": [
+      27.282558100909682,
+      27.837250639018293,
+      27.99783627168995
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6666-3426",
+      "hash": "sha256:5a2c3524e2aca3ba900a0196690763672da749ba42edc3993ee50e854a37d7eb"
+    },
+    {
+      "path": "world-13-6666-3427",
+      "hash": "sha256:39c611853a53454dd63a3dbb889b39eeb3ee2523a78cc5eb1221bd165c17df4a"
+    },
+    {
+      "path": "hd-15-26666-13707",
+      "hash": "sha256:cc26095f9305cd23128138cd9b0c4fe032493bb335057edafe874d2070e16c7a"
+    },
+    {
+      "path": "hd-15-26666-13708",
+      "hash": "sha256:e94b11061905b093d9d0d586751f035975c0534f17fd7b002d2a7ea23a0f0df7"
+    },
+    {
+      "path": "14-13333-6853.png",
+      "hash": "sha256:51443bd87a3d38e86b466ba2784acdcd76451fbfe522cda4b9e71c16ca7d86cc"
+    },
+    {
+      "path": "14-13333-6854.png",
+      "hash": "sha256:bffa3fe086326c8438a3abb43c92bfc9379ee7915ad40d7145ed6f0dcf03ac16"
+    },
+    {
+      "path": "vis-du_fu_river_pavilion-terrain.json",
+      "hash": "sha256:9052125e417f470e18412d1bc0aca85b25086c977c0d3dd3e0d1557376b157b5"
+    },
+    {
+      "path": "vis-du_fu_river_pavilion.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Relocated to the east bank footprint about 1.2 km west of the draft. The geotagged approach and OSM agree on an east entry. Removed all three corresponding archived building parts on the older alignment. Across both meshes the lowered plinth remains at least 2.4 m into native ground, clear of the river."
+}

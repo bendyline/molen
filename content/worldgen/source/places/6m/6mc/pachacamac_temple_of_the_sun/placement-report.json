@@ -1,0 +1,308 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pachacamac_temple_of_the_sun",
+  "inputHash": "sha256:daad7425cacf234f99fb198112af6969925ed18de0adfa20c9a19ab517116cec",
+  "sourceHash": "sha256:a5a3339488ff63bed40758397e04b5eaf56d5157c78d2d98a5e1cae232c9e34c",
+  "runtimeHash": "sha256:99c09eeb4dfe419b1cc97520a8575c36f956a95a6d7c2faa37942284cd36db13",
+  "placementHash": "sha256:b0bfc2b4bc9177e99e1926af1b9e8821c6b4a607b76fd577f504faa2a79a0b77",
+  "entry": {
+    "id": "pachacamac.temple.of.the.sun",
+    "title": "Temple of the Sun, Pachacamac",
+    "asset": "molen.worldgen.structure.pachacamac_temple_of_the_sun",
+    "anchor": [
+      -76.9015383,
+      -12.2628819
+    ],
+    "heading": -0.834267,
+    "datum": "sea-level",
+    "elevation": 64.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q430563",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -94,
+          68
+        ],
+        [
+          -52,
+          68
+        ],
+        [
+          -52,
+          88
+        ],
+        [
+          -42,
+          88
+        ],
+        [
+          -42,
+          68
+        ],
+        [
+          86,
+          68
+        ],
+        [
+          81,
+          -50
+        ],
+        [
+          -65,
+          -88
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -76.9025818,
+      -12.2638662,
+      -76.9006976,
+      -12.2619167
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg",
+    "note": "Y = 0 is the foot of the lowest wall at 64.5 m; the hill around is shaped by the grade pachacamac-temple-of-the-sun-hill. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.834267,
+    "anchor": [
+      -76.9015383,
+      -12.2628819
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          78.69,
+          -47.93,
+          -0.17,
+          6.82,
+          6.82
+        ],
+        [
+          76.11,
+          -48.61,
+          -0.29,
+          6.75,
+          6.75
+        ],
+        [
+          60.4,
+          -56.21,
+          -0.16,
+          6.69,
+          6.69
+        ],
+        [
+          62.77,
+          -55.6,
+          -0.15,
+          6.63,
+          6.63
+        ],
+        [
+          79.2,
+          -36.01,
+          -0.15,
+          6.59,
+          6.59
+        ],
+        [
+          73.8,
+          -49.43,
+          -0.38,
+          6.59,
+          6.59
+        ],
+        [
+          69.21,
+          -51.23,
+          -0.2,
+          6.58,
+          6.58
+        ],
+        [
+          71.52,
+          -50.4,
+          -0.26,
+          6.57,
+          6.57
+        ],
+        [
+          66.91,
+          -52.11,
+          -0.3,
+          6.54,
+          6.54
+        ],
+        [
+          43.07,
+          -57.61,
+          -0.22,
+          6.51,
+          6.51
+        ],
+        [
+          64.85,
+          -53.9,
+          -0.31,
+          6.5,
+          6.5
+        ],
+        [
+          58.03,
+          -56.83,
+          -0.35,
+          6.48,
+          6.48
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 5.422546068577958,
+          "half": -1,
+          "probes": 271,
+          "below": 187,
+          "maxEmbed": 10.240044862054901,
+          "minY": 56.5
+        },
+        {
+          "maxGap": 6.821416599704435,
+          "half": 1,
+          "probes": 266,
+          "below": 143,
+          "maxEmbed": 7.669500606085194,
+          "minY": 56.5
+        }
+      ],
+      "base": 64.5,
+      "baseR": 64.5,
+      "structure": 64.5,
+      "modelMin": 56.5,
+      "modelMax": 85.62777709960938,
+      "planetGaps": [
+        -10.240044862054901,
+        0.13704903539155566,
+        6.821416599704435
+      ],
+      "regionalGaps": [
+        -10.240044862054901,
+        0.13704903539155566,
+        6.821416599704435
+      ],
+      "baseVertices": 2676,
+      "mappedParts": 0,
+      "nearby": 4
+    },
+    "siteGrades": [
+      "pachacamac-temple-of-the-sun-hill"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9384,
+          "z": 17508
+        }
+      ],
+      "gridHash": "sha256:0e0e8b9b7585377febeb92ea46aeb0c41b189d942e411ca34c4adfdca95cb95d",
+      "withinFiveCentimetresOrBelow": 175,
+      "count": 175,
+      "largestSignedDeltaMetres": -0.75
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9384-17508",
+      "hash": "sha256:0b57296542dc8dc6ed4bdbe25c5a474dd49de7a7d4b509787e2ab89ada508dd8"
+    },
+    {
+      "path": "world-13-2346-4377",
+      "hash": "sha256:b3bef688a16ef9762515084a23175bfc40d603ede0022ecd01f5d4a5137e1b33"
+    },
+    {
+      "path": "terrarium-14-4692-8754",
+      "hash": "sha256:0ac08fd50980ba93736a45f091c09abf7dd4f516ef251fa26d93fcd7b51a9d03"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:ccbe88ccdbc2f15eee88710b8f295c2803e88497b9689052879c9ecce4aaa5b8",
+      "camera": {
+        "eye": [
+          -154.39221742924926,
+          222.702,
+          330.83023680020455
+        ],
+        "look": [
+          0,
+          77.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:916d72f84475740ad808f889d41c8aad6be06d5794aad424ead5f01c1d22bfe5",
+      "camera": {
+        "eye": [
+          0,
+          864.5,
+          0
+        ],
+        "look": [
+          0,
+          77.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:61df8509b1ea3487e229b1760967321e8f50b1cbf85ddcc6ceb7d56c0d919e33",
+      "camera": {
+        "eye": [
+          -154.39221742924926,
+          222.702,
+          330.83023680020455
+        ],
+        "look": [
+          0,
+          77.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:bcacdc4b760a516c09f4794359fa235ed33181618fdb2b9fcb52d5987718feca",
+      "camera": {
+        "eye": [
+          154.39221742924926,
+          222.702,
+          -330.83023680020455
+        ],
+        "look": [
+          0,
+          77.7,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The grid dropped below the rubble along the downhill edge. A tapered minimum grade under the reconstructed toe closes the gap and leaves the upper terraces clear. The surviving wall pattern and internal rooms are schematic. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

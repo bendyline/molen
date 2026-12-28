@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { ShapeUtils, Vector2 } from 'three';
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -1009,7 +1010,8 @@ function build(out, name) {
   render(target, frame);
 }
 export const buildCiticorpReviewedMaster = (out) => build(out, 'closeup');
-export const buildCiticorpSkyline = (out) => build(out, 'skyline');
-export const buildCiticorpDistrict = (out) => build(out, 'district');
+const surfaceOrder = { over: ['metal'] };
+export const buildCiticorpSkyline = layered((out) => build(out, 'skyline'), surfaceOrder);
+export const buildCiticorpDistrict = layered((out) => build(out, 'district'), surfaceOrder);
 export const buildCiticorpStreet = (out) => build(out, 'street');
 export const buildCiticorpCloseup = (out) => build(out, 'closeup');

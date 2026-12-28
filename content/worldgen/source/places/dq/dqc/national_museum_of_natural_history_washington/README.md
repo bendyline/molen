@@ -29,3 +29,7 @@ The Smithsonian's granite museum of 1904-1911 on the north side of the National 
 - The north front is known only from one oblique picture: its middle wing is given five bays between narrow end windows, and the entrance is simplified.
 - The sunken service drive along the south front is not dug: the walls simply go down to the ground there. The steps on the Mall side are run down to the World's ground.
 - Stone joints, carving, banners and machinery on the roofs are left out.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 without additional site grades. The grid follows the model axes and measures metres relative to 3.2 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

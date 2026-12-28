@@ -1,11 +1,13 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Kitara's mapped double-wing envelope and open inner court. */
 import {
+  beam,
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
-import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   apron: { slot: 'foundation', graph: 'stone_granite', roughness: 0.89 },
@@ -19,12 +21,12 @@ export const surfaces = {
     roughness: 0.68,
   },
 };
-const baseColor = rgb('c5c5bb');
+const baseColor = rgb('878988');
 const stone = rgb('d5d7ce');
 const wallShade = rgb('d0d0c7');
 const mainRoof = rgb('899b9d');
 const lowRoof = rgb('adafaa');
-const glazing = rgb('789399');
+const glazing = rgb('53717b');
 const frame = rgb('e0e1d6');
 const trim = rgb('606b6a');
 
@@ -339,7 +341,46 @@ function hallRoof(out, ring, origin, profile, color) {
   surface(out, 'roof', [top.map(([x, , z]) => [x, z])], top[0][1], 1, color);
 }
 
+// The public canopy follows the centre of the convex park frontage.
+function portico(out, tier) {
+  const point = (t, y, d) => [-17 + t, y, 60.1 - 0.0065 * t * t + d];
+  const block = (t, w, y0, y1, depth, slot, color) => {
+    box(out, slot, point(t - w, y0, -0.85), point(t + w, y1, depth), color);
+  };
+  for (const t of [-12, 12]) block(t, 0.86, -2.35, 10.8, 1.34, 'wall', frame);
+  const n = tier === 0 ? 4 : tier === 1 ? 8 : 16;
+  const rail = (t) => point(t, 5.68 + 2.33 * (1 - t*t / 144), 1.28);
+  for (let i = 0; i < n; i++) {
+    const a = -12 + 24*i/n, b = -12 + 24*(i+1)/n;
+    beam(out, 'wall', point(a, 10.01, 0.67), point(b, 10.01, 0.67), 1.72, 1.58, frame);
+    beam(out, 'mullion', rail(a), rail(b), 0.46, 0.48, frame);
+    const p = (x, d) => point(x, 4.55, d);
+    quad(out, 'mullion', [p(a, -0.7),p(a, 3.8),p(b, 3.8),p(b, -0.7)], [0,1,0], trim);
+    const q = (x, d) => point(x, 4.38, d);
+    quad(out, 'mullion', [q(a, -0.7),q(b, -0.7),q(b, 3.8),q(a, 3.8)], [0,-1,0], frame);
+    for (const [u, v] of [[p(a,3.8),p(b,3.8)], [p(b,-0.7),p(a,-0.7)],
+      ...(i === 0 ? [[p(a,-0.7),p(a,3.8)]] : []),
+      ...(i === n-1 ? [[p(b,3.8),p(b,-0.7)]] : [])]) {
+      const low = ([x,,z]) => [x,4.38,z];
+      quad(out, 'mullion', [u,low(u),low(v),v], normalFor(u,low(u),low(v)), frame);
+    }
+    if (tier > 0) {
+      beam(out, 'mullion', point(a, 4.55, 3.78), point(b, 4.55, 3.78), 0.24, 0.24, frame);
+      beam(out, 'mullion', rail(a), point(a, 4.58, 3.78), 0.13, 0.13, frame);
+      if (i) beam(out, 'mullion', point(a, 4.75, 0.41), point(a, 9.45, 0.41), 0.115, 0.115, trim);
+    }
+  }
+  if (tier < 1) return;
+  for (const t of [-9, -4.5, 0, 4.5, 9]) {
+    block(t, 1.89, 0.21, 3.68, 0.56, 'glass', glazing);
+    for (const shift of [-1.91, 0, 1.91])
+      block(t+shift, 0.092, 0.18, 4.46, 0.73, 'mullion', trim);
+    block(t, 2.12, 3.59, 3.86, 0.75, 'wall', frame);
+  }
+}
+
 function build(out, tier) {
+  portico(out, tier);
   belowGrade(out);
   facade(out, lowerOuter, false, tier, 0.2, 4.65);
   facade(out, outer, false, tier, 4.65, 11.45);
@@ -379,7 +420,9 @@ function build(out, tier) {
   );
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 2);
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, 0),
+  buildDistrict: (out) => build(out, 1),
+  buildStreet: (out) => build(out, 2),
+  buildCloseup: (out) => build(out, 2),
+});

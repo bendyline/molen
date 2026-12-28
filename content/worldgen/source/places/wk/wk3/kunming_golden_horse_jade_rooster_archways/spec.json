@@ -6,41 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 102.708645,
-    "latitude": 25.03626
+    "longitude": 102.708643,
+    "latitude": 25.036264
   },
-  "visualBrief": "The two richly painted three-opening ceremonial gates with traditional tiled eaves and red columns across Kunming's central plaza.",
+  "visualBrief": "Two ceremonial gates face each other over the plaza, with mottled stone piers, red rear posts and bracketed amber roofs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the public southern approach. The independent west and east mapped axes are represented by separate portal assemblies."
+    "note": "Local X connects the two gate centers and +Z points south along the lintels."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 12,
     "gateWidthMeters": 18,
     "gateCount": 2,
-    "separationMeters": 63.55
+    "separationMeters": 64.2
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
-    "https://en.www.km.gov.cn/2021-09/24/c_663346.htm",
-    "https://mapcarta.com/W1259609779",
-    "https://travel-ff.com/spots/golden-horse-jade-rooster/transport",
-    "https://mapcarta.com/W1259609778",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1259609778",
+    "https://www.openstreetmap.org/way/1259609779",
+    "https://commons.wikimedia.org/wiki/File:Kunming_Jinma_Biji_Fang_20250813_183853.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%87%91%E9%A9%AC%E7%A2%A7%E9%B8%A1%E5%9D%8A.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%87%91%E9%A9%AC%E5%9D%8A.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%A2%A7%E9%B8%A1%E5%9D%8A.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      102.708645,
-      25.03626
+      102.708643,
+      25.036264
     ],
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1259609778",
     "sourceDocument": "site-reference.json",
-    "note": "Both gates are separately mapped. The two published longitude centres share the same latitude. The anchor is their midpoint, with Jade Rooster 31.7 m west and Golden Horse 31.7 m east. Only the gate structures are included."
+    "note": "The midpoint of OSM ways 1259609778 and 1259609779 fixes the plaza center. Golden Horse stands east of Jade Rooster. Their long lintels run north to south across the east to west plaza axis."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -77,10 +78,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the 18 m widths and 12 m heights in both OSM ways. Estimate the center passage as one third of the total width and the side openings as about one sixth each. The lower plaques sit near half height and the center sign sits a little higher. The three flaring roofs have heavy painted bracket clusters beneath them. Three small gold panels suggest each label at distance. Neither the inscriptions nor carved reliefs are reproduced."
   ],
   "qaCameras": [
     {
@@ -100,13 +100,13 @@
     {
       "name": "brackets-and-columns",
       "position": [
-        42,
-        5,
-        19
+        52,
+        4,
+        7
       ],
       "lookAt": [
-        31.76,
-        7,
+        32,
+        6.7,
         0
       ],
       "fov": 55
@@ -130,20 +130,20 @@
     "optimize": false
   },
   "size": [
-    81.6305923461914,
-    12,
-    5.059999942779541
+    68.83999633789062,
+    12.600000023841858,
+    18.1009521484375
   ],
   "actualBounds": {
     "min": [
-      -40.8152961730957,
-      0,
-      -2.5299999713897705
+      -34.41999816894531,
+      -0.6000000238418579,
+      -9.05047607421875
     ],
     "max": [
-      40.8152961730957,
+      34.41999816894531,
       12,
-      2.5299999713897705
+      9.05047607421875
     ]
   },
   "sharedSurfaces": [
@@ -169,10 +169,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10226,
-    "vertices": 25966,
+    "triangles": 15039,
+    "vertices": 35781,
     "materials": 4,
-    "bytes": 1060388,
-    "sha256": "sha256:8ecee07210b201850356db8ec1aca73c3ed642a2ff4951410c8622aa833f3008"
+    "bytes": 1471504,
+    "sha256": "sha256:5114d84cc1783154428ccf415c0e5c3f50081c33dae1907e93cffcbd00adea82"
   }
 }

@@ -104,7 +104,41 @@ it('pins the native A-118 corridor, eight openings and shared sea-level frame', 
     const { x, z } = station((portal.approach + portal.mouth) / 2);
     expect(pointInPolygon([x, z], { outer: p.entry.groundCutout.outlines[8 + index] })).toBe(true);
   }
-  expect(p.entry.buildingCutout).toBeUndefined();
+  // Remove only the small HD roof detections on the lanes. Every retained
+  // building, including the tunnel buildings, must clear all of these masks.
+  const masks = p.entry.buildingCutout,
+    { parts } = await read(`${source}/mapped-parts.json`),
+    deck = await triangles(`${installed}/model.closeup.glb`);
+  expect(masks.minimumCoverage).toBe(0.95);
+  expect(masks.outlines).toHaveLength(21);
+  expect(masks.outline).toEqual(masks.outlines[0]);
+  expect(parts).toHaveLength(533);
+  for (const mask of masks.outlines) {
+    const [[west, south], , [east, north]] = mask;
+    expect(mask).toEqual([
+      [west, south],
+      [east, south],
+      [east, north],
+      [west, north],
+    ]);
+    const center = [(west + east) / 2, 40, (south + north) / 2];
+    const level = 40 - nearest(deck, center, [0, -1, 0]);
+    // The masks sit on the 6.5 m embankment or the approach to the S-2 lift deck.
+    if (level > 6.51) {
+      expect(level).toBeGreaterThan(17.5);
+      expect(level).toBeLessThanOrEqual(17.81);
+    } else expect(level).toBeCloseTo(6.5, 2);
+    const overlaps = parts.filter(({ polygons }) =>
+      polygons.some(
+        ([ring]) =>
+          ring.some(([x]) => x >= west) &&
+          ring.some(([x]) => x <= east) &&
+          ring.some(([, z]) => z >= south) &&
+          ring.some(([, z]) => z <= north),
+      ),
+    );
+    expect(overlaps).toEqual([]);
+  }
   const lift = controls.crossings.find((crossing) => crossing.id === 'S2');
   const { layers } = await read(`${source}/native-water.json`);
   const containsWater = (s) => {

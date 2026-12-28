@@ -144,7 +144,7 @@ const hill = {
     ],
   ],
 };
-/** The level foundations reach at a point: 2 m into the hill. */
+/** Reach 2 m into the hill, or under the local slope grades where they cut into it. */
 function footAt(x, z) {
   const u = (x - hill.x) / hill.step,
     v = (z - hill.z) / hill.step,
@@ -152,7 +152,14 @@ function footAt(x, z) {
     j = Math.max(0, Math.min(hill.heights.length - 2, Math.floor(v))),
     row = (h) => h[i] + (h[i + 1] - h[i]) * (u - i),
     near = row(hill.heights[j]);
-  return near + (row(hill.heights[j + 1]) - near) * (v - j) - 2;
+  const foot = near + (row(hill.heights[j + 1]) - near) * (v - j) - 2;
+  // Lower terraces in site-grades.json, relative to the approximate 119 m Beulé datum.
+  // Allow for the bank beside the orchestra and the west end of the Stoa.
+  if (x > 8 && z > 84) return Math.min(foot, -20);
+  if (x >= -154 && x < 8 && z > 54) return Math.min(foot, -20);
+  // The coarse hill grid runs high under the western edge of the Parthenon.
+  if (x > -38 && x < -24 && Math.abs(z) < 18) return foot - 2;
+  return foot;
 }
 /** Masonry from a level down into the hill round an outline; `floor` also lays a floor on it. */
 function footing(o, s, p, top, floor = false) {
@@ -816,18 +823,18 @@ function fortifications(o, d) {
 }
 /** The thickness of the wall behind a theatre's last row. */
 const BACK_WALL = 0.8;
-// Half-round stone seating has genuine open orchestra and permanent stage wall openings.
-function theatre(o, d, kind) {
-  const odeon = kind === 'odeon',
-    floor = odeon ? levels.odeon : levels.dionysus,
-    c = odeon ? [-198, 51] : [69, 143],
-    yaw = odeon ? 0.105 : -0.09,
-    R = odeon ? 40 : 51,
-    r = odeon ? 12 : 16,
+// The Theatre of Dionysus: half-round stone seating round an open orchestra. The Odeon of Herodes
+// Atticus, below the other end of the south slope, is a model of its own (odeon_of_herodes_atticus).
+function theatre(o, d) {
+  const floor = levels.dionysus,
+    c = [69, 143],
+    yaw = -0.09,
+    R = 51,
+    r = 16,
     rows = [1, 3, 6, 19][d],
     segs = [8, 12, 24, 40][d],
-    rise = odeon ? 19 : 17,
-    theta = odeon ? Math.PI : Math.PI * 1.12,
+    rise = 17,
+    theta = Math.PI * 1.12,
     P = (r, a, y) => {
       const x = r * Math.cos(a),
         z = -r * Math.sin(a);
@@ -890,40 +897,17 @@ function theatre(o, d, kind) {
       Q(o, 'stone', [low, next, P(r1, a, y), P(r0, a, y)], away);
     }
   }
-  const n = odeon ? 24 : 28,
+  const n = 28,
     // Under the stage the round floor ends short of the stage's own front.
-    ps = circle(...c, r, n).map(([x, z]) => [x, odeon ? z : Math.min(z, 157)]);
+    ps = circle(...c, r, n).map(([x, z]) => [x, Math.min(z, 157)]);
   cap(o, 'stone', [ps], floor - 0.05);
   footing(o, 'stone', ps, floor - 0.05);
-  if (odeon) {
-    const xx = [-238, -158],
-      z = 65; // Surviving three-level stage screen, multiple real arched voids.
-    for (const [k, start, end, top] of [
-      [0, -238, -225, 24],
-      [1, -225, -206, 14],
-      [2, -206, -181, 15],
-      [3, -181, -158, 24],
-    ]) {
-      const count = k === 0 || k === 3 ? 3 : 4,
-        w = (end - start) / count;
-      for (let i = 0; i < count; i++) {
-        const x = start + (i + 0.5) * w;
-        arch(o, d, x, z, w * 0.62, 2.1, floor, 6.2, 1.5);
-        arch(o, d, x, z, w * 0.6, 2.1, floor + 8.4, 5.2, 1.5);
-        if (top > 20) arch(o, d, x, z, w * 0.6, 2.1, floor + 16, 6.4, 1.5);
-      }
-      B(o, 'stone', [start, floor + 7.4, z], [end, floor + 7.4, z], 2.1, 1.6);
-      B(o, 'stone', [start, floor + 15, z], [end, floor + 15, z], 2.1, 1.5);
-    }
-    for (const x of xx) B(o, 'stone', [x, floor + 5, z], [x, floor + 5, 38], 2.3, 10);
-  } else {
-    const z = 156;
-    B(o, 'stone', [35, floor + 0.8, z], [104, floor + 0.8, z], 5, 1.6);
-    footing(o, 'stone', rect(69.5, z, 69, 5), floor);
-    if (d >= 2)
-      for (let i = 0; i < 18; i++)
-        prism(o, 'marble', rect(41 + i * 3.2, z, 1.4, 2.3), floor + 1.5, floor + 2.6);
-  }
+  const z = 156;
+  B(o, 'stone', [35, floor + 0.8, z], [104, floor + 0.8, z], 5, 1.6);
+  footing(o, 'stone', rect(69.5, z, 69, 5), floor);
+  if (d >= 2)
+    for (let i = 0; i < 18; i++)
+      prism(o, 'marble', rect(41 + i * 3.2, z, 1.4, 2.3), floor + 1.5, floor + 2.6);
 }
 function arch(o, d, x, z, w, depth, y, h, pier) {
   const spring = y + h - w / 2,
@@ -998,6 +982,8 @@ function stoa(o, d) {
   }
   B(o, 'stone', [a[0], y + 6.5, a[1]], [b[0], y + 6.5, b[1]], 1.5, 1.1);
   B(o, 'stone', [a[0], y + 0.3, a[1]], [b[0], y + 0.3, b[1]], 1.8, 0.6);
+  const edge = ([x, z], side) => [x - side * Math.sin(yaw), z + side * Math.cos(yaw)];
+  footing(o, 'stone', [edge(a, -0.9), edge(b, -0.9), edge(b, 0.9), edge(a, 0.9)], y);
 }
 function build(o, _f, d = 3) {
   if (d === 0) return skyline(o);
@@ -1007,8 +993,7 @@ function build(o, _f, d = 3) {
   propylaea(o, d);
   nike(o, d);
   fortifications(o, d);
-  theatre(o, d, 'odeon');
-  theatre(o, d, 'dionysus');
+  theatre(o, d);
   stoa(o, d);
 }
 function skyline(o, seats = true) {
@@ -1119,12 +1104,7 @@ function skyline(o, seats = true) {
       );
     }
   }
-  for (const [cx, cz, r, y] of seats
-    ? [
-        [-198, 51, 40, -21],
-        [69, 143, 51, -14],
-      ]
-    : []) {
+  for (const [cx, cz, r, y] of seats ? [[69, 143, 51, -14]] : []) {
     const at = (q, a, v) => [cx + q * Math.cos(a), v, cz - q * Math.sin(a)],
       foot = (q, a, top) => {
         const [x, , z] = at(q, a, 0);
@@ -1144,26 +1124,15 @@ function skyline(o, seats = true) {
     for (const a of [0, Math.PI])
       Q(o, 'stone', [foot(12, a, y), foot(r, a, y), at(r, a, y + 18), at(12, a, y)], [0, 0, 1]);
   }
-  for (const [x, w, h] of [
-    [-231, 14, 23],
-    [-211, 25, 14],
-    [-184, 29, 14],
-    [-164, 12, 23],
-  ]) {
-    B(o, 'stone', [x - w / 2, -14, 65], [x + w / 2, -14, 65], 2, 2);
-    B(o, 'stone', [x - w / 2, -6, 65], [x + w / 2, -6, 65], 2, 2);
-    for (const s of [-1, 1]) shaft(o, x + (s * w) / 2, 65, 0.75, -21, h, 0);
-  }
   B(o, 'stone', [-152, -8.5, 61], [-2, -8.5, 115], 1.5, 2);
-  for (let i = 0; i < 5; i++) shaft(o, -145 + i * 34, 64 + i * 12, 0.6, -15, 6, 0);
+  for (let i = 0; i < 5; i++) shaft(o, -145 + i * 34, 64 + i * 12, 0.6, -20, 11, 0);
   prism(o, 'stone', plan.agrippa.outline, 2.5, 16, C.stone, false);
   prism(o, 'stone', plan.gate.outline, 0, 6, C.stone, false);
   cap(o, 'marble', [plan.roma.outline], 28.6);
 }
 function district(o) {
   skyline(o, false);
-  theatre(o, 1, 'odeon');
-  theatre(o, 1, 'dionysus');
+  theatre(o, 1);
 }
 export const acropolisSkyline = outward((o, f) => build(o, f, 0), {
   grade: -22,
@@ -1185,7 +1154,7 @@ export const acropolisModel = {
   build: outward(build, { grade: -22, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
-    'Surviving Acropolis ensemble from native architectural component plans: roofless Parthenon/fluted peristyle and broken pediments, Erechtheion/Ionic porches/six Caryatids, monumental Propylaea, Nike/bastion, Beulé Gate/Agrippa, intrinsic stone fortifications/Roma ruins and lower-slope Odeon/Dionysus theatres/Stoa remains. Genuine open ruins and stage arches, original representative carved detail; no conjectural temple reconstruction or natural hill mesh.',
+    'Surviving Acropolis ensemble from native architectural component plans: roofless Parthenon/fluted peristyle and broken pediments, Erechtheion/Ionic porches/six Caryatids, monumental Propylaea, Nike/bastion, Beulé Gate/Agrippa, intrinsic stone fortifications/Roma ruins and lower-slope Theatre of Dionysus/Stoa remains (the Odeon of Herodes Atticus is a model of its own). Genuine open ruins, original representative carved detail; no conjectural temple reconstruction or natural hill mesh.',
   camera: [-330, 240, 350],
   lookAt: [-45, 10, 30],
   portableGroundY: -23,
@@ -1213,9 +1182,9 @@ export const acropolisModel = {
       lookAt: [-135, 20, -53],
     },
     {
-      name: 'odeon-stage-archways-and-open-stone-seating',
-      position: [-200, 28, 107],
-      lookAt: [-198, -7, 40],
+      name: 'theatre-of-dionysus-seating-and-orchestra',
+      position: [70, 60, 250],
+      lookAt: [69, -8, 135],
     },
   ],
   quality: 'medium-fi-exterior',
@@ -1235,6 +1204,7 @@ export const acropolisModel = {
     },
   },
   limitations: [
+    'The Odeon of Herodes Atticus is not drawn here since 2026-12-24: it is a model of its own, odeon_of_herodes_atticus. The plan data, references and notes below still describe it, because this ensemble was first drawn with a rough one.',
     plan.geometryBasis,
     plan.levelBasis,
     'Eight exact published Qualla originals actually inspected with native SHA1/explicit own-work CC0, PD-self or Adam Carr PD-user-en grants. Two Odeon originals are retained as source copies with primary release because old Qualla category metadata omitted its PD-self basis; no new imagery fetched. No questionable or other-licensed imagery used.',

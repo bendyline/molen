@@ -501,7 +501,12 @@ function facade(out, e, level, slot = 'brick') {
         [count, (hi - 16.5) / 3.9],
         [0, (hi - 16.5) / 3.9],
       ],
-      mean.map((v, i) => Math.min(1, v / scope.sourceFacts.surfaceMeans.window_punched[i])),
+      // Blend the masonry and glass average with partial compensation for the
+      // punched window graph. Full compensation bleaches the untextured silhouette.
+      mean.map(
+        (v, i) =>
+          v * 0.63 + 0.37 * Math.min(1, v / scope.sourceFacts.surfaceMeans.window_punched[i]),
+      ),
     );
     return;
   }

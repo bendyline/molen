@@ -1,5 +1,62 @@
 import { matchesEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
 
+/** A corrected pose must agree with the original source, placed contact
+ * report and a fresh capture drawn with the new footprint. */
+export function reviewedOrientationFrame({
+  review,
+  placementHash,
+  placementReport,
+  capture,
+  originalFrame,
+  ...context
+}) {
+  const { placement, spec, sourceManifest, frameBytes } = context;
+  const documents = sourceManifest?.files?.documents ?? [];
+  if (
+    !placementHash ||
+    !placement ||
+    !frameBytes ||
+    !originalFrame ||
+    review?.status !== 'passed' ||
+    !review.reviewedBy?.trim() ||
+    !review.reviewedOn ||
+    !review.notes?.trim() ||
+    review.mapGeometrySource !== 'map-frame-supplement.json' ||
+    !documents.includes(review.mapGeometrySource) ||
+    !documents.includes('placement-report.json') ||
+    review.originalMapGeometryHash !== spec?.geographicProposal?.mapGeometryHash ||
+    !matchesEvidenceText(originalFrame, review.originalMapGeometryHash) ||
+    review.placementHash !== placementHash ||
+    !matchesEvidenceText(placementReport, review.placementReportHash) ||
+    capture?.placementHash !== placementHash ||
+    capture.footprintEvidenceHash !== review.mapGeometryHash ||
+    !capture.frames?.length ||
+    !capture.frames.every(
+      ({ state }) =>
+        state?.placementId === placement.id &&
+        ['geographic-flat-terrain', 'geographic-native-terrain'].includes(state.mode),
+    )
+  )
+    return;
+  const report = JSON.parse(placementReport);
+  if (
+    report.status !== 'passed' ||
+    report.assetId !== placement.asset ||
+    report.placementId !== placement.id ||
+    report.placementHash !== placementHash ||
+    report.groundContactVerified !== true
+  )
+    return;
+  const frame = reviewedSourceMapFrame({
+    ...context,
+    spec: {
+      ...spec,
+      geographicProposal: { ...spec.geographicProposal, mapGeometryHash: review.mapGeometryHash },
+    },
+  });
+  if (frame?.candidateId === spec.id) return frame;
+}
+
 /** Only registered, bundle-relative native JSON records can establish a named node. */
 export function nativePointSourcePath(frameBytes) {
   try {

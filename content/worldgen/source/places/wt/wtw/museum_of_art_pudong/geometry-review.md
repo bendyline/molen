@@ -1,6 +1,10 @@
 # Museum of Art Pudong geometry review
 
-The two west-facing mirror halls use muted blue-gray glazing inside a warm white granite frame. The architect's second-floor plan locates the waterfront bridge beside the southeast return of the mirror hall. The revised model follows the diagonal alignment to the river platform and retains the pale stone deck and landing shown in the west elevation. A darker blue-gray tint distinguishes the glass from the granite in daylight. [Architect's plan and west elevation](https://www.gooood.cn/museum-of-art-pudong-map-by-ateliers-jean-nouvel.htm) · [Published bridge length](https://www.meet-in-shanghai.net/en/news/new-museum-of-art-pudong-opens-on-july-8-955580/)
+The 26 December 2026 revision uses the [open photographs](reference-rights/sources.json) and [mapped outline](https://www.openstreetmap.org/way/803292747). The river photograph shows the dark mirror fronts and a pale approach on the south side. In the east photograph, the wall is about 500 pixels wide and 175 pixels high. The attached shaft spans about 90 pixels and rises another 115 pixels. With a mapped 67 m east wall and published main height of 30 m, estimate a 12 m wide shaft rising about 18 m above the parapet. Its top is at 46 m. The signal tower on the far side is separate. The sign graphics are omitted. Window positions are rounded proportions of the east photograph. Roof boxes, stone palette and glazing tints are estimates.
+
+Use the [published 53 m length](https://www.meet-in-shanghai.net/en/news/new-museum-of-art-pudong-opens-on-july-8-955580/) for the pedestrian bridge and the mapped notch beside the mirror facade as a starting point. The [waterfront path](https://www.openstreetmap.org/way/495006340) crosses local X 60 m near Z 82 m. Estimate a 3 to 4 diagonal from the notch toward this stretch. The 7 m clear width is roughly the notch length. Start at the bottom of the first 6 m gallery opening. Allow a gradual 1.9 m fall on the deck and about 30 rises of 18 cm to descend to the retained waterfront grade. These are estimates. The subsequent QA and placement reports cover the revised geometry.
+
+## Prior checks
 
 | Check | Result |
 | --- | --- |

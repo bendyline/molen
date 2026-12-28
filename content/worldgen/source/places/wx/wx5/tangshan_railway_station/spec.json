@@ -9,7 +9,7 @@
     "longitude": 118.1117,
     "latitude": 39.62424
   },
-  "visualBrief": "Modern station hall with expansive glass frontage, folded canopy panels and a deep public arrival apron.",
+  "visualBrief": "Broad arched east and west entrances linked by a vaulted station concourse.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,25 +19,34 @@
   "sourceFacts": {
     "modelScope": "current principal station hall exterior"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "The mapped two-storey hall measures 276 by 172 m and gives 38 m height. Local Z runs along the long axis toward the east arrival plaza. Narrow the middle over the north-south tracks and keep the last bays broad like the two ends of the mapped roof. Estimate panels at equal intervals along the arch.",
   "referencePages": [
-    "https://www.people.com.cn/24hour/n/2013/1202/c25408-23709088.html",
-    "https://tangshan.huanbohainews.com.cn/2023-03/15/content_50186642.html",
-    "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E7%AB%99",
-    "https://mapcarta.com/38548914",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/503685545",
+    "https://commons.wikimedia.org/wiki/File:Tangshan_Railway_Station.JPG",
+    "https://commons.wikimedia.org/wiki/File:Tangshan_Railway_Station_2.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/9/S2B_50SNJ_20260910_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/8/S2B_50SNJ_20260831_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/10/S2C_50SNJ_20261005_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       118.1117,
       39.62424
     ],
-    "heading": 0,
+    "heading": 1.5488,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/38548914",
+    "source": "https://www.openstreetmap.org/way/503685545",
     "sourceDocument": "site-reference.json",
-    "note": "Published current station coordinates distinguish the modern Tangshan station from its historical downtown predecessor and separately named Tangshan West."
+    "note": "The mapped two-storey hall measures 276 by 172 m and gives 38 m height. Local Z runs along the long axis toward the east arrival plaza. Narrow the middle over the north-south tracks and keep the last bays broad like the two ends of the mapped roof. Estimate panels at equal intervals along the arch. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 23.1,
+    "datum": "sea-level",
+    "bounds": [
+      118.10999788,
+      39.62340326,
+      118.11340212,
+      39.62507674
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,8 +90,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The mapped two-storey hall measures 276 by 172 m and gives 38 m height. Local Z runs along the long axis toward the east arrival plaza. Narrow the middle over the north-south tracks and keep the last bays broad like the two ends of the mapped roof. Estimate panels at equal intervals along the arch.",
+    "Pale grey vault, white raking supports and a dark glass grille. The pale bands and twin rows across the entrance follow the two daylight end views.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -102,14 +112,14 @@
     {
       "name": "public-arrival-canopy",
       "position": [
-        57,
+        37,
         11,
-        101
+        198
       ],
       "lookAt": [
         0,
-        15,
-        11
+        18,
+        116
       ],
       "fov": 54
     },
@@ -132,20 +142,20 @@
     "optimize": false
   },
   "size": [
-    247.39999389648438,
-    42.79999923706055,
-    143.8300018310547
+    171.9429931640625,
+    39.5981308221817,
+    265.16050720214844
   ],
   "actualBounds": {
     "min": [
-      -123.69999694824219,
-      0,
-      -66
+      -85.97149658203125,
+      -1.5981308221817017,
+      -136.97500610351562
     ],
     "max": [
-      123.69999694824219,
-      42.79999923706055,
-      77.83000183105469
+      85.97149658203125,
+      38,
+      128.1855010986328
     ]
   },
   "sharedSurfaces": [
@@ -171,10 +181,20 @@
     }
   ],
   "mesh": {
-    "triangles": 6828,
-    "vertices": 15064,
+    "triangles": 6900,
+    "vertices": 15208,
     "materials": 5,
-    "bytes": 627492,
-    "sha256": "sha256:e2fb26bcc16933b0eba878defbdc2f5d68902d9c83a59609255f798581b5adb0"
+    "bytes": 633556,
+    "sha256": "sha256:f15a21a6f71a612a78067592ac3200e4c523a7460726ff02fd849c11b7acc56e"
+  },
+  "mediumFiContext": {
+    "scale": 3.2,
+    "focus": {
+      "center": [
+        0,
+        16,
+        0
+      ]
+    }
   }
 }

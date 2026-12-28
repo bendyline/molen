@@ -47,9 +47,16 @@ export function buildHerculesSkyline(destination) {
     }
     beam(out, 'ashlar', [start[0], 2, start[1]], [end[0], 2, end[1]], 0.63, 1.2, stone);
   }
-  box(out, 'granite', [-2.5, 0, 14.7], [2.5, 1.4, 16], pale);
+  // Keep the granite landing and top tread above the ashlar platform.
+  box(out, 'granite', [-2.5, 0, 14.7], [2.5, 1.43, 16], pale);
   for (let i = 0; i < 8; i++)
-    box(out, 'granite', [-2.5, 0, 16 + i * 0.35], [2.5, 1.4 - i * 0.17, 16.35 + i * 0.35], pale);
+    box(
+      out,
+      'granite',
+      [-2.5, 0, 16 + i * 0.35],
+      [2.5, i === 0 ? 1.43 : 1.4 - i * 0.17, 16.35 + i * 0.35],
+      pale,
+    );
   box(out, 'ashlar', [-5.875, 1.4, -5.875], [5.875, 35.78, 5.875], stone);
   for (let face = 0; face < 4; face++) {
     const o = transformed(out, (face * Math.PI) / 2);

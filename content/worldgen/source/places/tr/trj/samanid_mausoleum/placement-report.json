@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.samanid_mausoleum",
   "inputHash": "sha256:c317e7116e8033e9186de0ca0832833ce93be0157f42865298378e20c59133b4",
+  "sourceHash": "sha256:4fd35c2961573acf43ce7a72e0057065f32930a06bbc5ceda972a3d4dad1e931",
+  "runtimeHash": "sha256:4f893f373975ef91613fd688f0818776f8f7bc1d7e320bc154ae95f7b676405c",
   "placementHash": "sha256:598484ccab29f70312cc2a6853690ceca23d668309c75994b94453fed6830b57",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "samanid.mausoleum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "samanid.mausoleum",
     "title": "Samanid Mausoleum",
@@ -53,5 +61,213 @@
     "source": "https://www.openstreetmap.org/way/187016871",
     "note": "+Z is the south front, +X the east front with the steps, turned 22 degrees with the building. Y = 0 is the paving of the court, 0.35 m above the ground graded level at 229.4 m; the outline also keeps the map's plants off the court. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "samanid.mausoleum",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -21.99998,
+    "siteGrades": [
+      {
+        "name": "Samanid Mausoleum court, Bukhara",
+        "elevation": 229.4,
+        "gradeHash": "sha256:bde675c4e53f3fd2b4ba9201ccad0f1e3174e98881c5aaa48f6776474884a80c",
+        "basis": "Photographs show a level paved court with a pond and lawns. The elevation data follows the tops of the park trees round it, 226 to 234 m; 229.4 m is near the middle of the ground 40 to 80 m outside."
+      }
+    ],
+    "footprintWays": [
+      "way/187016871"
+    ],
+    "siteWidthMeters": 109,
+    "graded": {
+      "base": 229.75,
+      "baseR": 229.75,
+      "structure": 229.75,
+      "modelMin": 228.5500030517578,
+      "modelMax": 245.52999877929688,
+      "planetGaps": [
+        -0.8499611616134644,
+        -0.6499642133712769,
+        0.40003883838653564
+      ],
+      "regionalGaps": [
+        -0.8499611616134644,
+        -0.6499642133712769,
+        0.40003883838653564
+      ],
+      "baseVertices": 114,
+      "footings": [
+        -0.8499611616134644,
+        -0.8499611616134644,
+        -0.8499611616134644
+      ],
+      "highestPoint": [
+        -17.183631896972656,
+        7.294025421142578
+      ],
+      "mappedParts": 1,
+      "nearby": 0
+    }
+  },
+  "fixtureHash": "sha256:10b7bab814f9898571a53b71a00edcf2f9639d10b1714724083e8ff4fc8f6c6e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22245-12431",
+      "hash": "sha256:9109ac39e766693a47c2dd0451c9899dd72614903abfdcd20b8c8e9b1efab74c"
+    },
+    {
+      "path": "world-13-5561-3107",
+      "hash": "sha256:46d6da960a84f91dcbe08f96a7f72f2b0f3499ee33916f4cce873b72e0dbdc14"
+    },
+    {
+      "path": "terrarium-14-11122-6215",
+      "hash": "sha256:bb8e811c31c76f69e041b11ce58b6e7060c866a57efa2ef8524c6f88ff55f6c9"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:4d8a04ab1b245262d6880f1037907be6521c6b9a6d173e3755cfb5914a3c5f88",
+      "camera": {
+        "eye": [
+          0,
+          1279.75,
+          0
+        ],
+        "look": [
+          0,
+          229.75,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:32b49cceb6d8da7c432cfce396bea6f779326fe6dd64080f9c8107e8dbfca87b",
+      "camera": {
+        "eye": [
+          -19,
+          241.75,
+          27
+        ],
+        "look": [
+          0,
+          235.75,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:8892a41dc4fcdce1be7a6d0abd8555fc550b0be7c57912401c73015dcb909a84",
+      "camera": {
+        "eye": [
+          19,
+          241.75,
+          -27
+        ],
+        "look": [
+          0,
+          235.75,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:1e978b96c53c3d53e6bfc2b556e9b4f7a1543e3c05c9607eda4964a3dff4158e",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:d3d01bc56e3466b9f003837a85f898425f60870ba110f6597d48680dfd860a6d",
+          "camera": {
+            "eye": [
+              -19,
+              241.75,
+              27
+            ],
+            "look": [
+              0,
+              235.75,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:f6f642a6c687ee2daa87946400a0d2d360c74893adff175b754335a23fdc2876",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:df97db46c81b4e2aed2505628d18d67397a6c44af44d03dd60ae4d2ca90195d5",
+          "camera": {
+            "eye": [
+              -19,
+              241.75,
+              27
+            ],
+            "look": [
+              0,
+              235.75,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c27c36c4bfab1f92bd4b2e6b187d260cf766ef0a143257dd6ec7c2a2c35a1523",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:256b43675b9140ad57a97a8fbc003fe2202c0a006c1dfd340725a1bbaf113b04",
+          "camera": {
+            "eye": [
+              -19,
+              241.75,
+              27
+            ],
+            "look": [
+              0,
+              235.75,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:15e0530bee9e5100c8c14fb15e6489fbfb5dd15a55166e9afcd6b493b62b5557",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:32b49cceb6d8da7c432cfce396bea6f779326fe6dd64080f9c8107e8dbfca87b",
+          "camera": {
+            "eye": [
+              -19,
+              241.75,
+              27
+            ],
+            "look": [
+              0,
+              235.75,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan centers the plinth on OpenStreetMap way 187016871 at the authored 22 degree turn. The steps face east and the park pond stays southwest. The level court is 0.35 m above the 229.4 m grade with an additional 0.05 m border. The sloping edge reaches 0.40 m below grade, and the lower foundation vertices are 0.85 m below it on both grids. The upper paving vertices explain the positive values in the gap range."
 }

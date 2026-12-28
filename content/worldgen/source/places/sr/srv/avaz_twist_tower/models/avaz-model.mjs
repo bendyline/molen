@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 /** Original Avaz exterior: straight core, two twisting glass lobes and open support gap. */
 import { readFileSync } from 'node:fs';
 import {
@@ -631,7 +632,7 @@ export function buildAvazLevel(o, level = 'master') {
   entrance(o, c);
   roofDeck(o, c);
 }
-export const buildAvazSkyline = outward((o) => buildAvazLevel(o, 'skyline'), { grade: -4 });
-export const buildAvazDistrict = outward((o) => buildAvazLevel(o, 'district'), { grade: -4, maxTriangles: 4000 });
-export const buildAvazStreet = outward((o) => buildAvazLevel(o, 'street'), { grade: -4 });
-export const buildAvazCloseup = outward((o) => buildAvazLevel(o, 'closeup'), { grade: -4 });
+export const buildAvazSkyline = layered(outward((o) => buildAvazLevel(o, 'skyline'), { grade: -4 }));
+export const buildAvazDistrict = layered(outward((o) => buildAvazLevel(o, 'district'), { grade: -4, maxTriangles: 4000 }));
+export const buildAvazStreet = layered(outward((o) => buildAvazLevel(o, 'street'), { grade: -4 }));
+export const buildAvazCloseup = layered(outward((o) => buildAvazLevel(o, 'closeup'), { grade: -4 }));

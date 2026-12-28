@@ -1,91 +1,178 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.narendra_modi_stadium",
-  "inputHash": "sha256:566d27492f55c80377fe21c76a4af2c4bd87271b2c66a2a52e36d162a57a7123",
+  "inputHash": "sha256:9ffee7ac99fe326c0e0c320898aeb3aa9493d50264bb91ee54f6a0dfcfa8d497",
   "sourceHash": "sha256:2bcb7615a831bfe8156094b9f609f168ce96c19e7b04a23a2481351c27aaa3fc",
   "runtimeHash": "sha256:88a4fe8bbac791a93f3a934f1fca27ff50a527dd274538b239912c48a07fb603",
-  "placementHash": "sha256:d5c5a03b7ed3300027b927956ee2771c1864b03a587d98f69ae72ce4d608a3ef",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:16629ae239ad67fdc66d567310ae1785b1aaf77470c90c88131ce46ba8a56a50",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "narendra.modi.stadium",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "narendra.modi.stadium",
+    "title": "Narendra Modi Stadium",
+    "asset": "molen.worldgen.structure.narendra_modi_stadium",
+    "anchor": [
+      72.597333,
+      23.091794
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/relation/10756555",
+    "note": "Anchor and heading come from OpenStreetMap: the middle of the mapped outline (relation 10756555, version 7) with the model drawn in map axes, checked against the four mapped tunnels and the two entry roads at the foot of the ramp. The entry and exit roads (ways 548354616 and 548354617) run at ground level below the ramp. Height 55.5 m is the open bare-earth level around the stadium (GEDTM30), confirmed within half a meter by the laser of ICESat-2 along the west side. The radar terrain shows the stands as a hill; a site grade holds the ground level at 55.5 m.",
+    "elevation": 55.5,
+    "minLevel": 15,
+    "mapIdentity": {
+      "osmFeature": "relation/10756555",
+      "names": [
+        "Narendra Modi Stadium",
+        "Sardar Patel Stadium",
+        "Motera Stadium"
+      ],
+      "wikidata": "Q3531421"
+    },
+    "bounds": [
+      72.5955498,
+      23.0903881,
+      72.598931,
+      23.0944894
+    ]
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "narendra.modi.stadium",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 55.5,
-    "groundAtAnchor": 62.11,
-    "siteGrades": [],
-    "planM2": 73026,
-    "footprint": {
-      "mappedIdentity": "relation/10756555",
-      "overlapIoU": 0.684,
-      "modelOutsideMapped": 0.31,
-      "centroidOffsetM": 42.3,
-      "buildings": [
-        {
-          "osm": "relation/10756555",
-          "id": 52776568889803,
-          "areaM2": 50977,
-          "covered": 0.99
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": 0,
+    "siteGrades": [
       {
-        "id": 35184920443448,
-        "osm": "way/548354616",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 172
-      },
-      {
-        "id": 35184920443449,
-        "osm": "way/548354617",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 76
-      },
-      {
-        "id": 35184824130642,
-        "osm": "way/452041810",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 16
+        "name": "Narendra Modi Stadium, field, podium and ramp",
+        "elevation": 55.5,
+        "gradeHash": "sha256:25dae1d1e98530e9a17cce16a20f2dd0461b0c9188b75bb495f19b784af1d34f",
+        "basis": "The radar elevation shows the stands of the old and the new stadium as a hill of up to 14 m that covers the field, and falls to 50 m beside them in the southwest. The bare-earth model GEDTM30 (CC BY 4.0) puts the ground around the stadium at 55 to 57 m. The laser of NASA's ICESat-2 satellite (ATL03, track 1194, pass of 15 December 2018, during construction) reads 54.9 to 56.1 m along the west side and 56.3 to 56.5 m at the foot of the ramp. The ground under the field, the podium and the foot of the ramp is held level at 55.5 m; outside them the bare-earth heights apply. Both read 2026-12-25. The finished height of the field is not known from an open source."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.48,
-      "gapP95": 6.46,
-      "gapMax": 9.67,
-      "zeroMin": -18.08,
-      "zeroP50": -3.11,
-      "zeroMax": 3.66,
-      "floatingRimShare": 0.29
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 55.5,
-      "groundAtAnchor": 61.8,
-      "gapP50": -3.68,
-      "gapMax": 11.15,
-      "zeroMin": -21.25,
-      "zeroP50": -3.4,
-      "zeroMax": 4.85,
-      "floatingRimShare": 0.28
+    "footprintWays": [
+      "relation/10756555"
+    ],
+    "siteWidthMeters": 810,
+    "graded": {
+      "base": 55.5,
+      "baseR": 55.5,
+      "structure": 55.5,
+      "modelMin": 54,
+      "modelMax": 108.11999512,
+      "planetGaps": [
+        -1.61266635,
+        -1.49998581,
+        -1.4584473
+      ],
+      "regionalGaps": [
+        -1.61266635,
+        -1.49998581,
+        -1.4584473
+      ],
+      "baseVertices": 1044,
+      "footings": [
+        -1.61266635,
+        -1.49998581,
+        -1.4584473
+      ],
+      "mappedParts": 2,
+      "nearby": 967
     }
   },
-  "notes": "Position and heading are settled: the model stands on the mapped outline (relation 10756555), covers 99 percent of it, and its tunnels match the mapped ones. The mapped stadium is cut out and nothing mapped is left inside; the entry and exit roads run below the ramp. The open terrain holds the stands as a hill of up to 14 m inside the bowl and drops outside, while open bare-earth data show 55 to 57 m all round. The site needs a grade at 55.5 m before the ground meets the deck columns and stays out of the field."
+  "fixtureHash": "sha256:f83065919c7b9346a40bd2a8e8651ea0b0615049efbd1939e55ebfd4c086c43d",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22991-14222",
+      "hash": "sha256:77566fc91fa60da763f3ef788be101efe6d1bfdefc608d949b2a62c9c3344e77"
+    },
+    {
+      "path": "hd-15-22991-14223",
+      "hash": "sha256:9399edc87aa6b1a8bc4819130ecc83c019a582e8edd96994eff5d2d9bacbe59a"
+    },
+    {
+      "path": "hd-15-22992-14222",
+      "hash": "sha256:58af8e9141fa011408bee8b9012cef303ec2a715e6dd7a0410ed25c64a83e0b5"
+    },
+    {
+      "path": "hd-15-22992-14223",
+      "hash": "sha256:41e64070929715dfcf864082e11a75ddd597719baaf428086a4bb91238575b15"
+    },
+    {
+      "path": "world-13-5747-3555",
+      "hash": "sha256:8c6e7a80cde92fbd14386d0463dc354b0293ab0645fa88580718fe9516a46084"
+    },
+    {
+      "path": "world-13-5748-3555",
+      "hash": "sha256:6e37c8f427a19e0478f90b7066cb959fdbdb59f2612ae7f048e4e80cd0082f29"
+    },
+    {
+      "path": "terrarium-14-11495-7111",
+      "hash": "sha256:f8e6fe6c9740c9de03fb99108f6a19cdfc10b8300b57981a14ca50eaed68bb1c"
+    },
+    {
+      "path": "terrarium-14-11496-7111",
+      "hash": "sha256:2c46054b6c0e7bf2b70d9c4a94d901edcfdd5c7a85b4dfc576a505f7dfed6bfd"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:9aa5e31380ef7509f6a45c83b970a9d80bd9a4edc302a89394217c9fec88dfc5",
+      "camera": {
+        "eye": [
+          0,
+          1105.5,
+          0
+        ],
+        "look": [
+          0,
+          55.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1cd0b637e5dab23cc0cce10009d89ba501423c973de71159c25e86a5595cda5d",
+      "camera": {
+        "eye": [
+          232,
+          248.5,
+          -570
+        ],
+        "look": [
+          0,
+          87.09,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7230a0ad4a1483e216641dc211983d2372cde1154d8fbdac5566e0f10043ac56",
+      "camera": {
+        "eye": [
+          -232,
+          248.5,
+          570
+        ],
+        "look": [
+          0,
+          87.09,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The outer oval and tunnels match OSM relation 10756555 with the approach ramp extending northwest between the nearby blocks. The two views show the ring of podium columns meeting the existing 55.5 m grade and the field clear of the terrain hump. The plan includes HD outlines over the field and by the ramp. No generic building rises through the playing surface. The height is an estimate and the view omits the roads below the ramp."
 }

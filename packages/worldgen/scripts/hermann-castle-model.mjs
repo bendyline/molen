@@ -452,7 +452,10 @@ function grounds(o, d) {
   const c = frame.controls,
     outline = frame.geometry.outline.slice(0, -1);
   slab(o, [outline], [0], 'grass', 'foliage');
-  if (!d) return;
+  if (!d) {
+    slab(o, [c.northYard], [0.055]);
+    return;
+  }
   for (const lawn of [c.westernLawn, c.southernLawn]) {
     const center = lawn.reduce((s, p) => s.map((v, i) => v + p[i] / lawn.length), [0, 0]);
     const paved = lawn.map((p) => lerp(center, p, 1.035));

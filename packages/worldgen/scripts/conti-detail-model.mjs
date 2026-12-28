@@ -275,6 +275,13 @@ function detail(destination, mode) {
         higher = base.map((p, i) =>
           p.map((v, k) => (k === 1 ? y + 0.22 : v + (upper[i][k] - v) * (f + 0.22 / 3.2))),
         );
+      // Project the pale courses off the battered plinth alone. Keep doors and ground fixed.
+      if (mode !== 'master')
+        for (const ring of [lower, higher])
+          for (const p of ring) {
+            p[0] += Math.sign(p[0]) * 0.03;
+            p[2] += Math.sign(p[2]) * 0.03;
+          }
       loft(out, 'limestone', [lower, higher], [0.67, 0.64, 0.55], { cap: false });
     }
     const west = [
@@ -356,7 +363,13 @@ function detail(destination, mode) {
         rotation,
         Math.abs(rotation) === Math.PI / 2 ? [0, 0, 0.975] : [0, 0, 0],
       );
-      box(f, 'plaster', [-width / 2, 27.0, z - 0.48], [width / 2, 28.17, z], [0.62, 0.56, 0.45]);
+      box(
+        f,
+        'plaster',
+        [-width / 2, 27.0, z - 0.48],
+        [width / 2, 28.17, mode === 'master' ? z : z + 0.03],
+        [0.62, 0.56, 0.45],
+      );
       const count = far ? (width > 14 ? 4 : 3) : width > 14 ? 6 : 5;
       for (let i = 0; i < count; i++) {
         const x = -width / 2 + 0.28 + (i * (width - 0.56)) / (count - 1);

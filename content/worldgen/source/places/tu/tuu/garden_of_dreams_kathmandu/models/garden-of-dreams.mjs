@@ -71,8 +71,8 @@ function dome(out, x, z, y, r, h, n) {
   );
 }
 function mainPavilion(out, tier) {
-  const x = -23,
-    z = -17;
+  const x = 0,
+    z = 0;
   box(out, 'paving', [x - 14.76, 0, z - 7.49], [x + 14.76, 0.56, z + 7.5], path);
   box(out, 'stone', [x - 12.96, 0.55, z - 6.42], [x + 12.96, 6.24, z + 3.25], cream);
   box(out, 'stone', [x - 5.65, 6.19, z - 5.82], [x + 5.65, 7.36, z + 3.61], cream);
@@ -147,117 +147,129 @@ function smallPavilion(out, x, z, width, depth, height, tier) {
       );
   }
 }
+// Rotate a pavilion around its own centre without rotating the estate.
+function facing(out, x, z, c, s) {
+  const rotate = ([u, y, v]) => [u * c + v * s, y, v * c - u * s];
+  const pointAt = ([u, y, v]) => [x + u * c + v * s, y, z + v * c - u * s];
+  const face = (name) => (slot, ref, p, normal, uv, tint) =>
+    out[name](slot, ref, p.map(pointAt), rotate(normal), uv, tint);
+  return {
+    addQuad: face('addQuad'),
+    addTriangle: face('addTriangle'),
+    addConvexPolygon: face('addConvexPolygon'),
+    addCap: (slot, ref, rings, holes, height, normal, uv, tint) => {
+      const mapped = (ring) => ring.map(([u, v]) => [x + u * c + v * s, z + v * c - u * s]);
+      return out.addCap(
+        slot,
+        ref,
+        mapped(rings),
+        holes.map(mapped),
+        height,
+        rotate(normal),
+        uv,
+        tint,
+      );
+    },
+  };
+}
+
+// Grass steps face the curved water feature on the western side of the garden.
+// The top row rises just over a metre. The rear face closes it against the path.
 function stage(out, tier) {
-  const n = tier === 2 ? 19 : tier === 1 ? 12 : 6;
-  const rows = tier === 2 ? 7 : tier === 1 ? 4 : 2;
-  const a = 0.26,
-    b = Math.PI - 0.26,
-    x = 4,
-    z = 13.6;
+  const n = tier === 2 ? 22 : tier === 1 ? 12 : 7,
+    rows = tier === 2 ? 7 : tier === 1 ? 4 : 2;
+  const arc = (r, i, y) => point(r, Math.PI * (0.65 + (0.7 * i) / n), -24.5, y, 3);
   for (let j = 0; j < rows; j++) {
-    const r = 10.67 + (5.82 * j) / rows,
-      r1 = 10.67 + (5.82 * (j + 1)) / rows;
-    const y = -0.92 + (0.94 * j) / rows,
-      top = -0.92 + (0.94 * (j + 1)) / rows;
-    for (let k = 0; k < n; k++) {
-      const u = a + ((b - a) * k) / n,
-        v = a + ((b - a) * (k + 1)) / n;
+    const a = 8.6 + (11 * j) / rows,
+      b = 8.6 + (11 * (j + 1)) / rows,
+      y = (1.12 * j) / rows,
+      top = (1.12 * (j + 1)) / rows;
+    for (let i = 0; i < n; i++) {
       quad4(
         out,
         'paving',
-        point(r, u, x, y, z),
-        point(r, v, x, y, z),
-        point(r, v, x, top, z),
-        point(r, u, x, top, z),
+        arc(a, i, y),
+        arc(a, i + 1, y),
+        arc(a, i + 1, top),
+        arc(a, i, top),
         stone,
       );
       quad4(
         out,
         'paving',
-        point(r, u, x, top, z),
-        point(r, v, x, top, z),
-        point(r1, v, x, top, z),
-        point(r1, u, x, top, z),
-        path,
+        arc(a, i, top),
+        arc(a, i + 1, top),
+        arc(b, i + 1, top),
+        arc(b, i, top),
+        grass,
       );
+      if (j === rows - 1)
+        quad4(
+          out,
+          'paving',
+          arc(b, i, top),
+          arc(b, i + 1, top),
+          arc(b, i + 1, 0),
+          arc(b, i, 0),
+          stone,
+        );
+    }
+    for (const i of [0, n])
+      quad4(out, 'paving', arc(a, i, 0), arc(a, i, top), arc(b, i, top), arc(b, i, 0), stone);
+  }
+  // OSM way 1086403548. Leave a small strip of stone between the water and the seats.
+  for (let i = 0; i < n; i++) {
+    const p = (r, k, y) => point(r, Math.PI * (0.57 + (0.86 * k) / n), -24.5, y, 3);
+    for (const [a, b, colour, y] of [
+      [5.2, 5.5, pale, 0.19],
+      [5.5, 7.5, water, 0.12],
+      [7.5, 7.8, pale, 0.19],
+    ]) {
+      quad4(out, 'water', p(a, i, y), p(a, i + 1, y), p(b, i + 1, y), p(b, i, y), colour);
+      if (colour === pale)
+        for (const r of [a, b])
+          quad4(out, 'paving', p(r, i, 0), p(r, i + 1, 0), p(r, i + 1, y), p(r, i, y), stone);
     }
   }
 }
 function paths(out, tier) {
-  box(out, 'paving', [-43.7, 0, -29.31], [43.67, 0.1, -26.88], path);
-  box(out, 'paving', [-43.71, 0, 26.62], [39.18, 0.1, 29.51], path);
-  box(out, 'paving', [-44.13, 0, -26.89], [-41.57, 0.1, 26.62], path);
-  box(out, 'paving', [39.13, 0, -26.89], [41.87, 0.1, 26.62], path);
-  box(out, 'paving', [-39.75, 0, -9.5], [24.84, 0.12, -7.36], path);
-  for (const [min, max] of [
-    [
-      [-39.5, 0, 7.4],
-      [-15.3, 0.067, 24.6],
-    ],
-    [
-      [-12.2, 0, -24.7],
-      [16.4, 0.067, -11.3],
-    ],
-    [
-      [-10.6, 0, -5.8],
-      [15.4, 0.067, 4.2],
-    ],
-    [
-      [17.6, 0, -5.4],
-      [36.1, 0.067, 7.2],
-    ],
-  ])
-    box(out, 'water', min, max, grass);
-  box(out, 'water', [-32.2, 0, -7.37], [-14.3, 0.04, 4.79], water);
-  for (const x of [-32.4, -14.17])
-    box(out, 'paving', [x - 0.17, 0, -7.49], [x + 0.17, 0.24, 4.99], pale);
-  for (const z of [-7.51, 4.97])
-    box(out, 'paving', [-32.51, 0, z - 0.19], [-14.13, 0.24, z + 0.19], pale);
-  const n = tier === 2 ? 28 : tier === 1 ? 16 : 8;
-  for (let i = 0; i < n; i++) {
-    const a = (i * 2 * Math.PI) / n,
-      b = ((i + 1) * 2 * Math.PI) / n;
-    const x = 4,
-      z = 15.44;
-    tri(
-      out,
-      'water',
-      [x, -0.04, z],
-      point(9.27, b, x, -0.04, z),
-      point(9.27, a, x, -0.04, z),
-      water,
-    );
-  }
-  if (tier)
-    for (const x of [-40.1, 35.8]) {
-      const span = 14.8,
-        z = -11.17;
-      for (const d of [-1, 1])
-        for (let i = 0; i < (tier === 2 ? 7 : 4); i++) {
-          const k = tier === 2 ? 7 : 4,
-            pz = z + ((i - (k - 1) / 2) * span) / (k - 1);
-          box(
-            out,
-            'stone',
-            [x + d * 1.35 - 0.13, 0.12, pz - 0.13],
-            [x + d * 1.35 + 0.13, 3.15, pz + 0.13],
-            cream,
-          );
-          if (d === 1)
-            box(out, 'trim', [x - 1.49, 3.05, pz - 0.1], [x + 1.49, 3.24, pz + 0.1], pale);
-        }
+  // Walks loop around pond 1086390790 and the parallel lawn beds.
+  const pad = (x, z, w, d, h, tint, slot = 'paving') =>
+    box(out, slot, [x, 0, z], [x + w, h, z + d], tint);
+  pad(-1.05, -4.2, 5.81, 15.87, 0.12, water, 'water');
+  for (const x of [-1.35, 4.76]) pad(x, -4.5, 0.3, 16.5, 0.23, pale);
+  for (const z of [-4.5, 11.67]) pad(-1.05, z, 5.81, 0.3, 0.23, pale);
+  for (const x of [-11.9, -3.72, 5.21, 12.23]) pad(x, -10.7, 1.41, 30.4, 0.09, path);
+  pad(-24.1, 2.26, 12.2, 1.6, 0.095, path);
+  for (const z of [-11.9, 19.7]) pad(-11.9, z, 34.1, 1.2, 0.085, path);
+  for (const z of [-8.5, 0.2, 9.0]) pad(6.62, z, 5.61, 1.25, 0.09, path);
+  for (const z of [-7, 2, 11]) pad(7.1, z, 4.7, 6.4, 0.08, grass, 'water');
+  for (const z of [-7, 13]) pad(16.3, z, 5.12, 6.2, 0.08, grass, 'water');
+  for (const z of [-8.6, 5.46]) pad(-9.78, z, 5.29, 10.6, 0.075, grass, 'water');
+  pad(17.35, 4.8, 3, 2.6, 0.13, water, 'water');
+  if (!tier) return;
+  for (const z of [-21, 25]) {
+    pad(-12.7, z - 1.35, 33.5, 2.7, 0.1, path);
+    const n = tier === 2 ? 11 : 6;
+    for (let j = 0; j < n; j++) {
+      const x = -12.4 + (32.9 * j) / (n - 1);
+      for (const sign of [-1, 1]) {
+        const v = z + sign * 1.06;
+        box(out, 'stone', [x - 0.13, 0.09, v - 0.13], [x + 0.13, 3.13, v + 0.13], cream);
+      }
+      box(out, 'trim', [x - 0.12, 3.07, z - 1.36], [x + 0.12, 3.26, z + 1.36], pale);
     }
-  if (tier === 2) {
-    for (const x of [-36.9, -9.18, 17.42, 32.45]) {
-      box(out, 'paving', [x - 2.0, 0, 3.75], [x + 2.0, 0.082, 10.7], grass);
+    for (const sign of [-1, 1]) {
+      const v = z + sign * 1.06;
+      box(out, 'trim', [-12.67, 2.9, v - 0.14], [20.79, 3.08, v + 0.14], pale);
     }
   }
 }
 function build(out, tier) {
   paths(out, tier);
-  mainPavilion(out, tier);
-  smallPavilion(out, 26.75, -20.44, 7.48, 5.16, 5.33, tier);
-  smallPavilion(out, 30.62, 14.48, 8.35, 5.92, 5.82, tier);
+  mainPavilion(facing(out, 31.35, 4.85, 0, -1), tier);
+  smallPavilion(out, -25.1, -18.2, 4.9, 3.86, 4.2, tier);
+  smallPavilion(facing(out, -28, 20, -1, 0), 0, 0, 4.3, 4.71, 4.4, tier);
   stage(out, tier);
 }
 export const buildMaster = outward((out) => build(out, 2));

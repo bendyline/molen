@@ -1,14 +1,9 @@
 # AIRSIDE geometry review
 
-Inspected the continuous tower-to-podium join, folded main and adjoining tower surfaces, the crown and planted terraces, and both reduced levels. The five volumes and green stepped edges read from near and distant views. Exact terrace perimeters, tower setbacks and MTR plaza grade remain provisional. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The tall office shaft rises over two distinct shoulders. Fine fins and the deep lintel over four glazed bays read at street level. The setback and stepped gardens remain visible in the reduced models.
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 14,232 triangles. Model extents 154.20 × 213.17 × 80.00 m in X × Y × Z. Deterministic rebuild verified SHA-256 `5187f7f8ec035ba96eba31b1109762776d8fb17bbaa7c263e0cf1ab15787632f`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `35f6291fc248ac638ad0409fd99ba4f01f1a33af3655f5de911a9db2304ef164`. |
-| Authored skyline and district | 580 and 3,672 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 14,232 triangles at 6 draws. SHA-256 `aa8649c9831a947ca2a3f621c523c98ce4777658694cdf592910867f7e9ff13b`. Closeup has 14,232 triangles at 6 draws. SHA-256 `aa8649c9831a947ca2a3f621c523c98ce4777658694cdf592910867f7e9ff13b`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `3644022522d98f358f4205bf1dd4d304d2683785f9356018982877f8dce6a66d`. |
+Daylight shows blue-grey reflective glass articulated by thin vertical metal fins, a dark entrance and a high horizontal shadow band. Retain muted slate glazing under the bright edge.
 
-Commercial building way 1212412229 supplies the development center, close to the overlapping retail plot point. The station lies approximately east, used for the +Z arrival-side draft orientation. Tower offsets, terraces and footprint remain approximate; terrain tile 15/26778/14297 is absent locally. Native fit and entrance or station plaza thresholds remain pending.
+The tower occupies the northeast part of AIRSIDE. Use the footprint of office part 903684318, the 83 and 93 m wings and the retail levels at 10, 31 and 35 m. The model uses east and south as its horizontal axes. The two center samples are 4.76 and 4.94 m. Round to 5 m for the entrance level. Use the heights on the building parts and round map vertices to the nearest meter. Join smaller pieces at the same level and bridge the minor recesses in the base. Space the office courses at about 4.25 m and vertical ribs at about 2 m.
+
+Checked the master, reduced levels, shared materials and local terrain in the placed views. The current measurements and capture hashes are in the generated reports.

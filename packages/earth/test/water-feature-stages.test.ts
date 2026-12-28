@@ -15,13 +15,17 @@ import { type Mesh, Raycaster, Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import {
   earthWaterMeshOptions,
+  excludesAutomaticWaterStage,
   readEarthWaterFeatures,
   selectEarthWaterFeatures,
   withEarthShorelineRoadMask,
   withEarthWaterShorelines,
 } from '../src/client/water-features';
 
-it('sets a bounded stage on a shared river feature across tiles', async () => {
+it.each([
+  false,
+  true,
+])('sets a bounded stage across tiles with outside staging %s', async (preserve) => {
   const scale = 0.72;
   const stageOutline = (
     [
@@ -33,8 +37,12 @@ it('sets a bounded stage on a shared river feature across tiles', async () => {
   ).map(([x, z]) => worldToWgs84(scale, x, z));
   const stages = readEarthWaterFeatures({
     format: 'molen/earth-water-features@1',
-    features: [{ id: 71, elevation: 41, stageOutline }],
+    features: [
+      { id: 71, elevation: 41, stageOutline, ...(preserve ? { preserveOutsideStage: true } : {}) },
+    ],
   });
+  expect(excludesAutomaticWaterStage(stages, { id: 71 })).toBe(!preserve);
+  expect(excludesAutomaticWaterStage(stages, { id: 72 })).toBe(false);
   const descriptor = {
     coordinateSpace: { kind: 'geospatial' },
     features: { profile: 'protomaps-basemap@1' },
@@ -66,6 +74,15 @@ it('sets a bounded stage on a shared river feature across tiles', async () => {
     {
       id: 71,
       polygons: [
+        // Another lake from the same relation, completely outside the edit.
+        {
+          outer: [
+            [0.1, 0.8],
+            [0.9, 0.8],
+            [0.9, 0.9],
+            [0.1, 0.9],
+          ],
+        },
         {
           outer: [
             [0, 0.3],
@@ -107,6 +124,8 @@ it('sets a bounded stage on a shared river feature across tiles', async () => {
   expect(at(east, 2, 43)).toBe(41);
   expect(at(east, 55, 43)).toBeCloseTo(15.65);
   expect(at(west, 60, 68)).toBeCloseTo(15.65);
+  expect(at(west, 60, 85)).toBeCloseTo(15.65);
+  expect(at(east, 20, 85)).toBeCloseTo(15.65);
   expect(at(west, 36, 26)).toBeUndefined();
   expect(JSON.stringify(tile)).toBe(initial);
   expect(
@@ -114,6 +133,15 @@ it('sets a bounded stage on a shared river feature across tiles', async () => {
   ).toBeUndefined();
   renderer.disposeTile?.(west);
   renderer.disposeTile?.(east);
+});
+
+it('requires a bounded stage for preserving other lake levels', () => {
+  expect(() =>
+    readEarthWaterFeatures({
+      format: 'molen/earth-water-features@1',
+      features: [{ id: 71, elevation: 41, preserveOutsideStage: true }],
+    }),
+  ).toThrow(/invalid/i);
 });
 
 it('uses a dated shoreline only for its declared interval', () => {

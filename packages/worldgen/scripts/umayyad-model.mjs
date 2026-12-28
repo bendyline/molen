@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -1012,10 +1013,20 @@ function build(target, d) {
   for (const m of plans.minarets) minaret(face, m, d);
   for (const p of plans.pavilions) pavilion(face, p, d);
 }
+const LAYERS = { grade: -7, over: ['roof', 'trim', 'door', 'glass', 'mosaic', 'gold'] };
 export const buildUmayyadSkyline = outward((o) => build(o, 0), { grade: -7, maxTriangles: 1000 }),
-  buildUmayyadDistrict = outward((o) => build(o, 1), { grade: -7, maxTriangles: 4000 }),
-  buildUmayyadStreet = outward((o) => build(o, 2), { grade: -7 }),
-  buildUmayyadCloseup = outward((o) => build(o, 3), { grade: -7 });
+  buildUmayyadDistrict = layered(
+    outward((o) => build(o, 1), { grade: -7, maxTriangles: 4000 }),
+    LAYERS,
+  ),
+  buildUmayyadStreet = layered(
+    outward((o) => build(o, 2), { grade: -7 }),
+    LAYERS,
+  ),
+  buildUmayyadCloseup = layered(
+    outward((o) => build(o, 3), { grade: -7 }),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const umayyadStudy = {
   id: 'umayyad_mosque',

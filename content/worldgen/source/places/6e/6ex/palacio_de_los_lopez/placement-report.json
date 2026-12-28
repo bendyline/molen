@@ -1,0 +1,276 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palacio_de_los_lopez",
+  "inputHash": "sha256:fb172bd364ef77dac1e03a849baac0c124f8278f9c728e82bd86a0050eae0a6d",
+  "sourceHash": "sha256:8efd40a43db99dbd1955e55f0d2e315526795f16fce441aac20b12062c85e522",
+  "runtimeHash": "sha256:77d79f3aad0d9e4a2f7bf85586658bea4dc0ceac081851dbbb6387e87ffc88a1",
+  "placementHash": "sha256:faeaef081a851decd29e2602f6bd6f6c34818ac02d84ea464743997c20b5e0da",
+  "entry": {
+    "id": "palacio.de.los.lopez",
+    "title": "Palacio de los López",
+    "asset": "molen.worldgen.structure.palacio_de_los_lopez",
+    "anchor": [
+      -57.6373123,
+      -25.2773371
+    ],
+    "heading": -0.493928,
+    "datum": "sea-level",
+    "elevation": 73.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q3298842",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -34.2,
+          24.6
+        ],
+        [
+          34.2,
+          24.6
+        ],
+        [
+          34.2,
+          -35.6
+        ],
+        [
+          -34.2,
+          -35.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -57.6377273,
+      -25.2776779,
+      -57.6368455,
+      -25.2769092
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/957263953",
+    "note": "Y = 0 is the garden court, at 73.5 m; the basement shows on the bay side, where the ground lies about 3 m lower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.493928,
+    "anchor": [
+      -57.6373123,
+      -25.2773371
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          4.18,
+          -21.76,
+          -0.13,
+          2.7,
+          2.7
+        ],
+        [
+          4.34,
+          -21.76,
+          -0.13,
+          2.7,
+          2.7
+        ],
+        [
+          -4.34,
+          -21.76,
+          -0.13,
+          2.7,
+          2.7
+        ],
+        [
+          -4.18,
+          -21.76,
+          -0.13,
+          2.7,
+          2.7
+        ],
+        [
+          4.34,
+          -21.92,
+          -0.13,
+          2.69,
+          2.69
+        ],
+        [
+          4.18,
+          -21.92,
+          -0.13,
+          2.69,
+          2.69
+        ],
+        [
+          -4.18,
+          -21.92,
+          -0.13,
+          2.69,
+          2.69
+        ],
+        [
+          -4.34,
+          -21.92,
+          -0.13,
+          2.69,
+          2.69
+        ],
+        [
+          4.18,
+          -23.78,
+          -0.13,
+          2.56,
+          2.56
+        ],
+        [
+          4.34,
+          -23.78,
+          -0.13,
+          2.56,
+          2.56
+        ],
+        [
+          -4.34,
+          -23.78,
+          -0.13,
+          2.56,
+          2.56
+        ],
+        [
+          -4.18,
+          -23.78,
+          -0.13,
+          2.56,
+          2.56
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 2.699706436073029,
+          "half": -1,
+          "probes": 515,
+          "below": 47,
+          "maxEmbed": 5.22200103251248,
+          "minY": 67
+        },
+        {
+          "maxGap": 2.6997228377856572,
+          "half": 1,
+          "probes": 496,
+          "below": 49,
+          "maxEmbed": 5.2029767105650535,
+          "minY": 67
+        }
+      ],
+      "base": 73.5,
+      "baseR": 73.5,
+      "structure": 73.5,
+      "modelMin": 67,
+      "modelMax": 107.0999984741211,
+      "planetGaps": [
+        -5.22200103251248,
+        1.7856186371514013,
+        2.9525117320422396
+      ],
+      "regionalGaps": [
+        -5.22200103251248,
+        1.7856186371514013,
+        2.9525117320422396
+      ],
+      "baseVertices": 7854,
+      "mappedParts": 1,
+      "nearby": 10
+    },
+    "siteGrades": [
+      "palacio-de-los-lopez-court"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11137,
+          "z": 18763
+        }
+      ],
+      "gridHash": "sha256:3e8470f83428766cfd51b934595735ab4c35a07d930a69e08ed33656d6a53b79",
+      "withinFiveCentimetresOrBelow": 16,
+      "count": 16,
+      "largestSignedDeltaMetres": -2.6
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11137-18763",
+      "hash": "sha256:fafe6f5c3397d4be6cc15f2755f2a2a32f125c212f19c99940b65929a3aa2ba8"
+    },
+    {
+      "path": "world-13-2784-4690",
+      "hash": "sha256:7fa7d2c60a5cc086f176511232029dde9c2ced7eef3bc66a1005b34657c188ae"
+    },
+    {
+      "path": "terrarium-14-5568-9381",
+      "hash": "sha256:34aacc0cd4de7139934d9d56991b2583416b425ad5cc6de690559fc5779c5de2"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:44143ad8241c98d9adc2c7e6504e76ee837fc4bd03fd62adcf92a2f0544ea30e",
+      "camera": {
+        "eye": [
+          0,
+          873.5,
+          0
+        ],
+        "look": [
+          0,
+          77.94,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:aeea0427a1ee8800055ce71eae1b825d61d1e7bd90b0f374083a8040c81a7575",
+      "camera": {
+        "eye": [
+          -11.80743392763748,
+          126.7134,
+          122.2316802216368
+        ],
+        "look": [
+          0,
+          77.94,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3fe6e939c439062be62e8105c81e46c0a93b94241d396673f50d8c984c1638bf",
+      "camera": {
+        "eye": [
+          11.80743392763748,
+          126.7134,
+          -122.2316802216368
+        ],
+        "look": [
+          0,
+          77.94,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "Both wings frame the garden. On the lower bay side the basement and terrace stairs remain exposed. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

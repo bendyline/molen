@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.besakih_temple",
   "inputHash": "sha256:432d2546132a8d777a170e96c8c083a8cf0a7eb6c4ec62f70e57a323d4029bb6",
+  "sourceHash": "sha256:8d396f905c3b893ab082e6c6d3d6083742ccb864431d575e8d4c69d4b77da249",
+  "runtimeHash": "sha256:7afd5a0fd5e12bf1dde2668f03e45958ccb4e0292754b0ecbf1bd988123fdde0",
   "placementHash": "sha256:e0d558deb9f63b78d3595393ed90c467fc4130445260fe204cdf1191aada984b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "besakih.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "besakih.temple",
     "title": "Pura Besakih",
@@ -149,5 +157,337 @@
     "source": "https://www.openstreetmap.org/way/719365379",
     "note": "Y = 0 is the foot of the front stair; the courts climb 25 m on their own walls. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/719365379",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. Y = 0 is the foot of the front stair; the courts climb 25 m on their own walls. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:229fb1ac8a4db4a3a594d5d199b970ff80722318fe81bfea9b5f119efe8c77e1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:62f8b632e392f4d5b01c1cb2cfd8d1337713b05bf245529bbadeda88a7d4656e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e929d437a7d5f24055828d335e47caa4ce3cbf92fe8da48b09b691bc4fc27617",
+          "camera": {
+            "eye": [
+              0,
+              1981,
+              0
+            ],
+            "look": [
+              0,
+              931,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:84e418657a47bdf7aafa3fb0f1ac8ff4b60fab7550291c9ea363a9388c96fc72",
+          "camera": {
+            "eye": [
+              -56.51703761518573,
+              1029,
+              207.78552514360496
+            ],
+            "look": [
+              11.194611300388944,
+              943,
+              -11.43156497743
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b75203636a06143ebd49f152db871605341e0ad55630abb307e12da19dcc2488",
+          "camera": {
+            "eye": [
+              47.706410205072174,
+              1007,
+              -238.8076598967156
+            ],
+            "look": [
+              11.194611300388944,
+              950,
+              -11.43156497743
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:b257b0bb73a48cbeb76d48fd30c2fc469083f23f0908b565a07ab64e74e739c6",
+          "camera": {
+            "eye": [
+              -79.04713270418185,
+              935,
+              82.14956367046305
+            ],
+            "look": [
+              -42.67945558273285,
+              939,
+              43.582841476451875
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:6abf9fa95686fbfe90d4aa144fbad1724157ae2a2378a752af089cdd9ccf6a3e",
+          "camera": {
+            "eye": [
+              69.95512280258204,
+              960,
+              -140.0402827534837
+            ],
+            "look": [
+              65.62024534163439,
+              955,
+              -81.3018044160381
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:3c6aa99875e3727bedcf43f7b430ccde4e48a00412468d44740cac255e30ffde",
+          "camera": {
+            "eye": [
+              23.118505016682327,
+              1063,
+              -20.749330731222006
+            ],
+            "look": [
+              14.692927331760488,
+              945,
+              -15.003929032876876
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:1e06e412706dd68823b76964a46f7b6935cfdca308c538498f665c272d26cf7b",
+          "camera": {
+            "eye": [
+              62.54779606993355,
+              948,
+              30.459369770138146
+            ],
+            "look": [
+              30.085517869795286,
+              945,
+              -30.722330876843124
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184899512405,
+      35184899512406,
+      35184899512407,
+      35184899512408,
+      35184899512409,
+      35184899512410,
+      35184899512411,
+      35184899512412,
+      35184899512413,
+      35184899512414,
+      35184899512415,
+      35184899512416,
+      35184899512440,
+      35184899512441,
+      35184899533458,
+      35185091454204,
+      35185091454205,
+      35185091457393,
+      35185091457394,
+      35185571441815,
+      35185571441823,
+      35185571441824,
+      35185571441825,
+      35185571441826,
+      35185571441831,
+      5253932797894815,
+      7658876969124946,
+      5827024021179072,
+      6408764372232684,
+      8499201727285923,
+      8436487653121637,
+      8368857256221573,
+      7166096445586377,
+      7577986886508488,
+      8754890221622284
+    ],
+    "bottomRanges": [
+      [
+        -7.169082965787766,
+        -5.997131570533838,
+        -2.3145336102543297
+      ],
+      [
+        -7.125777611570356,
+        -6.090861326335016,
+        -2.2899735158164276
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        -122,
+        24.02,
+        24.057
+      ],
+      [
+        0,
+        -107.5,
+        22.3,
+        22.3
+      ],
+      [
+        0,
+        -93,
+        20.552,
+        20.518
+      ],
+      [
+        0,
+        -64,
+        18.427,
+        18.47
+      ],
+      [
+        0,
+        -47,
+        15.866,
+        15.878
+      ],
+      [
+        0,
+        -27,
+        11.792,
+        11.752
+      ],
+      [
+        0,
+        18,
+        8.257,
+        8.282
+      ],
+      [
+        0,
+        44.5,
+        5.163,
+        5.124
+      ],
+      [
+        0,
+        62,
+        4.027,
+        4.154
+      ],
+      [
+        0,
+        82,
+        -0.181,
+        -0.316
+      ]
+    ],
+    "headingRadians": -0.774926,
+    "base": 931,
+    "baseR": 931,
+    "structure": 931,
+    "baseVertices": 249,
+    "planetGaps": [
+      -7.169082965787766,
+      -6.019978220879921,
+      -0.017949674918781966
+    ],
+    "regionalGaps": [
+      -7.125777611570356,
+      -6.103377354714667,
+      0.05794995183168794
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "besakih-temple-terraces",
+        "hash": "sha256:996ac3ee2fc77f002787d54a4d878e1848445fa80489045aa4d5f9fc0d5124e4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6723-4287",
+      "hash": "sha256:0a6701646e24594da5be20fe658ee413b43257551660e6f33d6a35c87a0261c6"
+    },
+    {
+      "path": "hd-15-26892-17148",
+      "hash": "sha256:f1f5bee0d624cad3278f0cbeb5eb441c284143ac8149de3edf4a52607b2d4c21"
+    },
+    {
+      "path": "hd-15-26892-17149",
+      "hash": "sha256:e85eb37b76ba84693f1415489af58162499b01c5c4b8928633f0096fd4be0c3d"
+    },
+    {
+      "path": "14-13446-8574.png",
+      "hash": "sha256:11cbadfaf400ba6b40f0485ce5986d257b82c3e34b68aebfe2cc8dc8b19813d8"
+    },
+    {
+      "path": "vis-besakih_temple-terrain.json",
+      "hash": "sha256:42f4d8d0aa9fba362c0ef60ab53e9681d6f51636b624d2d33b6f2c9dfd438ca6"
+    },
+    {
+      "path": "vis-besakih_temple.json",
+      "hash": "sha256:cacfbefe359b6708cb67c7ff8346ccbac69546d0bfe012d7a4a22a4a55f96283"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The principal courts of way 719365379 climb northeast from the southwest stair at 931 m. The mapped overlay and cutout isolate 35 roof features within the stepped precinct, keeping the surrounding compounds and side shrines. At ten centerline controls the two ground profiles agree within 0.14 m, rising about 24 m beneath an approximately 25 m climb in the model. The lowest footings penetrate both grids by over 2.2 m. Checked the entry, wall bases and upper court for visible gaps and buried paving."
 }

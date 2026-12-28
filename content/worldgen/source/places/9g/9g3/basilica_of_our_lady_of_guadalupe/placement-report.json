@@ -1,0 +1,313 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_guadalupe",
+  "inputHash": "sha256:478f0150a741b07f243708d4d70a9d5ef4d1035960de41712f3c2eda3173115e",
+  "sourceHash": "sha256:c8cc1192e62ab2095480ec1bcb6ab2cbcf2a2bcbcced38aebe6f95e20111c455",
+  "runtimeHash": "sha256:5d9dab5bd9c4216ddb5e14d4440c4bffcf136668c5255618e5810a4917751f4b",
+  "placementHash": "sha256:09c78cd4ab3bfdb7177ff16b38b4bd8e37d6fddacf046f340ddbb6c172d6a98f",
+  "entry": {
+    "id": "basilica.of.our.lady.of.guadalupe",
+    "title": "Basilica of Our Lady of Guadalupe",
+    "asset": "molen.worldgen.structure.basilica_of_our_lady_of_guadalupe",
+    "anchor": [
+      -99.117059,
+      19.484795
+    ],
+    "heading": -0.388999,
+    "datum": "sea-level",
+    "elevation": 2240.3,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q305419",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -140.5,
+          -74.5
+        ],
+        [
+          -85,
+          -74.5
+        ],
+        [
+          -85,
+          -117
+        ],
+        [
+          -51.5,
+          -117
+        ],
+        [
+          -51.5,
+          -109
+        ],
+        [
+          96.5,
+          -109
+        ],
+        [
+          96.5,
+          -21.5
+        ],
+        [
+          141,
+          -21.5
+        ],
+        [
+          141,
+          130
+        ],
+        [
+          -140.5,
+          130
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -99.1187676,
+      19.4832314,
+      -99.1157381,
+      19.4860592
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/120733641",
+    "note": "Origin 19.484795 N, 99.117059 W, +X 22.3 degrees south of east along the axis of the new basilica, towards the atrium. Replaces the mapped basilicas, convent, museum, baptistery, carillon, the two low buildings along the avenue and the tents mapped as buildings on the open paving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.388999,
+    "anchor": [
+      -99.117059,
+      19.484795
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -27.1,
+          30.5,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -27.1,
+          29.5,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -28.9,
+          29.5,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -28.9,
+          30.5,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -27.1,
+          23.7,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -27.1,
+          22.7,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -28.9,
+          22.7,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -28.9,
+          23.7,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          27.6,
+          -19,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          78,
+          -19,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          78,
+          -22.1,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          27.6,
+          -22.1,
+          -0.1,
+          -0.1,
+          -0.1
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.10016775131225586,
+          "half": -1,
+          "probes": 421,
+          "below": 421,
+          "maxEmbed": 2.609108018240022,
+          "minY": 2237.699951171875
+        },
+        {
+          "maxGap": -0.10016775131225586,
+          "half": 1,
+          "probes": 300,
+          "below": 300,
+          "maxEmbed": 2.6067870331453378,
+          "minY": 2237.699951171875
+        }
+      ],
+      "base": 2240.3,
+      "baseR": 2240.3,
+      "structure": 2240.3,
+      "modelMin": 2237.699951171875,
+      "modelMax": 2289.800048828125,
+      "planetGaps": [
+        -2.609108018240022,
+        -0.00007009506225585938,
+        0.05998849868774414
+      ],
+      "regionalGaps": [
+        -2.610813608602257,
+        -0.00007009506225585938,
+        0.05998849868774414
+      ],
+      "baseVertices": 5025,
+      "mappedParts": 4,
+      "nearby": 159
+    },
+    "siteGrades": [
+      "basilica-of-our-lady-of-guadalupe-precinct"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 7361,
+          "z": 14575
+        },
+        {
+          "level": 15,
+          "x": 7362,
+          "z": 14575
+        }
+      ],
+      "gridHash": "sha256:bfbac786dd9e345ac1df349586a6621861d009482789f87a374773020a175c20",
+      "withinFiveCentimetresOrBelow": 8,
+      "count": 8,
+      "largestSignedDeltaMetres": -2.53
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-7361-14575",
+      "hash": "sha256:8fc9ae58565270f61309929f4cbce269679adb1837d5ad95582a62062ee1bdf6"
+    },
+    {
+      "path": "hd-15-7362-14575",
+      "hash": "sha256:605fa4548fc54ca96da85cce861305e04913891f1608f82de5b8e48194c9801f"
+    },
+    {
+      "path": "world-13-1840-3643",
+      "hash": "sha256:89dd32de460e274f40e92d52fbab34001e03c10153c85cd5de754b6d66974490"
+    },
+    {
+      "path": "terrarium-14-3680-7287",
+      "hash": "sha256:f68abee506c5fa4fa9c7993740c445822f5a64c59998d3d246b99b2240751193"
+    },
+    {
+      "path": "terrarium-14-3681-7287",
+      "hash": "sha256:e53219ae69e492654b4363e836d662d3fbd8d46aa739b88882ba198d2824f5c9"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3ec8dd695662ae33db005addcb34974aa90280a075c3d6e7df73ad726cd857c9",
+      "camera": {
+        "eye": [
+          0,
+          3040.3,
+          0
+        ],
+        "look": [
+          0,
+          2258.1000000000004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:de11964df3a1a392e5a87769201ffdb7d546f4a9eb4c74350f8008bce0803019",
+      "camera": {
+        "eye": [
+          4.248076640909946,
+          2453.6330000000003,
+          492.2905756652802
+        ],
+        "look": [
+          0,
+          2258.1000000000004,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1c6323d9ad454535442ba302a7678f527de68bfdf8e7d83f21e34afed3ff7413",
+      "camera": {
+        "eye": [
+          -4.248076640909946,
+          2453.6330000000003,
+          -492.2905756652802
+        ],
+        "look": [
+          0,
+          2258.1000000000004,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The round drum stands on its mapped diagonal. The atrium stays open between the shrines and carillon. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

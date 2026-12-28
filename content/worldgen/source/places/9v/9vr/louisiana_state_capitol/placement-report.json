@@ -1,0 +1,278 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.louisiana_state_capitol",
+  "inputHash": "sha256:8a0fa111dc86d3c769945bf038d400cd1438e5f940bfe0a067eb8a7b129f3468",
+  "sourceHash": "sha256:5cd3d39afaada470d89ac79e97d73d78015a2bbdf542cdeed49179188cf0c917",
+  "runtimeHash": "sha256:2a1316f5b841453653d55067a196ed74304a710e2bc38847d8573e12b7c14871",
+  "placementHash": "sha256:bba2b8d5f60fae97077c2dfddbe3dfbbb62161749dbb446664e2cb6e68e9b93b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "louisiana.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "louisiana.state.capitol",
+    "title": "Louisiana State Capitol",
+    "asset": "molen.worldgen.structure.louisiana_state_capitol",
+    "anchor": [
+      -91.1873745,
+      30.4570567
+    ],
+    "heading": 0.030603,
+    "datum": "sea-level",
+    "elevation": 19.1,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q1783159",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -55,
+          19
+        ],
+        [
+          -28.5,
+          19
+        ],
+        [
+          -28.5,
+          54.5
+        ],
+        [
+          28.5,
+          54.5
+        ],
+        [
+          28.5,
+          19
+        ],
+        [
+          55,
+          19
+        ],
+        [
+          55,
+          -15
+        ],
+        [
+          27.6,
+          -15
+        ],
+        [
+          27.6,
+          -27.5
+        ],
+        [
+          -27.6,
+          -27.5
+        ],
+        [
+          -27.6,
+          -15
+        ],
+        [
+          -55,
+          -15
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -91.1879522,
+      30.4565587,
+      -91.1867955,
+      30.4573116
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/ (building 35184469846356 in the zoom-15 tiles)",
+    "note": "The tower axis stands at the anchor and +Z is the south front, square to the mapped wings. The site is graded level because the elevation model carries a low mound under the building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184469846356 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:04320fe60687bfbbe223345aa1c959387f63fe3fede99cc13a248e34018e8b1e",
+  "fixtureHash": "sha256:f54417b4cfe40ec421bf6335580c2859263c6ccef1080899dabbc3594b98d9a2",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8455b44dd399fd56db744c9cf4e34e49cd9209c0f70a28d767b701525f396866",
+      "camera": {
+        "eye": [
+          0,
+          1069.1,
+          0
+        ],
+        "look": [
+          0,
+          19.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f9d20cd471d9c46fed89e6fc0c1f21960cc98ce54d8316e0522355b45fd40f2e",
+      "camera": {
+        "eye": [
+          160.80053119398403,
+          150.8119970703125,
+          208.35334355868014
+        ],
+        "look": [
+          0.4146059326758425,
+          78.09599868774414,
+          13.543655602883026
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:6345717a5a2c515686577be5e38291b8438afddff24a44ba35ce4fb951492e42",
+      "camera": {
+        "eye": [
+          -154.68180634288925,
+          170.0199966430664,
+          -210.25345434502083
+        ],
+        "look": [
+          0.4146059326758425,
+          60.25999908447265,
+          13.543655602883026
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:334e9d8a7376b3a857250e2c7464951fe077d810cddc741c4dc3b0f4a2a98a8c",
+      "camera": {
+        "eye": [
+          25.804297737586083,
+          33.1,
+          189.29907083308677
+        ],
+        "look": [
+          0,
+          79.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:c629e85c183efbededf4168d28df1284d88d324c627d1f2b42076e6a08ab27ac",
+      "camera": {
+        "eye": [
+          133.61091622226087,
+          64.1,
+          115.96604272910231
+        ],
+        "look": [
+          0,
+          64.1,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 412,
+    "resolution": 225,
+    "buildingPieces": 22,
+    "removedBuildingIds": [
+      35184469846356
+    ],
+    "identifiedFeatures": [
+      35184469846356
+    ],
+    "bottomRanges": [
+      [
+        -1.2005969748942107,
+        -1.2000256776809692,
+        -1.195253880466339
+      ],
+      [
+        -1.2000256776809692,
+        -1.2000256776809692,
+        -1.2000256776809692
+      ]
+    ],
+    "baseVertices": 189,
+    "modelMin": 17.899999618530273,
+    "modelMax": 156.3000030517578,
+    "grades": [
+      {
+        "name": "louisiana-state-capitol-site",
+        "hash": "sha256:c09a4f4529d4e0deb134dd39f0ec153fcae703575a2c065de3670128fc8f100e"
+      },
+      {
+        "name": "old-louisiana-state-capitol-site",
+        "hash": "sha256:290e41d4b83ab236dbb71e7ad78083ad701e8ce36bf7ddaf962217fc177d81de"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2020-3367",
+      "hash": "sha256:9482edd5fd585c6ff97a49fc721bf5464118a012e88b4e380af132a99debbcbb"
+    },
+    {
+      "path": "world-13-2021-3367",
+      "hash": "sha256:05e0527a7a881ccec92f73995d41ea250c432cb1dd537d3901147bad94f03a63"
+    },
+    {
+      "path": "hd-15-8083-13470",
+      "hash": "sha256:d377c38550bce99bd232acf043797dd31a4887b7137acb172817b1f5864ccc01"
+    },
+    {
+      "path": "hd-15-8083-13471",
+      "hash": "sha256:0caf41d0fcad82edf6ff8d157aa7a250381110134ba01e49d1016af09ceb3efd"
+    },
+    {
+      "path": "hd-15-8084-13470",
+      "hash": "sha256:1d641e65ef2bd56cb3ce47d7ab6b50dfea8ea9eca5af691f852d82dfb5216980"
+    },
+    {
+      "path": "hd-15-8084-13471",
+      "hash": "sha256:93fe08ab74aeba28fdd1880b0a193c27ec4b0044e04e07727e1a24ba88459fa2"
+    },
+    {
+      "path": "14-4041-6735.png",
+      "hash": "sha256:7a9abbe21e01d8c693fea8fa8af23364a128a326a9d6fe65a57012b815971a43"
+    },
+    {
+      "path": "14-4042-6735.png",
+      "hash": "sha256:ed621fcff5ca445c9fe41208be3a6c00d88fc25f754003403c075bc6ec8f40ce"
+    }
+  ],
+  "notes": "The broad stair faces south and the tower sits at the centre of the mapped wings. The mask clears the sole mapped body. Road grading previously cut under the northwest wing by 4.46 m. Applying the site grade last buries the foundations about 1.2 m, with the entrance and rear parking side seated on the pad."
+}

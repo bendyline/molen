@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ghibli_museum_mitaka",
+  "kind": "static-structure",
+  "title": "Ghibli Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ghibli_museum_mitaka",
+        "output": "assets/places/xn/xn7/ghibli_museum_mitaka/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7d56830da119cfca8734c417f5bca2caa7e9da7eaedd535e286292b55b0f6c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ghibli_museum_mitaka",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

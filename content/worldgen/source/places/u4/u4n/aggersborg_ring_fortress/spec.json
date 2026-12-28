@@ -1,0 +1,258 @@
+{
+  "id": "aggersborg_ring_fortress",
+  "title": "Aggersborg",
+  "assetId": "molen.worldgen.structure.aggersborg_ring_fortress",
+  "quallaRank": 77,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.25488778,
+    "latitude": 56.99543757
+  },
+  "visualBrief": "Grass-covered Aggersborg ring bank with four breaks, a cross of worn paths, timber steps and a small stone at the crossing.",
+  "referencePages": [
+    "https://qualla.com/a/aggersborg-wp",
+    "https://qualla.com/a/aggersborg-wp",
+    "https://en.wikipedia.org/?curid=4204730",
+    "https://www.openstreetmap.org/way/77767709",
+    "https://www.openstreetmap.org/way/1057585018",
+    "https://www.openstreetmap.org/node/9717780354",
+    "https://aggersborg.com/en/the-ring-fortress/",
+    "https://www.opdagdanmark.dk/en/place/aggersborg/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8613/5019.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "grass": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "path": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "steps": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u4/u4n/aggersborg_ring_fortress/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Center between the two mapped side stair paths. Their axis runs 6.9° north of east through the stone. Fit the north gate to the third stair at approximately (−16,−106) m relative to the story.",
+    "Model the contemporary grass bank at an estimated 2.7 m instead of reconstructing the original 4 m wall or the vanished buildings. Gate widths, treads, path surfacing and stone detail are illustrative. A level local pasture datum simplifies the underlying slope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -132,
+      -1.7000000476837158,
+      -132
+    ],
+    "max": [
+      132,
+      3.910875082015991,
+      132
+    ]
+  },
+  "size": [
+    264,
+    5.610875129699707,
+    264
+  ],
+  "mesh": {
+    "triangles": 23700,
+    "vertices": 65608,
+    "materials": 4,
+    "bytes": 2649128,
+    "sha256": "sha256:02dad10641a1a8c5733a9314bc125fb29fdbfa6fe3a255728a99c8182ee1a878"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        148.21061215365071,
+        275.66543751716614,
+        264.9652325212501
+      ],
+      "lookAt": [
+        0,
+        1.1054375171661377,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        19.629817161110985,
+        67.10543751716614,
+        326.77092875318846
+      ],
+      "lookAt": [
+        0,
+        1.1054375171661377,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        52.743825837663806,
+        375.98543751716613,
+        55.4934449823237
+      ],
+      "lookAt": [
+        0,
+        1.1054375171661377,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7000000476837158,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.1054375171661377,
+        0
+      ]
+    },
+    "cameraYaw": 0.06
+  }
+}

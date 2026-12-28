@@ -1,0 +1,358 @@
+{
+  "id": "chilean_national_museum_of_fine_arts",
+  "planId": "chilean_national_museum_of_fine_arts",
+  "title": "National Museum of Fine Arts, Santiago de Chile",
+  "assetId": "molen.worldgen.structure.chilean_national_museum_of_fine_arts",
+  "wikidataId": "Q775376",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.6439126,
+    "latitude": -33.4352466
+  },
+  "visualBrief": "The Palace of Fine Arts in the Parque Forestal of Santiago de Chile, by Emile Jequier, opened in 1910: a Beaux-Arts house of grey-beige stone with an arched doorway between pairs of columns under a square dome, a bronze relief in its gable, painters' portraits along its walls, four chamfered corner pavilions with small domes, and the long glass roof made in Belgium over its hall; behind it, joined by a passage, the former School of Fine Arts, today the Museum of Contemporary Art, with a portico to the park and a green metal roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/66/66j/chilean_national_museum_of_fine_arts/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Bellas_Artes,_Santiago_20230311.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_de_Bellas_Artes_desde_arriba.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Contemporáneo,_Santiago_20230311.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_de_Bellas_Artes_Chile_1910.jpg",
+    "https://commons.wikimedia.org/wiki/File:El_Bellas_Artes_por_detras.JPG",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/944936374"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline of both houses, 116 m long over all, 67 m wide in front and 42 m behind",
+      "source": "https://www.openstreetmap.org/way/944936374"
+    },
+    {
+      "fact": "Heights: cornice at 15.2 m, balustrade at 17.1 m, corner domes at about 22 m, great dome at 27 m, finial at 30 m, measured on a frontal photograph against the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Bellas_Artes,_Santiago_20230311.jpg"
+    },
+    {
+      "fact": "Glass roof about 48 by 25 m, measured on a photograph from the air against the mapped outline",
+      "source": "https://commons.wikimedia.org/wiki/File:Museo_de_Bellas_Artes_desde_arriba.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 584.4,
+    "anchor": [
+      -70.6439126,
+      -33.4352466
+    ],
+    "heading": 1.303761,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -70.644643,
+      -33.4356855,
+      -70.643233,
+      -33.4349071
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -35.3,
+          55.8
+        ],
+        [
+          -10.5,
+          55.8
+        ],
+        [
+          -10.5,
+          58.3
+        ],
+        [
+          10.5,
+          58.3
+        ],
+        [
+          10.5,
+          55.8
+        ],
+        [
+          35.3,
+          55.8
+        ],
+        [
+          35.3,
+          10.2
+        ],
+        [
+          23.3,
+          10.2
+        ],
+        [
+          23.3,
+          -57.8
+        ],
+        [
+          10.6,
+          -57.8
+        ],
+        [
+          10.6,
+          -67.5
+        ],
+        [
+          -10.4,
+          -67.5
+        ],
+        [
+          -10.4,
+          -57.8
+        ],
+        [
+          -22.7,
+          -57.8
+        ],
+        [
+          -22.7,
+          10.2
+        ],
+        [
+          -35.3,
+          10.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/944936374",
+    "notes": "Y = 0 is the pavement at 584.4 m; the grade chilean-national-museum-of-fine-arts-floor levels the ground."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/66/66j/chilean_national_museum_of_fine_arts/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "plain": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "plain": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "plain": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "plain": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        0,
+        6,
+        118
+      ],
+      "lookAt": [
+        0,
+        11,
+        40
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-corner",
+      "position": [
+        62,
+        24,
+        104
+      ],
+      "lookAt": [
+        4,
+        8,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "portico",
+      "position": [
+        -30,
+        14,
+        -108
+      ],
+      "lookAt": [
+        0,
+        8,
+        -50
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        70,
+        75,
+        85
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "side",
+      "position": [
+        95,
+        16,
+        10
+      ],
+      "lookAt": [
+        0,
+        8,
+        5
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Carved ornament, garlands and the painters' portraits are simplified; the relief Allegory of the Fine Arts (Guillermo Cordova, 1910) and the bronze group before the steps (Rebeca Matte, 1922), both in the public domain, are drawn as plain masses.",
+    "The backs and long sides are drawn after an early photograph and the front's system; the bays of the school's sides are counted from a photograph at an angle.",
+    "The ground is levelled by a grade: the elevation data (30 m) mixes the building with the park."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -34.599998474121094,
+      -1.399999976158142,
+      -66.0999984741211
+    ],
+    "max": [
+      34.599998474121094,
+      35.400001525878906,
+      67.19999694824219
+    ]
+  },
+  "size": [
+    69.19999694824219,
+    36.80000150203705,
+    133.29999542236328
+  ],
+  "mesh": {
+    "triangles": 43510,
+    "vertices": 85800,
+    "materials": 4,
+    "bytes": 3613680,
+    "sha256": "sha256:35820a40e8557e7108cf353c070bd231d994e1ded66570ff8ccad5c2f0c5e5eb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

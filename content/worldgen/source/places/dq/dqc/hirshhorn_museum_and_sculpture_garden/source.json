@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hirshhorn_museum_and_sculpture_garden",
+  "kind": "static-structure",
+  "title": "Hirshhorn Museum and Sculpture Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hirshhorn_museum_and_sculpture_garden",
+        "output": "assets/places/dq/dqc/hirshhorn_museum_and_sculpture_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88d87c3822e9e598cf9f8d83e244955b60932cfaa91c5cd076d43e81fd2ac4c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hirshhorn_museum_and_sculpture_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

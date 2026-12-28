@@ -1,27 +1,265 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bai_dinh_temple",
-  "inputHash": "sha256:00a060183c86d37f18c2950fb61368eb01a170a0043ce1e4ac23fdcb75a0eab1",
-  "sourceHash": "sha256:d20548bd4ffea0e83a885c9b5e0664b925267c9b2712694eee213911c176bb0e",
-  "runtimeHash": "sha256:58bdd453bdfef539df6e3584e14b6128f3de2636eadd9b92c4f1653f91b6cbce",
-  "placementHash": "sha256:f747a950ea2f34f8fe0b14a6b61274ed9235f18765f8ffdb200aee3ece660137",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:5c25e54631fb126bd9bb850ab939b3ffe6b9c61b818b504e86b5db2263debb6a",
+  "sourceHash": "sha256:df9ad273a49c24c81f04af555aafd15840ab29f097f254aa7715d28d82613e2a",
+  "runtimeHash": "sha256:ca700421bfdbd932fad998aedd8323ecd89c16721789c9be00c6d7e56fe5cbdf",
+  "placementHash": "sha256:b5f81c04dced87a62a9b625f028f5301e05090f892aecad7f7864192b9d866e7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "bai-dinh-temple",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Outline checks give the minimum and maximum height above terrain at one-metre intervals on the mapped perimeter. Angkor Wat uses the west approach datum and low stonework. Bái Đính uses each hall floor and interpolates the gallery profile between consecutive mapped corners. Its way values measure the top of a stone plinth 45 cm thick. For the four point sites, the ranges measure the lowest source vertex in each occupied one-metre cell near the shrine floor. Used level 15 terrain with the road, water and site grades for the corrected planet views. The regional comparison uses the site grades alone. Original views are local reconstructions without road grading. The 513-sample window interpolates an initial grid of 257 samples per side. The Angkor vertex ranges also give the median for runtime vertices at most 8 cm above the datum. The oblique views omit road surfaces.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chua_Bai_Dinh_X3.JPG",
+      "license": "Kien1980v, public domain (PD-self)",
+      "use": "Timber upper side roofs on the inner gate"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chua_Bai_Dinh_X13.JPG",
+      "license": "Kien1980v, public domain (PD-self)",
+      "use": "Distinct pale exterior gate and the rising gallery axis"
+    }
+  ],
   "checks": {
     "placement": "bai-dinh-temple",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 22.96,
-    "groundAtAnchor": 53.38,
-    "siteGrades": [],
-    "planM2": 37101,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Bái Đính Temple, southern galleries",
+      "Bái Đính Temple, northern galleries",
+      "Bái Đính Temple, west of pond",
+      "Bái Đính Temple, east of pond",
+      "Bái Đính Temple, northern stone gate",
+      "Bái Đính Temple, Bao Thien stupa",
+      "Bái Đính Temple, Tu An tower",
+      "Bái Đính Temple, mountain shrines"
+    ],
+    "siteGradeHash": "sha256:730733348a030ae02e084b6c3d14977cff76761c28e468d79fbcd4f5c5c8ecf4",
+    "localGradesHash": "sha256:792675a13f6b615fe157eb9900f2d78303a2ec21fa10c13edee7ce8468869a07",
+    "sizeMeters": 1820,
+    "samplesPerSide": 513,
+    "before": {
+      "baseMeters": 22.9649,
+      "regionalBaseMeters": 23.0128
+    },
+    "after": {
+      "baseMeters": 23.1041,
+      "regionalBaseMeters": 23.1041
+    },
+    "viewerFieldHash": "sha256:4a4ea6aa28d43b043bdada8dc50619317fdf006f9e22f80ef0173f2234b322bc",
+    "outlineChecks": {
+      "way/449263543": {
+        "samples": 204,
+        "viewer": [
+          0.16,
+          0.21
+        ],
+        "regional": [
+          0.18,
+          0.2
+        ]
+      },
+      "way/449263544": {
+        "samples": 86,
+        "viewer": [
+          0.19,
+          0.2
+        ],
+        "regional": [
+          0.19,
+          0.2
+        ]
+      },
+      "way/449263545": {
+        "samples": 102,
+        "viewer": [
+          0.2,
+          0.2
+        ],
+        "regional": [
+          0.2,
+          0.2
+        ]
+      },
+      "way/449263547": {
+        "samples": 218,
+        "viewer": [
+          0.17,
+          0.21
+        ],
+        "regional": [
+          0.18,
+          0.21
+        ]
+      },
+      "way/449266754": {
+        "samples": 143,
+        "viewer": [
+          0.2,
+          0.2
+        ],
+        "regional": [
+          0.2,
+          0.2
+        ]
+      },
+      "way/474584441": {
+        "samples": 89,
+        "viewer": [
+          0.2,
+          0.2
+        ],
+        "regional": [
+          0.2,
+          0.2
+        ]
+      },
+      "way/449266735": {
+        "samples": 845,
+        "viewer": [
+          -0.81,
+          0.11
+        ],
+        "regional": [
+          -0.83,
+          0.1
+        ]
+      },
+      "way/449266738": {
+        "samples": 247,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/449266739": {
+        "samples": 522,
+        "viewer": [
+          -1.62,
+          0.3
+        ],
+        "regional": [
+          -1.63,
+          0.31
+        ]
+      },
+      "way/449266747": {
+        "samples": 426,
+        "viewer": [
+          -1.69,
+          0.38
+        ],
+        "regional": [
+          -1.7,
+          0.38
+        ]
+      },
+      "way/1158511977": {
+        "samples": 2794,
+        "viewer": [
+          -0.52,
+          0.4
+        ],
+        "regional": [
+          -0.53,
+          0.41
+        ]
+      },
+      "way/1158512209": {
+        "samples": 44,
+        "viewer": [
+          0.2,
+          0.2
+        ],
+        "regional": [
+          0.2,
+          0.2
+        ]
+      },
+      "node/5544886521": {
+        "samples": 17,
+        "viewer": [
+          -0.53,
+          0.2
+        ],
+        "regional": [
+          -0.42,
+          0.2
+        ]
+      },
+      "node/11162900606": {
+        "samples": 6,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "node/11163115162": {
+        "samples": 13,
+        "viewer": [
+          -0.43,
+          0.2
+        ],
+        "regional": [
+          -0.49,
+          0.12
+        ]
+      },
+      "node/11162911005": {
+        "samples": 15,
+        "viewer": [
+          -0.4,
+          0.2
+        ],
+        "regional": [
+          -0.4,
+          0.2
+        ]
+      }
+    },
+    "previousGate": {
+      "sourceHash": "sha256:d20548bd4ffea0e83a885c9b5e0664b925267c9b2712694eee213911c176bb0e",
+      "runtimeHash": "sha256:58bdd453bdfef539df6e3584e14b6128f3de2636eadd9b92c4f1653f91b6cbce",
+      "frameHash": "sha256:70a1211be4ce49888ff1fb7c45978b7d3799ba720d8d23457e9bd60af590f543"
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.676,
       "modelOutsideMapped": 0.28,
@@ -100,93 +338,118 @@
           "covered": 0
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184581364153,
-        "osm": "way/209275321",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 275
-      },
-      {
-        "id": 35184846673261,
-        "osm": "way/474584429",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 7
-      },
-      {
-        "id": 35184581364153,
-        "osm": "way/209275321",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 2041
-      },
-      {
-        "id": 35184581364155,
-        "osm": "way/209275323",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 96
-      },
-      {
-        "id": 35185530600835,
-        "osm": "way/1158512003",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 6
-      },
-      {
-        "id": 35185576527638,
-        "osm": "way/1204438806",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 15
-      },
-      {
-        "id": 35185576530947,
-        "osm": "way/1204442115",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 27
-      },
-      {
-        "id": 35185576530950,
-        "osm": "way/1204442118",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 9
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.39,
-      "gapP95": 7.66,
-      "gapMax": 41.26,
-      "zeroMin": -103.38,
-      "zeroP50": -15.28,
-      "zeroMax": 21.97,
-      "floatingRimShare": 0.58
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 23.08,
-      "groundAtAnchor": 51.33,
-      "gapP50": 1.4,
-      "gapMax": 32.54,
-      "zeroMin": -108.14,
-      "zeroP50": -14.33,
-      "zeroMax": 22.18,
-      "floatingRimShare": 0.58
     }
   },
-  "notes": "The setting takes away the plain gallery ranges and halls of the temple: the long outer galleries (way 1158511977, 12,982 m2, and its neighbours), the three great halls, the bell tower (way 449263544), the outer stone gate in the north (way 449263545) and the stupa (way 474584441), which the map draws 50 m high. The model has a gallery or hall in each of these places; where it draws the outer range a little narrower, about 2,200 m2 of the big polygon lie beside it. Guest houses, the convention building and the car parks stay. Pending because the levels of the model do not follow the slope: the galleries hang 3 to 8 m over the ground along more than half of the rim, mostly in the north, the inner gate in the northern range 4 to 7 m, the outer gate about 1 m, and the small old shrines on the hill in the south 15 to 41 m. The great southern hall and the 100 m stupa sit about right. This needs new floor levels in the model or a stepped site grade."
+  "capture": {
+    "fixtureHash": "sha256:35612931496ed8c17a10c04480d9730ccb578b9630d0255fdab355f2fe4cb23f",
+    "sourceTiles": [
+      {
+        "path": "world-13-6505-3624",
+        "hash": "sha256:a5854fa2f219427123c034ddec93a20277c185577272ef1e8d69c3ff833b936e"
+      },
+      {
+        "path": "hd-15-26019-14497",
+        "hash": "sha256:1d4cd410aeb059793436cbd375201a9aa409b6f5de3406c9f9abef0b188ff513"
+      },
+      {
+        "path": "hd-15-26019-14498",
+        "hash": "sha256:0b7e9c10240e28bde9eafb4905e1a1ad07039398a910e68cb7e2f7ee8fc53acb"
+      },
+      {
+        "path": "hd-15-26019-14499",
+        "hash": "sha256:7e0e869fac60b92b885aaca8744847d15a2850b561d061c9e5acee21d0ee7ac2"
+      },
+      {
+        "path": "hd-15-26020-14497",
+        "hash": "sha256:c8d4f79ad693e8fd7f63286f798e30404cf80627d066bfafabd327bdd6b7573e"
+      },
+      {
+        "path": "hd-15-26020-14498",
+        "hash": "sha256:60c01faab627b5047a0636302792aec7ca03ff372515967de1a6aa7e4f8d5889"
+      },
+      {
+        "path": "hd-15-26020-14499",
+        "hash": "sha256:8e18d3a9c60ece310733d43d17b7ab6c3da6d0168931b32dbcbda2dd2d68907b"
+      },
+      {
+        "path": "world-13-6504-3624",
+        "hash": "sha256:8aabc6e9d6b9f9f8a5cfbdba1d955b18b5edf7af4cb89fc9eea4020a28632072"
+      },
+      {
+        "path": "14-13009-7248.png",
+        "hash": "sha256:02109201103a5b5028607cab393eb360e6830b998d351a77d0215be39225e041"
+      },
+      {
+        "path": "14-13010-7248.png",
+        "hash": "sha256:d48c58943f6b4a9173a4b8022c0fe8f47cbb717c69c1e276d6c170f69be5c553"
+      },
+      {
+        "path": "14-13009-7249.png",
+        "hash": "sha256:fa2c01846284c03bd5fb4629064d0ffe020994a9d64cbbffea8d9830c60d2960"
+      },
+      {
+        "path": "14-13010-7249.png",
+        "hash": "sha256:966e0a4c03fc187f573c73edd555179e255153c1d03b6fa811a8ca0914aebe95"
+      },
+      {
+        "path": "vis-bai_dinh_temple-terrain.json",
+        "hash": "sha256:d57197892a564c71737d4f3061ef50fb3b0fc63b8d26603319e8ecb1bc9aeab6"
+      },
+      {
+        "path": "vis-bai_dinh_temple.json",
+        "hash": "sha256:792675a13f6b615fe157eb9900f2d78303a2ec21fa10c13edee7ce8468869a07"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:d5bf18b227ea2079e63e7370e1fe4d76f876313f5779ee1a367f8a39ff1558cd"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:af359257bc8ae5b4b889e96ced947f0db25430e59ae5c3e0b06cb219a11b5f51"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:5a10cc1b04d5c6348ecffdd87ed980b1dce0092c583f25d32d381649b624d007"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:6169a861f5140821a03c9bd1418cacc0f3e92aecd51081bfc8056e72e25a05a7"
+      },
+      {
+        "path": "entry.png",
+        "hash": "sha256:dc65c51c92d94096368f096290af209fb4772d4d3fc9acf29c7d3e30def3d452"
+      },
+      {
+        "path": "exit.png",
+        "hash": "sha256:ae2876c54184732c9b5f5ac4e013ded0638512fcffb6b4e0aa2fada750a75649"
+      },
+      {
+        "path": "detail.png",
+        "hash": "sha256:db9cad9542b04bf91ea9fbc3609cf6317df888ae07ce8ce5c90cfdb87b9c8f94"
+      },
+      {
+        "path": "core.png",
+        "hash": "sha256:bc6b4b09ea0c8563587c6b8710e1cd4a298ea1ab002d9c073d7f41930840dfd3"
+      },
+      {
+        "path": "ridge.png",
+        "hash": "sha256:a4d659b7e09a844eaaf24a37b8fae869be139ae8fc06f12ae31af8c9c1fac8e0"
+      },
+      {
+        "path": "outer.png",
+        "hash": "sha256:f45a786c5456524bbf154cef8a35e45e876eaebc38961521e0c1dcc9b44d0f5c"
+      },
+      {
+        "path": "interior.png",
+        "hash": "sha256:2dc0fca153dcf7bc781f7f0913fdefa49fa45d91583cc90fd9a82e992f587d02"
+      }
+    ]
+  },
+  "notes": "The native outlines follow the long galleries, three halls, gateways, stupa and bell tower. The ground follows the estimated gallery levels, leaves the central pond open and supports the four mountain sites on a separate ridge. Both approaches now show the three pale roofs resting on stone lintels and the timber upper wings of the inner gate meeting the dark roof. Post lengths are estimated from the lintels. The paler timber and stone in X3 and X13 are approximated in shade. All three passages remain open. Checked both gates, gallery slopes, hall terraces, point-based shrines, ridge and the north-up plan. The 45 cm gallery plinth reaches the ground on both grids. At the connection with the Pháp Chủ hall some gallery footings enter the higher terrace by up to 1.7 m. The old shrine footprints and mountain steps are estimates. The optional face audit continues to flag one-sided sheets at distance and some closeup faces. The repaired supports read continuously from both sides."
 }

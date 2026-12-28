@@ -1,4 +1,5 @@
 /** 'omar_khayyam_mausoleum': ten paired crossing ribbons, tiled diamonds and open petal crown. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -81,7 +82,7 @@ function build(out, detail) {
   };
   buildKhayyamRibbons(emit, detail, r, sampleKhayyamTerrain);
 }
-export const buildKhayyamSkyline = (o) => build(o, 0),
+export const buildKhayyamSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
   buildKhayyamDistrict = (o) => build(o, 1),
   buildKhayyamStreet = (o) => build(o, 2),
   buildKhayyamCloseup = (o) => build(o, 3);

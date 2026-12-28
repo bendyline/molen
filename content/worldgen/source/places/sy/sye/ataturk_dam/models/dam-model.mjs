@@ -1,4 +1,5 @@
 /** Original complete Ataturk Dam; exact-Q plan and ordinary aerial controls. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -2742,8 +2743,7 @@ function barrier(o, c) {
         [0, 1, 0],
       );
   // End and toe skirts close only the actual dam volume,down to its declared foundation.
-  if (c !== cfg.skyline)
-    for (let j = 1; j < rows.length; j++)
+  for (let j = 1; j < rows.length; j++)
       for (const i of [0, rows[j].length - 1]) {
         const a = rows[j - 1][i],
           b = rows[j][i];
@@ -3085,7 +3085,7 @@ export function buildDamLevel(o, level = 'master', mark = () => {}) {
   spillway(o, c);
   mark('six-gates-divided-spillway-open-stilling-basin');
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
+export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { maxTriangles: 1000 });
 export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
 export const buildDamStreet = (o) => buildDamLevel(o, 'street');
 export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');

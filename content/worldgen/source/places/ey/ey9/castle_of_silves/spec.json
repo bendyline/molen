@@ -1,0 +1,283 @@
+{
+  "id": "castle_of_silves",
+  "title": "Castle of Silves",
+  "assetId": "molen.worldgen.structure.castle_of_silves",
+  "quallaRank": 42,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -8.4378271,
+    "latitude": 37.1910159
+  },
+  "visualBrief": "Red sandstone curtain walls surrounding the Silves hilltop, with a paired entrance, four high towers, seven lower posts and partially excavated interior ranges.",
+  "referencePages": [
+    "https://qualla.com/a/castle-of-silves-wp",
+    "https://qualla.com/castle-of-silves/",
+    "https://www.openstreetmap.org/way/810164990",
+    "https://www.openstreetmap.org/way/433030650",
+    "https://www.openstreetmap.org/way/433030645",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7807/6366.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.26,
+        "metallic": 0
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ey/ey9/castle_of_silves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The enclosure interpolates the map’s individual tower and building outlines. Wall heights, crenellations, northern opening and low foundations are estimated. The cistern is represented by its roof."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -48.880001068115234,
+      0,
+      -74.20999908447266
+    ],
+    "max": [
+      64.87999725341797,
+      15.65999984741211,
+      73.20999908447266
+    ]
+  },
+  "size": [
+    113.7599983215332,
+    15.65999984741211,
+    147.4199981689453
+  ],
+  "mesh": {
+    "triangles": 7900,
+    "vertices": 15800,
+    "materials": 5,
+    "bytes": 666948,
+    "sha256": "sha256:6dfd31315f1f7abbbf204a3774c5d25a324c678bde77bcc0038cbaa3fa9e383b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        96.61273097432358,
+        90.38519889831544,
+        144.0310380031423
+      ],
+      "lookAt": [
+        7.999998092651367,
+        7.829999923706055,
+        -0.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        26.249626295752325,
+        44.68499946594238,
+        181.3875551569906
+      ],
+      "lookAt": [
+        7.999998092651367,
+        7.829999923706055,
+        -0.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        38.66826183864929,
+        217.16639732360838,
+        29.285465526712798
+      ],
+      "lookAt": [
+        7.999998092651367,
+        7.829999923706055,
+        -0.5
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        7.999998092651367,
+        7.829999923706055,
+        -0.5
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christ_the_redeemer_of_the_andes",
+  "kind": "static-structure",
+  "title": "Christ the Redeemer of the Andes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christ_the_redeemer_of_the_andes",
+        "output": "assets/places/66/66n/christ_the_redeemer_of_the_andes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94da94ba2eb58c656fff45d104c896a211b44a7afa689266a1b180a7d2d9b5dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christ_the_redeemer_of_the_andes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -352,9 +352,10 @@ export function buildMuntpleinLevel(target, level = 'master') {
   ])
     mouth(o, a, b, cfg);
   if (!cfg.far) {
-    for (const path of C.roadPaths) pavedPath(o, path, 3.4, 'paving', colors.road, Y + 0.012);
+    for (const path of C.reviewedPaths.roadPaths)
+      pavedPath(o, path, 3.4, 'paving', colors.road, Y + 0.012);
     if (cfg.tracks)
-      for (const path of C.tramPaths)
+      for (const path of C.reviewedPaths.tramPaths)
         for (const side of [-1, 1]) {
           const shifted = path.map((p, i) => {
             const a = path[Math.max(0, i - 1)],

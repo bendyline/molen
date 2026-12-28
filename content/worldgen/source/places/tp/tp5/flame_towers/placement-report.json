@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.flame_towers",
-  "inputHash": "sha256:c40eea9012316336c9351f9be36f6936ea6eb87bbe8bf4afdad3e98749c951ce",
-  "sourceHash": "sha256:4200e30ee275e35afd8be5323c59170309f88f3df0d7dc50916d22e84eec2c22",
-  "runtimeHash": "sha256:850490c62d30360fc2f08391a588925c58eed92b87da2dd01e767a54cfe3c1bc",
+  "inputHash": "sha256:d8665a0e25cca9eee6e36425d33f668c5b265527aa436e8ab9d3f7b0283201b3",
+  "sourceHash": "sha256:b1b517fc299dcfeaecb23abaf2d56a99feffe81fb6480f7ab65a0b7a980c207f",
+  "runtimeHash": "sha256:81d6f9624ed8d76ed006372495b4e22a3e11edd851fad554657137f9461e6df8",
   "placementHash": "sha256:4eb5d5f4d49e3b10c04b3d6b4fd832e4c810ac31629e4aca7f66ec87df0646bf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "flame.towers",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "flame.towers",
     "title": "Flame Towers",
@@ -427,104 +433,284 @@
     "source": "https://www.openstreetmap.org/way/687226634",
     "note": "Fresh2026-10-10 OSM API retains four independent ways253081850(south residential),253081914(north hotel),253082095(west office),687226634(shared podium), exactly matching independent original source-local geometries. HOK supplies tower-use compass identities; contradictory raw OSM hotel/commercial labels remain evidence and do not swap the towers. Cardinal heading0 gives+X east/+Z south; outward crown axes follow each mapped wing separately. Podium area centroid [49.82657160078091,40.359642187881434] remains the common anchor. Original projection uses40.3598latitude; projected mapped ring nodes agree within3mm. Towers rise from reconstructed commonY0 despite real hillside entrance offsets. Accept2m ground-envelope/1degree reconstruction allowance, excluding canopy/pavilions reconstructed from engineer aerial; the four mapped buildings are replaced while the model is loaded. Unequal182/165/161m CVU heights differ from engineer140/160/170m local above-ground approximations. Terrain grading, LED media and interiors excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "flame.towers",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "flame.towers",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 80.98,
-    "groundAtAnchor": 80.98,
-    "siteGrades": [],
-    "planM2": 20710,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.961,
-      "modelOutsideMapped": 0.04,
-      "centroidOffsetM": 1.3,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The three mapped towers (ways 253081850, 253081914 and 253082095) and their shared podium (way 687226634, 15,257 m2) go by a cutout on their outlines. The small separate building at the east edge of the podium (way 687226633, 222 m2) is not in the model and stays; the model's entrance canopy crosses about a quarter of it. Podium and towers lie on their outlines, overlap 0.96, centers 1.3 m apart; two streets touch the edge for 10 and 13 m. The hill is the fault: the base is one flat plane at 81.0 m, while the slope lies at 97 to 100 m along the south-west side and at 71 to 75 m along the east side. So the podium is buried up to 19 m in the south-west and hangs 6 to 10 m in the air along the east and north (73% of the rim); the regional terrain shows the same. The podium needs walls that go about 10 m down on the north and east, and the entrances on the upper side need their own level.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.961,
+        "modelOutsideMapped": 0.04,
+        "centroidOffsetM": 1.3,
+        "buildings": [
+          {
+            "osm": "way/687226634",
+            "id": 35185059315466,
+            "areaM2": 15257,
+            "covered": 1
+          },
+          {
+            "osm": "way/253082095",
+            "id": 35184625170927,
+            "areaM2": 2364,
+            "covered": 1
+          },
+          {
+            "osm": "way/253081914",
+            "id": 35184625170746,
+            "areaM2": 2286,
+            "covered": 1
+          },
+          {
+            "osm": "way/253081850",
+            "id": 35184625170682,
+            "areaM2": 2281,
+            "covered": 1
+          },
+          {
+            "osm": "way/687226633",
+            "id": 35185059315465,
+            "areaM2": 219,
+            "covered": 0.28
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/687226634",
-          "id": 35185059315466,
-          "areaM2": 15257,
-          "covered": 1
+          "id": 35184771256691,
+          "osm": "way/399167859",
+          "kind": "primary",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/253082095",
-          "id": 35184625170927,
-          "areaM2": 2364,
-          "covered": 1
-        },
-        {
-          "osm": "way/253081914",
-          "id": 35184625170746,
-          "areaM2": 2286,
-          "covered": 1
-        },
-        {
-          "osm": "way/253081850",
-          "id": 35184625170682,
-          "areaM2": 2281,
-          "covered": 1
-        },
-        {
-          "osm": "way/687226633",
-          "id": 35185059315465,
-          "areaM2": 219,
-          "covered": 0.28
+          "id": 35184505388672,
+          "osm": "way/133299840",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 13
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184771256691,
-        "osm": "way/399167859",
-        "kind": "primary",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184505388672,
-        "osm": "way/133299840",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 13
+        "name": "Flame Towers — podium and upper terrace",
+        "anchor": [
+          49.82657160078091,
+          40.359642187881434
+        ],
+        "heading": 0,
+        "bounds": [
+          -111,
+          -153,
+          72,
+          111
+        ],
+        "blend": 18,
+        "elevation": 79,
+        "surfaceSpacing": 3,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md Qualla World 2026-10 planet terrain at zoom 13, https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json, checked 2026-12-26.",
+        "basis": "Estimate a 79 m common lower floor between the planet anchor (81 m) and the hotel frontage (75 m), allowing extra cover at the steps. Raise the southwestern side to a separate 89 m terrace under the 91 m retail roof. Increase by 0.3 m per metre south of local Z = -43 m or 0.35 m per metre west of local X = 0, taking the smaller rise and limiting it to 10 m. Blend back to the planet slope from 6 to 24 m outside the mapped building cutout. Include the pavilion bases and hotel canopy in the lower floor.",
+        "gridSize": [
+          62,
+          89
+        ],
+        "gridHash": "sha256:dd7311a4af77ff061bd3d0721da77d4a4417b34ea262259af0feb860b2d46776"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 4.9,
-      "gapP95": 9.7,
-      "gapMax": 12.21,
-      "zeroMin": -19.35,
-      "zeroP50": 4.72,
-      "zeroMax": 9.82,
-      "floatingRimShare": 0.73
+    "support": {
+      "runtimeHash": "sha256:81d6f9624ed8d76ed006372495b4e22a3e11edd851fad554657137f9461e6df8",
+      "datum": 79,
+      "spacing": 0.5,
+      "edgeCells": 1451,
+      "edgeStats": [
+        -10,
+        0,
+        0.22,
+        5.8,
+        5.8,
+        12
+      ],
+      "withinOneMeter": [
+        -10,
+        0,
+        0,
+        5.8,
+        5.8,
+        5.8
+      ],
+      "above12cm": 111
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 80.31,
-      "groundAtAnchor": 80.31,
-      "gapP50": 3.74,
-      "gapMax": 12.58,
-      "zeroMin": -19.82,
-      "zeroP50": 3.74,
-      "zeroMax": 9.51,
-      "floatingRimShare": 0.7
-    }
+    "impact": {
+      "radius": 214.2008403344861,
+      "landmarks": [],
+      "water": {
+        "sampled": 1,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 18,
+        "affected": 10,
+        "changeRange": [
+          -13.08,
+          9.72
+        ]
+      },
+      "buildings": {
+        "sampled": 37,
+        "affected": 9,
+        "changeRange": [
+          -0.25,
+          3.21
+        ]
+      }
+    },
+    "gridWidthMeters": 420,
+    "original": {
+      "foundationPlanet": [
+        -19.257832494984314,
+        4.794977712390391,
+        9.747085716989204
+      ],
+      "foundationRegional": [
+        -19.57578595098539,
+        3.311483144760132,
+        9.452024354035757
+      ],
+      "base": 80.98149299621582,
+      "baseR": 80.31146228313446,
+      "structure": 80.98149299621582,
+      "modelMin": 80.98149108886719,
+      "modelMax": 262.98150634765625,
+      "planetGaps": [
+        -19.257832494984314,
+        7.187213282021958,
+        9.747085716989204
+      ],
+      "regionalGaps": [
+        -19.57578595098539,
+        6.947117088179084,
+        9.452024354035757
+      ],
+      "baseVertices": 8044,
+      "mappedParts": 5,
+      "nearby": 37
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -10.00002372264862,
+        -0.0000034570693969726562,
+        -0.0000034570693969726562
+      ],
+      "foundationRegional": [
+        -10.00002372264862,
+        -0.0000034570693969726562,
+        -0.0000034570693969726562
+      ],
+      "base": 79.00001108646393,
+      "baseR": 79.00001108646393,
+      "structure": 79.00001108646393,
+      "modelMin": 79.00000762939453,
+      "modelMax": 261,
+      "planetGaps": [
+        -10.00002372264862,
+        -0.0000034570693969726562,
+        0.07999837398529053
+      ],
+      "regionalGaps": [
+        -10.00002372264862,
+        -0.0000034570693969726562,
+        0.07999837398529053
+      ],
+      "baseVertices": 8044,
+      "mappedParts": 5,
+      "nearby": 37
+    },
+    "fixtureHash": "sha256:7ad46224321fc6a4ffd520ae0522b8418a60b717cf7024191700205db6bfbb54",
+    "isolatedFixtureHash": "sha256:aa0a7cbe49d1aaf8bc4d88701d283dc754db7936994db42dc4b8078ed12861cc",
+    "waterFixtureHash": "sha256:5d37b44266564bf80bb5815ee5286471e83de2ab39936aae5cb1db68b854783a",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:d0a28e7f2644ae2a9a3f8cfb9c228301b8f896dddad9741b38886bc7ecc7ae4b"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:8e57e6b81ca8c8489cea1e88c923ea526a4d5b41ac3e193ee162c8250c5b9307"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:8e428dd5ddf99e09622097cfc9aad775b1448d07cdcb9bb97e1d296a2e08d959"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:a15e4e5bf60dd45a68541ac3e9243b9ee491955d62a00573069d4ea6ff1e66e3"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:54fe95b7d56c65a0303a0e07981cc77ddc781bb318d50929eaeb1339cff3bd88"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:ec082cdbce3d034608c94ed3bba057f4fce7eb01da4b1797866cc3a17ee0fefb"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:e0e34aa24538dacc3e6190090e3baf1df27fb1ad42ba31a08df41f8ae14b828e"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:b241c007215db68d003625fb58c5863d486c24b3aaf11397a1a413a7dea6edd4"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-20919-12362",
+        "hash": "sha256:d3e8004d08c03f27ee8d802321a8d0b1ad2ca194e956302ebe137412ba6f9ffa"
+      },
+      {
+        "path": "world-13-5229-3090",
+        "hash": "sha256:fcfb5583398254ffb595f476b506c39974a1c672d2d268c6ae1dc58235cf2a2f"
+      },
+      {
+        "path": "terrarium-14-10459-6181",
+        "hash": "sha256:473176e1ce8ca45bbca49595c9b75d99454894fae4612f38a992093afb577895"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights"
+      }
+    ]
   },
-  "notes": "The three mapped towers (ways 253081850, 253081914 and 253082095) and their shared podium (way 687226634, 15,257 m2) go by a cutout on their outlines. The small separate building at the east edge of the podium (way 687226633, 222 m2) is not in the model and stays; the model's entrance canopy crosses about a quarter of it. Podium and towers lie on their outlines, overlap 0.96, centers 1.3 m apart; two streets touch the edge for 10 and 13 m. The hill is the fault: the base is one flat plane at 81.0 m, while the slope lies at 97 to 100 m along the south-west side and at 71 to 75 m along the east side. So the podium is buried up to 19 m in the south-west and hangs 6 to 10 m in the air along the east and north (73% of the rim); the regional terrain shows the same. The podium needs walls that go about 10 m down on the north and east, and the entrances on the upper side need their own level."
+  "notes": "Ways 253081850, 253081914 and 253082095 locate the towers around the podium on 687226634. The white hotel canopy now turns north of the separate building on 687226633. The east view shows the twin door thresholds and both posts at ground level. The upper street meets the southwest side about 2 m below the retail roof. The projecting canopy accounts for the 5.8 m edge clearances. The stepped site is an estimate and the surrounding street slopes are generalized. The pools south of the complex and the nearby apartment blocks remain clear."
 }

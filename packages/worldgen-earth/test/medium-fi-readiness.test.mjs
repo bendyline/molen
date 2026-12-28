@@ -3,9 +3,128 @@ import { expect, it } from 'vitest';
 import { EARTH_EXPOSURE, EARTH_TONE_MAPPING } from '../../earth/src/client/look.ts';
 import { hashEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
 import { reviewedMediumFi } from '../scripts/medium-fi-readiness.mjs';
+import {
+  currentSupplement,
+  retainedPreviews,
+  reviewedFramesMatch,
+  supplementPath,
+} from '../scripts/reviewed-frames.mjs';
 
 const image = Buffer.from('fixture pixels');
 const imageHash = `sha256:${createHash('sha256').update(image).digest('hex')}`;
+
+it('keeps the preview inventory stable across local capture runs', () => {
+  const file = (name) => ({ name, isFile: () => true });
+  const saved = ['native-water-supplement.jpg', 'preview.png', 'site-preview.webp'];
+  const entries = saved.map(file);
+  expect(retainedPreviews(entries)).toEqual(saved);
+  expect(
+    retainedPreviews([
+      { name: 'shots', isFile: () => false },
+      file('terrain-review.height.png'),
+      file('angle-0.png'),
+      ...entries.reverse(),
+    ]),
+  ).toEqual(saved);
+  expect(supplementPath('shots/shared/angle.png')).toBe('shots/supplement/shared/angle.png');
+  expect(supplementPath('medium-fi/view.png')).toBe('medium-fi/supplement/view.png');
+  expect(supplementPath('preview.png')).toBe('preview.png');
+});
+
+it('binds a supplemental inspection to the original review and the actual current asset', () => {
+  const reviewBytes = Buffer.from('{"visualReview":{"status":"passed"}}\n');
+  const supplement = {
+    format: 'molen/structure-review-supplement@1',
+    originalReviewHash: hashEvidenceText(reviewBytes),
+    reviewedBy: 'reviewer',
+    reviewedOn: '2026-12-26',
+    assetId: 'model',
+    inputHash: 'input',
+    runtimeHash: imageHash,
+    sourceHash: imageHash,
+  };
+  const input = {
+    supplement,
+    reviewBytes,
+    source: image,
+    runtime: image,
+    inputHash: 'input',
+    sidecar: { id: 'model', sourceHash: imageHash, hash: imageHash },
+  };
+  expect(currentSupplement(input)).toBe(supplement);
+  for (const change of [
+    { reviewBytes: Buffer.from('{}') },
+    { source: Buffer.from('changed') },
+    { runtime: Buffer.from('changed') },
+    { inputHash: 'new' },
+    { sidecar: { ...input.sidecar, id: 'different' } },
+    { supplement: { ...supplement, reviewedBy: '' } },
+  ])
+    expect(currentSupplement({ ...input, ...change })).toBeUndefined();
+});
+
+it('requires the complete checklist even for an independently signed supplement', async () => {
+  const original = fixture();
+  original.qa.mediumFiReview.inspectedFrames.length = 1;
+  expect(await reviewedMediumFi(original)).toBe(false);
+  const extra = fixture();
+  expect(await reviewedMediumFi(extra)).toBe(true);
+  expect(original.qa.mediumFiReview.inspectedFrames).toHaveLength(1);
+  extra.qa.mediumFiReview.inspectedFrames.pop();
+  expect(await reviewedMediumFi(extra)).toBe(false);
+});
+
+it('retains signed-off local captures only with a matching report and complete digests', async () => {
+  const readImage = async () => undefined;
+  const input = { ...fixture(), readImage };
+  expect(await reviewedMediumFi(input)).toBe(true);
+  expect(await reviewedMediumFi({ ...input, reportBytes: undefined })).toBe(false);
+  const altered = fixture((r) => {
+    r.frames[0].hash = `sha256:${'a'.repeat(64)}`;
+  });
+  expect(await reviewedMediumFi({ ...input, reportBytes: altered.reportBytes })).toBe(false);
+  for (const change of [
+    (r) => {
+      delete r.frames[0].hash;
+    },
+    (r) => {
+      r.frames[0].hash = 'sha256:bad';
+    },
+    (r) => r.frames.push(r.frames[0]),
+  ])
+    expect(await reviewedMediumFi({ ...fixture(change), readImage })).toBe(false);
+});
+
+it('requires retained previews and checks local shots whenever present', async () => {
+  const path = 'shots/shared/placement.png';
+  const review = { status: 'passed', inspectedFrames: ['preview.png', path] };
+  const frames = review.inspectedFrames.map((p) => ({ path: p, hash: imageHash }));
+  const previewOnly = async (p) => (p === 'preview.png' ? image : undefined);
+  expect(await reviewedFramesMatch(review, frames, previewOnly)).toBe(true);
+  const site = 'site-preview.png';
+  const siteReview = { ...review, inspectedFrames: [site] };
+  const siteFrames = [{ path: site, hash: imageHash }];
+  expect(await reviewedFramesMatch(siteReview, siteFrames, async () => image)).toBe(true);
+  expect(await reviewedFramesMatch(siteReview, siteFrames, previewOnly)).toBe(false);
+  expect(await reviewedFramesMatch(review, frames, async () => undefined)).toBe(false);
+  expect(
+    await reviewedFramesMatch(review, frames, async (p) =>
+      p === path ? Buffer.from('changed') : image,
+    ),
+  ).toBe(false);
+  expect(await reviewedFramesMatch({ ...review, status: 'pending' }, frames, previewOnly)).toBe(
+    false,
+  );
+  expect(await reviewedFramesMatch(review, frames.slice(0, 1), previewOnly)).toBe(false);
+  const escaped = 'shots/../missing.png';
+  expect(
+    await reviewedFramesMatch(
+      { ...review, inspectedFrames: [escaped] },
+      [{ path: escaped, hash: imageHash }],
+      previewOnly,
+    ),
+  ).toBe(false);
+});
 function fixture(edit = () => {}) {
   const levels = ['skyline', 'district', 'street', 'closeup'].map((name) => ({
     name,

@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   normalFor,
@@ -518,7 +519,7 @@ export function buildDamLevel(out, level) {
   powerStation(out, detail);
   crestFeatures(out, detail);
 }
-export const buildDamSkyline = (out) => buildDamLevel(out, 'skyline');
-export const buildDamDistrict = (out) => buildDamLevel(out, 'district');
-export const buildDamStreet = (out) => buildDamLevel(out, 'street');
-export const buildDamCloseup = (out) => buildDamLevel(out, 'closeup');
+export const buildDamSkyline = layered((out) => buildDamLevel(out, 'skyline'), { over: ['deck'] });
+export const buildDamDistrict = layered((out) => buildDamLevel(out, 'district'), { over: ['deck'] });
+export const buildDamStreet = layered((out) => buildDamLevel(out, 'street'), { over: ['deck'] });
+export const buildDamCloseup = layered((out) => buildDamLevel(out, 'closeup'), { over: ['deck'] });

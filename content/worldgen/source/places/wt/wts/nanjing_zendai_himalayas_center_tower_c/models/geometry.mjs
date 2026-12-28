@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** A single waterfall-louvered tower in the Zendai Himalayas development. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
@@ -27,8 +28,8 @@ export const surfaces = {
     metallic: 0,
   },
 };
-const white = [0.74, 0.75, 0.73];
-const pale = [0.63, 0.66, 0.65];
+const white = [0.83, 0.84, 0.82];
+const pale = [0.73, 0.76, 0.75];
 const zinc = [0.49, 0.52, 0.5];
 const dark = [0.15, 0.21, 0.25];
 const blues = [
@@ -58,9 +59,9 @@ function face(out, surface, points, color) {
 }
 function ring(t) {
   const fall = Math.max(0, t - 0.36);
-  const w = 28.3 + 4.1 * Math.sin(t * 5.4) - fall * 21.1;
-  const d = 18.2 + 1.5 * Math.sin(t * 4.8) - fall * 9.8;
-  const shift = -4.7 * Math.sin(t * 5.3) + 9.2 * t;
+  const w = 28.3 + 4.1 * Math.sin(t * 5.4) - fall * 13.4;
+  const d = 18.2 + 1.5 * Math.sin(t * 4.8) - fall * 6.1;
+  const shift = -3.4 * Math.sin(t * 5.3) + 7.1 * t;
   return outline.map(([u, v], i) => [
     u * w + shift + (i === 1 || i === 7 ? 2.3 : 0) * Math.sin(t * Math.PI),
     4 + 116 * t,
@@ -89,7 +90,7 @@ function facade(out, detail) {
       const vOffset = 0.074 * Math.sin(i * 0.79 + (5.9 * j) / rows);
       for (let col = 0; col < finCount; col++) {
         const axis = (col + 1) / (finCount + 1);
-        const band = (detail === 'skyline' ? 0.12 : 0.04) * (1.13 - (0.33 * j) / rows);
+        const band = (detail === 'skyline' ? 0.14 : 0.055) * (1.13 - (0.33 * j) / rows);
         const shift = (point) =>
           point.map(
             (value, m) => value + normal[m] * (0.3 + 0.34 * Math.sin((j / rows) * Math.PI)),
@@ -151,6 +152,6 @@ function build(out, detail) {
   base(out, detail);
   facade(out, detail);
 }
-export const buildModel = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildModel = outward((out) => build(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

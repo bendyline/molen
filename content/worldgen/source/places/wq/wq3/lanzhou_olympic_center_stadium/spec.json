@@ -19,28 +19,38 @@
   "sourceFacts": {
     "modelScope": "principal rose-roof stadium"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Keep the stadium centered at the named point. Use the 291 m circular roof outline and the north-south field inside an oval opening of roughly 149 by 209 m. The smaller arena to the southeast is separate. Use eight schematic sectors and an estimated roof height of 38 m.",
   "referencePages": [
-    "https://lanzhou.gogansu.com/qilihe/2021-12/13/c_690288.htm",
-    "https://gs.people.com.cn/n2/2021/0323/c184701-34636869.html",
-    "https://en.wikipedia.org/wiki/Lanzhou_Olympic_Center_Stadium",
-    "https://gansu.gscn.com.cn/system/2023/06/01/012968037.shtml",
-    "https://m.dahepiao.com/venue/venue_455550.html",
-    "https://mapcarta.com/N10945026303",
+    "https://www.openstreetmap.org/way/789236361",
     "https://www.openstreetmap.org/relation/10973916",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/789246142",
+    "https://www.openstreetmap.org/way/789246089",
+    "https://www.openstreetmap.org/node/10945026303",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UE/2026/10/S2C_48SUE_20261030_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UF/2026/10/S2C_48SUF_20261030_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UE/2026/7/S2A_48SUE_20260704_0_L2A/TCI.tif",
+    "https://gs.people.com.cn/n2/2021/0323/c184701-34636869.html",
+    "https://en.wikipedia.org/wiki/Lanzhou_Olympic_Center_Stadium"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       103.68307,
       36.08776
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/10945026303",
+    "source": "https://www.openstreetmap.org/way/789236361",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named stadium node identifies the open-air main bowl. Neighboring arenas under the same sports centre project are separate."
+    "note": "Keep the stadium centered at the named point. Use the 291 m circular roof outline and the north-south field inside an oval opening of roughly 149 by 209 m. The smaller arena to the southeast is separate. Use eight schematic sectors and an estimated roof height of 38 m. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 1528.8,
+    "datum": "sea-level",
+    "bounds": [
+      103.68139146,
+      36.08640354,
+      103.68474854,
+      36.08911646
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -99,8 +109,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Keep the stadium centered at the named point. Use the 291 m circular roof outline and the north-south field inside an oval opening of roughly 149 by 209 m. The smaller arena to the southeast is separate. Use eight schematic sectors and an estimated roof height of 38 m.",
+    "The Sentinel scenes show a pale gold ring with radial warm bands, a red track and dark green field. Use muted brass and champagne on the roof. The rose facade and seats are estimates based on the flower theme.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -120,14 +131,14 @@
     {
       "name": "rose-rim-at-ground-level",
       "position": [
-        62,
-        12,
-        114
+        83,
+        11,
+        187
       ],
       "lookAt": [
-        0,
-        15,
-        11
+        43,
+        16,
+        95
       ],
       "fov": 55
     },
@@ -151,13 +162,13 @@
   },
   "size": [
     293.97027587890625,
-    38.488643646240234,
+    39.988643646240234,
     293.97027587890625
   ],
   "actualBounds": {
     "min": [
       -146.98513793945312,
-      0,
+      -1.5,
       -146.98513793945312
     ],
     "max": [
@@ -199,10 +210,20 @@
     }
   ],
   "mesh": {
-    "triangles": 12341,
-    "vertices": 28229,
+    "triangles": 12533,
+    "vertices": 28613,
     "materials": 8,
-    "bytes": 1168916,
-    "sha256": "sha256:c9c6a76e975a024cbc0ed3c8dffc824fdb485ce2fd769a6b8b6f5ad6b4b0f62c"
+    "bytes": 1185048,
+    "sha256": "sha256:9269191f2d6d256c4d5f29441ad947f5ccf1be1ce39e3b42000733d3c40911e7"
+  },
+  "mediumFiContext": {
+    "scale": 3.6,
+    "focus": {
+      "center": [
+        0,
+        17,
+        0
+      ]
+    }
   }
 }

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_river_gorge_bridge",
+  "kind": "static-structure",
+  "title": "New River Gorge Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_river_gorge_bridge",
+        "output": "assets/places/dn/dny/new_river_gorge_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab9112a4dfa07d10ebc5778e4b0e78f044e9e53794771f03b14c9642676c60e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_river_gorge_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

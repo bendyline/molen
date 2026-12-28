@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.very_large_telescope",
-  "inputHash": "sha256:e1f873a7dac6574909d26628666b5d4cd834b2ebb0b2f0921d11cf9199040eb3",
+  "inputHash": "sha256:537c924939f72ef33078be0eb2fe594f2fbf27981ca05ebd549600057ed17c92",
+  "sourceHash": "sha256:fa6534b4e1a3e6605dfb57ef96428987f5e6354980599e1fcf6cd3543d5ceb89",
+  "runtimeHash": "sha256:07204de54fc24781177ce5cac867d291cccb691b53449d86a0192cd6ad59a741",
   "placementHash": "sha256:c96fb0df76e28a6080d8cfa33161b0ac06b6dd4558bc70edb0d22ffaf26fb6b5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "very.large.telescope",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "very.large.telescope",
     "title": "Very Large Telescope",
@@ -181,5 +189,248 @@
     "source": "https://www.openstreetmap.org/way/40719595",
     "note": "Drawn north up (heading 0) about the middle of the platform. Y = 0 is the levelled summit at 2635 m; paving stands 0.3 to 0.6 m above it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:61e49f35f82180c444c13e8a3df8e543617cb566d483042b148626b88bdf75bb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f40f35972da2290205bb4fcde9783383846076cf197aa80145be5db9ca69b1bb",
+          "camera": {
+            "eye": [
+              0,
+              3435,
+              0
+            ],
+            "look": [
+              0,
+              2652.04,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3f3d39434540df2ebe3bc696476381a7202e2cf69acf1ec5fcb51309872432a3",
+          "camera": {
+            "eye": [
+              182.49839999999998,
+              2839.2244,
+              434.52
+            ],
+            "look": [
+              0,
+              2652.04,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0fc5b1f50df001cf9b5b4faced2d11cd73a24f158cd9b3a31de352beedccaf7b",
+          "camera": {
+            "eye": [
+              -182.49839999999998,
+              2839.2244,
+              -434.52
+            ],
+            "look": [
+              0,
+              2652.04,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:48d5552b0a12c849e34eb2d713f9c48125b138147ad27f896a6913360ea5d6ba",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:63c64110df1f0e076fca1f049f34d3ad8c2aa284924f7954cfb85cbc35da5ef6",
+          "camera": {
+            "eye": [
+              90,
+              2639,
+              -136
+            ],
+            "look": [
+              70,
+              2634,
+              -113
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:8d0734e92ebce26587b273d64355cb11d6f9cdd0f8e4efbe10c67b43b1bf7a2e",
+          "camera": {
+            "eye": [
+              43,
+              2639,
+              -139
+            ],
+            "look": [
+              42,
+              2635,
+              -115
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:78e454f0d306b7be66cedf54852e2e86aef171c2c96d7e4dc0fe9ac795d001e7",
+          "camera": {
+            "eye": [
+              -126,
+              2639,
+              92
+            ],
+            "look": [
+              -95,
+              2633,
+              73
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:74272da895df3d81d79e60e90c79389a4996fa3c7224ff4e4d07141b40264cc1",
+          "camera": {
+            "eye": [
+              -88,
+              2632,
+              142
+            ],
+            "look": [
+              -69,
+              2632,
+              122
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:4ca51fdd4a34630e4357290e1490908ca59687c0944e768104d50b08ca7503bc",
+          "camera": {
+            "eye": [
+              56,
+              2639,
+              101
+            ],
+            "look": [
+              49,
+              2635,
+              85
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:c897ca9f51564b689c93a56df82e69109fee18930d630368166f22a43dcae02d",
+          "camera": {
+            "eye": [
+              16,
+              2638,
+              140
+            ],
+            "look": [
+              21,
+              2635,
+              120
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:09f62188b59066d5da161a287d7929c6642147b823ab03dcb15f8f58e7436e3d",
+    "features": [
+      "way 40719596",
+      "way 40719595",
+      "way 40719597",
+      "way 40719598",
+      "way 40719601",
+      "way 40719599",
+      "way 40719600",
+      "tile 8303343596662940",
+      "way 203129951"
+    ],
+    "base": 2635,
+    "baseR": 2635,
+    "structure": 2635,
+    "contacts": [
+      {
+        "maxGap": 2.4000473022460938,
+        "half": -1,
+        "probes": 327,
+        "below": 276,
+        "maxEmbed": 5.685927829219509,
+        "minY": 2624
+      },
+      {
+        "maxGap": -0.14500999450683594,
+        "half": 1,
+        "probes": 251,
+        "below": 251,
+        "maxEmbed": 2.1767208255737387,
+        "minY": 2632.60009765625
+      }
+    ],
+    "planetGaps": [
+      -5.685927829219509,
+      -0.30003929138183594,
+      6.600242614746094
+    ],
+    "regionalGaps": [
+      -5.685927829219509,
+      -0.30003929138183594,
+      6.600242614746094
+    ],
+    "grades": [
+      {
+        "name": "very-large-telescope-summit",
+        "hash": "sha256:4dbdcf34125f70d218e2fa31cfacec958463376ecdebca60a11f4262fa709cf4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9975-18697",
+      "hash": "sha256:d5425a1530cca6ee7cc27026d0f45512f3b2d2a3e22f715af34fd256aa40ea5a"
+    },
+    {
+      "path": "hd-15-9975-18698",
+      "hash": "sha256:813a124bd022334843887b12827f1aa2251c9162de9a2dffceee337a7cf29773"
+    },
+    {
+      "path": "world-11-623-1168",
+      "hash": "sha256:61b99ce1773064e018667c954e317a720e224579388a663ebcfe2e0793bde8c5"
+    },
+    {
+      "path": "terrarium-14-4987-9348",
+      "hash": "sha256:2bc89acdf9400c867ea586ac8d037ea55487265848f5acf875727a8f5038c897"
+    },
+    {
+      "path": "terrarium-14-4987-9349",
+      "hash": "sha256:4a192ded3d9c6630728c56ee66a0b7bd1ae883f34dccbe09383d2361f77385f4"
+    }
+  ],
+  "notes": "The four large units and the lower curved control wing follow the summit frame. The old northern hut corner hung 3.06 m above the grade. A local pad estimate now carries the huts and mast. The west adjustment is limited to two summit cells to leave the lower control-room windows exposed. Remaining above-ground samples at −5.6 m are window strips on a wall extending to −11 m."
 }

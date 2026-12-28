@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beamPath,
@@ -573,7 +574,8 @@ export function buildMatignonLevel(out, level) {
   elevations(out, detail);
   architecturalDetails(out, detail);
 }
-export const buildMatignonSkyline = (out) => buildMatignonLevel(out, 'skyline');
-export const buildMatignonDistrict = (out) => buildMatignonLevel(out, 'district');
-export const buildMatignonStreet = (out) => buildMatignonLevel(out, 'street');
-export const buildMatignonCloseup = (out) => buildMatignonLevel(out, 'closeup');
+const surfaceOrder = { over: ['painted', 'trim', 'slate'] };
+export const buildMatignonSkyline = layered((out) => buildMatignonLevel(out, 'skyline'), surfaceOrder);
+export const buildMatignonDistrict = layered((out) => buildMatignonLevel(out, 'district'), surfaceOrder);
+export const buildMatignonStreet = layered((out) => buildMatignonLevel(out, 'street'), surfaceOrder);
+export const buildMatignonCloseup = layered((out) => buildMatignonLevel(out, 'closeup'), surfaceOrder);

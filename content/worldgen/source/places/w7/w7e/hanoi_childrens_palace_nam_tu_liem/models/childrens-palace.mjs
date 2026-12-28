@@ -1,13 +1,10 @@
-/** Two curved cultural volumes, an X-shaped bridge and the 68 m B2 astronomy tower. */
-import {
-  beam,
-  loft,
-  normalFor,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
-
+import {
+  lathe,
+  quad4,
+  tri,
+  rgb,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 export const surfaces = {
   white: { graph: 'concrete_plain', slot: 'wall', roughness: 0.83, metallic: 0 },
   base: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.88, metallic: 0 },
@@ -15,193 +12,269 @@ export const surfaces = {
   metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.48, metallic: 0.21 },
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.24, metallic: 0.18 },
 };
-const concrete = [0.845, 0.841, 0.8],
-  edge = [0.736, 0.752, 0.713],
-  gray = [0.493, 0.523, 0.524];
-const glass = [0.151, 0.315, 0.381],
-  blue = [0.216, 0.393, 0.437],
-  green = [0.284, 0.429, 0.292],
-  stone = [0.61, 0.58, 0.518];
-const tint = (rgb, v) => rgb.map((x) => x * v);
-const face = (out, slot, v, c) => quad(out, slot, v, normalFor(...v.slice(0, 3)), c);
-const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-function hall(out, { x, z, r, depth, seed }, tier) {
-  const n = tier === 'master' ? 44 : tier === 'district' ? 25 : 8;
-  const floors = [
-    [0.41, r * 0.82, depth * 0.83, 0],
-    [4.8, r * 0.97, depth * 0.96, -0.42],
-    [10.45, r, depth, -0.91],
-    [16.2, r * 0.96, depth * 0.98, -1.3],
-    [21.75, r * 0.86, depth * 0.89, -1.67],
-  ];
-  const loop = (y, rx, rz, dx, ds = 0) => radialRing(y, rx, rz, n, [x + dx, z + ds]);
-  loft(
-    out,
-    'base',
-    [loop(0, r * 0.94, depth * 0.94, 0), loop(0.41, r * 0.94, depth * 0.94, 0)],
-    stone,
-  );
-  for (let row = 0; row < floors.length - 1; row++) {
-    const [lo, rad, dist, dx] = floors[row];
-    const [hi, next, nextDepth, shift] = floors[row + 1];
-    const bottom = loop(lo, rad - 0.67, dist - 0.52, dx);
-    const top = loop(hi - 0.91, next - 1.2, nextDepth - 0.93, shift, -0.45 * row);
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      const a = bottom[i],
-        b = bottom[j],
-        c = top[j],
-        d = top[i];
-      const qual = (i * 7 + seed + row * 13) % 9;
-      face(out, 'glass', [a, b, c, d], tint(row === 0 ? blue : glass, 0.89 + qual * 0.039));
-      if (tier === 'skyline') continue;
-      const at = (p, q, d) =>
-        mix(p, q, d).map((v, axis) =>
-          axis === 1 ? v : v + (0.073 * (p[axis] - (axis === 0 ? x : z))) / r,
-        );
-      face(
-        out,
-        'metal',
-        [at(a, b, 0.32), at(a, b, 0.354), at(d, c, 0.354), at(d, c, 0.32)],
-        tint(gray, 0.91 + qual * 0.014),
-      );
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+function volume(out, plan, bands, base, top) {
+  // The sides expect a consistent winding in the XZ plane.
+  const area = plan.reduce((v, [x, z], i) => {
+    const [a, b] = plan[(i + 1) % plan.length];
+    return v + x * b - z * a;
+  }, 0);
+  if (area < 0) plan = plan.toReversed();
+  const indices = earcut(plan.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((j) => plan[j]);
+    const cap = (y, k, r, s, t) =>
+      tri(out, k[0], [r[0], y, r[1]], [s[0], y, s[1]], [t[0], y, t[1]], k[1]);
+    cap(bands[0][0], base, a, b, c);
+    cap(bands.at(-1)[0], top, c, b, a);
+  }
+  for (let k = 1; k < bands.length; k++) {
+    const y = bands[k - 1][0],
+      [Y, material, color] = bands[k];
+    for (let j = 0; j < plan.length; j++) {
+      const [x, z] = plan[j],
+        [X, Z] = plan[(j + 1) % plan.length];
+      quad4(out, material, [x, y, z], [x, Y, z], [X, Y, Z], [X, y, Z], color);
     }
-    loft(
-      out,
-      'white',
-      [
-        loop(hi - 1.14, next + 0.23, nextDepth + 0.27, shift, -0.45 * row),
-        loop(hi - 0.69, next + 0.98, nextDepth + 0.86, shift, -0.45 * row),
-        loop(hi, next + 0.77, nextDepth + 0.8, shift, -0.45 * row),
-      ],
-      tint(concrete, 0.94 + (row % 4) * 0.021),
-      { cap: false },
-    );
   }
-  const top = 21.75;
-  const R = r * 0.86,
-    D = depth * 0.89;
-  const lip = loop(top - 0.015, R + 0.77, D + 0.8, -1.67, -1.35);
-  const rim = loop(top + 1.03, R + 0.5, D + 0.54, -1.67, -1.35);
-  const atrium = loop(top + 0.36, R * 0.58, D * 0.58, -1.67, -1.35);
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n;
-    face(out, 'white', [lip[i], lip[j], rim[j], rim[i]], concrete);
-    face(
-      out,
-      'roof',
-      [rim[i], rim[j], atrium[j], atrium[i]],
-      tint(seed === 1 ? green : edge, 0.9 + (i % 6) * 0.022),
-    );
+}
+
+const white = rgb('d6d7d0'),
+  roof = rgb('e0dfd9'),
+  stone = rgb('aca89c'),
+  glass = rgb('607a83'),
+  trim = rgb('8e9b9e');
+const north = [
+  [-63.2, -6.8],
+  [-65.3, -8.7],
+  [-67.9, -9.8],
+  [-68.6, -13.2],
+  [-68.7, -18.1],
+  [-67.5, -22.8],
+  [-64.8, -27.7],
+  [-61.5, -31.3],
+  [-57.3, -34.3],
+  [-54.8, -35.2],
+  [-46.3, -10.1],
+  [10.2, -15.2],
+  [12.4, -15.4],
+  [14.8, -15.2],
+  [18.9, -14.6],
+  [18.7, -12.3],
+  [26, -12.5],
+  [29.2, -12.8],
+  [34.9, -13.5],
+  [36.8, -13.7],
+  [46, -16],
+  [52.6, -19.8],
+  [59.9, -26],
+  [65.3, -33.2],
+  [68.4, -39.2],
+  [70.5, -45.6],
+  [71.6, -50.9],
+  [71.9, -53.9],
+  [53.7, -60.3],
+  [53.3, -55.9],
+  [52.6, -50.6],
+  [50.7, -45.3],
+  [48, -40.6],
+  [43.8, -36.5],
+  [38.6, -33.3],
+  [31.7, -31.4],
+  [24.5, -31.2],
+  [19.3, -31.8],
+  [22.8, -58.3],
+  [12.8, -59.6],
+  [2.5, -60.3],
+  [-8.4, -60.3],
+  [-19.5, -59.7],
+  [-28.9, -58.3],
+  [-38.3, -56.5],
+  [-48.9, -54.2],
+  [-57.4, -51.7],
+  [-65.3, -48.3],
+  [-70.8, -44.8],
+  [-75.7, -40.2],
+  [-80, -33.9],
+  [-82.7, -28.5],
+  [-84.5, -21.6],
+  [-85.2, -14.6],
+  [-84.7, -9.5],
+  [-83.3, -5],
+  [-80, -0.4],
+  [-75.8, 3.5],
+  [-73.8, 5.2],
+  [-71.2, 6.2],
+  [-68.4, 6.2],
+  [-65.8, 5.3],
+  [-63.5, 3.6],
+  [-62.1, 1.2],
+  [-61.5, -1.5],
+  [-61.9, -4.3],
+];
+const south = [
+  [41.3, 19],
+  [33.8, 17.6],
+  [27.8, 17],
+  [24.7, 17.1],
+  [21.1, 17.1],
+  [13.4, 18.1],
+  [3.4, 20.7],
+  [-7.3, 25],
+  [-16.2, 29.9],
+  [-22.7, 34.5],
+  [-28.2, 38.8],
+  [-31.3, 42.6],
+  [-33.6, 48.3],
+  [-34.8, 54.3],
+  [-33.9, 60.4],
+  [-31.1, 65.8],
+  [-26.9, 69.8],
+  [-21.6, 72.3],
+  [-14.6, 75],
+  [-8.9, 76.5],
+  [-3.1, 77.2],
+  [3.8, 77.3],
+  [11.5, 76.9],
+  [20.4, 75.2],
+  [29.3, 72.7],
+  [37.7, 69.6],
+  [45.6, 65],
+  [49, 62.2],
+  [53.4, 57.4],
+  [57.3, 53.7],
+  [60.9, 49],
+  [63.4, 43.7],
+  [63.8, 38],
+  [62.5, 33],
+  [61.7, 31.7],
+  [58.9, 27],
+  [53.8, 23],
+  [47.9, 20.3],
+];
+const link = [
+  [10.2, -15.2],
+  [16.2, -10.6],
+  [19.9, -6.4],
+  [21.7, -2.1],
+  [22.9, 4],
+  [23.2, 10.2],
+  [22.1, 13.9],
+  [17.8, 24.5],
+  [22.9, 22],
+  [24.1, 21.4],
+  [26.4, 14.4],
+  [30.8, 19.8],
+  [34.1, 19.2],
+  [36.2, 19.2],
+  [32.2, 15.2],
+  [28.8, 10.8],
+  [28, 8.4],
+  [27.7, 3.9],
+  [27.8, -0.1],
+  [29.6, -4.3],
+  [32.1, -9.1],
+  [34.9, -13.5],
+  [29.2, -12.8],
+  [26.3, -8.1],
+  [25.8, -6.8],
+  [23.5, -6.6],
+  [21.3, -9.3],
+  [18.1, -12.3],
+  [15.6, -14.6],
+  [14.8, -15.2],
+  [12.4, -15.4],
+];
+function palace(out, tier) {
+  const close = tier === 'master',
+    far = tier === 'skyline';
+  const profile = (p, n) => (far ? p.filter((_, i) => i % n === 0) : p);
+  const block = (plan, levels) => {
+    const bands = [[-5], [2.8, 'base', stone]];
+    if (far) bands.push([levels * 3.6, 'glass', glass], [levels * 4, 'white', white]);
+    else
+      for (let i = 0; i < levels; i++)
+        bands.push([4 * i + 3.4, 'glass', glass], [4 * i + 4, 'white', white]);
+    volume(out, profile(plan, 3), bands, ['base', stone], ['roof', roof]);
+  };
+  block(north, 6);
+  block(south, 3);
+  volume(
+    out,
+    profile(link, 2),
+    [[5], [5.7, 'white', white], [11.4, 'glass', glass], [12.3, 'white', white]],
+    ['white', white],
+    ['roof', roof],
+  );
+  const n = close ? 52 : far ? 10 : 24;
+  for (const [x, z, r, h] of [
+    [-16.7, 54.9, 17.9, 10.5],
+    [31, 43.1, 22.6, 14],
+  ]) {
+    const count = close ? 10 : far ? 3 : 6;
+    const rings = Array.from({ length: count + 1 }, (_, i) => {
+      const t = (Math.PI * i) / (2 * count),
+        w = i === count ? 0 : r * Math.cos(t);
+      return [11.91 + h * Math.sin(t), w, w];
+    });
+    lathe(out, 'roof', [x, z], rings, n, roof, { capBottom: true });
   }
-  loft(
+  const center = [-69.2, -0.6],
+    m = close ? 28 : far ? 6 : 12;
+  lathe(
+    out,
+    'white',
+    center,
+    [
+      [21.8, 3.55, 3.55],
+      [59, 3.55, 3.55],
+      [60, 4.6, 4.6],
+    ],
+    m,
+    white,
+  );
+  lathe(
     out,
     'glass',
+    center,
     [
-      loop(top - 0.06, R * 0.569, D * 0.567, -1.67, -1.35),
-      loop(top + 0.53, R * 0.56, D * 0.556, -1.67, -1.35),
+      [59.96, 4.58, 4.58],
+      [63.8, 4.58, 4.58],
     ],
-    tint(blue, seed === 1 ? 0.69 : 1.03),
+    m,
+    glass,
+    { capTop: false },
   );
-  if (tier === 'skyline') return;
-  for (let i = 0; i < (tier === 'master' ? 10 : 6); i++) {
-    const y = top + 0.58;
-    const k = i / (tier === 'master' ? 10 : 6);
-    const w = R * 0.51 * Math.sqrt(Math.max(0, 1 - (2 * k - 1) * (2 * k - 1))) + 0.27;
-    const Z = z - 1.35 + D * (0.9 * k - 0.45);
-    box(out, 'metal', [x - w - 1.6, y, Z], [x + w - 1.6, y + 0.075, Z + 0.11], tint(edge, 0.81));
-  }
-}
-
-function tower(out, tier) {
-  const x = 35.1,
-    z = 50.4;
-  const n = tier === 'master' ? 16 : tier === 'district' ? 10 : 5;
-  const stories = tier === 'master' ? 18 : tier === 'district' ? 9 : 4;
-  const points = (y, offset = 0) => {
-    const t = y / 68,
-      f = 1 - 0.24 * t;
-    const rx = 6.4 * f + offset,
-      rz = 7.15 * f + offset;
-    return radialRing(y, rx, rz, n, [x - 0.15 * t, z - 3.4 * t], Math.PI * 0.25 * t);
-  };
-  loft(
+  lathe(
     out,
-    'base',
-    [radialRing(0, 8, 8.5, n, [x, z]), radialRing(0.63, 7.38, 8.1, n, [x, z])],
-    stone,
+    'roof',
+    center,
+    [
+      [63.8, 4.58, 4.58],
+      [65, 4.3, 4.3],
+      [67, 2.8, 2.8],
+      [68, 0, 0],
+    ],
+    m,
+    roof,
   );
-  for (let i = 0; i < stories; i++) {
-    const y = 0.63 + (61.66 * i) / stories,
-      top = 0.63 + (61.66 * (i + 1)) / stories;
-    const low = points(y),
-      high = points(top - 0.42);
-    for (let k = 0; k < n; k++) {
-      const j = (k + 1) % n,
-        m = tint(glass, 0.83 + ((k * 7 + i * 3) % 9) * 0.033);
-      face(out, 'glass', [low[k], low[j], high[j], high[k]], m);
-    }
-    loft(
-      out,
-      'white',
-      [points(top - 0.49, 0.34), points(top, 0.34)],
-      tint(edge, 0.92 + (i % 4) * 0.035),
-      { cap: false },
-    );
-  }
-  const supports = tier === 'skyline' ? 5 : n;
-  const bottom = points(0.64, 0.31),
-    high = points(62.29, 0.42);
-  for (let i = 0; i < supports; i++) {
-    const index = Math.floor((i * n) / supports);
-    beam(out, 'white', bottom[index], high[index], 0.37, 0.33, concrete);
-  }
-  loft(out, 'white', [points(62.29, 0.92), points(63.08, 1.11), points(64.03, 0.79)], concrete);
-  loft(out, 'glass', [points(64.04, 0.68), points(67.02, 0.73)], tint(blue, 0.87));
-  loft(out, 'white', [points(66.98, 0.78), points(68, 0.71)], tint(concrete, 0.96));
-}
-
-function crossover(out, tier) {
-  for (const s of [-1, 1]) {
-    const a = [-15.7, 8.63, s * 8.63],
-      b = [18.3, 8.63, -s * 7.9];
-    beam(out, 'white', a, b, 3.72, 0.46, concrete);
-    if (tier === 'skyline') continue;
-    for (const side of [-1, 1]) {
-      beam(
+  if (close)
+    for (let i = 0; i < 9; i++)
+      lathe(
         out,
         'metal',
-        [a[0], 9.71, a[2] + side * 1.62],
-        [b[0], 9.71, b[2] + side * 1.62],
-        0.11,
-        0.125,
-        gray,
+        center,
+        [
+          [25 + i * 3.7, 3.51, 3.51],
+          [25.1 + i * 3.7, 3.65, 3.65],
+          [25.35 + i * 3.7, 3.65, 3.65],
+          [25.45 + i * 3.7, 3.51, 3.51],
+        ],
+        m,
+        trim,
+        { capTop: false },
       );
-    }
-  }
-  for (const x of [-8.1, 7.6]) {
-    box(out, 'base', [x - 0.33, 0, -1.01], [x + 0.33, 8.54, 1.55], tint(stone, 0.88));
-  }
-  const c = tier === 'skyline' ? 4 : 8;
-  for (let i = 0; i < c; i++) {
-    const a = i / c,
-      b = (i + 1) / c;
-    box(
-      out,
-      'base',
-      [-17.7, 0, 17.24 + 9.62 * a],
-      [17.9, 0.45 - 0.41 * a, 17.44 + 9.62 * b],
-      tint(stone, 0.93 + (i % 4) * 0.03),
-    );
-  }
-}
-
-function palace(out, tier) {
-  hall(out, { x: -39.7, z: -7.3, r: 33.8, depth: 36.65, seed: 1 }, tier);
-  hall(out, { x: 43.5, z: -2.9, r: 38.2, depth: 32.5, seed: 5 }, tier);
-  crossover(out, tier);
-  tower(out, tier);
 }
 export const buildMaster = outward((out) => palace(out, 'master'));
 export const buildDistrict = outward((out) => palace(out, 'district'), { maxTriangles: 4000 });

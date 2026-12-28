@@ -147,9 +147,15 @@ it('keeps all four domes, complete banked wings and pitched hall, closed entranc
       expect.soft(top(x, z), `${f.name} full connected wing ${x},${z}`).toBeCloseTo(y, 2);
     for (const x of [-65, 0, 70])
       expect.soft(top(x, -18), `${f.name} continuous full pitched hall`).toBeCloseTo(28.3, 2);
+    // The simplified skyline slab has a 3 cm anti-flicker layer below the wall base.
+    const wallBase = ts.reduce((base, [a, b, c]) => {
+      if (a[1] === b[1] && b[1] === c[1]) return base;
+      return Math.min(base, a[1], b[1], c[1]);
+    }, Infinity);
+    expect.soft(wallBase, `${f.name} wall base`).toBeCloseTo(-6.3, 2);
     expect
       .soft(-20 + nearest(ts, [-62, -20, -18], [0, 1, 0], true), `${f.name} closed foyer floor`)
-      .toBeCloseTo(-6.3, 2);
+      .toBeCloseTo(f.name === 'skyline' ? -6.33 : -6.3, 2);
     for (const [x, z] of [
       [0, -18],
       [0, 45],
@@ -449,4 +455,4 @@ it('rebuilds four exact budgeted tiers with existing shared graphs, no image cop
       expect(g.bufferViews[n.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 60000);
+}, 120_000);

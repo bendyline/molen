@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kasuga_taisha",
+  "kind": "static-structure",
+  "title": "Kasuga-taisha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kasuga_taisha",
+        "output": "assets/places/xn/xn0/kasuga_taisha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94de6655c613820c1e3b4e928e802dea123bd8d333d5cb85b98dfc6047ef0e59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kasuga_taisha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

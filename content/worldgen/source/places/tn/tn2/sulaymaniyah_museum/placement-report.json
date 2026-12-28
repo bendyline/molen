@@ -1,69 +1,394 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sulaymaniyah_museum",
-  "inputHash": "sha256:4b531973a41322ffff39e3d0ad04627e805e7444186e3f9ea455cb9c609b8d87",
-  "sourceHash": "sha256:c58a18f67d792d8e4402a30a92536c94b2dc9f1480d9267ce1888c290a91e328",
-  "runtimeHash": "sha256:8c706c2e740a008bdaf081d056ac6fdd1ddee9a2c59d5f7a78c3795cf29f41c4",
+  "inputHash": "sha256:318e2842ca392233ff00f6e07ea4e137979aa0abbd3c19fba5ec0832fdef5dc4",
+  "sourceHash": "sha256:b76b36f79df4c76a1bf337057c79066cc009ef1854e82181be328f48037b6253",
+  "runtimeHash": "sha256:89cbb316cf73b316eb442ecdb5eb61e212285bc0bf679eaaf94012b802ecbef3",
   "placementHash": "sha256:de345b2859ad94cc5adae027ac4483166cdc0b68e6e0491d3048aed55393e3a1",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "sulaymaniyah-museum",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "sulaymaniyah-museum",
+    "title": "Sulaymaniyah Museum",
+    "asset": "molen.worldgen.structure.sulaymaniyah_museum",
+    "anchor": [
+      45.4256798,
+      35.557331025
+    ],
+    "heading": 1.2391488839906337,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        45.42597510099193,
+        35.55778034222906
+      ],
+      "modelHeight": 0,
+      "basis": "Original elevation at the mapped footprint’s street-facing entrance approach."
+    },
+    "bounds": [
+      45.425421705490635,
+      35.55703416512118,
+      45.42602245269565,
+      35.557827047912404
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap named Slemani Museum multipolygon",
+      "featureIds": [
+        "way/1094991208",
+        "way/1094991209"
+      ],
+      "identities": {
+        "name": "Sulaymaniyah Museum",
+        "knownAs": "Slemani Museum",
+        "address": "Salim Street",
+        "relation": 14585092,
+        "memberWays": [
+          1094991208,
+          1094991209
+        ]
+      },
+      "names": [
+        "Sulaymaniyah Museum"
+      ],
+      "scope": "Named OpenStreetMap relation 14585092 maps both roof polygons on Salim Street, west of the industrial high school. The archive states that the museum opened at this purpose-built site in 1980."
+    },
+    "source": "https://www.openstreetmap.org/relation/14585092",
+    "note": "The Japanese development-agency field survey confirms one exhibition level above ground with a central hall. Director Hashim Hama Abdullah’s written history records the main hall and two sides. Exterior masonry, flat parapets, doors, sign, windows and service runs are visual estimates."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. This selection includes wall crowns below the site datum. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "sulaymaniyah-museum",
     "status": "preview",
     "datum": "terrain",
-    "heading": 71,
-    "baseElevation": 824.51,
-    "groundAtAnchor": 825.04,
+    "headingDegrees": 70.998,
     "siteGrades": [],
-    "planM2": 2212,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.946,
-      "modelOutsideMapped": 0.05,
-      "centroidOffsetM": 0.5,
-      "buildings": [
+    "footprintWays": [
+      "relation/14585092"
+    ],
+    "siteWidthMeters": 181,
+    "graded": {
+      "base": 824.50740768,
+      "baseR": 823.99507646,
+      "structure": 824.50740768,
+      "modelMin": 822.15283203,
+      "modelMax": 831.04742432,
+      "planetGaps": [
+        -1.39128897,
+        -0.95350349,
+        0.26661698
+      ],
+      "regionalGaps": [
+        -1.2506608,
+        -1.11013907,
+        0.29843688
+      ],
+      "baseVertices": 66,
+      "footings": [
+        -0.9738468,
+        -0.9738468,
+        -0.9738468
+      ],
+      "highestPoint": [
+        23.06625366,
+        -48.52205276
+      ],
+      "mappedParts": 1,
+      "nearby": 43
+    }
+  },
+  "fixtureHash": "sha256:1a4767cd02dcbf9a7c05051a1965755df0758184de6635fedd9257c7da6ffc2e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20518-12917",
+      "hash": "sha256:50fe938f6524a413ce21906074a0396c6d880e4b21c549c5b2e7851d8d3bea49"
+    },
+    {
+      "path": "world-13-5129-3229",
+      "hash": "sha256:c55816242d0478e2b83b1e907e63bbfe942fd9928b02bf8a7bfc609eab0a9ac1"
+    },
+    {
+      "path": "terrarium-14-10259-6458",
+      "hash": "sha256:d0059399ed44600de5c50c75dea9e37dfa2e15d8e6db978ac8c45c1d09d8ba8c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:c2775a4602f514187f0ee11ddcf217f7005281a0dedef80f6793704ceb871b02",
+      "camera": {
+        "eye": [
+          0,
+          1874.50740768,
+          0
+        ],
+        "look": [
+          0,
+          824.50740768,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:ba6c4cb897ee7bbaf2ea314495ad6eaff2c12c24e9f4657d82499ca9e7913a14",
+      "camera": {
+        "eye": [
+          -89,
+          840.50740768,
+          49
+        ],
+        "look": [
+          0,
+          831.56640768,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b286aa418b0de6b29af2c4b88a174ea9741c963e5d7ad0bc588effe80061764c",
+      "camera": {
+        "eye": [
+          89,
+          840.50740768,
+          -49
+        ],
+        "look": [
+          0,
+          831.56640768,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:13b7a30185336b4b205850fc9f1a6f911c9581fd49eba249a5ef554623e4fece",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
         {
-          "osm": "relation/14585092",
-          "id": 52776572718340,
-          "areaM2": 2093,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:432a1fb155644f35ee085c60afc46ee1eb5ccb098d6d92694ab2ef3ef8e0be1c",
+          "camera": {
+            "eye": [
+              -89,
+              840.50740768,
+              49
+            ],
+            "look": [
+              0,
+              831.56640768,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:af95ba5293ddcce3195825bade3e720dd86a3f5036da3b2ff0f143da7c570de0",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:d87377adc94f0feb77b9104cf32bcfa4bb1b6d9ec1917faa365f88e56b256c51",
+          "camera": {
+            "eye": [
+              -89,
+              840.50740768,
+              49
+            ],
+            "look": [
+              0,
+              831.56640768,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.12,
-      "gapP95": 0.74,
-      "gapMax": 0.82,
-      "zeroMin": -2.46,
-      "zeroP50": -0.1,
-      "zeroMax": 1.45,
-      "floatingRimShare": 0.14
+    {
+      "level": "street",
+      "variantHash": "sha256:fdf6532b20833891b4e0fd770aff5cab788dc3ad4119e49814a1188b4eadcd06",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:ea7757399be0803864ff55098c678413f67382934a6ec67c7a52335d0785a41f",
+          "camera": {
+            "eye": [
+              -89,
+              840.50740768,
+              49
+            ],
+            "look": [
+              0,
+              831.56640768,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 824,
-      "groundAtAnchor": 824.81,
-      "gapP50": -0.23,
-      "gapMax": 0.43,
-      "zeroMin": -2.81,
-      "zeroP50": -0.12,
-      "zeroMax": 1.22,
-      "floatingRimShare": 0.03
+    {
+      "level": "closeup",
+      "variantHash": "sha256:86b144946674071ff3db27dfb9bb0120a760441fab708003357adb4697e8c2c2",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:ea7757399be0803864ff55098c678413f67382934a6ec67c7a52335d0785a41f",
+          "camera": {
+            "eye": [
+              -89,
+              840.50740768,
+              49
+            ],
+            "look": [
+              0,
+              831.56640768,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:71884c40de7efc48091862d058b2f37880fe1f1c95e1eddac636689489f05eed",
+    "runtimeHash": "sha256:e20105ea16aaafb5e9d5b183d4e174beda40d466bce35871145ee0c3ef6f4218",
+    "fixtureHash": "sha256:f268402e635a86c743c699a65e7ec9329b7c223948531f4e93e89a4661c2a2b3",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:e982c53211741e2085232406af8e7f34218820788f3fabba21ce41974077eff3",
+    "camera": {
+      "eye": [
+        -89,
+        840.50740768,
+        49
+      ],
+      "look": [
+        0,
+        831.56640768,
+        0
+      ]
     }
   },
-  "notes": "The mapped museum goes (relation/14585092, 2093 m²); the model has the same outline, with the narrow neck and the smaller north block (overlap 95 %), and nothing else is near. The wall feet follow the slope of the site, which rises 3 m from north to south, and reach the ground on the north, west and south-west. Only along the southern half of the east side, for about 30 m, and at the south-east corner do they end 0.4 to 0.8 m above the planet terrain (14 % of the rim; 0.4 m at most on the regional one). Wall feet 1 m deeper would close it."
+  "footingAudit": {
+    "loweredVertices": 57,
+    "edgeSamples": 187,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 0.92813125,
+        "x": 10.04742692,
+        "z": 14.49880938,
+        "drop": 0.99999999,
+        "above": 120
+      },
+      "after": {
+        "max": -0.07186874,
+        "x": 10.04742692,
+        "z": 14.49880938,
+        "drop": 0.99999999,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 0.53383784,
+        "x": 9.07569449,
+        "z": 17.31741906,
+        "drop": 0.99999999,
+        "above": 41
+      },
+      "after": {
+        "max": -0.46616215,
+        "x": 9.07569449,
+        "z": 17.31741906,
+        "drop": 0.99999999,
+        "above": 0
+      }
+    }
+  },
+  "isolatedViews": {
+    "fixtureHash": "sha256:ca3f0ba1e73a812125e565d28d492ec2cdf775e9432dc347fc256acd94ba2880",
+    "frames": [
+      {
+        "path": "side-0.png",
+        "hash": "sha256:651f52416ffde16ceaccb295d2bfef18a03f7c751b5cccd9f09f7a62e17569c6",
+        "camera": {
+          "eye": [
+            24.63375102,
+            830.54715228,
+            71.91813896
+          ],
+          "look": [
+            5.41942522,
+            825.90740768,
+            15.82199057
+          ]
+        }
+      },
+      {
+        "path": "side-1.png",
+        "hash": "sha256:ae632f891699c9f3cc5e9faae2b0f55971abc4e9a908bbec33211c126fef990a",
+        "camera": {
+          "eye": [
+            71.91813896,
+            833.4463222,
+            -24.63375102
+          ],
+          "look": [
+            15.82199057,
+            825.90740768,
+            -5.41942522
+          ]
+        }
+      },
+      {
+        "path": "side-2.png",
+        "hash": "sha256:dfc724bf42166fc8b44f594c21672aea37631ed40bab586584c7585614622cf9",
+        "camera": {
+          "eye": [
+            -24.63375102,
+            827.17632254,
+            -71.91813896
+          ],
+          "look": [
+            -5.41942522,
+            825.90740768,
+            -15.82199057
+          ]
+        }
+      },
+      {
+        "path": "side-3.png",
+        "hash": "sha256:89ad41bccff9643b669d0d3be8c17040331c9419a994f2d4084d6d1e36c13d04",
+        "camera": {
+          "eye": [
+            -71.91813896,
+            829.50177881,
+            24.63375102
+          ],
+          "look": [
+            -15.82199057,
+            825.90740768,
+            5.41942522
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "The north-up view follows OSM relation 14585092, including both the large gallery block and the smaller range along Salim Street joined by the narrow neck. Obliques isolate the museum for inspection. The four levels preserve the massing and windows. The one-meter footing extension closes measured gaps up to 93 cm with no change to the terrain or neighboring blocks. Low views from all sides show continuous masonry meeting the falling ground. The broad sample includes raised entrance details. The separate contact test checks the masonry feet."
 }

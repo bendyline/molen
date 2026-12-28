@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scott_vrooman_house",
+  "kind": "static-structure",
+  "title": "Scott–Vrooman House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scott_vrooman_house",
+        "output": "assets/places/dp/dp0/scott_vrooman_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d71655e34f57ad015e6e9b17706d6507cf846e2d4d6a2ae3beb639984b7b2f31"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scott_vrooman_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

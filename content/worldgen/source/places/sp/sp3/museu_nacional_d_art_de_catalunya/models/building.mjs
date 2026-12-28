@@ -1110,9 +1110,9 @@ function square(out, detail) {
   const x = 21.5;
   block(out, 'paving', -x, 28, x, 46, -3.6, 0.02, PAVE);
   const F = facade([0, 46], [1, 0]);
-  if (detail > 1) stairs(out, 'paving', F, -x + 3, x - 3, -3.2, 0, 0, 5.4, detail > 2 ? 14 : 6, STEP);
-  else face(out, 'paving', [[-x + 3, 0, 46], [x - 3, 0, 46], [x - 3, -3.2, 51.4], [-x + 3, -3.2, 51.4]], [0, 1, 0.5], STEP);
-  if (detail > 1) for (const s of [-1, 1]) block(out, 'trim', s > 0 ? x - 3 : -x, 45.4, s > 0 ? x : -x + 3, 51.6, -3.6, 0.9, LIGHT, { bottom: true });
+  if (detail > 1) stairs(out, 'paving', F, -x + 3, x - 3, -3.86, 0, 0, 5.4, detail > 2 ? 14 : 6, STEP);
+  else face(out, 'paving', [[-x + 3, 0, 46], [x - 3, 0, 46], [x - 3, -4.34, 51.4], [-x + 3, -4.34, 51.4]], [0, 1, 0.5], STEP);
+  if (detail > 1) for (const s of [-1, 1]) block(out, 'trim', s > 0 ? x - 3 : -x, 45.4, s > 0 ? x : -x + 3, 51.6, -4.65, 0.9, LIGHT, { bottom: true });
 }
 
 // ------------------------------------------------------------------------------------------------------ the levels

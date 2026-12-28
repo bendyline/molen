@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildTopkapiKitchens } from './topkapi-kitchens-geometry.mjs';
 
@@ -39,7 +40,7 @@ function build(out, detail) {
       .find((n) => Math.hypot(...n) > 0.5);
     if (!first) return;
     if (first.reduce((n, v, k) => n + v * target[k], 0) < 0) ps = ps.toReversed();
-    const tint = palette[role],
+    const tint = detail === 1 && role === 'wall' ? linear('aca698') : palette[role],
       color = detail === 0 ? tint.map((v, k) => v * (means[role]?.[k] ?? 1)) : tint;
     if (
       detail &&
@@ -100,8 +101,10 @@ export const buildTopkapiKitchensSkyline = outward((o) => build(o, 0), {
     maxTriangles: 1000,
   }),
   buildTopkapiKitchensDistrict = outward((o) => build(o, 1), { grade: -11 }),
-  buildTopkapiKitchensStreet = outward((o) => build(o, 2), { grade: -11, maxTriangles: 16000 }),
-  buildTopkapiKitchensCloseup = outward((o) => build(o, 3), { grade: -11 });
+  buildTopkapiKitchensStreet = layered(
+    outward((o) => build(o, 2), { grade: -11, maxTriangles: 16000 }),
+  ),
+  buildTopkapiKitchensCloseup = layered(outward((o) => build(o, 3), { grade: -11 }));
 export const topkapiKitchensStudy = {
   id: 'palace_kitchens_topkapi_palace',
   key: 'kitchens',
@@ -111,7 +114,7 @@ export const topkapiKitchensStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTopkapiKitchensCloseup,
+  build: outward((o) => build(o, 3), { grade: -11 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

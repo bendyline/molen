@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lutherhaus_wittenberg",
+  "kind": "static-structure",
+  "title": "Lutherhaus, Wittenberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lutherhaus_wittenberg",
+        "output": "assets/places/u3/u30/lutherhaus_wittenberg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d85f4285d2622e39ceb9449aecf1b3ea719daffef7f44bfb84f0c682322f574b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lutherhaus_wittenberg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

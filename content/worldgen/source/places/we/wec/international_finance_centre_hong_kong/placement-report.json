@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.international_finance_centre_hong_kong",
-  "inputHash": "sha256:e59858d7ca032ff8c8d1befd31110e66f6e775544442772df2093fdaa98b8720",
-  "placementHash": "sha256:f31486c3e97120048517745b5a7fd51d7b11d56d153fb48a15c0b884f892213b",
+  "inputHash": "sha256:f32f100e3f061928c67410cc6155d8986cea4fcfa174f0335d4e64073a71c6bd",
+  "sourceHash": "sha256:ba00f53403d3942e36bf7d96e4262dc8429be7207c6f101f350c664e87a4caeb",
+  "runtimeHash": "sha256:7a86ed8639c2ced18d5b94d3e963c7b5e6a494b908b6702c006c434ce1dd3d85",
+  "placementHash": "sha256:8bfc6562d388817296ceb0b8848f8c6be2daf270cafe5da86c260f0b3335784c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "international.finance.centre.hong.kong",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "international.finance.centre.hong.kong",
     "title": "International Finance Centre, Hong Kong",
@@ -468,7 +476,7 @@
     },
     "bounds": [
       114.1562679,
-      22.2839925,
+      22.28394486,
       114.1596188,
       22.2868034
     ],
@@ -477,5 +485,270 @@
     "source": "https://www.openstreetmap.org/relation/13849938",
     "note": "Origin in the middle of the mall, +X southeast along it, +Z to the city. The road between the two halls of the mall runs on under the links. The grade international-finance-centre-hong-kong-site in terrain/site-grades.json levels the ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b065dd26c730195fc761b56995953aa45bf48b202391d8ebd94fdc5af207a47b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2bc04e013c3425c9484f8863878f33a84b3a8a6bb76df7fc8c1197665342c81d",
+          "camera": {
+            "eye": [
+              0,
+              3504.5,
+              0
+            ],
+            "look": [
+              0,
+              31.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6f704c5afdce3abfaddb018088598e48960421368ab471fb8c55f77bda45850e",
+          "camera": {
+            "eye": [
+              -118.73301236965986,
+              325.698,
+              731.6577783073355
+            ],
+            "look": [
+              0,
+              31.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:15b8f778f384692b82fe37c791f831798b571114f994855a39a59e635e1b3233",
+          "camera": {
+            "eye": [
+              118.73301236965986,
+              325.698,
+              -731.6577783073355
+            ],
+            "look": [
+              0,
+              31.3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:beb4526ebe645486c42d55792e628050dbe94c5fabc0f49b2f650f2104cb8db6",
+          "camera": {
+            "eye": [
+              226.78395973282016,
+              44.5,
+              -589.3802131119628
+            ],
+            "look": [
+              -16.960965745309856,
+              189.5,
+              -10.59837916789288
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:ff95843c891ae80c3e7284257225e6d484d22ad99bb5362b79d495c21c35fea4",
+          "camera": {
+            "eye": [
+              261.81377667542597,
+              434.5,
+              -60.444572485461265
+            ],
+            "look": [
+              116.38728683153381,
+              396.5,
+              -5.0989669536366975
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:fdf6cc2f32010a19dfa9a6db0de2908663eeea08dcadcf957d325ddf83773469",
+          "camera": {
+            "eye": [
+              -199.2424102030236,
+              384.5,
+              394.3380047326026
+            ],
+            "look": [
+              0,
+              114.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:e3b6225d8363c4907f4030def18f28389970c6feb3f919e01db9345760ad9a3d",
+          "camera": {
+            "eye": [
+              62.54467339729298,
+              18.5,
+              50.87399954422645
+            ],
+            "look": [
+              -64.66079015419031,
+              16.5,
+              -9.745882034775828
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:254f6e05119bc107e7d78b19f242406aaecf8914d2a641f894a9cd4e91cd5ade",
+          "camera": {
+            "eye": [
+              138.85122386778107,
+              52.5,
+              -90.11291600219884
+            ],
+            "look": [
+              4.235792590475903,
+              28.5,
+              -44.52031065851259
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:81ff5380982b7c9efdd2ee9a4a8c022077e43a17b1b94fec449f55c8db19e4dc",
+    "features": [
+      "way/25589595 v30",
+      "way/148554945 v14",
+      "relation/13849938 v7"
+    ],
+    "base": 4.5,
+    "baseR": 4.5,
+    "structure": 4.5,
+    "contacts": [
+      {
+        "maxGap": -0.7354186242323522,
+        "half": -1,
+        "probes": 23,
+        "below": 23,
+        "maxEmbed": 7.203862995165309,
+        "minY": 0.3000001907348633
+      },
+      {
+        "maxGap": -0.7030979737075995,
+        "half": 1,
+        "probes": 9,
+        "below": 9,
+        "maxEmbed": 1.7000250816345215,
+        "minY": 3.299999952316284
+      }
+    ],
+    "planetGaps": [
+      -7.203862995165309,
+      -0.5000250339508057,
+      1.4921190982772714
+    ],
+    "regionalGaps": [
+      -7.203862995165309,
+      -0.5000250339508057,
+      1.4921190982772714
+    ],
+    "grades": [
+      {
+        "name": "St John's Cathedral, Garden Road: the level precinct",
+        "hash": "sha256:00091ebc7597dfc2216648daa1cb06a6f49000a28eebdeabcb5cc28aef713b3f"
+      },
+      {
+        "name": "hsbc-building-hong-kong-ground",
+        "hash": "sha256:69b28561a2ac5185551657cadba76445a0e1ebcc3f621803d72fb34a90fb8f15"
+      },
+      {
+        "name": "Admiralty and Wan Chai North, from Queensway to Central Plaza",
+        "hash": "sha256:fa9a401169f326b2d40cb695f724d89a3a31d43ac41f5d690d24009e38cfadea"
+      },
+      {
+        "name": "Hong Kong Stadium, Causeway Bay and the foot of Happy Valley",
+        "hash": "sha256:687397c9755655ba1b6b67c2c549c93ee1da93b4b7973f85bc23f35496376cc2"
+      },
+      {
+        "name": "Central, from The Center to Garden Road and up to Government House",
+        "hash": "sha256:a00f574ca1a7dc1c814726f4a4d4421b42ac5636ff135aadc75c5af6b2be0548"
+      },
+      {
+        "name": "Hong Kong Police Headquarters, Arsenal Street and the blocks around it",
+        "hash": "sha256:cd361677d8515a52fde5cd13e3cc8205e71fb1edaec5a0fa46d87c488e87f91d"
+      },
+      {
+        "name": "Tsang Chiu Ho Building, Wellington Street and the blocks down to The Center",
+        "hash": "sha256:b9a499c86d99ab9053cd2fad088c479a9e46dafc756a7f0f14ca8f5aff1985ac"
+      },
+      {
+        "name": "Tung Wah Hospital, Po Yan Street and the slope round it",
+        "hash": "sha256:d623c3f95b77acea22cedc1f122f77e9da61bfeefb53d0efe3090753d12ce3ea"
+      },
+      {
+        "name": "Zetland Hall, Kennedy Road and the slope round it",
+        "hash": "sha256:6310842170c6d71a304712e97bc88ad113cdaae4e2ae23cc8ec9360416cf684c"
+      },
+      {
+        "name": "international-finance-centre-hong-kong-site",
+        "hash": "sha256:a4f1f51c7e5bf3843ada554f9d9ec5e36038d4be7d178dfd33642fe062196bbd"
+      },
+      {
+        "name": "hsbc-building-hong-kong-ground-2",
+        "hash": "sha256:7863c0a10e3f40c952c62473d940820a7d396cc2d52447e5fea1a8c73613222d"
+      },
+      {
+        "name": "hsbc-building-hong-kong-ground-3",
+        "hash": "sha256:fb4fc19b9b81963e8d13b609356f248dd0bcc9c7ce8851cd8759956184a4e4cc"
+      },
+      {
+        "name": "hsbc-building-hong-kong-ground-4",
+        "hash": "sha256:44aa9aa9bc0d0d4c4e3cb26f9c09472db6e3af9ae331fcac3efb801f5efdf6f7"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26774-14302",
+      "hash": "sha256:c3b476f12ad19695aef208934743e080a89ac727bb9fccac9dab22fdca6f68e3"
+    },
+    {
+      "path": "hd-15-26775-14302",
+      "hash": "sha256:ff0972adfcf245c0f9269acab264f88b63161eda86f096d89250f0bd927821fc"
+    },
+    {
+      "path": "world-13-6693-3575",
+      "hash": "sha256:5f32756ff6ace42f7462f32ca8a16941976168105dbb6dbac8e34c004073ab07"
+    },
+    {
+      "path": "terrarium-14-13387-7151",
+      "hash": "sha256:a7b6b13a2d43d9a77758fed25ba4cf346728dd83bbab1b6ad0b28d467afaa5d9"
+    }
+  ],
+  "notes": "Check tower positions at opposite ends of the site, with the long mall between. Expanded the southern extent by about 5 m to cover the clipped edge. The overlapping terrain profiles dip under the hotel. Extending its base from 1.2 to 4.2 m below datum seats all 32 low points across both grids without changing nearby road grades."
 }

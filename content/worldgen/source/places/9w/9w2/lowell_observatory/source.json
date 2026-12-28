@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lowell_observatory",
+  "kind": "static-structure",
+  "title": "Lowell Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lowell_observatory",
+        "output": "assets/places/9w/9w2/lowell_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9cf8fa0af98811ede5b21c71fa6257ee09425ce491be4c945c1e5f0b383d7890"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lowell_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

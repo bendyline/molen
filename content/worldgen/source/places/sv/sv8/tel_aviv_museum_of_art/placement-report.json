@@ -2,134 +2,255 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tel_aviv_museum_of_art",
   "inputHash": "sha256:49c26d991df249497ec98973208c44c089ac0c445ae5fcb47f868fbb2083ce45",
-  "sourceHash": "sha256:7ab2bb4b4729fd46feae26a3096c99da8fb4566f47d3035a3a951ec5164a1e59",
-  "runtimeHash": "sha256:f650c6b5fe60b7be6ff100138900d3634d07deef4c0a66fa5f7ce03284268d8a",
+  "sourceHash": "sha256:fb8d38940fbcef00efd2f4269c4221a99ed0b7c1c9a11445bc450ef0b2939bbe",
+  "runtimeHash": "sha256:bd8140313d06f09d552e2792568601acb4dc000ac012d7e03d0b68f09e6a88a3",
   "placementHash": "sha256:9c5ec083da81f583af808d62606ac91e0f03b83180d8db705d5d17ad3f1ba525",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "tel-aviv-museum-of-art",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "tel-aviv-museum-of-art",
+    "title": "Tel Aviv Museum of Art",
+    "asset": "molen.worldgen.structure.tel_aviv_museum_of_art",
+    "anchor": [
+      34.786362086446886,
+      32.07758400319496
+    ],
+    "heading": 1.9393495856798584,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        34.78675862580179,
+        32.077308931272455
+      ],
+      "modelHeight": 0,
+      "basis": "Unchanged plaza elevation immediately south of the main building facade."
+    },
+    "bounds": [
+      34.785183976601786,
+      32.076861875849964,
+      34.78725374304976,
+      32.078119457167574
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q1267958",
+      "featureIds": [
+        "relation/15690216",
+        "way/96837828",
+        "way/1160230374",
+        "way/1160236534"
+      ],
+      "identities": {
+        "name": "Tel Aviv Museum of Art",
+        "wikidataId": "Q1267958",
+        "address": "27 Shaul HaMelech Boulevard"
+      },
+      "names": [
+        "Tel Aviv Museum of Art"
+      ],
+      "scope": "Three mapped building polygons provide the current massing controls, including 39 points for the main building and 9 for the independently named Amir addition."
+    },
+    "source": "https://www.openstreetmap.org/relation/15690216",
+    "note": "The original terrain anchors the higher main entrance and falls toward the Amir wing. Main facade details follow the exact 2005 photograph. The Amir concept and material are drawn from the primary written sources."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "tel-aviv-museum-of-art",
     "status": "preview",
     "datum": "terrain",
-    "heading": 111.1,
-    "baseElevation": 23.16,
-    "groundAtAnchor": 20.22,
-    "siteGrades": [],
-    "planM2": 8950,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.949,
-      "modelOutsideMapped": 0.05,
-      "centroidOffsetM": 0.5,
-      "buildings": [
-        {
-          "osm": "relation/15690216",
-          "id": 52776573823464,
-          "areaM2": 8507,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160236534",
-          "id": 35185532325366,
-          "areaM2": 3554,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230364",
-          "id": 35185532319196,
-          "areaM2": 890,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230363",
-          "id": 35185532319195,
-          "areaM2": 868,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230365",
-          "id": 35185532319197,
-          "areaM2": 836,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230389",
-          "id": 35185532319221,
-          "areaM2": 836,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230366",
-          "id": 35185532319198,
-          "areaM2": 816,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230371",
-          "id": 35185532319203,
-          "areaM2": 614,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230367",
-          "id": 35185532319199,
-          "areaM2": 84,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230369",
-          "id": 35185532319201,
-          "areaM2": 82,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230388",
-          "id": 35185532319220,
-          "areaM2": 76,
-          "covered": 1
-        },
-        {
-          "osm": "way/1160230368",
-          "id": 35185532319200,
-          "areaM2": 60,
-          "covered": 1
-        }
-      ]
+    "headingDegrees": 111.11655,
+    "siteGrades": [
+      {
+        "name": "Tel Aviv Museum of Art — level ground beneath the building",
+        "elevation": 23.2,
+        "gradeHash": "sha256:975ae2b9c40e3db088cb45860dd07a8daca73dfd4b89e72741531668ef52754e",
+        "basis": "Use the plaza immediately south of the entrance, 23.16 m rounded to 23.2 m. Grade only the southern entrance and terrace. The level is an estimate."
+      }
+    ],
+    "footprintWays": [
+      "relation/15690216",
+      "way/1160236534",
+      "way/1160230364",
+      "way/1160230363",
+      "way/1160230365",
+      "way/1160230389",
+      "way/1160230366",
+      "way/1160230371",
+      "way/1160230367",
+      "way/1160230369",
+      "way/1160230388",
+      "way/1160230368"
+    ],
+    "siteWidthMeters": 315,
+    "ungraded": {
+      "walls": [
+        -10.39031911,
+        -7.3787032,
+        -1.22824349
+      ],
+      "terrace": [
+        -1.37742966,
+        2.43799271,
+        2.50657319
+      ],
+      "base": 23.15818913,
+      "baseR": 23.21089793,
+      "structure": 23.15818913,
+      "modelMin": 13.5081892,
+      "modelMax": 41.81818771,
+      "planetGaps": [
+        -10.39031911,
+        1.99476953,
+        7.26390263
+      ],
+      "regionalGaps": [
+        -10.38843696,
+        2.5127915,
+        7.40019768
+      ],
+      "baseVertices": 5187,
+      "footings": [
+        -8.33667162,
+        -4.44049658,
+        -1.22824349
+      ],
+      "highestPoint": [
+        -73.30763245,
+        21.71946716
+      ],
+      "mappedParts": 12,
+      "nearby": 39
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.92,
-      "gapP95": -0.82,
-      "gapMax": 2.57,
-      "zeroMin": -1.79,
-      "zeroP50": 2.64,
-      "zeroMax": 9.2,
-      "floatingRimShare": 0.02
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 23.22,
-      "groundAtAnchor": 19.94,
-      "gapP50": -5.62,
-      "gapMax": 3.22,
-      "zeroMin": -1.78,
-      "zeroP50": 2.92,
-      "zeroMax": 9.11,
-      "floatingRimShare": 0.02
+    "graded": {
+      "walls": [
+        -9.03408361,
+        -7.52033294,
+        -1.18642678
+      ],
+      "terrace": [
+        0.14000058,
+        0.14000058,
+        0.14000058
+      ],
+      "base": 23.20000529,
+      "baseR": 23.20000529,
+      "structure": 23.20000529,
+      "modelMin": 13.55000591,
+      "modelMax": 41.86000443,
+      "planetGaps": [
+        -9.03408361,
+        2.03658624,
+        7.30571934
+      ],
+      "regionalGaps": [
+        -10.35800954,
+        2.50189942,
+        7.3893056
+      ],
+      "baseVertices": 5187,
+      "footings": [
+        -8.29485491,
+        -4.39867986,
+        -1.18642678
+      ],
+      "highestPoint": [
+        -73.30763245,
+        21.71946716
+      ],
+      "mappedParts": 12,
+      "nearby": 39
     }
   },
-  "notes": "The mapped complex goes, the outline (relation/15690216, 8507 m²) and its eleven parts; the model covers them all (overlap 95 %), with the Amir wing on its triangle to the west and the older galleries to the east. One low mapped link of 97 m² in the gap beside the anchor goes too; the model has only its edge. No neighbor is touched. The long walls reach 3 to 10 m into the ground everywhere. Only the entrance terrace on the south does not fit: the plaza falls to the west there, and the western half of the terrace ends 0.7 to 2.6 m above the planet terrain (3.2 m on the regional one). The plaza in front of the entrance needs a small site grade near 23.2 m, or the terrace a deeper skirt."
+  "fixtureHash": "sha256:1a4767cd02dcbf9a7c05051a1965755df0758184de6635fedd9257c7da6ffc2e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19550-13298",
+      "hash": "sha256:80c29b6ed19e6b611a30c29e7454f8f2bd788417a6cc57e05b45a6a09c57aefb"
+    },
+    {
+      "path": "world-13-4887-3324",
+      "hash": "sha256:e2424433b95c6a8e0bd8b10a26518ea743c979abfa3d68aa497747ec6d0d9523"
+    },
+    {
+      "path": "terrarium-14-9775-6649",
+      "hash": "sha256:197ea85f857fca279615ce22d10f01362152fd79fa192d934f5349ef04f1004c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:dc0087a4d84fe46752b3423b8b1e9c6acd7cc220ca56d02c3b247168b2c6c246",
+      "camera": {
+        "eye": [
+          -52,
+          49.15818913,
+          156
+        ],
+        "look": [
+          0,
+          35.44318913,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:0e948ceca8fb4e8fd53650302073ba582ea75494ce2a70e828e0313cf352fbca",
+      "camera": {
+        "eye": [
+          0,
+          1073.20000529,
+          0
+        ],
+        "look": [
+          0,
+          23.20000529,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e0daeed52d082e66d60b5596fd8a0f309d4254bc49c4b2ae5af2f96c0edb174c",
+      "camera": {
+        "eye": [
+          -52,
+          49.20000529,
+          156
+        ],
+        "look": [
+          0,
+          35.48500529,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1193c0a3a0b11b75cce3aa0a1035739617b8e3741aac117401fd1e7a0eb4597d",
+      "camera": {
+        "eye": [
+          52,
+          49.20000529,
+          -156
+        ],
+        "look": [
+          0,
+          35.48500529,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The angular Amir wing on the west, the taller rectangular galleries and the terrace on the south agree in plan with OSM relation 15690216. The two obliques isolate the museum for inspection. The terrace lies 14 cm above the 23.2 m grade as designed. The lower Amir walls meet falling ground while the folds of its upper facade stay exposed. The ground sample includes those folded panels. The separate wall and terrace tests select vertices 8 m or more below the datum and the paving at +0.14 m respectively. The neighboring blocks in plan remain separate."
 }

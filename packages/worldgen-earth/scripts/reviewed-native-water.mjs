@@ -39,9 +39,29 @@ export function reviewedNativeWater({ spec, qa, anchor, waterFeatures, mapBytes,
     const expectedHash = hasLandform
       ? review.waterFeatureHashes?.[lake.id]
       : review.waterFeatureHash;
+    if (!feature || hash(JSON.stringify(feature)) !== expectedHash) return undefined;
+    // The published archive can assign the same feature number to basins on
+    // opposite sides of a dam. Check both levels against the authored lakes.
+    // The mounted viewer probes below still have to hit each lake's own stage.
+    if (hasLandform && feature.split) {
+      const { negativeZ, positiveZ } = feature.split;
+      if (
+        feature.elevation !== undefined ||
+        review.splitFeatureId !== lake.id ||
+        review.splitStages?.negativeZ !== negativeZ ||
+        review.splitStages?.positiveZ !== positiveZ ||
+        !Number.isFinite(negativeZ) ||
+        !Number.isFinite(positiveZ) ||
+        negativeZ === positiveZ ||
+        ![negativeZ, positiveZ].includes(lake.stageMeters) ||
+        ![negativeZ, positiveZ].every((stage) => lakes.some((other) => other.stageMeters === stage))
+      )
+        return undefined;
+      stages.set(lake.id, lake.stageMeters);
+      continue;
+    }
     if (
       !Number.isFinite(feature?.elevation) ||
-      hash(JSON.stringify(feature)) !== expectedHash ||
       (hasLandform && feature.elevation !== lake.stageMeters)
     )
       return undefined;

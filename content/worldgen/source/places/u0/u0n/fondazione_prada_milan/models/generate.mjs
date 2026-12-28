@@ -131,6 +131,7 @@ await outputJson('spec.json', {
     bytes: glb.length,
     sha256,
   },
+  mediumFiContext: { scale: 1.55 },
 });
 await outputJson('scene.json', {
   format: 'molen/scene@3',

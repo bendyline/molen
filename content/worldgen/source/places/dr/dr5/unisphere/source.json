@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.unisphere",
+  "kind": "static-structure",
+  "title": "Unisphere",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.unisphere",
+        "output": "assets/places/dr/dr5/unisphere/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2adc0fc91ab5df9e9baecda58312979a31e3d2dde1b41d1bfb46479c396afab5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "unisphere",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

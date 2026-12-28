@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ely_cathedral",
   "inputHash": "sha256:741d823c40a8639218310c19019fdf9aadaa8d7ff74c91161cf64cadcec11385",
+  "sourceHash": "sha256:3791b7c8f981ad1618ae98fd0a168d263c830ea86f2a1f13b71ec71d0d51499e",
+  "runtimeHash": "sha256:3f4fa04ff9a02d659ed3d19319918ebf54a9bdf993d687dba528741c617fb4b1",
   "placementHash": "sha256:077dde6341e5be8ef6255b9f3968cc08a22b75646233c6f2aa9144494210bd86",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ely.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "ely.cathedral",
     "title": "Ely Cathedral",
@@ -141,5 +149,207 @@
     "source": "https://www.openstreetmap.org/way/4311103",
     "note": "The lantern stands at the anchor; the heading runs from the west front to the east front along the mapped nave. The ground is level to about half a metre, so the site is not graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4f217d372c28f3b9b7e9be5319a6a5415ceff476ea2d8a6e22981b9c12815725",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:29cab3a3efc5d45c251c7b6ec0ad431436b9579b4aa5143b623403d3b7bce675",
+          "camera": {
+            "eye": [
+              0,
+              3520.3,
+              0
+            ],
+            "look": [
+              0,
+              38.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:15a996d59306062219bab4d882d7da009b4391d39fb7699157aed3ef8d5e7df3",
+          "camera": {
+            "eye": [
+              82.95906416541281,
+              238.42700000000002,
+              496.4888616643871
+            ],
+            "look": [
+              0,
+              38.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cf9425dae39363b963d42310d3d2d00f6f5ebfbb7546b35ada94145839db3dcf",
+          "camera": {
+            "eye": [
+              -82.95906416541281,
+              238.42700000000002,
+              -496.4888616643871
+            ],
+            "look": [
+              0,
+              38.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:8b07c4111bf4f9b7416b7452e00f23e0ceb76d7854ea3b855c999a2918af725c",
+          "camera": {
+            "eye": [
+              -219.58605126196463,
+              50.3,
+              -5.653856310328585
+            ],
+            "look": [
+              -68.12353210601104,
+              48.3,
+              -16.099204123225572
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:a3820bdb5b0889ad6de8123944c7b1a4e1034d56cbc6033231bf2e81cfc3ae1f",
+          "camera": {
+            "eye": [
+              103.78246199320603,
+              80.3,
+              147.83166299081108
+            ],
+            "look": [
+              -4.865966579000788,
+              42.3,
+              -1.1499431516589693
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:55b270105016e004d6f9f205d55dd893c3f376f26f76bfb00222b27a31f7aeba",
+          "camera": {
+            "eye": [
+              -20.443474943263467,
+              65.3,
+              -174.37621492693364
+            ],
+            "look": [
+              -14.597899737002365,
+              44.3,
+              -3.449829454976908
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:5b10bf886e2c4d88889f0135ea756f15e716c68b04d976f0c19d6e6a94a05e12",
+          "camera": {
+            "eye": [
+              27.694495087781522,
+              82.3,
+              78.47302047094176
+            ],
+            "look": [
+              0,
+              54.3,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:fd634e98046d5644d5636725ffb8f81f4c36d269cc4310fe6d3ea984fdd66a12",
+    "features": [
+      "way/4311103 v51"
+    ],
+    "base": 20.3,
+    "baseR": 20.3,
+    "structure": 20.3,
+    "contacts": [
+      {
+        "maxGap": -0.6247110709526851,
+        "half": -1,
+        "probes": 283,
+        "below": 283,
+        "maxEmbed": 1.6055681957881234,
+        "minY": 19.06999969482422
+      },
+      {
+        "maxGap": -0.9201673560407926,
+        "half": 1,
+        "probes": 231,
+        "below": 231,
+        "maxEmbed": 1.785651483173865,
+        "minY": 19.100000381469727
+      }
+    ],
+    "planetGaps": [
+      -1.7904598351035474,
+      -1.1443846012865606,
+      0.16970938941608438
+    ],
+    "regionalGaps": [
+      -1.9127904834441551,
+      -1.1084909805080088,
+      0.16936066787673099
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16407-10764",
+      "hash": "sha256:e2037b0c4c745ac783ab926fe0b213307c6ee98728562c1933672094637db083"
+    },
+    {
+      "path": "hd-15-16408-10764",
+      "hash": "sha256:8d4b3d0213fcc864d5e6332f110f5ac19eb2494dae10f1f59569cef136de4cfd"
+    },
+    {
+      "path": "world-13-4101-2691",
+      "hash": "sha256:f2e50ad8bb71cbc1d8167e35ec7886242369e6945fad1635fada17aefc8b008c"
+    },
+    {
+      "path": "world-13-4102-2691",
+      "hash": "sha256:386aa38ac4130c9740099645e1b227588c7c7acc0c6cc541bf94f50e1ea40f7a"
+    },
+    {
+      "path": "terrarium-14-8203-5382",
+      "hash": "sha256:dabc2fb4b1631caec89b97fd4ef74f0f25ea96909712933f9219e64c4b249b61"
+    },
+    {
+      "path": "terrarium-14-8204-5382",
+      "hash": "sha256:e8da4c5a01cfbd9270fd15e9ef3e2fc55e939a2f49c1b1ec1eb1b9f536ad456d"
+    }
+  ],
+  "notes": "The anchor sits beneath the crossing. The rotated nave follows the mapped parts through the tile boundary, and the Lady Chapel is on the north side. All 514 low samples meet both elevation grids."
 }

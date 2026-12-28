@@ -1002,8 +1002,12 @@ function fretTower(o, cx, cz, d, y, lod) {
 function gateway(o, cx, cz, w, d, y, lod, stone = false) {
   const k = stone ? 'stone' : 'wood',
     columns = [-0.44, -0.147, 0.147, 0.44];
-  for (const t of columns)
-    box(o, k, [cx + w * t - 1, y, cz - d / 2], [cx + w * t + 1, y + 8, cz + d / 2]);
+  for (const t of columns) {
+    // Estimate the hidden support lengths from the three lintel heights. Keep
+    // the middle passage taller and seat each beam on the two adjoining posts.
+    const height = stone ? (Math.abs(t) < 0.2 ? 13 : 9) : 8;
+    box(o, k, [cx + w * t - 1, y, cz - d / 2], [cx + w * t + 1, y + height, cz + d / 2]);
+  }
   if (stone) {
     for (const [t, h] of [
       [-0.3, 10],
@@ -1013,16 +1017,21 @@ function gateway(o, cx, cz, w, d, y, lod, stone = false) {
       box(
         o,
         'stone',
-        [cx + w * t - w * 0.15, y + h - 1, cz - d / 2],
-        [cx + w * t + w * 0.15, y + h, cz + d / 2],
+        [cx + w * t - w * 0.15, y + h - 1, cz - d / 2 - 0.12],
+        [cx + w * t + w * 0.15, y + h + 0.45, cz + d / 2 + 0.12],
       );
-      roof(o, cx + w * t, cz, w * 0.34, d + 1, y + h, 2.5, lod);
+      roof(o, cx + w * t, cz, w * 0.34, d + 1, y + h, 2.5, lod, lod >= 2);
     }
   } else {
     roof(o, cx, cz, w + 1, d + 1, y + 8, 4, lod);
     fretTower(o, cx, cz, d, y, lod);
-    for (const side of [-1, 1])
-      roof(o, cx + side * w * 0.29, cz, w * 0.34, d * 0.8, y + 10.5, 2, lod);
+    // At distance the lower roof and central tower carry the silhouette.
+    for (const side of lod >= 2 ? [-1, 1] : []) {
+      const x = cx + side * w * 0.29;
+      // Timber bands under the two upper side roofs in Chua Bai Dinh X3.
+      box(o, 'wood', [x - w * 0.13, y + 8, cz - d * 0.33], [x + w * 0.13, y + 10.8, cz + d * 0.33]);
+      roof(o, x, cz, w * 0.34, d * 0.8, y + 10.5, 2, lod);
+    }
     roof(o, cx, cz, w * 0.34, d * 0.65, y + 14, 2.5, lod);
   }
   if (lod) stairs(o, cx, cz - d / 2, w * 0.7, y - 0.8, 0.8, lod);

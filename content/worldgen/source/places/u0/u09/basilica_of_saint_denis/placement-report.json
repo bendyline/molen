@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.basilica_of_saint_denis",
   "inputHash": "sha256:241dae207c853e569d02984e89a980bfcb3f6ec56dd3ede3d308fca085854cf1",
+  "sourceHash": "sha256:11d7800960147b9103514c480095917f60884b67f23048ce3cbdfca00a3e1d76",
+  "runtimeHash": "sha256:12bf5ad08ecc84f14c0e11652b9e247181b2923992331e3390371ca4d88e7076",
   "placementHash": "sha256:0d7bf79773169709bfeec5f96d1a229af4ba7df2dee303d10dd5b237becb1408",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "basilica.of.saint.denis",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "basilica.of.saint.denis",
     "title": "Basilica of Saint-Denis",
@@ -185,5 +193,165 @@
     "source": "https://www.openstreetmap.org/way/63986573",
     "note": "The origin lies on the church's axis west of the crossing; +Z runs to the west front, +X south. The outline takes in a small mapped building south of the nave (way 63982885) that the LiDAR survey shows no longer standing. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7c5db93463a3e122e6d1b028ce27d1bba04e1249866f43aec1217c12cf7227a6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:6e9896de57eacd273b72cba3d34769c4d3aedafda9a02fb68c4303021798174f",
+          "camera": {
+            "eye": [
+              -258.3990267360611,
+              149.6796,
+              15.724684455224878
+            ],
+            "look": [
+              0,
+              46.86,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:a95def3e6a421b5ce47c4e9a1fc4e17a2998b82801e52bb1457f8a9f494ce03f",
+          "camera": {
+            "eye": [
+              0,
+              837.5,
+              0
+            ],
+            "look": [
+              0,
+              46.86,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:20346405b5b37541d0465fbd701d4627a585e0630f58217ae2973e9e42802180",
+          "camera": {
+            "eye": [
+              -258.3990267360611,
+              149.6796,
+              15.724684455224878
+            ],
+            "look": [
+              0,
+              46.86,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a671142ec2691e53445572003b6c3e14387ba9be8a605f5633cfb823be849a7c",
+          "camera": {
+            "eye": [
+              258.3990267360611,
+              149.6796,
+              -15.724684455224878
+            ],
+            "look": [
+              0,
+              46.86,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:346ab91c47733b1262b5a1ff8bf639fff6164f3711548dd020c238c9335b9112",
+    "base": 37.5,
+    "baseR": 37.5,
+    "structure": 37.5,
+    "contacts": [
+      {
+        "maxGap": 0.00002086162567138672,
+        "half": -1,
+        "probes": 184,
+        "below": 169,
+        "maxEmbed": 3.9999791383743286,
+        "minY": 33.5
+      },
+      {
+        "maxGap": 0.00002086162567138672,
+        "half": 1,
+        "probes": 194,
+        "below": 180,
+        "maxEmbed": 3.9999791383743286,
+        "minY": 33.5
+      }
+    ],
+    "planetGaps": [
+      -3.9999791383743286,
+      -2.9999791383743286,
+      0.00002086162567138672
+    ],
+    "regionalGaps": [
+      -3.9999791383743286,
+      -2.9999791383743286,
+      0.00002086162567138672
+    ],
+    "grades": [
+      {
+        "name": "Basilica of Saint-Denis",
+        "hash": "sha256:9eb118da4389909c4b354ddb66bba9f7b7640e8b9e45f55f12fc2478540efaa0"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16598-11262",
+      "hash": "sha256:d4d98beb4f91d85675dfa9d0f75da3db37d585053e30c318846844d55bb63d49"
+    },
+    {
+      "path": "world-13-4149-2815",
+      "hash": "sha256:81b8743eb6fa4cb1dc24cc0e146f7cb73b7002ba193e67abdea63dec99fbbf6b"
+    },
+    {
+      "path": "terrarium-14-8299-5631",
+      "hash": "sha256:cf73619988e10a5986b460fed052150424c40fa9bdffba8f9ba34b1a6e7f6a24"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Basilica of Saint-Denis. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The nave follows way 63986573 with the three portals opening west to the square. The plan matches the buttresses and chapels. The abbey courtyard remains separate. All 378 probes are within a centimetre of, or embedded in, the 37.5 m grade on both grids."
 }

@@ -29,3 +29,9 @@ The botanical garden of 2001 in a worked-out china clay pit in Cornwall, by Nich
 - The number of cells on each dome is estimated from the size of the cells in photographs, and their turn about the upright is free.
 - The gardens, the visitor centre on the rim, the service buildings behind the Link and the tent beside the stage are not modelled.
 - The shell of the stage and the roof of the Link are drawn from photographs without measured heights.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Eden Project, floor of the pit and Eden Project, front of the Mediterranean Biome and Eden Project, west slope and Eden Project, the Core and Eden Project, Rainforest Biome at the Link and Eden Project, Mediterranean Biome at the Link and Eden Project, west foot of the stage. The grid follows the model axes and measures metres relative to 45 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.

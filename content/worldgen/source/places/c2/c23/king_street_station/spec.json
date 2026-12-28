@@ -1,0 +1,379 @@
+{
+  "id": "king_street_station",
+  "planId": "king_street_station",
+  "title": "King Street Station",
+  "assetId": "molen.worldgen.structure.king_street_station",
+  "wikidataId": "Q536131",
+  "category": "station",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.33005,
+    "latitude": 47.59838
+  },
+  "visualBrief": "Railway station of 1906 in Seattle by Reed & Stem: an L of dark red brick with white terracotta and hipped roofs of green tile, a plaza one storey up with a red sign over its front, sheet-metal canopies round King Street and the tracks, and a brick clock tower 74 metres high after the campanile of St Mark's in Venice.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c2/c23/king_street_station/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:King_Street_Station_(34186857123).jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Street_Station_(34186858603).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fourth_Avenue_South.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Street_Station,_undergoing_renovation.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Street_Station_(2612580202).jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Street_Station_platforms.jpg",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WA_KingCo_1_2021/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/King_Street_Station",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "dimensions": [
+    {
+      "fact": "Clock tower 242 ft (74 m); opened May 1906; restored 2003 to 2013",
+      "source": "https://en.wikipedia.org/wiki/King_Street_Station"
+    },
+    {
+      "fact": "Over King Street: plaza 6.3 m, eaves 16.75 m, ridges 22.4 m, tower cornices 50.6 and 58.95 m, foot of the pyramid 61 m, tip 75.3 m; walls 42 by 55.5 m; tower 9.5 m wide",
+      "source": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "fact": "Bays: ten to the tracks, seven to the south, three to the plaza, each between end pavilions; heights of windows, belts, loggia and clocks measured on photographs between the surveyed cornices",
+      "source": "https://commons.wikimedia.org/wiki/File:King_Street_Station_(34186857123).jpg"
+    },
+    {
+      "fact": "Shapes of canopies, plaza, bed and parasols",
+      "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.4,
+    "anchor": [
+      -122.33005,
+      47.59838
+    ],
+    "heading": -0.016581,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement of King Street, 5.4 m. Site grades bring the World's ground to the survey: level at 5.1 m under the station and the plaza (it rose to 11 m there), and Jackson Street in front of the plaza at 10.65 to 11.8 m.",
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "bounds": [
+      -122.3303519,
+      47.5980185,
+      -122.3295339,
+      47.5991019
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -22,
+          -7.5
+        ],
+        [
+          -14.5,
+          -9.5
+        ],
+        [
+          -11.5,
+          -12.5
+        ],
+        [
+          -10.5,
+          -16.5
+        ],
+        [
+          -9.7,
+          -17
+        ],
+        [
+          -9.7,
+          -70.5
+        ],
+        [
+          -3,
+          -70.5
+        ],
+        [
+          -2.2,
+          -80.2
+        ],
+        [
+          24.3,
+          -80.2
+        ],
+        [
+          37.8,
+          -57
+        ],
+        [
+          37.8,
+          31
+        ],
+        [
+          -7,
+          31
+        ],
+        [
+          -7,
+          40.3
+        ],
+        [
+          -22,
+          40.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The station with its tower, the plaza on Jackson Street and the canopies on King Street and along the first platform, which the map holds as one low shelter without a height."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Origin beside the south foot of the tower; +X east to the tracks, +Z south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/c2/c23/king_street_station/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.6
+      },
+      "sheet": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.6
+          },
+          "sheet": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.6
+          },
+          "sheet": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.6
+          },
+          "sheet": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza",
+      "position": [
+        2,
+        17,
+        -88
+      ],
+      "lookAt": [
+        13,
+        19,
+        -20
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-east",
+      "position": [
+        85,
+        28,
+        85
+      ],
+      "lookAt": [
+        6,
+        26,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "king-street",
+      "position": [
+        -62,
+        14,
+        34
+      ],
+      "lookAt": [
+        2,
+        24,
+        -4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "clocks",
+      "position": [
+        -24,
+        58,
+        -34
+      ],
+      "lookAt": [
+        1,
+        55,
+        -5
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The openings on King Street under the canopies are a plain repeat of glazed doors; no photograph shows them all.",
+    "The outer stair beside the plaza and the clear height under it are not drawn: the walk there runs under the canopy at street level.",
+    "The parasols of the plaza stand as in the aerial photograph of 2023; other furniture is left out.",
+    "The north edge of the plaza slopes down by up to 2 m to meet Jackson Street as the World draws it; in reality both lie at one height.",
+    "The canopies over the platforms south of the station and the glass footbridge stay the World's own."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.5,
+      -1.399999976158142,
+      -79.80000305175781
+    ],
+    "max": [
+      37.5,
+      75.30000305175781,
+      39.79999923706055
+    ]
+  },
+  "size": [
+    58,
+    76.70000302791595,
+    119.60000228881836
+  ],
+  "mesh": {
+    "triangles": 23532,
+    "vertices": 46992,
+    "materials": 5,
+    "bytes": 1977312,
+    "sha256": "sha256:3a14ffd7f2fb8561f2d6e8204849013f0071ea0cce724e68d576d1a4efd9ca91"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_rushmore",
+  "kind": "static-structure",
+  "title": "Mount Rushmore",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_rushmore",
+        "output": "assets/places/9x/9xy/mount_rushmore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e1299109733e3a6fa5b67d25c153ffdf256d37909d9141e6f3e70dcef70da61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_rushmore",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

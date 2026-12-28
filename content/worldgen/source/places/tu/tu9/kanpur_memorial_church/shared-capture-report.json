@@ -8,7 +8,8 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:4a3a5bbcbba0102ed1934c2c315d57b9c843fbb13d1c4b78247010135d8b8b28",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:acb052b8f77ff8e0aa53fd3aba22a9c766ac3f2ebbb5f56477705680db673176",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick_flemish": {
       "path": "materials/brick_flemish.matgraph.json",
@@ -30,53 +31,83 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:193eeceb97f2b787a0c2956bcdc8e114c3a4a2f7d86433b0e52ed507d9021669",
+      "hash": "sha256:3e6c1afd950d79e94eb9ee57a148898712ac9d7571f15fc145e18c5702d84537",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -86,53 +117,83 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:f41b49fd877ea0f28548c335df8b8da92c9cbaed3332e2eb87c61db8d6da02b5",
+      "hash": "sha256:b9221746aa33ef8ba36b4328eeb7fefe203067f9e7e51426c88616f5d4e6bb10",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -142,53 +203,83 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:883f6ca5d8d065b1ddb927e432747c7fb0a685798812d3f3b11b611e187656b9",
+      "hash": "sha256:c26247c8686a0076fc158ad1b0f1d0c4119086db13b8e44f6cb24f7aadf637fe",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -198,53 +289,83 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:5cdd6c143b9545d0d3f98e848f4cf91d44629ffd391866080f123ac7d8c0ef4a",
+      "hash": "sha256:fa5b345948f7aa5923bfce53bd4b8683bf77d27e3c81836a69b48ad13bcb3466",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -254,7 +375,7 @@
     },
     {
       "path": "shots/shared/choir-and-tower-from-the-northeast.png",
-      "hash": "sha256:0ccd7e5b55bf5d1b64b6105395ae15ba120b1e467595b2125bb227d840f7df2f",
+      "hash": "sha256:147a0529b8f633e42159657d55540fc8f706591086d8c2b3c966fbbbf9eb6acb",
       "camera": {
         "name": "choir-and-tower-from-the-northeast",
         "position": [
@@ -271,46 +392,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -320,7 +471,7 @@
     },
     {
       "path": "shots/shared/west-front-with-rose.png",
-      "hash": "sha256:60abe2995eb1ff4e2d763ebd387241533b8184d9132e0be9de9804ec6854b5a2",
+      "hash": "sha256:f5c36109fb6720053ed79fadfaf3bc060d87a9d1035d47abf894b4b2b648b20d",
       "camera": {
         "name": "west-front-with-rose",
         "position": [
@@ -337,46 +488,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -386,7 +567,7 @@
     },
     {
       "path": "shots/shared/whole-church-from-the-southwest.png",
-      "hash": "sha256:290bbb0853340112ec0ee6b307cb5bf3aa5f05e29f87a4ae84cac195a5a4331b",
+      "hash": "sha256:54d62af2e1552ce413a51a6aa7b260c56d5da398924e8b71ab0e9332aa443d6b",
       "camera": {
         "name": "whole-church-from-the-southwest",
         "position": [
@@ -403,46 +584,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
@@ -452,7 +663,7 @@
     },
     {
       "path": "shots/shared/tower-and-south-rooms.png",
-      "hash": "sha256:be8af107618912b1236110bb9c1b689c7df77879a3483bb9c476ef1600ca9548",
+      "hash": "sha256:f1c66ea9c86c4a3284cbdf61382cef57a3939db908eb12f5b2df9a033405b1d5",
       "camera": {
         "name": "tower-and-south-rooms",
         "position": [
@@ -469,46 +680,162 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kanpur_memorial_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
         "position": [
+          -63.90531689859927,
           0,
-          0,
-          0
+          -62.30239021172747
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 15120,
         "bounds": {
           "min": [
-            -13.550000190734863,
+            -24.900792667642236,
             -3.4000000953674316,
-            -25.055274963378906
+            -13.013003462459892
           ],
           "max": [
-            15.640000343322754,
+            25.08111803792417,
             37.12320327758789,
-            24.600000381469727
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "25564340-35c6-4cd0-b682-4bfb53c3df47",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fc724c6f-5f8b-43f3-9674-3603ba0193bd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d573554b-d7f4-4c12-b068-eebb5292a936",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "7e525ed2-c3ca-4d29-88a3-dc16b7df678f"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
         },
         "loads": [
           "molen.worldgen.structure.kanpur_memorial_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 15122
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:777d032e728cae68246e119c5093b61e7e4f59e642f9a5c4bcf9966eeecc73c9",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kanpur_memorial_church",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kanpur.memorial.church",
+        "position": [
+          -63.90531689859927,
+          0,
+          -62.30239021172747
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 15120,
+        "bounds": {
+          "min": [
+            -24.900792667642236,
+            -3.4000000953674316,
+            -13.013003462459892
+          ],
+          "max": [
+            25.08111803792417,
+            37.12320327758789,
+            16.389428025577217
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.900791863783827,
+            -3.4000000953674316,
+            -13.01300204339784
+          ],
+          "max": [
+            25.081121045129056,
+            37.12320327758789,
+            16.389430786318712
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "792c643f-7c8c-4663-88c5-e268a2f6f048",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f0ac09fa-2749-4fa8-9776-f60459f5ddc8",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "3761a3e5-aa63-4873-8555-242afd2bd1ec",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "200aada7-20b7-4900-8fc7-9a474ab649b7"
+        },
+        "loads": [
+          "molen.worldgen.structure.kanpur_memorial_church"
+        ],
+        "selectionBounds": [
+          80.36862080795964,
+          26.45001362681782,
+          80.36990509204037,
+          26.45116347053373
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "kanpur.memorial.church",
+            "coordinate": [
+              80.369262,
+              26.4506038
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "kanpur.memorial.church"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },

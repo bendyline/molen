@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yafteh_cave",
+  "kind": "static-structure",
+  "title": "Yafteh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yafteh_cave",
+        "output": "assets/places/tj/tjf/yafteh_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bd8ecb5b656a2199dae54e2114ac485023d7485766056cd72faa78133b8f3d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yafteh_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

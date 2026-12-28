@@ -1,150 +1,539 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.abadan_refinery",
-  "inputHash": "sha256:ecc1ab6d64649463e56e171713ef935342c4d80edbc329fb0fc63ea402560233",
-  "sourceHash": "sha256:8611897796e0af7261499849ff45d087c95924cb69ccad799f1275aea3bd7034",
-  "runtimeHash": "sha256:4a72d7bd90df90d92a1ddf6d4e8d7683eaa43fe362da19cff4d161460cdd8b2a",
-  "placementHash": "sha256:d95ae4615c03822ec6455a27e749424550e3570d1d5b78a875f6109ca418991a",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:c7d3417eba74ae27fc348d937c17690f933dfc14e5219c5f39f0b97bfc6f4b3a",
+  "sourceHash": "sha256:806aaae0014e5e60b95a94d75e18d1b5198689b3f745271923a6f84ce4490268",
+  "runtimeHash": "sha256:8b29267bba80b12f6650d383e26e14101d66fea72f2247724589848516160101",
+  "placementHash": "sha256:4f3393f7975c04cf8e9d1eba88ab1eeb8b22aaab95a9c9936be3915b8f5d6055",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "abadan-refinery",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "abadan-refinery",
+    "title": "Abadan Refinery",
+    "asset": "molen.worldgen.structure.abadan_refinery",
+    "anchor": [
+      48.27822861100468,
+      30.34933285660031
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        48.26683665071384,
+        30.344583593749757
+      ],
+      "modelHeight": 0,
+      "basis": "Western service road vertex 35185007629743 samples 2.04 m and 1.83 m on the planetary and regional grids, close to the 2.13 m median of 34 planetary samples along mapped service roads."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/203470198",
+    "note": "Native refinery tank and hall outlines with tagged heights where available. Process equipment, the common service-road datum, local pad offsets and deeper footings are estimates. Two local grades keep the northwest halls and central pipe racks above terrain peaks."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 257 × 257 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The views include a draped overlay of mapped water. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "abadan-refinery",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 0.12,
-    "groundAtAnchor": 5.91,
-    "siteGrades": [],
-    "planM2": 360789,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.692,
-      "modelOutsideMapped": 0.31,
-      "centroidOffsetM": 21.1,
-      "buildings": [
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Abadan Refinery — northwest halls",
+        "elevation": 2,
+        "gradeHash": "sha256:f7c570aa52a578213ab1032dd01f13b57ece6e8ab594d4b961581b1e2ba21ce6",
+        "basis": "Estimate the service yard by halls 766173287 to 766173289 at 2 m, near the median of 34 mapped service road points on the planetary DEM. The west service road samples 2.04 m and 1.83 m on the two grids. Limit the level area to the halls where the DEM rises into the walls and roofs."
+      },
+      {
+        "name": "Abadan Refinery — central process yard",
+        "elevation": 2,
+        "gradeHash": "sha256:e1dc5d19ee1494776fa1e80cef044e2192dfa7903d258c38f2494ce53796e1b2",
+        "basis": "Estimate the service yard around the first process columns at 2 m, near the median of 34 mapped service road points on the planetary DEM. The west service road samples 2.04 m and 1.83 m on the two grids. Limit the level area to the section where the DEM hides the low pipe racks."
+      }
+    ],
+    "footprintWays": [
+      "way/766173333",
+      "way/766173334",
+      "way/766173319",
+      "way/766173327",
+      "way/766173343",
+      "way/766173328",
+      "way/766173335",
+      "way/548922173",
+      "way/548922172",
+      "way/766173294",
+      "way/537282675",
+      "way/537282725"
+    ],
+    "siteWidthMeters": 3800,
+    "ungraded": {
+      "base": 2.04023208,
+      "baseR": 1.82505269,
+      "structure": 2.04023208,
+      "modelMin": -5.75976811,
+      "modelMax": 51.04023208,
+      "planetGaps": [
+        -26.13763949,
+        -9.42918376,
+        -1.83417572
+      ],
+      "regionalGaps": [
+        -24.91025567,
+        -9.4641234,
+        -3.37414655
+      ],
+      "baseVertices": 115056,
+      "footings": [
+        -19.54590107,
+        -9.46268115,
+        -1.83417572
+      ],
+      "highestPoint": [
+        297.16262817,
+        -163.62591553
+      ],
+      "mappedParts": 14,
+      "nearby": 8011
+    },
+    "graded": {
+      "base": 2.04023208,
+      "baseR": 1.82505269,
+      "structure": 2.04023208,
+      "modelMin": -5.75976811,
+      "modelMax": 51.04023208,
+      "planetGaps": [
+        -19.54590107,
+        -9.23444123,
+        -1.83417572
+      ],
+      "regionalGaps": [
+        -19.62221769,
+        -9.33962649,
+        -3.37414655
+      ],
+      "baseVertices": 115056,
+      "footings": [
+        -19.54590107,
+        -9.46268115,
+        -1.83417572
+      ],
+      "highestPoint": [
+        297.16262817,
+        -163.62591553
+      ],
+      "mappedParts": 14,
+      "nearby": 8011
+    }
+  },
+  "fixtureHash": "sha256:404b8d5a8bc2704e2e6c9a2caa41dd925012d16933a27712006c2d72aa97ccbd",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20776-13480",
+      "hash": "sha256:15d3cb9ff404c2ba170c80b47488dab7e30cb49aafaa5cb087dc530feae5efaf"
+    },
+    {
+      "path": "hd-15-20776-13481",
+      "hash": "sha256:97572113aae55e39e39a2732b2558fc0fcb14aa1851291f771ab8fa9309b25fe"
+    },
+    {
+      "path": "hd-15-20776-13482",
+      "hash": "sha256:9d00ecbebbce2384ebcfd11d32f588706135347fff31def58f64945bdfc103c3"
+    },
+    {
+      "path": "hd-15-20776-13483",
+      "hash": "sha256:0df0dad139d59d9106f09f16874983ccfe9237016ec8f33f8c688c7ed2df5e14"
+    },
+    {
+      "path": "hd-15-20776-13484",
+      "hash": "sha256:0659c3f5aef6e4d334e0a87f7324ca4225f0e8a6a40a9d79e10ab312cd36ca90"
+    },
+    {
+      "path": "hd-15-20777-13480",
+      "hash": "sha256:cb2201780adab0252230c5eb3fc5eb9465bb58beb49ca363478622fadba12f97"
+    },
+    {
+      "path": "hd-15-20777-13481",
+      "hash": "sha256:fd7940853658afa1220664cf35e0102fe70f4c6e37efa101df3fdb69508c7978"
+    },
+    {
+      "path": "hd-15-20777-13482",
+      "hash": "sha256:e59aa940db1d45de871d56b14cc3173f8f4d9d14c2152dfc58b31a0b33c0f5bb"
+    },
+    {
+      "path": "hd-15-20777-13483",
+      "hash": "sha256:d48dc3109379d7f752ffaf5ee93354c962ec8afa8c64711e099e313f52469f92"
+    },
+    {
+      "path": "hd-15-20777-13484",
+      "hash": "sha256:492d6d1f222e80c6600da371a7c305337e0037a5feadcf660b5e66475a8e3b11"
+    },
+    {
+      "path": "hd-15-20778-13480",
+      "hash": "sha256:d05a8fb40a853515acd514f79ada074cf2d971540ce9b365285ce4b67e8057b7"
+    },
+    {
+      "path": "hd-15-20778-13481",
+      "hash": "sha256:bf73554c3ac142f98cbbd9fffbb905a9c62c73786245e26633ab577f4fcbc860"
+    },
+    {
+      "path": "hd-15-20778-13482",
+      "hash": "sha256:365796b6f21f94d49b0621991934b80e41805e359a97c585c24473862b05809e"
+    },
+    {
+      "path": "hd-15-20778-13483",
+      "hash": "sha256:6b3ca8df6585505445b080d2b57e4cacd110870390ca1fb083ffe4692b97ba01"
+    },
+    {
+      "path": "hd-15-20778-13484",
+      "hash": "sha256:a4539d6add1bbadce56ef7ce0527806e8c7c19429ab9d9d8309011f40bc42a93"
+    },
+    {
+      "path": "hd-15-20779-13480",
+      "hash": "sha256:a688df41c40996df88be0a999b5e26991e7352a0973ea2555aeb1de7f072a999"
+    },
+    {
+      "path": "hd-15-20779-13481",
+      "hash": "sha256:e61d15ecddda57f11be01f59bdef2798622b17a47124ad392d0150dc5df77988"
+    },
+    {
+      "path": "hd-15-20779-13482",
+      "hash": "sha256:81510218f52205f4e7a3454ccf0e214b95c3a458670e0de768ba906c1d55b448"
+    },
+    {
+      "path": "hd-15-20779-13483",
+      "hash": "sha256:47504c43715d83a4c15acbe1193b4af8a9bb47b0069c7c06bfdfc48c74609b5e"
+    },
+    {
+      "path": "hd-15-20779-13484",
+      "hash": "sha256:6a42562518216bc61fc2f275233e8970193d6e88114205d09dee5b9576039648"
+    },
+    {
+      "path": "hd-15-20780-13480",
+      "hash": "sha256:b65306ee0e64e6859eb7103268fecb74153b98e5e6429ea7746277a3b93b912f"
+    },
+    {
+      "path": "hd-15-20780-13481",
+      "hash": "sha256:0589a17a8e0ff5a1f087bc2343207f196cc3d6919eb8171b3ce0891844372363"
+    },
+    {
+      "path": "hd-15-20780-13482",
+      "hash": "sha256:0f766a8c63f6f08f2d8449a0dc3f0d34adad5437099cfbf452dd5df15e7a7e91"
+    },
+    {
+      "path": "hd-15-20780-13483",
+      "hash": "sha256:c9f13858132896fbb709a8479d17accc17da612848b589e254d33cc77bafb1e4"
+    },
+    {
+      "path": "hd-15-20780-13484",
+      "hash": "sha256:5e9214cd939444de93c9900f46048d088e5f44e3f4508d7ec8e41be9d95c565f"
+    },
+    {
+      "path": "world-13-5194-3370",
+      "hash": "sha256:e4da07b827f8a2de7c607f5f52da8c551f3273ce653e38a9657e85028c9a8006"
+    },
+    {
+      "path": "world-13-5195-3370",
+      "hash": "sha256:48cd355c80a459849124477167ff68681c5f37df03f1d6b6fbe46ffca97a3b28"
+    },
+    {
+      "path": "world-13-5194-3371",
+      "hash": "sha256:9b836148bfb04662baaedd0c2e84ccec2f8d4e1023776ffe30bfecea369d1005"
+    },
+    {
+      "path": "world-13-5195-3371",
+      "hash": "sha256:0a3b51072c6513c585573354bca50be5e07a86248e4106c74172238014d73ef9"
+    },
+    {
+      "path": "terrarium-14-10388-6740",
+      "hash": "sha256:90ae2e0e6acb284d65f65340d3b23aad98071cafa726d1ada2e7d9d7f2944dd0"
+    },
+    {
+      "path": "terrarium-14-10389-6740",
+      "hash": "sha256:624a7c1058ced6fabdfd5d3efd479438124a57fbc00c265389caebdcf72a938b"
+    },
+    {
+      "path": "terrarium-14-10390-6740",
+      "hash": "sha256:97b0a0c097276ccad512ddfe8f58f8042784d7aaf3b2b912bd838598dd4ad0da"
+    },
+    {
+      "path": "terrarium-14-10388-6741",
+      "hash": "sha256:0319ed7badbe1b523a30e2d824518c2f4f9ba627faf594013a5631447b3a428c"
+    },
+    {
+      "path": "terrarium-14-10389-6741",
+      "hash": "sha256:4f886c89675713fbbfcd37ddc833e1d8be596b71122bcd76c5c7c8c8e3a4dc77"
+    },
+    {
+      "path": "terrarium-14-10390-6741",
+      "hash": "sha256:d7389ac7dc4257bc923bb8bc2cba67178dd4e2e2dc0198aedc970d2e0c92e36e"
+    },
+    {
+      "path": "terrarium-14-10388-6742",
+      "hash": "sha256:d36bec13dd5acfa2750f05fb53e8952e008d3668f064aa4332f2cd4fe3f0bde3"
+    },
+    {
+      "path": "terrarium-14-10389-6742",
+      "hash": "sha256:8d0c232dc6bb463e42e9fca639e6b538db74461a54faa23a45d8ab907ed66ac3"
+    },
+    {
+      "path": "terrarium-14-10390-6742",
+      "hash": "sha256:757748ab898420e14231194aa0f05fd67744dabe8d87633453616364c1762e03"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:8977a2f835cb361f77bd5dd032c510aceeda86535dde1200bd15bc8196460af1",
+      "camera": {
+        "eye": [
+          -670,
+          1352.04023208,
+          1590
+        ],
+        "look": [
+          0,
+          150.24023208,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:cb13fb8b96e02075cebd00ea6a7af94c868ca44d3f0e8f8fd0cdb04b13b634ca",
+      "camera": {
+        "eye": [
+          0,
+          1052.04023208,
+          0
+        ],
+        "look": [
+          0,
+          2.04023208,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9b55b395c80155e6f0594d30149d0e184b879ec92b95d01e8cad838f4bf06449",
+      "camera": {
+        "eye": [
+          -670,
+          1352.04023208,
+          1590
+        ],
+        "look": [
+          0,
+          150.24023208,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:479d85d7e67f8e0610bd6dd69516e8472a94041f101238fd0fcb7b752083ae74",
+      "camera": {
+        "eye": [
+          670,
+          1352.04023208,
+          -1590
+        ],
+        "look": [
+          0,
+          150.24023208,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:91743f1ce52790dfacc38bf0b7d1b6ec3b2c16df0a965a149d54b74dbe9a4263",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
         {
-          "osm": "way/766173333",
-          "id": 35185138262165,
-          "areaM2": 6798,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173334",
-          "id": 35185138262166,
-          "areaM2": 5505,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173319",
-          "id": 35185138262151,
-          "areaM2": 5098,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173327",
-          "id": 35185138262159,
-          "areaM2": 4396,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173343",
-          "id": 35185138262175,
-          "areaM2": 4248,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173328",
-          "id": 35185138262160,
-          "areaM2": 4212,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173335",
-          "id": 35185138262167,
-          "areaM2": 3990,
-          "covered": 1
-        },
-        {
-          "osm": "way/548922173",
-          "id": 35184921011005,
-          "areaM2": 3547,
-          "covered": 1
-        },
-        {
-          "osm": "way/548922172",
-          "id": 35184921011004,
-          "areaM2": 2919,
-          "covered": 1
-        },
-        {
-          "osm": "way/766173294",
-          "id": 35185138262126,
-          "areaM2": 2475,
-          "covered": 1
-        },
-        {
-          "osm": "way/537282675",
-          "id": 35184909371507,
-          "areaM2": 2401,
-          "covered": 1
-        },
-        {
-          "osm": "way/537282725",
-          "id": 35184909371557,
-          "areaM2": 2327,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:e222b91fbf43527dbd57dc7e30deffef734f93668da4ca28b66b1d25dcdf23b8",
+          "camera": {
+            "eye": [
+              -670,
+              1352.04023208,
+              1590
+            ],
+            "look": [
+              0,
+              150.24023208,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:74e98edba56729622362b0ffe43c7ba75c6abb85e63907b0de5393289e696670",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:120cdf4e4bfa7676bd1997ae02751a6415837fd2bed379922773d4ffc627d437",
+          "camera": {
+            "eye": [
+              -670,
+              1352.04023208,
+              1590
+            ],
+            "look": [
+              0,
+              150.24023208,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184902943701,
-        "osm": "way/530854869",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 18
-      },
-      {
-        "id": 35184902943698,
-        "osm": "way/530854866",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 6
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.17,
-      "gapP95": -0.51,
-      "gapMax": 3.94,
-      "zeroMin": -22.36,
-      "zeroP50": -3.91,
-      "zeroMax": 4.24,
-      "floatingRimShare": 0.03
+    {
+      "level": "street",
+      "variantHash": "sha256:ef0e5190f2dceea39f107bce9da2a2c7a4306046d020a81d40a001b0f4151cc5",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:54ab730f1a187e2d5cd55283a7141bdbc72f7548293a0903f2a4e4f36035c580",
+          "camera": {
+            "eye": [
+              -670,
+              1352.04023208,
+              1590
+            ],
+            "look": [
+              0,
+              150.24023208,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0.06,
-      "groundAtAnchor": 4.6,
-      "gapP50": -4.16,
-      "gapMax": 0.06,
-      "zeroMin": -22.1,
-      "zeroP50": -3.88,
-      "zeroMax": 0.06,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:64633cec171b1b907c20facd6abc6db5e83e836633666dffdd77e55ef13c9a75",
+      "fixtureHash": "sha256:22d57419ed6956ad8cf300519ec6a7b183818831d79f17c5c85a0f3ec59dc501",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:9b55b395c80155e6f0594d30149d0e184b879ec92b95d01e8cad838f4bf06449",
+          "camera": {
+            "eye": [
+              -670,
+              1352.04023208,
+              1590
+            ],
+            "look": [
+              0,
+              150.24023208,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:8611897796e0af7261499849ff45d087c95924cb69ccad799f1275aea3bd7034",
+    "runtimeHash": "sha256:4a72d7bd90df90d92a1ddf6d4e8d7683eaa43fe362da19cff4d161460cdd8b2a",
+    "fixtureHash": "sha256:404b8d5a8bc2704e2e6c9a2caa41dd925012d16933a27712006c2d72aa97ccbd",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:e6bf34ef25a9016cca1868fcfca19cf250bdf7c805dfddb5a2cb9abad472157d",
+    "camera": {
+      "eye": [
+        -670,
+        1350.0775915,
+        1590
+      ],
+      "look": [
+        0,
+        148.2775915,
+        0
+      ]
     }
   },
-  "notes": "All 265 mapped tanks, halls and sheds that the model rebuilds go, and nothing else does; no mapped building is left standing in the model. The three groups of columns and pipe racks, which the map does not have, stand on free ground. The height is wrong. The one common level was taken from a road corner in the south-west that lies in a hollow (0.1 m). Most of the yard is at 2 to 8 m, and round the tanks and halls the ground is about 4 m above the floor on every side of the site, on both terrains; low halls disappear half in the ground. At the same time a few tanks stand over pits in the planet terrain, down to -4 m, and hang up to 3.9 m in the air (3 % of the rim). The yard needs a level near 4 m, and with ground this uneven a site grade under the tank farms."
+  "lowerViews": {
+    "fixtureHash": "sha256:ee664a1f95c4863c00ecf7a91e65425a626b5b3b2aaceb447806bd4778023296",
+    "frames": [
+      {
+        "path": "side-0.png",
+        "hash": "sha256:e5a0c127acf3a4656e91e25c9a2e8ff0804520dc070b7896ad08434ecbb7293c",
+        "camera": {
+          "eye": [
+            -600,
+            11.91976154,
+            -588
+          ],
+          "look": [
+            -572,
+            6.94997425,
+            -515
+          ]
+        }
+      },
+      {
+        "path": "side-1.png",
+        "hash": "sha256:bc1d76d80fcf0d38749dfdb15cae349f577cfa229f3470ce8290cc17ce4ca94f",
+        "camera": {
+          "eye": [
+            -638,
+            14.81335691,
+            872
+          ],
+          "look": [
+            -580,
+            13.77504259,
+            895
+          ]
+        }
+      },
+      {
+        "path": "side-2.png",
+        "hash": "sha256:5e8960ee99140338d4d85c754ff5cd90b8dbfe57dca36f0ecfbff7ed82c67f62",
+        "camera": {
+          "eye": [
+            380,
+            7.48808678,
+            -180
+          ],
+          "look": [
+            296,
+            0.97553841,
+            -163
+          ]
+        }
+      },
+      {
+        "path": "side-3.png",
+        "hash": "sha256:ee2e209f1261e2beb183f16076fb6e069e11bba85ebb30ded013fed7feed819d",
+        "camera": {
+          "eye": [
+            -386,
+            14.59353279,
+            43
+          ],
+          "look": [
+            -348,
+            6.94997425,
+            95
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "The north and southeast tank rows, northwest sheds and southern halls follow the mapped way groups. Raising the dry-yard reference to a representative service road and extending the feet takes the highest exposed base from 3.70 m above ground to 1.83 m below it on the planetary grid. The local grades clear the northwestern hall roofs and pipe racks. The south halls stand on estimated pads so the neighboring structures and riverbank stay on their own terrain. The four lower views show exposed walls, a grounded cylinder and vessel supports touching the tanks. The muted metal tank clusters remain legible at skyline and district, with the small equipment reserved for closer levels. The equipment positions remain approximate."
 }

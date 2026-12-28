@@ -1,0 +1,552 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.marina_city",
+  "inputHash": "sha256:6fc81760de2e4f4987b849afc6386b2a07542788e1c08784677cf9221f0ec28e",
+  "sourceHash": "sha256:703d8e198832b83c1ba7c281f904db7ea55c21a297ef7aaf965b0fa07171a91c",
+  "runtimeHash": "sha256:1b0e603e1ae941e81f8153013436737c6af8afc5c5fdf698b8cc6d6e6ebc28be",
+  "placementHash": "sha256:a47fc4d724bbfe78564f72e311698c3c1e7f157900a7fd2809356b8c40744993",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "marina.city",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "marina.city",
+    "title": "Marina City",
+    "asset": "molen.worldgen.structure.marina_city",
+    "anchor": [
+      -87.628761,
+      41.887986
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 177,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q653584",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -58.5,
+          -100.9
+        ],
+        [
+          43.2,
+          -100.9
+        ],
+        [
+          43.2,
+          -55
+        ],
+        [
+          47,
+          -55
+        ],
+        [
+          47,
+          28
+        ],
+        [
+          -58.5,
+          28
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -87.6294669,
+      41.887734,
+      -87.6281939,
+      41.8888939
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Replaces the two towers with their parts, the theatre, the hotel and the low block behind it, the plaza's restaurants and the bridge house at the corner. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-us-final-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_City_marina_by_Matthew_Bisanz.jpg",
+      "author": "Matthew Bisanz",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "River front: podium window, marina columns, ramps, theatre, hotel, tents, bridge house."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2015_Chicago_05.JPG",
+      "author": "Potro",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Both towers whole: storeys, open floor, ramps."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_City_Parking.jpg",
+      "author": "Chris6d",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-26",
+      "observation": "Flared columns, slab edges and cars of the ramps."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "marina_city",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:1b0e603e1ae941e81f8153013436737c6af8afc5c5fdf698b8cc6d6e6ebc28be",
+          "deepest": [
+            -5.398,
+            -2.631,
+            -2.343,
+            -2.238
+          ],
+          "deepestPointXZMax": [
+            41.645,
+            21.911,
+            -2.238
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -5.398,
+            -2.631,
+            -2.343,
+            -2.238
+          ],
+          "open": 0,
+          "underCount": 132,
+          "modes": [
+            [
+              -3,
+              132
+            ],
+            [
+              0.3,
+              36
+            ],
+            [
+              0.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:82bc7d8a4bf6c0c3496ac7ec96d78bc2973f19fb34b14002fac0933e6da476a9",
+          "deepest": [
+            -5.398,
+            -3.575,
+            -2.535,
+            -2.405
+          ],
+          "deepestPointXZMax": [
+            39.6,
+            18,
+            -2.405
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -5.398,
+            -3.575,
+            -2.535,
+            -2.405
+          ],
+          "open": 0,
+          "underCount": 20,
+          "modes": [
+            [
+              -3,
+              20
+            ],
+            [
+              0.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:167c58b6ed4f727b518fcee801c458355561197708fccc55aa20a3624244b4a6",
+          "deepest": [
+            -5.398,
+            -3.575,
+            -2.535,
+            -2.405
+          ],
+          "deepestPointXZMax": [
+            39.6,
+            18,
+            -2.405
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -5.398,
+            -3.575,
+            -2.535,
+            -2.405
+          ],
+          "open": 0,
+          "underCount": 20,
+          "modes": [
+            [
+              -3,
+              20
+            ],
+            [
+              0.3,
+              4
+            ],
+            [
+              0.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:37ada6427833f78b2b575c17d0a35979aef59d94f6e34c915b8f6bc8a9c139b4",
+          "deepest": [
+            -5.398,
+            -2.631,
+            -2.336,
+            -2.238
+          ],
+          "deepestPointXZMax": [
+            41.645,
+            21.911,
+            -2.238
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -5.398,
+            -2.631,
+            -2.336,
+            -2.238
+          ],
+          "open": 0,
+          "underCount": 80,
+          "modes": [
+            [
+              -3,
+              80
+            ],
+            [
+              0.3,
+              36
+            ],
+            [
+              0.4,
+              2
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:001cf4e86e10494ca8753f90c8641a315ac958929ac65ce6733a7756b67e961a",
+          "deepest": [
+            -5.398,
+            -2.631,
+            -2.343,
+            -2.238
+          ],
+          "deepestPointXZMax": [
+            41.645,
+            21.911,
+            -2.238
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -5.398,
+            -2.631,
+            -2.343,
+            -2.238
+          ],
+          "open": 0,
+          "underCount": 132,
+          "modes": [
+            [
+              -3,
+              132
+            ],
+            [
+              0.3,
+              36
+            ],
+            [
+              0.4,
+              2
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "marina.city",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [],
+    "mappedControls": [
+      {
+        "id": "way/1177923716",
+        "version": 6,
+        "name": "Marina City 1",
+        "classification": "apartments"
+      },
+      {
+        "id": "way/284822929",
+        "version": 6,
+        "name": "Marina City 2",
+        "classification": "apartments"
+      },
+      {
+        "id": "way/1177923721",
+        "version": 6,
+        "name": "House of Blues",
+        "classification": "commercial"
+      },
+      {
+        "id": "way/1177925118",
+        "version": 9,
+        "name": "Smith & Wollensky",
+        "classification": "commercial"
+      },
+      {
+        "id": "way/1177925119",
+        "version": 7,
+        "name": "Legal Sea Foods",
+        "classification": "commercial"
+      },
+      {
+        "id": "way/210671716",
+        "version": 9
+      },
+      {
+        "id": "way/1177923722",
+        "version": 4,
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 339,
+    "graded": {
+      "supports": {},
+      "base": 177,
+      "baseR": 177,
+      "structure": 177,
+      "modelMin": 174,
+      "modelMax": 357.5,
+      "planetGaps": [
+        -5.073118945175793,
+        -2.535314499128617,
+        -2.2375432590488344
+      ],
+      "regionalGaps": [
+        -5.397897028479292,
+        -2.674893407657919,
+        -2.624824703594186
+      ],
+      "baseVertices": 428,
+      "footings": [
+        -5.073118945175793,
+        -2.535314499128617,
+        -2.2375432590488344
+      ],
+      "highestPoint": [
+        41.6451416015625,
+        21.911346435546875
+      ],
+      "mappedParts": 7,
+      "nearby": 75
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8407-12177",
+      "hash": "sha256:3cb453c8c079d18fadd6cb5f7fcaec16f1006375003281dc1f9403bbe654b62d"
+    },
+    {
+      "path": "hd-15-8408-12177",
+      "hash": "sha256:3c64740b25882eabbb0d6207061dbe7dcd516d214d66d1a514e557a6e4fb8d54"
+    },
+    {
+      "path": "world-13-2101-3044",
+      "hash": "sha256:3f828c6de355d63b14747135319c4fef1cade22ebd5241a72f648dd1dc527be6"
+    },
+    {
+      "path": "world-13-2102-3044",
+      "hash": "sha256:32503c92462c0dd4bc7b6a66f517c74f2f9c3e9535986b62022fdb160d86fcd3"
+    },
+    {
+      "path": "terrarium-14-4203-6088",
+      "hash": "sha256:1f6ef0be42d5858f20b3af5a11de1e1907e86ffca0f28f49c6dc49b7fd27d59c"
+    },
+    {
+      "path": "terrarium-14-4204-6088",
+      "hash": "sha256:7fab206585f058d96b2bda16c51a62c9148d633def0597d22fbf8065bfbf226b"
+    },
+    {
+      "path": "marina_city-bbox.json",
+      "hash": "sha256:d2a00e1fdaca38de891db0d7cc84d1a924722ea8a54e687c81385fc057f67d49"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:47ef2d6d11a6e4a31b3a767bf0058242ce80e6569fd5fa0cb161d68877b3ea12",
+      "camera": {
+        "eye": [
+          0,
+          887.2,
+          0
+        ],
+        "look": [
+          0,
+          177,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3cb1961ede18cc67253b7e30d21c4fb80a79c33294f8ff4a5de228e75064189e",
+      "camera": {
+        "eye": [
+          25,
+          216,
+          135
+        ],
+        "look": [
+          -4,
+          239,
+          -10
+        ],
+        "view": "from-the-river"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:12786e866a9b86bc74c8f15ed793102ad54c566de395fae2b165f2913ffe835c",
+      "camera": {
+        "eye": [
+          -161.6737834543444,
+          314.72,
+          -224.6568379026467
+        ],
+        "look": [
+          -5.64000129699707,
+          221.04,
+          -36.841941833496094
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:82bc7d8a4bf6c0c3496ac7ec96d78bc2973f19fb34b14002fac0933e6da476a9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:df919c1d461c735ad28a390c0a091e1063796e8b1ed40614591db5c62f5b5223",
+          "camera": {
+            "eye": [
+              25,
+              216,
+              135
+            ],
+            "look": [
+              -4,
+              239,
+              -10
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:167c58b6ed4f727b518fcee801c458355561197708fccc55aa20a3624244b4a6",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:06ee25007e9c1525f6fa991e29a84a9e1c44e0ea03cc1a568e191eaaf59fe86d",
+          "camera": {
+            "eye": [
+              25,
+              216,
+              135
+            ],
+            "look": [
+              -4,
+              239,
+              -10
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:37ada6427833f78b2b575c17d0a35979aef59d94f6e34c915b8f6bc8a9c139b4",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:231e4288ae27c18d138163e985f60abe5386cd37e4e987609c578c083cd568fc",
+          "camera": {
+            "eye": [
+              25,
+              216,
+              135
+            ],
+            "look": [
+              -4,
+              239,
+              -10
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:001cf4e86e10494ca8753f90c8641a315ac958929ac65ce6733a7756b67e961a",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:3cb1961ede18cc67253b7e30d21c4fb80a79c33294f8ff4a5de228e75064189e",
+          "camera": {
+            "eye": [
+              25,
+              216,
+              135
+            ],
+            "look": [
+              -4,
+              239,
+              -10
+            ],
+            "view": "from-the-river"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The two staggered towers align with the north bank. Plaza piles reach the water edge and the inland blocks stay behind the towers. One inland view is largely screened by a neighbouring high rise."
+}

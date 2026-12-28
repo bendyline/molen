@@ -24,7 +24,7 @@ const red = ['ac514b', 'aa4a48', '943e43', 'a74c46', 'bb5851'].map(rgb);
 const screen = rgb('70474a');
 const tier = ['744c50', '925e57', 'bc8b74', 'a17d6d', '74716b'].map(rgb);
 const pitch = rgb('6e805d');
-const running = rgb('a25b58');
+const running = rgb('438daf');
 const chalk = rgb('e1d2be');
 const service = rgb('555d5e');
 

@@ -5,6 +5,12 @@
   "sourceHash": "sha256:f66ee5d9fe590d5112549852d8052a484af20126d657980bc0deace677c052cf",
   "runtimeHash": "sha256:2880d6505d8814e6c2ab6ff0a1635236b0585db3bb78bd1bbf32a0185a031b15",
   "placementHash": "sha256:5acdf9814f0b880ed87fcdecf4006591ea16bb94d4ec02289f88fc5b4707c669",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "grunewald.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "grunewald.tower",
     "title": "Grunewald Tower",
@@ -27,71 +33,146 @@
     "source": "https://www.openstreetmap.org/way/23722446",
     "note": "Native+Z is the Koenig Wilhelm I entrance, northeast at heading2.185851134577897rad. Exact-Q833787 mapped terrace square supplies measured axes; inspected Commons gallery labels Berlin Grunewaldturm.JPG as east and Grunewaldturm Gesamtansicht.jpg as west. East photograph pairs the Koenig inscription/black eagle with central and side stairs; the mapped OpenStreetMap stair parts (ways 1525010580, 1540043981, 1540043982, 1540043983, 1544079334) locate those stairs on the northeast forecourt side. Native−Z faces southwest toward Havel/restaurant. Bearing follows the mapped edge; nominal east/west captions are directional descriptions, not due-east claims. Static exterior and visible memorial hall using1899 architectural drawing,2007 mosaic,2008 east facade and2018 statue/portal details. Berlin official heights55m and36m observation floor,4m raised terrace. Original architectural master preserved; reviewed local master adds marble figure, four interior iron portraits, gold/blue eight-rib vault, opposite colored eagle shields, lower-turret foil recesses, paired back glazing, sparse photo-supported antenna equipment and two side flights; erroneous rear main staircase removed. Sculpture posture and broad relief/mosaic forms are medium-fi reconstructions, not measured likenesses or exact ornaments; inscriptions keep documented text through original line glyphs. Stair rises/runs, interior plinth/figure proportions, minor fittings and date-sensitive equipment remain photographic estimates. Hidden internal stair/rooms, detached restaurant, furniture/vegetation and current operations excluded. Terrain contact assumes locally level approach at lower stairs; host must fit terrain without embedding the4m platform. Exact mapped terrace controls position/orientation, not all exterior stair edges. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "grunewald.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Compared the south view before grading with the corrected plan and both sides. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "grunewald.tower",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 125.2,
-    "baseElevation": 79.46,
-    "groundAtAnchor": 79.46,
-    "siteGrades": [],
-    "planM2": 688,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.777,
-      "modelOutsideMapped": 0.22,
-      "centroidOffsetM": 1.2,
-      "buildings": [
-        {
-          "osm": "way/23722446",
-          "id": 35184395811278,
-          "areaM2": 534,
-          "covered": 1
-        },
-        {
-          "osm": "way/109902354",
-          "id": 35184481991186,
-          "areaM2": 606,
-          "covered": 0.05
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.777,
+        "modelOutsideMapped": 0.22,
+        "centroidOffsetM": 1.2,
+        "buildings": [
+          {
+            "osm": "way/23722446",
+            "id": 35184395811278,
+            "areaM2": 534,
+            "covered": 1
+          },
+          {
+            "osm": "way/109902354",
+            "id": 35184481991186,
+            "areaM2": 606,
+            "covered": 0.05
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Grunewald Tower — level ground beneath the building",
+      "anchor": [
+        13.196730627,
+        52.478193956
+      ],
+      "heading": 2.185851134577897,
+      "bounds": [
+        -19,
+        -42,
+        36,
+        26
+      ],
+      "blend": 27,
+      "elevation": 79.2,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u3/u33/grunewald_tower/placement-report.json",
+      "basis": "Use a common 79.2 m terrace grade, the mean of 79.46 and 78.97 at the tower rounded to a decimetre. Include the adjacent connected L-shaped restaurant to avoid burying its east end. Bounds cover both local footprints including the entrance steps, rounded out with 6 m of ground to keep the blend off the walls. Heights and margins approximate."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.3,
-      "gapP95": 1.4,
-      "gapMax": 1.59,
-      "zeroMin": -1.69,
-      "zeroP50": -0.3,
-      "zeroMax": 1.59,
-      "floatingRimShare": 0.31
+    "gridWidthMeters": 125,
+    "original": {
+      "base": 79.45933938026428,
+      "baseR": 78.96566390991211,
+      "structure": 79.45933938026428,
+      "modelMin": 79.45933938026428,
+      "modelMax": 134.45933938026428,
+      "planetGaps": [
+        -1.6853367687804166,
+        -1.1428842278487537,
+        1.5928856259645272
+      ],
+      "regionalGaps": [
+        -1.6580109278340842,
+        -1.1505047629291312,
+        1.6386836070410027
+      ],
+      "baseVertices": 7776,
+      "mappedParts": 2,
+      "nearby": 5
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 78.97,
-      "groundAtAnchor": 78.97,
-      "gapP50": -0.3,
-      "gapMax": 1.64,
-      "zeroMin": -1.66,
-      "zeroP50": -0.3,
-      "zeroMax": 1.64,
-      "floatingRimShare": 0.32
-    }
+    "corrected": {
+      "base": 79.19998466968536,
+      "baseR": 79.19998466968536,
+      "structure": 79.19998466968536,
+      "modelMin": 79.19998466968536,
+      "modelMax": 134.19998466968536,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 7776,
+      "mappedParts": 2,
+      "nearby": 5
+    },
+    "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:1a509e6ae4571f08d6f24669ae8982152740968f9e49823dfb53d9b58e0a0df2"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:8fd9a125f3d9d7686ea09c09296ea79fe7714ddc25d9b6998e41a4a2461878d5"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:0aba12f966429fc66ab55f5ac9ee78605f26ddd9935f0740fd0c3f9d80d86d84"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:7ba642a3c5b7b46c8af9b037397932c9a0f00d771bee006f4b3e7a42f30758f0"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17585-10752",
+        "hash": "sha256:b8d85c29d7535a44e3be2b4db9e5b0bf5fac95be559dd3da871e78adcebbca6e"
+      },
+      {
+        "path": "world-13-4396-2688",
+        "hash": "sha256:6a0c0b21b0b99ffe94d3fdba6702ddea717487e2fdffc1aaf7e770c115faeb39"
+      },
+      {
+        "path": "terrarium-14-8792-5376",
+        "hash": "sha256:b2d74b1eeb81403e4d84cbc517d885ed812bf9fbb3a5fa6ab6e0376d7fd9da09"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped tower terrace (way 23722446, 534 m²) goes and the model stands on it with its square terrace, overlap 0.777, centres 1.2 m apart; the stairs toward the forecourt in the northeast are outside the mapped outline. The restaurant buildings on the west side stay and touch the terrace wall. The base does not fit the slope: the model has no foundation below its zero level, while the ground falls from 1.7 m above it at the entrance stairs to 1.6 m below it at the west corner. The terrace wall hangs 0.5 to 1.6 m free along the southwest and northwest sides (31 % of the rim), and the lower stairs on the northeast side are covered by up to 1.6 m. Both terrains agree on the slope. The wall should go about 2.2 m deeper and the stairs should follow the ground."
+  "notes": "OSM way 23722446 follows the terrace. The three stair runs project into the northeast forecourt on the mapped side. The north view shows their lowest steps clear, and the south view confirms that the western restaurant remains distinct. An initial smaller grade buried part of that adjoining building. The revised level ground includes its footprint, leaving a continuous visible facade."
 }

@@ -1,5 +1,5 @@
 # New Century Global Center
 
-Original medium-fi exterior of the 500 by 400 m Global Center. Its white wave roofs, sea-blue east facade and small white entry canopies support recognition across the four review tiers.
+A deep blue glazed building with a layered silver wave roof, raised corners and a broad louvred entrance facing Tianfu Avenue.
 
-The anchor describes the building center. Facing follows its separately mapped attraction point on the east approach. Native footprint and elevation checks remain pending.
+See [geometry](geometry-review.md), [authoring details](authoring.json) and [open sources](reference-rights/sources.json).

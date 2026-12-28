@@ -1,18 +1,24 @@
-# Amanora Gateway Towers · Open review
+# Gateway Tower 100 in Pune
 
-2026-12-24 · The pages under `firstDraftReferences` in `sources.json` are not openly licensed. The model may rest only on the sources below.
+Reviewed on 26 December 2026.
 
-## Published numbers
+The published registration point of Tower 100 (P52100000380) falls within the stepped wing mapped as OSM way 675214085. Use its long axis and approximate centre. Represent this wing only. The separate registration for 98 and 99 is south of here. The southern end recedes as the building rises, with heights estimated from the published 45 storeys and the OSM level sequence.
 
-- [CTBUH, Amanora Gateway Towers](https://awards-api.skyscrapercenter.com/complex/2519): tower 1 has 43 floors and 148 m, tower 2 has 45 floors and 145 m. Facts only. Read 2026-12-24.
-- [Amanora blog](https://amanora.com/blog/7-things-you-should-know-about-amanora-gateway-towers/): 45 floors, 150 m, two towers of different shape that form an arch, bridge and observation deck on floor 23, architect P&T Singapore. Facts only. Read 2026-12-24.
-- [List of tallest buildings in Pune](https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Pune), CC BY-SA 4.0, gives 165 m and 2021. The lower figure of CTBUH is used, because it agrees with the developer.
+The model covers the registered Tower 100 wing of Amanora Gateway Towers. The lower buildings, including 98 and 99, retain their ordinary map geometry. No open control locates the far end of the developer’s advertised sky bridge.
 
-## Appearance
+The 26 mapped parts end at 35 levels, the developer describes 45 storeys, and the filing lists 46 floors. Normalize the stepped profile to 45 above-ground floors including a broad base. Treat 148 m as an approximate height from the published complex range of 145 to 150 m.
 
-- No openly licensed picture was found. The pictures of the township on Wikimedia Commons date from 2011 to 2019 and show other buildings: [High rises at Amanora Town](https://commons.wikimedia.org/wiki/File:High_rises_at_Amanora_Town_.jpg) (CC BY-SA 4.0, 2019) and [Hotel The Fern, an early morning view](https://commons.wikimedia.org/wiki/File:Hotel_The_Fern_an_early_morning_view.jpg) (CC BY-SA 4.0, 2017). Read 2026-12-24. No fact was taken from them.
+Muted concrete, blue-grey glazing, painted rails and regular bays are generic estimates. The tower is bright compared to the shaded strip in Sentinel-2 data. No open close-up resolves the balcony pattern, colours, upper setbacks or roof equipment.
 
-## Place
+The point lies about 8 m from the model centre, within the OSM polygon. Compare the long northwest shadow on 24 December 2026 with the predominantly westward shadow on 2 June 2024. In each case it extends well beyond the outline. It supports a dominant tall volume here, without resolving an exact height or identifying the heights of the neighbouring buildings. The north and east drive centre lines overlap the edge of the simplified map polygon. Clip the model inward there, ending at local x = −59 m and z = −11 m. The smaller setbacks at each level follow the southern ends of the mapped parts, rounded and interpolated.
 
-- OpenStreetMap contributors, Open Database License (ODbL) 1.0, read 2026-12-24: no object carries the name of the towers. Two unnamed outlines stand just north of the registered point. [Way 675214085](https://www.openstreetmap.org/way/675214085) has 26 building parts that rise in steps from 1 floor in the south to 35 floors in the north, and [way 359942617](https://www.openstreetmap.org/way/359942617) beside it is a plain outline of two joined bars. A stepped building fits the words of the developer about unusual shapes, but 35 floors do not fit the published 43 and 45, and nothing confirms that these are the Gateway Towers. The Future Towers of MVRDV are a different building, [way 359969704](https://www.openstreetmap.org/way/359969704), about 650 m to the east.
-- The anchor is still the point of the building register, so the record stays a draft.
+- [CTBUH](https://awards-api.skyscrapercenter.com/complex/2519), Public facts only. Heights and floors of both towers.
+- [Amanora Park Town](https://amanora.com/blog/7-things-you-should-know-about-amanora-gateway-towers/), Public facts only. Bridge on floor 23, two towers of different shape, architect.
+- [Square Yards, transcription of MahaRERA](https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000380), Published text facts only. Tower 100, the registration coordinates and 46 floors recorded in the filing.
+- [Amanora Park Town](https://amanora.com/blog/make-way-for-gateway-s-new-towers/), Published text facts only. Crescent description, 45 storeys and separate towers 98 and 99.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/way/675214085), ODbL 1.0. Stepped parent outline, parts 1250299971 to 1250299996, roads 1123597658 and 1393748610 and the separate site 1410295312.
+- [Copernicus Sentinel-2](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2018/4/S2A_43QCA_20180405_0_L2A/TCI.tif), Contains modified Copernicus Sentinel data (2018), open access under the Copernicus Sentinel Data Legal Notice.. 10 m visual band. Compare seasonal shadow direction and broad light roof return against the surrounding blocks. The outlines and heights come from the map and published text.
+- [Copernicus Sentinel-2](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2020/2/S2A_43QCA_20200224_1_L2A/TCI.tif), Contains modified Copernicus Sentinel data (2020), open access under the Copernicus Sentinel Data Legal Notice.. 10 m visual band. Compare seasonal shadow direction and broad light roof return against the surrounding blocks. The outlines and heights come from the map and published text.
+- [Copernicus Sentinel-2](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2024/6/S2A_43QCA_20240602_0_L2A/TCI.tif), Contains modified Copernicus Sentinel data (2024), open access under the Copernicus Sentinel Data Legal Notice.. 10 m visual band. Compare seasonal shadow direction and broad light roof return against the surrounding blocks. The outlines and heights come from the map and published text.
+- [Copernicus Sentinel-2](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2026/3/S2B_43QCA_20260319_0_L2A/TCI.tif), Contains modified Copernicus Sentinel data (2026), open access under the Copernicus Sentinel Data Legal Notice.. 10 m visual band. Compare seasonal shadow direction and broad light roof return against the surrounding blocks. The outlines and heights come from the map and published text.
+- [Copernicus Sentinel-2](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2026/12/S2B_43QCA_20261224_1_L2A/TCI.tif), Contains modified Copernicus Sentinel data (2026), open access under the Copernicus Sentinel Data Legal Notice.. 10 m visual band. Compare seasonal shadow direction and broad light roof return against the surrounding blocks. The outlines and heights come from the map and published text.

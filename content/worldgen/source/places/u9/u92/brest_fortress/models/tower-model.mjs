@@ -261,7 +261,7 @@ function thirst(out, piece, d) {
     [[2.22, 0.91, 8.48], [1.51, 0.69, 1.25], 1.04],
     [[-2.18, 1.13, 3.49], [1.24, 1.04, 2.45], 0.93],
   ];
-  for (const [p, r, v] of d === 0 ? parts.slice(0, 3) : parts)
+  for (const [p, r, v] of d === 0 ? parts.slice(0, 2) : parts)
     localStone(out, P, 'concrete', p, r, tint('concrete', v), d);
   if (d >= 1) {
     const details = [
@@ -394,13 +394,7 @@ export function buildTowerLevel(out, level) {
   const detail = ['skyline', 'district', 'street', 'closeup', 'master'].indexOf(level);
   if (detail < 0) throw new Error(`Unknown Brest Fortress level ${level}`);
   for (const gate of layout.gates) gateModel(out, gate, detail);
-  for (const part of layout.buildings)
-    if (
-      detail > 0 ||
-      part.kind !== 'ruin' ||
-      ['whitePalace', 'starCasemates', 'kholmEastRuins'].includes(part.name)
-    )
-      masonry(out, part, detail);
+  for (const part of layout.buildings) masonry(out, part, detail);
   for (const piece of layout.pieces) {
     const build = { church, bayonet, courage, thirst, eternalFlame: flameAndSlabs }[piece.name];
     build(out, piece, detail);
@@ -428,7 +422,7 @@ function gateModel(out, gate, d) {
   const w = width / 2,
     half = depth / 2;
   const archWidth = kholm ? 2.74 : 2.4;
-  const arcCount = d === 0 ? 5 : d === 1 ? 8 : 14;
+  const arcCount = d === 0 ? 4 : d === 1 ? 8 : 14;
   const crown = kholm ? 4.1 : 3.55;
   const arc = Array.from({ length: arcCount + 1 }, (_, i) => {
     const alpha = (i * Math.PI) / arcCount;
@@ -718,7 +712,7 @@ function masonry(out, part, d) {
     earth = kind === 'earth',
     slot = earth ? 'concrete' : 'brick';
   const roofSlot = earth ? 'concrete' : ruined ? 'brick' : 'roof';
-  const contour = d === 0 && points.length >= 10 ? points.filter((_, i) => i % 2 === 0) : points;
+  const contour = d === 0 && points.length >= 9 ? points.filter((_, i) => i % (points.length > 17 ? 3 : 2) === 0) : points;
   const base = contour.map(([x, y, z]) => [x, y - 1.55, z]);
   const upper = contour.map(([x, y, z], i) => [
     x,
@@ -815,7 +809,7 @@ function masonry(out, part, d) {
 function church(out, piece, d) {
   const { position, front } = piece;
   const P = at(position, front),
-    sides = d === 0 ? 6 : d === 1 ? 12 : d === 2 ? 16 : 22;
+    sides = d === 0 ? 5 : d === 1 ? 12 : d === 2 ? 16 : 22;
   const ring = (y, rx, rz, v = 0) =>
     radialRing(y, rx, rz, sides, [0, v]).map(([x, h, z]) => P(x, h, z));
   const block = (slot, w, depth, y, h, offset, color) =>

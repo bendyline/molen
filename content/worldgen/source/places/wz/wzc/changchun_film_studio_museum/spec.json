@@ -19,24 +19,40 @@
   "sourceFacts": {
     "designScope": "principal original studio front"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Fit the museum building on the northwest side of the studio forecourt, excluding the separate cinema and gate. Use the 97 m frontage and a 19 m deep range with a narrow rear return. The entrance, two tall levels and estimated 19 m parapet are schematic. Include the low attached end blocks and shorten the rear projection to leave the separate cinema in place.",
   "referencePages": [
-    "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tg/art/2020/art_0b5d2011047246ccb08661443e65a077.html",
-    "https://you.ctrip.com/travels/changchun216/3991329.html",
-    "https://mapcarta.com/W1484011527",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1484011513",
+    "https://www.openstreetmap.org/way/1484011531",
+    "https://www.openstreetmap.org/way/1484011532",
+    "https://www.openstreetmap.org/way/1484011506",
+    "https://www.openstreetmap.org/way/1484011512",
+    "https://www.openstreetmap.org/way/1484011514",
+    "https://commons.wikimedia.org/wiki/File:Dong_Cunrui_-_Changchun_Film_Studio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E5%BD%B1%E5%A4%A7%E9%97%A8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Changchun_Film_Studio_-_statue.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2B_51TXJ_20260904_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260911_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260918_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       125.28599,
       43.86124
     ],
-    "heading": 0,
+    "heading": -2.364,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1484011527",
+    "source": "https://www.openstreetmap.org/way/1484011513",
     "sourceDocument": "site-reference.json",
-    "note": "The OSM named museum way locates the old urban studio. The film-themed park and modern cinema nearby are separate structures."
+    "note": "Fit the museum building on the northwest side of the studio forecourt, excluding the separate cinema and gate. Use the 97 m frontage and a 19 m deep range with a narrow rear return. The entrance, two tall levels and estimated 19 m parapet are schematic. Include the low attached end blocks and shorten the rear projection to leave the separate cinema in place. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 234.5,
+    "datum": "sea-level",
+    "bounds": [
+      125.28519398,
+      43.86067061,
+      125.28678602,
+      43.86180939
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -90,8 +106,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Fit the museum building on the northwest side of the studio forecourt, excluding the separate cinema and gate. Use the 97 m frontage and a 19 m deep range with a narrow rear return. The entrance, two tall levels and estimated 19 m parapet are schematic. Include the low attached end blocks and shorten the rear projection to leave the separate cinema in place.",
+    "The studio statue view shows red brickwork, dark rectangular window openings and light stone. The pale gate sits apart. Keep the masonry muted and the roof grey under the light seen in the satellite crops.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -111,13 +128,13 @@
     {
       "name": "studio-entry",
       "position": [
-        26,
+        1,
         8,
-        54
+        42
       ],
       "lookAt": [
-        0,
-        11,
+        -15,
+        9,
         8
       ],
       "fov": 52
@@ -141,20 +158,20 @@
     "optimize": false
   },
   "size": [
-    90,
-    18.719999313354492,
-    41.27000045776367
+    122.83710098266602,
+    20.219999313354492,
+    29.33639907836914
   ],
   "actualBounds": {
     "min": [
-      -45,
-      0,
-      -19.270000457763672
+      -63.48929977416992,
+      -1.5,
+      -17.172399520874023
     ],
     "max": [
-      45,
+      59.347801208496094,
       18.719999313354492,
-      22
+      12.163999557495117
     ]
   },
   "sharedSurfaces": [
@@ -185,10 +202,20 @@
     }
   ],
   "mesh": {
-    "triangles": 6012,
-    "vertices": 12044,
+    "triangles": 7156,
+    "vertices": 14332,
     "materials": 6,
-    "bytes": 509384,
-    "sha256": "sha256:4c7ff7e2256c1423340c052f6e1c18eb258d53d1fae959778f04d4d22d1f067b"
+    "bytes": 605532,
+    "sha256": "sha256:ea9fe9c17b423b220097410420a6f4460dc744cfeb49277ca14a9c1363a46e50"
+  },
+  "mediumFiContext": {
+    "scale": 1.7,
+    "focus": {
+      "center": [
+        -15,
+        8,
+        0
+      ]
+    }
   }
 }

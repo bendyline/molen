@@ -1,0 +1,315 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.legion_of_honor",
+  "inputHash": "sha256:e3792de3c915803caef58a17897dceea87f3677075ab4f0dcf7b48dbec4b287a",
+  "sourceHash": "sha256:1763b813d8b4527920ed5bb3e1b07581f78d26d475849e8cd756a046afdd33d1",
+  "runtimeHash": "sha256:9d4a66e0e2de7cd9552569b12be1c13b905fbf378b92c073c480223d65a23305",
+  "placementHash": "sha256:2e634be39230df299c50e02fa3cc186f6110f415fb917a6700d0d346d37a9c83",
+  "entry": {
+    "id": "legion.of.honor",
+    "title": "Legion of Honor",
+    "asset": "molen.worldgen.structure.legion_of_honor",
+    "anchor": [
+      -122.500842,
+      37.784466
+    ],
+    "heading": 0.715585,
+    "datum": "sea-level",
+    "elevation": 116.7,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2468251",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "groundCutout": {
+      "outline": [
+        [
+          10.5,
+          -18.4
+        ],
+        [
+          57.4,
+          -18.4
+        ],
+        [
+          57.4,
+          16.6
+        ],
+        [
+          10.5,
+          16.6
+        ]
+      ],
+      "basis": "The court is paved at 117.05 m; the map's ground lies between 115 and 116.8 m there."
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -30.6,
+          -32
+        ],
+        [
+          60.3,
+          -32
+        ],
+        [
+          60.3,
+          30.7
+        ],
+        [
+          -30.6,
+          30.7
+        ],
+        [
+          -30.6,
+          8
+        ],
+        [
+          -35.5,
+          5
+        ],
+        [
+          -37.4,
+          -0.8
+        ],
+        [
+          -35.5,
+          -6.6
+        ],
+        [
+          -30.6,
+          -9.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.5013431,
+      37.7840769,
+      -122.5000958,
+      37.7850393
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Replaces the museum and the open court inside it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.715585,
+    "anchor": [
+      -122.500842,
+      37.784466
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -28.93,
+          29.06,
+          -0.2,
+          3.83,
+          4.48
+        ],
+        [
+          -28.93,
+          28.85,
+          -0.2,
+          3.82,
+          4.48
+        ],
+        [
+          -28.93,
+          -30.46,
+          -0.2,
+          3.39,
+          4.41
+        ],
+        [
+          -28.93,
+          -30.25,
+          -0.2,
+          3.38,
+          4.41
+        ],
+        [
+          -28.85,
+          5.85,
+          -0.2,
+          3.24,
+          2.78
+        ],
+        [
+          -29.06,
+          5.85,
+          -0.2,
+          3.24,
+          2.79
+        ],
+        [
+          12.8,
+          17.25,
+          -0.2,
+          2.91,
+          1.19
+        ],
+        [
+          12.8,
+          17.04,
+          -0.2,
+          2.89,
+          1.13
+        ],
+        [
+          58.33,
+          29.06,
+          -0.2,
+          2.63,
+          2.26
+        ],
+        [
+          58.33,
+          28.85,
+          -0.2,
+          2.62,
+          2.24
+        ],
+        [
+          -29.06,
+          -7.35,
+          -0.2,
+          2.62,
+          2.52
+        ],
+        [
+          -28.85,
+          -7.35,
+          -0.2,
+          2.61,
+          2.51
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 4.480966137905355,
+          "half": -1,
+          "probes": 79,
+          "below": 46,
+          "maxEmbed": 3.560866421064972,
+          "minY": 110.39999980926514
+        },
+        {
+          "maxGap": 2.9109304920925325,
+          "half": 1,
+          "probes": 121,
+          "below": 33,
+          "maxEmbed": 5.478926864626871,
+          "minY": 110.39999980926514
+        }
+      ],
+      "base": 116.7,
+      "baseR": 116.7,
+      "structure": 116.7,
+      "modelMin": 110.39999980926514,
+      "modelMax": 135.59999961853026,
+      "planetGaps": [
+        -5.873767764526562,
+        0.22650317040729817,
+        3.8309116529907925
+      ],
+      "regionalGaps": [
+        -5.478926864626871,
+        0.11326044725861095,
+        4.487452959050827
+      ],
+      "baseVertices": 2216,
+      "mappedParts": 1,
+      "nearby": 3
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5233,
+          "z": 12664
+        }
+      ],
+      "gridHash": "sha256:668d282bf23b6171be93febe3610c1d71de46c092fb82dcfc62fbf127077dc67",
+      "withinFiveCentimetresOrBelow": 33,
+      "count": 33,
+      "largestSignedDeltaMetres": -2.28
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5233-12664",
+      "hash": "sha256:ba203ddf3e1d15d16bc2c476c1f857922370567ff3d6fd1e05b3d5155e7d75d3"
+    },
+    {
+      "path": "world-13-1308-3166",
+      "hash": "sha256:8c1c4c0eea3fbb0e182b59e9d9626a31d064213a6ef528304df2694989cefc3a"
+    },
+    {
+      "path": "terrarium-14-2616-6332",
+      "hash": "sha256:30f36f2147e7a5e27e2b9e031b23f8706cf60efbc767de653d190c8d9060f2e2"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:d136fa556eddfe00117accb2429fbf1103b89f960d03f8bf437c0811d356354e",
+      "camera": {
+        "eye": [
+          0,
+          916.7,
+          0
+        ],
+        "look": [
+          0,
+          124.22,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:578e2386c91a42198281bc2f713118d4d5f81725886c204c68850b4a6a1cc40d",
+      "camera": {
+        "eye": [
+          186.58958583670056,
+          206.8272,
+          91.88463850899426
+        ],
+        "look": [
+          0,
+          124.22,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3f48ebb45870f4d2c6806d6eba4ef1d0ce09039a93e570022b733c7e6994e0cc",
+      "camera": {
+        "eye": [
+          -186.58958583670056,
+          206.8272,
+          -91.88463850899426
+        ],
+        "look": [
+          0,
+          124.22,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The gate and rotunda lie on the diagonal court axis. The opening around the sunken court clears when visible and closes on hide. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

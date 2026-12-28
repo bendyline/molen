@@ -1,0 +1,421 @@
+{
+  "id": "riverside_church",
+  "planId": "riverside_church",
+  "title": "Riverside Church",
+  "assetId": "molen.worldgen.structure.riverside_church",
+  "wikidataId": "Q1156586",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.962957,
+    "latitude": 40.811908
+  },
+  "visualBrief": "A Gothic church of buff Indiana limestone in Morningside Heights (Henry C. Pelton with Allen & Collens, 1927-1930), modelled on Chartres. The 392 ft bell tower steps back in heavy corner buttresses past paired lancets and round-arched galleries to an eight-sided crown of open arches, gablets and pinnacles. The nave of five bays, twin lancets under rosettes between tall buttresses, ends in a seven-sided apse. South of the tower a front with polygonal turrets, a gabled chapel, the plain Martin Luther King Jr. Wing of 1959, the fieldstone gymnasium, and a cloister passage to the turreted entrance on Claremont Avenue.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr7/riverside_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_007_008_combined.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_York_-_Grant's_Tomb_and_Riverside_Church_(4624457200).jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_Mar_2026_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_Mar_2026_25.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_Mar_2026_29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_Mar_2026_41.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_Mar_2026_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Die_neugotische_Riverside_Church_auf_den_Morningside_Heights_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riverside_Church_-_West_121st_Street.jpg",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/Riverside_Church"
+  ],
+  "dimensions": [
+    {
+      "fact": "The tower rises 392 ft (119.5 m); built 1927-1930, south wing 1959; chancel wall of seven bays",
+      "source": "https://en.wikipedia.org/wiki/Riverside_Church"
+    },
+    {
+      "fact": "Mapped church 95 m long with a height of 120.1 m; south wing 45 x 44 m at 39.8 m; gymnasium 6.8 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights scaled from a telephoto across the Hudson and a photograph from the south-east: gallery 49 m, twin lancets 63-80 m, bells 95-104 m, parapet 114 m, nave parapet 31 m, ridge 43 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Riverside_Church_007_008_combined.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 36,
+    "anchor": [
+      -73.962957,
+      40.811908
+    ],
+    "heading": 1.059415,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.9637653,
+      40.8111098,
+      -73.9626002,
+      40.8124729
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -83.2,
+          -31.4
+        ],
+        [
+          -38.2,
+          -31.4
+        ],
+        [
+          -38.2,
+          -32.4
+        ],
+        [
+          53.8,
+          -32.4
+        ],
+        [
+          53.8,
+          -26
+        ],
+        [
+          56.6,
+          -21
+        ],
+        [
+          58.4,
+          -15
+        ],
+        [
+          58.4,
+          -10
+        ],
+        [
+          56.8,
+          -4
+        ],
+        [
+          56.8,
+          2.6
+        ],
+        [
+          44.5,
+          5
+        ],
+        [
+          4.6,
+          5
+        ],
+        [
+          4.6,
+          15.2
+        ],
+        [
+          -10.8,
+          15.2
+        ],
+        [
+          -10.8,
+          33
+        ],
+        [
+          -20,
+          33
+        ],
+        [
+          -20,
+          11.4
+        ],
+        [
+          -38.4,
+          11.4
+        ],
+        [
+          -38.4,
+          16.9
+        ],
+        [
+          -43.2,
+          16.9
+        ],
+        [
+          -43.2,
+          33
+        ],
+        [
+          -83.2,
+          33
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/40.81191/-73.96296",
+    "notes": "The origin lies in the nave beside the tower; +X runs uptown. The ground falls from 36.5 m on Riverside Drive to about 33 m at the north-east corner: no grade, walls go down to 30.5 m. The outline takes in the church, the south wing and the gymnasium; the garden between them and the seminary building stay."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr7/riverside_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "rough": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-east",
+      "position": [
+        -105,
+        10,
+        95
+      ],
+      "lookAt": [
+        -5,
+        48,
+        -10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "riverside-drive",
+      "position": [
+        -60,
+        8,
+        -125
+      ],
+      "lookAt": [
+        -5,
+        45,
+        -10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "west-portal",
+      "position": [
+        -12,
+        4,
+        -62
+      ],
+      "lookAt": [
+        -8,
+        20,
+        -20
+      ],
+      "fov": 60
+    },
+    {
+      "name": "apse",
+      "position": [
+        105,
+        12,
+        -70
+      ],
+      "lookAt": [
+        25,
+        25,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "crown",
+      "position": [
+        40,
+        95,
+        -60
+      ],
+      "lookAt": [
+        -8,
+        100,
+        -13
+      ],
+      "fov": 30
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs scaled by the published tower height and may be off by about 1 m on the tower and 0.5 m lower down.",
+    "The mapped outline ends about 3 m short of the aisles along Riverside Drive; three orthophotos agree on the wider base, which is what is drawn.",
+    "Carving is reduced to plain figures, tracery to simple rings and mullions; the many small niches of the tower are hinted at with a few needles.",
+    "The seminary building next door, the garden, fences, trees and street furniture are not part of the model; rooms are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -81.54000091552734,
+      -5.5,
+      -30.983692169189453
+    ],
+    "max": [
+      55.988067626953125,
+      119.5,
+      32.15000915527344
+    ]
+  },
+  "size": [
+    137.52806854248047,
+    125,
+    63.13370132446289
+  ],
+  "mesh": {
+    "triangles": 53605,
+    "vertices": 106733,
+    "materials": 5,
+    "bytes": 4488920,
+    "sha256": "sha256:9c63bc18e5b860afbaa277e49127617f6d27f3e890cb821f2c56d37e583bae9f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

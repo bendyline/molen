@@ -1,62 +1,329 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.padre_tembleque_tecajete_arcade",
-  "inputHash": "sha256:2085bceb1a5893e1a7ab03d0b6067bd6c07b1e50cc14d6dd69bf27e9660feaa5",
-  "sourceHash": "sha256:a8996cc140df4b7394efdc12558e7c1e74e70d46896288dbb844de199c88140c",
-  "runtimeHash": "sha256:a4b81af7a92225eaeb56232172041c3d1886b0f1f2b70c93553aa6a83075a0c8",
-  "placementHash": "sha256:42e0f42510e05516587f3fc95fe74bf7b2bd441d56769f1826b37c5b014e11fc",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:c6f1bb1f32ba764e4432eef6710c29f1c3df75a9ae3bd51f832c3dbe82e6f91c",
+  "sourceHash": "sha256:ff04eb8dcd1477af626be053a99fe6b13a44c5635d98fbc0063758d0cea63cc2",
+  "runtimeHash": "sha256:ca79db45a0f3a4376dd06cc36313e0a3e0a4830faecf12880759996cff138719",
+  "placementHash": "sha256:5b985cb14e650db5b855b7d2219c032f0665179ea09c448b82a206b7e343bfe3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "padre-tembleque-tecajete-arcade",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "padre-tembleque-tecajete-arcade",
-    "status": "draft",
+  "entry": {
+    "id": "padre-tembleque-tecajete-arcade",
+    "title": "Padre Tembleque Aqueduct — Tecajete",
+    "asset": "molen.worldgen.structure.padre_tembleque_tecajete_arcade",
+    "anchor": [
+      -98.62314999724775,
+      19.92458328798015
+    ],
+    "heading": -0.6256826739222607,
+    "orientation": "fixed",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 2531.57,
-    "groundAtAnchor": 2531.7,
-    "siteGrades": [],
-    "planM2": 1062,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "elevation": 2530.8,
+    "bounds": [
+      -98.62410321802298,
+      19.923361900563652,
+      -98.62199494164521,
+      19.92606728981675
+    ],
+    "minLevel": 13,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2840764",
+      "names": [
+        "Padre Tembleque Aqueduct — Tecajete",
+        "Arquería de la Hacienda Santa María Tecajete"
+      ],
+      "maxDistance": 300
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "source": "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "note": "Published UTM zone 14Q reference point 539439.44 E, 2203179.93 N converted assuming WGS84. The line to the documented divider (539344 E, 2203048 N) follows the surface channel southwest from the hacienda. It sets the south end of the model. The modern track (OSM way 1471090519) and former railway (way 175700799) cross at stations 204.78 m and 194.34 m. The pier spacing is estimated around these controls. Approximate position and heading from the reference point and INEGI sheet E14B12a. Allow tens of metres for point and map uncertainty. 55 round openings of 4.8 m in a 363 m run. Pitch 6.35 m, centred on the active track at opening 32. Openings 30 and 31 shift 0.9 and 0.45 m south to clear the abandoned railway. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road."
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The line work in plan shows open map features. The additional Tecajete views trace the OSM centerlines on the terrain. For each foundation, sample the four corners at its base elevation, including corners above the model origin. The count and minimum cover use the lower of the two grids. See reference-rights/open-review.md for the survey, control points and limits of the evidence.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:913159709cec32583836dc53aec3fe251dce96a1f3b8580e78fdf80ec18ea896",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.26,
-      "gapP95": 0.79,
-      "gapMax": 1.47,
-      "zeroMin": -8.62,
-      "zeroP50": -2.31,
-      "zeroMax": 2.88,
-      "floatingRimShare": 0.13
+    "terrain": {
+      "fixtureHash": "sha256:57602addffaca5da98f25d68ed37b819906943e5286ffcce4a508672b2d7dde5",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:7025fd9c9d36d186dab4908e25483248d624b041853dbeb12af0689afd43b1f9",
+          "camera": {
+            "eye": [
+              0,
+              6030.8,
+              0
+            ],
+            "look": [
+              0,
+              2534.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e01e89fee9c7c03eb6c22d84329d325f1d4a1f898919430cf5957049c2e5e004",
+          "camera": {
+            "eye": [
+              325.20470078179295,
+              2738.8880000000004,
+              484.9322479825657
+            ],
+            "look": [
+              0,
+              2534.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:013382f1cd19e9a894d691701927a14f79ee9f58e74b45ff0838f972b84ac175",
+          "camera": {
+            "eye": [
+              -325.20470078179295,
+              2738.8880000000004,
+              -484.9322479825657
+            ],
+            "look": [
+              0,
+              2534.8,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2531.57,
-      "groundAtAnchor": 2531.46,
-      "gapP50": -0.68,
-      "gapMax": 0.08,
-      "zeroMin": -8.36,
-      "zeroP50": -2.15,
-      "zeroMax": 2.83,
-      "floatingRimShare": 0
+    "detail": {
+      "fixtureHash": "sha256:0c1a86fb945d71d9f113b1860818c0e408479ffb28ce547f718b38628eb5fa41",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:87f3a538621791078bc89b6ad93646e7e75c9df6203de3f1d6e1b729c5306f47",
+          "camera": {
+            "eye": [
+              -432.0283690874145,
+              2668.55,
+              -164.4556443533295
+            ],
+            "look": [
+              10.561625804588845,
+              2536.05,
+              -14.617702157447422
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:168869eac35845e59def7a5bc47adfc293c749fce7293d426c58018f08c035e0",
+          "camera": {
+            "eye": [
+              0.34956915999788407,
+              2549.4809,
+              16.591205310416072
+            ],
+            "look": [
+              -3.070859759696219,
+              2541.4809,
+              4.250189711798578
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:208072a7738acea8ebb479f3917532c75debc87032376ef181d17d296691b8de",
+          "camera": {
+            "eye": [
+              -15.365137538368895,
+              2532.9474,
+              -0.9315796675577879
+            ],
+            "look": [
+              -3.070859759696219,
+              2536.8641500000003,
+              4.250189711798578
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:cdf9765c9b80c7bfaf691a9eca52350732ded611a493f9f8346f90dcb1244935",
+          "camera": {
+            "eye": [
+              -5.258942391476731,
+              2533.2474,
+              0.4485723722310535
+            ],
+            "look": [
+              -3.070859759696219,
+              2533.5474000000004,
+              4.250189711798578
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:98182caac24d1117369c3f9bc0e0febbb8d8dc25d56275461cef56c55a70b3e4",
+          "camera": {
+            "eye": [
+              125.31922357121283,
+              2546.8,
+              -135.88164467472555
+            ],
+            "look": [
+              109.82942961282934,
+              2540.8,
+              -152.00821539285488
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:2a6490a5d4980f91547f657d4e489842f341f78f90d27285f3b20200f61c1274",
+          "camera": {
+            "eye": [
+              9.221976740246557,
+              2535.3,
+              11.141456143716201
+            ],
+            "look": [
+              -3.071152585076184,
+              2536.3,
+              4.2505949935485345
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:1c7cc44a59985c8c20ba60454b9de76169d113e13f12d4106c6a04a2b1079be8",
+          "camera": {
+            "eye": [
+              -10.16723991494451,
+              2533.8,
+              -11.540677298666624
+            ],
+            "look": [
+              3.042455697839584,
+              2535.2000000000003,
+              -4.210877382052754
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The placement stays a draft. OpenStreetMap has no aqueduct, canal, wall or building of this arcade near the approximate locality; of the arcades of this aqueduct only the one at Tepeyahualco is mapped. No open source at hand gives the line or the ends of this arcade, so its north-south line is only a stand-in and nothing in the record was changed. On the planet terrain a seventh of the rim stands above the ground, by up to 1.5 m; on the regional terrain by at most 0.1 m."
+  "checks": {
+    "foundationCorners": 224,
+    "minimumCover": 0.6503886659024829,
+    "crossings": [
+      {
+        "feature": "way/175700799",
+        "railway": "abandoned",
+        "coordinate": [
+          0,
+          -5.1952
+        ],
+        "station": 194.3388,
+        "terrain": -0.4195,
+        "bay": 29,
+        "inOpening": true,
+        "offset": 1.3613,
+        "clearance": 10.1667
+      },
+      {
+        "feature": "way/1471090519",
+        "highway": "track",
+        "coordinate": [
+          0,
+          5.2435
+        ],
+        "station": 204.7775,
+        "terrain": 0.4474,
+        "bay": 31,
+        "inOpening": true,
+        "offset": 0,
+        "clearance": 10.1033
+      }
+    ],
+    "features": [
+      "way 1471090519 v1",
+      "way 175700799 v21"
+    ],
+    "base": 2530.8,
+    "baseR": 2530.8,
+    "structure": 2530.8,
+    "contacts": [
+      {
+        "maxGap": 0.27840206668861356,
+        "half": -1,
+        "probes": 132,
+        "below": 75,
+        "maxEmbed": 1.208887769658304,
+        "minY": 2527.56591796875
+      },
+      {
+        "maxGap": 0.2968117519435509,
+        "half": 1,
+        "probes": 132,
+        "below": 84,
+        "maxEmbed": 1.2365224810955624,
+        "minY": 2527.56591796875
+      }
+    ],
+    "planetGaps": [
+      -2.5077465386511903,
+      -0.707555097097611,
+      0.5768410488185509
+    ],
+    "regionalGaps": [
+      -2.459516487306246,
+      -0.6430571312653228,
+      0.5482072753161447
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-7406-14532",
+      "hash": "sha256:b9b46afa5f28dca4a844c84b3ee0db4aa9f2f359c138615563f16fa7fadef2bc"
+    },
+    {
+      "path": "hd-15-7406-14533",
+      "hash": "sha256:ea773d34cddee2b5e3bd6c9801235cdca8b5eac1b1f73c38fee410b80bbce8a7"
+    },
+    {
+      "path": "hd-15-7407-14532",
+      "hash": "sha256:08cf142e3cf4afda84ab32063034d3ed764ba0a757ad263527a306fef69926f3"
+    },
+    {
+      "path": "hd-15-7407-14533",
+      "hash": "sha256:3be21a7da4199840ca07b41a83374cc899dc5cec207c295f78a47e7d72fc3628"
+    },
+    {
+      "path": "world-13-1851-3633",
+      "hash": "sha256:20550745fad4777b143acd30328b2c9907be5ae197375bf44200d52dcee99977"
+    },
+    {
+      "path": "terrarium-14-3703-7266",
+      "hash": "sha256:0b408f396fae0362d5f1e1638933ffa156c9b59bb4099343a0514dc2e207d8c7"
+    }
+  ],
+  "notes": "Published UTM zone 14Q reference point 539439.44 E, 2203179.93 N converted assuming WGS84. The line to the documented divider (539344 E, 2203048 N) follows the surface channel southwest from the hacienda. It sets the south end of the model. The modern track (OSM way 1471090519) and former railway (way 175700799) cross at stations 204.78 m and 194.34 m. The pier spacing is estimated around these controls. Approximate position and heading from the reference point and INEGI sheet E14B12a. Allow tens of metres for point and map uncertainty. 55 round openings of 4.8 m in a 363 m run. Pitch 6.35 m, centred on the active track at opening 32. Openings 30 and 31 shift 0.9 and 0.45 m south to clear the abandoned railway. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road. The plan and both oblique views keep the neighbouring buildings. All 224 foundation corners reach both grids by at least 0.65 m. Two detail views follow the mapped centerlines. The track crosses near the center of opening 32 and the abandoned line to one side of opening 30. Estimated vertical clearance above the higher grid is 10.10 and 10.17 m respectively. These are model checks only."
 }

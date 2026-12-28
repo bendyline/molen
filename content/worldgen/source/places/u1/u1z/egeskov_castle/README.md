@@ -21,7 +21,7 @@ Six existing shared256-square graphs,linear tints and central metric UV repeats.
 
 ## Model and axes
 
-15,115 triangles; 45,345 vertices; 7 material groups; 1,818,008 bytes. Native bounds: -62.840, -0.400, -22.635 to 43.778, 34.200, 35.210. Source hash: `sha256:a09619d2fe2fd345978838c671278e9dcebc295e7cfcf3a6f0e60884217552c4`.
+16,442 triangles; 49,326 vertices; 7 material groups; 1,977,248 bytes. Native bounds: -62.840, -0.400, -22.635 to 43.778, 34.200, 35.210. Source hash: `sha256:bb50160e75ef7b38c3684a6fed7d6fb8186d40de255d3ffab15fd240405c4434`.
 
 {"up":"+Y","front":"West stair tower and portal; native +X east/+Z south with plan rotation baked","longitudinal":"+Z approximately south along twin longhouses","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

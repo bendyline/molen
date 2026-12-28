@@ -1,4 +1,5 @@
 /** Complete Zhanqiao deck and Huilan Pavilion, original native perimeters and CC0 exterior controls. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -675,7 +676,7 @@ function build(o, _f, d = 3) {
   pavilion(o, d);
   lamps(o, d);
 }
-export const zhanqiaoSkyline = (o, f) => build(o, f, 0);
+export const zhanqiaoSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
 export const zhanqiaoDistrict = (o, f) => build(o, f, 1);
 export const zhanqiaoStreet = (o, f) => build(o, f, 2);
 export const zhanqiaoPierModel = {

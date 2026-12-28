@@ -1,0 +1,290 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daegu_opera_house",
+  "inputHash": "sha256:1edde10ab696b419aed946d653deb6e8929f57875e2108bd0ac417487eda49b8",
+  "sourceHash": "sha256:13fed54caa02e1a6073e557aa0e85be212db47bb0038cc211cc7b3d52e11e68a",
+  "runtimeHash": "sha256:d767b3e1c5c12b78161a8ff50011db98e835b151e5d0715c6f5e8d0a562814af",
+  "placementHash": "sha256:5be6fe5de301b5f67269676c3272e96ca847978d82cb9d2a79284991dd34bddc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "daegu.opera.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "daegu.opera.house",
+    "title": "Daegu Opera House",
+    "asset": "molen.worldgen.structure.daegu_opera_house",
+    "anchor": [
+      128.5921,
+      35.88344
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "elevation": 35.38,
+    "minLevel": 15,
+    "source": "https://www.openstreetmap.org/way/55052954",
+    "mapIdentity": {
+      "wikidata": "Q5208200",
+      "names": [
+        "Daegu Opera House",
+        "대구오페라하우스"
+      ]
+    },
+    "note": "The grand-piano lobby and theater follow the retained named shell. The forecourt, annex and Hoam-ro retain their mapped routes.",
+    "bounds": [
+      128.59159208177385,
+      35.883074082486075,
+      128.59260135058628,
+      35.883799951279656
+    ],
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.30066,
+          21.86239
+        ],
+        [
+          -27.51154,
+          -34.50366
+        ],
+        [
+          38.53108,
+          -16.60199
+        ],
+        [
+          36.11194,
+          -5.95776
+        ],
+        [
+          40.70831,
+          -6.19968
+        ],
+        [
+          39.98257,
+          0.57393
+        ],
+        [
+          38.53108,
+          5.41221
+        ],
+        [
+          37.56342,
+          10.2505
+        ],
+        [
+          33.20896,
+          23.79771
+        ],
+        [
+          24.25813,
+          31.05514
+        ],
+        [
+          11.9205,
+          35.16768
+        ]
+      ],
+      "minimumCoverage": 0.995,
+      "basis": "Exact W55052954 performance hall only. Independent annex, roadway, and public forecourt remain native."
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at zero within 1 mm for the flat bases of Incheon Tri-Bowl and Seoul City Hall) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a5ff5f7dbaa0fd0bc8b8801385e6a7145061405556aba9fb5ef82fc7f4cc3c4d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:429d98c0159457f2d6d0fc2a3dad05f54d2825d11981e0b7eef32f52e5ecf1c5",
+          "camera": {
+            "eye": [
+              0,
+              3535.38,
+              0
+            ],
+            "look": [
+              0,
+              43.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9ba47f30a8c9db65dca78a19a7a4b79d80e6488291e4dc097730a9b5fe6782e6",
+          "camera": {
+            "eye": [
+              83.538,
+              128.863,
+              198.9
+            ],
+            "look": [
+              0,
+              43.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1868fd75d981a07edfc87431696158ca5f7fa45e944d8b39870b53ae34887164",
+          "camera": {
+            "eye": [
+              -83.538,
+              128.863,
+              -198.9
+            ],
+            "look": [
+              0,
+              43.18,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3660371523a0308cd029789f9010c099b5386640162f4d8bb725bacc12d648b7",
+          "camera": {
+            "eye": [
+              -85,
+              64.38,
+              100
+            ],
+            "look": [
+              1,
+              44.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:947ba80fe95b170c5c3f15c7bfea42e46c73d677e434850be7029e47f3eb07a9",
+          "camera": {
+            "eye": [
+              99,
+              67.38,
+              72
+            ],
+            "look": [
+              6,
+              47.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:b84afd9dc049725c0b4f6ce855bf2b4e53deb04bdd2f097a5ac6cdbd1d73a13f",
+          "camera": {
+            "eye": [
+              -79,
+              77.38,
+              -83
+            ],
+            "look": [
+              0,
+              47.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:22d02ef8a2dd3b84a3f13efa5950aab725d729d799ca94e1e79c736176a502cd",
+          "camera": {
+            "eye": [
+              -24,
+              38.38,
+              52
+            ],
+            "look": [
+              -18,
+              38.38,
+              27
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/55052954 v4"
+    ],
+    "base": 35.38,
+    "baseR": 35.38,
+    "structure": 35.38,
+    "contacts": [
+      {
+        "maxGap": 0.22383197938984267,
+        "half": -1,
+        "probes": 13,
+        "below": 7,
+        "maxEmbed": 5.697227465609785,
+        "minY": 29.780000686645508
+      },
+      {
+        "maxGap": -5.450747981383529,
+        "half": 1,
+        "probes": 9,
+        "below": 9,
+        "maxEmbed": 7.106506919764797,
+        "minY": 29.780000686645508
+      }
+    ],
+    "planetGaps": [
+      -7.223099231719971,
+      0.21791650430236587,
+      0.3900454291613187
+    ],
+    "regionalGaps": [
+      -7.106506919764797,
+      0.21791650430236587,
+      0.3900454291613187
+    ],
+    "grades": [
+      {
+        "name": "Daegu Opera House foyer stair",
+        "hash": "sha256:c877f37617b45eb4529f9ccee4e497eca477e147075bf9429534b6d165a6ed62"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28088-12880",
+      "hash": "sha256:2a527f04a6e97a49dacad22846d92f731650d510fb1d4bfbec04ca930b2b509b"
+    },
+    {
+      "path": "world-13-7022-3220",
+      "hash": "sha256:3d664ce70e8f7b9461e891f5f3be452cd92720fefe82af7860ab6d2757ed6ddb"
+    },
+    {
+      "path": "terrarium-14-14044-6440",
+      "hash": "sha256:b9fa83b15c4dc5c47c8d94943aedecea2d86558cf6dbee4275c3fb458d28b60a"
+    }
+  ],
+  "notes": "The named hall follows the bowed edge of the mapped footprint and its straight northwest return. Keep the annex separate. The entrance faces the southwest forecourt. The original fall of about 1.3 m at the foyer has closed. Five samples along the shallow first step now sit 5 to 7 cm below it on both grids. Six low vertices above the ground are on the rising treads."
+}

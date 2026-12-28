@@ -1,5 +1,7 @@
 # Gouvernorat du Kasaï-Oriental
 
-The low provincial building has long white masonry wings, a broad entrance projection with pale stone posts, a horizontal name fascia and dark recessed double doors. Use the older documented exterior without guessing details of an announced replacement. Keep out the esplanade and proposed structures.
+A single-storey public office within the service loop, with stepped wings, shallow gray roof ridges and a covered south approach. The exterior details are generic estimates.
 
-Model +Z is the pictured pale portico and approach. The named government building way anchors the draft. Review actual façade bearing, surviving original mass, access grade and neighboring construction before activation. Pending native viewer footprint, terrain contact and overlap review.
+The one-storey building on OSM way 396638244 v3 has a stepped plan inside the service loop. Its narrow front arm aligns with the southern approach, way 398624629. Local +Z faces southwest at about 207 degrees. The structure is an interpretation of the mapped governorate. Its present use and any recent replacement remain unverified. The portico and shallow roof are generic estimates.
+
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

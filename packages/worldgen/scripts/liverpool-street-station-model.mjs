@@ -88,7 +88,7 @@ const mix = (a, b, t) => a + (b - a) * t,
   at = ([x, z], y) => [x, y, z];
 const tier = { skyline: 0, district: 1, street: 2, closeup: 3, master: 4 };
 const box = (f, role, x, z, w, d, a, b) => prism(f, role, rect(x, z, w, d), a, b, false);
-function writer(out) {
+function writer(out, d) {
   return (role, points, dir, tint = 1) => {
     for (let i = 1; i < points.length - 1; i++) {
       const tri = [points[0], points[i], points[i + 1]].map((p) => p.map(Math.fround));
@@ -104,7 +104,15 @@ function writer(out) {
         tri,
         n,
         undefined,
-        colors[role].map((c) => c * tint),
+        (d === 1 && role === 'lightGlass' ? colors.clear : colors[role]).map(
+          (c) =>
+            c *
+            tint *
+            ((d === 1 || d === 2) &&
+            ['slate', 'zinc', 'iron', 'glass', 'wall', 'under'].includes(role)
+              ? 1.24
+              : 1),
+        ),
       );
     }
   };
@@ -933,7 +941,7 @@ function platforms(f, bar, d) {
 }
 export function buildLiverpoolLevel(out, level) {
   const d = tier[level],
-    f = writer(out),
+    f = writer(out, d),
     bar = (role, a, b, w, h) => beam(out, role, a, b, w, h, colors[role]);
   stationFloors(f, d);
   runStairs(f, bar, d);

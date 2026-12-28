@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monterey_bay_aquarium",
+  "kind": "static-structure",
+  "title": "Monterey Bay Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monterey_bay_aquarium",
+        "output": "assets/places/9q/9q9/monterey_bay_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9f078e3ad3f74ded362d2565b08097a0ca870f2e376a7d4b6f878ef80b98249"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monterey_bay_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

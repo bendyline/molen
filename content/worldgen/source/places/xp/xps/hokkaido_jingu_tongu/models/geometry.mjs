@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** The combined Shinmei-style shrine with the public steps and open west porch. */
 import {
   beam,
@@ -18,17 +19,17 @@ export const surfaces = {
   glazing: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.34, metallic: 0.06 },
 };
 const tint = {
-  wall: rgb('67513d'),
-  darkWall: rgb('5a493d'),
+  wall: rgb('513d2e'),
+  darkWall: rgb('39281f'),
   frame: rgb('4c3929'),
   newWood: rgb('7b6652'),
-  roof: rgb('48564f'),
+  roof: rgb('556862'),
   roofDark: rgb('384441'),
   entry: rgb('40342c'),
   limestone: rgb('938e84'),
   pale: rgb('f0e9d7'),
   mat: rgb('893a38'),
-  gold: rgb('c3a164'),
+  gold: rgb('daac52'),
   glass: rgb('6a6a5a'),
 };
 const { center, left, right, z: front } = site.entry;
@@ -370,6 +371,22 @@ function porch(out, detail) {
       );
     }
   }
+  // The tall front bargeboards cross above the small porch ridge.
+  const z = front + 0.12;
+  const peak = site.zones[0].high;
+  for (const side of [-1, 1]) {
+    const end = (x) => [center + side * x, peak - 0.85 * x, z];
+    beam(out, 'trim', end(4.21), end(-0.97), 0.31, 0.32, tint.frame);
+    for (const x of [-0.9, 0, 3.88]) {
+      beam(out, 'fitting', end(x + 0.12), end(x - 0.1), 0.36, 0.37, tint.gold);
+    }
+    if (detail >= 0) for (const x of [1.78, 2.72])
+      beam(out, 'fitting', end(x + 0.091), end(x - 0.091), 0.34, 0.36, tint.gold);
+  }
+  cutSection(out, 'fitting', center, z - 0.22, -0.45, 0.45, 4.43, 5.94, 0.23, tint.gold);
+  cutSection(out, 'trim', center, z, -0.37, 0.37, 4.51, 5.86, 0.05, tint.entry);
+  if (detail >= 0) for (const y of [4.76, 5.15, 5.54])
+    cutSection(out, 'fitting', center, z + 0.04, -0.1, 0.1, y - 0.12, y + 0.12, 0.05, tint.gold);
   curtains(out, detail);
 }
 
@@ -423,7 +440,9 @@ function build(out, detail) {
   porch(out, detail);
   finials(out, detail);
 }
-export const buildSkyline = (out) => build(out, -1);
-export const buildDistrict = (out) => build(out, 0);
-export const buildStreet = (out) => build(out, 1);
-export const buildCloseup = (out) => build(out, 2);
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, -1),
+  buildDistrict: (out) => build(out, 0),
+  buildStreet: (out) => build(out, 1),
+  buildCloseup: (out) => build(out, 2),
+});

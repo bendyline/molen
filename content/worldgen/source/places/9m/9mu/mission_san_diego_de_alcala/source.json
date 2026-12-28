@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mission_san_diego_de_alcala",
+  "kind": "static-structure",
+  "title": "Mission San Diego de Alcalá",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mission_san_diego_de_alcala",
+        "output": "assets/places/9m/9mu/mission_san_diego_de_alcala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:787a27862bbabc5e66deed7893737493525536546472ac685beaecbbbabe73d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mission_san_diego_de_alcala",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

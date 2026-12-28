@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.solis_theatre",
+  "kind": "static-structure",
+  "title": "Solís Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.solis_theatre",
+        "output": "assets/places/6c/6cb/solis_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16279d4b51c3b692e817c87db6b1f6c6c75fe352e1ac1018f82d8e9a9905db34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "solis_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -4,107 +4,238 @@
   "inputHash": "sha256:9c3f9d491f48c9b0dc49dce4454e3d4785241b205dc6ec6e10a4a85b8dc1d4bc",
   "sourceHash": "sha256:055a3f768be7cd021e4b65b56faeb42b4ad9c28507efab9420a81bb0902e78f0",
   "runtimeHash": "sha256:b22ef627897d24f51b8860761e0699a5660a5129f512ab03ff50298d965f5363",
-  "placementHash": "sha256:c44683b6bbb1fae1016b442d19e3cc22ce7621a18451d50bd1a94a7d936cd12a",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:cc7ce55ec8e8b5178873d77bed677b6c66d7839b18647a09374b781acfc9c5ae",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "cellular-jail",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "cellular-jail",
+    "title": "Cellular Jail",
+    "asset": "molen.worldgen.structure.cellular_jail",
+    "anchor": [
+      92.7479426,
+      11.6751086
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        92.74762067361898,
+        11.673626091622735
+      ],
+      "modelHeight": 0,
+      "basis": "The original entrance reference is 1.16 m behind the facade plane. The yard grade uses its open terrain elevation, rounded to 24.8 m. This is an estimated datum."
+    },
+    "minLevel": 11,
+    "status": "preview",
+    "mapIdentity": {
+      "wikidataId": "Q3345501"
+    },
+    "source": "https://www.openstreetmap.org/relation/14659654",
+    "note": "The surviving three radial wings meet at the central watchtower. The entrance block, workshed and gallows stand within the yard. The placement retains the hospital and museum huts. Hidden sections and thresholds remain approximate. The site grade extends the 24.8 m entrance elevation across the yard."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 257 × 257 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The blue water overlay follows mapped polygons draped over the sample grid and does not simulate water levels or tides. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "cellular-jail",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 24.79,
-    "groundAtAnchor": 25.94,
-    "siteGrades": [],
-    "planM2": 4516,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.791,
-      "modelOutsideMapped": 0.21,
-      "centroidOffsetM": 1.8,
-      "buildings": [
-        {
-          "osm": "way/410790247",
-          "id": 35184782879079,
-          "areaM2": 2364,
-          "covered": 1
-        },
-        {
-          "osm": "way/364631327",
-          "id": 35184736720159,
-          "areaM2": 742,
-          "covered": 1
-        },
-        {
-          "osm": "way/410790259",
-          "id": 35184782879091,
-          "areaM2": 464,
-          "covered": 1
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": 0,
+    "siteGrades": [
       {
-        "id": 35185601937047,
-        "osm": "way/1229848215",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 6
+        "name": "Cellular Jail — watchtower and east wing",
+        "elevation": 24.8,
+        "gradeHash": "sha256:51d00ce80c65d7821db80bc0129f88617c8b80285aa6df9c09e4bc5e0c6b9df3",
+        "basis": "Take the 24.8 m front block approach elevation across the yard to remove the rise through the wings, workshed and gallows. The level is an estimate."
       },
       {
-        "id": 35185601937059,
-        "osm": "way/1229848227",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 13
+        "name": "Cellular Jail — radial wings and workshed",
+        "elevation": 24.8,
+        "gradeHash": "sha256:25b5824148221beab4267776a4396b27e71bb26acc3cdbbd2b2ab94309c4d0bd",
+        "basis": "Take the 24.8 m front block approach elevation across the yard to remove the rise through the wings, workshed and gallows. The level is an estimate."
       },
       {
-        "id": 35185601937046,
-        "osm": "way/1229848214",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 3
-      },
-      {
-        "id": 35185601937059,
-        "osm": "way/1229848227",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 13
+        "name": "Cellular Jail — entrance and gallows",
+        "elevation": 24.8,
+        "gradeHash": "sha256:6df743e5f09f1c86e2e92317e7fd076907eb1585af0003f97bf4bf796a778aeb",
+        "basis": "Take the 24.8 m front block approach elevation across the yard to remove the rise through the wings, workshed and gallows. The level is an estimate."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.77,
-      "gapP95": -0.41,
-      "gapMax": 4.42,
-      "zeroMin": -4.28,
-      "zeroP50": -1.33,
-      "zeroMax": 0.81,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/410790247",
+      "way/364631327",
+      "way/410790259"
+    ],
+    "siteWidthMeters": 484,
+    "ungraded": {
+      "base": 24.78939177,
+      "baseR": 24.59517835,
+      "structure": 24.78939177,
+      "modelMin": 24.33939178,
+      "modelMax": 40.98939253,
+      "planetGaps": [
+        -4.49965174,
+        -1.22723101,
+        0.87299584
+      ],
+      "regionalGaps": [
+        -4.74123808,
+        -1.1853394,
+        0.41410439
+      ],
+      "baseVertices": 52596,
+      "footings": [
+        -4.13978795,
+        -1.43317983,
+        0.42248379
+      ],
+      "highestPoint": [
+        74.39862061,
+        14.17228127
+      ],
+      "mappedParts": 5,
+      "nearby": 202
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 24.59,
-      "groundAtAnchor": 25.5,
-      "gapP50": -1.7,
-      "gapMax": 4.12,
-      "zeroMin": -4.33,
-      "zeroP50": -1.25,
-      "zeroMax": 0.42,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 24.80001748,
+      "baseR": 24.80001748,
+      "structure": 24.80001748,
+      "modelMin": 24.35001749,
+      "modelMax": 41.00001824,
+      "planetGaps": [
+        -0.44999999,
+        0.08,
+        0.08
+      ],
+      "regionalGaps": [
+        -0.44999999,
+        0.08,
+        0.08
+      ],
+      "baseVertices": 52596,
+      "footings": [
+        -0.44999999,
+        -0.44999999,
+        -0.44999999
+      ],
+      "highestPoint": [
+        7.36068296,
+        6.52002239
+      ],
+      "mappedParts": 5,
+      "nearby": 202
     }
   },
-  "notes": "The setting now takes away the three plain buildings under the model: way 410790247 (2,364 m2, the watchtower with its three wings), way 364631327 (742 m2, the front block) and way 410790259 (464 m2, the workshed). The model lies on all three outlines; the small gallows shell in the southeast has no mapped building. The museum huts between the wings and the hospital to the north stay. The front block stands well, with ground from 0.5 m below to 0.9 m above its base. Pending because the open terrain rises toward the southeast inside the yard: it covers the foot of the eastern wing by 1.3 to 2.3 m and by 4.0 m at its far end, the 4.2 m high workshed by 1.8 to 3.5 m, and the 5.2 m high gallows shell by about 4 m. The yard should be level with the front block, about 24.8 m on the planet terrain. The single red dot is an overhang at the west corner of the front block."
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-24825-15313",
+      "hash": "sha256:cdc36cd7ada3b6ddf980f2c75973526b35fd9038abd8c3380052e2283942aff7"
+    },
+    {
+      "path": "hd-15-24825-15314",
+      "hash": "sha256:6b610315b04a39ccd32fa3ce3fa49065f1fd3611d70519618c710dc99c70d247"
+    },
+    {
+      "path": "hd-15-24826-15313",
+      "hash": "sha256:3f86f77d2d3841d492e7a1dd873228549f708448d6944ce57d63ed0f8954324b"
+    },
+    {
+      "path": "hd-15-24826-15314",
+      "hash": "sha256:06ed80a92fd08d0275bee8154cf81677910a917acd9a0040e50bdd9705093e1e"
+    },
+    {
+      "path": "world-13-6206-3828",
+      "hash": "sha256:4bb5a77d721882cea9e19a557f4ea0f73b728f90489cbe96f6a517f917a875d8"
+    },
+    {
+      "path": "terrarium-14-12412-7656",
+      "hash": "sha256:c8930a072de35f95ed5e89c72f4eae8f79dcc29b466c542ac9b5ad0785412fa6"
+    },
+    {
+      "path": "terrarium-14-12413-7656",
+      "hash": "sha256:06a8c998d8c00dabfededc9aca12cb55bb70ace09555d875acf6257dd14397c9"
+    },
+    {
+      "path": "terrarium-14-12412-7657",
+      "hash": "sha256:e9082b100129e7a8deb848c5fa8ecf1638def7e9f966c0116b9b60d1ea59fd24"
+    },
+    {
+      "path": "terrarium-14-12413-7657",
+      "hash": "sha256:e201de6187691186b978edc4b111dcaa60f28da6a76b34a21a749cd42a0c0d43"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:1bc9b2fb4423e01be8f4c79cedc322d9473d85dd687ed70c2cf39209acdb03db",
+      "camera": {
+        "eye": [
+          125,
+          97.78939177,
+          230
+        ],
+        "look": [
+          0,
+          30.78939177,
+          87
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:2bbc938bbcf30850ee0eb94c64436c8217324e690e53c62d9afccb8130285ff6",
+      "camera": {
+        "eye": [
+          0,
+          1074.80001748,
+          0
+        ],
+        "look": [
+          0,
+          24.80001748,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e312606a78614b917ab4cf2a5d0734afc33e31a1df2870431c994f2f934f2a91",
+      "camera": {
+        "eye": [
+          125,
+          97.80001748,
+          230
+        ],
+        "look": [
+          0,
+          30.80001748,
+          87
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:4d7fb1921745d1380dc073872d313c9aa38447fa059712a85d1dd841e7ef1c3c",
+      "camera": {
+        "eye": [
+          -125,
+          97.80001748,
+          -48
+        ],
+        "look": [
+          0,
+          30.80001748,
+          87
+        ]
+      }
+    }
+  ],
+  "notes": "The three preserved wings meet the watchtower at the mapped hub. The entrance and workshed align with their own mapped outlines. The gallows shell remains an estimate. The three joined grade areas extend the 24.8 m entrance level across the yard. The full workshed and gallows now show above ground. The hospital, museum huts and small houses remain separate. The shore stayed unchanged at 6,362 samples on both grids. Ground readings near +0.08 m include the top of the bottom band. The lowest vertices are 0.45 m below ground."
 }

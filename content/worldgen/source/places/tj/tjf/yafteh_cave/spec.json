@@ -1,0 +1,165 @@
+{
+  "id": "yafteh_cave",
+  "title": "Yafteh",
+  "assetId": "molen.worldgen.structure.yafteh_cave",
+  "quallaRank": 99,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 48.21130477,
+    "latitude": 33.50824873
+  },
+  "visualBrief": "A low asymmetric rock shelter over a stepped excavation. Thin ochre and umber bands show the layered deposits.",
+  "referencePages": [
+    "https://qualla.com/a/yafteh-wp",
+    "https://qualla.com/a/yafteh-wp",
+    "https://www.openstreetmap.org/node/14208011536",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10386/6571.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tj/tjf/yafteh_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Use a shelter almost three times as broad as its rise. The trial trench and sediment colors explain excavation and do not reconstruct any excavation plan."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.278303146362305,
+      -1.840000033378601,
+      -21.370010375976562
+    ],
+    "max": [
+      25.92050552368164,
+      12.682082176208496,
+      14.683725357055664
+    ]
+  },
+  "size": [
+    49.198808670043945,
+    14.522082209587097,
+    36.05373573303223
+  ],
+  "mesh": {
+    "triangles": 17788,
+    "vertices": 53028,
+    "materials": 1,
+    "bytes": 2124008,
+    "sha256": "sha256:7bd8ecb5b656a2199dae54e2114ac485023d7485766056cd72faa78133b8f3d5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12.561539742210337,
+        21.65664793252945,
+        52.107681744722925
+      ],
+      "lookAt": [
+        1.321101188659668,
+        5.4210410714149475,
+        -3.343142509460449
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -13.772154080252863,
+        17.720743238925934,
+        55.76683518921553
+      ],
+      "lookAt": [
+        1.321101188659668,
+        5.4210410714149475,
+        -3.343142509460449
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7.527039154992216,
+        75.28334938287735,
+        9.504125655321552
+      ],
+      "lookAt": [
+        1.321101188659668,
+        5.4210410714149475,
+        -3.343142509460449
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.840000033378601,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.321101188659668,
+        5.4210410714149475,
+        -3.343142509460449
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

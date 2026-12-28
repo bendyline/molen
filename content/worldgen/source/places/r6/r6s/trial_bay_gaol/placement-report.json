@@ -1,27 +1,243 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.trial_bay_gaol",
-  "inputHash": "sha256:14838465c2c99083fe109d6167094cb83dced607153d705b98fd12a02b20243f",
-  "sourceHash": "sha256:574cec6d2a9866d17bc7b28e43c3fb6756853bd55fee267296b246fb25538f33",
-  "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-  "placementHash": "sha256:83df525dc98db46d6484e0447a0de8ed55f068e2142f9a79c87c00afa921a8f2",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:376d8ddc74c93b6e18ae548b898dd6a82358ad0be14f0407a237ab2263baa879",
+  "sourceHash": "sha256:7e82d2cf9a805037dd0b02b763f650a479dc079a9678bc0d37a5ec76009cfe78",
+  "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+  "placementHash": "sha256:ba4ff6b6a71251ddaccf9a43b27f5b93b45f52093b8c4deea491f9d23abc7134",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "trial-bay-gaol",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover or distant terrain transitions. Water surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer",
+      "license": "Geoscience Australia, CC BY 4.0",
+      "use": "Trial Bay Gaol, foot of the enclosing wall"
+    }
+  ],
   "checks": {
     "placement": "trial-bay-gaol",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 12.12,
-    "groundAtAnchor": 19.58,
-    "siteGrades": [],
-    "planM2": 2503,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Trial Bay Gaol, foot of the enclosing wall",
+      "Trial Bay Gaol, hilltop, yards and gate forecourt"
+    ],
+    "siteGradeHash": "sha256:b21c14ed803179908a0b3191fcc48eeea837eb874a0061e32c0a392b69d816ae",
+    "sizeMeters": 240,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 14.61,
+      "regionalBaseMeters": 14.61,
+      "vertices": 90,
+      "planetGapMeters": [
+        -1.94,
+        -1.292,
+        -1.224
+      ],
+      "regionalGapMeters": [
+        -2.826,
+        -2.209,
+        -1.565
+      ]
+    },
+    "after": {
+      "baseMeters": 14.61,
+      "regionalBaseMeters": 14.61,
+      "vertices": 90,
+      "planetGapMeters": [
+        -3.489,
+        -3.18,
+        -2.804
+      ],
+      "regionalGapMeters": [
+        -3.489,
+        -3.18,
+        -2.804
+      ]
+    },
+    "perimeterMethod": "At intervals of at most a metre on selected outlines in map-frame.json, compared the lowest mesh edge within 1.5 m to the bilinear grade grid. Points counts matches. High counts matches over 25 cm. Max gives the greatest offset and its local x and z in metres.",
+    "perimeterSamples": [
+      {
+        "id": "way/1069791216",
+        "points": 384,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.49,
+          52.81,
+          -7.93
+        ]
+      },
+      {
+        "id": "way/1069791222",
+        "points": 48,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.18,
+          11.86,
+          51.57
+        ]
+      },
+      {
+        "id": "way/1069791223",
+        "points": 51,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.44,
+          50.24,
+          -6.01
+        ]
+      },
+      {
+        "id": "way/1069791224",
+        "points": 195,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.39,
+          -46.61,
+          7.22
+        ]
+      },
+      {
+        "id": "way/1069791225",
+        "points": 197,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.4,
+          -22.37,
+          -40.93
+        ]
+      },
+      {
+        "id": "way/1069791226",
+        "points": 30,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.4,
+          24.97,
+          18.86
+        ]
+      },
+      {
+        "id": "way/1069791227",
+        "points": 76,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.12,
+          11.85,
+          -18.41
+        ]
+      },
+      {
+        "id": "way/1069791228",
+        "points": 108,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.41,
+          10.65,
+          -28.07
+        ]
+      },
+      {
+        "id": "way/1069791229",
+        "points": 14,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.12,
+          14.43,
+          -18.08
+        ]
+      },
+      {
+        "id": "way/1069791230",
+        "points": 14,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.12,
+          13.64,
+          -13.36
+        ]
+      },
+      {
+        "id": "way/1069791231",
+        "points": 16,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.12,
+          13.61,
+          -17.22
+        ]
+      },
+      {
+        "id": "way/1069791232",
+        "points": 64,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.3,
+          -46.61,
+          -9.45
+        ]
+      },
+      {
+        "id": "way/1069791235",
+        "points": 36,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.27,
+          46.66,
+          -31.55
+        ]
+      },
+      {
+        "id": "way/1069791236",
+        "points": 43,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.56,
+          48.37,
+          5.4
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.649,
       "modelOutsideMapped": 0.34,
@@ -94,44 +310,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185441880069,
-        "osm": "way/1069791237",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 32
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.3,
-      "gapP95": 2.19,
-      "gapMax": 2.59,
-      "zeroMin": -7.94,
-      "zeroP50": -5.65,
-      "zeroMax": -0.62,
-      "floatingRimShare": 0.17
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 12.06,
-      "groundAtAnchor": 19.95,
-      "gapP50": -1.84,
-      "gapMax": 1.56,
-      "zeroMin": -7.94,
-      "zeroP50": -5.15,
-      "zeroMax": -1.65,
-      "floatingRimShare": 0.08
     }
   },
-  "notes": "Eleven mapped buildings inside the walls go: the two cell blocks (ways 1069791224, 1069791225), gatehouse and quarters, the mess hall (relation 14253699), kitchen, shelter, the support building and the low footings in the south, and the model shows each of them on its outline. The outer granite wall is not a building in the published tiles, hence IoU 0.65; the house outside in the west stays. The gaol lies on a hill of 20 m with its floors on that level, and the walls in the west and north reach well into it. On the east and south-east side the hill falls away and the outer wall and the quarters are 0.4 to 2.6 m free over about 186 m of rim on the planet terrain, up to 1.6 m on the regional one; the southern footings are 0.4 to 1.3 m free on the planet terrain. The wall foundations there should go about 3 m deeper."
+  "capture": {
+    "fixtureHash": "sha256:42390bb975671529b9cd8860c3206eba28e8682e04b69f75a11b565f0477d728",
+    "sourceTiles": [
+      {
+        "path": "world-13-7579-4835",
+        "hash": "sha256:31e240d7d89e56c67cc5dccb999a6725f80ae63e71c5c6f7ecfabf23d420f5b4"
+      },
+      {
+        "path": "hd-15-30316-19341",
+        "hash": "sha256:bbfd87077cd370c9d7ae16104cee320fbd5b322a00d11dcb93dcd60479a36dc5"
+      },
+      {
+        "path": "14-15158-9670.png",
+        "hash": "sha256:c4601772f4feb84b02e3556160eb1ef577e959959962f9c523597daa33f6236b"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:55a01a9fdfda2c5827aec7d33696f51a0b22e08d75943459d3532d6e1479f490"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:cc7085be2cd8d997fadef3c9e811f1275f47258635cb2145ed074f2a5aec8b22"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:7b1b5e2b77407992f46e77835f503413321198f736f8f99c101a5984a21d4ced"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:66f73436eccf124284996db3505e6a5520800962fb257ee95cc94858a4fca5e8"
+      }
+    ]
+  },
+  "notes": "The seaward wall follows way 1069791216 along the exposed slope. All 384 enclosure samples reach grade, as do the two radial blocks at ways 1069791224 and 1069791225. The gate stands on ground near 18.2 m, above the 14.61 m model datum."
 }

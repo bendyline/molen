@@ -1,4 +1,5 @@
 /** Original KK100 exterior. Meters,+X east,+Z south. No downloaded mesh orprivate images. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -17,6 +18,9 @@ const lin = (h) =>
   });
 const C = {
   glass: lin('7198aa'),
+  // Fewer silver fins at distance leave more exposed glass. Blend in their reflected light.
+  districtGlass: lin('9cb5be'),
+  streetGlass: lin('98b2bc'),
   silver: lin('c4ccd0'),
   trim: lin('dde0dc'),
   dark: lin('50585e'),
@@ -60,10 +64,10 @@ export function kingkeyProfile(y) {
   return p.map((v, k) => (k === 0 ? y : v + (q[k] - v) * t));
 }
 const config = {
-  skyline: { far: true, rows: 10, cols: 1, arch: 6 },
-  district: { rows: 14, cols: 5, arch: 10, fins: 3 },
-  street: { rows: 42, cols: 12, arch: 12, fins: 7, entry: true, lattice: 3 },
-  closeup: { rows: 104, cols: 24, arch: 28, fins: 24, entry: true, lattice: 9, plant: true },
+  skyline: { glass: C.districtGlass, far: true, rows: 10, cols: 1, arch: 6 },
+  district: { glass: C.districtGlass, rows: 14, cols: 5, arch: 10, fins: 3 },
+  street: { glass: C.streetGlass, rows: 36, cols: 8, arch: 12, fins: 10, entry: true, lattice: 3 },
+  closeup: { rows: 104, cols: 24, arch: 28, fins: 40, entry: true, lattice: 9, plant: true },
   master: {
     rows: 104,
     cols: 40,
@@ -168,7 +172,7 @@ function facade(o, c) {
           if (p1[1] >= y1) p1[1] = y1 - 0.002;
         }
         const n = normals[f],
-          color = band ? C.dark : C.glass,
+          color = band ? C.dark : c.glass ?? C.glass,
           width = f % 2 === 0 ? 58.9 : 47.7;
         if (c.reveals && !band && y0 > 45 && y1 - y0 > 1) {
           const ins = 0.05,
@@ -496,7 +500,8 @@ export function buildKingkeyLevel(o, level = 'master') {
   entrance(o, c);
   pool(o, c);
 }
-export const buildKingkeySkyline = (o) => buildKingkeyLevel(o, 'skyline'),
-  buildKingkeyDistrict = (o) => buildKingkeyLevel(o, 'district'),
-  buildKingkeyStreet = (o) => buildKingkeyLevel(o, 'street'),
-  buildKingkeyCloseup = (o) => buildKingkeyLevel(o, 'closeup');
+const surfaceOrder = { over: ['ground'] };
+export const buildKingkeySkyline = layered((o) => buildKingkeyLevel(o, 'skyline'), surfaceOrder),
+  buildKingkeyDistrict = layered((o) => buildKingkeyLevel(o, 'district'), surfaceOrder),
+  buildKingkeyStreet = layered((o) => buildKingkeyLevel(o, 'street'), surfaceOrder),
+  buildKingkeyCloseup = layered((o) => buildKingkeyLevel(o, 'closeup'), surfaceOrder);

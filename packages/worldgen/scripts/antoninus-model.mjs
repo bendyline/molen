@@ -12,8 +12,7 @@ const source = new URL(
   read = (n) => JSON.parse(readFileSync(new URL(n, source))),
   frame = read('map-frame.json'),
   r = frame.reconstruction,
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 if (frame.candidateId !== antoninusCandidateId)
   throw Error('Temple of Antoninus source identity changed');
 const linear = (hex) =>
@@ -35,8 +34,7 @@ function build(out, d) {
       let p = ps.map((a) => a.map(Math.fround));
       if (normalFor(p[0], p[1], p[2]).reduce((n, v, i) => n + v * target[i], 0) < 0)
         p = p.toReversed();
-      const color =
-        d === 0 ? palette[role].map((v, i) => v * (means[role]?.[i] ?? 1)) : palette[role];
+      const color = palette[role];
       for (let i = 1; i < p.length - 1; i++) {
         const t = [p[0], p[i], p[i + 1]];
         if (

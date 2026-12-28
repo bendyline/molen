@@ -28,3 +28,11 @@ Thomas Telford's road bridge of 1826 over the Menai Strait between Bangor and An
 - No survey of the deck itself was found: the road between the two ends is a smooth curve through the measured ends and the clearance, with a crest of 33.4 m.
 - The arches are drawn alike and the two viaducts straight; the wing walls beyond them are left to the ground.
 - The chains show three bars to a link and blocks over the pins.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Menai Suspension Bridge, Bangor road and Menai Suspension Bridge, Bangor bank and Menai Suspension Bridge, Beach Road and Menai Suspension Bridge, Anglesey approach and Menai Suspension Bridge, road to Menai Bridge town and Menai Suspension Bridge, Bangor shoreline void. The grid follows the model axes and measures metres relative to 0 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.
+
+The raw relief at midspan is about 12.1 m above sea level. In the local review heightmap only, points inside the mapped strait use the 1.4 m shoreline estimate from the Bangor correction, 0.75 m below the review water surface. This prevents the relief from obscuring the water when the standalone ground mesh is used. It does not estimate bathymetry or alter the land or the two approach roads. The placed test uses the original grids and the water mask.

@@ -5,153 +5,318 @@
   "sourceHash": "sha256:1bdc3e4114dd5ab42d79215635d9221eb2ee05aa7e219d3b04e604729cec96f0",
   "runtimeHash": "sha256:12b682596f16417735131f138c9aebf66bfa58cab4a22f6d71296e3bdd9c37d9",
   "placementHash": "sha256:719a08140cad15bd673a8395593ac209c52055fb036700b73717b62e49b6d71c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "brussels-town-hall",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "brussels-town-hall",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "brussels-town-hall",
+    "title": "Brussels Town Hall",
+    "asset": "molen.worldgen.structure.brussels_town_hall",
+    "anchor": [
+      4.351769750000001,
+      50.846496599999995
+    ],
     "heading": 0,
-    "baseElevation": 30.03,
-    "groundAtAnchor": 31.59,
-    "siteGrades": [],
-    "planM2": 2696,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.968,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0.1,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        4.3507738399418185,
+        50.8458677821775
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed SW local[-70,70] before floors/sections/geometry; original provider-relative unsurveyed datum."
+    },
+    "bounds": [
+      4.351217700003091,
+      50.84615160000428,
+      4.35232179999691,
+      50.84684637047945
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap contributors",
+      "identityWay": 1126164595,
+      "physicalBuildingWays": [
+        1228487152,
+        23770973
+      ],
+      "wikidata": "Q1255327",
+      "towerWikidata": "Q3996062",
+      "scope": "Whole actual Gothic civic/rear courtyard building envelopes/all52ringvertices and intrinsic native tower/turrets/porticos. Named amenity/property includes open courtyard and is identity only, never a mass. Neighbors/GrandPlace excluded."
+    },
+    "source": "https://www.openstreetmap.org/way/1126164595",
+    "note": "Whole Brussels Town Hall: native Gothic front/side wings and intrinsic later rear wings around an open central courtyard, steep slate roofs/dense dormers/stepped side gables, off-center square tower/open octagonal belfry/turrets/tall slender spire/original simplified gilt finial, real ground-gallery/central-passage voids and deep pointed window reveals. Pale stone, original buttress/niche/balcony/tracery approximations, covered courtyard porticos. Exact native two-component built envelopes/all52ringvertices retained; property/GrandPlace/neighboring guild houses/signs/flags/people/interiors and copied detailed sculpture excluded. All floor/section/geometry choices follow the frozen original500m129x12916641sample field/four rawtiles. Floor0 uses fixed SW29.6266m provider-relative datum, not a surveyed threshold. Actual native concave civic/rear envelopes/all52ringvertices and intrinsic native tower/turrets/portico plans retained; amenity/property including courtyard never extruded. Original photo-based Gothic20.6m eaves/35.4m steep dormered roof, rear11.8m eaves/5.4m rise,5.8m arcade, front0.5m window reveals/approximately2m ground gallery and3.9m central through-passage are bounded estimates. Preserved native tower37/52/62/92m tags inform original square base/octagonal stages37/50/62/72m/20m spire; original96.8m simplified gilt finial is an estimate, not surveyed/sculptural reproduction. Window/dormer/niche/ornament census, precise roof intersections, unseen courtyard/rear elevations/current finish are original bounded estimates. No terrain fit/flatten/reacquisition or subsequent raising to hide source contact. All geographic placement preview, ground contact unresolved."
+  },
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.968,
+        "modelOutsideMapped": 0.03,
+        "centroidOffsetM": 0.1,
+        "buildings": [
+          {
+            "osm": "way/1228487152",
+            "id": 35185600575984,
+            "areaM2": 1433,
+            "covered": 1
+          },
+          {
+            "osm": "way/13494346",
+            "id": 35184385583178,
+            "areaM2": 1332,
+            "covered": 1
+          },
+          {
+            "osm": "way/23770973",
+            "id": 35184395859805,
+            "areaM2": 1060,
+            "covered": 1
+          },
+          {
+            "osm": "way/721672322",
+            "id": 35185093761154,
+            "areaM2": 81,
+            "covered": 1
+          },
+          {
+            "osm": "way/1228487154",
+            "id": 35185600575986,
+            "areaM2": 61,
+            "covered": 1
+          },
+          {
+            "osm": "way/1284891363",
+            "id": 35185656980195,
+            "areaM2": 59,
+            "covered": 1
+          },
+          {
+            "osm": "way/1284891362",
+            "id": 35185656980194,
+            "areaM2": 55,
+            "covered": 1
+          },
+          {
+            "osm": "way/1228487153",
+            "id": 35185600575985,
+            "areaM2": 37,
+            "covered": 1
+          },
+          {
+            "osm": "way/721672319",
+            "id": 35185093761151,
+            "areaM2": 33,
+            "covered": 1
+          },
+          {
+            "osm": "way/721672315",
+            "id": 35185093761147,
+            "areaM2": 4,
+            "covered": 1
+          },
+          {
+            "osm": "way/721672324",
+            "id": 35185093761156,
+            "areaM2": 4,
+            "covered": 1
+          },
+          {
+            "osm": "way/721672316",
+            "id": 35185093761148,
+            "areaM2": 3,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/1228487152",
-          "id": 35185600575984,
-          "areaM2": 1433,
-          "covered": 1
+          "id": 35184444972149,
+          "osm": "way/72883317",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 30
         },
         {
-          "osm": "way/13494346",
-          "id": 35184385583178,
-          "areaM2": 1332,
-          "covered": 1
+          "id": 35185435736055,
+          "osm": "way/1063647223",
+          "kind": "steps",
+          "level": "tunnel",
+          "insideM": 4
         },
         {
-          "osm": "way/23770973",
-          "id": 35184395859805,
-          "areaM2": 1060,
-          "covered": 1
-        },
-        {
-          "osm": "way/721672322",
-          "id": 35185093761154,
-          "areaM2": 81,
-          "covered": 1
-        },
-        {
-          "osm": "way/1228487154",
-          "id": 35185600575986,
-          "areaM2": 61,
-          "covered": 1
-        },
-        {
-          "osm": "way/1284891363",
-          "id": 35185656980195,
-          "areaM2": 59,
-          "covered": 1
-        },
-        {
-          "osm": "way/1284891362",
-          "id": 35185656980194,
-          "areaM2": 55,
-          "covered": 1
-        },
-        {
-          "osm": "way/1228487153",
-          "id": 35185600575985,
-          "areaM2": 37,
-          "covered": 1
-        },
-        {
-          "osm": "way/721672319",
-          "id": 35185093761151,
-          "areaM2": 33,
-          "covered": 1
-        },
-        {
-          "osm": "way/721672315",
-          "id": 35185093761147,
-          "areaM2": 4,
-          "covered": 1
-        },
-        {
-          "osm": "way/721672324",
-          "id": 35185093761156,
-          "areaM2": 4,
-          "covered": 1
-        },
-        {
-          "osm": "way/721672316",
-          "id": 35185093761148,
-          "areaM2": 3,
-          "covered": 1
+          "id": 35185435736057,
+          "osm": "way/1063647225",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 2
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Brussels Town Hall — level ground beneath the building",
+      "anchor": [
+        4.351769750000001,
+        50.846496599999995
+      ],
+      "heading": 0,
+      "bounds": [
+        -49,
+        -49,
+        49,
+        49
+      ],
+      "blend": 20,
+      "elevation": 30.1,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u1/u15/brussels_town_hall/placement-report.json",
+      "basis": "Allow a small embed at the southwest approach (the two samples are 30.03 m and 29.64 m). A level floor at 30.1 m covers the former northwest gap, with the entry now within half a metre of both approaches. Estimated plaza level, with 10 m beyond the rounded building extents."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 188,
+    "original": {
+      "foundationPlanet": [
+        -3.055216533039129,
+        -1.216907797458589,
+        0.6269533819654498
+      ],
+      "foundationRegional": [
+        -3.1807154551584063,
+        -1.273687674407256,
+        0.6499554176712081
+      ],
+      "base": 30.029772696555256,
+      "baseR": 29.640141689750408,
+      "structure": 30.029772696555256,
+      "modelMin": 30.02977180480957,
+      "modelMax": 126.82977294921875,
+      "planetGaps": [
+        -3.055216533039129,
+        -1.1669066530494092,
+        0.6269533819654498
+      ],
+      "regionalGaps": [
+        -3.1807154551584063,
+        -1.1915523944319375,
+        0.6499554176712081
+      ],
+      "baseVertices": 1464,
+      "mappedParts": 12,
+      "nearby": 233
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.07021617889404297,
+        -0.07021617889404297,
+        -0.07021617889404297
+      ],
+      "foundationRegional": [
+        -0.4598471856988908,
+        -0.4598471856988908,
+        -0.4598471856988908
+      ],
+      "base": 30.029772696555256,
+      "baseR": 29.640141689750408,
+      "structure": 30.029772696555256,
+      "modelMin": 30.02977180480957,
+      "modelMax": 126.82977294921875,
+      "planetGaps": [
+        -0.07021617889404297,
+        -0.07021617889404297,
+        -0.02021503448486328
+      ],
+      "regionalGaps": [
+        -0.4598471856988908,
+        -0.4598471856988908,
+        -0.40984604128971114
+      ],
+      "baseVertices": 1464,
+      "mappedParts": 12,
+      "nearby": 233
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184444972149,
-        "osm": "way/72883317",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 30
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:79ffcbda1231b89e9ca50a241039d73fadfaf2baa5d7c5984e7b2e3f07f5123c"
       },
       {
-        "id": 35185435736055,
-        "osm": "way/1063647223",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 4
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:138cb0d615aaa29fd82503173c22a88f23efba4e80fcd5c2d883b3675ad3c9bf"
       },
       {
-        "id": 35185435736057,
-        "osm": "way/1063647225",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 2
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:896015e82d2f664f5407f2e795c7e86d046192c6680ba53fc17c2b6b97e056eb"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:faa669be6ffee9430a21a8c7996449f72310465c493d7a6b87618d1ae225ccc1"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:bde2fba1f10314749d5afcc20ed91afc4d3936bb0e48cd35199cca2e36f909b7"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:e3952324296507156a7868ef2dbe46a7e8343ce6aa17594b8d8f4ba6f84d2cd9"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.29,
-      "gapP95": 0.55,
-      "gapMax": 4.1,
-      "zeroMin": -3.07,
-      "zeroP50": -1.34,
-      "zeroMax": 0.63,
-      "floatingRimShare": 0.18
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 29.64,
-      "groundAtAnchor": 31.18,
-      "gapP50": -1.27,
-      "gapMax": 4.2,
-      "zeroMin": -3.19,
-      "zeroP50": -1.33,
-      "zeroMax": 0.65,
-      "floatingRimShare": 0.19
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-16779-10992",
+        "hash": "sha256:0d6e0dbb3760c6470738ef66b11cbc5c898868a1f8b104300c32353f1ce31139"
+      },
+      {
+        "path": "hd-15-16780-10992",
+        "hash": "sha256:fdf1db2895bb16d0ea3fe1c744b19223b404ebac99cd21a98ee7c04afc573991"
+      },
+      {
+        "path": "world-13-4194-2748",
+        "hash": "sha256:31c9c26c9e4e865a12eafe39600782ae2118343e4eee0cf9c9ea126b25597159"
+      },
+      {
+        "path": "world-13-4195-2748",
+        "hash": "sha256:22b5159106f31fe143b35956c79aa847bae8c913071b4ea84bf7f6baa29050d8"
+      },
+      {
+        "path": "terrarium-14-8389-5496",
+        "hash": "sha256:dc544f68b4931ab848cd0ce6dcdaf587173c6bf74f2128a486654ac2052edc66"
+      },
+      {
+        "path": "terrarium-14-8390-5496",
+        "hash": "sha256:178474b8bcce54da24857c6189f075466346db66f427797d5afe5b58c19ef293"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "Both mapped halves of the town hall now go, the Gothic front (way 1228487152, 1,433 m2) and the rear wings (way 23770973, 1,060 m2), with the tower, its turrets and the two court porches, 17 mapped pieces in all. The model has all of them round the open court, overlap 0.97, centers 0.1 m apart; the guild houses and the streets around stay. The red dots in the court are the undersides of the two porches. The base is the fault: the floor lies flat at 30.03 m and has no foundation, so 45 m of the north-west wall stand 0.35 to 0.63 m above the street, while the square in front of the tower lies 0.4 to 2.3 m and the street in the south 2 to 3 m above the floor and covers the foot of the arcade. The regional terrain agrees. The walls need a foundation 1 m deep, and the floor would fit the square better about 1 m higher."
+  "notes": "Ways 1228487152 and 23770973 enclose the open court. The tower faces Grand Place and the low wings remain on the opposite side. The arcade, previously buried at the base, is clear in the north view. The off-site southwest sample fixes the floor about 7 cm below the plaza on the planet grid, and about 46 cm below it regionally. This is an approximate viewer fit, with no claim of a surveyed threshold."
 }

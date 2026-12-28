@@ -9,8 +9,8 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -98.622,
-    "latitude": 19.925
+    "longitude": -98.62314999724775,
+    "latitude": 19.92458328798015
   },
   "visualBrief": "Fifty-five low masonry arches carry the aqueduct down from the Hacienda Santa María Tecajete grounds. A narrow inset water channel continues across the field crossing.",
   "sourceGeometry": {
@@ -20,28 +20,30 @@
   "referencePages": [
     "https://whc.unesco.org/en/list/1463/",
     "https://catalogonacionalmhi.inah.gob.mx/consulta_publica/detalle/87773",
-    "https://www.historico.inah.gob.mx/images/infografias/20150705_tembleque.pdf"
+    "https://www.historico.inah.gob.mx/images/infografias/20150705_tembleque.pdf",
+    "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_20_000/1_20/889463495024_geo.pdf"
   ],
   "geographicProposal": {
     "id": "padre-tembleque-tecajete-arcade",
     "title": "Padre Tembleque Aqueduct — Tecajete",
     "asset": "molen.worldgen.structure.padre_tembleque_tecajete_arcade",
     "anchor": [
-      -98.622,
-      19.925
+      -98.62314999724775,
+      19.92458328798015
     ],
-    "heading": 0,
+    "heading": -0.6256826739222607,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 2531.570662,
+    "elevation": 2530.8,
     "bounds": [
-      -98.62200955512736,
-      19.923328684413896,
-      -98.62199044487264,
-      19.926671315586105
+      -98.62410321802298,
+      19.923361900563652,
+      -98.62199494164521,
+      19.92606728981675
     ],
     "minLevel": 13,
-    "status": "draft",
+    "status": "preview",
     "replaceFootprint": false,
     "mapIdentity": {
       "wikidata": "Q2840764",
@@ -51,10 +53,9 @@
       ],
       "maxDistance": 300
     },
-    "source": "https://catalogonacionalmhi.inah.gob.mx/consulta_publica/detalle/87773",
-    "note": "The modeled Tecajete arcades are drawn on a generic straight north-south line at the approximate locality; their earlier diagonal alignment came from commercial imagery and was withdrawn on 2026-12-15. The arches are evenly spaced along it. Openings preserve the existing field routes where they cross the arcade. Withdrawn on 2026-12-15: OpenStreetMap does not map this feature, and its earlier position was registered from commercial satellite imagery whose terms do not allow map data to be derived from it. The anchor is reduced to an approximate locality (rounded to 0.001°) and the placement is a draft until it is re-sourced from open data.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:bbbc90e9d9bab0be984a9629ee162724e962f43825e0f9be3484dc875125a79e"
+    "source": "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "note": "Published UTM zone 14Q reference point 539439.44 E, 2203179.93 N converted assuming WGS84. The line to the documented divider (539344 E, 2203048 N) follows the surface channel southwest from the hacienda. It sets the south end of the model. The modern track (OSM way 1471090519) and former railway (way 175700799) cross at stations 204.78 m and 194.34 m. The pier spacing is estimated around these controls. Approximate position and heading from the reference point and INEGI sheet E14B12a. Allow tens of metres for point and map uncertainty. 55 round openings of 4.8 m in a 363 m run. Pitch 6.35 m, centred on the active track at opening 32. Openings 30 and 31 shift 0.9 and 0.45 m south to clear the abandoned railway. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road.",
+    "orientationPolicy": "approximate-visualization"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -68,7 +69,8 @@
       "ashlar": {
         "slot": "trim",
         "graph": "stone_ashlar",
-        "roughness": 0.94
+        "roughness": 0.94,
+        "doubleSided": true
       },
       "channel": {
         "slot": "roof",
@@ -147,79 +149,96 @@
   },
   "mediumFiContext": {
     "groundY": 0,
-    "scale": 1,
+    "scale": 3.2,
     "focus": {
       "center": [
-        -58.555968,
-        7,
-        45.131481
+        0,
+        5.25,
+        -18.034
       ]
     },
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
       "heightmap": "terrain-review.height.png"
-    }
+    },
+    "cameraYaw": -1.3
   },
   "qaCameras": [
     {
-      "name": "tecajete-arcade-along-the-hacienda",
+      "name": "arcade-in-context",
       "position": [
-        -335.775992,
-        175,
-        -226.645344
+        -446.5,
+        137.75,
+        119.71600000000001
       ],
       "lookAt": [
-        -10.740307,
-        5,
-        -18.209098
+        0,
+        5.25,
+        -18.034
       ],
       "fov": 53
     },
     {
-      "name": "arcades-descending-from-the-hacienda",
+      "name": "masonry-channel-and-abutments",
       "position": [
-        -122.045579,
+        10,
+        18.6809,
+        13.243500000000001
+      ],
+      "lookAt": [
+        0,
+        10.6809,
+        5.2435
+      ],
+      "fov": 53
+    },
+    {
+      "name": "arch-and-stone-approach",
+      "position": [
+        -13,
+        2.1474,
+        8.243500000000001
+      ],
+      "lookAt": [
+        0,
+        6.06415,
+        5.2435
+      ],
+      "fov": 61
+    },
+    {
+      "name": "track-clearance",
+      "position": [
+        -4,
+        2.4474,
+        3.4435000000000002
+      ],
+      "lookAt": [
+        0,
+        2.7474,
+        5.2435
+      ],
+      "fov": 72
+    },
+    {
+      "name": "hacienda-end",
+      "position": [
         22,
-        9.732763
+        16,
+        -183.534
       ],
       "lookAt": [
-        -0.71608,
-        9,
-        -31.488017
+        0,
+        10,
+        -187.534
       ],
       "fov": 53
-    },
-    {
-      "name": "largest-open-span-and-stone-piers",
-      "position": [
-        -136.7733,
-        1.122873,
-        87.333719
-      ],
-      "lookAt": [
-        -96.39789,
-        5.922873,
-        95.26002
-      ],
-      "fov": 51
-    },
-    {
-      "name": "water-channel-and-masonry-coping",
-      "position": [
-        -59.205374,
-        19,
-        60.929527
-      ],
-      "lookAt": [
-        -51.325982,
-        12.054403,
-        35.554043
-      ],
-      "fov": 51
     }
   ],
   "limitations": [
-    "The alignment is a generic straight north-south line at an approximate locality. The 55 arches use generic 5 m openings and 1.7 m piers; masonry details and channel elevation are approximate. The other hacienda buildings remain in the underlying map."
+    "The line to the documented divider (539344 E, 2203048 N) follows the surface channel southwest from the hacienda. It sets the south end of the model. The modern track (OSM way 1471090519) and former railway (way 175700799) cross at stations 204.78 m and 194.34 m. The pier spacing is estimated around these controls.",
+    "55 round openings of 4.8 m in a 363 m run. Pitch 6.35 m, centred on the active track at opening 32. Openings 30 and 31 shift 0.9 and 0.45 m south to clear the abandoned railway. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed.",
+    "Take the higher of the two relief grids across the strip every metre. Allow for the fall, arch rise, 0.9 m of masonry over the crown and at least 0.85 m below the spring. Round the minimum required start height up to a decimetre. Extend each pier 0.65 m below the lower sampled relief under its widened foot. No changes to the terrain in Earth."
   ],
   "importOptions": {
     "optimize": false
@@ -227,26 +246,26 @@
   "actualBounds": {
     "min": [
       -1.3899999856948853,
-      -3.4000000953674316,
-      -186.0500030517578
+      -3.234100103378296,
+      -199.53399658203125
     ],
     "max": [
       1.3899999856948853,
-      11.309292793273926,
-      192.75
+      12.5,
+      163.46600341796875
     ]
   },
   "size": [
     2.7799999713897705,
-    14.709292888641357,
-    378.8000030517578
+    15.734100103378296,
+    363
   ],
   "mesh": {
-    "triangles": 8610,
-    "vertices": 17220,
+    "triangles": 13266,
+    "vertices": 26532,
     "materials": 3,
-    "bytes": 725720,
-    "sha256": "sha256:a8996cc140df4b7394efdc12558e7c1e74e70d46896288dbb844de199c88140c"
+    "bytes": 1116828,
+    "sha256": "sha256:ff04eb8dcd1477af626be053a99fe6b13a44c5635d98fbc0063758d0cea63cc2"
   },
   "sharedSurfaces": [
     {

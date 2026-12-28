@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virginia_state_capitol",
+  "kind": "static-structure",
+  "title": "Virginia State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virginia_state_capitol",
+        "output": "assets/places/dq/dq8/virginia_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37f6d137fe202f3eb1793fc817bb4a4025eefb706c4c5516aac7bbadbb39e643"
+      }
+    ],
+    "generators": [
+      {
+        "id": "virginia_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

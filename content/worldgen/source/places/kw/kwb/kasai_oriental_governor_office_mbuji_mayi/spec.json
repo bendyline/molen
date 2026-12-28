@@ -9,39 +9,147 @@
     "longitude": 23.59203,
     "latitude": -6.1147
   },
-  "visualBrief": "The low provincial building has long white masonry wings, a broad entrance projection with pale stone posts, a horizontal name fascia and dark recessed double doors. Use the older documented exterior without guessing details of an announced replacement. Keep out the esplanade and proposed structures.",
+  "visualBrief": "A single-storey public office within the service loop, with stepped wings, shallow gray roof ridges and a covered south approach. The exterior details are generic estimates.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is the pictured pale portico and approach. The named government building way anchors the draft. Review actual façade bearing, surviving original mass, access grade and neighboring construction before activation."
+    "front": "+Z toward the south-southwestern entrance drive",
+    "origin": "Foundation base 2.2 m beneath the estimated floor approach"
   },
   "sourceFacts": {
-    "officialStreet": "Avenue Kasengulu, Diulu",
-    "designDateBasis": "COREF exterior and 2023 Radio Okapi photograph of existing office, with later building projects omitted",
-    "siteStatusBasis": "A 2025 event was held on the esplanade. A 2026 tender references former governorate land, requiring current on-site confirmation."
+    "levels": 1,
+    "officialName": "Gouvernorat de la province du Kasaï Oriental",
+    "mappedRole": "government",
+    "presentUse": "The latest OSM extract identifies the governorate. The building’s present use and any recent work remain unconfirmed."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original exterior from OSM way 396638244. Its six adjoining ranges follow the changes in the plan. No architectural photograph is used.",
   "referencePages": [
-    "https://coref.cd/wp-content/uploads/2024/07/P171762-PROJET-ENCORE_PGMO_PLAN-DE-LA-GESTION-DE-LA-MAIN-DOEUVRE-1.pdf#page=82",
-    "https://mapcarta.com/W396638244",
-    "https://www.radiookapi.net/node/283725",
-    "https://megaconstrucciones.net/?construccion=mbuji-mayi",
-    "https://acp.cd/province/kasai-oriental-vers-la-construction-dun-grand-batiment-administratif-du-gouvernorat-de-province/",
-    "https://actu7.cd/2025/10/13/kasai-oriental-construction-imminente-de-plusieurs-ouvrages-dinteret-public-dont-un-nouveau-siege-pour-lassemblee-provinciale/",
+    "https://www.openstreetmap.org/way/396638244/history/3",
+    "https://www.openstreetmap.org/way/398624629",
+    "https://www.openstreetmap.org/way/398624631",
+    "https://www.openstreetmap.org/way/398624632",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
     "https://www.congoquotidien.com/2026/01/17/actualite-rdc-construction-upep-kasai-oriental/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "kasai.oriental.governor.office.mbuji.mayi",
+    "title": "Gouvernorat du Kasaï-Oriental",
+    "asset": "molen.worldgen.structure.kasai_oriental_governor_office_mbuji_mayi",
     "anchor": [
       23.59203,
       -6.1147
     ],
-    "heading": 0.42,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/W396638244",
-    "sourceDocument": "site-reference.json",
-    "note": "Model +Z is the pictured pale portico and approach. The named government building way anchors the draft. Review actual façade bearing, surviving original mass, access grade and neighboring construction before activation. Pending native viewer footprint, terrain contact and overlap review."
+    "heading": -0.46365,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/396638244",
+    "mapIdentity": {
+      "osmFeature": "way/396638244",
+      "names": [
+        "Gouvernorat",
+        "Gouvernorat de la province du Kasaï Oriental"
+      ],
+      "featureIds": [
+        "way/396638244"
+      ]
+    },
+    "note": "The one-storey building on OSM way 396638244 v3 has a stepped plan inside the service loop. Its narrow front arm aligns with the southern approach, way 398624629. Local +Z faces southwest at about 207 degrees. The structure is an interpretation of the mapped governorate. Its present use and any recent replacement remain unverified. The portico and shallow roof are generic estimates.",
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.617,
+          -3.822
+        ],
+        [
+          -7.482,
+          -3.826
+        ],
+        [
+          -7.489,
+          -11.116
+        ],
+        [
+          -11.037,
+          -11.109
+        ],
+        [
+          -11.036,
+          -17.469
+        ],
+        [
+          6.849,
+          -17.463
+        ],
+        [
+          6.85,
+          -8.105
+        ],
+        [
+          17.287,
+          -8.096
+        ],
+        [
+          17.282,
+          -3.824
+        ],
+        [
+          20.409,
+          -3.832
+        ],
+        [
+          20.41,
+          7.53
+        ],
+        [
+          11.212,
+          7.524
+        ],
+        [
+          11.215,
+          13.372
+        ],
+        [
+          4.654,
+          13.367
+        ],
+        [
+          4.653,
+          21.458
+        ],
+        [
+          -6.919,
+          21.456
+        ],
+        [
+          -6.917,
+          13.366
+        ],
+        [
+          -12.274,
+          13.368
+        ],
+        [
+          -12.273,
+          7.53
+        ],
+        [
+          -18.621,
+          7.531
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the mapped building way 396638244. Keep adjoining buildings outside the mask."
+    },
+    "bounds": [
+      23.59178983,
+      -6.11495669,
+      23.5922688,
+      -6.1144818
+    ],
+    "elevation": 634.22,
+    "groundModelY": 2.2,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -124,8 +232,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The plan and storey count come from the named OSM building. A recent tender references former governorate land. No claim is made about occupancy or later works.",
+    "Facade color, fenestration, eaves, roof shape, covered entrance and all heights are generic estimates. At 10 m resolution the available Sentinel-2 scenes only support the broad site context."
   ],
   "qaCameras": [
     {
@@ -160,32 +268,32 @@
       "name": "close-detail",
       "position": [
         10,
-        5.6,
-        24
+        6,
+        37
       ],
       "lookAt": [
-        0,
-        4.3,
-        12
+        -1,
+        4.83,
+        17
       ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "size": [
-    51.099998474121094,
-    7.730000019073486,
-    34.19999885559082
+    39.47999954223633,
+    8.414239883422852,
+    39.14000129699707
   ],
   "actualBounds": {
     "min": [
-      -25.549999237060547,
+      -18.850000381469727,
       0,
-      -16.399999618530273
+      -17.6200008392334
     ],
     "max": [
-      25.549999237060547,
-      7.730000019073486,
-      17.799999237060547
+      20.6299991607666,
+      8.414239883422852,
+      21.520000457763672
     ]
   },
   "sharedSurfaces": [
@@ -211,10 +319,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1796,
-    "vertices": 3594,
+    "triangles": 1596,
+    "vertices": 3204,
     "materials": 5,
-    "bytes": 154204,
-    "sha256": "sha256:657c83085998ee9d19beeecd56205c7b49a7c29540cd4d7300e48318fca193c8"
+    "bytes": 137764,
+    "sha256": "sha256:0ea770a23c61f117cf972ed5930e19cea65788a43facaa8dd3382216f670f1b4"
   }
 }

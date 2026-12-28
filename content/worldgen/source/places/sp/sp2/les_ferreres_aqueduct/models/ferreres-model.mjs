@@ -455,7 +455,7 @@ export function buildFerreresLevel(o, level = 'master') {
   }
   buildRavine(o, level);
 }
-export const buildFerreresSkyline = layered(outward((o) => buildFerreresLevel(o, 'skyline'), { ground: ['ravine'], maxTriangles: 1000 }));
-export const buildFerreresDistrict = layered(outward((o) => buildFerreresLevel(o, 'district'), { ground: ['ravine'], maxTriangles: 4000 }));
-export const buildFerreresStreet = layered(outward((o) => buildFerreresLevel(o, 'street'), { ground: ['ravine'] }));
-export const buildFerreresCloseup = layered(outward((o) => buildFerreresLevel(o, 'closeup'), { ground: ['ravine'] }));
+export const buildFerreresSkyline = layered(outward((o) => buildFerreresLevel(o, 'skyline'), { grade: -12, maxTriangles: 1000 }));
+export const buildFerreresDistrict = layered(outward((o) => buildFerreresLevel(o, 'district'), { grade: -12, maxTriangles: 4000 }));
+export const buildFerreresStreet = layered(outward((o) => buildFerreresLevel(o, 'street'), { grade: -12 }));
+export const buildFerreresCloseup = layered(outward((o) => buildFerreresLevel(o, 'closeup'), { grade: -12 }));

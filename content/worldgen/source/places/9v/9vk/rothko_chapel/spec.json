@@ -1,0 +1,340 @@
+{
+  "id": "rothko_chapel",
+  "planId": "rothko_chapel",
+  "title": "Rothko Chapel",
+  "assetId": "molen.worldgen.structure.rothko_chapel",
+  "wikidataId": "Q2956755",
+  "category": "chapel",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.3960643,
+    "latitude": 29.7374005
+  },
+  "visualBrief": "The windowless brick octagon that John and Dominique de Menil built in 1971 for fourteen dark paintings by Mark Rothko. Rose-buff brick walls without an opening but a tall black panel on the west and the entrance under its black steel canopy; a short wing on each main side; a wide, low skylight in a white roof, renewed in 2020; and to the south a paved court with the long reflecting pool. The sculpture that stands in the pool is still in copyright and is left out: only its low base is drawn.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vk/rothko_chapel/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Rothko_Chapel,_Houston_in_2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rothko_Chapel,_Menil_Collection,_Houston,_Texas_-_20130915-02.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rothko_Chapel,_Menil_Collection,_Houston,_Texas_-_20130915-04.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rothko_Chapel,_Menil_Collection,_Houston,_Texas_-_20130915-05.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rothko_Chapel_A.jpg",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TX_Coastal_B1_2018/ept.json",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/tx_m_2909521_ne_15_060_20241020",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/",
+    "https://en.wikipedia.org/wiki/Rothko_Chapel"
+  ],
+  "dimensions": [
+    {
+      "fact": "Walls 7.8 m above the lawn (15.4 m NAVD88), skylight to 8.95 m",
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TX_Coastal_B1_2018/ept.json"
+    },
+    {
+      "fact": "Octagon 21 m by 23 m over the wings, wing fronts 9.4-9.7 m wide; pool 11.6 m by 18.5 m",
+      "source": "https://www.openstreetmap.org/way/"
+    },
+    {
+      "fact": "Opened 1971; Philip Johnson, Howard Barnstone and Eugene Aubry; irregular octagon with rose-tinted brick; skylight and entrance restored in 2020",
+      "source": "https://en.wikipedia.org/wiki/Rothko_Chapel"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15.4,
+    "anchor": [
+      -95.3960643,
+      29.7374005
+    ],
+    "heading": 0.02702,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -95.3963368,
+      29.7370698,
+      -95.395814,
+      29.7377319
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -25.35,
+          -36.85
+        ],
+        [
+          -0.35,
+          -36.85
+        ],
+        [
+          -0.35,
+          -17.35
+        ],
+        [
+          -5.85,
+          -9.85
+        ],
+        [
+          -2.35,
+          -2.85
+        ],
+        [
+          24.15,
+          -2.85
+        ],
+        [
+          24.15,
+          1.85
+        ],
+        [
+          -2.35,
+          1.85
+        ],
+        [
+          -2.35,
+          36.15
+        ],
+        [
+          -22.85,
+          36.15
+        ],
+        [
+          -22.85,
+          -1.35
+        ],
+        [
+          -19.85,
+          -9.85
+        ],
+        [
+          -25.35,
+          -17.35
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the chapel's mapped outline; the paved court, the pool and the walk to the street lie inside the cutout too, so that no trees grow through them. Nothing else is mapped there, and the 2024 orthophoto shows lawn and trees; the origin is the middle of the ground the model covers, which keeps the houses the World invents along streets off the lawn. The site is level within 0.3 m and is not graded."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9v/9vk/rothko_chapel/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      },
+      "paving": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-pool",
+      "position": [
+        -8.85,
+        6,
+        23.65
+      ],
+      "lookAt": [
+        -12.85,
+        3.5,
+        -16.35
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -38.85,
+        7,
+        -48.35
+      ],
+      "lookAt": [
+        -12.85,
+        3,
+        -22.35
+      ],
+      "fov": 45
+    },
+    {
+      "name": "entrance",
+      "position": [
+        -7.85,
+        2.6,
+        3.6499999999999986
+      ],
+      "lookAt": [
+        -12.85,
+        3.4,
+        -13.350000000000001
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        11.15,
+        30,
+        21.65
+      ],
+      "lookAt": [
+        -12.85,
+        2,
+        -6.350000000000001
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Barnett Newman's Broken Obelisk (1963-67) is in copyright and the United States has no freedom of panorama for sculpture: it is not modelled, only a plain low base in the pool.",
+    "The skylight's bars and the plan of its curb are read from an orthophoto at 0.6 m and are approximate.",
+    "The bamboo hedges round the pool and the buildings of the 2020s across the street are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.969999313354492,
+      -1.2000000476837158,
+      -36.46021270751953
+    ],
+    "max": [
+      23.049999237060547,
+      9.068337440490723,
+      34.650001525878906
+    ]
+  },
+  "size": [
+    48.01999855041504,
+    10.268337488174438,
+    71.11021423339844
+  ],
+  "mesh": {
+    "triangles": 698,
+    "vertices": 1378,
+    "materials": 4,
+    "bytes": 60748,
+    "sha256": "sha256:b113449c5809c3a9a5e74cae6240443d1bb88708a3d533a26b6bd3ec87abb82e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

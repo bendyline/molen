@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nanaimo_bastion",
+  "kind": "static-structure",
+  "title": "The Nanaimo Bastion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nanaimo_bastion",
+        "output": "assets/places/c0/c0x/nanaimo_bastion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a089ac2a6acdd306c9779299124432f748fff5ab5f7df32bec3de1a95d8cfb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nanaimo_bastion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

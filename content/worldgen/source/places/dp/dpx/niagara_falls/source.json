@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.niagara_falls",
+  "kind": "static-structure",
+  "title": "Niagara Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.niagara_falls",
+        "output": "assets/places/dp/dpx/niagara_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0486a18c28bcdc9e78ee23a1c0fccbd897619ebd383823163c7422dc1e1fa008"
+      }
+    ],
+    "generators": [
+      {
+        "id": "niagara_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

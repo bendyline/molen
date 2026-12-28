@@ -57,6 +57,10 @@ const normal = (a, b, p) => {
   const [u, v, w] = p.map((value, i) => value - a[i]);
   return [y * w - z * v, z * u - x * w, x * v - y * u];
 };
+const unit = (cross) => {
+  const length = Math.hypot(...cross);
+  return cross.map((value) => value / length);
+};
 const upperNormal = (a, b, p) => {
   const n = normal(a, b, p);
   return n[1] < 0 ? n.map((value) => -value) : n;
@@ -106,7 +110,7 @@ function roof(out, level) {
         const direction = upperNormal(a, b, p);
         if (direction[1] < 0.0001) continue;
         const tint = tints[Math.floor(strip / 2)];
-        out.addTriangle('roof', palette, [a, b, p], direction, xy, tint);
+        out.addTriangle('roof', palette, [a, b, p], unit(direction), xy, tint);
       }
     }
   }
@@ -127,7 +131,7 @@ function roof(out, level) {
         const [a, b, p] = uv.map((point) => at(point, roofY(point) + 0.055));
         const direction = upperNormal(a, b, p);
         if (direction[1] < 0.0001) continue;
-        out.addTriangle('trim', palette, [a, b, p], direction, uv, c.warm);
+        out.addTriangle('trim', palette, [a, b, p], unit(direction), uv, c.warm);
       }
     }
   }
@@ -335,8 +339,10 @@ function stair(out, level) {
 }
 
 function entrancePiers(out, level) {
+  // Keep the north pier and its paving inside the covered entrance, clear
+  // of the separate mapped gate (OSM way 1228653668).
   for (const [x, z] of [
-    [53, 30],
+    [50, 38],
     [70, 74],
   ]) {
     const foot = [
@@ -357,7 +363,7 @@ function entrancePiers(out, level) {
         b = at(foot[j], d.entryY),
         p = at(head[j], 26.65),
         q = at(head[i], 26.65);
-      const line = normal(a, b, q);
+      const line = unit(normal(a, b, q));
       quad(
         out,
         'concrete',

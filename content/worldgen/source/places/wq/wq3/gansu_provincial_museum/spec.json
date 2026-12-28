@@ -9,7 +9,7 @@
     "longitude": 103.77201,
     "latitude": 36.06682
   },
-  "visualBrief": "A pale civic exhibition building with a raised central volume, broad public steps and a glazed central entrance between two long wings.",
+  "visualBrief": "Stone exhibition hall with a stepped five-bay entrance, dark narrow glazing and a rear cross wing.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,25 +19,38 @@
   "sourceFacts": {
     "modelScope": "main new exhibition building"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Face the entrance north northeast toward the pedestrian square and approach. Trace the long street wing, narrower central connection and rear galleries around the two open sides. Estimate the 27 m parapet from the widths of the bays and retain a slim flagpole.",
   "referencePages": [
-    "https://www.museumschina.cn/museums/details?id=202002031716131028",
+    "https://www.openstreetmap.org/way/405352719",
+    "https://www.openstreetmap.org/way/405352735",
+    "https://www.openstreetmap.org/way/1273886744",
     "https://commons.wikimedia.org/wiki/File:New_Exhibition_Building_of_the_Gansu_Provincial_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%94%98%E8%82%83%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
     "https://commons.wikimedia.org/wiki/File:Gansu_Provincial_Museum,_Lanzhou_(10094805254).jpg",
-    "https://mapcarta.com/W405352719",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UE/2026/10/S2C_48SUE_20261030_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UF/2026/10/S2C_48SUF_20261030_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UE/2026/7/S2A_48SUE_20260704_0_L2A/TCI.tif",
+    "https://www.museumschina.cn/museums/details?id=202002031716131028"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       103.77201,
       36.06682
     ],
-    "heading": 0,
+    "heading": 2.919,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/405352719",
     "sourceDocument": "site-reference.json",
-    "note": "The exact named OSM current museum corresponds to the photographed new exhibition building in Qilihe, rather than temporary displays or regional historic sites."
+    "note": "Face the entrance north northeast toward the pedestrian square and approach. Trace the long street wing, narrower central connection and rear galleries around the two open sides. Estimate the 27 m parapet from the widths of the bays and retain a slim flagpole. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 1545,
+    "datum": "sea-level",
+    "bounds": [
+      103.77096766,
+      36.06607235,
+      103.77305234,
+      36.06756765
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -86,8 +99,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Face the entrance north northeast toward the pedestrian square and approach. Trace the long street wing, narrower central connection and rear galleries around the two open sides. Estimate the 27 m parapet from the widths of the bays and retain a slim flagpole.",
+    "Front views show three dark wood doors beneath five tall narrow recesses with deep light piers. Use pale warm grey stone and dark blue glass between the wings. Omit lettering and sculpture.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -107,14 +121,14 @@
     {
       "name": "stair-and-main-lobby",
       "position": [
-        42,
-        10,
-        72
+        24,
+        8,
+        91
       ],
       "lookAt": [
         0,
-        13,
-        11
+        12,
+        45
       ],
       "fov": 53
     },
@@ -137,20 +151,20 @@
     "optimize": false
   },
   "size": [
-    148.39999389648438,
-    31.020000457763672,
-    85.27999877929688
+    154.6999969482422,
+    32.540000915527344,
+    116.08000183105469
   ],
   "actualBounds": {
     "min": [
-      -74.19999694824219,
-      0,
-      -50.099998474121094
+      -77.3499984741211,
+      -1.5,
+      -62
     ],
     "max": [
-      74.19999694824219,
-      31.020000457763672,
-      35.18000030517578
+      77.3499984741211,
+      31.040000915527344,
+      54.08000183105469
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +195,20 @@
     }
   ],
   "mesh": {
-    "triangles": 3059,
-    "vertices": 6125,
+    "triangles": 4710,
+    "vertices": 9420,
     "materials": 6,
-    "bytes": 260928,
-    "sha256": "sha256:ed7f75fd114a6eca1f6bbe274c40ca7a32b6a21535eee2c4d52239ea0b558c6f"
+    "bytes": 399348,
+    "sha256": "sha256:0d805d3c29e952f59562ceda321a5e2c18b788808e44b6bd4488c3f06822bb93"
+  },
+  "mediumFiContext": {
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        11,
+        0
+      ]
+    }
   }
 }

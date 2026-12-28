@@ -1,4 +1,5 @@
 /** Matthias Church: unequal Gothic towers, patterned cross-gables and polygonal eastern apse. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1037,8 +1038,8 @@ function build(out, d) {
 }
 export const buildMatthiasSkyline = (o) => build(o, 0),
   buildMatthiasDistrict = (o) => build(o, 1),
-  buildMatthiasStreet = (o) => build(o, 2),
-  buildMatthiasCloseup = (o) => build(o, 3);
+  buildMatthiasStreet = layered((o) => build(o, 2)),
+  buildMatthiasCloseup = layered((o) => build(o, 3));
 export const matthiasStudy = {
   id: 'matthias_church',
   key: 'matthias_church',

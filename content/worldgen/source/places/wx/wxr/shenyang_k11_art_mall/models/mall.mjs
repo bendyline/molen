@@ -26,14 +26,14 @@ function sample(i, count) {
   const t = i / count;
   const x = -128 + 256 * t;
   const arch = Math.sin(Math.PI * t);
-  const wave = Math.sin(Math.PI * (3.3 * t - 0.18));
+  const wave = Math.sin(Math.PI * (4 * t - 0.25));
   const sweep = Math.cos(Math.PI * 4 * t);
   return {
     x,
     front: 61.6 + 9.3 * arch + 7 * sweep,
     back: -60.1 - 7.4 * arch + 2.5 * wave,
-    top: 34.1 + 4.8 * arch + 4.8 * wave,
-    ribbon: 15.2 + 4.5 * arch + 3.2 * Math.cos(Math.PI * (2.7 * t - 0.16)),
+    top: 34.1 + 4.8 * arch + 3.6 * wave,
+    ribbon: 15.2 + 4.5 * arch + 3.2 * Math.cos(Math.PI * (4 * t - 0.25)),
   };
 }
 
@@ -60,8 +60,8 @@ function ribbon(out, detail, profile, slots, color) {
 }
 
 function shape(out, detail) {
-  box(out, 'stone', [-132.5, 0, -67.1], [132.5, 0.52, 81.7], base);
-  box(out, 'stone', [-72.6, 0.07, 75.9], [76.1, 0.5, 87.3], base);
+  box(out, 'stone', [-132.5, -1.6, -67.1], [132.5, 0.52, 81.7], base);
+  box(out, 'stone', [-72.6, -1.6, 75.9], [76.1, 0.5, 87.3], base);
   const slab = (x, y0, y1, front, back) => [
     [x, y0, front],
     [x, y1, front],
@@ -136,7 +136,30 @@ function curtain(out, detail) {
     box(out, 'metal', [x, 0.52, 71.52], [x + 0.1, 26.81, 71.69], silver);
 }
 
-function build(out, detail) {
+// Use the same site fit for all levels. Normals use the inverse transpose.
+function build(target, detail) {
+  const scale = [0.7, 0.96, 0.92],
+    offset = [-19, 0, 30];
+  function fit(method) {
+    return (slot, ref, points, normal, uv, color) => {
+      const n = normal.map((v, j) => v / scale[j]),
+        length = Math.hypot(...n);
+      return target[method](
+        slot,
+        ref,
+        points.map((p) => p.map((v, j) => v * scale[j] + offset[j])),
+        n.map((v) => v / length),
+        uv,
+        color,
+      );
+    };
+  }
+  const out = {
+    addQuad: fit('addQuad'),
+    addTriangle: fit('addTriangle'),
+    addConvexPolygon: fit('addConvexPolygon'),
+  };
+
   shape(out, detail);
   curtain(out, detail);
 }

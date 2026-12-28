@@ -1,0 +1,285 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lct_landmark_tower_busan",
+  "inputHash": "sha256:7f234552c3d50ee7cc433ccf1c2a8a9f5aa12950a26c2891981673ffd57a455b",
+  "sourceHash": "sha256:40a27f03d3f5a986b5e884f81a10b7732fe8f658319f4d9e30d38758436b93c6",
+  "runtimeHash": "sha256:188db32777198424a344e233ab9bc1bde2606b0f279d223a75b7c86ade1935bc",
+  "placementHash": "sha256:dd6ed04c89d21988d8fb4983068643362bc5e0d3f0a79209b300ca80d0298ab6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lct.landmark.tower.busan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "lct.landmark.tower.busan",
+    "title": "LCT Landmark Tower",
+    "asset": "molen.worldgen.structure.lct_landmark_tower_busan",
+    "anchor": [
+      129.16972,
+      35.15995
+    ],
+    "heading": -0.31,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/780727742",
+    "note": "Take the approximate center of the three projecting wings of the mapped 411.6 m tower, rounded to five decimals. Keep the adjacent apartment pair and shared podium. The southern wing projects toward the beach, the other two open toward the north and east. Use the level 13.9 m entrance grade, estimated between the center readings from Qualla and Terrarium.",
+    "elevation": 13.9,
+    "minLevel": 14,
+    "mapIdentity": {
+      "osmFeature": "way/780727742",
+      "featureIds": [
+        "way/780727742",
+        "way/1467804481"
+      ],
+      "names": [
+        "LCT Landmark Tower",
+        "랜드마크타워"
+      ],
+      "maxDistance": 48
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -45,
+          -49
+        ],
+        [
+          45,
+          -49
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          -45,
+          48
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Take the approximate center of the three projecting wings of the mapped 411.6 m tower, rounded to five decimals. Keep the adjacent apartment pair and shared podium. The southern wing projects toward the beach, the other two open toward the north and east."
+    },
+    "bounds": [
+      129.16905347,
+      35.15939927,
+      129.17038653,
+      35.16050073
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:fdc63a1e3deb985f7fc4400a5b15c2d7c38112f0e0c97483ca7e4609494499cf",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:8435011f8a8c89241794400475d0b1a9720a39132852d7eb8386c0e303c866a9",
+          "camera": {
+            "eye": [
+              0,
+              3513.9,
+              0
+            ],
+            "look": [
+              0,
+              30.299999999999997,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:cf90719073b5cc3ae1186d8c3249a161cb0d4ad749d52c0e6611cfaeebb652e9",
+          "camera": {
+            "eye": [
+              39.696155788358176,
+              210.45399999999998,
+              451.84761806567747
+            ],
+            "look": [
+              0,
+              30.299999999999997,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:55856cc7531f695bec9ecb463fad76df91dabc657a9e7829e97154f0f046f5e2",
+          "camera": {
+            "eye": [
+              -39.696155788358176,
+              210.45399999999998,
+              -451.84761806567747
+            ],
+            "look": [
+              0,
+              30.299999999999997,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3628ee02e746641ca578e867f828a3e8b0b32c04d8ef795614da7286a596fa4d",
+          "camera": {
+            "eye": [
+              93.77689182912532,
+              216.9,
+              444.80995330463156
+            ],
+            "look": [
+              0,
+              217.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:bf99d00c168bc5908aac6150d25558f79e3510da5956f72a974975eca2f80224",
+          "camera": {
+            "eye": [
+              61.63195196723679,
+              418.9,
+              158.3493053243626
+            ],
+            "look": [
+              0,
+              373.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:bc83d7dd0949c38763932cf2c268eb6ba2ddf128ba55edff7d59514c3ec9135b",
+          "camera": {
+            "eye": [
+              -180.15758010828293,
+              248.9,
+              -394.7761977747995
+            ],
+            "look": [
+              0,
+              203.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:9b698bc685996024e92129f86c39863229010ba66d6a9d031c6709ba392aeb54",
+          "camera": {
+            "eye": [
+              -638.563484259881,
+              55.9,
+              452.7832556200381
+            ],
+            "look": [
+              0,
+              221.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:73abe4aa04d32d6c729242a24eeec64fb88f84ee8d290de696e32822e4c19e0c",
+          "camera": {
+            "eye": [
+              43.813312467296676,
+              37.9,
+              122.18998997726051
+            ],
+            "look": [
+              1.7110814849941316,
+              28.9,
+              11.04862888107435
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/780727742 v13",
+      "way/1467804481 v2",
+      "way/842313394 v8"
+    ],
+    "base": 13.9,
+    "baseR": 13.9,
+    "structure": 13.9,
+    "contacts": [
+      {
+        "maxGap": -0.5400322675704956,
+        "half": -1,
+        "probes": 18,
+        "below": 18,
+        "maxEmbed": 0.6400316953659058,
+        "minY": 13.220000267028809
+      },
+      {
+        "maxGap": -0.5400322675704956,
+        "half": 1,
+        "probes": 18,
+        "below": 18,
+        "maxEmbed": 0.6404138765134348,
+        "minY": 13.220000267028809
+      }
+    ],
+    "planetGaps": [
+      -0.6404943357023285,
+      0.032680630683898926,
+      0.11462700366973877
+    ],
+    "regionalGaps": [
+      -0.6404138765134348,
+      0.032680630683898926,
+      0.11462700366973877
+    ],
+    "grades": [
+      {
+        "name": "LCT Landmark Tower entrance level",
+        "hash": "sha256:33edbd991e918152b90289610ea210e2e4063e4219e44f5530647110b778725d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28141-12961",
+      "hash": "sha256:0b7d2fd207b93dbe5833d9ce4f5da8d7afb4bddca1e834babf21303cced5cd38"
+    },
+    {
+      "path": "world-13-7035-3240",
+      "hash": "sha256:9b427368239e709789f1e1bdc0d8fbcdc0666d9f541c300b56e7bb5a1740103c"
+    },
+    {
+      "path": "terrarium-14-14070-6480",
+      "hash": "sha256:aed56d2bc2b7bb488a0a43cd14b314ac384fbad60681de1fa7d7472608510179"
+    }
+  ],
+  "notes": "Take the approximate center of the three projecting wings of the mapped 411.6 m tower, rounded to five decimals. Keep the adjacent apartment pair and shared podium. The southern wing projects toward the beach, the other two open toward the north and east. All 36 low samples are seated. The shared four-storey retail podium intentionally encloses the low tower base, which can be seen separately in the portable study. The two adjacent residential towers remain generic."
+}

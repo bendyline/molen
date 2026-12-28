@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kanazawa_21st_century_museum",
   "inputHash": "sha256:42f4d29f51330973409811e515f7873fdcd56534574a4676df07f0bb9cb4f586",
-  "placementHash": "sha256:19ca4c35f399182405c670f98556ca94da93bee76ce1920ab2d860ac6f78ec14",
+  "sourceHash": "sha256:282e2a11cd748aa2fc7f27c76029d8372457e810e9a8588fe02115cba9752b2e",
+  "runtimeHash": "sha256:a04c31b200bfea4f326a3c402cb0766fb3caa4624a3f32234e124ebf5d99abfe",
+  "placementHash": "sha256:19620a883595c9fba6e40d1839e218022f415bf6a5adcd3244501c2b4c4eb049",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kanazawa.21st.century.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kanazawa.21st.century.museum",
     "title": "21st Century Museum of Contemporary Art, Kanazawa",
@@ -155,15 +163,295 @@
       "basis": "The mapped disc with its boxes, which the model replaces."
     },
     "bounds": [
-      136.6575681,
-      36.5603314,
-      136.6588519,
-      36.5613626
+      136.65756807,
+      36.56033138,
+      136.65888616,
+      36.56136261
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/#map=19/36.56085/136.65821",
     "note": "Origin in the middle of the mapped disc, 14 m east of the point of the story, which lies in the same building; +Z faces south (6.5 degrees west of it), square with the boxes. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ca2a012e0d2cf09e80aaab9339964391f0aa810e7a055f1d13d940611d508ea6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:91d55c18b8cfb2b1487007f4cb227acff4c5e41d97fbfe4f193f9a275dda708b",
+          "camera": {
+            "eye": [
+              0,
+              3524.6,
+              0
+            ],
+            "look": [
+              0,
+              31.400000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:954aa06b7e6c18138475db3b9e7998ba55579a63010d72e3e993598bf075fe58",
+          "camera": {
+            "eye": [
+              52.73048629880908,
+              106.09800000000001,
+              180.52970226168077
+            ],
+            "look": [
+              0,
+              31.400000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a2ceacd8b87400a24421dcec52bd50499312b2374bed6638e9201ea7b2b26ef4",
+          "camera": {
+            "eye": [
+              -52.73048629880908,
+              106.09800000000001,
+              -180.52970226168077
+            ],
+            "look": [
+              0,
+              31.400000000000002,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:cef158e211b0a07b5cf3cb0e9cc634d456fc62ca8b7acc48e82029565313675c",
+          "camera": {
+            "eye": [
+              59.1736108336911,
+              27.700000000000003,
+              -60.89280565799933
+            ],
+            "look": [
+              24.37804143882994,
+              27.6,
+              -25.806222032810034
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b218c6543fdaed5b16d6feda97784466c46a72613ed5d466ee478c7404496773",
+          "camera": {
+            "eye": [
+              68.46520518031947,
+              27.5,
+              -42.62353433980758
+            ],
+            "look": [
+              36.561008144881725,
+              30.1,
+              -2.8797019689356755
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:e1e86193102578dec78a273d06744446e51700d5c6bc062b360dbefc7d2fa662",
+          "camera": {
+            "eye": [
+              -106.39709876712723,
+              23.6,
+              46.05157298006412
+            ],
+            "look": [
+              -64.58391764395073,
+              24.8,
+              36.82563756079981
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:1aebef49fa4565d9739ca701391decf3ea21f96cd13edcea05dac5994d081798",
+          "camera": {
+            "eye": [
+              81.93702095930415,
+              99.6,
+              120.04717654453415
+            ],
+            "look": [
+              0,
+              24.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:b0f1d8ab67a2d4243b5e75e5ae29a4251f16eb2836fb017d8b68b4fdd79e095c",
+          "camera": {
+            "eye": [
+              -79.23321775310214,
+              84.6,
+              -99.60972444741276
+            ],
+            "look": [
+              0,
+              26.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:b4be461307cf4f206c591b446aa09450bdbb278bf4921df287a313d31aa7bf49",
+          "camera": {
+            "eye": [
+              48.52218874489035,
+              26.3,
+              -54.859795838165816
+            ],
+            "look": [
+              34.02091462085123,
+              26.8,
+              -42.42142581715932
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:ab407432fc9cb79fde4e76aefcb2f0d434e100c66948f746bda813b817a615e8",
+          "camera": {
+            "eye": [
+              -109.07086043475054,
+              26.1,
+              38.60100262976556
+            ],
+            "look": [
+              -38.38444226493816,
+              28.6,
+              -16.450975412103354
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:8f13773e19df823969e5962d1b95625909cf9ad6f0bea70f76924345be803657",
+          "camera": {
+            "eye": [
+              -3.3960844490517714,
+              174.6,
+              29.80715703341915
+            ],
+            "look": [
+              0,
+              24.6,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:dae766e1c9fa61c43026f680e6ac04964ec5ac560f10d0db0ca4f1551a16ac0a",
+    "features": [
+      "way 197980653",
+      "way 878889743",
+      "way 878889744",
+      "way 878889745",
+      "way 878889746",
+      "way 878889747",
+      "way 878889748",
+      "way 878889749",
+      "way 878889750",
+      "way 878889751",
+      "way 878889752",
+      "way 878889753",
+      "way 878889754",
+      "way 878889755",
+      "way 878889756",
+      "way 878889757",
+      "way 878889758",
+      "way 878889759"
+    ],
+    "base": 24.6,
+    "baseR": 24.6,
+    "structure": 24.6,
+    "contacts": [
+      {
+        "maxGap": -0.39996862411499023,
+        "half": -1,
+        "probes": 141,
+        "below": 141,
+        "maxEmbed": 1.4999690055847168,
+        "minY": 23.100000381469727
+      },
+      {
+        "maxGap": -0.39996862411499023,
+        "half": 1,
+        "probes": 137,
+        "below": 137,
+        "maxEmbed": 1.4999690055847168,
+        "minY": 23.100000381469727
+      }
+    ],
+    "planetGaps": [
+      -1.4999690055847168,
+      -1.4999690055847168,
+      -0.39996862411499023
+    ],
+    "regionalGaps": [
+      -1.4999690055847168,
+      -1.4999690055847168,
+      -0.39996862411499023
+    ],
+    "grades": [
+      {
+        "name": "kanazawa-21st-century-museum-ground",
+        "hash": "sha256:91bcd9884543f9c84428d57400dd92537bbf8ee11631f5992c2605250a39c500"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28822-12804",
+      "hash": "sha256:e09ba6787fa45f27c3846a442a2ad594ad4f4217dad25e827b7f696ab85c835c"
+    },
+    {
+      "path": "hd-15-28823-12804",
+      "hash": "sha256:f0187116f67a87b15706d059fef5c08b7d6e2e3c10fc6050920d194a208c7fac"
+    },
+    {
+      "path": "world-13-7205-3201",
+      "hash": "sha256:4a8a356b4ea39a3bd329ddf0424f3401654a97745a8849d380be7312b51b741a"
+    },
+    {
+      "path": "terrarium-14-14411-6402",
+      "hash": "sha256:6333ddf3e9455332b5935a60c9b71aeeb8241e2da6b63d886ffb90057bc6d856"
+    }
+  ],
+  "notes": "The roof circle centers on the mapped perimeter. Its internal boxes define the heading. The eastern bound now includes the full projecting entrance at every detail level. All 278 low points reach the 24.6 m grade."
 }

@@ -30,3 +30,7 @@ The head shrine of Inari in Kyoto, from the great torii up to its rows of torii 
 - The first torii on the road to the station and the thousands of torii higher on the mountain are left out.
 - The bronze foxes before the gate are left out: their sculptor and date were not established.
 - The sub-shrines between the main hall and the torii rows, lanterns, notice boards and hangings are left out or simplified.
+
+## Preview ground
+
+The preview samples the [Qualla world 2026-10 height grid](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13. It applies the fushimi-inari-taisha-courts correction in Earth site-grades.json. The 513 by 513 grid spans 378 m, rotated to the model axes and relative to 45.9 m above sea level. The placement report records the source tile hashes and the two height checks.

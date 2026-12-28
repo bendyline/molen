@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.omni_grove_park_inn",
+  "kind": "static-structure",
+  "title": "The Omni Grove Park Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.omni_grove_park_inn",
+        "output": "assets/places/dn/dnm/omni_grove_park_inn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d38d4dcc7141c1ce1aa688f79ae92d03b4e3a6c5f30032328d3ccf44426fc902"
+      }
+    ],
+    "generators": [
+      {
+        "id": "omni_grove_park_inn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -26,3 +26,7 @@ Admiralty Arch, London: Aston Webb's gate and offices of 1910-12 between The Mal
 - The small arches for walkers are dark recesses, not open ways.
 - Sculpture by Thomas Brock is simplified; the nose on the wall, lamps, ensigns, statues in front and railings are left out.
 - The building now being fitted out as a hotel is drawn as it was before the works. Colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Whitehall eastern precinct and Whitehall park-side precinct and national-gallery-london and trafalgar-square and admiralty-arch. The grid follows the model axes and measures metres relative to 6.9 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

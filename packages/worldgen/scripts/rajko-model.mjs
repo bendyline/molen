@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildRajkoStadium } from './rajko-stadium-model.mjs';
 
@@ -74,8 +75,15 @@ function build(out, detail) {
   };
   buildRajkoStadium(emit, detail, r);
 }
-export const buildRajkoSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
-  buildRajkoDistrict = outward((o) => build(o, 1)),
+const layers = { over: ['metal', 'mark'] };
+export const buildRajkoSkyline = layered(
+    outward((o) => build(o, 0), { maxTriangles: 1000 }),
+    layers,
+  ),
+  buildRajkoDistrict = layered(
+    outward((o) => build(o, 1)),
+    layers,
+  ),
   buildRajkoStreet = outward((o) => build(o, 2)),
   buildRajkoCloseup = outward((o) => build(o, 3));
 export const rajkoStudy = {

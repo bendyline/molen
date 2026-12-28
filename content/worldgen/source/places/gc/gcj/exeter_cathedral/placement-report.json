@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.exeter_cathedral",
-  "inputHash": "sha256:ddffe37c311c66f86f10525dd616c2477cf6e97e00a43cc7e629d65fbabcd508",
+  "inputHash": "sha256:2ec3c8260f2ef4dd20ac53b61b8261a72099c976508cbb6a8242d929bbb86c31",
+  "sourceHash": "sha256:e9282dcd93dfadb211a0dd6b66c90b80c0fe0f373c738a339048acb21cc36294",
+  "runtimeHash": "sha256:4e44cc7d7a21cd81467014915df335d76a77979976c90e6501359edc6c22ef50",
   "placementHash": "sha256:75a4feb4c139ef1e67f96472535cb9a68a79909891ca01083132780211553084",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "exeter.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "exeter.cathedral",
     "title": "Exeter Cathedral",
@@ -185,5 +193,224 @@
     "source": "https://www.openstreetmap.org/way/28230540",
     "note": "The origin lies midway between the towers; the heading runs from the image screen to the Lady Chapel. The close falls about three metres from the north tower to the chapter house, so the foundations are deep and the site is not graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:8971cea01aacc45edef85503a4c9fce9f0fe4335e0e3ab9c9d68234c6a2d69df",
+          "camera": {
+            "eye": [
+              -62.9120406591695,
+              39.900000000000006,
+              -4.480528997674692
+            ],
+            "look": [
+              -49.88508487289964,
+              40.2,
+              -3.934247987049119
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:dfccdb0851d69fbf240f88fde96317efb231d58651756ded7233ba02e08fa6ba",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e8cff65427f6d553ac04b420116ea5db23d11636a222f261333923bf6ac8d787",
+          "camera": {
+            "eye": [
+              0,
+              838.2,
+              0
+            ],
+            "look": [
+              0,
+              47.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:81c886219c26ff70818fc44cfb1990afb56915d750d42e0e62c5791ee26e88bc",
+          "camera": {
+            "eye": [
+              69.14755729935737,
+              147.0238,
+              241.4256138643373
+            ],
+            "look": [
+              0,
+              47.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1735acbc000f96c6edb6ecdcc19066aadabe6ecc18fab1ac414aa113223ae552",
+          "camera": {
+            "eye": [
+              -69.14755729935737,
+              147.0238,
+              -241.4256138643373
+            ],
+            "look": [
+              0,
+              47.28,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:4321ddfb1898ac638b0b9ef7c216e367604be12b9a2f808c872d0e7a271d41f3",
+          "camera": {
+            "eye": [
+              -69.43492210972381,
+              40.2,
+              -17.343344303120638
+            ],
+            "look": [
+              -42.74325572872717,
+              40.2,
+              -13.153482037416254
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:aea096afcd0e1ef44f762916da4395b167bf2e718f74d26217f1ff77ee105b7d",
+          "camera": {
+            "eye": [
+              18.239275166595302,
+              40.2,
+              66.62828859724088
+            ],
+            "look": [
+              6.423284983484832,
+              40.2,
+              39.03513045989392
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:61e737923e0dd4a37c8c4c788c7beaa9ab1a2e28a50d807ad161bdfa483cff16",
+    "features": [
+      "way 28230540",
+      "way 929208522",
+      "way 929208513",
+      "way 929208514",
+      "way 929208515",
+      "way 929208523",
+      "way 929208524",
+      "way 929208525",
+      "way 929208526",
+      "way 929269929",
+      "way 929269930",
+      "way 929269927",
+      "way 929269931",
+      "way 929269932",
+      "way 929269933",
+      "way 929269934",
+      "way 929269935",
+      "way 929269936",
+      "way 929269937",
+      "way 929269938",
+      "way 929269939",
+      "way 929269940",
+      "way 929269950",
+      "way 929269951",
+      "way 929269907",
+      "way 929269908",
+      "way 50359776",
+      "tile 6291776202524778",
+      "tile 4641842558073121",
+      "way 64880059",
+      "way 50359772",
+      "way 929269892",
+      "way 929208518"
+    ],
+    "base": 38.2,
+    "baseR": 38.2,
+    "structure": 38.2,
+    "contacts": [
+      {
+        "maxGap": -1.8588498961073583,
+        "half": -1,
+        "probes": 133,
+        "below": 133,
+        "maxEmbed": 4.802539686516866,
+        "minY": 33.79999923706055
+      },
+      {
+        "maxGap": -1.5224906091077628,
+        "half": 1,
+        "probes": 177,
+        "below": 177,
+        "maxEmbed": 4.71694358370155,
+        "minY": 33.79999923706055
+      }
+    ],
+    "planetGaps": [
+      -4.802539686516866,
+      -3.558948432097395,
+      0.05116994904324201
+    ],
+    "regionalGaps": [
+      -4.984132385779276,
+      -3.663933974759175,
+      -0.1702238648083494
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16062-11009",
+      "hash": "sha256:b7c4cb25eb8193e6c2431ec1d5c1dca70e7a56c159b9d7aeecd59b822995d486"
+    },
+    {
+      "path": "hd-15-16062-11010",
+      "hash": "sha256:73947d1eb9227e55ee9a7dcaaa7bf94f7b421b80d4f3f03035ed0190c19b310d"
+    },
+    {
+      "path": "world-13-4015-2752",
+      "hash": "sha256:f6bc829a04962456c6216a46467b35b8fd5ffae39dc6e3cac5128cd58b705ef7"
+    },
+    {
+      "path": "terrarium-14-8031-5504",
+      "hash": "sha256:36cd2823e71c0f5486b54f4dea50af4c0f0b00b4633ddce0420de7b7cc351d21"
+    },
+    {
+      "path": "terrarium-14-8031-5505",
+      "hash": "sha256:46e3df3ff7d0607222067367ed1bd4395aba9a411c8d10d87303d52280ef1c14"
+    }
+  ],
+  "notes": "The stone screen faces west across the green. The close view shows the entrance unobstructed. The long side and eastern chapels meet both terrain grids at all 310 sampled low points."
 }

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virgen_de_la_paz_trujillo",
+  "kind": "static-structure",
+  "title": "Monumento a la Virgen de la Paz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virgen_de_la_paz_trujillo",
+        "output": "assets/places/d3/d3t/virgen_de_la_paz_trujillo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1d9052ef316512a7b62a369046de5caa083999af30cba63a341c8a830440a0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "virgen_de_la_paz_trujillo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

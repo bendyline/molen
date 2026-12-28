@@ -402,12 +402,12 @@ function wings(f, d) {
     const outline = P.outline;
     for (const E of edges(outline)) face(f, 'iron', E, 0, E.l, 1.04, 1.24);
     if (d >= 1)
-      for (let x = 32; x < 87; x += d >= 2 ? 7.3 : 14.7)
+      for (let x = 32; x < 87; x += d >= 3 ? 7.3 : 14.7)
         box(f, 'green', x, -42.42, 0.24, 0.24, -3.17, 1.06);
   }
 }
 function clockFace(f, bar, E, center, y, r, d) {
-  const n = d >= 2 ? 22 : 9;
+  const n = d >= 3 ? 22 : d === 2 ? 10 : 9;
   for (const [role, scale, z] of [
     ['dark', 1.14, 0.29],
     ['white', 0.98, 0.32],
@@ -612,7 +612,7 @@ function historicHall(f, bar, d) {
     if (arrival || d >= 1) face(f, pane, E, 0, E.l, arrival ? 3.6 : 10.53, eave);
     if (d >= 1) {
       band(f, 'green', E, 0, E.l, eave - 0.19, 0.34, 0.16);
-      const count = d >= 3 ? 26 : d === 2 ? 18 : 8;
+      const count = d >= 3 ? 26 : d === 2 ? 12 : 8;
       for (let i = 1; i < count; i++) {
         const a = (E.l * i) / count,
           z = z0 + a,
@@ -723,7 +723,7 @@ function tracks(f, path, vertical, d, axis) {
       for (const w of d <= 1 ? [0] : [-0.7175, 0.7175])
         stripe(f, 'dark', at(t[j - 1], w, 0.087), at(t[j], w, 0.087), d <= 1 ? 1.27 : 0.073);
     if (d >= 3) {
-      const count = Math.ceil(l / (d >= 4 ? 1.09 : 2.28));
+      const count = Math.ceil(l / (d >= 4 ? 1.09 : d === 2 ? 5.7 : 2.28));
       for (let j = 0; j < count; j++) {
         const t = (j + 0.5) / count;
         stripe(f, 'under', at(t, -0.99, 0.045), at(t, 0.99, 0.045), 0.19);
@@ -787,7 +787,7 @@ function metro(f, bar, d) {
   }
   if (d >= 1) for (const p of M.paths) tracks(f, p, (_, z) => meta(z), d, 1);
   if (d >= 2) {
-    for (let z = -37; z < 60; z += d >= 3 ? 3.5 : 6) {
+    for (let z = -37; z < 60; z += d >= 3 ? 3.5 : 10) {
       const x = grade(
           rows.map((r) => [r.z, r.center]),
           z,

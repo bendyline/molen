@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { runtimeLodFixture } from './fixtures/runtime-lod-fixture.mjs';
+import { nearest, radialProbes, sub } from './fixtures/tower-rays.mjs';
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { MeshBufferBuilder } from '../../worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../worldgen/scripts/architectural-surface-authoring.mjs';
@@ -50,27 +51,6 @@ function decode(b) {
     }),
   );
   return { g, values, triangles, windowTriangles };
-}
-const sub = (a, b) => a.map((v, i) => v - b[i]),
-  dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
-  cross = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
-function nearest(ts, o, d) {
-  return ts.reduce((best, p) => {
-    const a = sub(p[1], p[0]),
-      b = sub(p[2], p[0]),
-      h = cross(d, b),
-      det = dot(a, h);
-    if (Math.abs(det) < 1e-8) return best;
-    const q = sub(o, p[0]),
-      u = dot(q, h) / det,
-      v = dot(d, cross(q, a)) / det,
-      t = dot(b, cross(q, a)) / det;
-    return u < -1e-7 || v < -1e-7 || u + v > 1 + 1e-7 || t <= 1e-5 ? best : Math.min(best, t);
-  }, Infinity);
 }
 
 const surfaces = {
@@ -122,23 +102,26 @@ it('retains triangular/curved shaft, three open base bays, five crown slits, cop
     tip = (2 * H) / 3,
     cut = tip - 10,
     w = (10 * S) / (2 * H);
+  const envelope = radialProbes(
+    master,
+    [12.2, 25.8, 44.2, 72.3, 119.6, 161.2, 210.1, 230.4, 248.1],
+    {
+      radius: 80,
+      count: 24,
+      offset: 0.17,
+    },
+  );
   for (const level of asset.runtimeLods.levels) {
     const decoded = decode(await readFile(`${runtime}/${level.file}`)),
       { g, triangles: ts } = decoded,
       windowTriangles = level.name === 'skyline' ? ts : decoded.windowTriangles,
       allowance = { skyline: 2, district: 1.2, street: 0.6, closeup: 0.1 }[level.name];
-    for (const y of [12.2, 25.8, 44.2, 72.3, 119.6, 161.2, 210.1, 230.4, 248.1])
-      for (let k = 0; k < 24; k++) {
-        const t = ((k + 0.17) * Math.PI * 2) / 24,
-          o = [80 * Math.cos(t), y, 80 * Math.sin(t)],
-          d = [-Math.cos(t), 0, -Math.sin(t)],
-          target = nearest(master, o, d);
-        expect(Number.isFinite(target)).toBe(true);
-        expect(
-          Math.abs(nearest(ts, o, d) - target),
-          `${level.name} envelope${y}/${k}`,
-        ).toBeLessThan(allowance);
-      }
+    for (const { y, k, o, d, target } of envelope) {
+      expect(Number.isFinite(target)).toBe(true);
+      expect(Math.abs(nearest(ts, o, d) - target), `${level.name} envelope${y}/${k}`).toBeLessThan(
+        allowance,
+      );
+    }
     for (const t of [Math.PI / 3, Math.PI, (5 * Math.PI) / 3]) {
       const o = [80 * Math.cos(t), 20, 80 * Math.sin(t)],
         d = [-Math.cos(t), 0, -Math.sin(t)],

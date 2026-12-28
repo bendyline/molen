@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mission_san_xavier_del_bac",
+  "kind": "static-structure",
+  "title": "Mission San Xavier del Bac",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mission_san_xavier_del_bac",
+        "output": "assets/places/9t/9t9/mission_san_xavier_del_bac/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8ad852c7b1427aa76a2f01bb405cb25cf4bd0eb4c79dd8a982b552fb0e9409c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mission_san_xavier_del_bac",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

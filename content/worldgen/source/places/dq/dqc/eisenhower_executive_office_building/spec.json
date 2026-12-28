@@ -1,0 +1,383 @@
+{
+  "id": "eisenhower_executive_office_building",
+  "planId": "eisenhower_executive_office_building",
+  "title": "Eisenhower Executive Office Building",
+  "assetId": "molen.worldgen.structure.eisenhower_executive_office_building",
+  "wikidataId": "Q1312965",
+  "category": "government building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.03869,
+    "latitude": 38.89757
+  },
+  "visualBrief": "The granite Second Empire block beside the White House, built in 1871-1888 for the State, War and Navy Departments: four ranges round two courts, every storey with its own order and hooded windows, centre pavilions with double porches, pediments and high mansards, corner pavilions with curved crests, purple slate, cream cast-iron cornices, stone and iron dormers and tall chimneys.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/eisenhower_executive_office_building/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Eisenhower_Executive_Office_Building",
+    "https://commons.wikimedia.org/wiki/File:Dwight_Eisenhower_Executive_Office_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eisenhower_Executive_Office_Building_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:USA-Executive_Office_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:State,_War_and_Navy_Department_Building,_Washington,_D.C.,_circa_1920_(30689582091).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 156 by 88 m of the mapped building; mirror-symmetrical about both axes within 0.5 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the ground at 15 m: porch roofs 9.6 and 14.6 m, main cornice 20.2 m, pavilion cornice 25.2 m, ranges 27.6 m, end pavilions 33.2-34.4 m, middle pavilions of the long fronts 37.7-40.4 m, flanking pavilions 31.5-32.9 m, chimneys 34.7 m, flagpoles 46 and 49.5 m, courts 27.6 by 41 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Six bays between end and corner pavilions, ten on the long fronts, 2.6 m apart; three doors between paired columns",
+      "source": "https://commons.wikimedia.org/wiki/File:Dwight_Eisenhower_Executive_Office_Building.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15,
+    "anchor": [
+      -77.03869,
+      38.89757
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0393017,
+      38.8967961,
+      -77.0381187,
+      38.8983664
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -53,
+          -10
+        ],
+        [
+          -48,
+          -10
+        ],
+        [
+          -48,
+          -79
+        ],
+        [
+          -15,
+          -79
+        ],
+        [
+          -15,
+          -83
+        ],
+        [
+          -9,
+          -88.5
+        ],
+        [
+          5,
+          -88.5
+        ],
+        [
+          11.5,
+          -83
+        ],
+        [
+          11.5,
+          -79.5
+        ],
+        [
+          44.5,
+          -79.5
+        ],
+        [
+          44.5,
+          -10
+        ],
+        [
+          49.5,
+          -10
+        ],
+        [
+          49.5,
+          8
+        ],
+        [
+          44.5,
+          8
+        ],
+        [
+          44.5,
+          73.5
+        ],
+        [
+          11,
+          73.5
+        ],
+        [
+          11,
+          80
+        ],
+        [
+          5,
+          86
+        ],
+        [
+          -9,
+          86
+        ],
+        [
+          -14,
+          80
+        ],
+        [
+          -14,
+          73.5
+        ],
+        [
+          -48,
+          73.5
+        ],
+        [
+          -48,
+          8
+        ],
+        [
+          -53,
+          8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the anchor is near the middle of the block. Y = 0 is the levelled ground at 15 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/eisenhower_executive_office_building/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-front",
+      "position": [
+        -2,
+        10,
+        -150
+      ],
+      "lookAt": [
+        -2,
+        16,
+        -60
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest-corner",
+      "position": [
+        -120,
+        28,
+        -120
+      ],
+      "lookAt": [
+        -15,
+        14,
+        -25
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-front",
+      "position": [
+        -140,
+        30,
+        20
+      ],
+      "lookAt": [
+        -20,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        90,
+        110,
+        120
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "One quarter is drawn and mirrored: small differences between the four fronts, such as the entrances and the depth of the steps, are not shown.",
+    "Storeys and roofs come from the laser survey, windows and orders from photographs, within about 0.3 m. The upper orders are plain pilasters.",
+    "The ground falls about 1.5 m from north to south round the building; the site is levelled between them. The sunken area and railings round the building are left out.",
+    "Roofs of the ranges are known from the survey and old aerial photographs only; skylights, vents and machinery are left out, and the roof colour is estimated.",
+    "Cannons, urns and lamps on the steps, carving and flags are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -52.20000076293945,
+      -1.5,
+      -87
+    ],
+    "max": [
+      48.400001525878906,
+      49.5,
+      84.5999984741211
+    ]
+  },
+  "size": [
+    100.60000228881836,
+    51,
+    171.5999984741211
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 125912,
+    "materials": 4,
+    "bytes": 5303612,
+    "sha256": "sha256:ba07ea3a27f297f306aa0f09338b888e41806340611283eaa1ba0ecb7d76f8ff"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

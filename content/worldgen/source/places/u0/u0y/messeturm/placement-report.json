@@ -5,6 +5,12 @@
   "sourceHash": "sha256:640453d8af034928ffeefee58e58b8bad8cdf6ec6dd8626ff002eaa2bd2c136b",
   "runtimeHash": "sha256:e485b3942ce23fc5f19f8b5699783615feed85ad6737920ef02e4a81399785d4",
   "placementHash": "sha256:007b2fc1bf72c1a726d479043016a0fa5b146245c3bc04732b8db7ef3b5c9aed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "messeturm",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "messeturm",
     "title": "Messeturm",
@@ -27,113 +33,188 @@
     "source": "https://www.openstreetmap.org/way/23916129",
     "note": "Fresh public OSM API2026-10-10 confirms unchanged exactQ156198 whole23916129 and eight independent parts:base930215227,lobby927655685,maincylinder183063659,uppercylinder183063661,pyramid183063660 and three cross-shaped steles927655688/687/686. Native+X northeast and+Z southeast; mapped diamond pyramid corners align facade midpoints, preserving45degree phase relative to square. Fourfold exterior symmetry means90degree ambiguity does not change idealized form; actual mapped outline/bays retained. Owner/architect photos corroborate curved glass lobby, corner piers, red granite setbacks, pointed bays and three crown stages. GroundY0contact, CVU/contractor256.5m top overrides map257/architect251; small roof rib proud yields256.517m envelope. Terrain slope and doors unsurveyed; acceptedplan2m/1degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "messeturm",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Compared the south view before grading with the corrected plan and both sides. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "messeturm",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 55,
-    "baseElevation": 102.31,
-    "groundAtAnchor": 102.31,
-    "siteGrades": [],
-    "planM2": 1783,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.98,
-      "modelOutsideMapped": 0.02,
-      "centroidOffsetM": 0,
-      "buildings": [
-        {
-          "osm": "way/23916129",
-          "id": 35184396004961,
-          "areaM2": 1694,
-          "covered": 1
-        },
-        {
-          "osm": "way/930215227",
-          "id": 35185302304059,
-          "areaM2": 1694,
-          "covered": 1
-        },
-        {
-          "osm": "way/927655685",
-          "id": 35185299744517,
-          "areaM2": 1492,
-          "covered": 1
-        },
-        {
-          "osm": "way/927655688",
-          "id": 35185299744520,
-          "areaM2": 1479,
-          "covered": 1
-        },
-        {
-          "osm": "way/183063659",
-          "id": 35184555152491,
-          "areaM2": 1364,
-          "covered": 1
-        },
-        {
-          "osm": "way/927655687",
-          "id": 35185299744519,
-          "areaM2": 1282,
-          "covered": 1
-        },
-        {
-          "osm": "way/927655686",
-          "id": 35185299744518,
-          "areaM2": 984,
-          "covered": 1
-        },
-        {
-          "osm": "way/183063661",
-          "id": 35184555152493,
-          "areaM2": 831,
-          "covered": 1
-        },
-        {
-          "osm": "way/183063660",
-          "id": 35184555152492,
-          "areaM2": 606,
-          "covered": 1
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.98,
+        "modelOutsideMapped": 0.02,
+        "centroidOffsetM": 0,
+        "buildings": [
+          {
+            "osm": "way/23916129",
+            "id": 35184396004961,
+            "areaM2": 1694,
+            "covered": 1
+          },
+          {
+            "osm": "way/930215227",
+            "id": 35185302304059,
+            "areaM2": 1694,
+            "covered": 1
+          },
+          {
+            "osm": "way/927655685",
+            "id": 35185299744517,
+            "areaM2": 1492,
+            "covered": 1
+          },
+          {
+            "osm": "way/927655688",
+            "id": 35185299744520,
+            "areaM2": 1479,
+            "covered": 1
+          },
+          {
+            "osm": "way/183063659",
+            "id": 35184555152491,
+            "areaM2": 1364,
+            "covered": 1
+          },
+          {
+            "osm": "way/927655687",
+            "id": 35185299744519,
+            "areaM2": 1282,
+            "covered": 1
+          },
+          {
+            "osm": "way/927655686",
+            "id": 35185299744518,
+            "areaM2": 984,
+            "covered": 1
+          },
+          {
+            "osm": "way/183063661",
+            "id": 35184555152493,
+            "areaM2": 831,
+            "covered": 1
+          },
+          {
+            "osm": "way/183063660",
+            "id": 35184555152492,
+            "areaM2": 606,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Messeturm — level ground beneath the building",
+      "anchor": [
+        8.652718315,
+        50.112377545
+      ],
+      "heading": 0.959433125809,
+      "bounds": [
+        -33,
+        -33,
+        33,
+        33
+      ],
+      "blend": 20,
+      "elevation": 102.2,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u0/u0y/messeturm/placement-report.json",
+      "basis": "The northwest wall floated up to 0.45 m. Set the square lobby pad at 102.2 m, averaging the anchor heights of 102.31 and 102.11 m to the nearest decimetre. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.12,
-      "gapP95": 0.42,
-      "gapMax": 0.45,
-      "zeroMin": -0.72,
-      "zeroP50": -0.12,
-      "zeroMax": 0.45,
-      "floatingRimShare": 0.08
+    "gridWidthMeters": 194,
+    "original": {
+      "base": 102.30796039104462,
+      "baseR": 102.10910439491272,
+      "structure": 102.30796039104462,
+      "modelMin": 102.30796039104462,
+      "modelMax": 358.824653506279,
+      "planetGaps": [
+        -0.7206133451327332,
+        -0.08609689130935294,
+        0.3842998205632284
+      ],
+      "regionalGaps": [
+        -0.5792999840477933,
+        -0.13095558690656617,
+        0.33710682664263913
+      ],
+      "baseVertices": 368,
+      "mappedParts": 9,
+      "nearby": 20
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 102.11,
-      "groundAtAnchor": 102.11,
-      "gapP50": -0.16,
-      "gapMax": 0.38,
-      "zeroMin": -0.58,
-      "zeroP50": -0.16,
-      "zeroMax": 0.38,
-      "floatingRimShare": 0
-    }
+    "corrected": {
+      "base": 102.20000147819519,
+      "baseR": 102.20000147819519,
+      "structure": 102.20000147819519,
+      "modelMin": 102.20000147819519,
+      "modelMax": 358.71669459342957,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 368,
+      "mappedParts": 9,
+      "nearby": 20
+    },
+    "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:fa0b58a706302c6b32b81b74b15c4cf5964c17dda92c3ed336e00c4ad5d475ea"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:daedb140c86311094e32af8a4abac1eea542ba94b791675d508dccf0ef3966e8"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:6f3e183687e65a80fef03e07337ec70f37cd1955390eaf01d68fd16fa6a8bc08"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:45babb6bf8c6bb22ce08d01860a0cff7a351055000f8b7acdb9383ab2f130609"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17171-11097",
+        "hash": "sha256:51328c05ba8f65bc6a86cc6a97f990ed04d8b9d0e1063fb1e5a8e020535508e5"
+      },
+      {
+        "path": "world-13-4292-2774",
+        "hash": "sha256:0f358c20877ebb7a56de7fecaac5fe4effad95f0457caa8a9072151eb354b8ad"
+      },
+      {
+        "path": "terrarium-14-8585-5548",
+        "hash": "sha256:c07a8b431c5ea18afbbb354e57301792c17597a2312692fc0533078dd5fa452c"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped tower (way 23916129, 1,694 m2, 257 m) and its eight parts, from the lobby to the pyramid, now go; the model covers them all, overlap 0.98, centers together. The round building to the south-east and the streets keep clear of it. The ground falls gently to the west by about one meter. The model has no foundation, so the south and east sides are 0.2 to 0.7 m in the ground, while the whole north-west side, some 45 m, stands 0.2 to 0.45 m above it, over 0.4 m along 12 m (regional terrain: up to 0.38 m). It is a small gap, but an open one under a wall; a foundation of 1 m would close it."
+  "notes": "The diamond crown is centered over the rotated square on OSM way 23916129. The round building southeast of it remains separate. A foreground building hides part of the south side, but the north view shows both corner piers and the curved lobby seated on the new grade. Both terrain samples confirm contact along the formerly open northwest edge."
 }

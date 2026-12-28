@@ -1,0 +1,199 @@
+{
+  "id": "fort_ancient_north_gateway",
+  "title": "Fort Ancient — North Fort gateway and Twin Mounds",
+  "assetId": "molen.worldgen.structure.fort_ancient_north_gateway",
+  "quallaRank": 100,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.08611378,
+    "latitude": 39.40830435
+  },
+  "visualBrief": "A section of the Fort Ancient ceremonial landscape at the North Fort gateway. Twin grassy mounds flank the road outside two sweeping six-metre banks.",
+  "referencePages": [
+    "https://qualla.com/a/fort-ancient-lebanon-ohio-wp",
+    "https://qualla.com/a/fort-ancient-lebanon-ohio-wp",
+    "https://en.wikipedia.org/?curid=1138135",
+    "https://www.openstreetmap.org/relation/19457683",
+    "https://www.openstreetmap.org/way/857011990",
+    "https://www.openstreetmap.org/relation/19457684",
+    "https://whc.unesco.org/document/192681#page=115",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4365/6237.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "grass": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dp/dph/fort_ancient_north_gateway/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "grass": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Model only the prominent northeastern entrance and the paired mounds outside it. Place the north mound at the mapped point and its southern partner 45 m across SR 350, in a true east and south frame. Leave the present road corridor open.",
+    "Estimate the wall alignment west of the mounds and east of the Mound Wall marker. The curved returns, mound diameters around 29 m, mound heights near 3.6 m, exposed limestone and grass variations are interpretive. Level the axes of the local profiles around the road grade."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -90.222412109375,
+      -1.4199999570846558,
+      -70
+    ],
+    "max": [
+      47.85563659667969,
+      5.989679336547852,
+      70
+    ]
+  },
+  "size": [
+    138.0780487060547,
+    7.409679293632507,
+    140
+  ],
+  "mesh": {
+    "triangles": 16628,
+    "vertices": 44476,
+    "materials": 2,
+    "bytes": 1802636,
+    "sha256": "sha256:2b7a1294087550e18ff8681adc3a25e1887b9142689946acad068a53e2d9a2e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        105.92671433373437,
+        125.4848396897316,
+        98.81306566769865
+      ],
+      "lookAt": [
+        -21.183387756347656,
+        2.284839689731598,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        55.886003612866574,
+        37.2848396897316,
+        155.5547135704312
+      ],
+      "lookAt": [
+        -21.183387756347656,
+        2.284839689731598,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        16.03881845978608,
+        201.08483968973158,
+        16.213184893894685
+      ],
+      "lookAt": [
+        -21.183387756347656,
+        2.284839689731598,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.4199999570846558,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -21.183387756347656,
+        2.284839689731598,
+        0
+      ]
+    },
+    "cameraYaw": 0.46
+  }
+}

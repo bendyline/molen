@@ -4,6 +4,7 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const lin = (h) =>
@@ -1592,7 +1593,7 @@ export function buildStationLevel(o, level = 'master', onStage) {
   for (const i of controls.canopySeeds) canopy(o, c, i);
   onStage?.('canopies');
 }
-export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -6, maxTriangles: 1000 });
-export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -6, maxTriangles: 4000 });
-export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -6, maxTriangles: 16000 });
-export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -6, maxTriangles: 64000 });
+export const buildStationSkyline = layered(outward((o) => buildStationLevel(o, 'skyline'), { grade: -6, maxTriangles: 1000 }));
+export const buildStationDistrict = layered(outward((o) => buildStationLevel(o, 'district'), { grade: -6, maxTriangles: 4000 }));
+export const buildStationStreet = layered(outward((o) => buildStationLevel(o, 'street'), { grade: -6, maxTriangles: 16000 }));
+export const buildStationCloseup = layered(outward((o) => buildStationLevel(o, 'closeup'), { grade: -6, maxTriangles: 64000 }));

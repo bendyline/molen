@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Swept star-cloud roof and lakeside galleries in the Pidu Science Fiction Museum. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
@@ -14,7 +15,7 @@ export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.82, metallic: 0 },
   glass: {
     slot: 'window',
-    localRef: 'palette:#5d7984',
+    localRef: 'palette:#3e5665',
     name: 'tinted lakefront glass',
     roughness: 0.26,
     metallic: 0.16,
@@ -35,28 +36,34 @@ const silver = [
   [0.71, 0.72, 0.72],
 ];
 const side = [0.61, 0.65, 0.66];
-const soffit = [0.42, 0.47, 0.47];
+const soffit = [0.28, 0.29, 0.32];
 const blue = [
   [0.25, 0.38, 0.45],
   [0.28, 0.42, 0.48],
   [0.31, 0.43, 0.49],
 ];
-const lengths = [115, 142, 103, 136, 129, 105];
+// OSM way 1215805937 in 96 directions, rounded to meters.
+const radii = [
+  93, 99, 108, 119, 128, 125, 110, 98, 88, 80, 74, 69, 66, 64, 65, 67, 70, 75, 79, 85, 92, 96, 97,
+  99, 101, 104, 108, 112, 117, 123, 131, 140, 151, 164, 181, 185, 161, 134, 115, 101, 91, 83, 76,
+  71, 66, 63, 61, 61, 63, 66, 70, 72, 69, 66, 62, 60, 58, 58, 59, 61, 76, 83, 93, 113, 124, 120,
+  115, 108, 103, 104, 109, 117, 128, 141, 146, 125, 92, 91, 95, 103, 112, 117, 114, 105, 96, 90, 86,
+  84, 82, 81, 80, 80, 81, 82, 84, 88,
+];
+function radius(a) {
+  const f = ((-a / (Math.PI * 2)) * radii.length + radii.length) % radii.length;
+  const k = Math.floor(f);
+  return radii[k] + (radii[(k + 1) % radii.length] - radii[k]) * (f - k);
+}
 
 function face(out, slot, q, color) {
   quad(out, slot, q, normalFor(...q.slice(0, 3)), color);
 }
 function canopy(a, t) {
-  const petal = (((a / (Math.PI / 3)) % 6) + 6) % 6;
-  const p = Math.floor(petal);
-  const next = (p + 1) % 6;
-  const length = lengths[p] + (lengths[next] - lengths[p]) * (petal - p);
-  const ray = Math.pow(0.5 + 0.5 * Math.cos(a * 6), 1.65);
-  const reach = 62 + (length - 62) * ray + 8 * Math.sin(2 * a - 0.7);
-  const theta = a + 0.29 * t * t;
-  const r = 11 + (reach - 11) * t;
-  const wing = 31 - 15 * t - 9 * t * t * ray + 2.8 * Math.sin(a * 3 + 0.9) * (t + 0.18);
-  return [r * Math.cos(theta), wing, r * Math.sin(theta) * 0.86];
+  const span = radius(a);
+  const r = 11 + (span - 11) * t;
+  const y = 31 - 10 * t + Math.sin(3 * a) * t * 1.6 - (span - 90) * t * t * 0.045;
+  return [r * Math.cos(a), y, r * Math.sin(a)];
 }
 function roof(out, detail) {
   const count = { master: 96, district: 48, skyline: 24 }[detail];
@@ -76,16 +83,16 @@ function roof(out, detail) {
       const k = (i + 1) % count;
       const color = silver[(Math.floor(i / 3) + (j % 3)) % silver.length];
       face(out, 'roof', [a[i], b[i], b[k], a[k]], color);
-      if (detail !== 'skyline') {
+      {
         const bottom = (p, t) => [p[0], bottomY(p[1], t), p[2]];
         face(
           out,
           'trim',
           [
             bottom(a[i], bands[j - 1]),
-            bottom(b[i], bands[j]),
+            bottom(a[k], bands[j - 1]),
             bottom(b[k], bands[j]),
-            bottom(a[k], bands[j]),
+            bottom(b[i], bands[j]),
           ],
           soffit,
         );
@@ -101,21 +108,21 @@ function roof(out, detail) {
   loft(
     out,
     'light',
-    [radialRing(29.8, 12.5, 10.7, 18), radialRing(32.5, 11.1, 9.5, 18)],
+    [radialRing(29.8, 12.5, 12.5, 18), radialRing(32.5, 11.1, 11.1, 18)],
     [0.22, 0.32, 0.39],
   );
 }
 
 function volume(out, detail) {
-  const count = { master: 48, district: 32, skyline: 14 }[detail];
+  const count = { master: 48, district: 48, skyline: 24 }[detail];
   const outline = (t, y) =>
     Array.from({ length: count }, (_, i) => {
       const a = (-2 * Math.PI * i) / count;
       const p = canopy(a, t);
-      return [p[0], typeof y === 'number' ? y : Math.min(p[1] - 3.1, 25.8), p[2]];
+      return [p[0], typeof y === 'number' ? y : Math.min(p[1] - 1.8, 26.5), p[2]];
     });
   const deck = outline(0.73, 3.2);
-  loft(out, 'base', [outline(0.74, 0), deck], pavement, { cap: false });
+  loft(out, 'base', [outline(0.74, -6), deck], pavement, { cap: false });
   for (let i = 0; i < count; i++) {
     const q = [[0, 3.2, 0], deck[i], deck[(i + 1) % count]];
     out.addTriangle(
@@ -151,21 +158,15 @@ function volume(out, detail) {
       );
     }
   }
-  box(out, 'base', [-24, 0, 37], [23.4, 3.22, 118], pavement);
-  for (let i = 0; i < 5; i++)
-    box(
-      out,
-      'base',
-      [-24, 0, 118 + i * 1.32],
-      [23.4, 3.17 - i * 0.52, 119.37 + i * 1.32],
-      pavement,
-    );
-  box(out, 'wall', [-13.3, 3.17, 44], [13.4, 9.42, 46.2], soffit);
+  box(out, 'base', [-17, -6, 38], [22, 3.22, 91], pavement);
+  for (let i = 0; i < 24; i++)
+    box(out, 'base', [-17, -6, 90.9 + i * 0.9], [22, 3.08 - i * 0.27, 91.82 + i * 0.9], pavement);
+  box(out, 'wall', [-13.3, 3.17, 63], [13.4, 9.42, 68], soffit);
 }
 function build(out, detail) {
   volume(out, detail);
   roof(out, detail);
 }
-export const buildModel = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildModel = outward((out) => build(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

@@ -9,9 +9,9 @@
   "heading": 0,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
-  "source": "https://www.openstreetmap.org/relation/7477923",
-  "note": "OSM relation 7477923 inner way W516114707 supplies the 34-point playing-field ring and its area centroid. The outer stand geometry and level remain unresolved. Original retained Terrarium samples span 14.232–25.630 m across the field controls and do not resolve the actual pitch and entry grade.",
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/relation/7477925",
+  "note": "OSM relation 7477925 v5 defines the stadium building, with outer way 516114707 v2 and inner way 516114706 v6. The latter also defines the pitch in relation 7480532. Retain the outer ring centre, with +Z south. The earlier draft mistook the stadium building perimeter for the pitch edge. The surrounding grounds of relation 7477923 are outside this asset.",
   "minLevel": 13,
   "mapIdentity": {
     "names": [
@@ -21,9 +21,168 @@
     ],
     "maxDistance": 120,
     "featureIds": [
-      "relation/7477923",
       "way/516114707",
-      "way/516114708"
+      "way/516114706",
+      "relation/7477925",
+      "relation/7477923",
+      "relation/7480532"
     ]
+  },
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        -11.04,
+        108.219
+      ],
+      [
+        -28.029,
+        103.666
+      ],
+      [
+        -42.392,
+        94.827
+      ],
+      [
+        -57.99,
+        84.063
+      ],
+      [
+        -68.584,
+        71.695
+      ],
+      [
+        -78.077,
+        54.229
+      ],
+      [
+        -86.015,
+        32.9
+      ],
+      [
+        -91.256,
+        -5.082
+      ],
+      [
+        -91.236,
+        -30.552
+      ],
+      [
+        -86.51,
+        -47.784
+      ],
+      [
+        -81.393,
+        -62.099
+      ],
+      [
+        -72.971,
+        -74.456
+      ],
+      [
+        -58.608,
+        -88.204
+      ],
+      [
+        -45.841,
+        -96.207
+      ],
+      [
+        -33.28,
+        -102.419
+      ],
+      [
+        -17.444,
+        -106.85
+      ],
+      [
+        -4.945,
+        -108.274
+      ],
+      [
+        11.518,
+        -107.017
+      ],
+      [
+        28.311,
+        -102.007
+      ],
+      [
+        44.321,
+        -93.681
+      ],
+      [
+        48.676,
+        -89.573
+      ],
+      [
+        55.307,
+        -83.094
+      ],
+      [
+        65.448,
+        -74.189
+      ],
+      [
+        77.124,
+        -59.405
+      ],
+      [
+        83.93,
+        -43.153
+      ],
+      [
+        88.213,
+        -21.479
+      ],
+      [
+        91.003,
+        2.599
+      ],
+      [
+        92.619,
+        25.642
+      ],
+      [
+        88.583,
+        46.225
+      ],
+      [
+        75.188,
+        69.357
+      ],
+      [
+        58.684,
+        87.925
+      ],
+      [
+        40.532,
+        98.901
+      ],
+      [
+        26.097,
+        104.289
+      ],
+      [
+        8.862,
+        107.017
+      ]
+    ],
+    "minimumCoverage": 0.8,
+    "basis": "The mask follows the stadium outer wall on way 516114707. Keep the open pitch clear and preserve buildings outside the stadium ring."
+  },
+  "bounds": [
+    91.82353783,
+    22.3449112,
+    91.82532566,
+    22.34685779
+  ],
+  "terrainReference": {
+    "anchor": [
+      91.82442512981147,
+      22.345884249855214
+    ],
+    "modelHeight": 0,
+    "basis": "Read the central datum on the graded playing surface."
   }
 }

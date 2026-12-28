@@ -999,44 +999,6 @@ export function buildGonbadStreet(o) {
 export function buildGonbadDistrict(o) {
   detail(o, 'district');
 }
-// Canonical graph averages keep far tints consistent with the textured near levels.
-const means = {
-  brick: [0.620345, 0.549823, 0.504963],
-  brickroof: [0.620345, 0.549823, 0.504963],
-  wood: [0.825128, 0.825128, 0.825128],
-  shadow: [1, 1, 1],
-};
-export function buildGonbadSkyline(destination) {
-  detail(
-    {
-      addQuad: (s, _r, p, n, u, c) =>
-        destination.addQuad(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addTriangle: (s, _r, p, n, u, c) =>
-        destination.addTriangle(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addConvexPolygon: (s, _r, p, n, u, c) =>
-        destination.addConvexPolygon(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-    },
-    'skyline',
-  );
+export function buildGonbadSkyline(out) {
+  detail(out, 'skyline');
 }

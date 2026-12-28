@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marin_county_civic_center",
+  "kind": "static-structure",
+  "title": "Marin County Civic Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marin_county_civic_center",
+        "output": "assets/places/9q/9qb/marin_county_civic_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7265ea2dc5cc93b95b9668c956ece0f05e0737801f9d2693ac0120d77c8052b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marin_county_civic_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

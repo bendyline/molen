@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_helicoide",
+  "kind": "static-structure",
+  "title": "El Helicoide, Caracas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_helicoide",
+        "output": "assets/places/d9/d9b/el_helicoide/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a03f0cf62edf861a3dcb1409ddda03fef472bb8c8301e8287f583dc9291775c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_helicoide",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "preview.png",
+      "placement-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

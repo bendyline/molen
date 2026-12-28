@@ -1,0 +1,326 @@
+{
+  "id": "solis_theatre",
+  "planId": "solis_theatre",
+  "title": "Solís Theatre",
+  "assetId": "molen.worldgen.structure.solis_theatre",
+  "wikidataId": "Q1570788",
+  "category": "opera house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -56.2010107,
+    "latitude": -34.9078604
+  },
+  "visualBrief": "Teatro Solís in Montevideo (Carlo Zucchi and Francisco Xavier Garmendia, opened 1856; wings later in the century; restored 1998-2004): a portico of eight Corinthian columns with seven doors behind it, a high attic lettered TEATRO SOLIS, a set-back pediment with a sun among rays, a red lantern and flagpoles; two wings of two storeys with rounded ends, pilasters and framed windows under curved heads, in front of them curved colonnades of Corinthian columns that carry balconies with balustrades; behind, the brown gambrel roof of the auditorium with a parted half-round window, and the box of greenish glass over the stage. The streets at the sides fall towards the back, where the basement shows under seven tall lights between giant pilasters.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6c/6cb/solis_theatre/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Montevideo_Teatro_Solis_1030762PSD.jpg",
+    "https://commons.wikimedia.org/wiki/File:El_Teatro_Solis_en_todo_su_esplendor.jpg",
+    "https://commons.wikimedia.org/wiki/File:Photo16_14A-TEATRO_SOLIS.jpg",
+    "https://commons.wikimedia.org/wiki/File:Montevideo,_Uruguay-04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Perspectiva_Teatro_Solís.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Solís(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Solis_Montevideo_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Onetti_es_Montevideo_(4283151590).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Solís.JPG",
+    "https://commons.wikimedia.org/wiki/File:Capitel_del_Solís.JPG",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/relation/16099422"
+  ],
+  "dimensions": [
+    {
+      "fact": "House 59.8 m by 77 m without the colonnades, which come 5 m further forward; portico 25.5 m wide",
+      "source": "https://www.openstreetmap.org/relation/16099422"
+    },
+    {
+      "fact": "Columns of the portico 9.05 m, those of the wings 5 m; cornice at 11.9 m, attic 14.35 m, apex of the pediment 20.5 m: scaled by the portico's width from a frontal photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Montevideo_Teatro_Solis_1030762PSD.jpg"
+    },
+    {
+      "fact": "Sixteen bays on each long side, seven tall lights and three bays at either side on the back; glass box about 28 m by 20 m, its top at 25 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Solís.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 27,
+    "anchor": [
+      -56.2010107,
+      -34.9078604
+    ],
+    "heading": -2.780309,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -56.2015148,
+      -34.9083031,
+      -56.200526,
+      -34.9073756
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -32,
+          45.5
+        ],
+        [
+          32,
+          45.5
+        ],
+        [
+          32,
+          -40.5
+        ],
+        [
+          -32,
+          -40.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/16099422",
+    "notes": "Y = 0 is the forecourt, at 27 m; the walls run down 3 to 5 m at the back."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6c/6cb/solis_theatre/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        3,
+        82
+      ],
+      "lookAt": [
+        0,
+        10,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "juncal-side",
+      "position": [
+        -62,
+        8,
+        62
+      ],
+      "lookAt": [
+        -6,
+        9,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        62,
+        58,
+        84
+      ],
+      "lookAt": [
+        0,
+        6,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "back",
+      "position": [
+        -62,
+        6,
+        -78
+      ],
+      "lookAt": [
+        -2,
+        8,
+        -12
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs; the south-western long side is taken to have the same bays as the north-eastern one.",
+    "Machinery on the flat roofs, the sunken court with its concrete walls at the back, banners and lamps are left out.",
+    "The steel spindle and the statue in front of the theatre are separate works and are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.520000457763672,
+      -6.5,
+      -38.91999816894531
+    ],
+    "max": [
+      30.520000457763672,
+      25.600000381469727,
+      45
+    ]
+  },
+  "size": [
+    61.040000915527344,
+    32.10000038146973,
+    83.91999816894531
+  ],
+  "mesh": {
+    "triangles": 43752,
+    "vertices": 86648,
+    "materials": 5,
+    "bytes": 3647508,
+    "sha256": "sha256:16279d4b51c3b692e817c87db6b1f6c6c75fe352e1ac1018f82d8e9a9905db34"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

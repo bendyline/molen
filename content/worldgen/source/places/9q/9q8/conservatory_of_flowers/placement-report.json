@@ -1,0 +1,490 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.conservatory_of_flowers",
+  "inputHash": "sha256:cb66c4d6cf3f1cfee80a8630efb1399b77426851b9a3b54c9bd7cf1426965f99",
+  "sourceHash": "sha256:339bbd1e25ff151939e4902e2e501428970d9fdfaf72f8c7592e13e663022ad3",
+  "runtimeHash": "sha256:ab84684f740c1d2ec5b5c8b1e0a7e95e5450c921bf6624f36b0229f4d785e38f",
+  "placementHash": "sha256:985129345caff0c2df118b33682a7597cc9eee1c52f49185b71fa6def97a0863",
+  "entry": {
+    "id": "conservatory.of.flowers",
+    "title": "Conservatory of Flowers",
+    "asset": "molen.worldgen.structure.conservatory_of_flowers",
+    "anchor": [
+      -122.46019,
+      37.772592
+    ],
+    "heading": 0.106465,
+    "datum": "sea-level",
+    "elevation": 75.4,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q5163145",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.8,
+          -14
+        ],
+        [
+          -36.5,
+          -18.5
+        ],
+        [
+          -30.7,
+          -23
+        ],
+        [
+          -30.7,
+          -36
+        ],
+        [
+          -4,
+          -36
+        ],
+        [
+          4,
+          -31.8
+        ],
+        [
+          14,
+          -32.3
+        ],
+        [
+          25,
+          -28.5
+        ],
+        [
+          35,
+          -24
+        ],
+        [
+          36,
+          -13
+        ],
+        [
+          37.2,
+          -8
+        ],
+        [
+          37.2,
+          12
+        ],
+        [
+          33.5,
+          15.8
+        ],
+        [
+          -37.6,
+          15.8
+        ],
+        [
+          -41.8,
+          12
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -41.8,
+            -14
+          ],
+          [
+            -36.5,
+            -18.5
+          ],
+          [
+            -30.7,
+            -23
+          ],
+          [
+            -30.7,
+            -36
+          ],
+          [
+            -4,
+            -36
+          ],
+          [
+            4,
+            -31.8
+          ],
+          [
+            14,
+            -32.3
+          ],
+          [
+            25,
+            -28.5
+          ],
+          [
+            35,
+            -24
+          ],
+          [
+            36,
+            -13
+          ],
+          [
+            37.2,
+            -8
+          ],
+          [
+            37.2,
+            12
+          ],
+          [
+            33.5,
+            15.8
+          ],
+          [
+            -37.6,
+            15.8
+          ],
+          [
+            -41.8,
+            12
+          ]
+        ],
+        [
+          [
+            -18,
+            21.3
+          ],
+          [
+            -9.3,
+            21.3
+          ],
+          [
+            -9.3,
+            27
+          ],
+          [
+            -18,
+            27
+          ]
+        ],
+        [
+          [
+            2.4,
+            20.8
+          ],
+          [
+            11.2,
+            20.4
+          ],
+          [
+            11.3,
+            26.8
+          ],
+          [
+            2.6,
+            27
+          ]
+        ],
+        [
+          [
+            -63,
+            -13
+          ],
+          [
+            -48.8,
+            -12
+          ],
+          [
+            -48.8,
+            0.5
+          ],
+          [
+            -63,
+            0.5
+          ]
+        ],
+        [
+          [
+            37.6,
+            -9
+          ],
+          [
+            39.5,
+            -24
+          ],
+          [
+            63.2,
+            -21
+          ],
+          [
+            61,
+            -5.8
+          ]
+        ],
+        [
+          [
+            -58.5,
+            -27
+          ],
+          [
+            -51,
+            -34.5
+          ],
+          [
+            -44,
+            -33
+          ],
+          [
+            -32,
+            -37
+          ],
+          [
+            -29.2,
+            -32
+          ],
+          [
+            -36,
+            -27
+          ],
+          [
+            -49,
+            -16.8
+          ],
+          [
+            -54.5,
+            -21.5
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.4609176,
+      37.7723332,
+      -122.4595012,
+      37.7729103
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Replaces the conservatory with the nursery houses, sheds, glasshouses and the two kiosks beside the front path that the map draws without a height; they are drawn at the size they have in the survey. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.106465,
+    "anchor": [
+      -122.46019,
+      37.772592
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          59.03,
+          -8.27,
+          -1,
+          0.33,
+          -1.05
+        ],
+        [
+          56.57,
+          -8.48,
+          -1,
+          0.28,
+          -1.04
+        ],
+        [
+          56.71,
+          -8.48,
+          -1,
+          0.28,
+          -1.04
+        ],
+        [
+          56.71,
+          -8.62,
+          -1,
+          0.26,
+          -1.06
+        ],
+        [
+          56.57,
+          -8.62,
+          -1,
+          0.26,
+          -1.06
+        ],
+        [
+          54.1,
+          -8.83,
+          -1,
+          0.19,
+          -1.03
+        ],
+        [
+          54.25,
+          -8.97,
+          -1,
+          0.18,
+          -1.05
+        ],
+        [
+          51.78,
+          -9.18,
+          -1,
+          0.03,
+          -1
+        ],
+        [
+          51.64,
+          -9.18,
+          -1,
+          0.02,
+          -0.99
+        ],
+        [
+          51.78,
+          -9.32,
+          -1,
+          0.01,
+          -1.01
+        ],
+        [
+          51.64,
+          -9.32,
+          -1,
+          0,
+          -1.01
+        ],
+        [
+          59.1,
+          -8.2,
+          -1.4,
+          -0.06,
+          -1.44
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.44998180866241455,
+          "half": -1,
+          "probes": 115,
+          "below": 115,
+          "maxEmbed": 3.3870725917265645,
+          "minY": 73.19999694824219
+        },
+        {
+          "maxGap": 0.33158190138055943,
+          "half": 1,
+          "probes": 128,
+          "below": 117,
+          "maxEmbed": 2.099703687300689,
+          "minY": 73.19999694824219
+        }
+      ],
+      "base": 75.4,
+      "baseR": 75.4,
+      "structure": 75.4,
+      "modelMin": 73.19999694824219,
+      "modelMax": 96.1500015258789,
+      "planetGaps": [
+        -3.3870725917265645,
+        -1.7162890488666562,
+        0.34795057588689815
+      ],
+      "regionalGaps": [
+        -4.519550310516024,
+        -2.0499879121780396,
+        -0.44998180866241455
+      ],
+      "baseVertices": 1344,
+      "mappedParts": 1,
+      "nearby": 12
+    },
+    "siteGrades": [
+      "conservatory-of-flowers-terrace"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5237,
+          "z": 12665
+        }
+      ],
+      "gridHash": "sha256:56f0964b25673d13c1c845c2af66623793fa6a017cc9ed666bad258a51acb0b5",
+      "withinFiveCentimetresOrBelow": 47,
+      "count": 47,
+      "largestSignedDeltaMetres": -2.05
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5237-12665",
+      "hash": "sha256:b4a71186296f3bcfaab81a280aecb4df6ee3f400e15470a2f5b04b19140bf36c"
+    },
+    {
+      "path": "world-13-1309-3166",
+      "hash": "sha256:6fb5b3003f7e37646328988d45da10b6a636c4f6caaf39bc288a2005d8bae564"
+    },
+    {
+      "path": "terrarium-14-2618-6332",
+      "hash": "sha256:604ed14f7a22fd891403b3a13d109a7d136405df6b324de2d05fd4719dfc1a5d"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a53500f9d923c6f4fcb360016399f0b78e42e5a29c45b79eb369ec41dff4b71a",
+      "camera": {
+        "eye": [
+          0,
+          875.4,
+          0
+        ],
+        "look": [
+          0,
+          83.08000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e6def2bea62a79e86e6cddda174eda986b28f0aa0ea8ff9d9388dbe18539eb2d",
+      "camera": {
+        "eye": [
+          102.59782008935046,
+          167.4448,
+          185.99063422859032
+        ],
+        "look": [
+          0,
+          83.08000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1d3b04f6dfc66c205341425189e67f22d6703efef3dbf11bf3a283e97dd32824",
+      "camera": {
+        "eye": [
+          -102.59782008935046,
+          167.4448,
+          -185.99063422859032
+        ],
+        "look": [
+          0,
+          83.08000000000001,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The front opens onto the lawn. The small service buildings line the back of the conservatory and leave space at the ends. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

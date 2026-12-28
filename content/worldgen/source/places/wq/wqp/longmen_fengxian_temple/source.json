@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longmen_fengxian_temple",
+  "kind": "static-structure",
+  "title": "Longmen Grottoes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longmen_fengxian_temple",
+        "output": "assets/places/wq/wqp/longmen_fengxian_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:361ac145fc1732dbeb0d5d11fed5d98b0ede3c94de10d764f2b7e284b7a79bdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longmen_fengxian_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

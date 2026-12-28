@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.riga_castle",
-  "inputHash": "sha256:924ff53562d6161c2e4669eb3a8b338a59136fd03a9c16472315e2bf4f85e90c",
-  "sourceHash": "sha256:2fdb02d01f856543f3bcc29381d9fa05dd0b619083a9336e3bbb5ca0f6f3013a",
-  "runtimeHash": "sha256:1b13ce2dd3fbccbc21a1e3a8a298b96e094f2a1c7d8b5d4638a5d6face1c2fed",
+  "inputHash": "sha256:779db4a6ac2bf6a634d49b71759e329358f860fe578731a16b64257f23aa4171",
+  "sourceHash": "sha256:c1dfb8119049808207bf856def4b0666444b5653146611ef8ad79ffe3638b88a",
+  "runtimeHash": "sha256:e14d75293ce30acea8213775baf362a950e6a02c420c9596662a22ee786ffbbb",
   "placementHash": "sha256:d0eacbad949eb0f5908a689af0bde410113aeca892fd4be3370845da33bcebaf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "riga.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "riga.castle",
     "title": "Riga Castle",
@@ -35,163 +41,340 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=24.0980,56.9495,24.1026,56.9522",
     "note": "Fresh relation1393926 v36/Q322183 preserves the compound and two courtyard holes within0.000688m rounding. Anchor[24.10056334,56.950966917], heading-1.090082784479: +X southeast152.457143 degrees and +Z southwest242.457143 degrees toward Daugava. Diagonal Holy Spirit/Lead towers and the castle's Three Stars spire sign the frame; neighboring church spires are excluded. Two official LGIA LAS tiles supply82330 retained classified ground points, EPSG3059/LAS2000.5. Two-meter binned fitting ground has a maximum nearest occupied-cell gap16.3831m, principally under buildings. Working datum4.3147m, medieval court2.1141m, forecourt1.0059m, medieval architecture shift0.3141m, bounded foundation-2.1548m. Dataset creation2016 predates current restoration; acquisition date, current alterations, drawing absolute datum and exact entrance connections remain unverified. Diagnostic ground covers168m square. No terrain cutout; the model replaces the mapped castle buildings under it. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "riga.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "riga.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -62.5,
-    "baseElevation": 9.83,
-    "groundAtAnchor": 9.83,
-    "siteGrades": [],
-    "planM2": 6097,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.8,
-      "modelOutsideMapped": 0.17,
-      "centroidOffsetM": 1.3,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped parts of the castle go (the compound relation 1393926 with 4338 m², its towers, stair towers and northern annexes). Both courts, the round towers and the ranges agree with the map, overlap 0.80, centres 1.3 m apart; the two small annexes on the north side are only half as deep in the model as on the map. The spire with the three stars goes too (ways 629485493 and 1006168282); the map has it in the east corner of the northern court, the model on the north corner of the ranges, 32 m further west. The walls reach the ground on the town side, where the terrain stands up to 2.5 m above the zero level, and in the south. Along the river front the foundation is too short: over some 28 m of the western range and round its north corner it ends 0.2 to 1.05 m above the terrain (1.3 m on the regional one). It should go 1.5 m deeper there.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.8,
+        "modelOutsideMapped": 0.17,
+        "centroidOffsetM": 1.3,
+        "buildings": [
+          {
+            "osm": "relation/1393926",
+            "id": 52776559527174,
+            "areaM2": 4338,
+            "covered": 0.96
+          },
+          {
+            "osm": "way/45558661",
+            "id": 35184417647493,
+            "areaM2": 213,
+            "covered": 1
+          },
+          {
+            "osm": "way/169689418",
+            "id": 35184541778250,
+            "areaM2": 201,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/169689419",
+            "id": 35184541778251,
+            "areaM2": 201,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/169689417",
+            "id": 35184541778249,
+            "areaM2": 176,
+            "covered": 1
+          },
+          {
+            "osm": "way/169689423",
+            "id": 35184541778255,
+            "areaM2": 113,
+            "covered": 0.51
+          },
+          {
+            "osm": "way/690281373",
+            "id": 35185062370205,
+            "areaM2": 27,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/690283207",
+            "id": 35185062372039,
+            "areaM2": 26,
+            "covered": 0.77
+          },
+          {
+            "osm": "way/690283505",
+            "id": 35185062372337,
+            "areaM2": 16,
+            "covered": 0.87
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/1393926",
-          "id": 52776559527174,
-          "areaM2": 4338,
-          "covered": 0.96
+          "id": 35184396626623,
+          "osm": "way/24537791",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 36
         },
         {
-          "osm": "way/45558661",
-          "id": 35184417647493,
-          "areaM2": 213,
-          "covered": 1
+          "id": 35184541778274,
+          "osm": "way/169689442",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 9
         },
         {
-          "osm": "way/169689418",
-          "id": 35184541778250,
-          "areaM2": 201,
-          "covered": 0.99
+          "id": 35184376732104,
+          "osm": "way/4643272",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/169689419",
-          "id": 35184541778251,
-          "areaM2": 201,
-          "covered": 0.97
+          "id": 35184507554911,
+          "osm": "way/135466079",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 35
         },
         {
-          "osm": "way/169689417",
-          "id": 35184541778249,
-          "areaM2": 176,
-          "covered": 1
+          "id": 35184411470674,
+          "osm": "way/39381842",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 91
         },
         {
-          "osm": "way/169689423",
-          "id": 35184541778255,
-          "areaM2": 113,
-          "covered": 0.51
+          "id": 35184529910146,
+          "osm": "way/157821314",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 25
         },
         {
-          "osm": "way/690281373",
-          "id": 35185062370205,
-          "areaM2": 27,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/690283207",
-          "id": 35185062372039,
-          "areaM2": 26,
-          "covered": 0.77
-        },
-        {
-          "osm": "way/690283505",
-          "id": 35185062372337,
-          "areaM2": 16,
-          "covered": 0.87
+          "id": 35184541778288,
+          "osm": "way/169689456",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 31
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184396626623,
-        "osm": "way/24537791",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 36
-      },
-      {
-        "id": 35184541778274,
-        "osm": "way/169689442",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 9
-      },
-      {
-        "id": 35184376732104,
-        "osm": "way/4643272",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184507554911,
-        "osm": "way/135466079",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 35
-      },
-      {
-        "id": 35184411470674,
-        "osm": "way/39381842",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 91
-      },
-      {
-        "id": 35184529910146,
-        "osm": "way/157821314",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 25
-      },
-      {
-        "id": 35184541778288,
-        "osm": "way/169689456",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 31
+        "name": "Riga Castle — castle grounds",
+        "anchor": [
+          24.10056334,
+          56.950966917
+        ],
+        "heading": -1.090082784479,
+        "bounds": [
+          -66,
+          -50,
+          68,
+          52
+        ],
+        "blend": 18,
+        "elevation": 9.81,
+        "surfaceSpacing": 2,
+        "reference": "Latvian Geospatial Information Agency (LGIA) classified ALS open data, retrieved2026-10-11. ©OpenStreetMap contributors. CC BY4.0, attribution and source retained. https://www.lgia.gov.lv/en/atvertie-dati content/worldgen/source/places/ud/ud1/riga_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Use the local ground returns under the river wall. Estimate a uniform 5.5 m offset from LAS2000.5 to bring 4.31 m at the anchor to the 9.83 m planet surface. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          68,
+          52
+        ],
+        "gridHash": "sha256:af527e95384df9e235730674e3eda8bd117160214bf82c154d67338eb2b6e6c5"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.78,
-      "gapP95": 0.65,
-      "gapMax": 1.05,
-      "zeroMin": -2.5,
-      "zeroP50": 1.37,
-      "zeroMax": 3.21,
-      "floatingRimShare": 0.09
+    "support": {
+      "runtimeHash": "sha256:e14d75293ce30acea8213775baf362a950e6a02c420c9596662a22ee786ffbbb",
+      "datum": 9.81,
+      "spacing": 0.5,
+      "edgeCells": 920,
+      "edgeStats": [
+        -3.89,
+        -1.5,
+        6.44,
+        18.33,
+        26.75,
+        29.5
+      ],
+      "withinOneMeter": [
+        -3.93,
+        -2.08,
+        -0.08,
+        1.73,
+        1.98,
+        2.13
+      ],
+      "above12cm": 89
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 9.62,
-      "groundAtAnchor": 9.62,
-      "gapP50": -0.77,
-      "gapMax": 1.34,
-      "zeroMin": -2.37,
-      "zeroP50": 1.39,
-      "zeroMax": 3.5,
-      "floatingRimShare": 0.14
-    }
+    "impact": {
+      "radius": 110.88733020503288,
+      "landmarks": [],
+      "water": {
+        "sampled": 2,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 26,
+        "affected": 22,
+        "changeRange": [
+          -2.12,
+          5.41
+        ]
+      },
+      "buildings": {
+        "sampled": 25,
+        "affected": 17,
+        "changeRange": [
+          -1.97,
+          2.84
+        ]
+      }
+    },
+    "gridWidthMeters": 204,
+    "original": {
+      "foundationPlanet": [
+        -4.636969078385619,
+        -1.3069533951547783,
+        1.0152711666238474
+      ],
+      "foundationRegional": [
+        -4.4987897697814105,
+        -1.1596355079602745,
+        1.3076722169946606
+      ],
+      "base": 9.834185242652893,
+      "baseR": 9.620726108551025,
+      "structure": 9.834185242652893,
+      "modelMin": 7.679385304450989,
+      "modelMax": 67.59008657932281,
+      "planetGaps": [
+        -4.636969078385619,
+        -1.3069533951547783,
+        1.0152711666238474
+      ],
+      "regionalGaps": [
+        -4.4987897697814105,
+        -1.1596355079602745,
+        1.3076722169946606
+      ],
+      "baseVertices": 1548,
+      "mappedParts": 11,
+      "nearby": 25
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.190655120248948,
+        -2.113464820213494,
+        -1.0419826889233264
+      ],
+      "foundationRegional": [
+        -4.190655120248948,
+        -2.113464820213494,
+        -1.0419826889233264
+      ],
+      "base": 9.80997085571289,
+      "baseR": 9.80997085571289,
+      "structure": 9.80997085571289,
+      "modelMin": 7.655170917510986,
+      "modelMax": 67.56587219238281,
+      "planetGaps": [
+        -4.190655120248948,
+        -2.113464820213494,
+        -1.0419826889233264
+      ],
+      "regionalGaps": [
+        -4.190655120248948,
+        -2.113464820213494,
+        -1.0419826889233264
+      ],
+      "baseVertices": 1548,
+      "mappedParts": 11,
+      "nearby": 25
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:125ac029030c4946d6f7a68cdd16876f9cf1537813b1675af9b22c114bad83d1",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:516d0ca6d68220c46a3187530bd47c3eff2c60940567e4b682acab48cec841d5"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:e4637ac8d87689b395a0d21934c6e5e70467bfd3d794f455d10cf7c2a123f6a9"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:47b767766b34772aba2e2a3ba56b7ab3a6f345230f4a52fdd99cdb33a4a63953"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:426532bb6e3f0eba5f1b6094a13915e42c4a0a11f827157b09de25406bfe2f57"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:dff921432ae20d460a35a1246ee6ad4ce62c24ebbd23cdc6d81ffcfa4288f49b"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:051921c353411c840998cfb651dea627f54f2c70573bd3bab5fd020d103b8ed2"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18577-10046",
+        "hash": "sha256:4a708e1a88502395d94c959ba070de7b8b844fa6237773e319ac6b6f4db12d19"
+      },
+      {
+        "path": "hd-15-18577-10047",
+        "hash": "sha256:f930f5b6c4b5a092588ab6566349dfb9aeefa1ab991642108949c3c245c7a162"
+      },
+      {
+        "path": "world-13-4644-2511",
+        "hash": "sha256:ae2c6b63e6d476935ba949906f80e338476d598b6977fa68da25b57c58e3fd16"
+      },
+      {
+        "path": "terrarium-14-9288-5023",
+        "hash": "sha256:52fa0e7c9b532fcd17a6b3ba64e59b5fb4cad1d2e3fc0a8566cbd1be4740bd73"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.lgia.gov.lv/en/atvertie-dati",
+        "attribution": "Latvian Geospatial Information Agency (LGIA) classified ALS open data, retrieved2026-10-11. ©OpenStreetMap contributors.",
+        "license": "CC BY4.0, attribution and source retained.",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/ud/ud1/riga_castle/site-grade.json",
+        "hash": "sha256:11a408409b191e85ce8bdd874b283d09b8bf062d906ac3bc9d4f73509d2dede7"
+      }
+    ]
   },
-  "notes": "The mapped parts of the castle go (the compound relation 1393926 with 4338 m², its towers, stair towers and northern annexes). Both courts, the round towers and the ranges agree with the map, overlap 0.80, centres 1.3 m apart; the two small annexes on the north side are only half as deep in the model as on the map. The spire with the three stars goes too (ways 629485493 and 1006168282); the map has it in the east corner of the northern court, the model on the north corner of the ranges, 32 m further west. The walls reach the ground on the town side, where the terrain stands up to 2.5 m above the zero level, and in the south. Along the river front the foundation is too short: over some 28 m of the western range and round its north corner it ends 0.2 to 1.05 m above the terrain (1.3 m on the regional one). It should go 1.5 m deeper there."
+  "notes": "The western range and both round towers now meet the slope along the Daugava. The small stone projections below the northern wing are part of its footing. The Three Stars spire now stands in the eastern corner of the northern court over ways 629485493 and 1006168282. Its previous position was about 32 m off. The service range covers the northern end of way 169689423, adjoining way 45558661. Relation 1393926 fixes the courts and the castle wings. The other houses remain separate. The plan colors the nested tower parts as other outlines because the comparison uses the earlier footprint list. No water outline reaches the grade."
 }

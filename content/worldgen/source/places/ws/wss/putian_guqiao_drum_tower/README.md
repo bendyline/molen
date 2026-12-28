@@ -1,7 +1,5 @@
 # Guqiao Drum Tower
 
-A historic drum hall with broad tiled eaves and red framing above a massive tapered stone gateway and central passage.
+Two layered roofs above a long red gallery, arched portal and battered stone base.
 
-The current preserved bell and drum hall follows documentary built photos. Stone base height, external stair and visible roof extent remain estimated.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

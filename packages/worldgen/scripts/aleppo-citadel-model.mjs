@@ -12,8 +12,7 @@ const source = new URL(
 const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const parts = frame.reconstruction.eastSouthParts;
 const heading = frame.heading,
   cos = Math.cos(heading),
@@ -71,12 +70,11 @@ function adapter(out, surface = 'stone') {
     },
   };
 }
-function writer(out, detail) {
-  return (s, poly, direction, tint = colors[s]) => {
+function writer(out) {
+  return (s, poly, direction, color = colors[s]) => {
     let p = poly.map((p) => p.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((v, n, i) => v + n * direction[i], 0) < 0)
       p = p.reverse();
-    const color = detail === 0 ? tint.map((v, i) => v * means[s][i]) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const tri = [p[0], p[i], p[i + 1]],
         n = normalFor(...tri);
@@ -205,7 +203,7 @@ function wall(out, detail, a, b, thickness, bottom, top, s = 'stone', holes = []
     aperture({ axis: u, depth: thickness + 1, shape: 'pointed', ...h }, detail),
   );
   const target = adapter(out, s),
-    face = writer(openingBuilder(target, prepared), detail);
+    face = writer(openingBuilder(target, prepared));
   solid(face, ring, bottom, top, s);
   openingReveals(
     target,
@@ -213,10 +211,10 @@ function wall(out, detail, a, b, thickness, bottom, top, s = 'stone', holes = []
     (p) => (typeof bottom === 'function' ? bottom(p) : bottom),
     (p) => (typeof top === 'function' ? top(p) : top),
     prepared,
-    detail === 0 ? colors[s].map((v, i) => v * means[s][i]) : colors[s],
+    colors[s],
   );
   if (detail >= 2) {
-    const trim = writer(target, detail);
+    const trim = writer(target);
     for (const h of prepared)
       for (let i = 0; i < h.ring.length; i++) {
         if (h.shape === 'circle' || i > 0) {
@@ -336,7 +334,7 @@ function perimeter(out, detail, r, b, t, thickness = 0.8, s = 'stone', cut = () 
     );
 }
 function parapet(out, detail, r, t, h = 0.75, step = 3, s = 'stone') {
-  const face = writer(out, detail);
+  const face = writer(out);
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length],
@@ -351,7 +349,7 @@ function parapet(out, detail, r, t, h = 0.75, step = 3, s = 'stone') {
   }
 }
 function gate(out, detail, name) {
-  const face = writer(out, detail),
+  const face = writer(out),
     r = parts[name].outline.filter((_, i) => name !== 'upperGate' || i !== 5),
     upper = name === 'upperGate',
     b = footing(r),
@@ -458,7 +456,7 @@ function gate(out, detail, name) {
   return { threshold, top, front, mid };
 }
 function approach(out, detail, upper, lower) {
-  const face = writer(out, detail),
+  const face = writer(out),
     line = frame.reconstruction.eastSouthBridge.centerline;
   const a = line[0],
     c = lower.mid,
@@ -530,7 +528,7 @@ function approach(out, detail, upper, lower) {
   }
 }
 function hillAndCurtain(out, detail) {
-  const face = writer(out, detail),
+  const face = writer(out),
     foot = frame.reconstruction.eastSouthFoot,
     crest = frame.reconstruction.eastSouthCrest;
   // The stone-faced annulus follows the retained terrain, with subdivisions needed on the smooth slope.
@@ -599,7 +597,7 @@ function hillAndCurtain(out, detail) {
   parapet(out, detail, lower, b + 11, 0.9, 3.0);
 }
 function mosque(out, detail, key) {
-  const face = writer(out, detail),
+  const face = writer(out),
     r = detail === 0 && key === 'grandMosque' ? rect(-54.8, -56, 33, 29) : parts[key].outline,
     b = footing(r),
     large = key === 'grandMosque',
@@ -660,7 +658,7 @@ function mosque(out, detail, key) {
   }
 }
 function interior(out, detail) {
-  const face = writer(out, detail);
+  const face = writer(out);
   for (const key of ['northHall', 'northAnnex', 'gateRear']) {
     const r = parts[key].outline,
       b = footing(r),

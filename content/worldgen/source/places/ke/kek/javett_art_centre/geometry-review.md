@@ -1,14 +1,11 @@
 # Javett Art Centre geometry review
 
-The Mapungubwe vault was drawn anew on 2026-12-24 from an openly licensed photograph, see [reference-rights/open-review.md](reference-rights/open-review.md): walls of raw grey-brown concrete lean in to a flat, sharp-edged top. The pergola beside it is an open steel frame with pierced sheets on some bays, and the gallery walls are ribbed pale green sheet over concrete and dark glazing. The covered Bridge Gallery crosses Lynnwood Road between the South Campus and Hatfield Campus. Its silver screen uses a repeated shweshwe-inspired perforation. The clay brick paving and walls frame the open Museum Square and Hatfield stair. The vault top is 17.65 m, scaled from the published east elevation. [Architect's project record](https://maaa.co.za/javett-art-centre-at-up/) and [site plan and elevation](https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15394).
+2026-12-26
 
-The exact named gallery envelope is the only replaced map building. The 35.5 m enclosed span follows the axis of the mapped OSM bridge lobe and lands on both sides of Lynnwood Road. Across seven native road-center probes, the vertical distance from the rendered road ground to the bridge soffit is 5.421 to 6.969 m. The north stair meets the settled paving at 1368.120–1368.283 m. The brick plaza shapes retain the two planting islands and the documented Hatfield tree bank. Commercial imagery references were removed on 2026-12-15; the anchor moved 2.40 m and the heading turned 0.52 degrees to centre the deck between the long sides of the OSM bridge lobe, so the probe figures here predate that change. [Native placement evidence](native-placement-review.json).
+The named OSM gallery outline crosses Lynnwood Road. Estimate a 36 m span along its 18 m wide bridge, one road crossing plus two sidewalk approaches. Model the vault on its existing foundation beside an open eastern Museum Square. The Concrete Society of Southern Africa reports 17 m above the transfer slab for the Mapungubwe gallery. Approximate that slab as the gallery platform. Use the approximate 18 m width of the crossing for the vault footprint. Taper it to leave an upper flat area about half that width. The east apron remains open. Set two gallery storeys at about 4 to 5 m each, one higher ribbed gallery wall reaching about 11 m and a steel pergola about two storeys high. The donor wing is a lower south block. The elevated passage rises above seven beams with about 4 m of indoor height. The northern lobe of the OSM outline tapers to a point. Estimate a triangular canopy over the stairs there. These are visualization estimates from open evidence. Earlier elevation drawings and closed photographs are excluded.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 323 |
-| District | 2,451 |
-| Street | 14,496 |
-| Closeup | 14,496 |
+The two straight sides of the mapped bridge above Lynnwood Road define its axis and approximate centre. The museum sits to the south, with an open public square on the east beside the vault. The screen gallery extends northwest to the raised Art Square. The eastern portion of the building way includes public open space. Its outer edge, deck and wing dimensions are approximate.
 
-Deterministic regeneration, the canonical imported asset and all four LOD file hashes passed. The scene validated and ran 30 headless ticks. The native review covers exterior appearance and placement. The neighboring university buildings remain independent map features.
+Continue the vault forecourt over the eastern gallery entrances and pergola. The open photograph shows the pavement below the glazing. Coarse relief rises through the glass at the southern end. Leave the donor wing on the higher bank. The platform and its blend stop short of the surrounding roads. Use the approximate elevation at the north end of the stair on both open terrain grids. Keep the lower tread about 15 cm above the raised square. This patch stays north of the bridge and clear of Lynnwood Road and the flanking footways.
+
+See the [source list](reference-rights/sources.json) for individual dates, terms and observations.

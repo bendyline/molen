@@ -1,5 +1,15 @@
 # Oasis 21 – Spaceship-Aqua geometry and placement review
 
+## Geographic preview, 26 December 2026
+
+The revised canopy placement and [placement report](placement-report.json) supersede the draft diagnostic below. The opening follows the dimensions in the 2025 City of Nagoya parks report. The roof, stair recess, grade and support system were re-derived from OSM, GSI elevations and three open photographs. The new review covers 47 frames and checks the current plant exclusion, pavement, water and ground openings.
+
+The 106 × 36 m roof now follows the 32 vertices of OSM way 653005640. Moving the draft anchor 17.1 m west and 6.9 m north and turning the axis to 0.357 radians gave 0.9% RMS error in normalized radius. The municipal opening lies 7.8 m above the floor. All 1,600 park-level vertices sit within 0.03 mm of both grids. The apron also clears the western neighbor. The underlying map water and a test strip of paving disappear inside the opening and return when the model is hidden. The neighboring pond stays unchanged. All 80 vertices of the plant exclusion match the opening. The check covered the exclusion geometry. Foliage was absent from the fixture. The exact grade toward the ends remains approximate. The shared fixture opened the plaza and restored the ground on hide. Synthetic stages show the exposed retaining wall above their reference plane. Only the graded views represent the park edge.
+
+The two distant levels use 698 and 3,000 triangles. The street and closeup levels have 8,260 triangles each. See [qa.json](qa.json) for model hashes, observed colors and references.
+
+## Earlier draft
+
 The 2025 Nagoya parks annual report gives the park opening as a 36 × 126 m ellipse with Galaxy Plaza 7.8 m below grade. The model uses these dimensions for the opening, floor and railing. The 36 × 106 m canopy and its four columns retain their dimensions. The campus extent, court position and north–south axis are visible in the municipal plan. [City parks annual report](https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/037/726/20252midorinonenpou.s.pdf#page=42) · [Venue section and plan](https://www.sakaepark.co.jp/about/)
 
 | File | Triangles | SHA-256 |

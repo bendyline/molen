@@ -752,7 +752,17 @@ function fortress(o) {
     shore = map.features.find((f) => f.id === 'way/92931982').points;
   const p = [...water.slice(17, 35), ...shore.slice(0, 9).toReversed(), water[16]];
   if (area(p) < 0) p.reverse();
-  // Narrow retaining masonry only: no land volume, grass cap or precinct excavation.
+  // At skyline range, retain the two exposed faces of each brick edge.
+  if (o.detail === 'skyline')
+    edges(o, p, (f, len) => {
+      const panel = [
+        [0, -4.8, 0],
+        [len, -4.8, 0],
+        [len, 1.2, 0],
+        [0, 1.2, 0],
+      ];
+      for (const side of [panel, panel.toReversed()]) face(f, 'brick', side, [0.53, 0.27, 0.18]);
+    });
   if (o.detail !== 'skyline')
     edges(o, p, (f, len) => {
       box(f, 'brick', [0, -4.8, -0.65], [len, 1.2, 0.05], [0.53, 0.27, 0.18]);

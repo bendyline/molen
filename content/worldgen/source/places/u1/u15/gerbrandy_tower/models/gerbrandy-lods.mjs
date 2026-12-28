@@ -921,12 +921,5 @@ export const gerbrandyDistrict = (out) => components('district').build(out);
 export const gerbrandyStreet = (out) => components('street').build(out);
 export const gerbrandyCloseup = (out) => components('closeup').build(out);
 export function gerbrandySkyline(out) {
-  const target = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
-      method,
-      (slot, ref, p, n, uv, color) =>
-        out[method](slot, ref, p, n, uv, slot === 'glass' ? color : color.map((v) => v * 0.65)),
-    ]),
-  );
-  components('skyline').distant(target);
+  components('skyline').distant(out);
 }

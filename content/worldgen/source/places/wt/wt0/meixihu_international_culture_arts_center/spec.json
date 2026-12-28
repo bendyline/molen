@@ -9,26 +9,30 @@
     "longitude": 112.90161,
     "latitude": 28.19983
   },
-  "visualBrief": "Three separate flowing white venues around a shared plaza, with curved prow ends, long glazing ribbons and a distinctive waterfront composition.",
+  "visualBrief": "White sculpted halls curve around open gaps. Each has a layered glazed belt below a rising roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the draft public promenade. Verify the theatre, small theatre and art museum footprint polygons separately."
+    "note": "The main opera house is east, the art museum northwest and the smaller stage southwest."
   },
   "sourceFacts": {
     "majorVenueCount": 3
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open imagery.",
   "referencePages": [
     "https://www.zha.com/projects/architecture/changsha-meixihu-international-culture-arts-centre",
-    "https://www.archdaily.com/929645/changsha-meixihu-international-culture-and-art-centre-zaha-hadid-design",
     "https://whhlyt.hunan.gov.cn/whhlyt/english/Culture/Entertainment/202205/t20220526_24654003.html",
-    "https://mapcarta.com/W1277896414",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1277896414",
+    "https://www.openstreetmap.org/way/916074012",
+    "https://www.openstreetmap.org/way/916074013",
+    "https://www.openstreetmap.org/way/916074015",
+    "https://commons.wikimedia.org/wiki/File:Changsha_Meixihu_International_Culture_Art_Centre_202110102.jpg",
+    "https://commons.wikimedia.org/wiki/File:Changsha_Meixihu_International_Culture_Art_Centre_202110103.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E6%BA%AA%E6%B9%96%E5%9B%BD%E9%99%85%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       112.90161,
       28.19983
@@ -37,7 +41,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1277896414",
     "sourceDocument": "site-reference.json",
-    "note": "The named arts campus way covers the three source-described venues. Other lakefront buildings and bridges are outside the asset scope."
+    "note": "Place each main venue on its own outline. The opera house is east of the museum and the smaller theatre is southwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,10 +88,9 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Trace the three OSM outlines separately, preserving the large irregular recesses. Estimate the opera crest at one quarter of its 177 m width and scale the other two to their widths. Use the broad white curves and dark glazing bands in the photographs. Individual ceramic joints, the plaza paving and small external footbridges are omitted."
   ],
   "qaCameras": [
     {
@@ -137,20 +140,20 @@
     "optimize": false
   },
   "size": [
-    339.6287536621094,
-    49.012672424316406,
-    229.15323638916016
+    353.24700927734375,
+    48.96491622924805,
+    254.8669891357422
   ],
   "actualBounds": {
     "min": [
-      -171.1236114501953,
-      0,
-      -87.8979721069336
+      -180.8820037841797,
+      -5,
+      -110.99299621582031
     ],
     "max": [
-      168.50514221191406,
-      49.012672424316406,
-      141.25526428222656
+      172.36500549316406,
+      43.96491622924805,
+      143.87399291992188
     ]
   },
   "sharedSurfaces": [
@@ -170,21 +173,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 13258,
-    "vertices": 32348,
-    "materials": 6,
-    "bytes": 1327380,
-    "sha256": "sha256:6169be4db6c9dfd4279173eacdda4273564d81cfcfba8bc307d7d36a70cc7b77"
+    "triangles": 12896,
+    "vertices": 28720,
+    "materials": 5,
+    "bytes": 1191968,
+    "sha256": "sha256:f7fc76c1ddce9bbda243b57c21f988f3cf8108a8ca34a59257b45e6c6e3bd764"
   }
 }

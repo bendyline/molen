@@ -9,26 +9,33 @@
     "longitude": 108.38953,
     "latitude": 22.76299
   },
-  "visualBrief": "A large athletics bowl with a continuous sweeping light roof and layered exterior ring around the running track.",
+  "visualBrief": "Two long opposing white roof wings curl beyond the end zones. Small circular covers bridge the side canopies over the end stands.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z follows the nominal south end of the draft bowl. Verify the signed gates and nearby approach grades."
+    "note": "Local +Z points down the track to the south."
   },
   "sourceFacts": {
     "isAthleticsStadium": true
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
-    "https://www.gxhl.com/themes/pc/default/upload/Hualan-Group.pdf#page=5",
     "https://en.wikipedia.org/wiki/Guangxi_Sports_Centre_Stadium",
-    "https://mapcarta.com/W632631565",
-    "https://mapcarta.com/W632631565",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/632631565",
+    "https://www.openstreetmap.org/way/631235848",
+    "https://www.openstreetmap.org/way/631235849",
+    "https://www.openstreetmap.org/way/631235850",
+    "https://www.openstreetmap.org/way/631235851",
+    "https://commons.wikimedia.org/wiki/File:Guangxi_Sports_Center_%28April%2C_2011%29%284%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:GX_%E5%BB%A3%E8%A5%BF%E7%9C%81_Guangxi_%E5%8D%97%E5%AF%A7_Nanning_%E8%89%AF%E6%85%B6%E5%8D%80_Liangqing_District_tour_view_%E9%81%8B%E5%8B%95%E5%A0%B4_Stadium_n_Sports_Center_September_2023_R12S_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:GX_%E5%BB%A3%E8%A5%BF%E7%9C%81_Guangxi_%E5%8D%97%E5%AF%A7_Nanning_%E8%89%AF%E6%85%B6%E5%8D%80_Liangqing_District_tour_view_%E9%81%8B%E5%8B%95%E5%A0%B4_Stadium_n_Sports_Center_September_2023_R12S_20.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/11/S2C_48QZL_20261110_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/11/S2C_49QBF_20261110_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/10/S2B_48QZL_20261026_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       108.38953,
       22.76299
@@ -37,7 +44,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/632631565",
     "sourceDocument": "site-reference.json",
-    "note": "Named main stadium OSM way inside the larger Guangxi Sports Center. Independent hall venues, external practice pitches and separate Guangxi Zhuang Autonomous Region Stadium are outside scope."
+    "note": "Center the stadium on OSM way 632631565. Follow the arches on ways 631235848 and 631235849 and the two round end pieces on 631235850 and 631235851. The track runs north to south. Keep the separate halls beyond the stadium."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,22 +88,21 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Fit the main wings to the roughly 294 by 437 m outline and add two end covers of around 92 by 63 m. Approximate the western shell by rotating the eastern sweep halfway around the track. Estimate a peak of 63 m from the open end view, about two and a half times the seating height. Broad supports and sloped trusses stand in for the more intricate roof structure. Seats, stairs and fine facade ribs are grouped into bands."
   ],
   "qaCameras": [
     {
       "name": "open-bowl",
       "position": [
-        180,
-        130,
-        220
+        254,
+        221,
+        356
       ],
       "lookAt": [
         0,
-        15,
+        25,
         0
       ],
       "fov": 48
@@ -104,27 +110,27 @@
     {
       "name": "perimeter-roof",
       "position": [
-        87,
-        17,
-        139
+        70,
+        12,
+        246
       ],
       "lookAt": [
-        0,
-        21,
-        9
+        30,
+        37,
+        150
       ],
       "fov": 54
     },
     {
       "name": "oval-roof-and-track",
       "position": [
-        -151,
-        168,
-        -185
+        -250,
+        291,
+        -279
       ],
       "lookAt": [
         0,
-        13,
+        21,
         0
       ],
       "fov": 47
@@ -134,20 +140,20 @@
     "optimize": false
   },
   "size": [
-    281.5199890136719,
-    37.305641174316406,
-    310.0799865722656
+    294,
+    70.5,
+    432
   ],
   "actualBounds": {
     "min": [
-      -140.75999450683594,
-      0,
-      -155.0399932861328
+      -147,
+      -5,
+      -216
     ],
     "max": [
-      140.75999450683594,
-      37.305641174316406,
-      155.0399932861328
+      147,
+      65.5,
+      216
     ]
   },
   "sharedSurfaces": [
@@ -173,10 +179,10 @@
     }
   ],
   "mesh": {
-    "triangles": 12030,
-    "vertices": 26896,
+    "triangles": 9330,
+    "vertices": 18932,
     "materials": 5,
-    "bytes": 1115908,
-    "sha256": "sha256:33b3dfda58240048bf57ad82e626f0e22a7372795ded8fb0ffbcfbd0681bbf56"
+    "bytes": 796728,
+    "sha256": "sha256:a35ce65a30336f549aaa74da39d00a4cba88a15b1fe62791f2e0ce4be18a7f75"
   }
 }

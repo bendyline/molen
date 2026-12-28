@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Dongshuimen's two shuttle pylons, raised roadway and red double-deck truss. */
 
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
@@ -17,11 +18,11 @@ export const surfaces = {
   rail: { slot: 'trim', graph: 'metal_painted', roughness: 0.56, metallic: 0.2 },
 };
 
-const concrete = rgb('dbd8cb');
+const concrete = rgb('e2e1df');
 const concreteEdge = rgb('caccc4');
-const base = rgb('978e7d');
-const red = rgb('a9382c');
-const stayRed = rgb('c25343');
+const base = rgb('b0b1ad');
+const red = rgb('c84126');
+const stayRed = rgb('d25836');
 const railColor = rgb('888e8c');
 const deck = rgb('5e6263');
 const paint = rgb('dbd9c4');
@@ -172,7 +173,10 @@ function alongSpan(out, slot, y0, y1, z0, z1, tint, segments) {
   for (let i = 0; i < segments; i++) {
     const x0 = spanStart + ((spanEnd - spanStart) * i) / segments;
     const x1 = spanStart + ((spanEnd - spanStart) * (i + 1)) / segments;
-    abox(out, slot, [x0, y0, z0], [x1, y1, z1], tint);
+    // The two mapped road ends differ by 30 cm. Lap the paved edge
+    // over the end joint so neither carriageway has a crack.
+    const lap = i + 1 === segments && slot === 'deck' && y1 === roadY ? 0.3 : 0;
+    abox(out, slot, [x0, y0, z0], [x1 + lap, y1, z1], tint);
   }
 }
 
@@ -278,12 +282,31 @@ function spans(out, options) {
   }
 }
 
-function build(out, options) {
+// The upper road runs from 232 to 251 m on a 150 m foundation datum.
+// The 858 m truss ends 381 m east of the mapped bridge outline center.
+function build(target, options) {
+  const grade = 19 / 858;
+  const draw =
+    (method) =>
+    (slot, ref, pts, normal, ...rest) => {
+      const moved = pts.map(([x, y, z]) => [x - 48, y + (y < 7 ? 0 : 15.5 + grade * (x + 429)), z]);
+      const [a, b, c] = normal;
+      const u = a - (pts[0][1] < 7 ? 0 : b * grade);
+      const scale = Math.sqrt(u * u + b * b + c * c) || 1;
+      target[method](slot, ref, moved, [u / scale, b / scale, c / scale], ...rest);
+    };
+  const out = {
+    addQuad: draw('addQuad'),
+    addTriangle: draw('addTriangle'),
+    addConvexPolygon: draw('addConvexPolygon'),
+  };
   spans(out, options);
   towers(out, options);
 }
 
-export const buildSkyline = (out) => build(out, detail.skyline);
-export const buildDistrict = (out) => build(out, detail.district);
-export const buildStreet = (out) => build(out, detail.street);
-export const buildCloseup = (out) => build(out, detail.closeup);
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, detail.skyline),
+  buildDistrict: (out) => build(out, detail.district),
+  buildStreet: (out) => build(out, detail.street),
+  buildCloseup: (out) => build(out, detail.closeup),
+});

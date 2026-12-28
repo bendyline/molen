@@ -1,10 +1,24 @@
 {
+  "water": {
+    "fixtureHash": "sha256:8024a151bb670f9e330e2bbb26677617fbb4f725899fc1bb1be4f84e8cbb2ebd",
+    "levels": [
+      51.28172702175643,
+      49.57
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_west_gate",
-  "inputHash": "sha256:f9c6b09a021b62d52eefabd6e4ce6d40388beefe0a8d9ae0519d39c09434cc62",
-  "sourceHash": "sha256:1dc39359d68cdf7f4e32c22b2986351551db47b43022724475f7d05df062a0a5",
-  "runtimeHash": "sha256:c85027472967af6ceaec25198376c6d90a7b85f2041aae486bc953157b73eb13",
-  "placementHash": "sha256:e6ca96c42269c4b7ce96086d09b90719be8a14089d6f0cf88a5f4d7fcdc21e25",
+  "inputHash": "sha256:c51a2d44eef0698e079e3df26a8d9cd4a13008e80e2680aceede6e4f79b955ee",
+  "sourceHash": "sha256:f2f307f15e510a42b366ebad25c237878c14e49c191b104760b0f4831463aa83",
+  "runtimeHash": "sha256:474e3ea931aa07dfaad493422ca3acfa331386460110e91c39fa1cbff317f8d7",
+  "placementHash": "sha256:eb1024fbbb9c783605f9e52928e8c6d38b5471103f54e5eb30827a6abe7912eb",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "summer.palace.west.gate",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "summer.palace.west.gate",
     "title": "Summer Palace · West Gate and canal crossing",
@@ -15,7 +29,7 @@
     ],
     "heading": -1.278402392137003,
     "datum": "sea-level",
-    "elevation": 51,
+    "elevation": 51.07,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q4132",
@@ -102,53 +116,53 @@
         ]
       ],
       "deckHeights": [
-        5.684,
-        3.735
+        0.22,
+        0.22
       ],
       "deckProfile": [
         [
           -0.29894,
-          5.684,
+          0.22,
           -62.29813
         ],
         [
           -0.22392,
-          5.6985,
+          0.4037,
           -57.58685
         ],
         [
           -0.14891,
-          5.6392,
+          0.535,
           -52.87557
         ],
         [
           -0.07389,
-          5.5062,
+          0.6138,
           -48.16428
         ],
         [
           0.00112,
-          5.2995,
+          0.64,
           -43.453
         ],
         [
           0.07614,
-          5.019,
+          0.6138,
           -38.74172
         ],
         [
           0.15116,
-          4.6647,
+          0.535,
           -34.03043
         ],
         [
           0.22617,
-          4.2367,
+          0.4037,
           -29.31915
         ],
         [
           0.30119,
-          3.735,
+          0.22,
           -24.60787
         ]
       ],
@@ -178,89 +192,262 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The modern west-facing gatehouse, bronze lions, low checkpoint shelter and broad balustraded bridge follow visitor photographs. The gate is fitted to the mapped approaches. The ticket buildings use their PMTiles footprints. The model uses an estimated bridge section, exterior proportions, gate alignments and carving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Align the gate with the service road where it meets the park footway. Center the bridge on the next mapped segment, 37.7 m long. Use three roughly four-meter gate bays and a bridge of similar width. The paired lions, low shelter and exact details are generic park entrance estimates. The two mapped ticket buildings constrain their own outlines. The base lies on the site grade, level at 51 m on both banks of the canal. The model stands 7 cm above the level ground, so the floor of the shelter lies above the grass that the map lays 18 cm over the ground."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "summer.palace.west.gate",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "summer.palace.west.gate",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -73.2,
-    "baseElevation": 51,
-    "groundAtAnchor": 52.3,
-    "siteGrades": [],
-    "planM2": 1158,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.252,
-      "modelOutsideMapped": 0.75,
-      "centroidOffsetM": 34.1,
-      "buildings": [
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/638771233",
-          "id": 35185010860065,
-          "areaM2": 225,
-          "covered": 1
-        },
-        {
-          "osm": "way/638771234",
-          "id": 35185010860066,
-          "areaM2": 67,
-          "covered": 1
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:46ffe00f81c01499ff22b4ee1b5653b76932cdb9f9b31ba5829518364c39beb5",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:bc21e4d7afd0a0a10b7b7306fae49f7f36d7dcaf5fd26b428452095d433010d0",
+          "camera": {
+            "eye": [
+              0,
+              3551.07,
+              0
+            ],
+            "look": [
+              0,
+              60.39,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3f38d0fad3eb8d7f5fb246e0cb9e04e4c10f96d1708d8078227a22a965bb21d4",
+          "camera": {
+            "eye": [
+              -198.80105024323038,
+              162.7702,
+              164.08501283794504
+            ],
+            "look": [
+              0,
+              60.39,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:22649e46a4ff7ec7e345fcc633aac198169be98f7ab28fc20760d203f8ea3956",
+          "camera": {
+            "eye": [
+              198.80105024323038,
+              162.7702,
+              -164.08501283794504
+            ],
+            "look": [
+              0,
+              60.39,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184396893697,
-        "osm": "way/24804865",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 31
-      },
-      {
-        "id": 35184615632499,
-        "osm": "way/243543667",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 11
-      }
-    ],
-    "roadsReplaced": 1,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.23,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.66,
-      "gapP95": -0.4,
-      "gapMax": -0.37,
-      "zeroMin": -6.74,
-      "zeroP50": -2.01,
-      "zeroMax": 1.03,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 51,
-      "groundAtAnchor": 51.48,
-      "gapP50": -0.81,
-      "gapMax": 0.14,
-      "zeroMin": -5.73,
-      "zeroP50": -1.01,
-      "zeroMax": 1.06,
-      "floatingRimShare": 0
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:66c965b0c45ccd4b3e60271414746908afab828c2aea9ff07627661640bed6d8",
+          "camera": {
+            "eye": [
+              -35.36612507705588,
+              76.07,
+              -23.816741948344646
+            ],
+            "look": [
+              21.066244747122884,
+              52.37,
+              -6.341398288573075
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b4ede45c9302f1b835eab08f49a0c18e41e3e12dce4473d75943a04b96237a16",
+          "camera": {
+            "eye": [
+              -20.35589175308397,
+              54.32,
+              8.007351056168828
+            ],
+            "look": [
+              -1.915113158829353,
+              53.37,
+              0.5764907535066431
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:0cf428b6c2c2085e3b116d79feb57d6319c9e43e29b22a37b206d9924693d02b",
+          "camera": {
+            "eye": [
+              58.24532935730092,
+              58.77,
+              -20.561653825982503
+            ],
+            "look": [
+              11.490678952976118,
+              53.45,
+              -3.458944521039859
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:00eba3fd21a08d87cfc328beb88d6aba466739e1b1cebeadd8e48b20b72cfcbe",
+          "camera": {
+            "eye": [
+              29.034510817771988,
+              129.07,
+              13.19079912562849
+            ],
+            "look": [
+              22.02380132653756,
+              50.97,
+              -6.629643665326396
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The gatehouse stands across the mapped way to the west entrance, its front with the lions to the west-southwest; the ticket building replaces the two mapped blocks south of it (ways 638771233, 225 m2, and 638771234, 67 m2) without remainder, and the bridge lies on the mapped footbridge way 24804798, of which the 37.7 m over the canal are left out. The gate itself is well set: base 51 m, floor 52.0 m, ground at its middle 52.3 m on the planet terrain and 51.5 m on the regional one. Pending because of the canal crossing. The model copied a false bank: its deck climbs from 54.7 m in the west to 56.7 m in the east. On the planet terrain the ground is drawn at 52.8 m in the west and 57.0 m in the east, on the regional terrain at 51.5 and 52.5 m, where the east end stands 4 m in the air. The paved walk between gate and bridge hangs 0.2 to 1.5 m over the ground (up to 2.6 m on the regional terrain). The bare-ground model GEDTM30 has 50 to 52 m for both banks. The site needs level ground of about 51 m, and then the bridge deck and the walk must be made level in the recipe."
+  "checks": {
+    "deckEnds": [
+      [
+        51.29,
+        51,
+        51
+      ],
+      [
+        51.29,
+        51,
+        51
+      ]
+    ],
+    "roadTest": {
+      "columns": [
+        "feature",
+        "bridge",
+        "fromM",
+        "toM",
+        "lateralM"
+      ],
+      "connectionsKey": "Unique feature and joins [absolute elevation, local X, local Z] in meters",
+      "before": [
+        [
+          35184396893630,
+          1,
+          0,
+          37.7,
+          0
+        ]
+      ],
+      "after": [],
+      "connections": []
+    },
+    "features": [
+      "way/24804798 v3"
+    ],
+    "base": 51.07,
+    "baseR": 51.07,
+    "structure": 51.07,
+    "contacts": [
+      {
+        "maxGap": 1.8776007442129412,
+        "half": -1,
+        "probes": 22,
+        "below": 20,
+        "maxEmbed": 2.129985213279724,
+        "minY": 48.869998931884766
+      },
+      {
+        "maxGap": 1.9053781045952292,
+        "half": 1,
+        "probes": 28,
+        "below": 26,
+        "maxEmbed": 2.129985213279724,
+        "minY": 48.869998931884766
+      }
+    ],
+    "planetGaps": [
+      -2.129985213279724,
+      0.14501631259918213,
+      2.039976119995117
+    ],
+    "regionalGaps": [
+      -2.129985213279724,
+      0.14501631259918213,
+      2.039976119995117
+    ],
+    "grades": [
+      {
+        "name": "West Gate of the Summer Palace and its canal bridge",
+        "hash": "sha256:a554b77c55f1e826360015aaf5d5c6f9223aee57161651269cbd88f4607db213"
+      },
+      {
+        "name": "Shores of the ponds west of the West Lake, Summer Palace",
+        "hash": "sha256:68e1d08de29b360a9eaa040b32a8a243d80feea21900eac0cb486d9025723be1"
+      },
+      {
+        "name": "Kunming Lake, dykes and shores of the southern part",
+        "hash": "sha256:d7c15fd590bc713558cb551641b6cc7077416a3d4e00aa59b9d1558b9a2e4375"
+      },
+      {
+        "name": "Summer Palace lakes from afar",
+        "hash": "sha256:3d2512a25be68ea8d1f2c4d3215f4b15d3c2908f00034b315a51486ea3d9d3f6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26965-12406",
+      "hash": "sha256:fd64dff946f14bcaea058d1c32a5a7250edbd32865970eec11333bf68b68b49e"
+    },
+    {
+      "path": "hd-15-26965-12407",
+      "hash": "sha256:f1dd28f257b607ce1dbf32868a1838072bb898da25a3f06887e52fd38cc5b387"
+    },
+    {
+      "path": "hd-15-26966-12406",
+      "hash": "sha256:bb83db47fbc94b992cb7580e3b79f897bae01d2a037371f3416a352fd05f9f0d"
+    },
+    {
+      "path": "hd-15-26966-12407",
+      "hash": "sha256:c06f12cdc18772775f47b43db402b15142eba28746c9d4c90d38163a91f62706"
+    },
+    {
+      "path": "world-13-6741-3101",
+      "hash": "sha256:9be1cb8b384cf854f9c0465407f3d1fd870132e703ff03279c2a2a69d6be29b8"
+    },
+    {
+      "path": "terrarium-14-13482-6203",
+      "hash": "sha256:1e9ed20c7aed7c955db2b3ba2c6e828ab856f97ddba1281da0a430e6aab5ba90"
+    },
+    {
+      "path": "terrarium-14-13483-6203",
+      "hash": "sha256:dca4effbf059f2afd7330cbb13d3a3340c1dfa5df0156c6846cf73232bb47485"
+    }
+  ],
+  "notes": "Align the gate with the service road where it meets the park footway. Center the bridge on the next mapped segment, 37.7 m long. Use three roughly four-meter gate bays and a bridge of similar width. The paired lions, low shelter and exact details are generic park entrance estimates. The two mapped ticket buildings constrain their own outlines. At the 51.07 m datum the gate and approaches meet the roughly 51 m bank on both ends. The pale span crosses the mapped channel in plan. Clearances under the rails and over the canal are intentional. The 51.29 m walking surface is 29 cm above bank grade at the toes. The duplicate road span is removed, without approach hints in the sampled tile."
 }

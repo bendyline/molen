@@ -1,0 +1,367 @@
+{
+  "id": "montpelier_orange_virginia",
+  "planId": "montpelier_orange_virginia",
+  "title": "Montpelier",
+  "assetId": "molen.worldgen.structure.montpelier_orange_virginia",
+  "wikidataId": "Q2469085",
+  "category": "historic house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.168427,
+    "latitude": 38.218812
+  },
+  "visualBrief": "The plantation house of President James Madison and Dolley Madison near Orange, Virginia, begun about 1764 and enlarged about 1797 and in 1809 to 1812, shown as restored in 2003 to 2008 to its look of 1820. Flemish-bond brick under a hipped shingle roof, a portico of four tall white Tuscan columns with a lunette in its pediment, low wings with railed flat roofs at both ends, and a colonnade with a terrace on the garden side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqb/montpelier_orange_virginia/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Close-up_of_Montpelier_estate,_Orange,_VA_IMG_4291.JPG",
+    "https://commons.wikimedia.org/wiki/File:James_Madison's_Montpelier_June_2018_front_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_of_Montpelier_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:James_Madison's_Montpelier_June_2018_back_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:James_Madison's_Montpelier_November_2021_back_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Back_of_Montpelier_-_panoramio.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Montpelier_(Orange,_Virginia)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the house, portico, wings and colonnade, about 48 m by 23 m (OpenStreetMap way 324370463)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights scaled from a square-on photograph against the mapped width: eaves 8.4 m, main ridge 11.9 m, pediment 12.2 m, columns 5.9 m on a floor 1.45 m up, wings 5.2 m to the roof deck",
+      "source": "reference-observations.json"
+    },
+    {
+      "fact": "House of about 1764, 30 ft extension and Tuscan portico of the 1790s, one-story wings of 1809 to 1812, restoration to 1820",
+      "source": "https://en.wikipedia.org/wiki/Montpelier_(Orange,_Virginia)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 176.6,
+    "anchor": [
+      -78.168427,
+      38.218812
+    ],
+    "heading": -2.378884,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -78.1686774,
+      38.218613,
+      -78.1681564,
+      38.2190104
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.2,
+          -12
+        ],
+        [
+          8.6,
+          -12
+        ],
+        [
+          8.6,
+          -8.8
+        ],
+        [
+          14.7,
+          -8.8
+        ],
+        [
+          14.7,
+          -5.64
+        ],
+        [
+          25.8,
+          -5.94
+        ],
+        [
+          25.8,
+          4.7
+        ],
+        [
+          14.7,
+          4.7
+        ],
+        [
+          14.7,
+          7.97
+        ],
+        [
+          9.6,
+          8.07
+        ],
+        [
+          9.6,
+          16.2
+        ],
+        [
+          -11.2,
+          16.2
+        ],
+        [
+          -11.2,
+          8.08
+        ],
+        [
+          -17.6,
+          7.98
+        ],
+        [
+          -17.6,
+          4.7
+        ],
+        [
+          -27,
+          4.7
+        ],
+        [
+          -27,
+          -6
+        ],
+        [
+          -17.6,
+          -6
+        ],
+        [
+          -17.6,
+          -8.8
+        ],
+        [
+          -10.2,
+          -8.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/324370463",
+    "notes": "The anchor lies in the middle of the house; +Z runs northwest out of the portico. The list's coordinates point 134 m northwest of the house, on the lawn; the model stands on the mapped house. The model replaces the mapped house; the visitors' buildings and the temple stay as mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqb/montpelier_orange_virginia/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "portico-front",
+      "position": [
+        6,
+        3,
+        44
+      ],
+      "lookAt": [
+        -0.8,
+        5.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-from-the-northeast",
+      "position": [
+        -36,
+        7,
+        36
+      ],
+      "lookAt": [
+        -3,
+        4,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "garden-front",
+      "position": [
+        -22,
+        5,
+        -36
+      ],
+      "lookAt": [
+        0,
+        4,
+        -3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "portico-close",
+      "position": [
+        7,
+        3,
+        24
+      ],
+      "lookAt": [
+        -0.8,
+        6.5,
+        8
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs, good to about 0.3 m.",
+    "The gentle fall of the lawn under the house, under a meter, is leveled.",
+    "The visitor ramp at the colonnade, the cellar steps, downpipes and lamps are left out.",
+    "The two wings are drawn alike; the real ones differ a little on the garden side."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.239999771118164,
+      -1.600000023841858,
+      -10.600000381469727
+    ],
+    "max": [
+      23.639999389648438,
+      13.449999809265137,
+      15.5
+    ]
+  },
+  "size": [
+    48.8799991607666,
+    15.049999833106995,
+    26.100000381469727
+  ],
+  "mesh": {
+    "triangles": 19645,
+    "vertices": 38913,
+    "materials": 4,
+    "bytes": 1639376,
+    "sha256": "sha256:e3976c0ae9b47cc87d08f2e3d737c0f7b2cfb9f60349aa11ab0ef9fa3526ecce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

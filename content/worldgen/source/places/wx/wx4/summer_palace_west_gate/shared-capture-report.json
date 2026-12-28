@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.summer_palace_west_gate",
-  "inputHash": "sha256:362b4d396cecbe3a6fe2248210ebc20223830b9dd5212189f08131137ed101ff",
+  "inputHash": "sha256:c51a2d44eef0698e079e3df26a8d9cd4a13008e80e2680aceede6e4f79b955ee",
   "sourceHash": "sha256:f2f307f15e510a42b366ebad25c237878c14e49c191b104760b0f4831463aa83",
   "runtimeHash": "sha256:474e3ea931aa07dfaad493422ca3acfa331386460110e91c39fa1cbff317f8d7",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
-  "footprintEvidenceHash": "sha256:b59968e1ee32c8d504b122aae547a9445a9c48bc5f9730171b6ec64b3fd0a29d",
+  "footprintEvidenceHash": "sha256:2a79adacf787e60df9bbbe1671eb35074cae9f54b4fb9daaa7b91e52e60a5459",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:729cce1d4e8cd535e58d68fbae39e5487cf7b34b7ec5fa5cd91ebba039c81253",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:eb1024fbbb9c783605f9e52928e8c6d38b5471103f54e5eb30827a6abe7912eb",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick_longformat": {
       "path": "materials/brick_longformat.matgraph.json",
@@ -47,62 +49,84 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:adbe5cdb4384a4c3aa1f6dfc49803390d60646842aa993d871fa41a5c92f5d1e",
+      "hash": "sha256:e3f3fd3c3e82357f7d4ce8493d8f741114d7e3c3155845e6f0c2606b08e46cda",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -111,62 +135,84 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:83af85bacd8ac79fc929a064ea3e7d052b267e2eb8ff096406706645b7c443ec",
+      "hash": "sha256:1eed42dbaab07df465131f675bf2569322dd951bdf38842743e38d3a5aeacced",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -175,62 +221,84 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:fa771da04a4df08445c62567514d85244f71769d1b99128adda650b4dd12d0ca",
+      "hash": "sha256:ca1e50e9e4d48624894e7bfaff984dc55748b965752edc1833f6081d4fafb4a2",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -239,62 +307,84 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:1c150109ca3b2218be3034fc46c7c53fd0f79b69ddf473d858a068c3b80fe38c",
+      "hash": "sha256:3778453cfb3b091a362d6700e8216de07a61c85d53e5bf57f73ce949981dfb1e",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -303,7 +393,7 @@
     },
     {
       "path": "shots/shared/site.png",
-      "hash": "sha256:b3ecd79716ef1897a1997039e5faa6df1c0f6b82f4baaba7e957978b8bbad323",
+      "hash": "sha256:0b3a0c072de5e03df83d5d75f3ec2626f5a356e2375d0a6897e538ce752ace30",
       "camera": {
         "name": "site",
         "position": [
@@ -320,55 +410,77 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -377,7 +489,7 @@
     },
     {
       "path": "shots/shared/detail.png",
-      "hash": "sha256:69ffe8b02a8a61a3e35cd43daff183e9c71251e54a03a213ff586f0d2ed7cefa",
+      "hash": "sha256:bd6b1eee7a485845c3699eff2d2fb46be947ece943fccd272821f8e8ff3ab1c7",
       "camera": {
         "name": "detail",
         "position": [
@@ -394,55 +506,77 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -451,7 +585,7 @@
     },
     {
       "path": "shots/shared/reverse.png",
-      "hash": "sha256:7e4b66f5a4c66b4194812bc97ec0d38500d590d112d2ce6095dd607ff98415ac",
+      "hash": "sha256:bfabff714a47c0f0b940e6dd5177b68c6371e402d1315f98f5bce147ba73ffb5",
       "camera": {
         "name": "reverse",
         "position": [
@@ -468,55 +602,77 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
@@ -525,7 +681,7 @@
     },
     {
       "path": "shots/shared/elevated.png",
-      "hash": "sha256:09ce0741d83a0029f44c9fdd09def3596d136273e5e0fd11d6191fe8fbd1caff",
+      "hash": "sha256:aa136a0814179669ad56acbe27d9f90403e64e3fcd174ccf806033b1bba58255",
       "camera": {
         "name": "elevated",
         "position": [
@@ -542,58 +698,166 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.summer_palace_west_gate",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
         "position": [
+          -111.88728067465127,
           0,
-          0,
-          0
+          -127.90973726287484
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 18652,
         "bounds": {
           "min": [
-            -14,
-            -2.200000047683716,
-            -62.51612854003906
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
           ],
           "max": [
-            25.26590347290039,
-            6.588123798370361,
-            32.217132568359375
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "8dae6ee6-4af1-41d3-bb20-951672e31fc8",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "903f3437-8136-4014-941e-b5c50d7651f4",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "718fff25-43a5-4ff1-a552-07f4bb3c6e18",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a168e945-04e4-4694-b51e-91a01f270308",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "c29abc52-287d-4f61-ae87-f66ce3c93ca1",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "7548b49b-1f6c-42bd-b51f-2f613c308593",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "88eee0eb-9a6f-4ff5-ac03-f0d5ccc9c8ae",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f4ed0c07-2b58-4cc9-8fef-57dd7e37a3e9"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
         },
         "loads": [
           "molen.worldgen.structure.summer_palace_west_gate"
         ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
+        "renderedTriangles": 18654
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:46ffe00f81c01499ff22b4ee1b5653b76932cdb9f9b31ba5829518364c39beb5",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_west_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.west.gate",
+        "position": [
+          -111.88728067465127,
+          0,
+          -127.90973726287484
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 18652,
+        "bounds": {
+          "min": [
+            -26.91892740316689,
+            48.869998931884766,
+            -24.351288471370935
+          ],
+          "max": [
+            61.5962550919503,
+            57.65812301635742,
+            33.04851469025016
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -26.918927782653938,
+            48.869999952316284,
+            -24.35129158489579
+          ],
+          "max": [
+            61.59625519945881,
+            57.65812379837036,
+            33.04851218931919
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "9d1f820b-515c-43b5-ad90-baf82879b96c",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d83e2585-6c61-41a1-b595-95af251441d9",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6222bab-6a40-4a3d-85c6-fb36cdc6732f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bb35528e-cc26-4ea5-8fef-aafd528e4cde",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "25016ef4-5d52-4548-b509-77b3c5a6c958",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e2a3ff3c-7d32-4c75-8c85-2649b1fce212",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "1e3e3c33-3c9b-432f-b97f-bb0c4a80233e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "04be5a79-1b62-4b3a-aefa-31bfac4ccaf5"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_west_gate"
+        ],
+        "selectionBounds": [
+          116.25689922085695,
+          39.98477052890219,
+          116.25990063044162,
+          39.987070216056786
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.west.gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.brick_stack": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 10,
         "renderedTriangles": 18654
       }
     }

@@ -40,3 +40,7 @@ The ruins of the Maya city of Palenque in Chiapas, Mexico (7th-8th century) as t
 - Ruined walls are drawn as plain stumps of about the right height; stucco reliefs, the carved panels and the painting are left out, the roofs carry plain crest stubs.
 - The elevation data are smoothed over trees and pyramids: the plaza of the Palace is levelled at 149 m and the plaza of the Cross group at 165 m, both estimates, and the hill behind the Temple of the Foliated Cross is cut to its terrace.
 - The aqueduct of the Otulum beside the Palace is not drawn.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying palenque-plazas. The grid follows the model axes and measures metres relative to 149 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.

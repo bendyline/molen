@@ -1,0 +1,395 @@
+{
+  "id": "stanley_hotel",
+  "planId": "stanley_hotel",
+  "title": "The Stanley Hotel",
+  "assetId": "molen.worldgen.structure.stanley_hotel",
+  "wikidataId": "Q7766239",
+  "category": "hotel",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.51921,
+    "latitude": 40.38288
+  },
+  "visualBrief": "The Georgian Revival hotel that Freelan Oscar Stanley, maker of the Stanley Steamer, opened above Estes Park in 1909, and the house that gave Stephen King the idea for The Shining. White clapboard walls on a sandstone base carry red roofs crowded with pedimented dormers. A veranda with paired columns runs between two long wings, each with arched windows and a bracketed balcony on its south end, and an octagonal two-tier cupola with a gilded dome rises over the middle.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9x/9xh/stanley_hotel/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Stanley_Hotel_in_Estes_Park,_Colorado.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Hotel,_Estes_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Hotel_Estes_Park_CO.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Hotel1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Hotel2.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Stanley_Hotel,_Another_View.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://en.wikipedia.org/wiki/The_Stanley_Hotel",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plan: east wing 13.5 by 57 m, west wing 14.1 m wide, 29.6 m between them, low kitchen wing and sun room on the west",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "West wing's upper floors end 18.5 m north of the origin, main block 11.3 m deep, dormer positions, lift tower and cupola: NAIP orthophoto of 21 August 2023 at 0.3 m",
+      "source": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "fact": "Veranda floor 1.7 m, its roof 6 m, eaves 12.3 m, cupola dome 21.9 m above the forecourt, scaled from the 29.6 m between the wings",
+      "source": "https://commons.wikimedia.org/wiki/File:Stanley_Hotel_in_Estes_Park,_Colorado.jpg"
+    },
+    {
+      "fact": "Opened 1909; four storeys with the basement",
+      "source": "https://en.wikipedia.org/wiki/The_Stanley_Hotel"
+    },
+    {
+      "fact": "Bare ground: forecourt 2327.8 m, 2331 to 2332 m behind the east wing",
+      "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2327.6,
+    "anchor": [
+      -105.51921,
+      40.38288
+    ],
+    "heading": -0.045379,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -105.5196866,
+      40.3827165,
+      -105.5188162,
+      40.3832698
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -36.5,
+          17
+        ],
+        [
+          -36.5,
+          -7.6
+        ],
+        [
+          -40.8,
+          -7.6
+        ],
+        [
+          -40.8,
+          -35.5
+        ],
+        [
+          -11.6,
+          -35.5
+        ],
+        [
+          -11.6,
+          -27
+        ],
+        [
+          0.8,
+          -27
+        ],
+        [
+          0.8,
+          -13
+        ],
+        [
+          13.9,
+          -13
+        ],
+        [
+          13.9,
+          -44
+        ],
+        [
+          30.6,
+          -44
+        ],
+        [
+          30.6,
+          -9
+        ],
+        [
+          33.2,
+          -5
+        ],
+        [
+          33.2,
+          9
+        ],
+        [
+          30.6,
+          13
+        ],
+        [
+          30.6,
+          16.8
+        ],
+        [
+          13.5,
+          16.8
+        ],
+        [
+          13.5,
+          14.5
+        ],
+        [
+          -12.4,
+          14.5
+        ],
+        [
+          -12.4,
+          17
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184692536137 in the zoom-15 tiles)",
+    "notes": "+Z looks over the forecourt (south). The forecourt and the south half of the house stand on graded ground; the north ends run into the hill as they do on the site."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9x/9xh/stanley_hotel/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "siding": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "shingle_asphalt",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        2,
+        3.5,
+        78
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-east",
+      "position": [
+        62,
+        6,
+        54
+      ],
+      "lookAt": [
+        6,
+        8,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "veranda",
+      "position": [
+        -12,
+        3,
+        36
+      ],
+      "lookAt": [
+        2,
+        9,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "aerial",
+      "position": [
+        -62,
+        62,
+        84
+      ],
+      "lookAt": [
+        -2,
+        5,
+        -8
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "No open photograph shows the north side: its windows follow the rhythm of the other sides.",
+    "Heights are scaled from photographs, to about 0.4 m.",
+    "The flags, the hedge maze, the retaining wall of the forecourt and the tents in the garden court are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.29999923706055,
+      -3,
+      -43.18000030517578
+    ],
+    "max": [
+      31.700000762939453,
+      25.399999618530273,
+      16.260000228881836
+    ]
+  },
+  "size": [
+    71,
+    28.399999618530273,
+    59.44000053405762
+  ],
+  "mesh": {
+    "triangles": 28000,
+    "vertices": 55006,
+    "materials": 5,
+    "bytes": 2319384,
+    "sha256": "sha256:1f982af246f1d84ef9db9210cc5797ea0281258e60002a67b450e4fd6275261f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

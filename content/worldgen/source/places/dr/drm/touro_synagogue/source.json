@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.touro_synagogue",
+  "kind": "static-structure",
+  "title": "Touro Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.touro_synagogue",
+        "output": "assets/places/dr/drm/touro_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc13fb6b6f0b0537952ec73722e304e2901a450b962db487d93cdd41e5ce0450"
+      }
+    ],
+    "generators": [
+      {
+        "id": "touro_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -5,6 +5,12 @@
   "sourceHash": "sha256:8e2d49d4c6310f6e16d88fddd02b372711ca8a1d07066bf7c7580a6859e9c429",
   "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
   "placementHash": "sha256:cd9bbc567b63c81929b93bcd0ce152aaa3994865034bb180500cd11af2ee894b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "leeds.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "leeds.castle",
     "title": "Leeds Castle",
@@ -116,163 +122,425 @@
     "source": "https://www.openstreetmap.org/relation/6941053",
     "note": "Native +X East,+Z South and heading0 retain attributed castle relation6941053, component footprints, island and approach. Absolute base56.28m ODN uses the public Environment Agency DTM flat lake surface; current uniform bailey62.28m sits near the mapped path median62.245m. Floor, arch sections and current water level remain declared reconstruction. Host water/terrain must match ODN; no tidal sea-level assumption. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "leeds.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "leeds.castle",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 56.28,
-    "groundAtAnchor": 56.64,
-    "siteGrades": [],
-    "planM2": 11960,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.307,
-      "modelOutsideMapped": 0.69,
-      "centroidOffsetM": 16.7,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped castle, relation 6941053 with the New Castle, the Gloriette, the Maidens' Tower and the gatehouse (ways 895608771, 895608772, 895608774, 895608770 and relation 1653155) and two small pieces, now goes, and the model has a building on each of them; the mapped covered link between the two islands (way 895608773) goes with it in the viewer. The overlap is 0.31 because the model also builds the whole main island. Island, lake shore and the paths of the bailey lie on the mapped ones, and the island wall ends at the lake surface of 56.28 m, right on the water. The approach is wrong: on the west bank the end of the entrance bridge breaks off 3.5 to 5 m above the ground, which lies at 57.2 m there (regional 58.5 to 59 m), and the small ruin beside it hangs 0.5 to 0.65 m. The bank should rise to about 60.6 m at the landing, or the ramp must go on down.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.307,
+        "modelOutsideMapped": 0.69,
+        "centroidOffsetM": 16.7,
+        "buildings": [
+          {
+            "osm": "relation/6941053",
+            "id": 52776565074301,
+            "areaM2": 3468,
+            "covered": 1
+          },
+          {
+            "osm": "way/895608771",
+            "id": 35185267697603,
+            "areaM2": 860,
+            "covered": 1
+          },
+          {
+            "osm": "relation/1653155",
+            "id": 52776559786403,
+            "areaM2": 791,
+            "covered": 1
+          },
+          {
+            "osm": "way/895608774",
+            "id": 35185267697606,
+            "areaM2": 615,
+            "covered": 1
+          },
+          {
+            "osm": "way/895608772",
+            "id": 35185267697604,
+            "areaM2": 373,
+            "covered": 1
+          },
+          {
+            "osm": "way/895608770",
+            "id": 35185267697602,
+            "areaM2": 248,
+            "covered": 1
+          },
+          {
+            "osm": "way/120567634",
+            "id": 35184492656466,
+            "areaM2": 40,
+            "covered": 1
+          },
+          {
+            "osm": "way/991901804",
+            "id": 35185363990636,
+            "areaM2": 28,
+            "covered": 1
+          },
+          {
+            "osm": "way/895608773",
+            "id": 35185267697605,
+            "areaM2": 56,
+            "covered": 0.41
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/6941053",
-          "id": 52776565074301,
-          "areaM2": 3468,
-          "covered": 1
+          "id": 35184376390186,
+          "osm": "way/4301354",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 316
         },
         {
-          "osm": "way/895608771",
-          "id": 35185267697603,
-          "areaM2": 860,
-          "covered": 1
+          "id": 35184376390198,
+          "osm": "way/4301366",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 84
         },
         {
-          "osm": "relation/1653155",
-          "id": 52776559786403,
-          "areaM2": 791,
-          "covered": 1
+          "id": 35184376390200,
+          "osm": "way/4301368",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/895608774",
-          "id": 35185267697606,
-          "areaM2": 615,
-          "covered": 1
+          "id": 35184492656473,
+          "osm": "way/120567641",
+          "kind": "footway",
+          "level": "bridge",
+          "insideM": 15
         },
         {
-          "osm": "way/895608772",
-          "id": 35185267697604,
-          "areaM2": 373,
-          "covered": 1
+          "id": 35184912323223,
+          "osm": "way/540234391",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 16
         },
         {
-          "osm": "way/895608770",
-          "id": 35185267697602,
-          "areaM2": 248,
-          "covered": 1
+          "id": 35184376390188,
+          "osm": "way/4301356",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/120567634",
-          "id": 35184492656466,
-          "areaM2": 40,
-          "covered": 1
-        },
-        {
-          "osm": "way/991901804",
-          "id": 35185363990636,
-          "areaM2": 28,
-          "covered": 1
-        },
-        {
-          "osm": "way/895608773",
-          "id": 35185267697605,
-          "areaM2": 56,
-          "covered": 0.41
+          "id": 35184376390191,
+          "osm": "way/4301359",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 4
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184376390186,
-        "osm": "way/4301354",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 316
-      },
-      {
-        "id": 35184376390198,
-        "osm": "way/4301366",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 84
-      },
-      {
-        "id": 35184376390200,
-        "osm": "way/4301368",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184492656473,
-        "osm": "way/120567641",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 15
-      },
-      {
-        "id": 35184912323223,
-        "osm": "way/540234391",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 16
-      },
-      {
-        "id": 35184376390188,
-        "osm": "way/4301356",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184376390191,
-        "osm": "way/4301359",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 4
+        "name": "Leeds Castle — west landing",
+        "anchor": [
+          0.630100728,
+          51.248785815
+        ],
+        "heading": 0,
+        "bounds": [
+          -144,
+          30,
+          -96,
+          86
+        ],
+        "blend": 16,
+        "elevation": 56.5,
+        "surfaceSpacing": 3,
+        "reference": "© Environment Agency copyright and/or database right2022. All rights reserved. OGL-3.0 https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m content/worldgen/source/places/u1/u10/leeds_castle/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Use the laser heights on the west bank at the footway and the ruin. Hold the nearby shed at 56.4 m, the original planet height near its center. Raise spurious lows on the bank to 56.5 m (22 cm above the lake). Estimate the landing at 60.52 m from the 60.51 m laser sample on footway 94361177. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          13,
+          15
+        ],
+        "gridHash": "sha256:6a03637a2f98cfe8e56feb87ea061b1922c0427d2b961c9425b8050bc2334998"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0.05,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0,
-      "gapP95": 0.62,
-      "gapMax": 5.05,
-      "zeroMin": -1.05,
-      "zeroP50": -0.02,
-      "zeroMax": 0.65,
-      "floatingRimShare": 0.08
+    "support": {
+      "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+      "datum": 56.28,
+      "spacing": 0.5,
+      "edgeCells": 1235,
+      "edgeStats": [
+        -0.8,
+        0.02,
+        15.28,
+        16.18,
+        16.65,
+        20.11
+      ],
+      "withinOneMeter": [
+        -0.8,
+        -0.02,
+        0.15,
+        0.45,
+        3.59,
+        4.33
+      ],
+      "above12cm": 138
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 56.28,
-      "groundAtAnchor": 56.59,
-      "gapP50": 0,
-      "gapMax": 4.11,
-      "zeroMin": -2.73,
-      "zeroP50": -0.01,
-      "zeroMax": 1.26,
-      "floatingRimShare": 0.09
-    }
+    "impact": {
+      "radius": 189.74720024284943,
+      "landmarks": [],
+      "water": {
+        "sampled": 8,
+        "affected": 8,
+        "changeRange": [
+          -0.66,
+          3.05
+        ],
+        "features": [
+          {
+            "id": 35184395786686,
+            "kind": "river",
+            "low": -0.5,
+            "high": 3.05,
+            "elevation": [
+              54.05,
+              60.38
+            ]
+          },
+          {
+            "id": 35184820968999,
+            "kind": "stream",
+            "low": 0.13,
+            "high": 3.05,
+            "elevation": [
+              56.44,
+              60.38
+            ]
+          },
+          {
+            "id": 43013952,
+            "kind": "water",
+            "low": 0.1,
+            "high": 1.23,
+            "elevation": [
+              57.93,
+              58.97
+            ]
+          },
+          {
+            "id": 92747693,
+            "kind": "water",
+            "low": -0.66,
+            "high": 2.9,
+            "elevation": [
+              55.52,
+              59.68
+            ]
+          },
+          {
+            "id": 35184396485418,
+            "kind": "river",
+            "low": -0.5,
+            "high": 3.05,
+            "elevation": [
+              56.5,
+              60.38
+            ]
+          },
+          {
+            "id": 35184820969003,
+            "kind": "stream",
+            "low": 0.56,
+            "high": 3.05,
+            "elevation": [
+              57.54,
+              60.38
+            ]
+          },
+          {
+            "id": 43013952,
+            "kind": "water",
+            "low": 0.02,
+            "high": 1.23,
+            "elevation": [
+              57.8,
+              58.97
+            ]
+          },
+          {
+            "id": 92747693,
+            "kind": "water",
+            "low": -0.66,
+            "high": 2.1,
+            "elevation": [
+              56.51,
+              59.46
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 14,
+        "affected": 11,
+        "changeRange": [
+          -0.61,
+          3.52
+        ]
+      },
+      "buildings": {
+        "sampled": 3,
+        "affected": 1,
+        "changeRange": [
+          -0.14,
+          0.16
+        ]
+      }
+    },
+    "gridWidthMeters": 329,
+    "original": {
+      "foundationPlanet": [
+        -0.8631164137204621,
+        -0.12988151530859682,
+        0.6502858817739536
+      ],
+      "foundationRegional": [
+        -1.413632282961288,
+        -0.19923311228441776,
+        1.244098704308982
+      ],
+      "base": 56.28,
+      "baseR": 56.28,
+      "structure": 56.28,
+      "modelMin": 56.28,
+      "modelMax": 78.53,
+      "planetGaps": [
+        -0.8631164137204621,
+        -0.12988151530859682,
+        0.6502858817739536
+      ],
+      "regionalGaps": [
+        -1.413632282961288,
+        -0.19923311228441776,
+        1.244098704308982
+      ],
+      "baseVertices": 5915,
+      "mappedParts": 12,
+      "nearby": 3
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.7251294470943037,
+        -0.15110250343647635,
+        0.19055646600079967
+      ],
+      "foundationRegional": [
+        -0.7251294470943037,
+        -0.21214270781408118,
+        0.21470543536023
+      ],
+      "base": 56.28,
+      "baseR": 56.28,
+      "structure": 56.28,
+      "modelMin": 56.28,
+      "modelMax": 78.53,
+      "planetGaps": [
+        -0.7251294470943037,
+        -0.15110250343647635,
+        0.19055646600079967
+      ],
+      "regionalGaps": [
+        -0.7251294470943037,
+        -0.21214270781408118,
+        0.21470543536023
+      ],
+      "baseVertices": 5915,
+      "mappedParts": 12,
+      "nearby": 3
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:d286cd47997a66cee77802ebcc6db5717a10c5f0d3d65dcd3dc6f303ad25ae80"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:1951e844d4e6003e856e90355b97d092e5aeaca07b64a073fd7f704d6ee5d634"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:4d51e63d782a74e1e7eb3018f847b68383b7b15271bff6fb6b0585400b11be5a"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:aa7b87892afdac9c8737eb5c23d121e72645bad36045403fca20b463208bba1d"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:83350122012860ad129667a923f290bdf340df203a75d7daaed0144e306dd78c"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:656ca108df3a0fece3c8a9263a2c46152b2576657562249dc2057f7d4c9fb781"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16441-10933",
+        "hash": "sha256:e33033f5dcf0c821ea583afc3910a9c14bea1f355fec1696fa19f53fbbd70023"
+      },
+      {
+        "path": "hd-15-16441-10934",
+        "hash": "sha256:3fc3ae74c473c36d3dae3789ca38c24dbf07e76dd574b83716b08737377c749c"
+      },
+      {
+        "path": "world-13-4110-2733",
+        "hash": "sha256:26860c591911de9a1942516c2a9a82a408344bad704c71c8574c8fc387785704"
+      },
+      {
+        "path": "terrarium-14-8220-5466",
+        "hash": "sha256:4987c57bce866ad8d33abc6f4baae6497d58abcea87832e62afbf97a4410f1e1"
+      },
+      {
+        "path": "terrarium-14-8220-5467",
+        "hash": "sha256:e752c332347f7860079f5932760e192dfd1df172feed560902647f771e895ac7"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m",
+        "attribution": "© Environment Agency copyright and/or database right2022. All rights reserved.",
+        "license": "OGL-3.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u1/u10/leeds_castle/terrain-grid.json",
+        "hash": "sha256:49731462622deb08ff51556f7ca8a9abe85deeafd16c1e9889158ede04518186"
+      }
+    ]
   },
-  "notes": "The mapped castle, relation 6941053 with the New Castle, the Gloriette, the Maidens' Tower and the gatehouse (ways 895608771, 895608772, 895608774, 895608770 and relation 1653155) and two small pieces, now goes, and the model has a building on each of them; the mapped covered link between the two islands (way 895608773) goes with it in the viewer. The overlap is 0.31 because the model also builds the whole main island. Island, lake shore and the paths of the bailey lie on the mapped ones, and the island wall ends at the lake surface of 56.28 m, right on the water. The approach is wrong: on the west bank the end of the entrance bridge breaks off 3.5 to 5 m above the ground, which lies at 57.2 m there (regional 58.5 to 59 m), and the small ruin beside it hangs 0.5 to 0.65 m. The bank should rise to about 60.6 m at the landing, or the ramp must go on down."
+  "notes": "The plan follows the two islands in relation 6941053. The west footway on way 94361177 reaches the reconstructed landing at 60.52 m. The edge of the island remains open to the lake below the bridge arches. The square ruin now meets ground and the neighboring shed remains separate. The test uses the existing lake datum of 56.28 m without simulating the water surface."
 }

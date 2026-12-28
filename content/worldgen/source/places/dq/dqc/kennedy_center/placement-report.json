@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kennedy_center",
-  "inputHash": "sha256:d3f1aa7a1fcddcdb354abd33140a2a3713ffa801d89ca429f0974b8b48c2a321",
+  "inputHash": "sha256:36b0a931e3d27e8f573338739f0b7efbe4d245374bc4e8372b65e0659b620fb0",
+  "sourceHash": "sha256:291c860a030c6da1c9a296777f9b2c992c2f433d645a799fd4d6d6bae2534bd4",
+  "runtimeHash": "sha256:5a6899cbe080faf3221f1837b39f9e500a86b4030e5e80095e38d0bdda15bdc2",
   "placementHash": "sha256:8ce1e3d24b47b016f58d4f8ad0aaa44e59d660db1c6063c9453ac8f89176e693",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kennedy.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kennedy.center",
     "title": "Kennedy Center",
@@ -137,5 +145,242 @@
     "source": "https://www.openstreetmap.org/way/66418634",
     "note": "+X faces the entrance drive, -X the river, +Z south to the REACH. Y = 0 is the terrace round the marble box at 12.1 m. The river terrace is a deck: the northbound parkway runs under it at 4 m. The drive and the lawn of the REACH are graded (kennedy-center-entrance, kennedy-center-reach-lawn). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d0210d6c479f0bfb0f8bbc1a9f53f26d6a7e722c8707146c9c7ee1351628a93c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4811de02f53c49b798e5055d609b254c79909806e1fb989b5067d441d67a1628",
+          "camera": {
+            "eye": [
+              0,
+              812.1,
+              0
+            ],
+            "look": [
+              0,
+              45.42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3b8a3e6ea7952c1f0215868128e6cc57b5df4fb9e2bc169c4da0af8ef496ce7a",
+          "camera": {
+            "eye": [
+              356.8572,
+              411.4402,
+              849.66
+            ],
+            "look": [
+              0,
+              45.42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cda8f14807e61c2b9b8d7ed4f445e86e95eaa8dae37e3f63091ebd63e6242e71",
+          "camera": {
+            "eye": [
+              -356.8572,
+              411.4402,
+              -849.66
+            ],
+            "look": [
+              0,
+              45.42,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:4d3525101d66c0672e92562a8c337e96172b5cd3587f2b63c4f6c90d81ab19d7",
+          "camera": {
+            "eye": [
+              -92,
+              8.1,
+              122
+            ],
+            "look": [
+              -62,
+              7.1,
+              65
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:473c8b8df22620610200cdc3216dd5c35b2f7a6c064a9c47c706b04a238028f0",
+          "camera": {
+            "eye": [
+              -61,
+              6.1,
+              0
+            ],
+            "look": [
+              -63,
+              6.1,
+              87
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1dbccacebd50c934aaa783e1db6486edd0d6683c05645b9b6f9fd295cb61b166",
+          "camera": {
+            "eye": [
+              60,
+              16.1,
+              215
+            ],
+            "look": [
+              21,
+              12.1,
+              198
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6f199992dae9126c3a4969caac86827b26456f7dc6afc2079c365130cf52d88b",
+          "camera": {
+            "eye": [
+              88,
+              16.1,
+              5
+            ],
+            "look": [
+              55,
+              13.1,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:69e937f0c5fc5f68e657a2b9fda92ad3373e88ce2c206bebe90070b28c08b858",
+    "features": [
+      "way 427085628",
+      "way 427085647",
+      "way 427085626",
+      "way 427085602",
+      "way 427085634",
+      "way 66418634",
+      "way 1375362774",
+      "way 1019782779",
+      "way 1019782780",
+      "way 1019782781",
+      "way 736679519"
+    ],
+    "base": 12.1,
+    "baseR": 12.1,
+    "structure": 12.1,
+    "contacts": [
+      {
+        "maxGap": 8.134953180635648,
+        "half": -1,
+        "probes": 516,
+        "below": 123,
+        "maxEmbed": 3.227440507585925,
+        "minY": 1.600000023841858
+      },
+      {
+        "maxGap": 6.902740597797219,
+        "half": 1,
+        "probes": 388,
+        "below": 69,
+        "maxEmbed": 10.150027513504028,
+        "minY": 1.600000023841858
+      }
+    ],
+    "planetGaps": [
+      -10.150027513504028,
+      5.299581639906819,
+      8.320282777818306
+    ],
+    "regionalGaps": [
+      -10.150027513504028,
+      5.609189465005329,
+      8.547138544548147
+    ],
+    "grades": [
+      {
+        "name": "kennedy-center-entrance",
+        "hash": "sha256:7fca62cbf18edacb6f62259c70ed381f6dee873e8303c62375f0002e54b8853e"
+      },
+      {
+        "name": "kennedy-center-reach-lawn",
+        "hash": "sha256:d7e9d540029a0a68fa32d0fd90a82b7830a7fdf386743c137a092f81cb701b82"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9369-12534",
+      "hash": "sha256:c5ee8bd76c183c9c8fcd85a99561b606b64d9ccd2bb48147007ecd0e04908410"
+    },
+    {
+      "path": "hd-15-9369-12535",
+      "hash": "sha256:551d26b015c275b7230296323f219cc876068b7db5e32fc46843fc6746e0fe48"
+    },
+    {
+      "path": "hd-15-9370-12534",
+      "hash": "sha256:4f0e0076e65e58e16efbbdbf237503eb244ed17cf5285c4c8234eb7715086a1b"
+    },
+    {
+      "path": "hd-15-9370-12535",
+      "hash": "sha256:c52f8164658a0fb9b134f92e1504f754cea89dffc6de4af4fff3e05775c4d5f8"
+    },
+    {
+      "path": "world-13-2342-3133",
+      "hash": "sha256:f244c38519a956ba51d0a07718f1625e6eb77266bd42fb81a16f5ab86555a9de"
+    },
+    {
+      "path": "terrarium-14-4684-6267",
+      "hash": "sha256:89ff21241d8ee6ba48c656453b128bd8e256ba40f92a814c593b192c08a196a7"
+    },
+    {
+      "path": "terrarium-14-4685-6267",
+      "hash": "sha256:b0b0e8fad7164c3f17093ff995f1ea1a86e529135c4f17da0f904630228556ff"
+    },
+    {
+      "path": "kennedy_center-stage.json",
+      "hash": "sha256:3e16f085b46422ab17e5cd4ef87b54ac121740ad0835b7ee3998ac5843d249fb"
+    },
+    {
+      "path": "water.mjs",
+      "hash": "sha256:06c582be4189ec47b9875ee29ca108e303205b48f0d1cd2ec9290f3aa357fb2a"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The long terrace follows the river. Raised samples on the river side correspond to the overhang above the parkway. The piers reach through the terrain on both grids, with at least 1.97 m overlap at the deepest bases. The contact views omit the river."
 }

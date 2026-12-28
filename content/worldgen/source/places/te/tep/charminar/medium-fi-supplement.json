@@ -1,0 +1,974 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.charminar",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.charminar",
+    "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8"
+  },
+  "sourceHash": "sha256:e2f96f53e893816c05d0935bb09fa5d307c49155cb522707d4f3b52e383f9c75",
+  "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6218,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+      "bytes": 102332,
+      "gzipBytes": 18498,
+      "triangles": 1000,
+      "cpuBytes": 100896,
+      "gpuBytes": 100896,
+      "errorMeters": 1,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+      "bytes": 374752,
+      "gzipBytes": 92210,
+      "triangles": 4000,
+      "cpuBytes": 368524,
+      "gpuBytes": 368524,
+      "errorMeters": 0.35,
+      "drawCalls": 5
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:7121ea45eaffef4c3a6ca9b3acf9197bc136d3a85531f855a5f350806b6f9e4d",
+      "bytes": 1595620,
+      "gzipBytes": 457216,
+      "triangles": 16000,
+      "cpuBytes": 1589356,
+      "gpuBytes": 1589356,
+      "errorMeters": 0.15,
+      "drawCalls": 5
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+      "bytes": 4242552,
+      "gzipBytes": 1316343,
+      "triangles": 42366,
+      "cpuBytes": 4236268,
+      "gpuBytes": 4236268,
+      "errorMeters": 0.06,
+      "drawCalls": 5
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:885f6d9ead87364458265d59d377047ba9c77e484b8fa9fdea70a7411f154e7b"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:89099922312de114132ba4924653dd39d17819295543c17fdf82ac4026b13e7a"
+    }
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:586a460ae7666e521abad80153e182327b320b499320b6db94c90a23931161c4",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 69386,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          72.1997,
+          65.1329,
+          124.3111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:273fde74fd1a4d8d4a9c518099dcffb3ee8da5951905f322c00577f8bd0eb05b",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 69386,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          72.1997,
+          65.1329,
+          124.3111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:74640aac5e3133927a9838f9e1a5728797c8d70f692af31ab59f412167412acc",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 69386,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          72.1997,
+          65.1329,
+          124.3111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:a112dd311c668e3d85d7e98ae05700c6bc90ac344c34eb981f731a8e3355baa5",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 69386,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          72.1997,
+          65.1329,
+          124.3111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:97b27a51dea5115014629c8441b842a50dc1b52750c6d72b4644144ef2dce3da",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 31020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:b3083468267b6bac63fcb5abf98fcf77876eae43dd3f21d110c1a9415999baf1",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 31020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:c2b682b70b2c0ffb68d9c26da136fda1fbad123993eec141c5583d42a8781f10",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 31020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:375052ddecdb24552c835ce359251080721de26242e5014f72ef8c37d97ab1fd",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 31020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:0767bbe00463dc9785fa2b144a127241b2e8561a13b9e756f43e5003ca75eb54",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 28020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          291.1997,
+          176.1329,
+          503.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:3537bc29be057ac842252d01389c1f50bd9f53803226358c11464f7880e5eedb",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 28020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          291.1997,
+          176.1329,
+          503.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:96a06aff25f30bb5aebc83ab5cb4aaaaf1bfb171af84b7cefa39a6e2ee8a4aaf",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 28020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          291.1997,
+          176.1329,
+          503.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:a595eac87214cd1a9f9d679ef60145c1f1fc055dca579bd52fd3ce26624bb784",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 28020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          291.1997,
+          176.1329,
+          503.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:7621cb305eb7c8fdc82bc8cf453f1d553eb9cccd05a393cc44a4048425d69d11",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 21802,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          291.1997,
+          176.1329,
+          503.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:70dcc4bb5d996f543706d8d87f8266705417cf211a0cc0c3505a32b320b4bd4d",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:59e6b7707dcc6eea4bbf8f250d8dee98e777815b15d95511f5b186e5042afc68",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 28020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:b3083468267b6bac63fcb5abf98fcf77876eae43dd3f21d110c1a9415999baf1",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:fcb4e28421de89706b110890a084dcef1b7444ff86e91f8e901fb926600995a9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 31020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:e2160a2dbdfe83117e3d0dd8d0809629952d6fd1ae09a8c38d33b7b50cbe70da",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:7121ea45eaffef4c3a6ca9b3acf9197bc136d3a85531f855a5f350806b6f9e4d",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 43020,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:66c8e890250e10dde3567e49c430a9b4351c81ed4e8b9337143e4f67b7add3af",
+      "state": {
+        "assetId": "molen.worldgen.structure.charminar",
+        "runtimeHash": "sha256:1ce48e97b83a01b2aa45e4d50a01f57f6db2f5ba3c8d67deeea40d81054f07a8",
+        "lodHash": "sha256:f8a5c8c80005387ef57d470a9969a4c95aa1e127b7eca77ae99d8d11a8446b92",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 69386,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/te/tep/charminar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/te/tep/charminar/terrain-review.height.png"
+        },
+        "position": [
+          145.6997,
+          119.1329,
+          251.8111
+        ],
+        "lookAt": [
+          0.1997,
+          42.6329,
+          -0.1889
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.membrane_coated": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.regional.south_asian.attached",
+        "contextScale": 1.5,
+        "reviewCenter": [
+          0.1997,
+          26.1329,
+          -0.1889
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    }
+  ],
+  "errors": []
+}

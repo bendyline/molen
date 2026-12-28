@@ -4,59 +4,221 @@
   "inputHash": "sha256:17c347050456088345bc2cf359c3c8082f22bf4c035a062654831a40f9fd631c",
   "sourceHash": "sha256:ea09b844db3b34aa6cce771cd0332bcce9273fa1a293872c4f3ba4c94be2edb2",
   "runtimeHash": "sha256:533c3395c2e4d69ce7e8cad1ea7a0c7b4481eadc862f2930d95a70c6695f75fe",
-  "placementHash": "sha256:c61735de1f9d4d590ab8d4093c61cb5140e802201f052347da7f9125b7f81dda",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:8ae7fa3de4506701fc5be18a8fc5fb575acb3746ca021c4cec4d85292163c2c8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "agrigento-chthonic-sanctuary-recinto-1",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "agrigento-chthonic-sanctuary-recinto-1",
-    "status": "preview",
+  "entry": {
+    "id": "agrigento-chthonic-sanctuary-recinto-1",
+    "title": "Recinto 1 of the Chthonic Sanctuary, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_chthonic_sanctuary_recinto_1",
+    "anchor": [
+      13.58132926,
+      37.291764366
+    ],
+    "heading": -0.11246217,
+    "orientation": "fixed",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 53.83,
-    "groundAtAnchor": 54.31,
-    "siteGrades": [],
-    "planM2": 0,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": null,
-      "centroidOffsetM": null,
-      "buildings": []
+    "elevation": 53.825178,
+    "bounds": [
+      13.581215815,
+      37.291693908,
+      13.58144206,
+      37.291839517
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Recinto 1 of the Chthonic Sanctuary, Agrigento",
+        "Recinto 1",
+        "Temenos 1",
+        "Recinto 1 del Santuario delle divinità ctonie"
+      ],
+      "maxDistance": 4
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.92,
-      "gapP95": -0.8,
-      "gapMax": -0.76,
-      "zeroMin": -0.93,
-      "zeroP50": -0.5,
-      "zeroMax": -0.07,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 53.83,
-      "groundAtAnchor": 53.86,
-      "gapP50": -0.46,
-      "gapMax": -0.37,
-      "zeroMin": -0.39,
-      "zeroP50": -0.05,
-      "zeroMax": 0.34,
-      "floatingRimShare": 0
-    }
+    "source": "https://www.openstreetmap.org/way/702430420",
+    "note": "Approximate placement derived from OpenStreetMap way 702430420 and the crossing path in Qualla HD 2026-11-27, feature 35184450268836. Centre the northern enclosure 22 m north and 6 m east of the round altar on the open side of the path fork. Align the long south wall with the crossing path. These are clearance estimates. The enclosure is not individually mapped and may be several metres out. This replaces the plan-based registration. © OpenStreetMap contributors, ODbL 1.0."
   },
-  "notes": "The walls stand just north of the west-east visitor path without touching it and end 0.37 m or more below the ground on both terrains. The position and the bearing, however, were read from the sanctuary plan in F. Palumbo's colloquium paper. The University of Strasbourg, which hosts it, reserves all rights and the paper names no open licence; OpenStreetMap has nothing for this enclosure. The place has to be derived anew from an open source or a written generic rule before it can pass."
+  "method": "Current catalog preview in the landmark library using the registered Earth grading stages. Resample both open height fields on a local grid centred on the model. Render the planet field with available HD building geometry, nearby landmarks and a plan overlay of paths and footprints. Roads are linework only. Excludes vegetation and transport meshes.",
+  "fixtureHash": "sha256:2ed1242d036bb521c0d299da350a3975603a7de47ecb84e175ac660ac5d89f2d",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:43185d43d74dc66ca68024c7c8544b1f24d04b8a63ee4746df1c35a8d0ba8764",
+      "camera": {
+        "eye": [
+          0,
+          853.825178,
+          0
+        ],
+        "look": [
+          0,
+          54.17516751673508,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:99f73805398a682d9fcd22653d9662e5177ac2c7277af397d1ddf8028c5988aa",
+      "camera": {
+        "eye": [
+          10.851376608642978,
+          73.74108210614014,
+          37.015749142242086
+        ],
+        "look": [
+          0,
+          54.17516751673508,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e64b7ca4e5b82439e27fabbce088798d04aef827bad7214a2122ad4f87de7e86",
+      "camera": {
+        "eye": [
+          -10.851376608642978,
+          73.74108210614014,
+          -37.015749142242086
+        ],
+        "look": [
+          0,
+          54.17516751673508,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:d6c5c90897d03b18bc5cd3dc3cff2fe8b0aa7ebf4b01ac3171c155f9a1324fdb",
+      "camera": {
+        "eye": [
+          7.141719954060378,
+          58.97453094704437,
+          24.3615279238477
+        ],
+        "look": [
+          0,
+          54.17516751673508,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:9279f338ec08a33e502ef321e70052b619104548acecbbfde80fd49c6ddb449c",
+      "camera": {
+        "eye": [
+          -4.946208872776799,
+          65.82103651974488,
+          -16.872294957859182
+        ],
+        "look": [
+          0,
+          54.17516751673508,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-17620-12720",
+      "hash": "sha256:ebaad1f90b554c191c1b0c14369305986580a88b137a9dfae1544a215c11db66"
+    },
+    {
+      "path": "hd-15-17620-12721",
+      "hash": "sha256:88cce176132b3a33ffc25be52d3799b945af0a388c06a21eef11f76e3b142fea"
+    },
+    {
+      "path": "world-13-4405-3180",
+      "hash": "sha256:7a2363a030387b2275d7767f5b9b8de83c1d2351e6a3babd7a967bbad080fcc6"
+    },
+    {
+      "path": "terrarium-14-8810-6360",
+      "hash": "sha256:b2a3afbb3f1da330ead9087e7390c083adb8e5da266a580c968e3b09d5c0d8a5"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "Chthonic Sanctuary, north enclosure",
+      "hash": "sha256:0e03c64cdce0c9baec2a5399d0826c0d81820f17df81145d3f0f37fff21e8c2a"
+    },
+    {
+      "name": "Chthonic Sanctuary, south enclosure",
+      "hash": "sha256:8b0521bbedabd851f5155cb0a1d3fb8f882a764c294518b821b7f6ce191a9033"
+    },
+    {
+      "name": "Chthonic Sanctuary, open altar pair",
+      "hash": "sha256:3b1a31d9e24b2d8a8c2e671b58584c3d230377352f3e850ef21ca2a9d4c3293b"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 125,
+    "resolution": 257,
+    "planetBase": 53.825178,
+    "regionalBase": 53.825178,
+    "foundation": {
+      "rule": "Nearest distinct rendered base vertices to the bottom of every sampled wall run, weighting height residuals by four to distinguish the foundation from the next course.",
+      "probes": 63,
+      "maximumGapMetres": -0.3262318631168384,
+      "minimumGapMetres": -0.37151786373487283,
+      "aboveTolerance": 0
+    },
+    "neighborFit": [
+      [
+        "agrigento-chthonic-sanctuary-recinto-2",
+        -0.3299530658405274,
+        2058
+      ],
+      [
+        "agrigento-chthonic-sanctuary-round-and-square-altars",
+        -0.5638455482410336,
+        1340
+      ],
+      [
+        "agrigento-temple-of-the-dioscuri",
+        -1.7929312424816999,
+        12046
+      ]
+    ],
+    "neighborFitUnits": "Placement id, lowest height relative to planet grade in metres and number of vertices within or below 1 cm of that surface. These measurements describe neighbours in the frame, outside the scope of this pass.",
+    "buildingFeatures": 0,
+    "roadFeatures": 18
+  },
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/702430420",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Mapped reference from the source bundle for the approximate position.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Zoom 15 building footprints and path approaches.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The north enclosure occupies the clear pocket above the path fork. The long south side runs parallel to the cross path and opens towards the top of the plan. Both oblique views show the short internal runs emerging from the same slope as the outer course. The offset from the mapped round altar is an estimate of usable space, with uncertainty of several metres."
 }

@@ -26,9 +26,9 @@ function base(out, detail) {
     'site',
     [0, 0],
     [
-      [0, 53, 36],
-      [0.46, 53, 36],
-      [0.51, 50, 34],
+      [0, 42.5, 33],
+      [0.46, 42.5, 33],
+      [0.51, 42, 32],
     ],
     n,
     stone,
@@ -38,9 +38,9 @@ function base(out, detail) {
     'stone',
     [0, -2],
     [
-      [0.5, 44, 29],
-      [4.6, 44, 29],
-      [5.6, 43, 29],
+      [0.5, 39, 29],
+      [4.6, 39, 29],
+      [5.6, 38, 29],
     ],
     n,
     stone,
@@ -50,9 +50,9 @@ function base(out, detail) {
     'glass',
     [0, -1],
     [
-      [2.2, 44.1, 29.7],
-      [9.0, 44.1, 29.7],
-      [10, 42.1, 29.7],
+      [2.2, 39.1, 29.7],
+      [9.0, 39.1, 29.7],
+      [10, 37.1, 29.7],
     ],
     n,
     glass,
@@ -60,7 +60,7 @@ function base(out, detail) {
   if (detail !== 'skyline')
     for (let i = 0; i < n; i++) {
       const a = (i * 2 * Math.PI) / n;
-      const p = (y) => [44.1 * Math.cos(a), y, -1 + 29.72 * Math.sin(a)];
+      const p = (y) => [39.1 * Math.cos(a), y, -1 + 29.72 * Math.sin(a)];
       beam(out, 'fiber', p(2.1), p(9.3), 0.16, 0.13, darkness);
     }
 }
@@ -101,6 +101,22 @@ function shell(out, detail, shape) {
         beam(out, 'fiber', shift(a), shift(d), 0.1, 0.12, steel);
       }
     }
+  // Close the sea-facing arch with a recessed green glass curtain.
+  // The steel lip extends beyond this face, as in the Xinghai Bay views.
+  if (x < 0) {
+    for (let i = 0; i < n; i++) {
+      const a = map(i / n, 0.9),
+        b = map((i + 1) / n, 0.9);
+      const before = map(i / n, 0.1),
+        after = map((i + 1) / n, 0.1);
+      const low = (p) => [p[0], 8.3, p[2]];
+      quad4(out, 'glass', low(a), low(b), b, a, glass);
+      quad4(out, 'glass', low(after), low(before), before, after, darkness);
+      if (detail !== 'skyline' && i % 2 === 0) {
+        beam(out, 'fiber', low(a), a, 0.22, 0.27, steel);
+      }
+    }
+  }
   if (detail !== 'skyline')
     for (const u of [0.2, 0.34, 0.5, 0.66, 0.8]) {
       for (const v of [0.1, 0.89]) {
@@ -121,8 +137,8 @@ function shell(out, detail, shape) {
 function build(out, detail) {
   base(out, detail);
   for (const shape of [
-    { x: -11, z: -3, rx: 42, rz: 26, y: 9.6, rise: 16.7, turn: -0.14 },
-    { x: 10, z: 11, rx: 34, rz: 23, y: 8.2, rise: 12.9, turn: -0.26 },
+    { x: -2, z: -1, rx: 40, rz: 32, y: 10.1, rise: 15.9, turn: -0.09 },
+    { x: 8, z: 0, rx: 33, rz: 29, y: 10.3, rise: 13.8, turn: -0.31 },
   ])
     shell(out, detail, shape);
 }

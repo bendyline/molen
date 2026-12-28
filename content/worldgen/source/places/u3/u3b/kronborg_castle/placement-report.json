@@ -5,6 +5,12 @@
   "sourceHash": "sha256:48427727465e6fde6e07fc6324bb91809f67415926f38f4e84a6253775b81368",
   "runtimeHash": "sha256:2956c56bdca6074c2c9d5ddacbf04d426a1e8db0cd946eebdda569cf5900b6c8",
   "placementHash": "sha256:1d59afb3ae4dcd62a2e06ba952ad991978aab47b0a83b92cbe41b80e28907155",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kronborg.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kronborg.castle",
     "title": "Kronborg Castle",
@@ -27,97 +33,211 @@
     "source": "https://www.openstreetmap.org/relation/1588209",
     "note": "Fresh exact-Q189358 relation1588209 and13 component ways agree with retained source vertices within1mm. Native+X5.043deg points north;+Z95.043deg points east. Mapped lighthouse node1400918158/Q20042645 fixes north-east corner,chapel fixes south-east and the flat Cannon tower lies south-west; signed entrance points north. ModelY0 is reconstructed courtyard floor,Trumpeter top59m above it. Site absolute datum is not claimed; CBS62m above water implies3m courtyard-to-water,not a survey. Occupied walls extend4.8m below the relative floor; curtain walls are narrow masonry with estimated1.2m crest. Ground-contact policy uses courtyard-relative host terrain. No land plinth,moat excavation or synthetic ground presented as measured Danish DHM. Mapped buildings under the model are replaced. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "kronborg.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "kronborg.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 85,
-    "baseElevation": 13.18,
-    "groundAtAnchor": 13.18,
-    "siteGrades": [],
-    "planM2": 5622,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.71,
-      "modelOutsideMapped": 0.29,
-      "centroidOffsetM": 0.2,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped castle (relation 1588209, 3750 m²) goes, with the small buildings beside it in the north and east (ways 124356392, 266680966, 370092926 and 370092927); the model has the four wings around the court and a body in each of the other places, overlap 0.71, centres 0.2 m apart; the rest is the open court and the curtain walls. The service buildings in the west stay. The ground is wrong: the open terrain carries the roofs of the castle as a hill, 13.2 m in the court, while the lanes and lawns around lie at 3 to 9 m. The model stands on that hill, so its star-shaped curtain wall hangs up to 4.4 m free over 53 % of the rim, also on the regional terrain. The model's own sources put the court about 3 m above the water.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.71,
+        "modelOutsideMapped": 0.29,
+        "centroidOffsetM": 0.2,
+        "buildings": [
+          {
+            "osm": "relation/1588209",
+            "id": 52776559721457,
+            "areaM2": 3750,
+            "covered": 1
+          },
+          {
+            "osm": "way/266680966",
+            "id": 35184638769798,
+            "areaM2": 332,
+            "covered": 1
+          },
+          {
+            "osm": "way/124356392",
+            "id": 35184496445224,
+            "areaM2": 151,
+            "covered": 1
+          },
+          {
+            "osm": "way/370092926",
+            "id": 35184742181758,
+            "areaM2": 56,
+            "covered": 1
+          },
+          {
+            "osm": "way/370092927",
+            "id": 35184742181759,
+            "areaM2": 50,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/1588209",
-          "id": 52776559721457,
-          "areaM2": 3750,
-          "covered": 1
-        },
-        {
-          "osm": "way/266680966",
-          "id": 35184638769798,
-          "areaM2": 332,
-          "covered": 1
-        },
-        {
-          "osm": "way/124356392",
-          "id": 35184496445224,
-          "areaM2": 151,
-          "covered": 1
-        },
-        {
-          "osm": "way/370092926",
-          "id": 35184742181758,
-          "areaM2": 56,
-          "covered": 1
-        },
-        {
-          "osm": "way/370092927",
-          "id": 35184742181759,
-          "areaM2": 50,
-          "covered": 1
+          "id": 35184534647840,
+          "osm": "way/162559008",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 13
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Kronborg Castle — court and approaches to the bastions",
+      "anchor": [
+        12.621716106,
+        56.039011686
+      ],
+      "heading": 1.482790729732,
+      "bounds": [
+        -115,
+        -100,
+        110,
+        100
+      ],
+      "blend": 26,
+      "elevation": 4,
+      "surfaceSpacing": 2.5,
+      "reference": "Qualla World, 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, read 2026-12-26. content/worldgen/source/places/u3/u3b/kronborg_castle/placement-report.json",
+      "basis": "The two grids put the court around 13 m and leave the curtain wall in the air. Estimate a 4 m court from the low end of nearby lanes and lawns. Keep this level under the castle and north gate houses. Outside the inner 100 by 86 m, let the ground drop by 3 m in 34 m toward the moat to expose the outer rampart. The slope is generic and the moat is not excavated.",
+      "gridHash": "sha256:c5b7c146d1e25cbf7e5ad4c9e8698648d4ab6396b90433b0cd3e7b38ef31d9cd",
+      "gridSize": [
+        46,
+        41
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 340,
+    "original": {
+      "foundationPlanet": [
+        -3.527443926963201,
+        1.2622074590528882,
+        4.434334862588344
+      ],
+      "foundationRegional": [
+        -3.9780676657720733,
+        1.1598593583892125,
+        4.366887166834772
+      ],
+      "base": 13.179197907447815,
+      "baseR": 12.951061129570007,
+      "structure": 13.179197907447815,
+      "modelMin": 8.379197716712952,
+      "modelMax": 72.17919790744781,
+      "planetGaps": [
+        -3.527443926963201,
+        1.2622074590528882,
+        4.434334862588344
+      ],
+      "regionalGaps": [
+        -3.9780676657720733,
+        1.1598593583892125,
+        4.366887166834772
+      ],
+      "baseVertices": 5516,
+      "mappedParts": 5,
+      "nearby": 26
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.800000190734863,
+        -1.8000239133834839,
+        0
+      ],
+      "foundationRegional": [
+        -4.800000190734863,
+        -1.8000239133834839,
+        0
+      ],
+      "base": 4.0000081062316895,
+      "baseR": 4.0000081062316895,
+      "structure": 4.0000081062316895,
+      "modelMin": -0.7999920845031738,
+      "modelMax": 63.00000810623169,
+      "planetGaps": [
+        -4.800000190734863,
+        -1.8000239133834839,
+        0
+      ],
+      "regionalGaps": [
+        -4.800000190734863,
+        -1.8000239133834839,
+        0
+      ],
+      "baseVertices": 5516,
+      "mappedParts": 5,
+      "nearby": 26
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184534647840,
-        "osm": "way/162559008",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 13
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:a3949e9de711ef91fae060eb35dd77fbaf1e76f3ae7a3809c3d715a563b0601b"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:bd5fc6c67fdc3b60f2987f8912bedd64ff82ff6d7adb8f89491852bc6e4f8372"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:31f1bb35c6411183cb119acfc8bcf206ec76f895a2e57f3594cecb887a64e99a"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:2ecdc3c9457b7407f7c863bb952ce9e713dc662e4062eec99bf98a56438b160a"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:21319272764841f61761c137dbee0b14b4a15f81512f53825bf7869c56fb57de"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:7185c74e6b0144fdb719139ff53dd89f0c239aaa4a3d75da3ee8b0272df1ce96"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0.05,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.64,
-      "gapP95": 3.66,
-      "gapMax": 4.44,
-      "zeroMin": 0.68,
-      "zeroP50": 5.39,
-      "zeroMax": 9.24,
-      "floatingRimShare": 0.53
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 12.95,
-      "groundAtAnchor": 12.95,
-      "gapP50": 0.4,
-      "gapMax": 4.37,
-      "zeroMin": 0.31,
-      "zeroP50": 5.15,
-      "zeroMax": 9.17,
-      "floatingRimShare": 0.5
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-17532-10197",
+        "hash": "sha256:52a3027aade78a910f86de639a854ad408ef6f68b413dd725cd3219adbf6af6c"
+      },
+      {
+        "path": "hd-15-17533-10197",
+        "hash": "sha256:61bf0aab1fa35c53a1b5e63650ecf7c5a46bd70511d140418eb82261eb05f481"
+      },
+      {
+        "path": "world-13-4383-2549",
+        "hash": "sha256:60aaf0095aa3c668509643a802970030b110dc7e1bb2adee13eb3cc1aeaeceb7"
+      },
+      {
+        "path": "terrarium-14-8766-5098",
+        "hash": "sha256:b9822b2e2d7db2a3145e521dbb2f0ad9609bb6fb60f035d57018536b3d4932b5"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped castle (relation 1588209, 3750 m²) goes, with the small buildings beside it in the north and east (ways 124356392, 266680966, 370092926 and 370092927); the model has the four wings around the court and a body in each of the other places, overlap 0.71, centres 0.2 m apart; the rest is the open court and the curtain walls. The service buildings in the west stay. The ground is wrong: the open terrain carries the roofs of the castle as a hill, 13.2 m in the court, while the lanes and lawns around lie at 3 to 9 m. The model stands on that hill, so its star-shaped curtain wall hangs up to 4.4 m free over 53 % of the rim, also on the regional terrain. The model's own sources put the court about 3 m above the water."
+  "notes": "The ranges, north gate, four wings and open court agree with relation 1588209 version 11. Small mapped buildings remain around the northern and eastern fronts. The west service buildings are separate. The lower court height and slopes toward the outer bastions now keep the rampart in contact on both grids. In both isolated views it stands clear above the approaches. These slopes are a generic estimate. Moat excavation and water levels remain outside the check."
 }

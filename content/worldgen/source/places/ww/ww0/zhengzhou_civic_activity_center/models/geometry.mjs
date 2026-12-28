@@ -60,7 +60,11 @@ function track(t, u, v) {
   const height = 22 + 16 * Math.sin(Math.PI * (t * 0.96 + 0.16)) + 6.4 * u * Math.sin(Math.PI * t);
   const x = rx * Math.cos(a);
   const z = 62 + rz * Math.sin(a) + 7 * Math.sin(t * 4.5) * u;
-  return [x + (v - 1) * 1.8 * Math.cos(a), 1.08 + (height - 1.08) * v, z];
+  // OSM way 919204769 spans about 292 by 141 m and opens to the east.
+  const taper = (v - 1) * 1.8 * Math.cos(a);
+  const east = 1.42 * z - 3;
+  const south = -0.59 * (x + taper);
+  return [east, 1.08 + (height - 1.08) * v, south];
 }
 function gallery(out, detail) {
   const count = { master: 72, district: 35, skyline: 18 }[detail];
@@ -113,13 +117,13 @@ function gallery(out, detail) {
   }
 }
 function terrace(out, detail) {
-  box(out, 'foundation', [-123, 0, -103], [119, 1.1, 91], stone);
+  box(out, 'foundation', [-146, 0, -71], [119, 1.1, 72], stone);
   const sides = detail === 'skyline' ? 8 : 20;
   for (const [x, z, w, d, y] of [
-    [-42, -29, 19, 20, 1.55],
-    [43, -26, 20, 22, 3.8],
-    [-38, 16, 18, 13, 6.3],
-    [39, 24, 16, 15, 7.6],
+    [-52, -24, 19, 13, 1.55],
+    [43, -26, 20, 12, 3.8],
+    [-45, 19, 18, 12, 6.3],
+    [39, 24, 16, 13, 7.6],
   ]) {
     loft(
       out,
@@ -147,12 +151,13 @@ function terrace(out, detail) {
     );
   if (detail === 'skyline') return;
   box(out, 'foundation', [-10.8, 5.2, -46], [11, 5.63, -31], stone);
-  box(out, 'foundation', [-16.5, 1.04, 30], [17.1, 1.52, 82], stone);
+  box(out, 'foundation', [28, 1.04, -14], [118, 1.52, 12], stone);
 }
 function science(out, detail) {
   const count = { master: 55, district: 27, skyline: 16 }[detail];
   const center = [196, -18];
-  const ring = (y, rx, rz) => radialRing(y, rx, rz, count, center);
+  // Keep the separate pavilion within its mapped 104 by 90 m envelope (way 919204770).
+  const ring = (y, rx, rz) => radialRing(y, rx * 0.72, rz * 0.62, count, center);
   loft(out, 'foundation', [ring(0, 72, 72), ring(1.04, 72, 72)], stone);
   const low = ring(1.03, 60, 62),
     mid = ring(17.6, 63, 65),

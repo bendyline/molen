@@ -18,14 +18,21 @@ export const surfaces = {
 };
 
 function build(out, name, joinery) {
-  buildReneCotyExit(out, { name, joinery, facingSurface: 'faceStone' }, 'canopy');
+  buildReneCotyExit(
+    out,
+    { name, joinery, surfaceConnection: name !== 'skyline', facingSurface: 'faceStone' },
+    'canopy',
+  );
   const stone = [0.55, 0.51, 0.43];
   const roof = [0.48, 0.48, 0.452];
   const foundation = [0.51, 0.49, 0.44];
   // The flanking masonry and the recessed opening use their own footprints.
   const volumes = [
-    [-5.28, -1.83, -8.78, 3.99],
-    [1.83, 5.74, -10.65, 3.99],
+    [-5.28, -2.03, -8.78, 3.99],
+    // The right-hand room contains the second spiral. Keep a clear
+    // opening between the landing and the covered passage.
+    [2.03, 5.74, -10.65, -2.8],
+    [2.03, 5.74, 2.12, 3.99],
     [-5.12, 5.63, -8.8, -4.53],
   ];
   for (const [a, b, tail, front] of volumes) {
@@ -35,7 +42,9 @@ function build(out, name, joinery) {
   }
   box(out, 'foundation', [-6.17, -0.48, 3.96], [-1.83, 0.12, 4.53], foundation);
   box(out, 'foundation', [1.83, -0.48, 3.96], [6.17, 0.12, 4.53], foundation);
-  box(out, 'foundation', [-1.83, -0.48, -4.48], [1.83, 0.012, 4.97], foundation);
+  box(out, 'rough', [2.03, 3.03, -2.8], [5.74, 4.62, 2.12], stone);
+  box(out, 'ashlar', [2.03, 4.62, -2.767], [5.74, 4.74, 2.087], roof);
+  box(out, 'foundation', [-1.83, -0.48, -4.48], [1.83, -0.09, 4.97], foundation);
   if (name === 'master' || name === 'closeup') {
     for (const x of [-1.92, 1.92])
       for (const z of [-2.68, -0.36, 1.97, 4.3]) {

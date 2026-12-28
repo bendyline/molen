@@ -1,0 +1,362 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.meixihu_international_culture_arts_center",
+  "inputHash": "sha256:8376709b0f2ab79bd8597f72ca61c1d3a4d0314020a847c38aece7136275b830",
+  "sourceHash": "sha256:f7fc76c1ddce9bbda243b57c21f988f3cf8108a8ca34a59257b45e6c6e3bd764",
+  "runtimeHash": "sha256:060de175306fee0473ad217e44c601c57bc76c3d445a9a7b98bf56c56b41e5a7",
+  "placementHash": "sha256:c35299122d68962922e03e0866db78dc62943d901acda19114ff86fcb25d3209",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "meixihu.international.culture.arts.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "meixihu.international.culture.arts.center",
+    "title": "Meixihu International Culture and Arts Center",
+    "asset": "molen.worldgen.structure.meixihu_international_culture_arts_center",
+    "anchor": [
+      112.90161,
+      28.19983
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1277896414",
+      "names": [
+        "Meixihu International Culture and Art Centre",
+        "Changsha Meixihu International Culture and Arts Center",
+        "梅溪湖国际文化艺术中心"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1277896414",
+    "note": "Place each main venue on its own outline. The opera house is east of the museum and the smaller theatre is southwest.",
+    "elevation": 32,
+    "buildingCutout": {
+      "outline": [
+        [
+          -183,
+          30
+        ],
+        [
+          -119,
+          -114
+        ],
+        [
+          40,
+          -114
+        ],
+        [
+          129,
+          -63
+        ],
+        [
+          155,
+          -43
+        ],
+        [
+          164,
+          -39
+        ],
+        [
+          175,
+          -28
+        ],
+        [
+          175,
+          99
+        ],
+        [
+          19,
+          105
+        ],
+        [
+          -86,
+          147
+        ],
+        [
+          -183,
+          147
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Surround the three main venues while retaining the other water-edge buildings."
+    },
+    "bounds": [
+      112.899724292,
+      28.19849151,
+      112.903495708,
+      28.20116849
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1277896414",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Place each main venue on its own outline. The opera house is east of the museum and the smaller theatre is southwest."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:19021d3718ac1957662d468f211148e581ef14380b5c7f995efdf7cce6c4931e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:055b9719162a0a9d32e0faf9f50a756e8292b6c6c8470e0926b388d59a29221d",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e5bfd34f49e7aff9c76558c0659d293276450510733172c9f586320ecd698783",
+          "camera": {
+            "eye": [
+              0,
+              1082,
+              0
+            ],
+            "look": [
+              0,
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7c7340e6443b0bb507a3c25571cb93903435df2f4e5c57ad2c7ef4dbd7f45188",
+          "camera": {
+            "eye": [
+              260.6767578125,
+              125.92025386810302,
+              359.09009735107423
+            ],
+            "look": [
+              -4.2584991455078125,
+              50.90491397857666,
+              16.44049835205078
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:99428b799382144c3f2848a85f5188c272a555ef3b331a445bec06e5f2bb0a2c",
+          "camera": {
+            "eye": [
+              -258.59634582519527,
+              114.83736404418946,
+              -375.6636819458008
+            ],
+            "look": [
+              -4.2584991455078125,
+              45.18947486877441,
+              16.44049835205078
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:2d5e2532e363aa3909d464447d05718c78340a72c13b66fdf0903945cf43c884",
+          "camera": {
+            "eye": [
+              25,
+              47,
+              185
+            ],
+            "look": [
+              0,
+              47,
+              71.5
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:f795b7aa2db1c60c47770ac6a572fbd743ba3c6bd76a0bb9d16545d7a151a126",
+          "camera": {
+            "eye": [
+              -205,
+              44,
+              -152
+            ],
+            "look": [
+              -81,
+              47,
+              -35.75
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:e0eaa9f193322d8b7c148c0e14a684e961404076a1ffecd8f59c28ab6f7646e6",
+          "camera": {
+            "eye": [
+              74.25,
+              527,
+              -148.5
+            ],
+            "look": [
+              0,
+              37,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:0b8c83ab9ef1a9d6085c63743b0171a4cdf6b8cb958e3b3452aa4944ce5a9994",
+          "camera": {
+            "eye": [
+              214,
+              44,
+              45
+            ],
+            "look": [
+              90,
+              47,
+              35.75
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185288162844,
+      35185288162845,
+      35185288162847
+    ],
+    "bottomRanges": [
+      [
+        -11.718032879034126,
+        -5.068334337250917,
+        -2.490997445666153
+      ],
+      [
+        -12.395525073807448,
+        -5.266308387644131,
+        -2.8569966178297364
+      ]
+    ],
+    "controls": [
+      [
+        83,
+        18,
+        -1.507,
+        -1.993
+      ],
+      [
+        -128,
+        89,
+        0.696,
+        5.107
+      ],
+      [
+        -47,
+        -41,
+        1.036,
+        0.994
+      ],
+      [
+        -79,
+        -62,
+        1.277,
+        1.724
+      ],
+      [
+        110,
+        -25,
+        -0.822,
+        -0.843
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 32,
+    "baseR": 32,
+    "structure": 32,
+    "baseVertices": 2652,
+    "planetGaps": [
+      -11.718032879034126,
+      -5.06646032216031,
+      -2.490997445666153
+    ],
+    "regionalGaps": [
+      -12.395525073807448,
+      -5.265078623359159,
+      -2.8569966178297364
+    ],
+    "waterSamples": [
+      29.195995889914002,
+      29.98398244380951,
+      51.94287830450503
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6665-3426",
+      "hash": "sha256:dfc4a80a2a1607edbef6954cc7b68fe65da7fa97d356acb7b71dd44ea97f2c52"
+    },
+    {
+      "path": "hd-15-26660-13706",
+      "hash": "sha256:b0d9293e3f1161a3b0a0e726c4b4dca052339151f9b37b7ed84e39d8460ecb8e"
+    },
+    {
+      "path": "hd-15-26660-13707",
+      "hash": "sha256:f45e316cd6f99d1f0e5ae7db0ed3938d33d0087aec7db28281c2a60cd00cdb0f"
+    },
+    {
+      "path": "14-13330-6853.png",
+      "hash": "sha256:3a6c1afcf5c527d499b57f82442b7ac8449d1d0c141e9f7191a774beb5168bb7"
+    },
+    {
+      "path": "vis-meixihu_international_culture_arts_center-terrain.json",
+      "hash": "sha256:2c9e691411df989abba1a94abbe16ed637a348226388ad449ad35b65aa9348e9"
+    },
+    {
+      "path": "vis-meixihu_international_culture_arts_center.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Fitted three separate OSM ways and retained the small building at the northeast edge. Both native grids intersect the lowered bases with at least 2.49 m embedment. Some lower cladding is hidden on the rising southwest side. The canal and neighboring parcels are untouched."
+}

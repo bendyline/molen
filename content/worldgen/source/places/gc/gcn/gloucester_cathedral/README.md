@@ -27,3 +27,7 @@ The cathedral of Gloucester: the panelled fifteenth-century tower with paired lo
 - The library range, the lavatorium's place on the north walk and the outer walls of the cloister are schematic.
 - Church House and the ruins of the infirmary stay as the map draws them.
 - Colours are estimated from photographs.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 15.3 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

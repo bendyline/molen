@@ -1,6 +1,7 @@
 /** First Canadian Place: independent browser levels; the instanced source recipe is preserved. */
 import { normalFor } from './authored-structure-mesh.mjs';
 import { firstCanadianPlaceStudy } from './first-canadian-place-model.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
@@ -351,9 +352,11 @@ export const buildFcpStreet = outward(
   },
   { open: ['clear_glass'] },
 );
-export const buildFcpCloseup = outward(
-  function buildFcpCloseup(out) {
-    firstCanadianPlaceStudy.build(remap(out));
-  },
-  { open: ['clear_glass'] },
+export const buildFcpCloseup = layered(
+  outward(
+    function buildFcpCloseup(out) {
+      firstCanadianPlaceStudy.build(remap(out));
+    },
+    { open: ['clear_glass'] },
+  ),
 );

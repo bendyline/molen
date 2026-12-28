@@ -1,0 +1,386 @@
+{
+  "id": "morgan_library_museum",
+  "planId": "morgan_library_museum",
+  "title": "Morgan Library & Museum",
+  "assetId": "molen.worldgen.structure.morgan_library_museum",
+  "wikidataId": "Q1478423",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.98155,
+    "latitude": 40.74905
+  },
+  "visualBrief": "A museum campus on Madison Avenue between 36th and 37th Streets. Charles McKim's library of 1906 is a low villa of pinkish-white marble with an arched porch on paired Ionic columns, relief panels under a dentilled cornice, shell niches and two marble lionesses by the steps; beside it stands the plainer marble annex of 1928 with a low hipped roof, at the north corner the brownstone Phelps Stokes / J. P. Morgan Jr. house of 1853 with its attic of small windows and curved gables, and between them Renzo Piano's pavilions of 2006 in off-white steel panels and glass. A lattice fence of dark green iron between stone piers runs along the front.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/morgan_library_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:J.P._Morgan's_private_library,_New_York,_N.Y._det.4a22876.jpg",
+    "https://commons.wikimedia.org/wiki/File:J.P._Morgan's_Library_LCCN2014695082.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_Library_&_Museum_(51877263417).jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_Library_McKim_Building_from_east.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_Library_McKim_Building_from_west.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_Library_entrance_building_and_library_annex.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jack_Morgan_House_by_Matthew_Bisanz.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_McKim_Building_Model.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morgan_Renzo_Piano_Model.jpg",
+    "https://commons.wikimedia.org/wiki/File:Madison_Av_Apr_2022_135.jpg",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/Morgan_Library_%26_Museum"
+  ],
+  "dimensions": [
+    {
+      "fact": "The library was built in 1902-1906 on a plot of about 135 ft; its porch has a central arch 14 ft wide between two square-headed openings 9 ft wide",
+      "source": "https://en.wikipedia.org/wiki/Morgan_Library_%26_Museum"
+    },
+    {
+      "fact": "Mapped shapes: library and annex about 75 m along 36th Street, house and pavilions 46 x 31 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights read from photographs scaled by the 14 ft arch: string course 7.7 m, crown of the arch 9.85 m, cornice 11.4 m, parapet 12.5 m; annex cornice 10.9 m; house cornice about 16.4 m and attic 18.6 m; Piano roof about 15.8 m",
+      "source": "https://commons.wikimedia.org/wiki/File:J.P._Morgan's_private_library,_New_York,_N.Y._det.4a22876.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 22.15,
+    "anchor": [
+      -73.98155,
+      40.74905
+    ],
+    "heading": -0.497419,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.9818848,
+      40.7487158,
+      -73.9808603,
+      40.7495437
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -25.4,
+          12.4
+        ],
+        [
+          55,
+          12.4
+        ],
+        [
+          55,
+          -20.6
+        ],
+        [
+          27,
+          -20.6
+        ],
+        [
+          27,
+          -49.4
+        ],
+        [
+          -24,
+          -49.4
+        ],
+        [
+          -24,
+          -32
+        ],
+        [
+          -25.4,
+          -32
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/40.74905/-73.98155",
+    "notes": "+X runs along 36th Street towards Park Avenue. The ground rises from 21.4 m at 36th Street to 23 m at 37th Street: no grade, walls go 1.6 m below the origin and the lawn and terrace stand on their own kerb. The outline takes in the library, annex, house and pavilions; the apartment houses to the east stay."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/morgan_library_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "brown": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.05
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brown": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brown": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brown": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "library",
+      "position": [
+        36,
+        4,
+        42
+      ],
+      "lookAt": [
+        35.7,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "corner",
+      "position": [
+        -58,
+        8,
+        42
+      ],
+      "lookAt": [
+        -5,
+        6,
+        -8
+      ],
+      "fov": 55
+    },
+    {
+      "name": "house",
+      "position": [
+        -58,
+        9,
+        -62
+      ],
+      "lookAt": [
+        -12,
+        9,
+        -36
+      ],
+      "fov": 50
+    },
+    {
+      "name": "porch",
+      "position": [
+        27,
+        3,
+        20
+      ],
+      "lookAt": [
+        35.5,
+        5,
+        3
+      ],
+      "fov": 55
+    },
+    {
+      "name": "above",
+      "position": [
+        -20,
+        60,
+        60
+      ],
+      "lookAt": [
+        14,
+        4,
+        -18
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs scaled by the published width of the arch and may be off by about 0.5 m on the library and 1 m on the house and pavilions.",
+    "Relief panels, lionesses and iron scrolls are plain stand-ins; the north porch of the house and the court's interior are left out.",
+    "The rear of the library, the court roof and the office block are drawn from aerial pictures and the mapped outline.",
+    "The apartment houses beside the campus, trees, signs and banners are not part of the model; rooms are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.760000228881836,
+      -1.600000023841858,
+      -48.599998474121094
+    ],
+    "max": [
+      54.68000030517578,
+      19.700000762939453,
+      12.199999809265137
+    ]
+  },
+  "size": [
+    79.44000053405762,
+    21.30000078678131,
+    60.79999828338623
+  ],
+  "mesh": {
+    "triangles": 19379,
+    "vertices": 38735,
+    "materials": 6,
+    "bytes": 1630668,
+    "sha256": "sha256:2cdd1530b93f34be59f0414317307e20ebbe8ddb2efac93c1b62c31f9e80bfd1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

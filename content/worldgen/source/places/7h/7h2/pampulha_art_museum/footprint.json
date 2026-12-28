@@ -1,0 +1,54 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/7h2.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/7h2.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/7h2.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/7h2.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-43.973728938,-19.851920474 --radius=60 --features=8737815359898526 --anchor=-43.973728938,-19.851920474 --heading=141.2"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [-43.9737289, -19.8519205],
+  "heading": 2.464405,
+  "headingBasis": "141.2 deg counterclockwise from east",
+  "groundAtAnchor": 800.8,
+  "groundRelative": {
+    "min": -0.73,
+    "max": 4.11
+  },
+  "features": [
+    {
+      "id": "8737815359898526",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/12381/18228",
+          "crossesTileEdge": false,
+          "outline": [
+            [13.3, -26.75],
+            [13.04, -24.38],
+            [14.62, -24.2],
+            [14.37, -18.24],
+            [16.96, -18.16],
+            [16.59, -11.01],
+            [12.59, -11.04],
+            [10.44, 23.48],
+            [-22.46, 21.11],
+            [-20.68, -4.47],
+            [-3.62, -3.41],
+            [-2.05, -25.22],
+            [4.31, -24.92],
+            [4.57, -27.29],
+            [13.3, -26.75]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.45, -0.39, -0.35, -0.2, -0.14, 0.04, -0.04, 4.11, 0.13, -0.58, -0.18, -0.73, -0.59,
+            -0.65, -0.45
+          ]
+        }
+      ]
+    }
+  ]
+}

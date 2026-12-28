@@ -1,0 +1,459 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.canal_du_centre_lift_1",
+  "inputHash": "sha256:7474bf62047e9b5d0e5b70c47392610ed5340aa5b65d1f20eeae4e553a10c1df",
+  "sourceHash": "sha256:9aa00643d18d3227f8ab8a4df9381038da0773882ec041fc183eeceb0ff7b9ed",
+  "runtimeHash": "sha256:caf681a63cc9fb90c675eae35a27c13184ee3a0fe8d6965d2b250b80378ad082",
+  "placementHash": "sha256:80b5053ac33f68543a342f981521eb32767a1f632e94f3609fb50ccb2d711aea",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "canal-du-centre-lift-1",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "canal-du-centre-lift-1",
+    "title": "Canal du Centre Hydraulic Lift No. 1",
+    "asset": "molen.worldgen.structure.canal_du_centre_lift_1",
+    "anchor": [
+      4.175837,
+      50.4874864
+    ],
+    "bounds": [
+      4.17533416,
+      50.48716992,
+      4.17649624,
+      50.48800501
+    ],
+    "heading": -0.3776537637473372,
+    "orientation": "fixed",
+    "minLevel": 15,
+    "datum": "sea-level",
+    "elevation": 105.45,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q64682720",
+      "names": [
+        "Canal du Centre - Ascenseur n° 1"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://www.openstreetmap.org/node/372902114",
+    "note": "Registered to OpenStreetMap node 372902114 and Service public de Wallonie orthophotography (CC BY 4.0). Apply the same −0.303 m preview offset to both documented levels, 105.753 and 121.15 m. The static caissons retain the 15.397 m step. The upper canal meets the aqueduct above a retained cross street. Local bed profiles are estimates.",
+    "buildingCutout": {
+      "outline": [
+        [
+          -4,
+          -8
+        ],
+        [
+          4,
+          -8
+        ],
+        [
+          4,
+          26
+        ],
+        [
+          -4,
+          26
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -4,
+            -8
+          ],
+          [
+            4,
+            -8
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            -4,
+            26
+          ]
+        ],
+        [
+          [
+            10.4,
+            -26.4
+          ],
+          [
+            20.7,
+            -26.4
+          ],
+          [
+            20.7,
+            -6.4
+          ],
+          [
+            10.4,
+            -6.4
+          ]
+        ],
+        [
+          [
+            -1,
+            -49.9
+          ],
+          [
+            5.2,
+            -49.9
+          ],
+          [
+            5.2,
+            -43.4
+          ],
+          [
+            -1,
+            -43.4
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.92,
+      "basis": "The lift models the gantry control cabins, upper inlet shed, east machine hall and its accumulator tower. Suppress only those mapped footprints. Keep the detached works east of the hall."
+    },
+    "surfacePassageIds": [
+      35184405150186
+    ]
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Tested the three local profiles, mapped towpaths and cross street. The water masks were clipped to the native zoom 15 tiles and evaluated using the graded water renderer before the oblique and close views. Checked grade against Qualla World zoom 15 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:8840052b856a2260076692820e2c81ac14b493b927d56c7a7e9521eae7e65242",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:1e57c6f21193ca300beba4b97be7ea4c5efb3a3e1a1039c3d7ec60c668f533d9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:13103836c77be8f8a8dc3d4c4f51540a897d39968e49094ece8151b00bb2d95b",
+          "camera": {
+            "eye": [
+              0,
+              905.45,
+              0
+            ],
+            "look": [
+              0,
+              119.53,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2ffc642ac30ca6f6628fc3dd5ac040917e596c69ba0da39946ac6c80d85ae544",
+          "camera": {
+            "eye": [
+              16.032476461992257,
+              156,
+              87.04573337330018
+            ],
+            "look": [
+              2.2124435031113263,
+              113,
+              -5.577194074580916
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cb8cbe19e7a89adb1875963c68c87ffea7be200c55fb020aee698cee5da28bda",
+          "camera": {
+            "eye": [
+              4.133013333139523,
+              158,
+              -113.47210318306473
+            ],
+            "look": [
+              2.2124435031113263,
+              115,
+              -5.577194074580916
+            ]
+          }
+        },
+        {
+          "path": "head.png",
+          "hash": "sha256:2fdf970ba0a0b0add744433c1f2bb726ef2e81dafde7338cbde2bf39b3618e03",
+          "camera": {
+            "eye": [
+              40.84568603537256,
+              134,
+              -67.70989537947737
+            ],
+            "look": [
+              16.962066857186837,
+              118,
+              -42.758487905120354
+            ]
+          }
+        },
+        {
+          "path": "apron.png",
+          "hash": "sha256:a862f0bf38f14d6cf880ef5a8cd417c9cf37cdd265e3d30e566ff77e456189b2",
+          "camera": {
+            "eye": [
+              -34.28516438737625,
+              117,
+              24.052598673128585
+            ],
+            "look": [
+              0,
+              108,
+              0
+            ]
+          }
+        },
+        {
+          "path": "tail.png",
+          "hash": "sha256:09a6328cca8382db257cc26c9c67d251b98aa592891030e40f9c59bbfdc421ab",
+          "camera": {
+            "eye": [
+              -18.21425446999961,
+              113,
+              59.47470835659557
+            ],
+            "look": [
+              -4.424887006222653,
+              108,
+              11.154388149161832
+            ]
+          }
+        },
+        {
+          "path": "seam.png",
+          "hash": "sha256:9995608bf4abe91eb743b285482df7189a04ba58820faa2d1be0bad644bbb584",
+          "camera": {
+            "eye": [
+              -105.32914484321923,
+              161,
+              116.36052271537862
+            ],
+            "look": [
+              -50.51745998770862,
+              110,
+              127.34593136959758
+            ]
+          }
+        },
+        {
+          "path": "end.png",
+          "hash": "sha256:b4fcc5ece82de84a1946d1cbe42ae42ed71affc44530c55360550f0e21fe2cd8",
+          "camera": {
+            "eye": [
+              -5.523456896360095,
+              136,
+              81.7220375658491
+            ],
+            "look": [
+              -19.17451036029816,
+              103,
+              48.33568197970127
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "waterFeatureHash": "sha256:5a8379827169ab9ce3bfc2d447408b8f325cf0358e1b39685eb84111d708de52",
+    "nativeLevels": [
+      {
+        "address": {
+          "level": 15,
+          "x": 16763,
+          "z": 11043
+        },
+        "id": 318576262,
+        "y": 113.86286230510942,
+        "points": 6
+      },
+      {
+        "address": {
+          "level": 15,
+          "x": 16764,
+          "z": 11043
+        },
+        "id": 318576262,
+        "y": 120.83646797906809,
+        "points": 39
+      },
+      {
+        "address": {
+          "level": 15,
+          "x": 16764,
+          "z": 11043
+        },
+        "id": 318576262,
+        "y": 105.45,
+        "points": 12
+      },
+      {
+        "address": {
+          "level": 15,
+          "x": 16764,
+          "z": 11043
+        },
+        "id": 318576262,
+        "y": 110.63363825920888,
+        "points": 6
+      }
+    ],
+    "seamMinimum": 111.65,
+    "siteReferenceHash": "sha256:0d9687a8fd950f2d7402a13cf41eb2fe0b788286707283a7ab8435ed275f9ad9",
+    "waterHash": "sha256:1076a2cff94346558031c3242cf3ebcc6249670cea27ac959f2fa3bd2dc272da",
+    "waterLevels": [
+      [
+        318576262,
+        113.86286230510942
+      ],
+      [
+        318576262,
+        120.83646797906809
+      ],
+      [
+        318576262,
+        105.45
+      ],
+      [
+        318576262,
+        110.63363825920888
+      ]
+    ],
+    "automaticLevels": [
+      [
+        318576262,
+        113.86286230510942
+      ],
+      [
+        318576262,
+        120.81476690769196
+      ],
+      [
+        318576262,
+        110.79150083065034
+      ]
+    ],
+    "base": 105.45,
+    "baseR": 105.45,
+    "structure": 105.45,
+    "contacts": [
+      {
+        "maxGap": -0.3400282859802104,
+        "half": -1,
+        "probes": 39,
+        "below": 39,
+        "maxEmbed": 7.109423733345693,
+        "minY": 102.6500015258789
+      },
+      {
+        "maxGap": 0.0499711036682271,
+        "half": 1,
+        "probes": 162,
+        "below": 160,
+        "maxEmbed": 7.916160052900054,
+        "minY": 102.6500015258789
+      }
+    ],
+    "planetGaps": [
+      -7.960791723341799,
+      -2.1800246238708496,
+      0.09542703628540039
+    ],
+    "regionalGaps": [
+      -7.916160052900068,
+      -2.1800246238708496,
+      0.09542703628540039
+    ],
+    "grades": [
+      {
+        "name": "Canal du Centre lift 1, lower apron",
+        "hash": "sha256:b47b19ef6218b6f64e92ce71a885335f04213022d0e4bfefff49c58521c79adf"
+      },
+      {
+        "name": "Canal du Centre lift 1, tail",
+        "hash": "sha256:4d5032a0d33572a6b253d47443ddb08b0601d721a37efda52169eab103fe2e18"
+      },
+      {
+        "name": "Canal du Centre lift 1, head",
+        "hash": "sha256:d974255194adf53de7c1acebc551044225dff4898a6aa3fb3332dcc2dd9862b3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16763-11043",
+      "hash": "sha256:9604023b78c28e8ac0e144693e4361657477b0aeaea7711fb1f7cc00fdba008b"
+    },
+    {
+      "path": "hd-15-16764-11043",
+      "hash": "sha256:3d93ca13b82695389f7d616e83de4498968920f2401a8a411a57c4d6c18fb389"
+    },
+    {
+      "path": "world-13-4190-2760",
+      "hash": "sha256:5b6d7f3dbf2b72744a626f8917185b35728425846d0e3d4af4205528c56c4bc9"
+    },
+    {
+      "path": "world-13-4191-2760",
+      "hash": "sha256:973febce53ce395ddf84c1e90d20f3987307f42d826f55c5d26bb7f7573b73ea"
+    },
+    {
+      "path": "terrarium-14-8381-5521",
+      "hash": "sha256:3375710d6804b5b475e0d9e5da331dc0fe863702baed03f4732014c6c4f056c0"
+    },
+    {
+      "path": "terrarium-14-8382-5521",
+      "hash": "sha256:d16183d7aa71fc9a46c2b7fd43a96c2a99db753d9d89d690956e1f75e4c16e31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Canal du Centre Hydraulic Lift No. 1. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://geodata.wallonie.be/id/dfc9f3a2-adff-4b7f-ab77-8a890c4cabbb",
+      "used": "Horizontal registration and pier positions from the recorded orthophoto controls.",
+      "license": "Service public de Wallonie (SPW) – Orthophotos – Vues aériennes les plus récentes (Lambert belge 1972 - compatibilité) (2026-09-30), CC BY 4.0",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://infrastructures.wallonie.be/files/PDF/CITOYEN/2-VOIES%20D-EAU/reglements%20particuliers/RP%20VH65%20Canal%20du%20Centre%20historique.pdf#page=2",
+      "used": "Navigation level facts recorded in native-map-fit.json.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The lift aligns with the two reaches and the mapped machine hall. The graded lower reach meets the east tank at 105.45 m. The west tank at 120.847 m is 1 cm above the local upper water. Both levels include the same −0.303 m preview offset. Two near-zero probe differences of 5 cm are tank water vertices. The masonry and ram contact both grids. The cross street passes beneath the upper channel. Coarse terrain still interrupts the canal beyond the lift grounds. The local stage ends under that rise."
+}

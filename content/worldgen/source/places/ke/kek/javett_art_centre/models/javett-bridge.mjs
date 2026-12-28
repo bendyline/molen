@@ -40,12 +40,12 @@ const roof = rgb('959d9e');
 const window = rgb('566e76');
 const tint = (color, amount) => color.map((value) => value * amount);
 const lerp = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
-const bridgeSoffit = 7.85;
-const bridgeFloor = 8.51;
-const screenTop = 12.15;
-const bridgeRoof = 12.8;
+const bridgeSoffit = 8.8;
+const bridgeFloor = 9.5;
+const screenTop = 13.2;
+const bridgeRoof = 13.8;
 const northLanding = 56;
-const deckWidth = 17.8;
+const deckWidth = 18;
 
 function plate(out, key, points, facing, color) {
   const n = normalFor(...points);
@@ -146,21 +146,22 @@ function shopfront(out, a, b, count, detail) {
 }
 
 function galleries(out, detail) {
+  // Leave the eastern side of the named envelope open for Museum Square.
   const main = [
-    [14.74, 3.1],
-    [-9.62, -2.31],
-    [-18.44, -7.97],
-    [-16.09, -25.11],
-    [-23.33, -29.95],
-    [-30.54, -42.3],
-    [-25.95, -54.03],
-    [25.51, -41.66],
+    [15, 4],
+    [-10, -2],
+    [-17, -7],
+    [-15, -25],
+    [-22, -28],
+    [-30, -42],
+    [-26, -54],
+    [25, -42],
   ];
   const donor = [
-    [24.57, -41.44],
-    [-19.87, -51.69],
-    [-17.17, -64.76],
-    [25.3, -53.66],
+    [24, -41],
+    [-20, -51],
+    [-17, -64],
+    [25, -54],
   ];
   // Ribbed pale green sheet over a concrete ground storey, as the photograph shows beside the vault.
   galleryVolume(out, 'gallery', main, 0, 4.2, concrete);
@@ -183,24 +184,16 @@ function galleries(out, detail) {
     rgb('aab0af'),
   );
   const lobby = [
-    [-14.5, -25.29],
-    [-29.73, -28.67],
-    [-32.65, -40.39],
-    [-20.37, -39.61],
+    [-14, -24],
+    [-30, -29],
+    [-33, -40],
+    [-19, -39],
   ];
-  galleryVolume(out, 'gallery', lobby, 0, 3.7, pale);
-  galleryVolume(out, 'screen', lobby, 3.7, 7.1, cladding);
-  if (detail === 2) ribs(out, lobby, 3.7, 7.1);
-  const front = [
-    [-17.56, 2.93, -8.1],
-    [-28.91, 2.93, -27.8],
-    [-28.91, 7.1, -27.8],
-    [-17.56, 7.1, -8.1],
-  ];
-  plate(out, 'glazing', front, [-1, 0, 0], window);
-  // Dark glazed doors under the pergola, in the lobby front and in the gallery wall beyond it.
-  shopfront(out, [-29.83, -29.07], [-32.55, -39.99], 9, detail);
-  shopfront(out, [-30.4, -42.66], [-27.1, -51.1], 8, detail);
+  galleryVolume(out, 'gallery', lobby, 0, 3.6, pale);
+  galleryVolume(out, 'screen', lobby, 3.6, 7.2, cladding);
+  if (detail === 2) ribs(out, lobby, 3.6, 7.2);
+  shopfront(out, [-30, -29], [-33, -40], 9, detail);
+  shopfront(out, [-30, -42], [-26, -54], 8, detail);
   if (!detail) return;
   pergola(out, detail);
 }
@@ -208,14 +201,13 @@ function galleries(out, detail) {
 /** Open steel frame beside the vault: thin posts, a grid of beams, and pierced sheets on some bays. */
 function pergola(out, detail) {
   const corners = [
-    [-28.8, 7.58, -32.7],
-    [-27.9, 7.2, -47.8],
-    [-36.6, 7.58, -49.8],
-    [-38.6, 7.99, -34.4],
+    [-29, 7.5, -32],
+    [-28, 7.25, -48],
+    [-37, 7.5, -50],
+    [-39, 8, -34],
   ];
   const [long, wide] = [6, 4];
-  const at = (u, v) =>
-    lerp(lerp(corners[0], corners[1], u), lerp(corners[3], corners[2], u), v);
+  const at = (u, v) => lerp(lerp(corners[0], corners[1], u), lerp(corners[3], corners[2], u), v);
   for (const v of [0, 1]) beam(out, 'screen', at(0, v), at(1, v), 0.12, 0.17, gray);
   for (let i = 0; i <= long; i++)
     if (detail === 2 || i % 3 === 0)
@@ -247,22 +239,21 @@ function pergola(out, detail) {
 }
 
 function mountain(out, detail) {
+  // Six walls, 17 m above the transfer slab. One blunt corner narrows to a point.
   const feet = [
-    [-17.55, 0, -13.51],
-    [-20.86, 0, -10.77],
-    [-31.64, 0, -13.81],
-    [-33.8, 0, -21.4],
-    [-29.59, 0, -29.69],
-    [-17.78, 0, -27.29],
-    [-15.02, 0, -22.2],
+    [-17, 0, -14],
+    [-21, 0, -11],
+    [-32, 0, -14],
+    [-33.5, 0, -22],
+    [-29, 0, -29.5],
+    [-16, 0, -26],
   ];
-  // Each blunt corner of the foot runs up into a single sharp corner of the flat top.
   const top = [
-    [-21.3, 17.65, -15.7],
-    [-27.9, 17.45, -17.1],
-    [-29.6, 17.3, -21],
-    [-27, 17.2, -25.4],
-    [-20.1, 17.4, -22.7],
+    [-21, 17, -16],
+    [-28, 17, -18],
+    [-29.5, 17, -21],
+    [-27, 17, -25],
+    [-20, 17, -23],
   ];
   const faces = [
     [0, 1, 0, 0],
@@ -270,8 +261,7 @@ function mountain(out, detail) {
     [2, 3, 2, 1],
     [3, 4, 3, 2],
     [4, 5, 4, 3],
-    [5, 6, 4, 4],
-    [6, 0, 0, 4],
+    [5, 0, 0, 4],
   ];
   // The concrete was poured in lifts between upright boards: joints, and boards of uneven tone.
   const lifts = detail === 0 ? [0, 1] : [0, 0.24, 0.5, 0.79, 1];
@@ -284,8 +274,14 @@ function mountain(out, detail) {
     for (let k = 0; k + 1 < lifts.length; k++) {
       for (let j = 0; j < boards; j++) {
         const [u, w] = [j / boards, (j + 1) / boards];
-        const corners = [at(u, lifts[k]), at(w, lifts[k]), at(w, lifts[k + 1]), at(u, lifts[k + 1])];
-        const tone = detail === 0 ? vaultConcrete : vaultTones[(j * 2 + k * 3 + f + (j % 3) * k) % 5];
+        const corners = [
+          at(u, lifts[k]),
+          at(w, lifts[k]),
+          at(w, lifts[k + 1]),
+          at(u, lifts[k + 1]),
+        ];
+        const tone =
+          detail === 0 ? vaultConcrete : vaultTones[(j * 2 + k * 3 + f + (j % 3) * k) % 5];
         // The joint of two boards may be a little out of plane: two triangles each.
         const halves = [
           [corners[0], corners[1], corners[2]],
@@ -293,12 +289,22 @@ function mountain(out, detail) {
         ];
         for (const half of halves) {
           const [p, q, s] = half;
-          const flat = [p, q, s].every((c, i) => Math.hypot(...c.map((v, n) => v - half[(i + 1) % 3][n])) > 0.02);
+          const flat = [p, q, s].every(
+            (c, i) => Math.hypot(...c.map((v, n) => v - half[(i + 1) % 3][n])) > 0.02,
+          );
           if (flat) plate(out, 'gallery', half, side, tone);
         }
       }
       if (detail === 2 && k > 0)
-        beam(out, 'gallery', at(0.01, lifts[k]), at(0.99, lifts[k]), 0.045, 0.03, tint(vaultConcrete, 0.72));
+        beam(
+          out,
+          'gallery',
+          at(0.01, lifts[k]),
+          at(0.99, lifts[k]),
+          0.045,
+          0.03,
+          tint(vaultConcrete, 0.72),
+        );
     }
   }
   for (let i = 1; i + 1 < top.length; i++)
@@ -326,10 +332,10 @@ function screenCell(out, x, lo, hi, from, to, sign, crossHole) {
       ];
   for (const [u, v, w, t] of faces) {
     const ring = [point(u, v), point(w, v), point(w, t), point(u, t)];
-    plate(out, 'screen', ring, [sign, 0, 0], metal);
+    plate(out, 'gallery', ring, [sign, 0, 0], metal);
     plate(
       out,
-      'screen',
+      'gallery',
       ring.map(([a, b, c]) => [a - sign * 0.064, b, c]),
       [-sign, 0, 0],
       innerMetal,
@@ -340,8 +346,8 @@ function screenCell(out, x, lo, hi, from, to, sign, crossHole) {
 function bridge(out, detail) {
   const left = -deckWidth / 2,
     right = deckWidth / 2;
-  const start = (x) => x * 0.22;
-  const end = (x) => 35.5 + x * 0.22;
+  const start = (x) => x * 0.25;
+  const end = (x) => 36 + x * 0.25;
   const ring = [
     [left, start(left)],
     [right, start(right)],
@@ -349,6 +355,20 @@ function bridge(out, detail) {
     [left, end(left)],
   ];
   prism(out, 'gallery', ring, bridgeSoffit, bridgeFloor, concrete);
+  // Seven full length precast girders. Keep their estimated depth above the vehicle corridor.
+  if (detail)
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 2.5;
+      beam(
+        out,
+        'gallery',
+        [x, bridgeSoffit - 0.2, start(x) - 0.06],
+        [x, bridgeSoffit - 0.2, end(x) + 0.06],
+        1.65,
+        0.44,
+        concrete,
+      );
+    }
   prism(out, 'roof', ring, bridgeRoof, bridgeRoof + 0.38, roof);
   for (const side of [-1, 1]) {
     const x = (side * deckWidth) / 2;
@@ -370,7 +390,7 @@ function bridge(out, detail) {
     if (!detail) {
       plate(
         out,
-        'screen',
+        'gallery',
         [
           [x, bridgeFloor, a],
           [x, bridgeFloor, b],
@@ -417,9 +437,9 @@ function bridge(out, detail) {
   ];
   prism(out, 'gallery', landing, 0.65, bridgeFloor, concrete);
   const lip = [
-    [-8.75, bridgeRoof, 33.26],
-    [9.22, bridgeRoof, 37.57],
-    [-7.31, 14.12, 58.2],
+    [-9, bridgeRoof, 33.75],
+    [9, bridgeRoof, 38.25],
+    [-7, 15, 58],
   ];
   plate(out, 'roof', lip, [0, 1, 0], roof);
   plate(
@@ -432,7 +452,7 @@ function bridge(out, detail) {
   const pathLeft = -7.06,
     pathRight = -0.68,
     stairRun = 12.75;
-  const toe = 1.87;
+  const toe = 1.95;
   for (const x of [pathLeft - 0.29, pathRight + 0.29]) {
     const top = bridgeFloor + 0.24,
       end = toe + 1.68,
@@ -466,9 +486,9 @@ function bridge(out, detail) {
       [0, 1, 0],
       clay,
     );
-    box(out, 'screen', [x - 0.12, bridgeFloor - 1.12, 47.8], [x + 0.12, 13.38, 48.04], gray);
+    box(out, 'screen', [x - 0.12, bridgeFloor - 1.12, 47.8], [x + 0.12, 14.25, 48.04], gray);
   }
-  const n = detail === 2 ? 32 : detail === 1 ? 12 : 4;
+  const n = detail === 2 ? 40 : detail === 1 ? 12 : 4;
   for (let i = 0; i < n; i++) {
     const low = 44.72 + (stairRun * i) / n,
       high = 44.72 + (stairRun * (i + 1)) / n;

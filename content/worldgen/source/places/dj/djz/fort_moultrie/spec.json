@@ -1,0 +1,388 @@
+{
+  "id": "fort_moultrie",
+  "planId": "fort_moultrie",
+  "title": "Fort Moultrie",
+  "assetId": "molen.worldgen.structure.fort_moultrie",
+  "wikidataId": "Q1438645",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.8577917,
+    "latitude": 32.7593917
+  },
+  "visualBrief": "The third Fort Moultrie, finished in 1809 on Sullivan's Island, South Carolina, as it stands today: a low brick fort with two pointed bastions round a turfed rampart, a restored parade with cream walls and a tile-roofed powder magazine, large Rodman guns on the harbour side, the black concrete of Batteries Jasper and McCorkle, and the yellow signal station of the 1940s Harbor Entrance Control Post on its mound.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dj/djz/fort_moultrie/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=18/32.75939/-79.85779",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/sc_m_3207910_sw_17_030_20250417",
+    "https://en.wikipedia.org/wiki/Fort_Moultrie",
+    "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_National_Historical_Park_(53bdc433-c39d-4c3e-b92f-6ff2c69069dc).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_National_Monument_-_14.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_(Sullivans_Island,_SC)_-_1940s_tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_(Sullivans_Island,_SC)_with_Stella_Maris_in_background.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corner_of_Fort_Moultrie.JPG"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the scarps, parapets, parade, mounds, batteries and paths in metres: about 150 by 100 m, the sally port wall 53 m long.",
+      "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/sc_m_3207910_sw_17_030_20250417"
+    },
+    {
+      "fact": "Scarp 4.6 m high, sally port opening 2.7 by 3.1 m, mounds 6 to 7.5 m, flagstaff 17 m over its foot: scaled from the front view by the mapped width of the stone gateway and the level of the horizon.",
+      "source": "https://commons.wikimedia.org/wiki/File:Fort_Moultrie_National_Historical_Park_(53bdc433-c39d-4c3e-b92f-6ff2c69069dc).jpg"
+    },
+    {
+      "fact": "Third fort finished in 1809; batteries of 1898 and 1899; control post of the Second World War.",
+      "source": "https://en.wikipedia.org/wiki/Fort_Moultrie"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2,
+    "anchor": [
+      -79.8577917,
+      32.7593917
+    ],
+    "heading": -0.171042,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the lawn round the fort, level at 2.0 m; the World's ground holds none of the ramparts or mounds, so they belong to the model. Walls go 1.2 m into the ground.",
+    "bounds": [
+      -79.8586204,
+      32.7588718,
+      -79.8569435,
+      32.7599474
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -56,
+          -53
+        ],
+        [
+          -52,
+          -53
+        ],
+        [
+          -19,
+          -44.4
+        ],
+        [
+          -18,
+          -30.2
+        ],
+        [
+          31,
+          -29.6
+        ],
+        [
+          33.2,
+          -43
+        ],
+        [
+          69.6,
+          -51.2
+        ],
+        [
+          63.5,
+          -30.4
+        ],
+        [
+          75.4,
+          -30
+        ],
+        [
+          79,
+          -2
+        ],
+        [
+          68.4,
+          18.4
+        ],
+        [
+          62.6,
+          18.6
+        ],
+        [
+          65.2,
+          24.6
+        ],
+        [
+          38.4,
+          52
+        ],
+        [
+          5,
+          51.6
+        ],
+        [
+          -40.4,
+          51
+        ],
+        [
+          -77,
+          10
+        ],
+        [
+          -68.4,
+          -12
+        ],
+        [
+          -57.6,
+          -13.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Follows the brick scarp and the control post's mound 2 m outside them; encloses the mapped batteries, magazine and control post."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/32.75939/-79.85779",
+    "notes": "+Z looks to Charleston harbour, -Z to the gate and Middle Street; the origin lies at the edge of the parade."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dj/djz/fort_moultrie/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "turf": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 1
+      },
+      "concrete": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          },
+          "concrete": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          },
+          "concrete": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          },
+          "concrete": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "gate",
+      "position": [
+        22,
+        3,
+        -78
+      ],
+      "lookAt": [
+        4,
+        5,
+        -20
+      ],
+      "fov": 60
+    },
+    {
+      "name": "parade",
+      "position": [
+        -6,
+        2.3,
+        8
+      ],
+      "lookAt": [
+        -36,
+        3,
+        -18
+      ],
+      "fov": 66
+    },
+    {
+      "name": "batteries",
+      "position": [
+        41,
+        12,
+        -8
+      ],
+      "lookAt": [
+        14,
+        2,
+        38
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -30,
+        95,
+        120
+      ],
+      "lookAt": [
+        0,
+        0,
+        2
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The sally port's tunnel is a dark recess 3 m deep; the bunker, the magazines and the rooms in the batteries are not modelled.",
+    "Mounds are shaped from shadows and photographs, to about a metre.",
+    "Cannon Row on the lawn, Osceola's grave, the monuments before the gate, signs, railings along the paths and most of the smaller guns are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -75.19635772705078,
+      -1.2000000476837158,
+      -50.92667770385742
+    ],
+    "max": [
+      77.04955291748047,
+      21.831340789794922,
+      50.34994888305664
+    ]
+  },
+  "size": [
+    152.24591064453125,
+    23.031340837478638,
+    101.27662658691406
+  ],
+  "mesh": {
+    "triangles": 13838,
+    "vertices": 37602,
+    "materials": 5,
+    "bytes": 1522964,
+    "sha256": "sha256:152a3d5dc5b1f581624cc9cb801ece934575c45cfc32774f4e4bd811e996e047"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

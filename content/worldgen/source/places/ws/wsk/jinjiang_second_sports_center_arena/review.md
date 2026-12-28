@@ -1,14 +1,7 @@
-# Jinjiang Second Sports Center Arena geometry review
+# Jinjiang Second Sports Center Arena site review
 
-Reviewed offline on 2026-12-01. The aerial views resolve the main arena’s shallow, silver oval crown and concentric roof courses. The closer views show stepped spectator approaches, continuous glazing and alternating metal bands. The extended concourse sits at local Y=0.
+Use the longer southern sports hall immediately west of the lake. The smaller hall on way 1071438119 remains separate.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 782 | Oval crown, raised concourse and recognizable ring bands |
-| District | 2,774 | More crown sections, facade bands and steps |
-| Street | 6,368 | Curved fascia courses, roof rings and vertical glass divisions |
-| Closeup | 11,072 | Finer elliptical surface, step courses and rails |
+Use published 195 by 150 m elliptical axes at the southern sports hall and set the upper shell to the documented 41.22 m height. Estimate the crown as a shallow parabola rising a quarter of the height. Space the silver wall bands approximately one per level. The 10 m scenes support the bright roof and separate hall to the north. Generic blue gray glazing, railings, stairs and exact roof seam placement are estimates.
 
-The master regenerates byte-for-byte. All five artifacts passed import and hash checks. The isolated scene validates and ran for 30 ticks. Membrane, painted metal and concrete use shared surface graphs. Browser material evaluation remains open.
-
-The draft uses the reported sports center point and the documented south concourse face. The nearby swimming and outdoor venues are separate. The arena's exact seat, major axis and terrain contact remain open.
+Use the two central readings near 4 m, then tie the platform into the park drives. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

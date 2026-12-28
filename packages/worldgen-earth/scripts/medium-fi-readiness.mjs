@@ -1,9 +1,8 @@
 /** A new-style review must cover the shipped LODs and every required lighting/mode view. */
-import { createHash } from 'node:crypto';
 import { EARTH_EXPOSURE, EARTH_TONE_MAPPING } from '../../earth/src/client/look.ts';
 import { matchesEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
+import { reviewedFramesMatch } from './reviewed-frames.mjs';
 
-const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 export async function reviewedMediumFi({ qa, reportBytes, sidecar, readImage }) {
   if (
     !reportBytes ||
@@ -80,9 +79,6 @@ export async function reviewedMediumFi({ qa, reportBytes, sidecar, readImage }) 
   for (const path of inspected) {
     // Source-local evidence only; never allow a report path to escape its bundle.
     if (!/^medium-fi\/[a-z0-9-]+\.png$/.test(path)) return false;
-    const frame = frames.find((f) => f.path === path),
-      image = await readImage(path);
-    if (!frame || !image || hash(image) !== frame.hash) return false;
   }
-  return true;
+  return reviewedFramesMatch(qa.mediumFiReview, frames, readImage);
 }

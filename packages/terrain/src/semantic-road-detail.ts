@@ -27,8 +27,8 @@
  * Gotchas:
  * - A detail tile the archive lacks, or one whose decode has no roads at all (a detail archive of
  *   buildings alone), leaves the feature tile's roads.
- * - Host edits to the native feature tiles (`transformFeatures`, e.g. road alignments) apply to
- *   their coarse roads only and do not reach detail roads.
+ * - Host edits (`transformFeatures`, e.g. road alignments) run on each native source before
+ *   this wrapper selects a tile's roads. Coarse and detail lines may have different vertices.
  * - One answer per input tile: readers ask for a tile again and again and some keep what they
  *   derived by the tile object they were given, so a feature tile and its detail tile always
  *   yield the same object.

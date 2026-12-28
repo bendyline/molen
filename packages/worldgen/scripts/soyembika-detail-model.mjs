@@ -557,43 +557,6 @@ export function buildSoyembikaStreet(out) {
 export function buildSoyembikaDistrict(out) {
   detail(out, 'district');
 }
-// Baked canonical linear graph means, supplied by the shared library rather than private textures.
-const means = {
-  brick: [0.620345, 0.549823, 0.504963],
-  metal: [0.908889, 0.908889, 0.908889],
-  shadow: [1, 1, 1],
-};
-export function buildSoyembikaSkyline(destination) {
-  detail(
-    {
-      addQuad: (s, _r, p, n, u, c) =>
-        destination.addQuad(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addTriangle: (s, _r, p, n, u, c) =>
-        destination.addTriangle(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addConvexPolygon: (s, _r, p, n, u, c) =>
-        destination.addConvexPolygon(
-          'body',
-          ref,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-    },
-    'skyline',
-  );
+export function buildSoyembikaSkyline(out) {
+  detail(out, 'skyline');
 }

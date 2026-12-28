@@ -1,25 +1,94 @@
 import {
   loft,
+  normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   brick: { graph: 'brick', slot: 'wall', roughness: 0.93, metallic: 0 },
   edge: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.92, metallic: 0 },
 };
-const brick = [0.56, 0.24, 0.18];
-const warmStep = [0.6, 0.32, 0.24];
+const brick = [0.4, 0.123, 0.075];
+const warmStep = [0.45, 0.17, 0.105];
 const edge = [0.49, 0.43, 0.37];
 const plinth = 1.12;
 
-function pillarRing(y, angle, radial, halfWidth, depth) {
+// Each side of the triangular grouping joins two piers over a full-height passage.
+// The upper forks turn down towards one another at about one third of the pier height.
+function arcade(out, side, n) {
+  const angle = (side * Math.PI * 2) / 3;
   const c = Math.cos(angle);
   const s = Math.sin(angle);
-  return [
-    [halfWidth, radial + depth * 0.33],
-    [-halfWidth, radial + depth * 0.33],
-    [0, radial - depth * 0.67],
-  ].map(([u, v]) => [v * c - u * s, y, v * s + u * c]);
+  const height = 21.6408;
+  const brickwork = (x, y, depth) => {
+    const radius = 4.8 - (0.4 * y) / height - depth;
+    const u = (x * radius * Math.sqrt(3)) / 2;
+    const v = radius / 2;
+    return [u * c - v * s, y + plinth, u * s + v * c];
+  };
+  const face = (points, color = brick) => {
+    const corners = points.map((p) => brickwork(...p));
+    quad(out, 'brick', corners, normalFor(...corners.slice(0, 3)), color);
+  };
+  const panel = (l, r, lo, hi, loR = lo, hiR = hi) => {
+    face([
+      [l, lo, 0],
+      [r, loR, 0],
+      [r, hiR, 0],
+      [l, hi, 0],
+    ]);
+    face([
+      [l, lo, 1],
+      [l, hi, 1],
+      [r, hiR, 1],
+      [r, loR, 1],
+    ]);
+  };
+  const sill = (l, r, lo, hi = lo, up = true) => {
+    const rim = [
+      [l, lo, 0],
+      [r, hi, 0],
+      [r, hi, 1],
+      [l, lo, 1],
+    ];
+    face(up ? rim : rim.reverse(), warmStep);
+  };
+  const edge = (x, low, high, side) => {
+    const rim = [
+      [x, low, 0],
+      [x, low, 1],
+      [x, high, 1],
+      [x, high, 0],
+    ];
+    face(side > 0 ? rim : rim.reverse());
+  };
+  // Match the open frontal photographs: about half of the width is clear at grade.
+  const span = 0.53,
+    spring = 1.7,
+    shoulder = 9;
+  for (const sign of [-1, 1]) {
+    const l = sign > 0 ? span : -1;
+    const r = sign > 0 ? 1 : -span;
+    panel(l, r, 0, spring);
+    panel(l, r, spring, shoulder);
+    panel(l, r, shoulder, height);
+    sill(l, r, height);
+    edge(sign * span, 0, spring, -sign);
+    edge(sign * span, shoulder, height, -sign);
+  }
+  const section = (i) => {
+    const a = (i / n) * Math.PI;
+    return [-span * Math.cos(a), spring + 2.1 * Math.sin(a), shoulder - 1.7 * Math.sin(a)];
+  };
+  for (let i = 0; i < n; i++) {
+    const [l, lo, hi] = section(i);
+    const [r, loR, hiR] = section(i + 1);
+    panel(l, r, lo, hi, loR, hiR);
+    sill(l, r, lo, loR, false);
+    sill(l, r, hi, hiR);
+  }
 }
 
 function build(out, sides, detail) {
@@ -29,36 +98,14 @@ function build(out, sides, detail) {
     const upper = ((step + 1) / 8) * plinth;
     loft(
       out,
-      'brick',
+      step === 0 ? 'edge' : 'brick',
       [radialRing(lower, radius, radius, sides), radialRing(upper, radius, radius, sides)],
-      step % 2 ? warmStep : brick,
+      step === 0 ? edge : step % 2 ? warmStep : brick,
     );
   }
 
-  for (let i = 0; i < 3; i++) {
-    const angle = (i / 3) * Math.PI * 2 - Math.PI / 2;
-    const ring = ([y, radial, span, depth]) => pillarRing(plinth + y, angle, radial, span, depth);
-    const sections = [
-      [0, 1.91, 0.96, 1.62],
-      [3.2, 1.8, 0.93, 1.71],
-      [5.4, 1.58, 0.9, 2.71],
-      [7.5, 1.48, 0.86, 2.49],
-      [9.45, 1.68, 0.82, 1.31],
-      [15.9, 2.04, 0.74, 1.14],
-      [21.6408, 2.31, 0.66, 1.03],
-    ];
-    loft(
-      out,
-      'brick',
-      (detail ? sections : [sections[0], sections[2], sections[4], sections[6]]).map(ring),
-      brick,
-    );
-    if (detail > 1) {
-      loft(out, 'edge', [ring([0.004, 1.91, 1.0, 1.67]), ring([0.13, 1.91, 1.0, 1.67])], edge);
-    }
-  }
+  for (let i = 0; i < 3; i++) arcade(out, i, [6, 10, 18][detail]);
 }
-
 export const buildSkyline = (out) => build(out, 12, 0);
 export const buildDistrict = (out) => build(out, 24, 1);
 export const buildMaster = (out) => build(out, 40, 2);

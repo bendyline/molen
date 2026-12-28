@@ -1,69 +1,226 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ancient_theatre_of_argos",
-  "inputHash": "sha256:bed72874daa269dfa27113e1d41254cb6d01992613b6c728b3bc9b72b5c3c631",
-  "sourceHash": "sha256:88e15891dfa77ea0e1c106408d6d6c9cf08138b84ec1ce2df06916fcd510559a",
-  "runtimeHash": "sha256:188a9edd15537a985ceb212503ff03f453e2cb20d19f0738a3d0b9851fcc6e0d",
-  "placementHash": "sha256:21cc7d795722b12325aecfcf1dd61657024cb2c793b62909afa357fb981d09a6",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:fadaaf7d989886b6637836ec5c7bbc1f12ba3b2aba4c517758a2f9a4c916d037",
+  "sourceHash": "sha256:fc7299500b43fadf0ad6a9009ad60ca9a0ae7572e96ed6afc6969551ad34941d",
+  "runtimeHash": "sha256:d49128ca2750383ac8fffe34d1f6550973f5d7870695e2da78f447b3cf7d585c",
+  "placementHash": "sha256:161ebf39f2f823a5a3f8e909b57bb133924aa1f15c4f31dab4e9b597b1cf66c9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "ancient-theatre-of-argos-greece",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "ancient-theatre-of-argos-greece",
+  "entry": {
+    "id": "ancient-theatre-of-argos-greece",
+    "title": "Ancient Theatre of Argos",
+    "asset": "molen.worldgen.structure.ancient_theatre_of_argos",
+    "anchor": [
+      22.719544,
+      37.631605
+    ],
+    "heading": -1.9084735352629383,
+    "datum": "sea-level",
+    "elevation": 18.4,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "minLevel": 12,
     "status": "preview",
-    "datum": "terrain",
-    "heading": -109.3,
-    "baseElevation": 31.02,
-    "groundAtAnchor": 30.93,
-    "siteGrades": [],
-    "planM2": 2751,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.679,
-      "modelOutsideMapped": 0.02,
-      "centroidOffsetM": 14.6,
-      "buildings": [
+    "mapIdentity": {
+      "osmElement": "way/245267086",
+      "wikidata": "Q24912661"
+    },
+    "source": "https://www.openstreetmap.org/way/245267086",
+    "note": "The surviving theatre stands on its 17 mapped outline points: rock-cut cavea of 83 rows with three stairs and two landings, orchestra of 26 m, low stage and scene foundations. The orchestra floor lies at 18.4 m, measured with ICESat-2 laser ground. Two site grades hold the hillside, the bed of the seats and the level ground of orchestra and stage; both open elevation data sets lie 11 to 13 m too high there. The mean rise of a row, 0.42 m with the landings, follows the same laser ground. Stage dimensions, broken rows and the closed rock under the seats are estimates. The Roman baths, the odeon and the city are not part of the model."
+  },
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/245267086",
-          "id": 35184617355918,
-          "areaM2": 3937,
-          "covered": 0.69
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ca4313f32e70023619c8ee92b716ec3273b1987d96b65740845e930e57c3a120",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1abade2324b74baddf476232f732309fcaf50a9c73dc0b584d216f01d7cfbc29",
+          "camera": {
+            "eye": [
+              0,
+              818.4,
+              0
+            ],
+            "look": [
+              0,
+              26.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3bdb0744ebe6a983cf102480ae26dfb9830f453fb93bd14cc7bd73841e244d61",
+          "camera": {
+            "eye": [
+              -215.34330541538935,
+              111.88300000000001,
+              12.925488647410615
+            ],
+            "look": [
+              0,
+              26.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5a3a76e57b703e6e768e43e04227b4879c8c3b63571d5990c1bd39c0edf87614",
+          "camera": {
+            "eye": [
+              215.34330541538935,
+              111.88300000000001,
+              -12.925488647410615
+            ],
+            "look": [
+              0,
+              26.2,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -6.15,
-      "gapP95": 4.83,
-      "gapMax": 5.02,
-      "zeroMin": -22.2,
-      "zeroP50": -6.15,
-      "zeroMax": 5.02,
-      "floatingRimShare": 0.3
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 33.58,
-      "groundAtAnchor": 33.41,
-      "gapP50": -6.77,
-      "gapMax": 5.89,
-      "zeroMin": -24.11,
-      "zeroP50": -6.77,
-      "zeroMax": 5.89,
-      "floatingRimShare": 0.3
+    "isolated": {
+      "fixtureHash": "sha256:4ac2686c87efa7c13323cd0a2d87b512ea663cf9cd3fa8de1676095f04200933",
+      "inspectedFrames": [
+        {
+          "path": "south.png",
+          "hash": "sha256:9580a2b8bb4ce948020a9564cca3b06e883147ff3b7d33c5dd9569650e104414",
+          "camera": {
+            "eye": [
+              -147.19017184184506,
+              34.4,
+              -51.68223401874307
+            ],
+            "look": [
+              0,
+              27.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f4dd74a4188553f7aea3507a3fa1625b300d8f3f6ede4d2d5033d7df612c4329",
+          "camera": {
+            "eye": [
+              147.19017184184506,
+              34.4,
+              51.68223401874307
+            ],
+            "look": [
+              0,
+              27.4,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The mapped theatre, which was drawn as one solid block, goes (way/245267086); the model fills exactly the same outline, the seats rising to the west and the orchestra and stage in the east. The buildings south of it stay. The upper rows stand 1 to 6 m clear of the hill, as rock-cut seats should. The floor does not fit on either terrain: the slope runs on through the orchestra, from 34.7 m at the lowest rows to 26 m at the stage. So the lowest rows and the western half of the orchestra are 1 to 3.7 m under the ground, and the stage end hangs 4 to 5 m in the air (30 % of the rim). A level site grade near 31 m under the orchestra and the stage, about 40 by 40 m, is needed."
+  "checks": {
+    "featureIds": [
+      35184617355918
+    ],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 531,
+        "below": 154,
+        "maxEmbed": 35.27339259848018,
+        "minY": 16.9
+      },
+      {
+        "half": 1,
+        "probes": 390,
+        "below": 131,
+        "maxEmbed": 34.998597309024355,
+        "minY": 16.9
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        -35.27339259848018,
+        0.3999784231185899,
+        0.4749784260988221
+      ],
+      "regional": [
+        -35.27339259848018,
+        0.3999784231185899,
+        0.4749784260988221
+      ]
+    },
+    "mapFrameHash": "sha256:d66ae53799da28c1a66bf081adaf522740418aa553c80f594b8e18af26e7518b",
+    "lowerSamples": 285,
+    "base": 18.4,
+    "grades": [
+      "Argos, ancient theatre",
+      "Argos, slope of the Larisa hill at the ancient theatre"
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-18451-12681",
+      "hash": "sha256:9c6f896bdc4d808e56a4cb4991c13a949e97938cf490828c3ed329aa989e38a0"
+    },
+    {
+      "path": "hd-15-18451-12682",
+      "hash": "sha256:65c20834dfef54932b7c9ae966bd5aa03d70a8f7c2cef9d76c8c6bb630c3f37f"
+    },
+    {
+      "path": "hd-15-18452-12681",
+      "hash": "sha256:7cf46d5c306ae43719a77ac0e3b9235f9da5969a0aea4be8fe87e80fed0431d3"
+    },
+    {
+      "path": "hd-15-18452-12682",
+      "hash": "sha256:b7e60452fdde0535aff0dfd6a4ec9018834b0b37816239f239d1e5b85fb7640a"
+    },
+    {
+      "path": "world-13-4612-3170",
+      "hash": "sha256:28a88fe2233a02016a85a70b36bd9869c241889438d0ba13d40dc2f81f3d3ed2"
+    },
+    {
+      "path": "world-13-4613-3170",
+      "hash": "sha256:39c67c519a2745446680fcb72e18c29c1d50f7fd6a9777b75cfff197955814ba"
+    },
+    {
+      "path": "terrarium-14-9225-6340",
+      "hash": "sha256:0a70055f69c6416f27158fc657d5fd16956af26b7abd4bac948b36a3d9cfdec4"
+    },
+    {
+      "path": "terrarium-14-9226-6340",
+      "hash": "sha256:a86a284d2f1d95f5bff95d56dcd62dab83c45fa770d135b3a9c2de64fc8fecc4"
+    },
+    {
+      "path": "terrarium-14-9225-6341",
+      "hash": "sha256:d344587dfd5d68ee7e6801453662672a68d95d08b45db841f824cb99feca96b7"
+    },
+    {
+      "path": "terrarium-14-9226-6341",
+      "hash": "sha256:ac742ca704577ed7d430b8021c32a4bf671b361757ab6915b984364560ba9de5"
+    }
+  ],
+  "notes": "The curved seating rises to the west within way 245267086 and the stage faces it from the east. Both sit on the local laser-based grade. The stage and orchestra are clear of the hill. The low orchestra ring and floor are modeled above the terrain on the rock substrate. The sampled deep rim of the rock extends at least 1.13 m below both grids."
 }

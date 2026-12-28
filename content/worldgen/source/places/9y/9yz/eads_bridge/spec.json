@@ -1,0 +1,951 @@
+{
+  "id": "eads_bridge",
+  "planId": "eads_bridge",
+  "title": "Eads Bridge",
+  "assetId": "molen.worldgen.structure.eads_bridge",
+  "wikidataId": "Q1239907",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.1790331,
+    "latitude": 38.6289323
+  },
+  "visualBrief": "James B. Eads's steel arch bridge of 1874 over the Mississippi at St. Louis: three arches of 153, 158 and 153 m, each of four ribs of twin steel tubes with laced bars between them, laced posts up to the road and a railway deck below it, two river piers and two abutments of granite and limestone, five tall arches with a small arcade on the Missouri levee, a square stair tower, blind arcades through Laclede's Landing, five arches on the Illinois bank, and the modern pair of road viaducts with MetroLink between them.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yz/eads_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_panorama_20090119.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_from_Laclede's_Landing,_Sep_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_6739.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_2025c.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_2025d.jpg",
+    "https://commons.wikimedia.org/wiki/File:SaintLouisMetroLinkEadsBridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eads_Bridge_-_St._Louis_(39006658280).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bridge_to_Illinois_from_the_Arch_3.jpg",
+    "https://en.wikipedia.org/wiki/Eads_Bridge"
+  ],
+  "dimensions": [
+    {
+      "fact": "Spans 502, 520 and 502 ft (153, 158.5, 153 m), roadway 46 ft wide, clearance 88 ft over low water",
+      "source": "https://en.wikipedia.org/wiki/Eads_Bridge"
+    },
+    {
+      "fact": "Four pairs of tubes in each span, 12 ft (3.66 m) apart",
+      "source": "https://en.wikipedia.org/wiki/Eads_Bridge"
+    },
+    {
+      "fact": "Piers at -246, -84, 84 and 248 m along the bridge, deck about 16.4 m wide between its outer edges, the stair tower, the length of the masonry",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Road 33.0 m above the World's river at the middle (150.2 m), 31.2 m at the abutments, 28.1 m at Third Street, 15.8 m at the Illinois end: proportions of the photographs, the clearance, and USGS 3DEP ground heights at both ends (about 1 m)",
+      "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 117.15,
+    "anchor": [
+      -90.1790331,
+      38.6289323
+    ],
+    "heading": -0.13439,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the World's river at St. Louis, 117.15 m. River piers and abutments go to -7 m; the masonry follows the rising bank (ground about 1 m above the water at the abutment, 20 m at Second Street) with its feet 3 m or more under it; the viaduct columns in Illinois stand on ground at about 10.8 m and go to 6.5 m.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "bounds": [
+      -90.1864869,
+      38.6275774,
+      -90.1712072,
+      38.630157
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -381.5,
+          -10.6
+        ],
+        [
+          -303.5,
+          -10.6
+        ],
+        [
+          -303.5,
+          15.2
+        ],
+        [
+          -381.5,
+          15.2
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -381.5,
+            -10.6
+          ],
+          [
+            -303.5,
+            -10.6
+          ],
+          [
+            -303.5,
+            15.2
+          ],
+          [
+            -381.5,
+            15.2
+          ]
+        ],
+        [
+          [
+            -437.6,
+            -9.8
+          ],
+          [
+            -391.4,
+            -9.8
+          ],
+          [
+            -391.4,
+            10.6
+          ],
+          [
+            -437.6,
+            10.6
+          ]
+        ],
+        [
+          [
+            -490.6,
+            -10.6
+          ],
+          [
+            -441.4,
+            -10.6
+          ],
+          [
+            -441.4,
+            10.6
+          ],
+          [
+            -490.6,
+            10.6
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The three masonry blocks of the approach that the map holds as buildings, which the model draws."
+    },
+    "surfacePassageIds": [
+      35185688859034
+    ],
+    "source": "https://www.openstreetmap.org/way/575157629",
+    "notes": "Origin over the middle of the centre span, +X to Illinois, +Z downstream. replaceRoads takes the road off from the ramp at Third Street to both carriageways in Illinois, 11 m short of the end of the mapped bridge, and MetroLink's lower deck with it.",
+    "replaceRoads": {
+      "length": 1206,
+      "width": 17,
+      "outline": [
+        [
+          -586,
+          -8.5
+        ],
+        [
+          300,
+          -8.5
+        ],
+        [
+          312,
+          -9.94
+        ],
+        [
+          330,
+          -11.2
+        ],
+        [
+          360,
+          -11.7
+        ],
+        [
+          430,
+          -10.65
+        ],
+        [
+          500,
+          -9.6
+        ],
+        [
+          560,
+          -8.1
+        ],
+        [
+          620,
+          -6.6
+        ],
+        [
+          620,
+          3.4
+        ],
+        [
+          560,
+          1.9
+        ],
+        [
+          500,
+          0.4
+        ],
+        [
+          430,
+          -0.65
+        ],
+        [
+          360,
+          -1.7
+        ],
+        [
+          330,
+          -1.2
+        ],
+        [
+          312,
+          0.06
+        ],
+        [
+          312,
+          8.5
+        ],
+        [
+          -586,
+          8.5
+        ]
+      ],
+      "deckHeights": [
+        28.1,
+        15.8
+      ],
+      "deckEndpoints": [
+        [
+          -586,
+          0
+        ],
+        [
+          620,
+          -1.6
+        ]
+      ],
+      "deckProfile": [
+        [
+          -586,
+          28.1,
+          0
+        ],
+        [
+          -502,
+          28.87,
+          0
+        ],
+        [
+          -420,
+          29.62,
+          0
+        ],
+        [
+          -330,
+          30.44,
+          0
+        ],
+        [
+          -247.4,
+          31.2,
+          0
+        ],
+        [
+          -165,
+          32.2,
+          0
+        ],
+        [
+          -84.2,
+          32.79,
+          0
+        ],
+        [
+          0,
+          33,
+          0
+        ],
+        [
+          84.2,
+          32.79,
+          0
+        ],
+        [
+          165,
+          32.2,
+          0
+        ],
+        [
+          247.4,
+          31.2,
+          0
+        ],
+        [
+          290,
+          29.76,
+          0
+        ],
+        [
+          312,
+          29,
+          -4.94
+        ],
+        [
+          330,
+          28.36,
+          -6.2
+        ],
+        [
+          360,
+          27.28,
+          -6.7
+        ],
+        [
+          430,
+          24.55,
+          -5.65
+        ],
+        [
+          500,
+          21.52,
+          -4.6
+        ],
+        [
+          560,
+          18.72,
+          -3.1
+        ],
+        [
+          620,
+          15.8,
+          -1.6
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184400491669,
+        28402837,
+        35184478554986,
+        106466154,
+        35184478554987,
+        106466155,
+        35185636947506,
+        1264858674,
+        35185020356499,
+        648267667,
+        35185046883228,
+        674794396,
+        35185218536491,
+        846447659
+      ],
+      "approachFeatureIds": [
+        35184538709749,
+        166620917
+      ],
+      "additionalDecks": [
+        {
+          "length": 320,
+          "width": 11.4,
+          "outline": [
+            [
+              300,
+              -1.6
+            ],
+            [
+              312,
+              -0.28
+            ],
+            [
+              330,
+              1.7
+            ],
+            [
+              360,
+              3.9
+            ],
+            [
+              430,
+              4.8
+            ],
+            [
+              500,
+              5.7
+            ],
+            [
+              560,
+              7.2
+            ],
+            [
+              620,
+              8.7
+            ],
+            [
+              620,
+              20.1
+            ],
+            [
+              560,
+              18.6
+            ],
+            [
+              500,
+              17.1
+            ],
+            [
+              430,
+              16.2
+            ],
+            [
+              360,
+              15.3
+            ],
+            [
+              330,
+              13.1
+            ],
+            [
+              312,
+              11.12
+            ],
+            [
+              300,
+              9.8
+            ]
+          ],
+          "deckHeights": [
+            29.41,
+            15.8
+          ],
+          "deckEndpoints": [
+            [
+              300,
+              4.1
+            ],
+            [
+              620,
+              14.4
+            ]
+          ],
+          "deckProfile": [
+            [
+              300,
+              29.41,
+              4.1
+            ],
+            [
+              312,
+              29,
+              5.42
+            ],
+            [
+              330,
+              28.36,
+              7.4
+            ],
+            [
+              360,
+              27.28,
+              9.6
+            ],
+            [
+              430,
+              24.55,
+              10.5
+            ],
+            [
+              500,
+              21.52,
+              11.4
+            ],
+            [
+              560,
+              18.72,
+              12.9
+            ],
+            [
+              620,
+              15.8,
+              14.4
+            ]
+          ],
+          "includeConnectedApproaches": true,
+          "bridgeFeatureIds": [
+            35184400491669,
+            28402837,
+            35184478554986,
+            106466154,
+            35184478554987,
+            106466155,
+            35185636947506,
+            1264858674,
+            35185020356499,
+            648267667,
+            35185046883228,
+            674794396,
+            35185218536491,
+            846447659
+          ]
+        },
+        {
+          "length": 1122,
+          "width": 8.8,
+          "outline": [
+            [
+              -502,
+              -5
+            ],
+            [
+              300,
+              -5
+            ],
+            [
+              312,
+              -3.37
+            ],
+            [
+              330,
+              -3.32
+            ],
+            [
+              360,
+              -2.8
+            ],
+            [
+              430,
+              -1.35
+            ],
+            [
+              500,
+              0.11
+            ],
+            [
+              560,
+              1.35
+            ],
+            [
+              620,
+              2.6
+            ],
+            [
+              620,
+              12
+            ],
+            [
+              560,
+              10.75
+            ],
+            [
+              500,
+              9.51
+            ],
+            [
+              430,
+              8.05
+            ],
+            [
+              360,
+              6.6
+            ],
+            [
+              330,
+              6.08
+            ],
+            [
+              312,
+              6.03
+            ],
+            [
+              300,
+              5.4
+            ],
+            [
+              -502,
+              5.4
+            ]
+          ],
+          "deckHeights": [
+            22.57,
+            20
+          ],
+          "deckEndpoints": [
+            [
+              -502,
+              0
+            ],
+            [
+              620,
+              7
+            ]
+          ],
+          "deckProfile": [
+            [
+              -502,
+              22.57,
+              0
+            ],
+            [
+              -420,
+              23.32,
+              0
+            ],
+            [
+              -330,
+              24.14,
+              0
+            ],
+            [
+              -247.4,
+              24.9,
+              0
+            ],
+            [
+              -165,
+              25.9,
+              0
+            ],
+            [
+              -84.2,
+              26.49,
+              0
+            ],
+            [
+              0,
+              26.7,
+              0
+            ],
+            [
+              84.2,
+              26.49,
+              0
+            ],
+            [
+              165,
+              25.9,
+              0
+            ],
+            [
+              247.4,
+              24.9,
+              0
+            ],
+            [
+              290,
+              24.4,
+              0
+            ],
+            [
+              312,
+              24.11,
+              1.03
+            ],
+            [
+              330,
+              23.87,
+              1.08
+            ],
+            [
+              360,
+              23.47,
+              1.6
+            ],
+            [
+              430,
+              22.53,
+              3.05
+            ],
+            [
+              500,
+              21.6,
+              4.51
+            ],
+            [
+              560,
+              20.8,
+              5.75
+            ],
+            [
+              620,
+              20,
+              7
+            ]
+          ],
+          "includeConnectedApproaches": true,
+          "bridgeFeatureIds": [
+            35184400491846,
+            28403014
+          ]
+        },
+        {
+          "length": 83,
+          "width": 17,
+          "outline": [
+            [
+              -586,
+              -8.5
+            ],
+            [
+              -503,
+              -8.5
+            ],
+            [
+              -503,
+              8.5
+            ],
+            [
+              -586,
+              8.5
+            ]
+          ],
+          "deckHeights": [
+            28.1,
+            28.86
+          ],
+          "deckProfile": [
+            [
+              -586,
+              28.1,
+              7
+            ],
+            [
+              -503,
+              28.86,
+              7
+            ]
+          ],
+          "bridgeFeatureIds": [
+            35185020356499,
+            648267667,
+            35185046883228,
+            674794396,
+            35185218536491,
+            846447659
+          ],
+          "approachFeatureIds": [
+            35184480796141,
+            108707309
+          ]
+        }
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9yz/eads_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.1
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-levee",
+      "position": [
+        -300,
+        14,
+        150
+      ],
+      "lookAt": [
+        -120,
+        20,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-arches",
+      "position": [
+        -262,
+        10,
+        70
+      ],
+      "lookAt": [
+        -262,
+        18,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "river-pier",
+      "position": [
+        -20,
+        5,
+        55
+      ],
+      "lookAt": [
+        -84,
+        20,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "over-illinois",
+      "position": [
+        470,
+        75,
+        130
+      ],
+      "lookAt": [
+        330,
+        18,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The masonry between First and Second Streets is drawn after the blocks beside the levee; no photograph of it was read.",
+    "Columns of the Illinois viaducts and the height of the MetroLink viaduct are estimated. East Riverfront station and its stairs are left out.",
+    "The rusticated stonework, carved capitals, drain pipes and overhead wires are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -586.0599975585938,
+      -7,
+      -14.399999618530273
+    ],
+    "max": [
+      620.0599975585938,
+      41.39540481567383,
+      19.700000762939453
+    ]
+  },
+  "size": [
+    1206.1199951171875,
+    48.39540481567383,
+    34.10000038146973
+  ],
+  "mesh": {
+    "triangles": 61958,
+    "vertices": 123928,
+    "materials": 3,
+    "bytes": 5207348,
+    "sha256": "sha256:47f9c57459fe942c69d0bbdfafebc9ec0515b9e3b3ce1f321518e991ec73b926"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

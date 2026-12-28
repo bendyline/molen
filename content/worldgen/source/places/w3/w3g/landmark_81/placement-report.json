@@ -5,6 +5,12 @@
   "sourceHash": "sha256:5df7fb08209641eee2750d3b32d4d003f4f19e1aaa7b083717e786d84c1fc069",
   "runtimeHash": "sha256:cde336e34bb00a1e3920eb793033f9bc4de1103da49723796d294453840515e9",
   "placementHash": "sha256:d8e2298ef9e2a85a04b540e1c3488337da6bc812036e887599689d54cce814d0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "landmark.81",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "landmark.81",
     "title": "Landmark 81",
@@ -27,23 +33,70 @@
     "source": "https://www.openstreetmap.org/way/622296615",
     "note": "Fresh public OSM API2026-10-10 confirms exactQ18640924 retail envelope622296615 and independent lower tower616, upper hotel617 and rectangular mast618 unchanged. Retain anchor[106.721711837,10.79486039],heading-.193504070833rad. Lower mapped rectangle fixes tower center; distinct upper/mast offset fixes signed grid phase within asymmetric podium. Native+X east/southeast,+Z south/southwest; oriented9m grid retains independent mast center. Actual across-river supplier panorama with Saigon Bridge on right corroborates NE river-side context, not surveyed individual tube setbacks. Coarse mapped150/300m parts are controls rather than literal detailed roof datums. No fresh entrance nodes; exact doors unverified. Y0 contact, grade unmeasured. Accept plan2m/1degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "landmark.81",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "landmark.81",
     "status": "preview",
     "datum": "terrain",
-    "heading": -11.1,
-    "baseElevation": 2.06,
-    "groundAtAnchor": 2.06,
-    "siteGrades": [],
-    "planM2": 9565,
-    "footprint": {
+    "headingRadians": -0.193504070833,
+    "siteGrades": [
+      "Landmark 81 — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:0f9587ae1c5c9d1adae2e298c8849b5636468f550a83546a2c493acc42e17ffa",
+    "sizeMeters": 242,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 2.06,
+      "regionalBaseMeters": 2.209,
+      "vertices": 595,
+      "planetGapMeters": [
+        -1.984,
+        -0.898,
+        0
+      ],
+      "regionalGapMeters": [
+        -2.482,
+        -0.233,
+        0.452
+      ]
+    },
+    "after": {
+      "baseMeters": 2.1,
+      "regionalBaseMeters": 2.1,
+      "vertices": 595,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.982,
       "modelOutsideMapped": 0.02,
@@ -74,44 +127,50 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185825351332,
-        "osm": "way/1453262500",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 33
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.71,
-      "gapP95": 0.64,
-      "gapMax": 13.15,
-      "zeroMin": -1.98,
-      "zeroP50": -0.75,
-      "zeroMax": 1.06,
-      "floatingRimShare": 0.07
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2.21,
-      "groundAtAnchor": 2.21,
-      "gapP50": -0.31,
-      "gapMax": 12.94,
-      "zeroMin": -2.49,
-      "zeroP50": -0.35,
-      "zeroMax": 0.96,
-      "floatingRimShare": 0.1
     }
   },
-  "notes": "The mapped building (way 622296615, 9394 m²) goes with its three tower steps; the stepped podium lies on its outline all round, overlap 0.982. The ground is wrong by a little. The model has a flat underside at 2.1 m; the southwest side hangs 0.4 to 1.06 m free over about 27 m, while the north and west lie up to 2 m deep. The red dots in the north are the edge of the entrance canopy, 13 m up. It needs a foundation 1.5 m deep."
+  "capture": {
+    "fixtureHash": "sha256:46d924bd47b7cd847e212f864973f27b6f42e532a95c51c9383205e3549d6e83",
+    "sourceTiles": [
+      {
+        "path": "world-13-6524-3848",
+        "hash": "sha256:0edd99c987086d6d35b1c59ba18541cdfdf5475d89fdb6d6941cc79ff76ada85"
+      },
+      {
+        "path": "hd-15-26097-15395",
+        "hash": "sha256:e4b8201fcf2db7f36847d77bbededdf944159a2a3546ad64edd8fb4662e38db4"
+      },
+      {
+        "path": "hd-15-26098-15395",
+        "hash": "sha256:26442144b1310d0849de009400cc1a92fede69a26b748acdabe430d6ca405b9d"
+      },
+      {
+        "path": "14-13048-7697.png",
+        "hash": "sha256:3fbd010a2875ead7dda608f412e78eec6590257227c31a42a8ed8c5d2c81cf54"
+      },
+      {
+        "path": "14-13049-7697.png",
+        "hash": "sha256:87be02f58f93f62c03e4a1bc05f1db93d1270bb1e28a27f7cba25aaddd060b19"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:a76d45c68450eb27482c16df81d575cbec2d53a8287bc3ba1514439d3b5d0101"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:db7c13a15baff20c9c1b1963733863056acbee0be2be17155f9f0258fd212b06"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:89cfefbbd0ab5eb46c320c82990026f4daae5de66c607a92e34b14cd575a5f0d"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:7ce6ea24ebacf2a08bc9707a4ce18c6af80193ca4eeb9282e61e7fd0f5af293a"
+      }
+    ]
+  },
+  "notes": "The stepped podium follows way 622296615 and the nested tower outlines. The north view shows the glazed returns sitting on the terrace. An adjacent tower partly obscures the southeast view, where the visible lower bays now meet the level surface. All sampled base vertices touch both graded fields."
 }

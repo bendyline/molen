@@ -36,3 +36,7 @@ Atlético Madrid's ground of 2017: a sunken oval bowl of red seats under a white
 - The outside of the south and the east sides is drawn like the photographed north and northeast; gates and the long window are placed by eye.
 - Sponsors' names on the front, the advertising mark in the seats and the club's crest are left out; the plain word METROPOLITANO stays.
 - Lamp posts, food stands and entrance gates on the plaza are left out.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Metropolitano Stadium. The grid follows the model axes and measures metres relative to 672 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

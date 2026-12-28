@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.lusaka_national_museum",
-  "status": "pending",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "inputHash": "sha256:e0e36d5f68987244070a241c059082e4ac158ad1d22186c692ff19b98f52cc6c",
-  "sourceHash": "sha256:99287b28540d46fe0dd1b6e2d7b5428ca01d54d35e6ed56f9d854acfa5a15529",
-  "runtimeHash": "sha256:a4364d32ce97c715ea2651d4666f81cbc4b8b7f01db4c14bf90e2c857c92325b",
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:6b805e117988d15b9de00ba0d45f0c7fee617483a7687f84b9dfa2c71229dbf1",
+  "sourceHash": "sha256:634aaab8062cbec7d6836a857cf42420c7c9ac2aae026ec8a6d505ddcdab42b5",
+  "runtimeHash": "sha256:c92718805f241e14cce9ba88f870a7a4ed4fa9af61cc1476375e08a208ac5c87",
   "visualReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:f5528a3c584c8149ed60ce5d0e3b6c8afe43bb2af258568faecf3f3352769e38",
+    "status": "passed",
+    "captureReportHash": "sha256:687a0f60a10d3ce6230e63fb934f4c5169db9b1b6560d1bfc40ad8270e2ef745",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -17,28 +17,29 @@
       "shots/turntable/angle_2.png",
       "shots/turntable/angle_3.png",
       "shots/panelled-museum-and-entry.png",
-      "shots/steps-and-recessed-glass.png",
+      "shots/stair-and-shaded-foyer.png",
       "shots/gallery-shell-and-roofs.png"
     ],
-    "notes": "A low, almost square beige box with a deep glazed entrance between two panelled wings, broad steps in front and a raised middle roof. The faces are closed on all sides of the turntable and nothing flickers. The plain box agrees with published descriptions, but no open photo of the outside was found, so the front could not be compared with the building."
+    "notes": "A continuous raised plinth and deep stairs lead to the central two-storey glazed bay. The roof light is centred over the galleries. High slit windows leave broad solid wall surfaces on both sides."
   },
   "sharedSurfaceReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:26098bc2756a0c3d53072d6abb204dbbfc0e8df192ee5479535aa0ced8f7ed2e",
+    "status": "passed",
+    "captureReportHash": "sha256:812ba2b5287388df13bc5d1b236f0a84435aefaf9c949fdd552e66c7e22a0a74",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
       "shots/shared/panelled-museum-and-entry.png",
-      "shots/shared/steps-and-recessed-glass.png",
-      "shots/shared/gallery-shell-and-roofs.png"
+      "shots/shared/stair-and-shaded-foyer.png",
+      "shots/shared/gallery-shell-and-roofs.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "With the shared materials the beige wall blocks, the green glass, the grey roofs and the pale terrace stay apart. The rear and the sides are plain walls with a few small high windows."
+    "notes": "Shared views preserve the warm off-white walls, darker window bands, brown-grey raised roof and recessed doorway."
   },
   "mediumFiReview": {
-    "status": "pending",
-    "captureReportHash": "sha256:b776e4b486434a35174f61cc833b8e4312982267d6f719cdd6f5d07a75aba543",
+    "status": "passed",
+    "captureReportHash": "sha256:99a6f7606adf5664b8270414a5697867c30e77beada87ef466c1f0d80f3b465e",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -54,16 +55,88 @@
       "medium-fi/skyline-late-high.png",
       "medium-fi/silhouette.png",
       "medium-fi/panelled-museum-and-entry.png",
-      "medium-fi/steps-and-recessed-glass.png",
+      "medium-fi/stair-and-shaded-foyer.png",
       "medium-fi/gallery-shell-and-roofs.png",
       "medium-fi/transition-skyline.png",
       "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "The box with its raised middle and the dark entrance recess stays readable at street, block and skyline distance, at noon and late, in both modes. The four levels keep the outline and the entrance."
+    "notes": "The front glazing and roof step persist through the street and district views. The compact pale block stands apart from lower western buildings at skyline distance."
   },
-  "captureReportHash": "sha256:f5528a3c584c8149ed60ce5d0e3b6c8afe43bb2af258568faecf3f3352769e38",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The 45 m shell spans the width of OSM way 288801150. The remaining depth holds the south-southeast forecourt stair. Two high gallery floors follow the published uses. The adjacent western link terminates against the side wall. Both terrain grids now hold the base at 1282 m throughout.",
+    "scope": "Lusaka National Museum exterior: two-storey panelled box, recessed glass entrance with canopy and steps, raised middle roof"
+  },
+  "captureReportHash": "sha256:687a0f60a10d3ce6230e63fb934f4c5169db9b1b6560d1bfc40ad8270e2ef745",
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:69d0193c830da0718406c617ac81d4965c86d9c01aa299849b5a4bbcc4052df0",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:27bb6cf812b7a8e65807c0281c40595e3732a905833e7df982582bb2778f0655",
+        "bytes": 22680,
+        "gzipBytes": 3834,
+        "triangles": 216,
+        "cpuBytes": 16848,
+        "gpuBytes": 16848,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:d833a26b15b1e75749412bc7359b24efaae8f61a83c766fd5af62a66e692b800",
+        "bytes": 50836,
+        "gzipBytes": 7280,
+        "triangles": 576,
+        "cpuBytes": 44928,
+        "gpuBytes": 44928,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5233acc42583ba3a4f5f201ed5d5f316185b4b4b1af341daa457d8da161ac302",
+        "bytes": 62072,
+        "gzipBytes": 8770,
+        "triangles": 720,
+        "cpuBytes": 56160,
+        "gpuBytes": 56160,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:77f2e83803ae69eaa19935be2a56213f128f75a303b59ec499dec2891d22f038",
+        "bytes": 63400,
+        "gzipBytes": 11436,
+        "triangles": 720,
+        "cpuBytes": 60480,
+        "gpuBytes": 60480,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validationSupplement": {
+    "purpose": "Exterior update on the previously reviewed footing",
+    "inspectedFrames": [
+      "plan.png",
+      "south.png",
+      "north.png"
+    ],
+    "hash": "sha256:f4430138670c9e13a7bce990a4df0c75738754602b9c78b07616f0b4f15d3f06",
+    "sourceHash": "sha256:634aaab8062cbec7d6836a857cf42420c7c9ac2aae026ec8a6d505ddcdab42b5",
+    "placementHash": "sha256:3773e9958ab7341d989a6b7daf8fc4be8ad79d75cef65f0d0932bb95d879e1f5",
+    "notes": "A continuous raised plinth and deep stairs lead to the central two-storey glazed bay. The roof light is centred over the galleries. High slit windows leave broad solid wall surfaces on both sides."
+  },
   "geographicReview": {
     "inputHash": "sha256:e0e36d5f68987244070a241c059082e4ac158ad1d22186c692ff19b98f52cc6c",
     "sourceHash": "sha256:99287b28540d46fe0dd1b6e2d7b5428ca01d54d35e6ed56f9d854acfa5a15529",
@@ -79,79 +152,18 @@
     "reportHash": "sha256:18d189a021487affda3c2f62b37d3d5bfe3e64eda22f7492ca5ce65c6a3b6b73",
     "notes": "Heading and position agree with way 288801150: overlap 0.829, centre offset 2.5 m; the mapped outline is larger on the south side, where the model has its terrace and steps. No road runs through the model and no mapped building is left inside. The open terrain held a false hill on the outline of the Government Complex in the west, which stood up to 6 m over the floor at the west wall; two open elevation models (GLO-30, GEDTM30) do not have it. A site grade now levels the ground at 1282.0 m and the model stands on it: its zero is 0.00 m from the ground at every rim point on both terrains, the foundation goes 2.2 m deep, and as the viewer draws it the ground under the walls differs by 0.02 m upward and 0.14 m downward at most. The height is an estimate, the median of the streets around in the elevation data."
   },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "pending",
-    "scope": "Lusaka National Museum exterior: two-storey panelled box, recessed glass entrance with canopy and steps, raised middle roof",
-    "notes": "The nearly square plan and its direction are mapped. The entrance, canopy, steps, panels, side windows, roof steps and the 14.75 m height come from the earlier model and could not be checked against an open source."
-  },
   "imageryReview": {
-    "status": "pending",
+    "status": "passed",
     "sourceRecord": "reference-rights/open-review.md",
-    "notes": "OpenStreetMap way 288801150 (ODbL), one Commons photo of a gallery inside (CC BY 2.0) and published text on the opening in 1996 and the two gallery floors."
-  },
-  "runtimeLodReview": {
-    "status": "pending",
-    "recipeHash": "sha256:53ad9b4a71e510c055ea98fe4ad36e98ab94a00f8264bd8a48988184fec5b750",
-    "levels": [
-      {
-        "name": "skyline",
-        "file": "model.skyline.glb",
-        "hash": "sha256:63cf121d82b13a201303ce30b84efd5c875ee534abed2e19ebc9d8515217eb3a",
-        "bytes": 45948,
-        "gzipBytes": 7979,
-        "triangles": 540,
-        "cpuBytes": 39816,
-        "gpuBytes": 39816,
-        "errorMeters": 5,
-        "drawCalls": 5
-      },
-      {
-        "name": "district",
-        "file": "model.district.glb",
-        "hash": "sha256:a2b58e89795b72898836116c149fe1fb8a0c3afb71e04cccace22b7cf905bb64",
-        "bytes": 87152,
-        "gzipBytes": 14057,
-        "triangles": 1068,
-        "cpuBytes": 81000,
-        "gpuBytes": 81000,
-        "errorMeters": 2.2,
-        "drawCalls": 5
-      },
-      {
-        "name": "street",
-        "file": "model.street.glb",
-        "hash": "sha256:498ea3365349ede3628c3ad54f46898e843f62c443f1356784db6bbf2eff68c7",
-        "bytes": 91832,
-        "gzipBytes": 14746,
-        "triangles": 1128,
-        "cpuBytes": 85680,
-        "gpuBytes": 85680,
-        "errorMeters": 1.2,
-        "drawCalls": 5
-      },
-      {
-        "name": "closeup",
-        "file": "model.closeup.glb",
-        "hash": "sha256:04d2aa2952addd525dc0dce95d06781b410e05bf719de439a7be24f5068fdf44",
-        "bytes": 98460,
-        "gzipBytes": 18302,
-        "triangles": 1164,
-        "cpuBytes": 95472,
-        "gpuBytes": 95472,
-        "errorMeters": 0,
-        "drawCalls": 5
-      }
-    ]
-  },
-  "validation": {
-    "completed": true,
-    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/panelled-museum-and-entry.png, medium-fi/gallery-shell-and-roofs.png",
-    "currentFramesInspected": 35
+    "notes": "Sentinel-2 shows a light warm patch at the museum. Details below roof level follow the documented generic design."
   },
   "limitations": [
-    "No open photo of the outside was found; the whole front comes from the earlier model.",
-    "The walls stand up to 8 m inside the mapped outline on the south side, where the model has its terrace and steps.",
-    "The ground on the west side stands more than 4 m above the museum floor."
-  ]
+    "No open ground photograph confirmed the front, roof lantern or materials.",
+    "The height and frontage subdivisions follow the gallery and entrance rules in the open review."
+  ],
+  "validation": {
+    "completed": true,
+    "viewing": "Portable, shared and medium-fi frames inspected on contact sheets. Hashes checked against the current reports and files.",
+    "currentFramesInspected": 36
+  }
 }

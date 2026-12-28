@@ -1,0 +1,229 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.vdng_central_pavilion_kyiv",
+  "inputHash": "sha256:3b782341c1e2034b3c40733e41c9d4a31636f28ce99682202d5d7557c1e298c3",
+  "sourceHash": "sha256:b9503e7463b7e95db64448f0a0df97e7af075698d80cdd1c181887f1cd1043d4",
+  "runtimeHash": "sha256:1f4a6a376b457b0b2a6f145eb93cbf13c4e2f624c37d872f7ee2517d3fa99306",
+  "placementHash": "sha256:0dd7abb7e738bbb8b26c551b6393f5f4577a6626433ef358de0d000253189220",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kyiv.vdng.central.pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "kyiv.vdng.central.pavilion",
+    "title": "VDNG Central Pavilion",
+    "asset": "molen.worldgen.structure.vdng_central_pavilion_kyiv",
+    "anchor": [
+      30.4795986414,
+      50.3777507931
+    ],
+    "heading": -2.592,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "minLevel": 14,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/41320291",
+    "note": "The mean of the four mapped corners of way 41320291 centres the pavilion. Its longer edges point northwest toward the central fountain axis. The round upper drum of way 496130921 identifies the building independently of the earlier forecourt point. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+    "elevation": -0.06,
+    "bounds": [
+      30.4788098092,
+      50.3772477365,
+      30.4803874736,
+      50.3782538496
+    ],
+    "terrainReference": {
+      "anchor": [
+        30.4795986414,
+        50.3777507931
+      ],
+      "modelHeight": 0,
+      "basis": "The origin is at the centre of the four mapped corners below the drum."
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          27.24,
+          -30.26
+        ],
+        [
+          27.24,
+          30.25
+        ],
+        [
+          -27.19,
+          30.18
+        ],
+        [
+          -27.29,
+          -30.17
+        ]
+      ],
+      "minimumCoverage": 0.93,
+      "basis": "Use the measured pavilion rectangle including the central drum. Keep the detached pavilions on either side of the forecourt."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d6fd8f9985298e2c6b7da042a034d33f9bb2837f151d76bb26316a8aba3f15f0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:06d3237b9faa83c639e43dd2c98e21481fd35c47356e9c8fb61ce88898b16ed8",
+          "camera": {
+            "eye": [
+              -287.34690260122426,
+              345.78796442153225,
+              -206.69464124495096
+            ],
+            "look": [
+              0,
+              205.20193442153226,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:e1ab13506b9b08c4764d7ba19810abe47af49c5acc5e5c37804f74023f9d9e20",
+          "camera": {
+            "eye": [
+              0,
+              992.3400084400178,
+              0
+            ],
+            "look": [
+              0,
+              205.1380084400177,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:63d47a7d4fe1039d247519f06f7e3058d22be67962037a9cb113a49280b5f4aa",
+          "camera": {
+            "eye": [
+              -287.34690260122426,
+              345.7240384400177,
+              -206.69464124495096
+            ],
+            "look": [
+              0,
+              205.1380084400177,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:91ed27fec3c3210762b26b6bb1a0ce818af965216d5cb42f879e6a0d5a40f291",
+          "camera": {
+            "eye": [
+              287.34690260122426,
+              345.7240384400177,
+              206.69464124495096
+            ],
+            "look": [
+              0,
+              205.1380084400177,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:7167b5142894e06ced874c3b492a74e1736df3e0076d9a2289310a979005e92b",
+    "base": 192.3400084400177,
+    "baseR": 192.3400084400177,
+    "structure": 192.3400084400177,
+    "contacts": [
+      {
+        "maxGap": -0.059996843338012695,
+        "half": -1,
+        "probes": 13,
+        "below": 13,
+        "maxEmbed": 0.059996843338012695,
+        "minY": 192.3400115966797
+      },
+      {
+        "maxGap": -0.059996843338012695,
+        "half": 1,
+        "probes": 13,
+        "below": 13,
+        "maxEmbed": 0.059996843338012695,
+        "minY": 192.3400115966797
+      }
+    ],
+    "planetGaps": [
+      -0.059996843338012695,
+      -0.059996843338012695,
+      -0.059996843338012695
+    ],
+    "regionalGaps": [
+      -0.059996843338012695,
+      -0.059996843338012695,
+      -0.059996843338012695
+    ],
+    "grades": [
+      {
+        "name": "VDNG Central Pavilion, Kyiv",
+        "hash": "sha256:b3a0b730f5257b88f1e54ff4aab445500cea45245ea712cb09a56ab8731ae565"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19158-11059",
+      "hash": "sha256:f002c435304c58cb21113179cd642d55a3712cb32af83127fa15b00907c243b6"
+    },
+    {
+      "path": "world-13-4789-2764",
+      "hash": "sha256:3afb9430ea22ae3f0a42587cc3cd95921702ca492d1648cff1aca8d76a9851cb"
+    },
+    {
+      "path": "terrarium-14-9579-5529",
+      "hash": "sha256:b4e3cf718739e2d7ed9ec32598d3618849f53b933bc1f2c354eb3dc9aab40cdf"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Way 41320291 measures 54.5 by 60.5 m. The central round structure on way 496130921 shares its axis. The gate side faces the water features between ways 41320294 and 41320298.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The mapped round gallery centres the hall on way 41320291, about 87 m from the former forecourt point. The portico opens northwest onto the fountain axis. A 192.4 m terrace seats all 26 contacts 6 cm into both grids. The blend ends short of the fountain. The two oblique views show intact neighbouring pavilions without a duplicate hall."
+}

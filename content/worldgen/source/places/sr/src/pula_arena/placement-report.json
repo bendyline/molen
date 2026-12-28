@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pula_arena",
-  "inputHash": "sha256:f1975bada4a3bab5b2a1597894e37bd965b063aba715331392d48f71b1c6370f",
+  "inputHash": "sha256:10d3ca47f48237b0505df1bcf928132a4cfa893622284e135748ed47ef3abb18",
+  "sourceHash": "sha256:75d734d8b8dbac52345e2b2586fe083dee3f822aad2b32707a665442b5de3071",
+  "runtimeHash": "sha256:544fe2f0b6c170012cd45e30b1c0fdd000d3e996addfc86d685b1393e851b866",
   "placementHash": "sha256:ba68cf0a8274abd5a814e21a3a0708576ffa5454461f4ff3fb66e1c36dc062da",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "pula.arena",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "pula.arena",
     "title": "Pula Arena",
@@ -181,5 +189,265 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The anchor is the middle of the ellipse, -Z runs along the long axis to the north, +X up the hill. Y = 0 is the paving inside the lower arcade, taken as 16 m above the sea; the street is about 6 m lower at the southwest and the road 7.8 m higher on the hill side, graded so in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e35e900f6bbf494b5a65e7422601c9635c93040aae8aaecfb1c4a00f8fef4bd1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:2bdc4928795cfb476af894510dba371691b2708a7969a38c96e705857519d73b",
+          "camera": {
+            "eye": [
+              41.5946726941146,
+              141.1234,
+              285.73586473739954
+            ],
+            "look": [
+              0,
+              26.439999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:69cca269f578f750c14357f61744626705a4775d960d4b8a364edeac178e98bc",
+          "camera": {
+            "eye": [
+              0,
+              816,
+              0
+            ],
+            "look": [
+              0,
+              26.439999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c53d5094861e8cdc7aad91d6db5e77d46ed35bd6021437e6001ab3642944ac8f",
+          "camera": {
+            "eye": [
+              41.5946726941146,
+              141.1234,
+              285.73586473739954
+            ],
+            "look": [
+              0,
+              26.439999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:22999609be730f99dcb3c0c2224d1b4f0ef950c89239abdd82df733ae7f34b1a",
+          "camera": {
+            "eye": [
+              -41.5946726941146,
+              141.1234,
+              -285.73586473739954
+            ],
+            "look": [
+              0,
+              26.439999999999998,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:c8ad5299ab36c8f4f6745f44e82c083e4c992deafa4ebd5fb14c3ae3510d76a9",
+    "supportBasis": "The arena floor and the retaining masonry stand above the southwest street. The footing depth follows the lower of the two ends of each bay, extended by 2.4 m and capped below the inner paving near the ends. The four staircase towers have their own foundation heights. All 348 probes at the local footings reach both height fields.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:a12fb8107ffe2111fe1a4d232779c93dac672ba299d317ea62167785c3d2cc07",
+      "probeLevels": [
+        -7.387500000000001,
+        -7.2125,
+        -7.0375,
+        -6.862500000000001,
+        -6.6875,
+        -6.4714285714285715,
+        -6.214285714285714,
+        -5.957142857142857,
+        -5.699999999999999,
+        -4.98,
+        -4.26,
+        -3.7,
+        -3.3,
+        -2.9,
+        -2.5,
+        -2.1,
+        -2.4,
+        -2.4,
+        -2.4,
+        -2.4,
+        -2.4,
+        4.75,
+        5.049999999999999,
+        5.208333333333334,
+        5.225,
+        5.241666666666667,
+        5.258333333333333,
+        5.275,
+        5.291666666666666,
+        5.30625,
+        5.31875,
+        5.331250000000001,
+        5.34375,
+        5.356249999999999,
+        5.36875,
+        5.38125,
+        5.393750000000001,
+        5.38125,
+        5.36875,
+        5.356249999999999,
+        5.34375,
+        5.331250000000001,
+        5.31875,
+        5.30625,
+        5.275,
+        5.225,
+        5.1,
+        4.9,
+        4.5,
+        3.9,
+        3.1,
+        2.1,
+        -2.4,
+        -2.4,
+        -2.4,
+        -2.4,
+        -2.5,
+        -2.7,
+        -2.925,
+        -3.175,
+        -3.575,
+        -4.125,
+        -5.05,
+        -6.35,
+        -7.4,
+        -8.2,
+        -8.2,
+        -8.12,
+        -8.04,
+        -7.9125,
+        -7.737500000000001,
+        -7.5625,
+        -5.957142857142857,
+        5.291666666666666,
+        5.275,
+        -8.2
+      ],
+      "readingHash": "sha256:68f7212e38e570d961a89b49c64e834ec9c95393c3da73d9aecdea5e046030d4",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 244,
+          "below": 244,
+          "maxGap": -0.5723878932356001,
+          "maxEmbed": 4.264311950201773
+        },
+        {
+          "half": 1,
+          "probes": 104,
+          "below": 104,
+          "maxGap": -0.6480400026878215,
+          "maxEmbed": 9.337593627484011
+        }
+      ],
+      "reportHash": "sha256:eb41134a4678eb63a4688c779c0bb728cc9e593d0dbe22f7f4c69eda2b7d79a3"
+    },
+    "base": 16,
+    "baseR": 16,
+    "structure": 16,
+    "contacts": [
+      {
+        "maxGap": 5.755024373528158,
+        "half": -1,
+        "probes": 873,
+        "below": 291,
+        "maxEmbed": 4.264311950201773,
+        "minY": 7.800000190734863
+      },
+      {
+        "maxGap": 2.677625056599368,
+        "half": 1,
+        "probes": 103,
+        "below": 44,
+        "maxEmbed": 9.337593627484011,
+        "minY": 13.600000381469727
+      }
+    ],
+    "planetGaps": [
+      -9.337593627484011,
+      1.6885554132026073,
+      5.755024373528158
+    ],
+    "regionalGaps": [
+      -9.337593627484011,
+      1.6885554132026073,
+      5.755024373528158
+    ],
+    "grades": [
+      {
+        "name": "pula-arena",
+        "hash": "sha256:ecf8b0fde8d85a54450974637a0c42a7f2764b4b4701e7551f51fb7b5a0e7275"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-17644-11803",
+      "hash": "sha256:11adc2e0de7a98de1a121d4e0dfe9643344d26cf3d039fdadc3dccd2a596bc6e"
+    },
+    {
+      "path": "world-13-4411-2950",
+      "hash": "sha256:2f9bd1629da812d335cc5ad06f211af7c414026213f8d06eb43e771cf2c197a9"
+    },
+    {
+      "path": "terrarium-14-8822-5901",
+      "hash": "sha256:32ea713933e90f74d29f98398e4943a8533c721ac57b7e3926ed282addf8fd58"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Pula Arena. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The ellipse follows the mapped ring and the east side rises with the street. Deepening individual bays closes the gaps where the retaining walls meet the falling ground. The court, inner seating and outer street have different levels."
 }

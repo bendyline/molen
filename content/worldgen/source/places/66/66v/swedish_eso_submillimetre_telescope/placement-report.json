@@ -1,0 +1,276 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.swedish_eso_submillimetre_telescope",
+  "inputHash": "sha256:bf6ab95a2c7f28e24c78732f35f625a468fc62585d07ce697044540216d907a2",
+  "sourceHash": "sha256:11556a0db3ee3e67e81be23caced80b1dc4588f984a4bf484447488d7ce12547",
+  "runtimeHash": "sha256:d16d1cbe8d4a724141d6f75cd670dbc718b637a8986b174421d55b2e457afec7",
+  "placementHash": "sha256:0ab096247894d004f0847cb346003b4ccc4c6181815e0158bdf73ef870fbec3a",
+  "entry": {
+    "id": "swedish.eso.submillimetre.telescope",
+    "title": "Swedish-ESO Submillimetre Telescope",
+    "asset": "molen.worldgen.structure.swedish_eso_submillimetre_telescope",
+    "anchor": [
+      -70.732373,
+      -29.263464
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 2371.2,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q3506473",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.4,
+          -4.4
+        ],
+        [
+          4.4,
+          -4.4
+        ],
+        [
+          4.4,
+          4.4
+        ],
+        [
+          -4.4,
+          4.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -70.7324183,
+      -29.2635036,
+      -70.7323277,
+      -29.2634244
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/677874528",
+    "note": "Y = 0 is the terrace; a grade of its own levels it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -70.732373,
+      -29.263464
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -5.5,
+          8.8,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          2.2,
+          8.8,
+          -4,
+          -4,
+          -4.01
+        ],
+        [
+          2.2,
+          8.2,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -5.5,
+          8.2,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          4.6,
+          8.8,
+          -4,
+          -4,
+          -4.01
+        ],
+        [
+          13.5,
+          8.8,
+          -4,
+          -4,
+          -4.01
+        ],
+        [
+          13.5,
+          8.2,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          4.6,
+          8.2,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          2.2,
+          8.64,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          4.6,
+          8.64,
+          -4,
+          -4,
+          -4
+        ],
+        [
+          2.2,
+          8.98,
+          -4,
+          -4,
+          -4.01
+        ],
+        [
+          4.6,
+          8.98,
+          -4,
+          -4,
+          -4.01
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -4.000014305114746,
+          "half": -1,
+          "probes": 6,
+          "below": 6,
+          "maxEmbed": 5.000014305114746,
+          "minY": 2366.199951171875
+        },
+        {
+          "maxGap": -3.9993501401122558,
+          "half": 1,
+          "probes": 22,
+          "below": 22,
+          "maxEmbed": 5.000014305114746,
+          "minY": 2366.199951171875
+        }
+      ],
+      "base": 2371.2,
+      "baseR": 2371.2,
+      "structure": 2371.2,
+      "modelMin": 2366.199951171875,
+      "modelMax": 2388.92919921875,
+      "planetGaps": [
+        -5.000014305114746,
+        -0.8809993607655997,
+        0.052964210510253906
+      ],
+      "regionalGaps": [
+        -5.000014305114746,
+        -0.908743355911156,
+        0.052964210510253906
+      ],
+      "baseVertices": 342,
+      "mappedParts": 0,
+      "nearby": 4
+    },
+    "siteGrades": [
+      "swedish-eso-submillimetre-telescope-terrace"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 9945,
+          "z": 19171
+        }
+      ],
+      "gridHash": "sha256:eefe4abbd38e3e56293ee867d68449b25967279799a2724cfa9772bc399f378d",
+      "withinFiveCentimetresOrBelow": 4,
+      "count": 4,
+      "largestSignedDeltaMetres": -4.9
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-9945-19171",
+      "hash": "sha256:e7b541b7cb4e9e2d1ce27c3bad25243a83d453a63b076aae5f1612a4c1f2b4f5"
+    },
+    {
+      "path": "world-13-2486-4792",
+      "hash": "sha256:cc215ab1169d7f399c29a04f42d583b16ed99a6156a709cc40eea2f8aa693321"
+    },
+    {
+      "path": "terrarium-14-4972-9585",
+      "hash": "sha256:29c9a88393b000fe5c1d3f693fbb08a797de1815d238feec5ac16e25b7aa3629"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:188aa8b81e0608580b9d357276fdf75cadd373de37418c433c6709d754d3699e",
+      "camera": {
+        "eye": [
+          0,
+          3171.2,
+          0
+        ],
+        "look": [
+          0,
+          2373.4399999999996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0740c30c8fafd5492a23d694389dcfacdd6ed5e46b6080b96966893f89bff152",
+      "camera": {
+        "eye": [
+          23.9904,
+          2398.0463999999997,
+          57.120000000000005
+        ],
+        "look": [
+          0,
+          2373.4399999999996,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:804517c12a63fc99beabae192741f838d65232cce5ae51d88e39635f3027071f",
+      "camera": {
+        "eye": [
+          -23.9904,
+          2398.0463999999997,
+          -57.120000000000005
+        ],
+        "look": [
+          0,
+          2373.4399999999996,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The fork stands clear of adjacent buildings on its own terrace. The dish angle represents a single parked pose. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

@@ -1,4 +1,5 @@
 /** Reviewed MetLife browser levels. Original per-cell master remains unchanged. */
+
 import { readFileSync } from 'node:fs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -95,6 +96,8 @@ function relief(out, at, x0, x1, y0, y1, depth, color = concrete, slot = 'concre
   face(out, slot, p, color);
   if (out.detail.far || out.detail.stripReturns) return;
   for (let i = 0; i < 4; i++) {
+    // The terrace cap already closes the spandrel and pier tops at the 30 m setback.
+    if (out.terraceCap && i === 2 && y1 === 30) continue;
     if (out.detail.stripReturns && (y1 - y0 > x1 - x0 ? i % 2 === 0 : i % 2 === 1)) continue;
     face(out, slot, [p[i], q[i], q[(i + 1) % 4], p[(i + 1) % 4]], color);
   }
@@ -107,7 +110,16 @@ function precast(out, plan, lo, hi, floors, base = false) {
     const count = Math.max(1, Math.round(length / 1.8288)),
       pitch = length / count,
       dy = (hi - lo) / floors;
-    pane(out, at, 0, length, lo, hi, 'glass', glass, cfg.far ? -0.02 : -0.245);
+    // Preserve the pale spandrels and pier coverage when rows and fins are omitted.
+    const cover = (base ? 1.38 : 1.59) / dy;
+    const concreteShare = 1 - (1 - cover) * (1 - 0.47 / pitch);
+    const drawn =
+      1 -
+      (1 - cover / Math.min(floors, cfg.rowStep)) *
+        (1 - (cfg.pierStep ? 0.47 / pitch / cfg.pierStep : 0));
+    const missing = cfg.far ? Math.max(0, (concreteShare - drawn) / (1 - drawn)) : 0;
+    const backing = cfg.far ? glass.map((v, i) => v + (concrete[i] - v) * missing) : glass;
+    pane(out, at, 0, length, lo, hi, 'glass', backing, cfg.far ? -0.02 : -0.245);
     const rows = cfg.rowStep;
     for (let row = 0; row < floors; row += rows) {
       const y0 = lo + row * dy,
@@ -630,7 +642,7 @@ const settings = {
     planters: true,
   },
 };
-function build(out, name) {
+function build(out, name, terraceCap = false) {
   const means = {
     concrete: [0.710816, 0.710816, 0.681928],
     foliage: [0.710816, 0.710816, 0.681928],
@@ -640,6 +652,7 @@ function build(out, name) {
   const cfg = settings[name],
     target = {
       detail: cfg,
+      terraceCap,
       ...Object.fromEntries(
         ['addTriangle', 'addQuad', 'addConvexPolygon'].map((k) => [
           k,
@@ -663,4 +676,4 @@ export const buildMetlifeReviewedMaster = (out) => build(out, 'closeup');
 export const buildMetlifeSkyline = (out) => build(out, 'skyline');
 export const buildMetlifeDistrict = (out) => build(out, 'district');
 export const buildMetlifeStreet = (out) => build(out, 'street');
-export const buildMetlifeCloseup = (out) => build(out, 'closeup');
+export const buildMetlifeCloseup = (out) => build(out, 'closeup', true);

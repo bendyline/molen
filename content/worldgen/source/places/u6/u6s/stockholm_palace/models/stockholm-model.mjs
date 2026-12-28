@@ -1,4 +1,5 @@
 /** Original Stockholm Palace:main quadrangle,projecting wings andcurved guard galleries. Meters,+Y up,+X ENE,+Z SSE. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -1078,7 +1079,7 @@ export function buildStockholmLevel(o, level = 'master') {
   paving(o, c);
   approach(o, c);
 }
-export const buildStockholmSkyline = (o) => buildStockholmLevel(o, 'skyline');
+export const buildStockholmSkyline = layered((o) => buildStockholmLevel(o, 'skyline'));
 export const buildStockholmDistrict = (o) => buildStockholmLevel(o, 'district');
 export const buildStockholmStreet = (o) => buildStockholmLevel(o, 'street');
 export const buildStockholmCloseup = (o) => buildStockholmLevel(o, 'closeup');

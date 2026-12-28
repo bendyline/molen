@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.natural_history_museum_london",
-  "inputHash": "sha256:8f24ba7fbd94dae5d0baae43e96858842b0cdb8dc60890acd15c047ebb52e879",
+  "inputHash": "sha256:4c83f77a8f3cf64b4d4da068b6ebfaf1c071a56b9cbd909faa53d08cd911d98a",
+  "sourceHash": "sha256:5333bf5fec715fa8cfd65c1daf577e7e7223115a5b8df342ebef78d7552a7247",
+  "runtimeHash": "sha256:1c7e2739fcaf4da474bcb6884bc802b46c962b1329a61d2475c7431c7ec1e979",
   "placementHash": "sha256:391dbd94cbd0529db39be5b1d2d69b9735ba929f0dda107507863d9211c810e6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "natural.history.museum.london",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "natural.history.museum.london",
     "title": "Natural History Museum, London",
@@ -141,5 +149,231 @@
     "source": "https://www.openstreetmap.org/way/24436446",
     "note": "The anchor lies on the portal's axis at the wall line of the wings; the heading is the mapped front. The elevation data holds the entrance terrace as a mound, so the site is graded level and the model brings its own terrace and steps. The small pavilion mapped in the east garden stays. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f95699bf719dc6b4ee943a387aca9109ce7c1f717d303310979d199ecc5e58fd",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:c26914cdc3fd1f561d02d533ed13e58de04029a40eba317ce254ca01491b1ea2",
+          "camera": {
+            "eye": [
+              0,
+              3507.3,
+              0
+            ],
+            "look": [
+              0,
+              28.42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6efe8ae5fb5fccddde2f791105f817f712af9c1018fec99b81f85b4936580888",
+          "camera": {
+            "eye": [
+              291.2926931227006,
+              260.4232,
+              506.3197695492091
+            ],
+            "look": [
+              0,
+              28.42,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6b9cc4443cdc77e6b403e5f37c3ac31de9c8daa39595d0870436adabaab378f9",
+          "camera": {
+            "eye": [
+              -291.2926931227006,
+              260.4232,
+              -506.3197695492091
+            ],
+            "look": [
+              0,
+              28.42,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2d4c3f6db40bfde2de6b4d5030e121462ab1f8a116e3131a3280965a78ffb947",
+          "camera": {
+            "eye": [
+              13.032712109133497,
+              21.3,
+              104.18804353226163
+            ],
+            "look": [
+              0,
+              31.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:e5395d39e5ebeedaa2a84025eb33c6bb1315b9f0091dc1c0414843c35e879bce",
+          "camera": {
+            "eye": [
+              202.1840628869942,
+              52.3,
+              85.56637607441348
+            ],
+            "look": [
+              58.29481419851775,
+              25.3,
+              -17.369934874958343
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:8b24c47082f79ff54a8681ad2185e454c9809a249fb433530a26d4172b12b673",
+          "camera": {
+            "eye": [
+              -152.54966501235356,
+              102.3,
+              150.09530207377816
+            ],
+            "look": [
+              -24.810184333434023,
+              15.3,
+              -37.208261896264716
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f65727db17037f97a46b3910c69ed5f35313b6e6a1c0fd3eacf0a55b547fb1c4",
+          "camera": {
+            "eye": [
+              29.746968626130087,
+              117.3,
+              -245.5913635646743
+            ],
+            "look": [
+              -6.206053385301665,
+              17.3,
+              -49.61335406298173
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:b9c4ab047588e8f0938acdbbd7675c2571dca3aab91232ab1a6356942ac967ee",
+    "features": [
+      "way 24436446",
+      "way 24436429",
+      "way 850528335",
+      "way 4959883"
+    ],
+    "base": 7.3,
+    "baseR": 7.3,
+    "structure": 7.3,
+    "contacts": [
+      {
+        "maxGap": -1.1970858692264983,
+        "half": -1,
+        "probes": 155,
+        "below": 155,
+        "maxEmbed": 1.200019359588623,
+        "minY": 6.099999904632568
+      },
+      {
+        "maxGap": -1.19972963171017,
+        "half": 1,
+        "probes": 202,
+        "below": 202,
+        "maxEmbed": 1.2048166355970125,
+        "minY": 6.099999904632568
+      }
+    ],
+    "planetGaps": [
+      -1.2048166355970125,
+      -1.200019359588623,
+      -0.000019073486328125
+    ],
+    "regionalGaps": [
+      -1.2058098278014313,
+      -1.200019359588623,
+      -0.000019073486328125
+    ],
+    "grades": [
+      {
+        "name": "natural-history-museum-london",
+        "hash": "sha256:761b5437b5944fba39d8c66bda58777bc3a3edced034ca05b3f03480b8fe796d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16367-10897",
+      "hash": "sha256:226502ebfcc86f6dc39c4246ca353a7194b28b2308c90f0195812f18db897d49"
+    },
+    {
+      "path": "hd-15-16367-10898",
+      "hash": "sha256:83562b76392010563bf35039effbdb1232d11ae8fe489b50509d16f4f285bd89"
+    },
+    {
+      "path": "hd-15-16368-10897",
+      "hash": "sha256:2d2cd8d765c79a284ac0e2d67b70c11b7769c93fef955701b669089bf6556720"
+    },
+    {
+      "path": "hd-15-16368-10898",
+      "hash": "sha256:180369af3c1169688969d677f6cbf662a2693a154c09a5d442c2a2eb49e72238"
+    },
+    {
+      "path": "world-13-4091-2724",
+      "hash": "sha256:7fd612622ecc2a4e9a5abe719f4231899d6363efbdcf9610558ac80ddfe58d0d"
+    },
+    {
+      "path": "world-13-4092-2724",
+      "hash": "sha256:22e93710e27c156bb264178bfee864395797e0aa835b75d5ad3925178cd6e216"
+    },
+    {
+      "path": "terrarium-14-8183-5448",
+      "hash": "sha256:cb2650c6adc2223deb2df5e4ac192165a3a92aac2c1fb6b79be75935c93ffb5b"
+    },
+    {
+      "path": "terrarium-14-8184-5448",
+      "hash": "sha256:033f796050d9a8f35583cc51ba2d8e79503b036c567ae4ae7e18b566e205d3f3"
+    },
+    {
+      "path": "terrarium-14-8183-5449",
+      "hash": "sha256:d6e6a8fc358781b8a562633d66a152cb285e91c64c2f615353c4ff15b5ba6f27"
+    },
+    {
+      "path": "terrarium-14-8184-5449",
+      "hash": "sha256:b2c6de1237f351a2d70ee7695a9972a5d6f7abb371eb5b327df6ee24fff947a5"
+    }
+  ],
+  "notes": "The main portal faces the open forecourt. The rear halls line up with the mapped wings and the separate houses across the street remain visible. All 357 low samples reach both grids."
 }

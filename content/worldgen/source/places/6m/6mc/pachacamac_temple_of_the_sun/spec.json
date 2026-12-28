@@ -1,0 +1,316 @@
+{
+  "id": "pachacamac_temple_of_the_sun",
+  "planId": "pachacamac_temple_of_the_sun",
+  "title": "Temple of the Sun, Pachacamac",
+  "assetId": "molen.worldgen.structure.pachacamac_temple_of_the_sun",
+  "wikidataId": "Q430563",
+  "category": "archaeological site",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.9015383,
+    "latitude": -12.2628819
+  },
+  "visualBrief": "The Temple of the Sun on the highest hill of the sanctuary of Pachacamac, south of Lima, built by the Inca about 1470-1533: a trapezoid of six terraces with quarried stone below and adobe above, much of it lying as slopes of rubble and sand, traces of red paint, rooms with broken walls on the lower terraces, the row of niches high on the front to the sea, the gate with its steps on the land side, and the remains of two buildings at the ends of the open top.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6m/6mc/pachacamac_temple_of_the_sun/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachacámac.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maqueta_hecha_con_impresión_3D_del_'Templo_Del_Sol'_-2025-.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maqueta_de_la_ciudadela_de_Pachacamac.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fotografía_de_un_costado_lateral_de_Templo_del_Sol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cima_del_Templo_del_Sol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hacia_el_Templo_del_Sol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pachacamac_(Peru)_(15059115446).jpg",
+    "https://sentinels.copernicus.eu/web/sentinel/terms-conditions",
+    "https://www.openstreetmap.org/copyright",
+    "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg",
+    "https://www.openstreetmap.org/way/158449745",
+    "https://registry.opendata.aws/terrain-tiles/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: a trapezoid with a front of 174 m, sides of 112 and 152 m and a back of 147 m; six terraces, the top about 110 by 50 m, measured on Max Uhle's plan of 1903 (scale 1:2000)",
+      "source": "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg"
+    },
+    {
+      "fact": "Position and direction: fitted to the visitors' path that runs along the foot of its walls and to the mapped names of the temples",
+      "source": "https://www.openstreetmap.org/way/158449745"
+    },
+    {
+      "fact": "Height: the top at 82 m above the sea after the elevation data (81 m), about 17.6 m above the foot of the lowest wall",
+      "source": "https://registry.opendata.aws/terrain-tiles/"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 64.5,
+    "anchor": [
+      -76.9015383,
+      -12.2628819
+    ],
+    "heading": -0.834267,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -76.9025818,
+      -12.2638662,
+      -76.9006976,
+      -12.2619167
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -94,
+          68
+        ],
+        [
+          -52,
+          68
+        ],
+        [
+          -52,
+          88
+        ],
+        [
+          -42,
+          88
+        ],
+        [
+          -42,
+          68
+        ],
+        [
+          86,
+          68
+        ],
+        [
+          81,
+          -50
+        ],
+        [
+          -65,
+          -88
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg",
+    "notes": "Y = 0 is the foot of the lowest wall at 64.5 m; the hill around is shaped by the grade pachacamac-temple-of-the-sun-hill."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6m/6mc/pachacamac_temple_of_the_sun/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_rammed",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "sand": {
+        "slot": "roof",
+        "graph": "stucco",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -10,
+        34,
+        205
+      ],
+      "lookAt": [
+        -5,
+        8,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "niches",
+      "position": [
+        -62,
+        17,
+        92
+      ],
+      "lookAt": [
+        -28,
+        11,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "gate",
+      "position": [
+        -28,
+        9,
+        -108
+      ],
+      "lookAt": [
+        2,
+        6,
+        -55
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        125,
+        95,
+        150
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-corner",
+      "position": [
+        -150,
+        24,
+        -90
+      ],
+      "lookAt": [
+        -20,
+        6,
+        -10
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Where walls stand and where they have fallen follows a pattern, not a survey; heights of the single terraces are estimated from photographs.",
+    "The rooms on the terraces and the partitions of the two buildings on the top are simplified; the number of niches is approximate.",
+    "The elevation data draws hill and temple as one dome, so the ground beside the walls is lowered to an estimated foot of the walls (57-66 m)."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -104.73282623291016,
+      -8,
+      -99.56864166259766
+    ],
+    "max": [
+      94.78905487060547,
+      21.12777328491211,
+      86
+    ]
+  },
+  "size": [
+    199.52188110351562,
+    29.12777328491211,
+    185.56864166259766
+  ],
+  "mesh": {
+    "triangles": 17995,
+    "vertices": 50681,
+    "materials": 3,
+    "bytes": 2042868,
+    "sha256": "sha256:a5a3339488ff63bed40758397e04b5eaf56d5157c78d2d98a5e1cae232c9e34c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

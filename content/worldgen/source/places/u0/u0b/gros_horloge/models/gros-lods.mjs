@@ -548,6 +548,77 @@ function ribbedRoof(out, w, d, y0, y1) {
     }
   }
 }
+function pastoralPanels(out, segments) {
+  // The barrel soffit is carved with a circular pastoral panel and two flanking panels.
+  const soffit = (x) => 3.9 + 1.65 * Math.sqrt(1 - (x / 2.975) ** 2);
+  for (const x of [-1.65, 0, 1.65]) {
+    const rx = x === 0 ? 0.88 : 0.65,
+      rz = 1.5;
+    for (let i = 0; i < segments; i++) {
+      const a = (i * tau) / segments,
+        b = ((i + 1) * tau) / segments;
+      beam(
+        out,
+        'limestone_raw',
+        [x + Math.cos(a) * rx, soffit(x + Math.cos(a) * rx) - 0.045, Math.sin(a) * rz],
+        [x + Math.cos(b) * rx, soffit(x + Math.cos(b) * rx) - 0.045, Math.sin(b) * rz],
+        0.055,
+        0.045,
+        light,
+      );
+    }
+    const relief = deform(out, ([u, v, depth]) => [u, soffit(u) - 0.035 - depth, v]);
+    for (let k = -1; k <= 1; k++) lamb(relief, x + k * 0.27, -0.72 + k * 0.21, 0.015, 0.38, light);
+    if (x === 0) {
+      smallBust(relief, 0, 0.27, 0.055, 0.9, light);
+      loft(
+        relief,
+        'limestone_raw',
+        [radialRing(-0.2, 0.23, 0.08, 12, [0, 0.07]), radialRing(0.53, 0.18, 0.075, 12, [0, 0.07])],
+        stone,
+      );
+      beam(relief, 'limestone_raw', [0.41, -0.15, 0.08], [0.41, 1.07, 0.08], 0.027, 0.028, stone);
+      beam(relief, 'limestone_raw', [0.2, 0.89, 0.08], [0.6, 0.89, 0.08], 0.025, 0.028, stone);
+    }
+    if (segments < 64) continue;
+    // Shallow grasses, foliage and small architecture follow the pastoral vocabulary of the physical cast.
+    for (let i = 0; i < 13; i++) {
+      const u = x + Math.sin(i * 2.399) * rx * 0.74,
+        v = Math.cos(i * 2.399) * rz * 0.77;
+      for (const k of [-1, 0, 1])
+        beam(
+          relief,
+          'limestone_raw',
+          [u, v, 0.008],
+          [u + k * 0.046, v + 0.14, 0.025],
+          0.013,
+          0.013,
+          stone,
+        );
+    }
+    if (x !== 0) {
+      box(relief, 'limestone_raw', [x - 0.27, 0.63, 0.007], [x + 0.25, 0.98, 0.045], stone);
+      for (let i = -1; i <= 1; i++)
+        box(
+          relief,
+          'carvedstone',
+          [x + i * 0.15 - 0.035, 0.68, 0.049],
+          [x + i * 0.15 + 0.035, 0.84, 0.054],
+          [0.38, 0.36, 0.3],
+        );
+      triangle(
+        relief,
+        'limestone_raw',
+        [
+          [x - 0.34, 0.98, 0.045],
+          [x + 0.31, 0.98, 0.045],
+          [x, 1.2, 0.045],
+        ],
+        light,
+      );
+    }
+  }
+}
 function pavilion(out) {
   // The complete arch cast measures 7.44 x 4.61 x approximately 6.70 m, including its framing.
   for (const x of [-3.335, 3.335])
@@ -608,74 +679,7 @@ function pavilion(out) {
       scroll(o, i * 0.355, 13.81, 2.28, 0.29, 0.17, stone);
     }
   }
-  // The barrel soffit is carved with a circular pastoral panel and two flanking panels.
-  const soffit = (x) => 3.9 + 1.65 * Math.sqrt(1 - (x / 2.975) ** 2);
-  for (const x of [-1.65, 0, 1.65]) {
-    const rx = x === 0 ? 0.88 : 0.65,
-      rz = 1.5;
-    for (let i = 0; i < 64; i++) {
-      const a = (i * tau) / 64,
-        b = ((i + 1) * tau) / 64;
-      beam(
-        out,
-        'limestone_raw',
-        [x + Math.cos(a) * rx, soffit(x + Math.cos(a) * rx) - 0.045, Math.sin(a) * rz],
-        [x + Math.cos(b) * rx, soffit(x + Math.cos(b) * rx) - 0.045, Math.sin(b) * rz],
-        0.055,
-        0.045,
-        light,
-      );
-    }
-    const relief = deform(out, ([u, v, depth]) => [u, soffit(u) - 0.035 - depth, v]);
-    for (let k = -1; k <= 1; k++) lamb(relief, x + k * 0.27, -0.72 + k * 0.21, 0.015, 0.38, light);
-    if (x === 0) {
-      smallBust(relief, 0, 0.27, 0.055, 0.9, light);
-      loft(
-        relief,
-        'limestone_raw',
-        [radialRing(-0.2, 0.23, 0.08, 12, [0, 0.07]), radialRing(0.53, 0.18, 0.075, 12, [0, 0.07])],
-        stone,
-      );
-      beam(relief, 'limestone_raw', [0.41, -0.15, 0.08], [0.41, 1.07, 0.08], 0.027, 0.028, stone);
-      beam(relief, 'limestone_raw', [0.2, 0.89, 0.08], [0.6, 0.89, 0.08], 0.025, 0.028, stone);
-    }
-    // Shallow grasses, foliage and small architecture follow the pastoral vocabulary of the physical cast.
-    for (let i = 0; i < 13; i++) {
-      const u = x + Math.sin(i * 2.399) * rx * 0.74,
-        v = Math.cos(i * 2.399) * rz * 0.77;
-      for (const k of [-1, 0, 1])
-        beam(
-          relief,
-          'limestone_raw',
-          [u, v, 0.008],
-          [u + k * 0.046, v + 0.14, 0.025],
-          0.013,
-          0.013,
-          stone,
-        );
-    }
-    if (x !== 0) {
-      box(relief, 'limestone_raw', [x - 0.27, 0.63, 0.007], [x + 0.25, 0.98, 0.045], stone);
-      for (let i = -1; i <= 1; i++)
-        box(
-          relief,
-          'carvedstone',
-          [x + i * 0.15 - 0.035, 0.68, 0.049],
-          [x + i * 0.15 + 0.035, 0.84, 0.054],
-          [0.38, 0.36, 0.3],
-        );
-      triangle(
-        relief,
-        'limestone_raw',
-        [
-          [x - 0.34, 0.98, 0.045],
-          [x + 0.31, 0.98, 0.045],
-          [x, 1.2, 0.045],
-        ],
-        light,
-      );
-    }
-  }
+  pastoralPanels(out, 64);
   ribbedRoof(out, 6.58, 4.68, 14.27, 18.1);
   for (const s of [-1, 1]) {
     const o = transform(out, s === 1 ? 0 : Math.PI);
@@ -964,362 +968,397 @@ function build(out) {
 export const grosCloseup = outward(build, { maxTriangles: 64000 });
 export const grosComponents = { pavilion, belfry, workshop, clock, ribbedRoof };
 
-export const grosSkyline = outward((() => {
-  const stone = [0.76, 0.73, 0.63],
-    light = [0.86, 0.83, 0.71],
-    lead = [0.27, 0.31, 0.32],
-    gold = [0.91, 0.62, 0.2],
-    navy = [0.025, 0.045, 0.09];
-  const square = (y, w, d) => [
-    [-w / 2, y, -d / 2],
-    [-w / 2, y, d / 2],
-    [w / 2, y, d / 2],
-    [w / 2, y, -d / 2],
-  ];
-  function disc(out, x, y, z, r, color) {
-    for (let i = 0; i < 12; i++) {
-      const p = (a) => [x + r * Math.sin(a), y + r * Math.cos(a), z];
-      triangle(out, 'metal', [[x, y, z], p(((i + 1) * Math.PI) / 6), p((i * Math.PI) / 6)], color);
-    }
-  }
-  function rod(out, x, z, y, h, color = lead) {
-    loft(
-      out,
-      'metal',
-      [radialRing(y, 0.1, 0.1, 4, [x, z]), radialRing(y + h, 0.012, 0.012, 4, [x, z])],
-      color,
-    );
-  }
-  function grosSkyline(out, district = false) {
-    for (const x of [-3.335, 3.335])
-      box(out, 'limestone', [x - 0.385, 0, -2.305], [x + 0.385, 6.7, 2.305], stone);
-    box(out, 'limestone', [-3.05, 6.7, -2.12], [3.05, 14, 2.12], stone);
-    for (const y of [6.68, 14.12])
-      box(out, 'limestone_raw', [-3.27, y, -2.27], [3.27, y + 0.12, 2.27], light);
-    // Open street barrel: explicit arch heads and soffits, never an opaque span box.
-    for (const sign of [-1, 1]) {
-      const f = transform(out, sign === 1 ? 0 : Math.PI),
-        r = 2.975,
-        arch = (x) => 3.9 + 1.65 * Math.sqrt(Math.max(0, 1 - (x / r) ** 2));
-      const samples = district ? 16 : 8;
-      for (let i = 0; i < samples; i++) {
-        const a = -r + (2 * r * i) / samples,
-          b = -r + (2 * r * (i + 1)) / samples,
-          ya = arch(a),
-          yb = arch(b);
-        face(
-          f,
-          'limestone',
-          [
-            [a, ya, 2.305],
-            [b, yb, 2.305],
-            [b, 6.7, 2.305],
-            [a, 6.7, 2.305],
-          ],
-          stone,
-        );
-        face(
-          f,
-          'limestone',
-          [
-            [a, ya, 0],
-            [b, yb, 0],
-            [b, yb, 2.305],
-            [a, ya, 2.305],
-          ],
-          stone,
+export const grosSkyline = outward(
+  (() => {
+    const stone = [0.76, 0.73, 0.63],
+      light = [0.86, 0.83, 0.71],
+      lead = [0.27, 0.31, 0.32],
+      gold = [0.91, 0.62, 0.2],
+      navy = [0.025, 0.045, 0.09];
+    const square = (y, w, d) => [
+      [-w / 2, y, -d / 2],
+      [-w / 2, y, d / 2],
+      [w / 2, y, d / 2],
+      [w / 2, y, -d / 2],
+    ];
+    function disc(out, x, y, z, r, color) {
+      for (let i = 0; i < 12; i++) {
+        const p = (a) => [x + r * Math.sin(a), y + r * Math.cos(a), z];
+        triangle(
+          out,
+          'metal',
+          [[x, y, z], p(((i + 1) * Math.PI) / 6), p((i * Math.PI) / 6)],
+          color,
         );
       }
-      box(f, 'shadow', [-1.82, 7.92, 2.15], [1.82, 11.51, 2.18], navy);
-      disc(f, 0, 9.7, 2.21, 1.3, gold);
-      disc(f, 0, 9.7, 2.215, 1.16, navy);
-      for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI) / 12;
+    }
+    function rod(out, x, z, y, h, color = lead) {
+      loft(
+        out,
+        'metal',
+        [radialRing(y, 0.1, 0.1, 4, [x, z]), radialRing(y + h, 0.012, 0.012, 4, [x, z])],
+        color,
+      );
+    }
+    function grosSkyline(out, district = false, street = false) {
+      for (const x of [-3.335, 3.335])
+        box(out, 'limestone', [x - 0.385, 0, -2.305], [x + 0.385, 6.7, 2.305], stone);
+      box(out, 'limestone', [-3.05, 6.7, -2.12], [3.05, 14, 2.12], stone);
+      for (const y of [6.68, 14.12])
+        box(out, 'limestone_raw', [-3.27, y, -2.27], [3.27, y + 0.12, 2.27], light);
+      // Open street barrel: explicit arch heads and soffits, never an opaque span box.
+      for (const sign of [-1, 1]) {
+        const f = transform(out, sign === 1 ? 0 : Math.PI),
+          r = 2.975,
+          arch = (x) => 3.9 + 1.65 * Math.sqrt(Math.max(0, 1 - (x / r) ** 2));
+        const samples = district ? 16 : 8;
+        for (let i = 0; i < samples; i++) {
+          const a = -r + (2 * r * i) / samples,
+            b = -r + (2 * r * (i + 1)) / samples,
+            ya = arch(a),
+            yb = arch(b);
+          face(
+            f,
+            'limestone',
+            [
+              [a, ya, 2.305],
+              [b, yb, 2.305],
+              [b, 6.7, 2.305],
+              [a, 6.7, 2.305],
+            ],
+            stone,
+          );
+          face(
+            f,
+            'limestone',
+            [
+              [a, ya, 0],
+              [b, yb, 0],
+              [b, yb, 2.305],
+              [a, ya, 2.305],
+            ],
+            stone,
+          );
+        }
+        box(f, 'shadow', [-1.82, 7.92, 2.15], [1.82, 11.51, 2.18], navy);
+        disc(f, 0, 9.7, 2.21, 1.3, gold);
+        disc(f, 0, 9.7, 2.215, 1.16, navy);
+        for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12;
+          triangle(
+            f,
+            'metal',
+            [
+              [Math.sin(a) * 0.2, 9.7 + Math.cos(a) * 0.2, 2.23],
+              [Math.sin(a + 0.025) * 0.88, 9.7 + Math.cos(a + 0.025) * 0.88, 2.23],
+              [Math.sin(a - 0.025) * 0.88, 9.7 + Math.cos(a - 0.025) * 0.88, 2.23],
+            ],
+            gold,
+          );
+        }
+        face(
+          f,
+          'metal',
+          [
+            [-0.015, 9.73, 2.24],
+            [-0.86, 10.27, 2.24],
+            [-0.9, 10.2, 2.24],
+            [0.015, 9.67, 2.24],
+          ],
+          gold,
+        );
+        disc(f, 0, 11.97, 2.24, 0.17, gold);
+        box(f, 'wood', [-0.485, 12.25, 2.17], [0.485, 13.44, 2.2], [0.16, 0.09, 0.055]);
+        box(f, 'metal', [-0.62, 14.9, 1.09], [0.62, 16.45, 1.35], lead);
         triangle(
           f,
           'metal',
           [
-            [Math.sin(a) * 0.2, 9.7 + Math.cos(a) * 0.2, 2.23],
-            [Math.sin(a + 0.025) * 0.88, 9.7 + Math.cos(a + 0.025) * 0.88, 2.23],
-            [Math.sin(a - 0.025) * 0.88, 9.7 + Math.cos(a - 0.025) * 0.88, 2.23],
-          ],
-          gold,
-        );
-      }
-      face(
-        f,
-        'metal',
-        [
-          [-0.015, 9.73, 2.24],
-          [-0.86, 10.27, 2.24],
-          [-0.9, 10.2, 2.24],
-          [0.015, 9.67, 2.24],
-        ],
-        gold,
-      );
-      disc(f, 0, 11.97, 2.24, 0.17, gold);
-      box(f, 'wood', [-0.485, 12.25, 2.17], [0.485, 13.44, 2.2], [0.16, 0.09, 0.055]);
-      box(f, 'metal', [-0.62, 14.9, 1.09], [0.62, 16.45, 1.35], lead);
-      triangle(
-        f,
-        'metal',
-        [
-          [-0.77, 16.34, 1.44],
-          [0.77, 16.34, 1.44],
-          [0, 16.89, 1.44],
-        ],
-        lead,
-      );
-    }
-    loft(
-      out,
-      'metal',
-      [square(14.27, 6.58, 4.68), square(16.3, 4.6, 2.6), square(18.1, 3.68, 0.84)],
-      lead,
-    );
-    for (const x of [-1.83, 0, 1.83]) rod(out, x, 0, 18.08, x === 0 ? 1.45 : 1.65);
-    const tower = transform(out, 0, [-6.75, 0, -2.93]);
-    box(tower, 'limestone', [-3.775, 0, -4.3], [3.775, 30.4, 4.3], stone);
-    for (const x of [-3.595, 3.595])
-      for (const z of [-4.12, 4.12])
-        box(tower, 'limestone_raw', [x - 0.49, 0, z - 0.5], [x + 0.49, 29.9, z + 0.5], light);
-    for (const y of [9.05, 18.15, 29.85, 30.55])
-      box(tower, 'limestone_raw', [-3.85, y, -4.4], [3.85, y + 0.34, 4.4], light);
-    for (let side = 0; side < 4; side++) {
-      const f = transform(tower, (side * Math.PI) / 2),
-        z = side % 2 ? 3.781 : 4.306;
-      for (const [y, h, w] of [
-        [12.1, 4.65, 1.93],
-        [21.15, 7.05, 2.15],
-      ]) {
-        const spring = y + h * (district ? 0.72 : 1);
-        face(
-          f,
-          'shadow',
-          [
-            [-w / 2, y, z],
-            [w / 2, y, z],
-            [w / 2, spring, z],
-            [-w / 2, spring, z],
-          ],
-          [0.065, 0.068, 0.064],
-        );
-        if (district)
-          triangle(
-            f,
-            'shadow',
-            [
-              [-w / 2, spring, z],
-              [w / 2, spring, z],
-              [0, y + h, z],
-            ],
-            [0.065, 0.068, 0.064],
-          );
-      }
-    }
-    loft(
-      tower,
-      'metal',
-      [
-        [30.9, 3.53],
-        [31.68, 3.45],
-        [33.8, 2.35],
-        [35.55, 1.03],
-      ].map(([y, r]) => radialRing(y, r, r * 1.02, 8)),
-      lead,
-    );
-    for (const y of [35.4, 38.77]) {
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4,
-          b = ((i + 1) * Math.PI) / 4;
-        face(
-          tower,
-          'metal',
-          [
-            [Math.cos(a) * 1.24, y, Math.sin(a) * 1.24],
-            [Math.cos(b) * 1.24, y, Math.sin(b) * 1.24],
-            [Math.cos(b) * 1.24, y + 0.16, Math.sin(b) * 1.24],
-            [Math.cos(a) * 1.24, y + 0.16, Math.sin(a) * 1.24],
+            [-0.77, 16.34, 1.44],
+            [0.77, 16.34, 1.44],
+            [0, 16.89, 1.44],
           ],
           lead,
         );
       }
+      loft(
+        out,
+        'metal',
+        [square(14.27, 6.58, 4.68), square(16.3, 4.6, 2.6), square(18.1, 3.68, 0.84)],
+        lead,
+      );
+      for (const x of [-1.83, 0, 1.83]) rod(out, x, 0, 18.08, x === 0 ? 1.45 : 1.65);
+      const tower = transform(out, 0, [-6.75, 0, -2.93]);
+      box(tower, 'limestone', [-3.775, 0, -4.3], [3.775, 30.4, 4.3], stone);
+      for (const x of [-3.595, 3.595])
+        for (const z of [-4.12, 4.12])
+          box(tower, 'limestone_raw', [x - 0.49, 0, z - 0.5], [x + 0.49, 29.9, z + 0.5], light);
+      for (const y of [9.05, 18.15, 29.85, 30.55])
+        box(tower, 'limestone_raw', [-3.85, y, -4.4], [3.85, y + 0.34, 4.4], light);
+      for (let side = 0; side < 4; side++) {
+        const f = transform(tower, (side * Math.PI) / 2),
+          z = side % 2 ? 3.781 : 4.306;
+        for (const [y, h, w] of [
+          [12.1, 4.65, 1.93],
+          [21.15, 7.05, 2.15],
+        ]) {
+          const spring = y + h * (district ? 0.72 : 1);
+          face(
+            f,
+            'shadow',
+            [
+              [-w / 2, y, z],
+              [w / 2, y, z],
+              [w / 2, spring, z],
+              [-w / 2, spring, z],
+            ],
+            [0.065, 0.068, 0.064],
+          );
+          if (district)
+            triangle(
+              f,
+              'shadow',
+              [
+                [-w / 2, spring, z],
+                [w / 2, spring, z],
+                [0, y + h, z],
+              ],
+              [0.065, 0.068, 0.064],
+            );
+        }
+      }
+      loft(
+        tower,
+        'metal',
+        [
+          [30.9, 3.53],
+          [31.68, 3.45],
+          [33.8, 2.35],
+          [35.55, 1.03],
+        ].map(([y, r]) => radialRing(y, r, r * 1.02, 8)),
+        lead,
+      );
+      for (const y of [35.4, 38.77]) {
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4,
+            b = ((i + 1) * Math.PI) / 4;
+          face(
+            tower,
+            'metal',
+            [
+              [Math.cos(a) * 1.24, y, Math.sin(a) * 1.24],
+              [Math.cos(b) * 1.24, y, Math.sin(b) * 1.24],
+              [Math.cos(b) * 1.24, y + 0.16, Math.sin(b) * 1.24],
+              [Math.cos(a) * 1.24, y + 0.16, Math.sin(a) * 1.24],
+            ],
+            lead,
+          );
+        }
+      }
+      // Four distant support proxies retain an open lantern around the bell.
+      for (const [x, z] of [
+        [1.02, 0],
+        [-1.02, 0],
+        [0, 1.02],
+        [0, -1.02],
+      ])
+        box(tower, 'metal', [x - 0.073, 35.54, z - 0.073], [x + 0.073, 38.81, z + 0.073], lead);
+      loft(
+        tower,
+        'metal',
+        [
+          [36.4, 0.58],
+          [36.76, 0.48],
+          [37.62, 0.19],
+        ].map(([y, r]) => radialRing(y, r, r, 8)),
+        [0.34, 0.28, 0.14],
+      );
+      box(tower, 'metal', [-0.055, 37.6, -0.055], [0.055, 38.9, 0.055], lead);
+      loft(
+        tower,
+        'metal',
+        [
+          [38.81, 1.23],
+          [39.5, 1.19],
+          [40.34, 0.27],
+        ].map(([y, r]) => radialRing(y, r, r, 8)),
+        lead,
+      );
+      rod(tower, 0, 0, 40.3, 1.58);
+      box(tower, 'metal', [-0.02, 41.64, -0.02], [0.02, 43, 0.02], lead);
+      box(tower, 'metal', [-0.58, 42.55, -0.02], [0.58, 42.59, 0.02], lead);
+      const turret = transform(tower, 0, [-3.1, 0, 4]);
+      loft(
+        turret,
+        'limestone',
+        [radialRing(0, 1.02, 1.02, 8), radialRing(30.8, 0.95, 0.95, 8)],
+        stone,
+      );
+      loft(
+        turret,
+        'metal',
+        [radialRing(30.8, 1.06, 1.06, 8), radialRing(32.9, 0.02, 0.02, 8)],
+        lead,
+      );
+      if (street) return workshop(out);
+      const work = transform(out, Math.PI / 2, [-2.77, 0, -4]);
+      box(work, 'limestone', [-1.28, 0, -0.62], [1.28, 10.37, 0.64], stone);
+      loft(work, 'metal', [square(10.55, 2.84, 1.8), square(12.19, 1.6, 0.33)], lead);
+      face(
+        work,
+        'wood',
+        [
+          [-0.5, 8.32, 0.65],
+          [0.5, 8.32, 0.65],
+          [0.5, 9.96, 0.65],
+          [-0.5, 9.96, 0.65],
+        ],
+        [0.22, 0.085, 0.055],
+      );
+      const fountain = transform(out, Math.PI / 2, [-2.68, 0, -6.98]);
+      box(fountain, 'limestone', [-1.16, 0.51, -0.28], [1.16, 5.7, 0.01], stone);
+      loft(
+        fountain,
+        'limestone_raw',
+        [radialRing(0, 0.86, 0.4, 8, [0, 0.26]), radialRing(0.54, 1.13, 0.53, 8, [0, 0.26])],
+        light,
+      );
     }
-    // Four distant support proxies retain an open lantern around the bell.
-    for (const [x, z] of [
-      [1.02, 0],
-      [-1.02, 0],
-      [0, 1.02],
-      [0, -1.02],
-    ])
-      box(tower, 'metal', [x - 0.073, 35.54, z - 0.073], [x + 0.073, 38.81, z + 0.073], lead);
-    loft(
-      tower,
-      'metal',
-      [
-        [36.4, 0.58],
-        [36.76, 0.48],
-        [37.62, 0.19],
-      ].map(([y, r]) => radialRing(y, r, r, 8)),
-      [0.34, 0.28, 0.14],
-    );
-    box(tower, 'metal', [-0.055, 37.6, -0.055], [0.055, 38.9, 0.055], lead);
-    loft(
-      tower,
-      'metal',
-      [
-        [38.81, 1.23],
-        [39.5, 1.19],
-        [40.34, 0.27],
-      ].map(([y, r]) => radialRing(y, r, r, 8)),
-      lead,
-    );
-    rod(tower, 0, 0, 40.3, 1.58);
-    box(tower, 'metal', [-0.02, 41.64, -0.02], [0.02, 43, 0.02], lead);
-    box(tower, 'metal', [-0.58, 42.55, -0.02], [0.58, 42.59, 0.02], lead);
-    const turret = transform(tower, 0, [-3.1, 0, 4]);
-    loft(
-      turret,
-      'limestone',
-      [radialRing(0, 1.02, 1.02, 8), radialRing(30.8, 0.95, 0.95, 8)],
-      stone,
-    );
-    loft(turret, 'metal', [radialRing(30.8, 1.06, 1.06, 8), radialRing(32.9, 0.02, 0.02, 8)], lead);
-    const work = transform(out, Math.PI / 2, [-2.77, 0, -4]);
-    box(work, 'limestone', [-1.28, 0, -0.62], [1.28, 10.37, 0.64], stone);
-    loft(work, 'metal', [square(10.55, 2.84, 1.8), square(12.19, 1.6, 0.33)], lead);
-    face(
-      work,
-      'wood',
-      [
-        [-0.5, 8.32, 0.65],
-        [0.5, 8.32, 0.65],
-        [0.5, 9.96, 0.65],
-        [-0.5, 9.96, 0.65],
-      ],
-      [0.22, 0.085, 0.055],
-    );
-    const fountain = transform(out, Math.PI / 2, [-2.68, 0, -6.98]);
-    box(fountain, 'limestone', [-1.16, 0.51, -0.28], [1.16, 5.7, 0.01], stone);
-    loft(
-      fountain,
-      'limestone_raw',
-      [radialRing(0, 0.86, 0.4, 8, [0, 0.26]), radialRing(0.54, 1.13, 0.53, 8, [0, 0.26])],
-      light,
-    );
-  }
 
-  return grosSkyline;
-})(), { maxTriangles: 1000 });
+    return grosSkyline;
+  })(),
+  { maxTriangles: 1000 },
+);
 
 /** District architecture is authored as a complete ensemble rather than pruned ornaments. */
-export const grosDistrict = outward(function grosDistrict(out) {
-  grosSkyline(out, true);
-  // Numerals, gilded dial frames, weekday aperture and lunar hemisphere remain legible nearby.
-  const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-  const strokes = {
-    I: [
-      [0, 0, 0, 1],
-      [-0.32, 0, 0.32, 0],
-      [-0.32, 1, 0.32, 1],
-    ],
-    V: [
-      [-0.5, 1, 0, 0],
-      [0, 0, 0.5, 1],
-    ],
-    X: [
-      [-0.5, 0, 0.5, 1],
-      [-0.5, 1, 0.5, 0],
-    ],
-  };
-  for (const sign of [-1, 1]) {
-    const f = transform(out, sign === 1 ? 0 : Math.PI);
-    for (let i = 0; i < 12; i++) {
-      const a = (i * tau) / 12,
-        label = numerals[i];
-      const at = (u, v) => [
-        Math.sin(a) * (1.02 + v * 0.22) + Math.cos(a) * u,
-        9.7 + Math.cos(a) * (1.02 + v * 0.22) - Math.sin(a) * u,
-        2.25,
-      ];
-      for (let k = 0; k < label.length; k++)
-        for (const [u, v, uu, vv] of strokes[label[k]]) {
-          const cx = (k - (label.length - 1) / 2) * 0.092;
-          beam(f, 'metal', at(cx + u * 0.066, v), at(cx + uu * 0.066, vv), 0.025, 0.022, light);
-        }
-    }
-    for (const x of [-1.74, 1.74])
-      box(f, 'metal', [x - 0.095, 7.8, 2.18], [x + 0.095, 11.6, 2.26], gold);
-    for (const y of [7.74, 11.49]) box(f, 'metal', [-2.02, y, 2.17], [2.02, y + 0.095, 2.35], gold);
-    face(
-      f,
-      'shadow',
-      [
-        [-0.68, 8.03, 2.27],
-        [0.68, 8.03, 2.27],
-        [0.45, 8.53, 2.27],
-        [-0.45, 8.53, 2.27],
+export const grosDistrict = outward(
+  function grosDistrict(out, street = false) {
+    grosSkyline(out, true, street);
+    // Numerals, gilded dial frames, weekday aperture and lunar hemisphere remain legible nearby.
+    const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    const strokes = {
+      I: [
+        [0, 0, 0, 1],
+        [-0.32, 0, 0.32, 0],
+        [-0.32, 1, 0.32, 1],
       ],
-      navy,
-    );
-    sphere(f, 'metal', [-0.91, 10.23, 2.28], [0.11, 0.08, 0.045], gold, 8, 3);
-    // Four corners of the relief frame aggregate the small sculpted figures at this distance.
-    for (const x of [-2.4, 2.4]) smallBust(f, x, 12.2, 2.16, 0.7, stone);
-    for (const x of [-3.3, 3.3])
-      box(f, 'limestone_raw', [x - 0.11, 6.85, 2.12], [x + 0.11, 14.04, 2.38], light);
-    box(f, 'shadow', [-0.37, 15.1, 1.36], [0.37, 16.22, 1.4], navy);
-  }
-  const tower = transform(out, 0, [-6.75, 0, -2.93]);
-  for (let side = 0; side < 4; side++) {
-    const f = transform(tower, (side * Math.PI) / 2),
-      z = side % 2 ? 3.797 : 4.322;
-    for (const [y, h, w] of [
-      [12.1, 4.65, 1.93],
-      [21.15, 7.05, 2.15],
-    ]) {
-      box(f, 'limestone_raw', [-0.065, y, z], [0.065, y + h * 0.8, z + 0.07], light);
-      for (const x of [-w / 2, w / 2])
-        box(f, 'limestone_raw', [x - 0.075, y, z], [x + 0.075, y + h * 0.72, z + 0.07], light);
-      for (const x of [-w / 2, w / 2])
-        solidBeam(
-          f,
-          'limestone_raw',
-          [x, y + h * 0.72, z + 0.035],
-          [0, y + h, z + 0.035],
-          0.12,
-          0.08,
-          light,
-        );
-      box(f, 'limestone_raw', [-w / 2, y, z], [w / 2, y + 0.12, z + 0.1], light);
+      V: [
+        [-0.5, 1, 0, 0],
+        [0, 0, 0.5, 1],
+      ],
+      X: [
+        [-0.5, 0, 0.5, 1],
+        [-0.5, 1, 0.5, 0],
+      ],
+    };
+    for (const sign of [-1, 1]) {
+      const f = transform(out, sign === 1 ? 0 : Math.PI);
+      for (let i = 0; i < 12; i++) {
+        const a = (i * tau) / 12,
+          label = numerals[i];
+        const at = (u, v) => [
+          Math.sin(a) * (1.02 + v * 0.22) + Math.cos(a) * u,
+          9.7 + Math.cos(a) * (1.02 + v * 0.22) - Math.sin(a) * u,
+          2.25,
+        ];
+        for (let k = 0; k < label.length; k++)
+          for (const [u, v, uu, vv] of strokes[label[k]]) {
+            const cx = (k - (label.length - 1) / 2) * 0.092;
+            beam(f, 'metal', at(cx + u * 0.066, v), at(cx + uu * 0.066, vv), 0.025, 0.022, light);
+          }
+      }
+      for (const x of [-1.74, 1.74])
+        box(f, 'metal', [x - 0.095, 7.8, 2.18], [x + 0.095, 11.6, 2.26], gold);
+      for (const y of [7.74, 11.49])
+        box(f, 'metal', [-2.02, y, 2.17], [2.02, y + 0.095, 2.35], gold);
+      face(
+        f,
+        'shadow',
+        [
+          [-0.68, 8.03, 2.27],
+          [0.68, 8.03, 2.27],
+          [0.45, 8.53, 2.27],
+          [-0.45, 8.53, 2.27],
+        ],
+        navy,
+      );
+      sphere(f, 'metal', [-0.91, 10.23, 2.28], [0.11, 0.08, 0.045], gold, 8, 3);
+      // Four corners of the relief frame aggregate the small sculpted figures at this distance.
+      for (const x of [-2.4, 2.4]) smallBust(f, x, 12.2, 2.16, 0.7, stone);
+      for (const x of [-3.3, 3.3])
+        box(f, 'limestone_raw', [x - 0.11, 6.85, 2.12], [x + 0.11, 14.04, 2.38], light);
+      box(f, 'shadow', [-0.37, 15.1, 1.36], [0.37, 16.22, 1.4], navy);
     }
-  }
-  // Restore the diagonal lantern supports between the skyline's four cardinal proxies.
-  for (const a of [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4])
-    box(
-      tower,
-      'metal',
-      [Math.sin(a) * 1.02 - 0.06, 35.54, Math.cos(a) * 1.02 - 0.06],
-      [Math.sin(a) * 1.02 + 0.06, 38.81, Math.cos(a) * 1.02 + 0.06],
-      lead,
+    const tower = transform(out, 0, [-6.75, 0, -2.93]);
+    for (let side = 0; side < 4; side++) {
+      const f = transform(tower, (side * Math.PI) / 2),
+        z = side % 2 ? 3.797 : 4.322;
+      for (const [y, h, w] of [
+        [12.1, 4.65, 1.93],
+        [21.15, 7.05, 2.15],
+      ]) {
+        box(f, 'limestone_raw', [-0.065, y, z], [0.065, y + h * 0.8, z + 0.07], light);
+        for (const x of [-w / 2, w / 2])
+          box(f, 'limestone_raw', [x - 0.075, y, z], [x + 0.075, y + h * 0.72, z + 0.07], light);
+        for (const x of [-w / 2, w / 2])
+          solidBeam(
+            f,
+            'limestone_raw',
+            [x, y + h * 0.72, z + 0.035],
+            [0, y + h, z + 0.035],
+            0.12,
+            0.08,
+            light,
+          );
+        box(f, 'limestone_raw', [-w / 2, y, z], [w / 2, y + 0.12, z + 0.1], light);
+      }
+    }
+    // Restore the diagonal lantern supports between the skyline's four cardinal proxies.
+    for (const a of [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4])
+      box(
+        tower,
+        'metal',
+        [Math.sin(a) * 1.02 - 0.06, 35.54, Math.cos(a) * 1.02 - 0.06],
+        [Math.sin(a) * 1.02 + 0.06, 38.81, Math.cos(a) * 1.02 + 0.06],
+        lead,
+      );
+    if (street) {
+      pastoralPanels(out, 24);
+      for (const sign of [-1, 1]) {
+        const f = transform(out, sign === 1 ? 0 : Math.PI);
+        for (const x of [-2.86, 2.86]) {
+          circ(f, 'limestone_raw', x, 6.09, 2.39, 0.34, 0.34, 0.07, light);
+          smallBust(f, x, 5.94, 2.46, 0.55, stone);
+        }
+        lamb(f, -0.08, 5.59, 2.54, 0.62);
+        angel(f, -0.78, 5.56, 2.5, 0.67, 1);
+        angel(f, 0.78, 5.56, 2.5, 0.67, -1);
+      }
+      return;
+    }
+    const work = transform(out, Math.PI / 2, [-2.77, 0, -4]);
+    for (const x of [-1.23, 0, 1.23])
+      box(work, 'wood', [x - 0.068, 7.94, 0.65], [x + 0.068, 10.37, 0.78], [0.22, 0.085, 0.055]);
+    for (const y of [8.07, 9.11, 10.22])
+      box(work, 'wood', [-1.28, y, 0.65], [1.28, y + 0.11, 0.78], [0.27, 0.115, 0.07]);
+    const fountain = transform(out, Math.PI / 2, [-2.68, 0, -6.98]);
+    for (const x of [-1.02, 1.02])
+      box(fountain, 'limestone_raw', [x - 0.14, 0.5, 0.02], [x + 0.14, 5.31, 0.27], light);
+    face(
+      fountain,
+      'carvedstone',
+      [
+        [-0.69, 1.05, 0.14],
+        [0.69, 1.05, 0.14],
+        [0.69, 2.37, 0.14],
+        [-0.69, 2.37, 0.14],
+      ],
+      [0.23, 0.28, 0.26],
     );
-  const work = transform(out, Math.PI / 2, [-2.77, 0, -4]);
-  for (const x of [-1.23, 0, 1.23])
-    box(work, 'wood', [x - 0.068, 7.94, 0.65], [x + 0.068, 10.37, 0.78], [0.22, 0.085, 0.055]);
-  for (const y of [8.07, 9.11, 10.22])
-    box(work, 'wood', [-1.28, y, 0.65], [1.28, y + 0.11, 0.78], [0.27, 0.115, 0.07]);
-  const fountain = transform(out, Math.PI / 2, [-2.68, 0, -6.98]);
-  for (const x of [-1.02, 1.02])
-    box(fountain, 'limestone_raw', [x - 0.14, 0.5, 0.02], [x + 0.14, 5.31, 0.27], light);
-  face(
-    fountain,
-    'carvedstone',
-    [
-      [-0.69, 1.05, 0.14],
-      [0.69, 1.05, 0.14],
-      [0.69, 2.37, 0.14],
-      [-0.69, 2.37, 0.14],
-    ],
-    [0.23, 0.28, 0.26],
-  );
-  for (const x of [-0.62, 0.62]) smallBust(fountain, x, 4.1, 0.24, 0.9, stone);
-}, { maxTriangles: 4000 });
+    for (const x of [-0.62, 0.62]) smallBust(fountain, x, 4.1, 0.24, 0.9, stone);
+  },
+  { maxTriangles: 4000 },
+);
+
+// Retain the open arch with its reliefs and the complete street-level dependencies.
+export const grosStreet = outward((out) => grosDistrict(out, true), { maxTriangles: 16000 });

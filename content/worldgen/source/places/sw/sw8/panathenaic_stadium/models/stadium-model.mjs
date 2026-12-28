@@ -1,4 +1,5 @@
 /** Marble horseshoe and sunken track in the signed Athens map frame. */
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -181,7 +182,7 @@ function seats(out, stations, tier) {
     }
     span(out, a, b, lowerEnd, walkEnd, walkY, walkY, 'ledge');
     span(out, a, b, outerEnd, 1, rim, rim, 'marblePale');
-    vertical(out, 'marble', 'wall', a.outer, b.outer, a.foot, b.foot, rim, rim, outward);
+    vertical(out, 'marble', 'wall', a.outer, b.outer, tier < 3 ? Math.min(a.foot,footY) : a.foot, tier < 3 ? Math.min(b.foot,footY) : b.foot, rim, rim, outward);
     if (tier >= 1) {
       span(out, a, b, 0.984, 1, rim + 0.62, rim + 0.62, 'marble');
       vertical(
@@ -370,16 +371,30 @@ function fan(out, slot, tint, ring, y) {
     );
 }
 function arena(out, level, tier) {
-  slab(out, 'paving', 'plaza', level.arena, level.triangles, 0.028);
+  if(tier===4)slab(out, 'paving', 'plaza', level.arena, level.triangles, 0.028);
   const { rim, triangles, track, lanes } = layout.pitch;
-  slab(out, 'track', 'track', rim, triangles, 0.052);
+  if(tier===4)slab(out, 'track', 'track', rim, triangles, 0.052);
   const { left, right, turn, half, z } = track,
     centers = [left + turn, right - turn],
-    n = [10, 14, 23, 33, 45][tier];
+    n = [10,12,23,33,45][tier];
   const course = (offset) => oval(centers, z, turn - offset, half - offset, n);
   const lane = 0.78,
     fieldWidth = lanes * lane;
-  fan(out, 'sand', 'sand', course(fieldWidth), 0.062);
+  if(tier===4)fan(out, 'sand', 'sand', course(fieldWidth), 0.062);
+else {
+ // Runtime terrain and distant cameras leave too little depth precision for
+ // stacked slabs. Cut each surface to the next boundary and share the seam.
+ const paving=level.arena;
+ const trackRim=rim.map(([x,z])=>[Math.max(-121.2,x),z]);
+ const sand=oval(centers,z,turn-fieldWidth,half-fieldWidth,[4,12,23,33][tier]);
+ const band=(slot,tint,outer,inner)=>{
+    const ps=[...outer,...inner],ids=earcut(ps.flat(),[outer.length]);
+    const tris=[]; for(let j=0;j<ids.length;j+=3)tris.push(ids.slice(j,j+3));slab(out,slot,tint,ps,tris,0.052);
+ };
+ band('paving','plaza',paving,trackRim);
+ band('track','track',trackRim,sand);
+ fan(out,'sand','sand',sand,0.052);
+}
   if (tier > 0)
     for (let j = 0; j <= lanes; j++) {
       const offset = j * lane + 0.043,

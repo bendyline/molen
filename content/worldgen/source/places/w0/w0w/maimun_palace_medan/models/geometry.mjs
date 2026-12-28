@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
@@ -18,14 +19,14 @@ export const surfaces = {
     metallic: 0,
   },
 };
-const wall = [0.83, 0.68, 0.34],
-  gold = [0.82, 0.65, 0.25],
-  ivory = [0.87, 0.79, 0.53],
+const wall = [0.84, 0.56, 0.28],
+  gold = [0.81, 0.55, 0.223],
+  ivory = [0.88, 0.82, 0.67],
   base = [0.68, 0.58, 0.39];
 const green = [0.18, 0.31, 0.218],
-  dark = [0.13, 0.22, 0.175],
+  dark = [0.044, 0.082, 0.063],
   tile = [0.29, 0.26, 0.21],
-  roof = [0.23, 0.25, 0.21];
+  roof = [0.086, 0.091, 0.106];
 
 function surface(out, slot, points, intent, color) {
   const n = normalFor(...points.slice(0, 3));
@@ -38,8 +39,8 @@ function hip(out, x0, x1, z0, z1, y, h) {
     q = [x1, y, z1],
     r = [x1, y, z0],
     s = [x0, y, z0],
-    a = [x0 + 5, y + h, (z0 + z1) * 0.5],
-    b = [x1 - 5, y + h, (z0 + z1) * 0.5];
+    a = [x0 + (x1 - x0) * 0.21, y + h, (z0 + z1) * 0.5],
+    b = [x1 - (x1 - x0) * 0.21, y + h, (z0 + z1) * 0.5];
   surface(out, 'roof', [p, q, b, a], [0, 1, 0.24], tile);
   surface(out, 'roof', [s, a, b, r], [0, 1, -0.24], roof);
   for (const tri of [
@@ -115,50 +116,88 @@ function arch(out, cx, w, foot, spring, rise, z, detail) {
   }
 }
 
+// The staggered ends follow way 289494045. Keep the recorded 75.5 m
+// facade span, with the narrower carriage porch centered on the stairs.
 function palace(out, detail) {
-  box(out, 'base', [-37.75, 0, -16], [37.75, 0.55, 16], base);
-  box(out, 'plaster', [-36.5, 0.55, -14.5], [36.5, 8.92, 13], wall);
-  box(out, 'plaster', [-13.8, 0.55, -17.6], [13.8, 10.35, 15.43], gold);
-  for (const side of [-1, 1]) {
-    const lo = side < 0 ? -37.49 : 12.1,
-      hi = side < 0 ? -12.1 : 37.49;
-    box(out, 'plaster', [lo, 8.14, -15.1], [hi, 9.17, 14.14], ivory);
-    hip(out, lo, hi, -15.22, 14.14, 9.14, 2.58);
-    for (let i = 0; i < 7; i++) {
-      const x = lo + 2 + ((hi - lo - 4) * i) / 6;
-      arch(out, x, 0.94, 1.32, 3.08, 0.66, 13.025, detail);
-      arch(out, x, 1.0, 4.28, 6.42, 0.85, 13.029, detail);
-      box(out, 'plaster', [x - 1.53, 0.59, 13.02], [x - 1.34, 8.1, 13.38], ivory);
+  const blocks = [
+    [-37.75, -22, -17.65, 7.5, 4],
+    [-22, -17.5, -13.25, 1.4, 1],
+    [-17.5, -7.85, -13.25, 10, 3],
+    [9, 16.65, -14.08, 11.46, 2],
+    [16.65, 25.25, -14.08, 0.25, 2],
+    [25.25, 37.75, -16, 6, 4],
+  ];
+  for (const [lo, hi, back, face, count] of blocks) {
+    box(out, 'base', [lo, 0, back], [hi, 0.48, face], base);
+    box(out, 'plaster', [lo, 0.48, back + 0.18], [hi, 3.8, face - 0.1], ivory);
+    box(out, 'plaster', [lo, 4.18, back + 0.19], [hi, 7.83, face], wall);
+    box(out, 'trim', [lo, 3.8, back + 0.13], [hi, 4.18, face + 0.22], green);
+    box(out, 'plaster', [lo, 7.83, back - 0.12], [hi, 8.32, face + 0.39], ivory);
+    hip(out, lo, hi, back - 0.16, face + 0.42, 8.29, 2.85);
+    const step = (hi - lo) / count;
+    for (let i = 0; i < count; i++) {
+      const x = lo + (i + 0.5) * step,
+        w = step * 0.345;
+      for (const upper of [false, true]) {
+        if (!detail && !upper) continue;
+        arch(
+          out,
+          x,
+          w,
+          upper ? 4.36 : 0.63,
+          upper ? 6.3 : 2.77,
+          upper ? 1.12 : 0.69,
+          face + (upper ? 0.035 : -0.069),
+          detail,
+        );
+      }
+      if (detail) {
+        box(
+          out,
+          'plaster',
+          [x - step * 0.48, 0.41, face - 0.31],
+          [x - step * 0.39, 7.85, face + 0.24],
+          ivory,
+        );
+        box(out, 'trim', [x - w, 5.19, face + 0.108], [x + w, 5.32, face + 0.28], green);
+        if (detail > 1)
+          for (let j = -4; j <= 4; j++)
+            box(
+              out,
+              'plaster',
+              [x + (j * w) / 4 - 0.039, 4.15, face + 0.121],
+              [x + (j * w) / 4 + 0.039, 5.27, face + 0.225],
+              ivory,
+            );
+      }
     }
   }
-  hip(out, -14.1, 14.1, -17.71, 13.34, 10.31, 2.75);
-  box(out, 'plaster', [-11.83, 2.05, 14.9], [11.83, 9.63, 20.31], gold);
-  box(out, 'plaster', [-12.12, 9.39, 14.72], [12.12, 10.04, 20.86], ivory);
-  for (const x of [-7.15, 0, 7.15]) {
-    arch(out, x, 2.05, 3.08, 6.17, 1.99, 20.33, detail);
-    box(out, 'plaster', [x - 2.71, 2.35, 20.29], [x - 2.35, 9.44, 20.53], ivory);
-    const h = x === 0 ? 14.4 : 13.28,
-      rad = x === 0 ? 2.77 : 2.1;
+  box(out, 'plaster', [-9.64, 0, -23.61], [9.95, 10.65, 11.04], gold);
+  hip(out, -9.88, 10.21, -23.77, 11.26, 10.6, 2.83);
+  box(out, 'base', [-7.86, 0, 10.35], [9, 2.82, 20.75], base);
+  box(out, 'plaster', [-7.85, 2.71, 10.24], [8.99, 9.53, 20.62], wall);
+  box(out, 'trim', [-8.1, 9.36, 10.12], [9.23, 9.93, 20.94], ivory);
+  for (const x of [-5.05, 0.53, 6.11]) {
+    arch(out, x, 2.02, 2.69, 6.4, 1.98, 20.659, detail);
+    const r = x === 0.53 ? 3.82 : 2.41,
+      h = x === 0.53 ? 14.4 : 12.77;
     profile(
       out,
       [
-        [9.85, rad, rad, 'roof', roof],
-        [10.54, rad, rad, 'roof', roof],
-        [11.15, rad * 0.89, rad * 0.89, 'roof', roof],
-        [h - 0.99, rad * 0.57, rad * 0.57, 'roof', roof],
-        [h - 0.2, 0.39, 0.39, 'roof', roof],
-        [h, 0.1, 0.1, 'trim', ivory],
+        [9.89, r, r, 'trim', ivory],
+        [10.43, r, r, 'roof', roof],
+        [h - 0.84, 0.83 * r, 0.83 * r, 'roof', roof],
+        [h - 0.58, 0.43 * r, 0.43 * r, 'roof', roof],
+        [h - 0.32, 0.11, 0.11, 'roof', roof],
+        [h, 0.065, 0.065, 'trim', gold],
       ],
-      detail > 1 ? 24 : detail ? 16 : 8,
-      [x, 18.15],
+      detail > 1 ? 24 : 8,
+      [x, 15.76],
     );
   }
-  for (let step = 0; step < 8; step += detail ? 1 : 2) {
-    const w = 11.25 - step * 0.07;
-    box(out, 'base', [-w, 0, 20.03], [w, 0.33 + step * 0.235, 26.56 - step * 0.77], base);
-  }
+  for (let i = 0; i < 10; i++)
+    box(out, 'base', [-2.51, 0, 20.31], [3.18, 0.285 * (i + 1), 25.51 - i * 0.509], base);
 }
-
-export const buildSkyline = (out) => palace(out, 0);
-export const buildDistrict = (out) => palace(out, 1);
-export const buildMaster = (out) => palace(out, 2);
+export const buildSkyline = outward((out) => palace(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => palace(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => palace(out, 2), { maxTriangles: 16000 });

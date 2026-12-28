@@ -16,14 +16,15 @@ export const surfaces = {
   },
   court: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.89 },
 };
-const silver = [0.73, 0.75, 0.74],
-  steel = [0.59, 0.65, 0.65],
-  white = [0.88, 0.89, 0.85];
-const concrete = [0.53, 0.54, 0.51],
-  glass = [0.19, 0.28, 0.32],
-  seat = [0.22, 0.37, 0.5];
-const mint = [0.2, 0.47, 0.35],
-  blue = [0.21, 0.41, 0.52];
+// Bright roof and a darker centre on Sentinel-2. Use a generic cool tint for windows.
+const silver = [0.82, 0.82, 0.8],
+  steel = [0.57, 0.57, 0.56],
+  white = [0.9, 0.9, 0.88];
+const concrete = [0.5, 0.5, 0.48],
+  glass = [0.16, 0.24, 0.3],
+  seat = [0.18, 0.31, 0.42];
+const mint = [0.16, 0.4, 0.24],
+  blue = [0.15, 0.33, 0.49];
 const tau = 2 * Math.PI;
 const mix = (a, b, t) => a + (b - a) * t;
 const tint = (rgb, f) => rgb.map((x) => x * f);
@@ -40,7 +41,7 @@ function enclosure(out, segments, tier) {
     const a = (i * tau) / segments,
       b = ((i + 1) * tau) / segments;
     const dir = radial((a + b) / 2);
-    const grade = (t) => ring(t, 89, 87, 0),
+    const grade = (t) => ring(t, 89, 87, -1),
       rim = (t) => ring(t, 91.2, 89.2, 2.6);
     const deck = (t) => ring(t, 84, 82, 2.6),
       low = (t) => ring(t, 79, 77, 14.8),
@@ -95,9 +96,9 @@ function spirals(out, tier) {
     const bottom=clearance(start+0.045);
     const opposedBottom=clearance(start+0.22);
     const point = (r, side) => {
-      const a = start + 0.285 * r + side * (0.0091 + 0.0032 * r);
+      const a = start + (3*tau/64) * r + side * (0.0091 + 0.0032 * r);
       const roof=34.37 + Math.sin(a)*0.96;
-      return ring(a, 84.3 + 7.2 * r, 84.2 + 7.4 * r, mix(bottom,roof,r));
+      return ring(a, 84.3 + 7.2 * r, 84.2 + 7.4 * r, mix(bottom - 0.05,roof,r));
     };
     for (let j = 0; j < length; j++) {
       const a = j / length,
@@ -112,8 +113,8 @@ function spirals(out, tier) {
     }
     if (tier === 0) continue;
     const back = (r, side) => {
-      const a = start + 0.238 - 0.214 * r + side * 0.005;
-      return ring(a, 84.45 + 7.2 * r, 84.4 + 7.4 * r, mix(opposedBottom + 0.24,33.45,r));
+      const a = start + (2*tau/64) * (1-r) + side * 0.005;
+      return ring(a, 84.45 + 7.2 * r, 84.4 + 7.4 * r, mix(opposedBottom - 0.05,34.3+Math.sin(a)*0.96,r));
     };
     for (let j = 0; j < length / 2; j++) {
       const a = (2 * j) / length, b = (2 * (j + 1)) / length;
@@ -168,7 +169,7 @@ function crown(out, segments, rows, tier) {
   }
   const ribs = [16,32,64][tier];
   for (let i=0;i<ribs;i++) {
-    const around=0.285+i*tau/ribs;
+    const around=(3*tau/64)+i*tau/ribs;
     const pieces=tier===2?5:3;
     for (let j=0;j<pieces;j++) {
       const r=1-0.64*j/pieces,s=1-0.64*(j+1)/pieces;
@@ -176,11 +177,16 @@ function crown(out, segments, rows, tier) {
       surface(out,'lattice',[edge(r,-1),edge(r,1),edge(s,1),edge(s,-1)],[0,1,0],white);
     }
   }
-  // Generic rule: four equal closed panels, symmetric about the footprint centre.
+  // Four equal panels over the 60 by 70 m opening. Box in the overrun above
+  // the curved fixed roof to close the perimeter, carrying it down into the ring.
+  for (const side of [-1,1]) {
+    const z = side*38;
+    surface(out,'lattice',[[-36,38,z],[36,38,z],[36,42.7,z],[-36,42.7,z]],[0,0,side],steel);
+  }
   for (let panel = 0; panel < 4; panel++) {
-    const edges = [-46.95,-23.475,0,23.475,46.95];
-    const start = edges[panel] + 0.14, end = edges[panel + 1] - 0.14;
-    const point = (x, f) => [x, 45.7 - 2.62 * f * f, 38.45 * f];
+    const edges = [-36,-18,0,18,36];
+    const start = edges[panel] + 0.04, end = edges[panel + 1] - 0.04;
+    const point = (x, f) => [x, 45.7 - 3 * f * f, 38 * f];
     const n = [2, 6, 10][tier];
     for (let i = 0; i < n; i++) {
       const a = -1 + 2 * i / n, b = -1 + 2 * (i + 1) / n;
@@ -189,8 +195,12 @@ function crown(out, segments, rows, tier) {
         'silver',
         [point(start,a),point(end,a),point(end,b),point(start,b)],
         [0, 1, 0],
-        tint(silver, 0.91 + 0.023 * panel),
+        tint(silver, panel===1||panel===2?0.57:0.72),
       );
+      if(panel===0||panel===3){
+        const x=panel===0?start:end,lower=t=>[x,38,38*t];
+        surface(out,'lattice',[lower(a),lower(b),point(x,b),point(x,a)],[Math.sign(x),0,0],steel);
+      }
       if (tier > 0 && panel < 3) {
         const lower=([x,y,z])=>[x,y-0.36,z];
         const left=point(end,a),right=point(end,b);
@@ -227,7 +237,7 @@ function seating(out, segments, rows) {
   }
 }
 function lines(out, tier) {
-  box(out, 'court', [-22, 0, -30], [22, 2.59, 30], mint);
+  box(out, 'court', [-22, -1, -30], [22, 2.59, 30], mint);
   box(out, 'court', [-6.4, 2.59, -12.8], [6.4, 2.64, 12.8], blue);
   if (tier === 0) return;
   for (const x of [-5.485, -4.115, 4.115, 5.485])
@@ -241,8 +251,8 @@ function lines(out, tier) {
 // The east and south stairs are centred on the footprint axes; the west landing meets OSM footbridge 1214533539.
 function publicApproaches(out, tier) {
   box(out,'base',[-76.16,4.89,-4.9],[-69.2,5.415,13.45],concrete);
-  box(out,'base',[69.08,0,-15.8],[82.8,2.6,15.8],concrete);
-  box(out,'base',[-17.6,0,69.08],[17.6,2.58,80.15],concrete);
+  box(out,'base',[69.08,-1,-15.8],[82.8,2.6,15.8],concrete);
+  box(out,'base',[-17.6,-1,69.08],[17.6,2.58,80.15],concrete);
   if (tier>0) {
     box(out,'lattice',[-73.95,10.48,-4.5],[-69.2,10.83,16.5],white);
     box(out,'lattice',[69.2,8.04,-10.6],[73.6,8.33,10.6],white);
@@ -251,8 +261,8 @@ function publicApproaches(out, tier) {
   const steps = [2,5,11][tier];
   for (let i=0; i<steps; i++) {
     const a = i/steps, b = (i+1)/steps;
-    box(out,'base',[-18.8,-0.18,80.15+13.0*a],[18.8,mix(2.58,-0.13,a),80.15+13.0*b],concrete);
-    box(out,'base',[82.8+9.8*a,-0.47,-15.8],[82.8+9.8*b,mix(2.60,-0.39,a),15.8],concrete);
+    box(out,'base',[-18.8,-1,80.15+13.0*a],[18.8,mix(2.58,-0.13,a),80.15+13.0*b],concrete);
+    box(out,'base',[82.8+9.8*a,-1,-15.8],[82.8+9.8*b,mix(2.60,-0.39,a),15.8],concrete);
   }
   for (const port of [
     { z0:71.6, x0:-12.5, x1:12.5, sill:2.58, top:7.78, side:0 },

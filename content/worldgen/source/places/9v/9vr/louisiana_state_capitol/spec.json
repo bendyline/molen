@@ -1,0 +1,334 @@
+{
+  "id": "louisiana_state_capitol",
+  "planId": "louisiana_state_capitol",
+  "title": "Louisiana State Capitol",
+  "assetId": "molen.worldgen.structure.louisiana_state_capitol",
+  "wikidataId": "Q1783159",
+  "category": "capitol",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -91.1873745,
+    "latitude": 30.4570567
+  },
+  "visualBrief": "The limestone Art Deco skyscraper capitol of 1932 at Baton Rouge. A square tower of recessed window bays between fluted piers steps in at the shoulders to a crown with an observation deck, corner piers, pierced grilles and a glazed metal lantern under a flagpole, 137 m above the ground. It rises from a stepped base: carved friezes and slot windows flank the tall bronze entrance, two legislative wings run out with tall windows between fluted pilasters, a three-storey office block closes the rear, and broad granite steps climb to the south front between two plinths.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vr/louisiana_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Louisiana_State_Capitol_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baton_Rouge_Capitol_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Louisiana_-_Baton_Rouge_-_NARA_-_23940367.jpg",
+    "https://commons.wikimedia.org/wiki/File:Louisiana_State_Capitol_April_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Louisiana_State_Capitol_Top.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Louisiana_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped building: 104.6 m across the wings, 41 m deep; wings 34 m wide and 29 m deep, rear block 50.5 m wide, entrance recess 18.8 m wide",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "450 ft (137 m) tall, 34 stories, completed 1932, clad in Alabama limestone; granite steps bearing the names of the states; statues Patriots and Pioneers beside the entrance",
+      "source": "https://en.wikipedia.org/wiki/Louisiana_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 19.1,
+    "anchor": [
+      -91.1873745,
+      30.4570567
+    ],
+    "heading": 0.030603,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -91.1879522,
+      30.4565587,
+      -91.1867955,
+      30.4573116
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -55,
+          19
+        ],
+        [
+          -28.5,
+          19
+        ],
+        [
+          -28.5,
+          54.5
+        ],
+        [
+          28.5,
+          54.5
+        ],
+        [
+          28.5,
+          19
+        ],
+        [
+          55,
+          19
+        ],
+        [
+          55,
+          -15
+        ],
+        [
+          27.6,
+          -15
+        ],
+        [
+          27.6,
+          -27.5
+        ],
+        [
+          -27.6,
+          -27.5
+        ],
+        [
+          -27.6,
+          -15
+        ],
+        [
+          -55,
+          -15
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184469846356 in the zoom-15 tiles)",
+    "notes": "The tower axis stands at the anchor and +Z is the south front, square to the mapped wings. The site is graded level because the elevation model carries a low mound under the building."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9v/9vr/louisiana_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        20,
+        14,
+        190
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "southeast",
+      "position": [
+        130,
+        45,
+        120
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear",
+      "position": [
+        -60,
+        40,
+        -150
+      ],
+      "lookAt": [
+        0,
+        50,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "crown",
+      "position": [
+        32,
+        128,
+        48
+      ],
+      "lookAt": [
+        0,
+        108,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are read from two photographs scaled between the ground and the published 137 m; photographs suggest the tower may be up to 5 % lower for its width.",
+    "The sculpture is left plain: the two groups by the steps are bare plinths, the corner figures and eagles of the tower faceted masses, the friezes and the state seal uneven bands and panels.",
+    "The depth of the tower and the storeys of its sides are taken equal to the front, which the 1941 photograph supports.",
+    "The garden terraces, the lamp posts and the terrace wall over the lake are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.159000396728516,
+      -1.2000000476837158,
+      -25.899999618530273
+    ],
+    "max": [
+      53.159000396728516,
+      137.1999969482422,
+      53
+    ]
+  },
+  "size": [
+    106.31800079345703,
+    138.3999969959259,
+    78.89999961853027
+  ],
+  "mesh": {
+    "triangles": 17784,
+    "vertices": 35610,
+    "materials": 4,
+    "bytes": 1498180,
+    "sha256": "sha256:5cd3d39afaada470d89ac79e97d73d78015a2bbdf542cdeed49179188cf0c917"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

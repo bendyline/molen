@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.elmina_castle",
-  "inputHash": "sha256:23da932d2e153514bad47ae4c8f2b2bd191bf91332b5a64c076578b240ba0d17",
-  "sourceHash": "sha256:66df0fcd21e6424ba3e6e074c00c862aa599f5b415101ba7588cd9bc8173dd54",
-  "runtimeHash": "sha256:740dfe082613072f4128d08407c353d7efca71c5cfe0316e777b458008dd16ab",
-  "placementHash": "sha256:3aba7e54ceaabf52aa02f4912616b9594074b00adeea786ad8fc65967cc402f9",
+  "inputHash": "sha256:4f787b9295be5173b1e055a2c344103f00ff1909d246217983645e78a5c11a2a",
+  "sourceHash": "sha256:8b970006c36fe04af608a91e51de235904add1249d9fbea543ef5ac74d85b6d9",
+  "runtimeHash": "sha256:b442557b8a300173a1c525c98acfc51efefd3f3f72db174c5e6c6d599b20f0d2",
+  "placementHash": "sha256:b447b5e7181036eef9a9903b40fa0ebe2ebf29cd2ec242b7fe40d1c41eb454b4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "elmina.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "elmina.castle",
     "title": "Elmina Castle",
@@ -104,111 +110,174 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/557404221",
-    "note": "The long walls of the model lie on the mapped curtain wall (OpenStreetMap way 557404221): heading -0.70 rad, zero point in the middle of the castle. Zero stands at 0.4 m, so that the paving of the court lies 5.2 m above the sea and the highest ridge 22.4 m, as laser points of the satellite ICESat-2 have them (NASA ATL03, 2020-12-28, above EGM2008). The height is fixed because the viewer reads a terrain height before site grades, and the grade \"Elmina Castle, court, moat and shore\" lowers the ground here from about 11 m, the level of the roofs, to 2 to 7 m. Walls, gate and bridge piers reach 0.8 m below the sea's zero, under the ground on every side. The bridge ends at the mapped path southwest of the castle."
+    "note": "The long walls of the model lie on the mapped curtain wall (OpenStreetMap way 557404221): heading -0.70 rad, zero point in the middle of the castle. Zero stands at 0.4 m, so that the paving of the court lies 5.2 m above the sea and the highest ridge 22.4 m, as laser points of the satellite ICESat-2 have them (NASA ATL03, 2020-12-28, above EGM2008). The height is fixed because the viewer reads a terrain height before site grades, and the grade \"Elmina Castle, court, moat and shore\" lowers the ground here from about 11 m, the level of the roofs, to 2 to 7 m. The entrance is on the southwest side beside the eight-sided tower, as open photographs show it: the drawbridge starts at the mapped outer wall (way 136939031), level with the path outside at about 7 m, and the way runs over two grass moats at 4.0 and 3.1 m. Walls, piers and the low outer wall reach 0.8 m below the sea's zero, under the ground on every side."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "elmina.castle",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "elmina.castle",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -40.1,
-    "baseElevation": 0.4,
-    "groundAtAnchor": 3.81,
-    "siteGrades": [
-      "Elmina Castle, court, moat and shore"
-    ],
-    "planM2": 6409,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.489,
-      "modelOutsideMapped": 0.5,
-      "centroidOffsetM": 14.5,
-      "buildings": [
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/541676273",
-          "id": 35184913765105,
-          "areaM2": 1488,
-          "covered": 0.94
-        },
-        {
-          "osm": "way/541676279",
-          "id": 35184913765111,
-          "areaM2": 538,
-          "covered": 0.97
-        },
-        {
-          "osm": "way/541676277",
-          "id": 35184913765109,
-          "areaM2": 442,
-          "covered": 1
-        },
-        {
-          "osm": "way/541676275",
-          "id": 35184913765107,
-          "areaM2": 260,
-          "covered": 1
-        },
-        {
-          "osm": "way/541676280",
-          "id": 35184913765112,
-          "areaM2": 166,
-          "covered": 1
-        },
-        {
-          "osm": "way/541676278",
-          "id": 35184913765110,
-          "areaM2": 160,
-          "covered": 1
-        },
-        {
-          "osm": "way/541676281",
-          "id": 35184913765113,
-          "areaM2": 124,
-          "covered": 1
-        },
-        {
-          "osm": "way/541676276",
-          "id": 35184913765108,
-          "areaM2": 107,
-          "covered": 1
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6ec5f5877e8a762a487486c39fc2db99ff2ecd30b224bf1dbe2aeba26d6d3568",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1a57cb8645ab89d0b53aaef01ba5e0a11095695a9e0d942be07d0ebde289b2b7",
+          "camera": {
+            "eye": [
+              0,
+              800.4,
+              0
+            ],
+            "look": [
+              0,
+              9.200000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:93a76b685292dac742c9005211dd40e509a01e8cf78925db95135e94228615e8",
+          "camera": {
+            "eye": [
+              -72.4776025489494,
+              105.86800000000001,
+              232.34681541341715
+            ],
+            "look": [
+              0,
+              9.200000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:59780af451b39051cb1fbf8b0e803efa619273b4656194dfd19b61dd0036aadc",
+          "camera": {
+            "eye": [
+              72.4776025489494,
+              105.86800000000001,
+              -232.34681541341715
+            ],
+            "look": [
+              0,
+              9.200000000000001,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.37,
-      "gapP95": -2.95,
-      "gapMax": -2.72,
-      "zeroMin": -4.33,
-      "zeroP50": -3.17,
-      "zeroMax": -1.52,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0.4,
-      "groundAtAnchor": 3.81,
-      "gapP50": -4.37,
-      "gapMax": -2.72,
-      "zeroMin": -4.33,
-      "zeroP50": -3.17,
-      "zeroMax": -1.52,
-      "floatingRimShare": 0
+    "isolated": {
+      "fixtureHash": "sha256:4ac2686c87efa7c13323cd0a2d87b512ea663cf9cd3fa8de1676095f04200933",
+      "inspectedFrames": [
+        {
+          "path": "south.png",
+          "hash": "sha256:17bdb4849a9e9e5d2e672e0bbe48c8058dd007325437a4f86bd3a5b690159177",
+          "camera": {
+            "eye": [
+              -88.97386805205306,
+              5.9,
+              151.85404441059794
+            ],
+            "look": [
+              0,
+              3.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:2ca53b6c41210f75a9d00aad90a886edfed1f724c571f9e3a45c903ffc9b8e51",
+          "camera": {
+            "eye": [
+              88.97386805205306,
+              5.9,
+              -151.85404441059794
+            ],
+            "look": [
+              0,
+              3.9,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The cutout along the castle in OpenStreetMap, way/136939031 grown by 1 m, still takes away all eight mapped blocks of the castle, and nothing else lies inside it. The earlier finding was the position: the model was turned about 11 degrees too far and its south bastion stood outside the castle. Mended on 25 December: the long walls now lie on the mapped curtain wall, way/557404221, with a heading of -0.70 rad; the outline of the model covers the mapped castle with an overlap of about 0.89, before 0.57. The 0.49 of the measuring tool compares the whole castle with its mapped roofs only and leaves out the courts. The ground was wrong too: both terrains held the roofs, about 11 m, as ground. The site grade \"Elmina Castle, court, moat and shore\" now follows laser points of ICESat-2 (open ground 1.7 to 2.1 m north of the castle, 6.5 to 7.1 m before the southwest wall, 2.4 to 2.8 m at the shore) and stays just above the lagoon and the sea as the explorer draws them. The model stands at a fixed height of 0.4 m above the sea. Before, up to 14.9 m stood open under 4 percent of the rim; now the foot of the walls lies at least 2.7 m in the ground on both terrains, and nothing floats. Six views in the explorer were looked at, one of them blocked by a tree: the bridge lies on the ground before the gate, and walls and bastions come out of the grass closed on the west, south and east side and, where the trees leave it free, on the north side."
+  "checks": {
+    "featureIds": [
+      35184913765105,
+      35184913765107,
+      35184913765108,
+      35184913765109,
+      35184913765110,
+      35184913765111,
+      35184913765112,
+      35184913765113
+    ],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 25,
+        "below": 25,
+        "maxEmbed": 7.692870790432494,
+        "minY": -0.8000000715255737
+      },
+      {
+        "half": 1,
+        "probes": 45,
+        "below": 45,
+        "maxEmbed": 7.89997124671936,
+        "minY": -0.8000000715255737
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        -7.89997124671936,
+        -4.843994680538117,
+        -2.7598048755023683
+      ],
+      "regional": [
+        -7.89997124671936,
+        -4.843994680538117,
+        -2.7598048755023683
+      ]
+    },
+    "mapFrameHash": "sha256:f6b3ad880156324da528ac3bc9baac777533045c429972912bc927a18fdd7fcd",
+    "lowerSamples": 70,
+    "base": 0.4,
+    "grades": [
+      "Elmina Castle, court, moat and shore"
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16261-15920",
+      "hash": "sha256:2f8b85d7fd9d94ad18cc154e379b2a141151645af8eab69d1e913c5828d7452c"
+    },
+    {
+      "path": "world-13-4065-3980",
+      "hash": "sha256:35938d105b5957aa610a326528a196684897d9108551e0c48cd04294c0b41eac"
+    },
+    {
+      "path": "terrarium-14-8130-7960",
+      "hash": "sha256:aa7af8cd98155011262c74270d1f4b97aa03a1b9e8851c324412c955aa32d4b0"
+    }
+  ],
+  "notes": "The bastions run northwest to southeast within the outline of way 136939031. The eight mapped castle blocks follow the courtyard and the two principal wings. The bridge faces the landward approach, and the sea wall closes against the shore. The lowest perimeter vertices reach at least 2.75 m into both graded surfaces."
 }

@@ -5,65 +5,209 @@
   "sourceHash": "sha256:791ad101f01d43d27ba0127e259d4d79e190e0b86dac6e77156cb4fa54e7e507",
   "runtimeHash": "sha256:88cc57649668d7d4f9692c0cda0aa0901e0e0b9f0af8f199881b6c71af17dd11",
   "placementHash": "sha256:15134dd72464721443b2bffb73b9d4605b1cb50e6beda7fef4d57019b6c26968",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "ahlden-house",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "ahlden-house",
-    "status": "preview",
+  "entry": {
+    "id": "ahlden-house",
+    "title": "Ahlden House",
+    "asset": "molen.worldgen.structure.ahlden_house",
+    "anchor": [
+      9.557983891138411,
+      52.75922733428769
+    ],
+    "heading": -0.08142881191059088,
     "datum": "terrain",
-    "heading": -4.7,
-    "baseElevation": 25.34,
-    "groundAtAnchor": 25.02,
-    "siteGrades": [],
-    "planM2": 1101,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.967,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0,
-      "buildings": [
-        {
-          "osm": "way/98004656",
-          "id": 35184470093488,
-          "areaM2": 1065,
-          "covered": 1
-        }
-      ]
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        9.557676845922312,
+        52.75924249837139
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed western gateway approach before independent terrain acquisition. Threshold/hidden footings/host contact approximate."
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.02,
-      "gapP95": 0.87,
-      "gapMax": 1.16,
-      "zeroMin": -0.07,
-      "zeroP50": 0.37,
-      "zeroMax": 1.51,
-      "floatingRimShare": 0.16
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 25.37,
-      "groundAtAnchor": 25.13,
-      "gapP50": -0.01,
-      "gapMax": 1.15,
-      "zeroMin": -0.11,
-      "zeroP50": 0.34,
-      "zeroMax": 1.5,
-      "floatingRimShare": 0.15
-    }
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/98004656",
+    "note": "Exact native U-shaped residence/open court with two real western through-passages, joined roof ranges and photo-controlled timber/brick/casement/portal forms. Heights/hidden bays/roof joins and host grade approximate. Bridge/river/park excluded."
   },
-  "notes": "The mapped house, way 98004656 (1,065 m2), now goes; the model has the same U with its court open to the east, overlap 0.97 with the centers together. The single building to the north-east stays, and the drive ends before the western gateway. The west front fits the ground within 0.25 m. Toward the river side the ground falls, and the foundation is only 0.35 m deep: the end of the north-east wing hangs 0.4 to 1.16 m over it along 31 m of wall, and the end of the south-east wing 0.1 to 0.2 m. Both terrains agree. The foundation should go to about 1.8 m below the model's zero."
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.967,
+        "modelOutsideMapped": 0.03,
+        "centroidOffsetM": 0,
+        "buildings": [
+          {
+            "osm": "way/98004656",
+            "id": 35184470093488,
+            "areaM2": 1065,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
+    },
+    "siteGrade": {
+      "name": "Ahlden House — level ground beneath the building",
+      "anchor": [
+        9.557983891138411,
+        52.75922733428769
+      ],
+      "heading": -0.08142881191059088,
+      "bounds": [
+        -30,
+        -30,
+        29,
+        30
+      ],
+      "blend": 20,
+      "elevation": 25.3,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u1/u1q/ahlden_house/placement-report.json",
+      "basis": "Level the courtyard and two wings at the gate height of 25.3 m, rounded from the planet sample of 25.34 m. The short foundations previously ended above the slope at the northeast wing. Estimated level. Allow 10 m outside the rounded model bounds."
+    },
+    "gridWidthMeters": 113,
+    "original": {
+      "foundationPlanet": [
+        -0.35278497876629444,
+        0.06657819769793605,
+        1.1485095885475403
+      ],
+      "foundationRegional": [
+        -0.4577095031920635,
+        0.049415468570487064,
+        1.1410462727865252
+      ],
+      "base": 25.339431283611475,
+      "baseR": 25.373331703687654,
+      "structure": 25.339431283611475,
+      "modelMin": 24.98943128957194,
+      "modelMax": 40.45943116917056,
+      "planetGaps": [
+        -0.35278497876629444,
+        0.06657819769793605,
+        1.1485095885475403
+      ],
+      "regionalGaps": [
+        -0.4577095031920635,
+        0.049415468570487064,
+        1.1410462727865252
+      ],
+      "baseVertices": 972,
+      "mappedParts": 2,
+      "nearby": 2
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.3499999940395355,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        -0.3499999940395355,
+        0,
+        0
+      ],
+      "base": 25.300025939941406,
+      "baseR": 25.300025939941406,
+      "structure": 25.300025939941406,
+      "modelMin": 24.95002594590187,
+      "modelMax": 40.42002582550049,
+      "planetGaps": [
+        -0.3499999940395355,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        -0.3499999940395355,
+        0,
+        0
+      ],
+      "baseVertices": 972,
+      "mappedParts": 2,
+      "nearby": 2
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:5df4d862f52c0b7fbfbf85babfe839e4dda2ff2379441ef6b9e5db28b270be84"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:1663c1645318c0490d741a981478f8708bc6848529289b67528ae4e4e6ec7f06"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:05dc96710665ddc71e7d3f448b936cae7df2ca4c338141c8633619e4515f4c9b"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:5a97ca2a3edb661028049df0b0a8d609c7a5faa8003ab8b23e407e166ff7693d"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:2a37b55b6e84d62951ed4c6cf774f52da3782c162f700049fb36317f7d8d9c5c"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:7a3dba0c83dc6541a1c7edf4830c866399a1ce88770704bdc546b6e214811144"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17253-10710",
+        "hash": "sha256:352a392400157276bdfb8b725fb7bec52988ba0eaf3601fcd7453dbb35d4658e"
+      },
+      {
+        "path": "hd-15-17254-10710",
+        "hash": "sha256:cae86e8c5134edbd71be2b16fcd131c48ad27d72e2adeb0a2160402809a5b053"
+      },
+      {
+        "path": "world-13-4313-2677",
+        "hash": "sha256:487ced14d6f782308b039ed2a99fccd696f13e8d0f71d87edb0064adf4fac616"
+      },
+      {
+        "path": "terrarium-14-8626-5355",
+        "hash": "sha256:71ae11f22d3aec8ad1285013fd31a32f651ff40e0e785ee0ca3382d0da7693ee"
+      },
+      {
+        "path": "terrarium-14-8627-5355",
+        "hash": "sha256:62af2846ef37090e61f185ce7a73a4c39b1f6b2143507629b9be8800a08aac33"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "Way 98004656 follows the three wings. The plan shows the court opening east and a separate building northeast of it. The gate is still open in the west view. Both isolated sides show the timbered wings meeting the level court, with 35 cm of foundation now below the surface on each grid."
 }

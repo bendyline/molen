@@ -43,8 +43,8 @@ function curtain(out, min, max, z, y, top, detail, back) {
 }
 function clerestory(out, detail) {
   const wide = 36.3,
-    deep = 25.8,
-    z = -14.65;
+    deep = 17.8,
+    z = -5.65;
   const ring = [
     [-wide, z + deep],
     [wide, z + deep],
@@ -82,11 +82,11 @@ function clerestory(out, detail) {
   );
 }
 function museumSide(out, side, detail) {
-  const min = side < 0 ? -83.5 : 50.5,
-    max = side < 0 ? -50.5 : 83.5;
-  abox(out, 'walls', [min, 2.12, -65], [max, 23.9, 24.7], wall[side < 0 ? 1 : 2]);
-  abox(out, 'walls', [min - 0.21, 22.29, -65.3], [max + 0.21, 24.42, 25.0], wall[0]);
-  abox(out, 'roof', [min - 0.11, 24.43, -65.18], [max + 0.11, 24.68, 24.85], roof);
+  const min = side < 0 ? -78.5 : 50.5,
+    max = side < 0 ? -50.5 : 78.5;
+  abox(out, 'walls', [min, 2.12, -30], [max, 23.9, 24.7], wall[side < 0 ? 1 : 2]);
+  abox(out, 'walls', [min - 0.21, 22.29, -30.3], [max + 0.21, 24.42, 25.0], wall[0]);
+  abox(out, 'roof', [min - 0.11, 24.43, -30.18], [max + 0.11, 24.68, 24.85], roof);
   abox(out, 'walls', [min, 2.12, 21.9], [max, 13.84, 30.59], wall[3]);
   if (detail === 'skyline') return;
   const n = detail === 'master' ? 7 : 4;
@@ -96,8 +96,8 @@ function museumSide(out, side, detail) {
   }
 }
 function make(out, detail) {
-  abox(out, 'ground', [-86, 0, -67], [86, 2.12, 33], gray);
-  abox(out, 'walls', [-52, 2.12, -65], [52, 24.39, 24.02], wall[1]);
+  abox(out, 'ground', [-80, 0, -31], [80, 2.12, 33], gray);
+  abox(out, 'walls', [-52, 2.12, -30], [52, 24.39, 24.02], wall[1]);
   abox(out, 'walls', [-65.4, 22.2, 15.8], [65.4, 25.8, 38.08], wall[2]);
   abox(out, 'roof', [-65.47, 25.76, 15.62], [65.47, 26.07, 38.13], roof);
   for (const side of [-1, 1]) museumSide(out, side, detail);
@@ -112,7 +112,7 @@ function make(out, detail) {
       gray,
     );
   curtain(out, -49, 49, 24.07, 2.12, 21.98, detail, false);
-  curtain(out, -43, 43, -65.08, 2.12, 20.12, detail, true);
+  curtain(out, -43, 43, -30.08, 2.12, 20.12, detail, true);
   const n = detail === 'master' ? 17 : detail === 'district' ? 13 : 9;
   for (let i = 0; i < n; i++) {
     const x = -59.5 + (i * 119) / (n - 1),

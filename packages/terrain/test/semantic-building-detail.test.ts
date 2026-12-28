@@ -795,13 +795,23 @@ describe('building detail in a terrain package', () => {
   });
 
   it('draws the detail level’s roads where the pyramid reaches it, and the coarse roads above', async () => {
-    const render = async (maxLevel: number, level: number) => {
+    const render = async (maxLevel: number, level: number, editRoads = false) => {
       const pkg = descriptor();
       pkg.tileMatrix.maxLevel = maxLevel;
       let rendered: TerrainSemanticTile | undefined;
       const opened = await createTerrainPackageSemanticLayers(pkg, {
         featuresArchive: archive(0, 9, 'coarse'),
         buildingDetailArchive: archive(11, 11, 'detail'),
+        transformFeatures(tile, address, sourceMaxLevel) {
+          if (!editRoads || address.level !== sourceMaxLevel) return tile;
+          return {
+            ...tile,
+            transportation: tile.transportation.map((road) => ({
+              ...road,
+              name: `${road.name} at ${address.level}/${address.x}/${address.z}`,
+            })),
+          };
+        },
         decoder: {
           decode(data, context) {
             const tile = tileWith([]);
@@ -845,6 +855,10 @@ describe('building detail in a terrain package', () => {
     expect(await render(11, 10)).toEqual(['Main Road']);
     // A pyramid that stops short of the detail level never asks for detail roads.
     expect(await render(10, 10)).toEqual(['Main Road']);
+    // Host edits see each source's native tile before its roads are cut to the render tile.
+    expect(await render(12, 10, true)).toEqual(['Main Road at 9/3/3']);
+    expect(await render(12, 11, true)).toEqual(['Side Street at 11/6/6']);
+    expect(await render(12, 12, true)).toEqual(['Side Street at 11/3/3']);
   });
 
   it.each([

@@ -13,7 +13,8 @@ import { box, quad } from '../../../../../../../../packages/worldgen/scripts/str
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
-  roof: { slot: 'roof', graph: 'metal_stainless_beadblasted', roughness: 0.57, metallic: 0.18 },
+  // The photo shows pale silver panels even in shade. Retain diffuse light without a sky probe.
+  roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.7, metallic: 0.1 },
   wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.84, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.62, metallic: 0.12 },
   glass: {

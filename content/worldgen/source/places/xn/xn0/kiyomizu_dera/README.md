@@ -36,3 +36,7 @@ The Buddhist temple on the wooded slope of the Eastern Hills: the main hall unde
 - The Jishu shrine on the hill behind the main hall and the temple offices are left to the World.
 - The carvings, the painted patterns on the beams and the interior are simplified or left out; the heights of the smaller halls are read from photographs.
 - The slope is graded from 5 m lidar terrain sampled every 7 m, so banks and retaining walls below the terrace are smoother than they are.
+
+## Preview ground
+
+The preview samples the [Qualla world 2026-10 height grid](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13. It applies the Kiyomizu-dera, Kyoto correction in Earth site-grades.json from the Geospatial Information Authority of Japan DEM5A, under GSI terms of use. The 513 by 513 grid spans 302 m, rotated to the model axes and relative to 115.4 m above sea level. The placement report records the source tile hashes and the two height checks.

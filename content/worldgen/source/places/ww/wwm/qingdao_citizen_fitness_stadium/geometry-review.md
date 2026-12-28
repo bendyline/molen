@@ -1,5 +1,9 @@
 # Qingdao Citizen Fitness Center stadium geometry review
 
+The 2026-12-27 revision fits both roof rings to OpenStreetMap relation 19986461 and replaces the approximate campus position with the center of its outer way. See [current review](qa.json) and [placement evidence](placement-report.json) for the revised stadium.
+
+## Original draft review (superseded)
+
 Inspected the helical outer shell and saddle rim from plaza and high oblique views. The open bowl, alternating gold and blue stands, blue track with lane markings and green football pitch remained legible at district and finer levels. Corrected stand and track surface winding before the final comparison. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
 
 | Model or evidence | Review result |

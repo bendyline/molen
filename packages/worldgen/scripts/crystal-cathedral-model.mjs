@@ -52,8 +52,7 @@ const source = new URL(
 const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const rec = frame.reconstruction,
   floor = rec.floorY;
 const palette = {
@@ -115,7 +114,7 @@ export function crystalCathedralGround(x, z) {
     fit.datumMeters
   );
 }
-function writer(out, d) {
+function writer(out) {
   return (slot, p, direction, colorOverride) => {
     p = p.map((v) => v.map(Math.fround));
     if (direction) {
@@ -127,10 +126,8 @@ function writer(out, d) {
       }
     }
     const _normal = direction ?? normalFor(p[0], p[1], p[2]);
-    const tint = colorOverride ?? colors[slot];
+    const color = colorOverride ?? colors[slot];
     // Shared window-slot materials render untinted; match their mean at skyline distance.
-    const color =
-      d === 0 ? (slot === 'glass' ? means.glass : tint.map((v, k) => v * means[slot][k])) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -254,7 +251,7 @@ function masked(out, holes) {
 }
 function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
   const hs = holes.map((h) => prepareOpening(h, 0, d === 2 ? 1 : d)),
-    face = writer(masked(out, hs), d);
+    face = writer(masked(out, hs));
   const apertureBounds = (h) => {
     const p = h.ring.flatMap((q) => [h.point(...q, -h.depth / 2), h.point(...q, h.depth / 2)]);
     return [0, 1, 2].map((k) => [Math.min(...p.map((q) => q[k])), Math.max(...p.map((q) => q[k]))]);
@@ -290,7 +287,7 @@ function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
       (p) => (typeof b === 'function' ? b(p) : floor + b),
       () => floor + t,
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      colors[slot],
     );
   }
 }
@@ -525,7 +522,7 @@ function pavilionDoor() {
 export const crystalCathedralPavilionDoor = pavilionDoor;
 function bandedWall(out, d, r, heights, holes = []) {
   const hs = holes.map((h) => prepareOpening(h, 0, d === 2 ? 1 : d)),
-    face = writer(masked(out, hs), d);
+    face = writer(masked(out, hs));
   for (let i = 0; i < r.length; i++) {
     const j = (i + 1) % r.length,
       f = faceFrame(r, i);
@@ -546,7 +543,7 @@ function bandedWall(out, d, r, heights, holes = []) {
       () => floor + 0.4,
       () => floor + 40,
       [h],
-      d === 0 ? colors.frame.map((v, k) => v * means.frame[k]) : colors.frame,
+      colors.frame,
     );
 }
 function portal(face, h, d) {
@@ -694,7 +691,7 @@ function build(out, d) {
       emit(args);
     },
   };
-  const face = writer(out, d),
+  const face = writer(out),
     es = entries();
   solid(face, main, footing, 0.4, 'concrete');
   bandedWall(out, d, star, e.perimeterHeights, [es[1]]);

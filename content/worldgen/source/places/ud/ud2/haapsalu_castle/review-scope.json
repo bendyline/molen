@@ -1,0 +1,90 @@
+{
+  "fidelityTarget": "medium-fi",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "paletteSrgb": {
+      "stone": "#e4d9c0",
+      "roof": "#575c62",
+      "metal": "#41484d",
+      "plaster": "#e7ded0",
+      "glass": "#4d6178",
+      "wood": "#856650",
+      "paving": "#c4c0b6"
+    },
+    "colorEncoding": "sRGB decoded to linear COLOR_0",
+    "flatSurfaceMeansLinear": {
+      "stone": [
+        0.448499,
+        0.44907,
+        0.375753
+      ],
+      "metal": [
+        0.908889,
+        0.908889,
+        0.908889
+      ],
+      "roof": [
+        0.908889,
+        0.908889,
+        0.908889
+      ],
+      "plaster": [
+        0.856015,
+        0.827728,
+        0.727643
+      ],
+      "wood": [
+        0.825128,
+        0.825128,
+        0.825128
+      ],
+      "paving": [
+        0.689355,
+        0.675093,
+        0.630521
+      ]
+    },
+    "materialBudget": 7,
+    "identityFeatures": [
+      "Roofed nave with round projecting baptismal chapel",
+      "Tall round clock tower and curved pointed roof beside roofless upper castle",
+      "Open mapped ring-wall enclosure and black folded contemporary stairways"
+    ]
+  },
+  "mediumFiContext": {
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.catalog.swedish_cottage"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/haapsalu-castle-model.mjs",
+    "export": "buildHaapsaluSkyline",
+    "errorMeters": 1,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.1
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    }
+  }
+}

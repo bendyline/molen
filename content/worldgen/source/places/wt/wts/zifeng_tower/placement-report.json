@@ -5,6 +5,12 @@
   "sourceHash": "sha256:b800473ad20c775bf3e76abbdf11663f48982de280e4b5278fd81a215b7055ba",
   "runtimeHash": "sha256:c24cd90c63304da950c2e26149f405e55daa53206a38d61d7d5f05dcbb3a4281",
   "placementHash": "sha256:4140adf0bb76d42d68f7709e27405a378aec2594f49f4ef49b00a25d74183f6a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "zifeng.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "zifeng.tower",
     "title": "Zifeng Tower",
@@ -27,23 +33,70 @@
     "source": "https://www.openstreetmap.org/way/140809508",
     "note": "Fresh public OSM API2026-10-10 confirms exactQ382121 triangular tower140809508 and independent44m podium951598027 unchanged. Added independently mapped99.5m northwestern office annex951598028 matches architect photos04/05. Retain anchor[118.778097035,32.062672026],heading-1.021815308253rad. Native+X southeast,+Z southwest,-X northwest. Non-symmetric triangular corner sequence and northwestern annex fix signed alignment, corroborated by actual architect whole views with annex and landscape architect south/DrumTower streetscape photograph. Crown offsets, facade seam phase and floor heights remain reconstructed rather than a measured facade/crown survey; they are checked for whole-view agreement from southwest and northwest. No exact entrance control; groundY0contact, street slope unmeasured. Accept ground plan2m/1degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "zifeng.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "zifeng.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": -58.5,
-    "baseElevation": 20.07,
-    "groundAtAnchor": 20.07,
-    "siteGrades": [],
-    "planM2": 9199,
-    "footprint": {
+    "headingRadians": -1.021815308253,
+    "siteGrades": [
+      "Zifeng Tower — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:a81be1d27f1b48fd01d73291ca144d49177d0b39e34ae3f777172e791623b246",
+    "sizeMeters": 285,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 20.066,
+      "regionalBaseMeters": 20.064,
+      "vertices": 915,
+      "planetGapMeters": [
+        -4.877,
+        -1.517,
+        2.287
+      ],
+      "regionalGapMeters": [
+        -5.01,
+        -1.396,
+        2.022
+      ]
+    },
+    "after": {
+      "baseMeters": 20.1,
+      "regionalBaseMeters": 20.1,
+      "vertices": 915,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.981,
       "modelOutsideMapped": 0.02,
@@ -68,36 +121,50 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.75,
-      "gapP95": 2.19,
-      "gapMax": 2.71,
-      "zeroMin": -4.88,
-      "zeroP50": -1.75,
-      "zeroMax": 2.71,
-      "floatingRimShare": 0.21
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 20.06,
-      "groundAtAnchor": 20.06,
-      "gapP50": -1.36,
-      "gapMax": 2.15,
-      "zeroMin": -5.02,
-      "zeroP50": -1.36,
-      "zeroMax": 2.15,
-      "floatingRimShare": 0.25
     }
   },
-  "notes": "The setting takes away the three mapped buildings of the complex: the tower (way 140809508, 1,914 m2), the podium (951598027, 7,114 m2, 44 m high) and the northwest office block (951598028, 99.5 m high). The model has all three, overlap 0.981 with a centre offset of 0.2 m, and no neighbour is touched. The daily map of October 2026 draws the complex anew, with a podium part of 22 m that reaches some 3,000 m2 beyond this model; when the planet tiles are renewed this must be looked at again. Pending for the ground: it falls from northeast to west through the plan, 1.7 to 4.9 m over the base along the north and northeast sides and 1.1 to 2.7 m under it along the west and northwest front, where a fifth of the rim hangs in the air; the model has no foundation. The streets lie at 18.3 to 19.5 m in the west, 21 m in the south and east and 23.3 m in the north, with the base at 20.1 m. No open bare-ground model was found for the city."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-6798-3325",
+        "hash": "sha256:66625a43c1abcf86773384ceb51e86f749a9b4354836c4231079026d8c34006f"
+      },
+      {
+        "path": "world-13-6798-3324",
+        "hash": "sha256:1e41ebde2b6b8967a8ec94d9c82d4947fb64c00acdbcf94b4f74a2fde5860b3c"
+      },
+      {
+        "path": "hd-15-27195-13300",
+        "hash": "sha256:0b1d78b7d5a2390e7b08007533a222a328188325fc8db8cc1023278e678c60ac"
+      },
+      {
+        "path": "14-13597-6650.png",
+        "hash": "sha256:6c8b0cbe7385af02ff1b2c81a3db94e1bcd74839243b87c810b7d1faa3efe2c4"
+      },
+      {
+        "path": "14-13597-6649.png",
+        "hash": "sha256:3599ef2930f1a416f058b109546400fb0a572d14a400674d49de30388c043f9f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:58697b6b996d928eb165e4c7c51a3a6d5d9f7862afee78df353a6b3028dbae24"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:fff98161ac91fc11a7563645555ec6ae37c5333484b69ad307a9797570a1e58d"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:ff5f57972338fc670ea666eeeeb1260b5f07a83ee2483e4c96d5651dca468c59"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:d8561d83a64eace6038b8cab1f19fd5586a4ac3905cffae823de809ad1eb47c0"
+      }
+    ]
+  },
+  "notes": "The northwest annex, main tower and angled podium trace OSM ways 951598028, 140809508 and 951598027 respectively. Both obliques show the podium meeting the new grade, including its notched corners. This fit applies to the current release. Revisit the enlarged podium outline when the map tiles change."
 }

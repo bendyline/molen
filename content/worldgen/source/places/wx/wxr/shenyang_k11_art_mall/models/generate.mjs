@@ -32,6 +32,8 @@ const {
   anchor,
   heading,
   headingBasis,
+  placement,
+  mediumFiContext,
   brief,
   facts,
   limits,
@@ -74,7 +76,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert.equal(min[1], Math.fround(-1.6 * 0.96));
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -124,7 +126,8 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
+    ...placement,
     anchor,
     heading,
     groundModelY: 0,
@@ -146,6 +149,7 @@ await json('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,
+  mediumFiContext,
   qaCameras: cameras,
   importOptions: { optimize: false },
   mesh: {

@@ -1,0 +1,308 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.geisel_library",
+  "inputHash": "sha256:780214d1089a36d4e6c35b8897386903f0f7e8817a6c1e74ea4788fc67f4075e",
+  "sourceHash": "sha256:1feed4b35a7ff8a08a5c2aa7df882dfeb55551a3147dea10c69a59213a300c7d",
+  "runtimeHash": "sha256:37016909163e3b7991912c21833189131113fdba081291605218a9ce9e91bc33",
+  "placementHash": "sha256:02c39380fd9fae99ee08bf24ba4b5bba957002a0863fa5171a3531449ed2056c",
+  "entry": {
+    "id": "geisel.library",
+    "title": "Geisel Library",
+    "asset": "molen.worldgen.structure.geisel_library",
+    "anchor": [
+      -117.2375793,
+      32.8811377
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 118.05,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q962291",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.5,
+          -38.5
+        ],
+        [
+          18.9,
+          -38.5
+        ],
+        [
+          18.9,
+          -34
+        ],
+        [
+          34.5,
+          -34
+        ],
+        [
+          34.5,
+          -18.9
+        ],
+        [
+          39.3,
+          -18.9
+        ],
+        [
+          39.3,
+          31.5
+        ],
+        [
+          16,
+          31.5
+        ],
+        [
+          16,
+          34.2
+        ],
+        [
+          -15,
+          34.2
+        ],
+        [
+          -15,
+          31.5
+        ],
+        [
+          -39.5,
+          31.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -117.2380018,
+      32.88083,
+      -117.2371589,
+      32.8814841
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/159385495",
+    "note": "The outline takes the mapped tower and its parts out and holds the terrace. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -117.2375793,
+      32.8811377
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -10.81,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -10.81,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -9.89,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -9.89,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -3.91,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -3.91,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -2.99,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -2.99,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          2.99,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          2.99,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          3.91,
+          19.15,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          3.91,
+          16,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.1999956369400024,
+          "half": -1,
+          "probes": 34,
+          "below": 34,
+          "maxEmbed": 5.999991059303284,
+          "minY": 112.05000305175781
+        },
+        {
+          "maxGap": -1.1999956369400024,
+          "half": 1,
+          "probes": 38,
+          "below": 38,
+          "maxEmbed": 5.999991059303284,
+          "minY": 112.05000305175781
+        }
+      ],
+      "base": 118.05,
+      "baseR": 118.05,
+      "structure": 118.05,
+      "modelMin": 112.05000305175781,
+      "modelMax": 150.14999389648438,
+      "planetGaps": [
+        -5.999991059303284,
+        0.000008940696716308594,
+        0.000008940696716308594
+      ],
+      "regionalGaps": [
+        -5.999991059303284,
+        0.000008940696716308594,
+        0.000008940696716308594
+      ],
+      "baseVertices": 492,
+      "mappedParts": 5,
+      "nearby": 0
+    },
+    "siteGrades": [
+      "geisel-library-terrace"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5712,
+          "z": 13211
+        }
+      ],
+      "gridHash": "sha256:9be3c885530c7b5e188ddf5ef5ae94024162de62f2425ccf352afa8bcc44e3b4",
+      "withinFiveCentimetresOrBelow": 8,
+      "count": 8,
+      "largestSignedDeltaMetres": -4.97
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5712-13211",
+      "hash": "sha256:43a24720557913280ad1c0c3199a948a1d106e6efde2a69204482920436c2ee7"
+    },
+    {
+      "path": "world-13-1428-3302",
+      "hash": "sha256:65dc80a3969f6a3e579b75ed7a6165a86fb1a6cf21cab6b770357aa8f2671ee9"
+    },
+    {
+      "path": "terrarium-14-2856-6605",
+      "hash": "sha256:169222dceffb9b08ad5cc00e96b45ea6d2fab0da27e3b398a39fcadae5a607f7"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:acc5b9b3f783e3d6463d25b06aa2608f615b450ff729f84caee8479222b45c1f",
+      "camera": {
+        "eye": [
+          0,
+          918.05,
+          0
+        ],
+        "look": [
+          0,
+          122.89,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9beac0ab1dd403b9710a5ed4aa59715ef4583f474321821ce954e331b08f8d37",
+      "camera": {
+        "eye": [
+          51.8364,
+          176.0574,
+          123.42
+        ],
+        "look": [
+          0,
+          122.89,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:371ec43050c5a58bfaf181bea5c1ecc2f9954232b30b86d333f4a99e7fa8d4c7",
+      "camera": {
+        "eye": [
+          -51.8364,
+          176.0574,
+          -123.42
+        ],
+        "look": [
+          0,
+          122.89,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The setbacks follow the stacked outlines. The arms converge on the central stem. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

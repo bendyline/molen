@@ -264,6 +264,8 @@ function rock(out, detail) {
         z = -6.6 - far * u;
       add(z, ground(x, z) + rise * Math.pow(1 - u, 1.5) - 1.3 * u, 110 + i, 1.1 * Math.pow(1 - u, 0.8), i ? bed(i + 3) : 0);
     }
+    // Extend the hidden margins past the second elevation grid.
+    for (const point of c === 0 || c === xs.length - 1 ? line : [line[0], line.at(-1)]) point[1] -= 3;
     near.push(tones);
     return line;
   });

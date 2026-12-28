@@ -1,7 +1,8 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
-  lathe,
+  tri,
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
@@ -38,86 +39,133 @@ function glazing(out, x0, x1, z, y, h, detail, back = false) {
     }
   }
 }
-function volume(out, detail) {
-  const n = detail === 'master' ? 48 : detail === 'district' ? 30 : 14;
-  lathe(
-    out,
-    'wall',
-    [-3, -11.5],
-    [
-      [1.19, 35.7, 29.4],
-      [16.8, 35.7, 29.3],
-      [17.4, 36.3, 30.01],
-      [22.37, 35.88, 29.4],
-    ],
-    n,
-    stone[1],
-  );
-  lathe(
-    out,
-    'trim',
-    [-3, -11.5],
-    [
-      [16.7, 35.85, 29.57],
-      [17.1, 36.04, 29.63],
-    ],
-    n,
-    metal,
-    { capTop: false },
-  );
-  lathe(
-    out,
-    'roof',
-    [-3, -11.5],
-    [
-      [22.3, 35.92, 29.69],
-      [22.69, 35.6, 29.3],
-    ],
-    n,
-    top,
-  );
-  abox(out, 'wall', [-12.5, 22.67, -25.2], [10.7, 25.68, -3.32], stone[1]);
-  abox(out, 'roof', [-12.65, 25.59, -25.38], [10.85, 26.04, -3.18], top);
-}
-function wing(out, side, detail) {
-  const min = side < 0 ? -67 : -14.25,
-    max = side < 0 ? -21.5 : 66.4;
-  const front = side < 0 ? 20.62 : 21.39;
-  abox(out, 'wall', [min, 1.19, -48.6], [max, 17.9, front], stone[side < 0 ? 0 : 2]);
-  abox(out, 'roof', [min - 0.18, 17.77, -48.89], [max + 0.18, 18.19, front + 0.15], top);
-  abox(out, 'wall', [min - 0.13, 15.24, -48.74], [max + 0.19, 16.12, front + 0.14], stone[3]);
-  glazing(out, min + 1.4, max - 1.2, front + 0.04, 4.49, 14.08, detail, false);
-  const windows = detail === 'master' ? 9 : detail === 'district' ? 5 : 4;
-  for (let i = 0; i < windows; i++) {
-    const x = min + 3.2 + (i * (max - min - 6.4)) / windows;
-    quad4(
-      out,
-      'glass',
-      [x + 2.2, 6.39, -48.67],
-      [x, 6.39, -48.67],
-      [x, 12.2, -48.67],
-      [x + 2.2, 12.2, -48.67],
-      glass[i % 5],
-    );
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+function volume(out, plan, bands, base, top) {
+  const indices = earcut(plan.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((j) => plan[j]);
+    const cap = (y, k, r, s, t) =>
+      tri(out, k[0], [r[0], y, r[1]], [s[0], y, s[1]], [t[0], y, t[1]], k[1]);
+    cap(bands[0][0], base, a, b, c);
+    cap(bands.at(-1)[0], top, c, b, a);
+  }
+  for (let k = 1; k < bands.length; k++) {
+    const y = bands[k - 1][0],
+      [Y, material, color] = bands[k];
+    for (let j = 0; j < plan.length; j++) {
+      const [x, z] = plan[j],
+        [X, Z] = plan[(j + 1) % plan.length];
+      quad4(out, material, [x, y, z], [x, Y, z], [X, Y, Z], [X, y, Z], color);
+    }
   }
 }
+
+const plan = [
+  [-46.5, -8.5],
+  [-59.3, -12.5],
+  [-56.6, -20.9],
+  [-53.2, -19.8],
+  [-43.1, -51.5],
+  [-39.5, -50.4],
+  [-38, -55.3],
+  [28.1, -34.4],
+  [41.7, -31.3],
+  [43.6, -26],
+  [24.5, -22.9],
+  [20.9, -11.5],
+  [24.5, -5.8],
+  [25.8, 1.4],
+  [24.2, 8.4],
+  [20, 14.4],
+  [13.9, 18.3],
+  [6.8, 19.5],
+  [-0.3, 18],
+  [-6.2, 13.8],
+  [-10.1, 7.7],
+  [-11.4, 0.6],
+  [-9.8, -6.5],
+  [-5.7, -12.5],
+  [0.4, -16.4],
+  [-41.8, -7.9],
+  [-41.7, 9.3],
+  [-28.7, 9.2],
+  [-30.3, 7.1],
+  [-25.9, 6.8],
+  [-21.2, 11],
+  [-14.3, 16.7],
+  [-10.3, 18.8],
+  [-4.4, 21.1],
+  [3.9, 23],
+  [9.7, 23.1],
+  [9.9, 27.9],
+  [20.5, 25.3],
+  [28.4, 20.5],
+  [33.2, 14.3],
+  [36.4, 3.9],
+  [33.4, 3.9],
+  [33.4, -3.8],
+  [48.1, -5.2],
+  [61.4, -7.6],
+  [61.7, 4.7],
+  [57.3, 4.7],
+  [57.5, 50.5],
+  [29.3, 50.6],
+  [29.3, 48.6],
+  [27.1, 48.6],
+  [27.1, 55.2],
+  [9, 55.3],
+  [9, 50.9],
+  [-7.8, 51],
+  [-7.8, 44.1],
+  [-9.8, 44.1],
+  [-9.8, 45.6],
+  [-25.9, 45.7],
+  [-25.9, 39.4],
+  [-27.4, 39.4],
+  [-27.4, 41.7],
+  [-43.7, 41.8],
+  [-43.8, 27.9],
+  [-61.6, 28],
+  [-61.7, 9.4],
+  [-46.4, 9.3],
+];
 function make(out, detail) {
-  abox(out, 'floor', [-68.4, 0, -50.33], [67.9, 1.19, 28.18], gray);
-  volume(out, detail);
-  for (const side of [-1, 1]) wing(out, side, detail);
-  abox(out, 'wall', [-30.2, 1.19, 6.25], [26.3, 17.41, 26.79], stone[2]);
-  abox(out, 'wall', [-32.48, 14.33, 22.2], [28.59, 17.72, 28.33], stone[1]);
-  abox(out, 'roof', [-32.49, 17.64, 22.13], [28.63, 17.96, 28.47], top);
-  glazing(out, -27.8, 23.8, 26.86, 1.25, 14.15, detail, false);
-  for (let i = 0; i < 9; i++)
+  const bands = [
+    [-4],
+    [3.6, 'floor', gray],
+    [7.8, 'wall', stone[1]],
+    [11.4, 'glass', glass[3]],
+    [16.4, 'wall', stone[0]],
+    [17, 'roof', top],
+  ];
+  volume(out, plan, bands, ['floor', gray], ['roof', top]);
+  abox(out, 'wall', [17, 16.9, 30], [56.8, 24.5, 50.8], stone[2]);
+  abox(out, 'roof', [16.9, 24.5, 29.9], [56.9, 25, 50.9], top);
+  abox(out, 'wall', [-9, 3.58, 40], [9, 16.7, 55.4], stone[1]);
+  glazing(out, -8.9, 8.85, 55.45, 3.65, 15.8, detail);
+  abox(out, 'roof', [-11, 14.9, 54], [12, 16, 59], rgb('595e59'));
+  abox(out, 'wall', [10, 3.5, 53], [17, 22, 57], stone[0]);
+  if (detail !== 'skyline')
+    for (let i = 0; i < 7; i++) {
+      abox(out, 'trim', [10.05, 5.3 + 2.6 * i, 56.98], [16.95, 5.38 + 2.6 * i, 57.03], metal);
+      abox(
+        out,
+        'trim',
+        [29.5, 3.62 + 3.3 * i, 50.42],
+        [56.55, 3.72 + 3.3 * i, i < 5 ? 50.64 : 50.84],
+        metal,
+      );
+    }
+  const n = detail === 'skyline' ? 4 : 18;
+  for (let i = 0; i < n; i++)
     abox(
       out,
       'floor',
-      [-29.34, 0, 27.61 + i * 0.57],
-      [25.38, 1.22 - i * 0.129, 28.24 + i * 0.57],
+      [-9, -3, 55.41 + (i * 6) / n],
+      [9, 3.6 - (3.58 * i) / n, 55.41 + ((i + 1) * 6) / n],
       gray,
     );
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

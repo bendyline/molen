@@ -1,29 +1,24 @@
 /** Original browser exterior; the detailed Cyclopean master remains unchanged. */
-import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildKazarma } from './kazarma-bridge-model.mjs';
 import { kazarmaPhotographedOutlines } from './kazarma-masonry.mjs';
 import { outward } from './outward-faces.mjs';
-import { structureSourcePath } from './structure-source-paths.mjs';
 
 export const kazarmaBrowserSurfaces = {
   limestone: { graph: 'stone_limestone_weathered', slot: 'wall', roughness: 0.95, metallic: 0 },
   aggregate: { graph: 'gravel', slot: 'foundation', roughness: 0.98, metallic: 0 },
 };
-const stone = [0.655, 0.637, 0.574],
-  earth = [0.54, 0.498, 0.413];
-const means = JSON.parse(
-  readFileSync(structureSourcePath('kazarma_mycenaean_bridge', 'surface-means.json')),
-);
+const stone = [0.535, 0.49, 0.414],
+  earth = [0.46, 0.428, 0.353];
 export const kazarmaRoadHeight = (x) => 3.88 - Math.abs(x) * 0.043 + Math.sin(x * 0.8) * 0.035;
-function triangle(out, slot, p, color, flat) {
+function triangle(out, slot, p, color, _flat) {
   out.addTriangle(
-    flat ? 'flat' : slot,
+    slot,
     'palette:#ffffff',
     p,
     normalFor(...p),
     p.map((v) => [v[0], v[1]]),
-    flat ? color.map((v, i) => v * means[slot][i]) : color,
+    color,
   );
 }
 function quad(out, slot, p, color, flat) {
@@ -233,7 +228,7 @@ export const buildKazarmaCurrent = outward(function buildKazarmaCurrent(out) {
       out,
       'limestone',
       ids.map((i) => p[i]),
-      stone,
+      [0.655, 0.637, 0.574],
       false,
     );
 });

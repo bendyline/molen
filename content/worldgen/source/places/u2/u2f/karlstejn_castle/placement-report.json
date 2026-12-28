@@ -5,6 +5,12 @@
   "sourceHash": "sha256:30ed4ef0a92de55accf172381ac5920afad503836c8d959f433e1b618c5b7eef",
   "runtimeHash": "sha256:e6cceac286885314a897b8f2c45169af50263a50e04b7581b80a371891db433d",
   "placementHash": "sha256:6dca424831d8fe47bc6e64cc31c5678ac03d19001779002fd394553ff4846ddf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "karlstejn.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "karlstejn.castle",
     "title": "Karlštejn Castle",
@@ -35,174 +41,358 @@
     "source": "https://www.openstreetmap.org/relation/6706848",
     "note": "Fresh exact-Q266698 OSM relation6706848 v27 and35 retained component ways confirm the signed frame. Native+X points70.510 degrees clockwise from north,+Z160.510 degrees. Great Tower northeast,Marian Tower below it,Imperial Palace south and Burgrave/Well southwest resolve the direction. Retained ČÚZK DMR5G2m Float32 raster in EPSG5514/Bpv and10201-value4m native grid provides relative grade. ModelY0 is the reconstructed300mBpv working datum; placement subtracts actual sampled anchor height,not a nominal floor. Component working floors use highest mapped perimeter sample plus0.25m and remain architectural estimates. Great Tower retains a60m base-to-main-roof span plus small finials,with no seven-meter court-datum explanation. Occupied foundations extend4m under grade; open courts and geological hillside remain host terrain; mapped buildings under the model are replaced, with no cutout of the whole enclosure. Covered passages are independently elevated. Real host terrain vintage and architectural survey precision remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "karlstejn.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "karlstejn.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 19.5,
-    "baseElevation": 302.7,
-    "groundAtAnchor": 291,
-    "siteGrades": [],
-    "planM2": 3873,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.544,
-      "modelOutsideMapped": 0.44,
-      "centroidOffsetM": 10.4,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "All 15 mapped castle buildings and parts under the model go (3355 m² in total, among them the ranges ways 443238533, 443238530, 443238531 and 617430391); the model has tower, palaces, well tower and curtain walls in the same places, overlap 0.544 because the curtain walls and gates are not mapped as buildings. The village houses below stay. The ground is wrong: the open terrain has flattened the castle rock. The model was set out on the Czech 2 m bare-earth raster kept in its bundle, where the rock under the Great Tower is about 20 m higher than the published terrain shows (wall foot at 322 to 326 m, terrain 300 to 306 m). So 79 % of the rim hangs in the air, 8.3 m at the median and up to 32 m; the regional terrain is no better (7.8 m, 31.6 m).",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.544,
+        "modelOutsideMapped": 0.44,
+        "centroidOffsetM": 10.4,
+        "buildings": [
+          {
+            "osm": "way/443238533",
+            "id": 35184815327365,
+            "areaM2": 717,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/617430391",
+            "id": 35184989519223,
+            "areaM2": 609,
+            "covered": 0.96
+          },
+          {
+            "osm": "way/443238530",
+            "id": 35184815327362,
+            "areaM2": 423,
+            "covered": 1
+          },
+          {
+            "osm": "way/443238531",
+            "id": 35184815327363,
+            "areaM2": 402,
+            "covered": 1
+          },
+          {
+            "osm": "way/617430393",
+            "id": 35184989519225,
+            "areaM2": 402,
+            "covered": 1
+          },
+          {
+            "osm": "way/453018670",
+            "id": 35184825107502,
+            "areaM2": 308,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/695579421",
+            "id": 35185067668253,
+            "areaM2": 186,
+            "covered": 0.62
+          },
+          {
+            "osm": "way/617430392",
+            "id": 35184989519224,
+            "areaM2": 107,
+            "covered": 1
+          },
+          {
+            "osm": "way/453018671",
+            "id": 35184825107503,
+            "areaM2": 48,
+            "covered": 0.98
+          },
+          {
+            "osm": "way/453018679",
+            "id": 35184825107511,
+            "areaM2": 38,
+            "covered": 1
+          },
+          {
+            "osm": "way/453018676",
+            "id": 35184825107508,
+            "areaM2": 32,
+            "covered": 1
+          },
+          {
+            "osm": "way/495183288",
+            "id": 35184867272120,
+            "areaM2": 30,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/443238533",
-          "id": 35184815327365,
-          "areaM2": 717,
-          "covered": 0.97
+          "id": 35184555499068,
+          "osm": "way/183410236",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 9
         },
         {
-          "osm": "way/617430391",
-          "id": 35184989519223,
-          "areaM2": 609,
-          "covered": 0.96
+          "id": 35184867967619,
+          "osm": "way/495878787",
+          "kind": "pedestrian",
+          "level": "tunnel",
+          "insideM": 11
         },
         {
-          "osm": "way/443238530",
-          "id": 35184815327362,
-          "areaM2": 423,
-          "covered": 1
+          "id": 35184815327359,
+          "osm": "way/443238527",
+          "kind": "steps",
+          "level": "tunnel",
+          "insideM": 6
         },
         {
-          "osm": "way/443238531",
-          "id": 35184815327363,
-          "areaM2": 402,
-          "covered": 1
+          "id": 35184815327361,
+          "osm": "way/443238529",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 4
         },
         {
-          "osm": "way/617430393",
-          "id": 35184989519225,
-          "areaM2": 402,
-          "covered": 1
+          "id": 35184867967588,
+          "osm": "way/495878756",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 14
         },
         {
-          "osm": "way/453018670",
-          "id": 35184825107502,
-          "areaM2": 308,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/695579421",
-          "id": 35185067668253,
-          "areaM2": 186,
-          "covered": 0.62
-        },
-        {
-          "osm": "way/617430392",
-          "id": 35184989519224,
-          "areaM2": 107,
-          "covered": 1
-        },
-        {
-          "osm": "way/453018671",
-          "id": 35184825107503,
-          "areaM2": 48,
-          "covered": 0.98
-        },
-        {
-          "osm": "way/453018679",
-          "id": 35184825107511,
-          "areaM2": 38,
-          "covered": 1
-        },
-        {
-          "osm": "way/453018676",
-          "id": 35184825107508,
-          "areaM2": 32,
-          "covered": 1
-        },
-        {
-          "osm": "way/495183288",
-          "id": 35184867272120,
-          "areaM2": 30,
-          "covered": 1
+          "id": 35184867967596,
+          "osm": "way/495878764",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 56
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184555499068,
-        "osm": "way/183410236",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184867967619,
-        "osm": "way/495878787",
-        "kind": "pedestrian",
-        "level": "tunnel",
-        "insideM": 11
-      },
-      {
-        "id": 35184815327359,
-        "osm": "way/443238527",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 6
-      },
-      {
-        "id": 35184815327361,
-        "osm": "way/443238529",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184867967588,
-        "osm": "way/495878756",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 14
-      },
-      {
-        "id": 35184867967596,
-        "osm": "way/495878764",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 56
+        "name": "Karlštejn Castle — terrain beneath the castle",
+        "anchor": [
+          14.187600418,
+          49.939448506
+        ],
+        "heading": 0.340165327482,
+        "bounds": [
+          -96,
+          -92,
+          96,
+          92
+        ],
+        "blend": 27,
+        "elevation": 288.3,
+        "surfaceSpacing": 3,
+        "reference": "©ČÚZK, DMR5G, clipped and resampled; plan ©OpenStreetMap contributors,ODbL-1.0. CC-BY-4.0 https://www.cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx content/worldgen/source/places/u2/u2f/karlstejn_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Restore the high eastern spur below the Great Tower and the western approach. The model uses a 300 m working floor, 11.70 m above the ground at its anchor. Keep the planet terrain along the mapped stream (tile id 35184454145781). Blend the relief from 14 to 40 m away from that line. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          49,
+          47
+        ],
+        "gridHash": "sha256:27cd3f6465eda86084487a5b674b971624bf2459c67adbfe3f8538752458aa11"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 8.28,
-      "gapP95": 18.5,
-      "gapMax": 32,
-      "zeroMin": -2.86,
-      "zeroP50": 5.25,
-      "zeroMax": 31.05,
-      "floatingRimShare": 0.79
+    "support": {
+      "runtimeHash": "sha256:e6cceac286885314a897b8f2c45169af50263a50e04b7581b80a371891db433d",
+      "datum": 300.0016,
+      "spacing": 0.5,
+      "edgeCells": 3521,
+      "edgeStats": [
+        -8.41,
+        -2.24,
+        26.44,
+        36.04,
+        48.85,
+        51.17
+      ],
+      "withinOneMeter": [
+        -8.41,
+        -4.04,
+        -2.27,
+        1.4,
+        14.25,
+        24.04
+      ],
+      "above12cm": 207
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 301.64,
-      "groundAtAnchor": 289.94,
-      "gapP50": 7.82,
-      "gapMax": 31.62,
-      "zeroMin": -3.42,
-      "zeroP50": 3.92,
-      "zeroMax": 30.93,
-      "floatingRimShare": 0.76
-    }
+    "impact": {
+      "radius": 171.14321488157222,
+      "landmarks": [],
+      "water": {
+        "sampled": 1,
+        "affected": 1,
+        "changeRange": [
+          -1.39,
+          1.65
+        ],
+        "features": [
+          {
+            "id": 35184454145781,
+            "kind": "stream",
+            "low": -1.39,
+            "high": 1.65,
+            "elevation": [
+              260.37,
+              287.33
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 17,
+        "affected": 17,
+        "changeRange": [
+          -12.13,
+          17.19
+        ]
+      },
+      "buildings": {
+        "sampled": 59,
+        "affected": 28,
+        "changeRange": [
+          -21.15,
+          21.68
+        ]
+      }
+    },
+    "gridWidthMeters": 294,
+    "original": {
+      "foundationPlanet": [
+        -8.162378313865815,
+        13.106416642311729,
+        27.995410316026778
+      ],
+      "foundationRegional": [
+        -8.262515595380933,
+        13.010592964378816,
+        27.94306503613518
+      ],
+      "base": 302.696780606842,
+      "baseR": 301.63924519691466,
+      "structure": 302.696780606842,
+      "modelMin": 264.3982347694397,
+      "modelMax": 390.58777944717406,
+      "planetGaps": [
+        -8.162378313865815,
+        12.631961414595821,
+        27.995410316026778
+      ],
+      "regionalGaps": [
+        -8.262515595380933,
+        12.42694207778743,
+        27.94306503613518
+      ],
+      "baseVertices": 56553,
+      "mappedParts": 12,
+      "nearby": 59
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -5.904342906503075,
+        3.6545839227052284,
+        25.916213030539097
+      ],
+      "foundationRegional": [
+        -5.904342906503075,
+        3.6545839227052284,
+        25.916213030539097
+      ],
+      "base": 300.0016075817108,
+      "baseR": 300.0016075817108,
+      "structure": 300.0016075817108,
+      "modelMin": 261.70306174430846,
+      "modelMax": 387.89260642204283,
+      "planetGaps": [
+        -5.904342906503075,
+        3.6780005280851356,
+        25.916213030539097
+      ],
+      "regionalGaps": [
+        -5.904342906503075,
+        3.6780005280851356,
+        25.916213030539097
+      ],
+      "baseVertices": 56553,
+      "mappedParts": 12,
+      "nearby": 59
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:28c30a2f66e9e2915fe507fcefc6881895d99d29cb5def68e468cc2f4fdeda45"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:9dacde21e30d12d55379481b9a3eb4baa439ebf9030e518767519d4ad572949e"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:a0770c82f57af967b9a848c6187d4d7c583a9e749dcdc61e054bc792cf0ea161"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:1202ac47239f309b144e45ea9e6de3e62b67fd18a3da4baa02425ab634708bd7"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:4a008a78638e0d152ed5e01bd2d534748f940adddf529538f9261316f8ee7b48"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:fdcc8e08302fb222d13ddabdbb66e77c2e3f3f8ba076c68595eb6bb0da69619b"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17675-11121",
+        "hash": "sha256:573be48614c72626b70130999b23e41eb29d3664c19bd7b5b9f7f0bfcb0284ce"
+      },
+      {
+        "path": "world-13-4418-2780",
+        "hash": "sha256:10327ecabe22e1060d8de814fdf6360e24adb93e23520e0cce1671f9787f04f8"
+      },
+      {
+        "path": "terrarium-14-8837-5560",
+        "hash": "sha256:f56c22ecc3c0f3c6817017afd56e0df4615152481a9a58967f8ceb54f9f18eb2"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx",
+        "attribution": "©ČÚZK, DMR5G, clipped and resampled; plan ©OpenStreetMap contributors,ODbL-1.0.",
+        "license": "CC-BY-4.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u2/u2f/karlstejn_castle/site-grade.json",
+        "hash": "sha256:2e84240f098a39f94971827983464d883793141263485bb06303a502dcd143db"
+      }
+    ]
   },
-  "notes": "All 15 mapped castle buildings and parts under the model go (3355 m² in total, among them the ranges ways 443238533, 443238530, 443238531 and 617430391); the model has tower, palaces, well tower and curtain walls in the same places, overlap 0.544 because the curtain walls and gates are not mapped as buildings. The village houses below stay. The ground is wrong: the open terrain has flattened the castle rock. The model was set out on the Czech 2 m bare-earth raster kept in its bundle, where the rock under the Great Tower is about 20 m higher than the published terrain shows (wall foot at 322 to 326 m, terrain 300 to 306 m). So 79 % of the rim hangs in the air, 8.3 m at the median and up to 32 m; the regional terrain is no better (7.8 m, 31.6 m)."
+  "notes": "The tower, palaces and west approach rise in steps along the mapped ridge. Ways 443238533 and 617430391 locate the ranges. The isolated profiles now show the curtain following the slope up to the Great Tower and support beneath the high eastern end. Covered passages remain above ground. I tapered the correction near the stream to avoid a sharp break in the valley. The village buildings remain outside the model."
 }

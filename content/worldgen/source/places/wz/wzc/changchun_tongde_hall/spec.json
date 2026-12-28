@@ -9,7 +9,7 @@
     "longitude": 125.34323,
     "latitude": 43.90398
   },
-  "visualBrief": "A tall glazed-tile central roof and two matching yellow tiled wing roofs above a pale modern palace facade with stone entrance columns.",
+  "visualBrief": "Two storeys beneath a long gold tile roof with a projecting gabled entrance at the west.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,25 +19,34 @@
   "sourceFacts": {
     "building": "Tongde Hall palace museum building"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Follow the two mapped storeys and the stepped 89 m outline. Place the gabled entrance on the western projection facing the courtyard, with a long salon range to the east. Estimate two levels of about 5 m each and a roof rising another 5 m.",
   "referencePages": [
-    "https://dfz.jl.gov.cn/ybjl/201805/t20180502_5217176.html",
-    "https://www.sohu.com/a/410614338_278194",
-    "https://www.mxiqi.com/article.info.show/33039",
-    "https://mapcarta.com/W227328266",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/227328266",
+    "https://commons.wikimedia.org/wiki/File:Entrance_of_Tongde_Hall,_Manchurian_Regime_Palace_(20230722112027).jpg",
+    "https://commons.wikimedia.org/wiki/File:25238-Changchun,_Museum_of_the_Imperial_Palace_of_Manchukuo.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2B_51TXJ_20260904_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260911_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260918_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       125.34323,
       43.90398
     ],
-    "heading": 0,
+    "heading": 0.21,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/227328266",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named historic building way identifies Tongde Hall in the local palace museum, distinct from the Ming/Qing sites in Beijing and Shenyang and from other Changchun halls."
+    "note": "Follow the two mapped storeys and the stepped 89 m outline. Place the gabled entrance on the western projection facing the courtyard, with a long salon range to the east. Estimate two levels of about 5 m each and a roof rising another 5 m. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 211.05,
+    "datum": "sea-level",
+    "bounds": [
+      125.3426083,
+      43.90376711,
+      125.3438517,
+      43.90419289
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -86,8 +95,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Follow the two mapped storeys and the stepped 89 m outline. Place the gabled entrance on the western projection facing the courtyard, with a long salon range to the east. Estimate two levels of about 5 m each and a roof rising another 5 m.",
+    "The portal photographs show warm sandy walls, dark narrow openings, gold tile and a shadowed rectangular entry under projecting eaves. Keep the gold ochre to retain ridge highlights.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -107,14 +117,14 @@
     {
       "name": "stone-portico-and-roofs",
       "position": [
-        30,
-        9,
-        58
+        -16,
+        8,
+        31
       ],
       "lookAt": [
-        0,
-        13,
-        6
+        -29,
+        8,
+        7
       ],
       "fov": 53
     },
@@ -137,20 +147,20 @@
     "optimize": false
   },
   "size": [
-    94.33537292480469,
-    27.3700008392334,
-    49.2549991607666
+    91.37129211425781,
+    17.649999618530273,
+    20.774999618530273
   ],
   "actualBounds": {
     "min": [
-      -47.167686462402344,
-      0,
-      -22.03499984741211
+      -45.78731155395508,
+      -1.5,
+      -9.694999694824219
     ],
     "max": [
-      47.167686462402344,
-      27.3700008392334,
-      27.219999313354492
+      45.583980560302734,
+      16.149999618530273,
+      11.079999923706055
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +191,20 @@
     }
   ],
   "mesh": {
-    "triangles": 7100,
-    "vertices": 17044,
+    "triangles": 6764,
+    "vertices": 16410,
     "materials": 6,
-    "bytes": 702488,
-    "sha256": "sha256:f928f9abe9e9b7482b92dc50a369da2e53b126486a23088b985369f20d443dba"
+    "bytes": 675640,
+    "sha256": "sha256:481d9e908badec0ad8a0c2593e776d743e1fb196224285f2529bf5587cf04034"
+  },
+  "mediumFiContext": {
+    "scale": 1.6,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    }
   }
 }

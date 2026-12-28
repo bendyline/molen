@@ -4,8 +4,9 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   plaza: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.6, metallic: 0.19 },
@@ -32,10 +33,10 @@ export const surfaces = {
   },
 };
 const gold = [
-  [0.66, 0.51, 0.28],
-  [0.69, 0.55, 0.33],
-  [0.72, 0.57, 0.34],
-  [0.64, 0.5, 0.31],
+  [0.61, 0.39, 0.115],
+  [0.64, 0.42, 0.14],
+  [0.68, 0.46, 0.18],
+  [0.59, 0.36, 0.12],
 ];
 const glass = [
   [0.24, 0.36, 0.37],
@@ -43,17 +44,19 @@ const glass = [
   [0.31, 0.44, 0.44],
 ];
 const jade = [
-  [0.35, 0.46, 0.43],
-  [0.39, 0.5, 0.47],
-  [0.42, 0.52, 0.47],
+  [0.11, 0.34, 0.25],
+  [0.14, 0.39, 0.3],
+  [0.16, 0.42, 0.33],
 ];
 const paving = [0.57, 0.56, 0.51];
+// OSM relations 10094483–88 place three halls and two galleries on
+// opposite sides of the diagonal public walk. Sizes are approximate.
 const pods = [
-  { x: -49, z: -9, w: 39, d: 35, h: 53, angle: -0.46, lean: -8 },
-  { x: 40, z: -15, w: 34, d: 32, h: 44, angle: 0.53, lean: 7 },
-  { x: -3, z: -64, w: 26, d: 28, h: 36, angle: -0.13, lean: -4 },
-  { x: -52, z: 48, w: 20, d: 24, h: 29, angle: -0.42, lean: -4 },
-  { x: 51, z: 46, w: 21, d: 26, h: 32, angle: 0.65, lean: 5 },
+  { x: -76, z: 34, w: 47, d: 39, h: 53, angle: -0.46, lean: -4 },
+  { x: -75, z: -38, w: 28, d: 24, h: 40, angle: 0.34, lean: 2 },
+  { x: -51, z: -84, w: 18, d: 19, h: 29, angle: -0.23, lean: -2 },
+  { x: 95, z: -41, w: 29, d: 24, h: 36, angle: -0.31, lean: 3 },
+  { x: 101, z: 21, w: 29, d: 24, h: 32, angle: 0.37, lean: 2 },
 ];
 function face(out, slot, q, color) {
   quad(out, slot, q, normalFor(...q.slice(0, 3)), color);
@@ -118,46 +121,78 @@ function shell(out, profile, detail) {
   );
 }
 function atrium(out, detail) {
-  const slab = [
-    [-101, -70],
-    [-109, 50],
-    [-61, 83],
-    [53, 83],
-    [103, 55],
-    [101, -70],
-    [8, -99],
-  ];
-  loft(out, 'plaza', [slab.map(([x, z]) => [x, 0, z]), slab.map(([x, z]) => [x, 0.67, z])], paving);
-  box(out, 'glass', [-36, 0.65, -39], [34, 13.9, 35], glass[0]);
-  box(out, 'trim', [-38, 13.14, -39.4], [36, 14.65, 36.7], jade[0]);
-  const sectors = detail === 'skyline' ? 6 : detail === 'district' ? 12 : 24;
-  for (const sign of [-1, 1]) {
-    const pos = (t, dy, offset) => [
-      sign * (8 + 64 * t + offset),
-      7 + 24 * Math.pow(t, 1.6) + dy,
-      34 + 24 * Math.sin(t * Math.PI) - 28 * t,
-    ];
-    for (let i = 0; i < sectors; i++) {
-      const a = i / sectors,
-        b = (i + 1) / sectors;
-      const span = [pos(a, -0.6, 0), pos(b, -0.6, 0), pos(b, 3.5, 1.6), pos(a, 3.5, 1.6)];
-      face(out, 'copper', sign < 0 ? span.reverse() : span, jade[i % jade.length]);
-      const roof = [pos(a, 3.5, 1.6), pos(b, 3.5, 1.6), pos(b, 4.36, 5), pos(a, 4.36, 5)];
-      face(
-        out,
-        'copper',
-        normalFor(...roof.slice(0, 3))[1] < 0 ? roof.reverse() : roof,
-        jade[(i + 1) % jade.length],
-      );
+  const segments = detail === 'skyline' ? 10 : detail === 'district' ? 18 : 32;
+  for (const pod of pods) {
+    const circle = (y) =>
+      Array.from({ length: segments }, (_, i) => {
+        const p = shellPoint(pod, 0, 1.025, (-2 * Math.PI * i) / segments);
+        return [p[0], y, p[2]];
+      });
+    loft(out, 'plaza', [circle(0), circle(0.68)], paving);
+  }
+  // Two curving glazed galleries and their green fins frame the public walk.
+  for (const side of [-1, 1]) {
+    const p = (i, y, offset) => {
+      const t = i / segments;
+      const z = -90 + 158 * t;
+      const x = 14 + side * (28 + offset + 27 * Math.pow(2 * t - 1, 2));
+      return [x, y, z];
+    };
+    for (let i = 0; i < segments; i++) {
+      const a = i,
+        b = i + 1;
+      const front = side === 1 ? -8 : -10;
+      const height = (u) => 12 + 18 * Math.pow(u / segments, 2);
+      const frontSurface = [
+        p(a, 0.1, front),
+        p(a, height(a), front),
+        p(b, height(b), front),
+        p(b, 0.1, front),
+      ];
+      face(out, 'copper', side === 1 ? frontSurface.reverse() : frontSurface, jade[i % 3]);
+      const back = [
+        p(a, 0.1, front + 0.6),
+        p(a, height(a), front + 0.6),
+        p(b, height(b), front + 0.6),
+        p(b, 0.1, front + 0.6),
+      ];
+      face(out, 'glass', side === 1 ? back : back.reverse(), glass[1]);
+      const rim = [
+        p(a, height(a), front),
+        p(b, height(b), front),
+        p(b, height(b), front + 0.6),
+        p(a, height(a), front + 0.6),
+      ];
+      face(out, 'copper', side === 1 ? rim : rim.reverse(), jade[1]);
+      if (detail === 'master') {
+        for (const f of [0.17, 0.33, 0.49, 0.65, 0.81]) {
+          const edge = [
+            p(a, height(a) * f, front - 0.07),
+            p(a, height(a) * f + 0.21, front - 0.07),
+            p(b, height(b) * f + 0.21, front - 0.07),
+            p(b, height(b) * f, front - 0.07),
+          ];
+          face(out, 'trim', side === 1 ? edge.reverse() : edge, jade[0]);
+        }
+      }
+      const deck = [
+        p(a, 0.69, front - 2),
+        p(b, 0.69, front - 2),
+        p(b, 0.69, front + 41),
+        p(a, 0.69, front + 41),
+      ];
+      face(out, 'plaza', side === 1 ? deck : deck.reverse(), paving);
+      for (const dist of [front - 2, front + 41]) {
+        const edge = [p(a, 0, dist), p(a, 0.69, dist), p(b, 0.69, dist), p(b, 0, dist)];
+        face(out, 'trim', dist > front === (side === 1) ? edge : edge.reverse(), jade[0]);
+      }
     }
   }
-  for (let i = 0; i < 6; i++)
-    box(out, 'plaza', [-29, 0, 64 + 2.6 * i], [28.6, 1.98 - i * 0.19, 66.7 + 2.6 * i], paving);
 }
 function build(out, detail) {
   atrium(out, detail);
   for (const pod of pods) shell(out, pod, detail);
 }
-export const buildModel = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildModel = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.at_t_stadium",
-  "inputHash": "sha256:845ac6e2705a86f53d77ec4a1300491ccbd307aede90ca4260d0253698b9b035",
+  "inputHash": "sha256:ff9855c25e787141713542251ee9d519e3219f99e710f5f39eb632fa322722d7",
+  "sourceHash": "sha256:1fb7ed00eeeef632588677b1b0084cdcff84b74b05f0f34fac5c85520760de7c",
+  "runtimeHash": "sha256:1c7c71771060868f0b904c355ab54dd22763fa76d6b9e3501551203d781254aa",
   "placementHash": "sha256:933d51c69e11be9e2dfe04e27d5fd60c12dae607298df90489949a37d0bfa0a7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "at.t.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "at.t.stadium",
     "title": "AT&T Stadium",
@@ -149,5 +157,145 @@
     "source": "https://www.openstreetmap.org/",
     "note": "X runs along the field and the arches; +X looks east-north-east, -Z north-north-west. Y = 0 is the plaza. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:84cbb25d52080ade261a8a32e79d8d43d7e04c8c3f09838ce3738397e2d051de",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:279204728dc0e4b0dd098f22ae372653fcde81a079d7355098ceaf62d4621a26",
+          "camera": {
+            "eye": [
+              0,
+              972.3,
+              0
+            ],
+            "look": [
+              0,
+              198.70000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:477745d86b9c620e01a6606b781a3b9621a7f3aa2bfcc06d8c66f1e72bec1bff",
+          "camera": {
+            "eye": [
+              505.67751052771376,
+              488.704,
+              526.7187720999642
+            ],
+            "look": [
+              0,
+              198.70000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:70f09bb8bd2472b12031f790da81231f0b28d62819f230df427831d96f467295",
+          "camera": {
+            "eye": [
+              -505.67751052771376,
+              488.704,
+              -526.7187720999642
+            ],
+            "look": [
+              0,
+              198.70000000000002,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:1de02192ea6ced66187b6e8d054675721989374e4074e195a0d541c433c020f1",
+    "features": [
+      "way 126702664",
+      "way 126702663",
+      "way 47086748",
+      "way 126704936",
+      "way 126705089",
+      "way 126704935",
+      "way 126704934"
+    ],
+    "base": 172.3,
+    "baseR": 172.3,
+    "structure": 172.3,
+    "contacts": [
+      {
+        "maxGap": -0.7000176906585693,
+        "half": -1,
+        "probes": 140,
+        "below": 140,
+        "maxEmbed": 6.700017690658569,
+        "minY": 165.3000030517578
+      },
+      {
+        "maxGap": -0.7000176906585693,
+        "half": 1,
+        "probes": 142,
+        "below": 142,
+        "maxEmbed": 6.700017690658569,
+        "minY": 165.3000030517578
+      }
+    ],
+    "planetGaps": [
+      -6.700017690658569,
+      -6.700017690658569,
+      -0.7000176906585693
+    ],
+    "regionalGaps": [
+      -6.700017690658569,
+      -6.700017690658569,
+      -0.7000176906585693
+    ],
+    "grades": [
+      {
+        "name": "at-t-stadium-plaza",
+        "hash": "sha256:1013093048f34158e6b0899907e1af8065b6d8cde54ad143292c4250244c6bbd"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-7546-13225",
+      "hash": "sha256:c77728ee2c6a4f15314f5f355f51da7aeb15aa673481414db1c0db42692d2d47"
+    },
+    {
+      "path": "hd-15-7546-13226",
+      "hash": "sha256:9e1270965017e0887873d6b96ab103978086e19650fe147d76186e28ea11b2bc"
+    },
+    {
+      "path": "world-13-1886-3306",
+      "hash": "sha256:0b6f61db77247acc81c02b8ddd81c1559f1c9ca8aec9ac3e668b5952562ac68c"
+    },
+    {
+      "path": "terrarium-14-3773-6612",
+      "hash": "sha256:4d7d3a871d337c46478ed0c12c02df3d27ea56e95c76b3703b523f9e683e1ff0"
+    },
+    {
+      "path": "terrarium-14-3773-6613",
+      "hash": "sha256:646cc3e1cc062450cf2e0595613217e8dc1f3c53efd55f5ea94b2c77267ce06a"
+    }
+  ],
+  "notes": "The long axis rises to the northeast. The four outlying arch anchors match the projecting arms of the mapped plan, with no second shell inside it. Both the foundation and the outboard blocks penetrate the graded ground."
 }

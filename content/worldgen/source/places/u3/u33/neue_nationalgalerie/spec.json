@@ -6,14 +6,14 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 13.36758,
-    "latitude": 52.50698
+    "longitude": 13.367587924,
+    "latitude": 52.5069770216
   },
-  "visualBrief": "Square black steel roof balanced on eight slender isolated supports over a clear glazed pavilion. Broad raised granite terrace gives way to lower collection space and a planted sculpture court.",
+  "visualBrief": "A thin black roof on eight freestanding columns extends beyond the glazed gallery. Broad granite steps lead to the raised podium.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Potsdamer Straße entry side",
-    "origin": "Below the published OSM building-center anchor on the terrace datum"
+    "front": "Local +Z looks east-southeast toward the steps and Potsdamer Straße.",
+    "origin": "The origin is below the centre of the square roof at street grade."
   },
   "sourceFacts": {
     "roofEdgeMeters": 64.8,
@@ -25,13 +25,14 @@
     "gardenLengthMeters": 93,
     "gardenWidthMeters": 20
   },
-  "geometrySource": "Original procedural model authored from the museum roof module and the restoration architect’s published dimensions.",
+  "geometrySource": "The steel frame follows the published 3.6 m module and the stepped plinth follows the z15 outline. The 1.8 m rise is estimated from ten steps at 18 cm each. The two short stair flights, gridded soffit and dark ribbed fascia follow the three open exterior views.",
   "referencePages": [
-    "https://www.preussischer-kulturbesitz.de/en/locations/construction-projects/nationalgalerie-at-kulturforum/neue-nationalgalerie.html",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://commons.wikimedia.org/wiki/File:2021-09-01-Neue-Nationalgalerie-2021-b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Neue_Nationalgalerie_Potsdamer_Stra%C3%9Fe_Berlin_am_28_Januar_2022_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tiergarten_Neue_Nationalgalerie_2021.jpg",
     "https://blog.smb.museum/optisch-gerade-aber-doch-gebogen-das-dach-der-neuen-nationalgalerie/",
-    "https://cdn.archilovers.com/projects/012301b2-ec38-47d8-9b5f-38aa5927c240.pdf#page=11",
-    "https://mapcarta.com/28168080",
-    "https://whc.unesco.org/en/statesparties/de/"
+    "https://cdn.archilovers.com/projects/012301b2-ec38-47d8-9b5f-38aa5927c240.pdf#page=11"
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -94,24 +95,23 @@
   },
   "fidelityTarget": "medium-fi",
   "limitations": [
-    "Terrace, stair width, sculpture court and placement of the two structural service cores are visual approximations. Individual works of art are omitted.",
-    "Site heading and terrain seat require independent georeferenced map and elevation review."
+    "The plinth steps and interior cores are schematic. The adjoining sculpture court, pool, artwork and planting belong to the surrounding site and are omitted."
   ],
   "size": [
-    130,
+    104.89999771118164,
     12.229999542236328,
-    130
+    108.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -65,
+      -54.29999923706055,
       0,
-      -82
+      -54.400001525878906
     ],
     "max": [
-      65,
+      50.599998474121094,
       12.229999542236328,
-      48
+      54
     ]
   },
   "sharedSurfaces": [
@@ -142,15 +142,15 @@
     }
   ],
   "mesh": {
-    "triangles": 2064,
-    "vertices": 4128,
+    "triangles": 2796,
+    "vertices": 5592,
     "materials": 6,
-    "bytes": 177016,
-    "sha256": "sha256:f8c9a45293eeb835100672cd4d4c399d11f7f57cc35303cb23609930f0c5af91"
+    "bytes": 238552,
+    "sha256": "sha256:631bbce33780e6cacedfef013612e17a3fdbda4274ea4461ad543599a1662c11"
   },
   "qaCameras": [
     {
-      "name": "street entry",
+      "name": "street-entry",
       "position": [
         82,
         34,
@@ -164,7 +164,7 @@
       "fov": 48
     },
     {
-      "name": "west sculpture courtyard",
+      "name": "west-terrace",
       "position": [
         -87,
         43,
@@ -172,13 +172,13 @@
       ],
       "lookAt": [
         0,
-        3,
-        -29
+        5,
+        -14
       ],
       "fov": 49
     },
     {
-      "name": "steel columns and glazing",
+      "name": "steel-columns-and-glazing",
       "position": [
         38,
         10,
@@ -191,5 +191,20 @@
       ],
       "fov": 56
     }
-  ]
+  ],
+  "mediumFiContext": {
+    "scale": 1.35
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      13.367587924,
+      52.5069770216
+    ],
+    "heading": 1.25,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/25652320",
+    "sourceDocument": "site-reference.json",
+    "note": "The mean of the four corners of roof way 25652320 sets the anchor. Its eastern edge gives the heading. The podium follows the setbacks of way 25652321 and stops before the surrounding footpaths. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
+  }
 }

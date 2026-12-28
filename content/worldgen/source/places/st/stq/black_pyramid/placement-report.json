@@ -5,58 +5,345 @@
   "sourceHash": "sha256:d05fd0e2a7715fe0d8f1145723f875f8cd5050ee95c42311edf5d7e4d3185dd1",
   "runtimeHash": "sha256:393cf4a727feee6e2428b53e3b3b74cae4309e69535b44a7a92ee93cfdb3c6fe",
   "placementHash": "sha256:ab4d84cd189a72849de8a3e0bab7f2d57b0fc9a643a6e55fa0c77b66ddcd6b72",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "black-pyramid",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "black-pyramid",
+    "title": "Black Pyramid",
+    "asset": "molen.worldgen.structure.black_pyramid",
+    "anchor": [
+      31.223904921874997,
+      29.791736025000002
+    ],
+    "heading": -1.5707963267948966,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        31.223056127622538,
+        29.791736025000002
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed west approach beyond estimated intrinsic rubble before independent terrain acquisition/geometry; no surveyed base elevation."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          54.32,
+          0
+        ],
+        [
+          51.83219184588206,
+          9.223645597247454
+        ],
+        [
+          47.103336967902344,
+          17.49995340722128
+        ],
+        [
+          44.23849875602023,
+          27.05771195046545
+        ],
+        [
+          45.092624863293906,
+          41.040539154449206
+        ],
+        [
+          30.863636439109893,
+          42.25016282874458
+        ],
+        [
+          19.292714449091477,
+          43.231733060882135
+        ],
+        [
+          9.905172872571093,
+          44.97099983624976
+        ],
+        [
+          3.3975830336304875e-15,
+          48.77620271962687
+        ],
+        [
+          -10.16043095791689,
+          46.80810245348714
+        ],
+        [
+          -19.16433102168741,
+          44.15293822766866
+        ],
+        [
+          -30.146872907483985,
+          41.076069271175086
+        ],
+        [
+          -45.65572938188286,
+          39.557169674084214
+        ],
+        [
+          -45.16368072685416,
+          27.303089742376272
+        ],
+        [
+          -46.25446112577688,
+          18.23907821011883
+        ],
+        [
+          -51.032288271234414,
+          9.344661329323982
+        ],
+        [
+          -55.514052817721684,
+          6.002198319955512e-15
+        ],
+        [
+          -49.837761318654586,
+          -8.934668867441216
+        ],
+        [
+          -46.54297246273635,
+          -17.81096231806833
+        ],
+        [
+          -46.16221171233452,
+          -28.183278792791448
+        ],
+        [
+          -45.13156531595582,
+          -41.22146352694975
+        ],
+        [
+          -29.571435646466806,
+          -40.664044490458124
+        ],
+        [
+          -19.49163156123161,
+          -42.15089186142221
+        ],
+        [
+          -10.308538664171962,
+          -46.12551120498647
+        ],
+        [
+          -9.988573481933944e-15,
+          -50.678030563554294
+        ],
+        [
+          9.810112512820107,
+          -46.60097788456978
+        ],
+        [
+          19.742317675764156,
+          -42.38931205513225
+        ],
+        [
+          30.97101399092413,
+          -40.360173405577086
+        ],
+        [
+          44.03202710689614,
+          -40.8375477049338
+        ],
+        [
+          44.355668000317905,
+          -28.24678584072043
+        ],
+        [
+          48.200518073457964,
+          -18.002257683136133
+        ],
+        [
+          51.39968191217499,
+          -8.96598935425992
+        ]
+      ],
+      "basis": "Only overlap beneath the estimated intrinsic core/talus is clipped for terrain review. Raw independent source field remains unchanged and can include the ruin itself; avoid rendering two copies of the mound. This is not the symbolic native180m circle or a desert parcel opening. Exact live host contact remains unverified."
+    },
+    "minLevel": 9,
+    "status": "preview",
+    "mapIdentity": {
+      "wikidataId": "Q284794"
+    },
+    "source": "https://www.openstreetmap.org/way/39918837",
+    "note": "Whole surviving collapsed mudbrick core and intrinsic talus. Named native circle supplies identity/reference center only; no circular-pyramid extrusion or intact cap. Two exact inspectedCC0originals; photographic52mheight/112x102moutline and hidden erosion/courses bounded. Independent400m field unchanged; overlap only beneath the actual model clipped for context; live host ground/base contact unverified."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "black-pyramid",
     "status": "preview",
     "datum": "terrain",
-    "heading": -90,
-    "baseElevation": 42.42,
-    "groundAtAnchor": 48.6,
-    "siteGrades": [],
-    "planM2": 8512,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": -90,
+    "siteGrades": [
+      {
+        "name": "Black Pyramid — level ground beneath the building",
+        "elevation": 42.4,
+        "gradeHash": "sha256:ac1bf2da93697584f799dced7c46ef76bbc5a5ef58f7647b6f462495d01b192e",
+        "basis": "Keep the 42.4 m datum at the western desert approach, 82 m from the anchor. Extend the west edge to 88 m to include that point. The level is an estimate."
+      }
+    ],
+    "footprintWays": [
+      "way/39918837",
+      "way/1543303459"
+    ],
+    "siteWidthMeters": 246,
+    "ungraded": {
+      "base": 42.41626478,
+      "baseR": 43.27319546,
+      "structure": 42.41626478,
+      "modelMin": 41.86626477,
+      "modelMax": 94.41626478,
+      "planetGaps": [
+        -6.82510629,
+        2.25513902,
+        7.43040191
+      ],
+      "regionalGaps": [
+        -5.87366,
+        2.42472378,
+        6.55138171
+      ],
+      "baseVertices": 5328,
+      "footings": [
+        -6.82510629,
+        1.46572116,
+        6.8804019
+      ],
+      "highestPoint": [
+        42.10056305,
+        45.39384079
+      ],
+      "mappedParts": 0,
+      "nearby": 0
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 2.51,
-      "gapP95": 5.68,
-      "gapMax": 6.93,
-      "zeroMin": -6.34,
-      "zeroP50": 3.06,
-      "zeroMax": 7.48,
-      "floatingRimShare": 0.73
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 43.27,
-      "groundAtAnchor": 48.6,
-      "gapP50": 2.37,
-      "gapMax": 6.02,
-      "zeroMin": -5.34,
-      "zeroP50": 2.92,
-      "zeroMax": 6.57,
-      "floatingRimShare": 0.76
+    "graded": {
+      "base": 42.40000248,
+      "baseR": 42.40000248,
+      "structure": 42.40000248,
+      "modelMin": 41.85000247,
+      "modelMax": 94.40000248,
+      "planetGaps": [
+        -0.55000001,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        -0.55000001,
+        0,
+        0
+      ],
+      "baseVertices": 5328,
+      "footings": [
+        -0.55000001,
+        -0.55000001,
+        -0.55000001
+      ],
+      "highestPoint": [
+        0,
+        56
+      ],
+      "mappedParts": 0,
+      "nearby": 0
     }
   },
-  "notes": "The planet tiles show no building under the pyramid, so nothing is removed in this plan; the 1442 m² outline that newer map data puts on its core (way/1543303459) would go with the model. The ruin stands alone in the desert, clear of roads. The ground is not right: the model has one level base at 42.4 m, while the terrain falls from 47 m on the north-west to 35 m on the south-east. Its rubble skirt ends 1.5 to 6.9 m above the planet terrain on the north-east, east and south (73 % of the rim; up to 6.0 m on the regional terrain) and is up to 6.3 m below it on the west. It needs a site grade that carries the base near 42.4 m, or a skirt that follows the slope."
+  "fixtureHash": "sha256:ec1dcb7129f79e5c49aa29c808c8afed268dd26e4ebd81b6bb2d2e2ee21ab283",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19225-13541",
+      "hash": "sha256:7dc6dda6719053688e942100200f183720221d5ae71e058da3d1841851c2be13"
+    },
+    {
+      "path": "hd-15-19226-13541",
+      "hash": "sha256:1b9c388f2c851bc430bf7726a7864050cb6a6fdeab74ca92af452b1aee179fb6"
+    },
+    {
+      "path": "world-13-4806-3385",
+      "hash": "sha256:e44afaa73fe7b0d70ccd491560d7e658402e88422df99267a9ea56f5c3b8d6c1"
+    },
+    {
+      "path": "terrarium-14-9612-6770",
+      "hash": "sha256:b1145aeaf1d255b6c7c88b32e8861d2cc083ee842f498de7c9e8e8d5733edb98"
+    },
+    {
+      "path": "terrarium-14-9613-6770",
+      "hash": "sha256:c04401879f52e6b8127faa1b717ae01edd32f1d8a3baf7a9ed57ec199b476ea4"
+    },
+    {
+      "path": "way-1543303459.json",
+      "hash": "sha256:00842530e4c6fddc79a928896b5947fc4375fd92f3cb1529ee528ce76617caa5"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:a8fd4ef1fbf33d09bf1b6188a23999aa6531585cb908e618447e3e8d48acdb50",
+      "camera": {
+        "eye": [
+          -88.56,
+          90.38626478,
+          186.96
+        ],
+        "look": [
+          0,
+          52.01026478,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:51f2f9ab44987aa8e3dea7b97a09b5327c5ed073b4b0ec3c901364906d4b14e8",
+      "camera": {
+        "eye": [
+          0,
+          1092.40000248,
+          0
+        ],
+        "look": [
+          0,
+          42.40000248,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7828a3ff4d5b855e288b7fae3f073a14662364b95eaa287e1239fe0fda71999c",
+      "camera": {
+        "eye": [
+          -88.56,
+          90.37000248,
+          186.96
+        ],
+        "look": [
+          0,
+          51.99400248,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f9aa131d01e2f545076b135bd94931aaf70f96ae54ee110cf5385ee8c1cfc3d5",
+      "camera": {
+        "eye": [
+          88.56,
+          90.37000248,
+          -186.96
+        ],
+        "look": [
+          0,
+          51.99400248,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The mound centers on OSM way 39918837 v15, a circular site marker. The narrower part outline on way 1543303459 v2 lies on its western half in the plan. That part does not fix the whole ruin. The debris footprint and west-facing orientation remain approximate. Both obliques show the rubble skirt seated continuously after the 42.4 m grade closes the 6.88 m eastern gap. The desert around it is clear."
 }

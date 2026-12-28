@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castillo_de_los_tres_reyes_del_morro",
+  "kind": "static-structure",
+  "title": "Castillo de los Tres Reyes del Morro, Havana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castillo_de_los_tres_reyes_del_morro",
+        "output": "assets/places/dh/dhj/castillo_de_los_tres_reyes_del_morro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d84fefd2684de7efe63f7f4f977383f44cc687b6e533a37ba981218bdac40c78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castillo_de_los_tres_reyes_del_morro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "preview.png",
+      "placement-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

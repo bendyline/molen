@@ -106,7 +106,15 @@ function mappedMass(out, row, tier, index) {
         d = crown[k][j],
         base = [a[0], a[2] - 1.85, a[1]],
         end = [b[0], b[2] - 1.85, b[1]];
-      const tone = 0.83 + hash(index, i, k) * 0.27;
+      // Two polygons of the same enclosure share part of the north-west wall.
+      // Give both stretches the same brick as the unsplit wall.
+      const shared =
+        (tier === 1 || tier === 2) &&
+        row.id === 35184575032049 &&
+        a[0] <= -168 &&
+        b[0] === -165.64 &&
+        b[1] === -35.699;
+      const tone = 0.83 + (shared ? 0.5 : hash(index, i, k)) * 0.27;
       quad(
         out,
         row.height < 1 ? 'core' : 'brick',

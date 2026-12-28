@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tulum",
-  "inputHash": "sha256:91c8ba190af1a2bea2a5bf7788c243ca78325f1684cfab3d637eb4a12e378336",
+  "inputHash": "sha256:e24a9cba36cef75521924d1f1f731e0755b8183a21ff2a86468228e2fdd6760d",
+  "sourceHash": "sha256:1de2e9795cebe302b9ecf66ec2fbf74fa5195459efe5965c9ff1e1007aa6eeee",
+  "runtimeHash": "sha256:90755400e8841fe402dc422929855ae6c24e3d39c702aed1ac1815e816f7f38a",
   "placementHash": "sha256:c25ddcb9fde491462db2c077f1b926fa7d5430c82e3d37b10fd812691c3e5f59",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tulum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tulum",
     "title": "Tulum",
@@ -387,5 +395,283 @@
     "source": "https://www.openstreetmap.org/way/160485979",
     "note": "Drawn on the axis of the western street (21 degrees east of north); +X is the sea. Y = 0 is 7 m; the Castillo stands on its rise at 10 m. The rock ledge follows the mapped cliff and stops short of the mapped coast. The outlines clear the lawns inside the wall, the headland and two groups of ruins; the woods in the north-east and south-east corners stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:60779fe4b52c31b5c18d6c5cca68d354c37080b287b350c7ae4750c96ff30b71",
+          "camera": {
+            "eye": [
+              -125.19570308928735,
+              42,
+              24.779748343738355
+            ],
+            "look": [
+              -174.69370996621782,
+              7,
+              -22.07051649234709
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:71a642a0098e2ca826773e9ebc88466d42740c8575be07f41a167525e1af6b5e",
+          "camera": {
+            "eye": [
+              81.37214531084794,
+              10,
+              41.94727604398466
+            ],
+            "look": [
+              31.81705811713419,
+              6,
+              17.56914376886094
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c3b6d569353d9cfa8ecb243083e8e7d0799ae3f4731c0fa423b77e9019a9eeeb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:34d5c8e2a1391fc7d41fdebbc2cc505da03b6065b3946f9151dde12c34c51a9b",
+          "camera": {
+            "eye": [
+              0,
+              3507,
+              0
+            ],
+            "look": [
+              0,
+              35.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9da9a824a5563b50ecf12516b95a586851899ca289008bd8860e65fbb6a1d0f2",
+          "camera": {
+            "eye": [
+              24.672474919650796,
+              350.7298,
+              792.8420084009042
+            ],
+            "look": [
+              0,
+              35.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f9912b8a3260f8a2d534c5f8217fa6144aad140d8b72a42c21faefd87351bd8c",
+          "camera": {
+            "eye": [
+              -24.672474919650796,
+              350.7298,
+              -792.8420084009042
+            ],
+            "look": [
+              0,
+              35.68,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3ccd81e06f3ce21e4777ea43784691bfe155e0601fa391f153ad7e8aadd5f151",
+          "camera": {
+            "eye": [
+              -62.18240341174132,
+              24,
+              -11.015838866807258
+            ],
+            "look": [
+              -5.017149425667313,
+              15,
+              13.07012668800598
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:d6583c30a6d7b4e4b2a776c38bf827d5e3d6def8c8d7b277cbdc8e2251ac26de",
+          "camera": {
+            "eye": [
+              109.48459949683051,
+              23,
+              -6.1743398852527065
+            ],
+            "look": [
+              6.751908189479515,
+              11,
+              4.734103484382175
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2ac1b04fd5298ef546d53be638b126ff5a97455edfc9800c51fae2a58b6a1eb9",
+          "camera": {
+            "eye": [
+              -150.74250224565301,
+              62,
+              43.89416836801101
+            ],
+            "look": [
+              -26.215575250845916,
+              9,
+              -15.418936872146377
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:01540e883c43b31c9cf22b1b4e9ab0fae580d988d4812e312bea2f122a4d7f36",
+          "camera": {
+            "eye": [
+              9.148677911377833,
+              23,
+              -62.89913904397951
+            ],
+            "look": [
+              63.19366140692118,
+              12,
+              -89.28359960254404
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:80728f9a2e77dcbec68b4a6bbb0815ffee095193482a5b67b5094b15ea46c98b",
+    "features": [
+      "way 160485979",
+      "way 160485987",
+      "way 1051346975",
+      "way 1051346976",
+      "way 160485975",
+      "way 160485982",
+      "way 160485983",
+      "way 160485995",
+      "way 160485984",
+      "way 1051346972",
+      "way 160485996",
+      "way 1051346979",
+      "way 1051346977",
+      "way 1051346978",
+      "way 160485990",
+      "way 1051346982",
+      "way 1051346981",
+      "way 1051346974",
+      "way 160485989",
+      "way 160485978",
+      "way 1051346980",
+      "way 160486001",
+      "way 160486003"
+    ],
+    "base": 7,
+    "baseR": 7,
+    "structure": 7,
+    "contacts": [
+      {
+        "maxGap": 1.5894534799641633,
+        "half": -1,
+        "probes": 598,
+        "below": 589,
+        "maxEmbed": 5.533375830934233,
+        "minY": 0.19999980926513672
+      },
+      {
+        "maxGap": 4.193832430690463,
+        "half": 1,
+        "probes": 354,
+        "below": 231,
+        "maxEmbed": 7.810953855514526,
+        "minY": 0.19999980926513672
+      }
+    ],
+    "planetGaps": [
+      -7.810953855514526,
+      -1.1999841928482056,
+      4.193832430690463
+    ],
+    "regionalGaps": [
+      -11.08810927154775,
+      -1.1999856274780996,
+      4.039747922321794
+    ],
+    "grades": [
+      {
+        "name": "tulum-ground",
+        "hash": "sha256:bf3549a75addf558c99d88c0eb4f8d2a8f3c0e6538abb7ad1961f2da6e883827"
+      },
+      {
+        "name": "tulum-headland",
+        "hash": "sha256:a8e5735ad56c1430b4cf8387bd11d312161692a15193acc9976af88832d82135"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8425-14504",
+      "hash": "sha256:bc8965c408b20a60229690cdddaeb1b16036f9e08c8bf83968330897079bbf63"
+    },
+    {
+      "path": "hd-15-8426-14504",
+      "hash": "sha256:59199a097e0a277c1513e5f2370e125392c81b5bc389dd982cb3c28ece6663cf"
+    },
+    {
+      "path": "world-13-2106-3626",
+      "hash": "sha256:684e7430ee481b3a7aef9ddb2cbf60fbe57b3d3cb569f58a88da923923f83b0f"
+    },
+    {
+      "path": "terrarium-14-4212-7252",
+      "hash": "sha256:969216580d2836522f3bcea295f557c7ee796160e48ffc6f05e120a87b46a755"
+    },
+    {
+      "path": "terrarium-14-4213-7252",
+      "hash": "sha256:1a1e46b71e12862c086e98158cdda4a7be0d36a0a0f8715aee6c591a32e0c1dc"
+    },
+    {
+      "path": "tulum-sea.json",
+      "hash": "sha256:9b4d321032a6a5557cf5f98589d3c4fbbd9b84f3225411c0a63bdba65b182f4a"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The mapped precinct sits inland of the coastal waterline. The eastern rise carries the Castillo and the wind temple stands on a separate shelf. The long mapped building west of the enclosure stays clear of the wall and remains in the scene. The cliff is a stylized ledge. The open map and elevation samples leave a narrow strip of shore between it and the sea."
 }

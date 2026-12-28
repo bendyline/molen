@@ -1,5 +1,7 @@
 # Old Chattogram Railway Station geometry review
 
-The street and close views show the brick arched veranda, central turret, long upper window line and end blocks under a low roof. The historical reference supplies the 56.24-by-10.37-meter body dimensions. The bay detailing, roof profile and short plinth remain medium-fi interpretations. The modern terminal, rail platforms and canopies are separate.
+The published 56.24 by 10.37 m dimensions describe a shorter body than the present mapped building. The model takes the mapped length of about 74 m including the ends, with an approximately ten metre depth. Repeated arched openings, vertical relief, central passages and octagonal turret follow the open photographs. Bay spacing, the rear elevation and roof heights remain estimates.
 
-The master reproduced byte-for-byte and the four runtime levels passed topology, hash and shared material reference checks. The portable scene ran 30 deterministic ticks. Local previews were inspected and the appearance of the shared materials in a browser remains pending. The draft uses the separate old terminal identity and retains source controls for the center, street orientation and native grade review.
+The centre of the long hall on OpenStreetMap way 156279926 is the anchor. The straight platform wall sets the axis and the projecting central tower faces north-northeast, away from the tracks. The modern station and platform sheds are separate. The base is level with the 15 m platform grade. The grids agree near 15 m at the middle of the long hall. Both slope down by about a metre across the end of the roof and along the edge of the platform shed that meets the hall. Carry the platform datum through the main hall and the immediately adjoining platform. Keep the detached frontage buildings outside.
+
+Open references and assumptions are in [sources.json](reference-rights/sources.json). See [site-reference.json](site-reference.json) for the placement controls.

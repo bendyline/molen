@@ -146,7 +146,11 @@ function towerBody(out, level, detail) {
       const k = (i + 1) % detail.facets;
       const quad = [pointAt(i, y0), pointAt(k, y0), pointAt(k, y1), pointAt(i, y1)];
       const seam = Math.abs((quad[0][2] + quad[1][2]) / 2) < 2.6;
-      const tint = seam ? darkGlass : i % 4 === 0 ? [0.4, 0.55, 0.62] : glazing;
+      const pane = i % 4 === 0 ? [0.4, 0.55, 0.62] : glazing;
+      // Estimate the pale vertical ribs lost between the remaining fins.
+      // Keep the entry glazing and deep center seam clear.
+      const coverage = y0 < 12 ? 0 : level === 'street' ? 0.25 : level === 'closeup' ? 0.2 : 0;
+      const tint = seam ? darkGlass : pane.map((v, c) => v + (paint[c] - v) * coverage);
       face(out, level !== 'skyline' && y1 <= 12 ? 'clear_glass' : 'glass', quad, tint);
     }
   }

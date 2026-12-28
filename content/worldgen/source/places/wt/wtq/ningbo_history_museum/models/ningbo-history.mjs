@@ -13,7 +13,7 @@ export const surfaces = {
   threshold: { slot: 'trim', graph: 'metal_painted', roughness: 0.76 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.32, metallic: 0.13 },
 };
-const tiles = ['8d8170', '8d8174', '958977', 'a08e77', '7c756a', '999185', '927d6f', '9d8c7a'].map(
+const tiles = ['888889', '787b80', '8f8c8a', '958781', '6e7071', 'a2a19a', '716e6d', '928d86'].map(
   rgb,
 );
 const graphite = rgb('6c6b63');
@@ -49,17 +49,18 @@ function facet(out, section, detail) {
           p2 = map(q, w),
           p3 = map(q, v);
         const opening =
-          which === 'upper' &&
           detail !== 'skyline' &&
-          (k + 3 * i) % 11 === 6 &&
-          j >= bands * 0.31 &&
-          j < bands * 0.64;
+          ((j * 7 + k * 9 + i * 5) % 12 === 3 || ((j + i) % 6 === 3 && k % 9 === 2)) &&
+          j > 1 &&
+          j < bands - 1;
         const tile = (i + which.length) % 3 !== 0;
         const slot = opening ? 'glass' : tile ? 'tile' : 'concrete';
         const color = opening
           ? voidTint
           : tile
-            ? tiles[(3 * k + j * 5 + i) % tiles.length]
+            ? which === 'upper' && j > 0.7 * bands && (k + i * 3 + j * 2) % 12 < 2
+              ? rgb('a26b56')
+              : tiles[(3 * k + j * 5 + i) % tiles.length]
             : cement;
         tri(out, slot, p0, p1, p2, color);
         tri(out, slot, p0, p2, p3, color);
@@ -205,11 +206,11 @@ const sections = [
 function build(out, detail) {
   abox(out, 'plinth', [-71.1, 0, -32.5], [71.1, 0.42, 32.5], foundation);
   for (const s of sections) facet(out, s, detail);
-  abox(out, 'glass', [-8.25, 0.47, 7.74], [10.4, 10.16, 8.12], voidTint);
+  abox(out, 'glass', [-8.25, 0.41, 7.74], [10.4, 10.16, 8.12], voidTint);
   abox(out, 'threshold', [-8.5, 10.08, 7.68], [10.66, 10.46, 8.71], graphite);
   if (detail !== 'skyline')
     for (const x of [-8, -4.6, -1.3, 2, 5.4, 9.1])
-      abox(out, 'threshold', [x - 0.07, 0.45, 8.04], [x + 0.07, 10.08, 8.17], shadow);
+      abox(out, 'threshold', [x - 0.07, 0.41, 8.04], [x + 0.07, 10.08, 8.17], shadow);
 }
 export const buildMaster = (out) => build(out, 'master');
 export const buildDistrict = (out) => build(out, 'district');

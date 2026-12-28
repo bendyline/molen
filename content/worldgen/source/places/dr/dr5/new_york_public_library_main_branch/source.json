@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_york_public_library_main_branch",
+  "kind": "static-structure",
+  "title": "New York Public Library Main Branch",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_york_public_library_main_branch",
+        "output": "assets/places/dr/dr5/new_york_public_library_main_branch/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43a72d8ef0c57cdbb7357e9bc3c068073c979edd1c30d4041d884f83cf23631d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_york_public_library_main_branch",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

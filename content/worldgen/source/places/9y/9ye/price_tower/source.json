@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.price_tower",
+  "kind": "static-structure",
+  "title": "Price Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.price_tower",
+        "output": "assets/places/9y/9ye/price_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8cc8de227e256280b1345d959b7048c1fa16e10a93f78199ed83f4d23860a5d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "price_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

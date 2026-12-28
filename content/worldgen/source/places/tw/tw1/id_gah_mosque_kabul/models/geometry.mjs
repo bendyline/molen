@@ -1,4 +1,4 @@
-/** Low elongated shabestan, central iwan and foreground assembly court. */
+/** Low elongated shabestan, central iwan and the assembly court elevation. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
   beamPath,
@@ -26,17 +26,10 @@ export const surfaces = {
     roughness: 0.72,
     metallic: 0,
   },
-  water: {
-    slot: 'foundation',
-    localRef: 'palette:#718d88',
-    name: 'Courtyard reflecting channel',
-    roughness: 0.26,
-    metallic: 0.08,
-  },
 };
-const pink = [0.75, 0.6, 0.5],
+const pink = [0.85, 0.64, 0.39],
   cream = [0.85, 0.79, 0.62],
-  pale = [0.78, 0.7, 0.55],
+  pale = [0.9, 0.86, 0.73],
   brown = [0.32, 0.27, 0.19],
   turquoise = [0.3, 0.43, 0.44];
 const stone = [0.64, 0.59, 0.5],
@@ -103,7 +96,7 @@ function minaret(out, x, z, y, scale, tier) {
     'roof',
     [
       [11.5, 0.65],
-      [12.26, 0.53],
+      [12.26, 0.73],
       [13.4, 0.22],
       [13.91, 0.085],
     ].map(([h, r]) => ring(x, z, y + h * scale, r * scale, n)),
@@ -114,83 +107,107 @@ function minaret(out, x, z, y, scale, tier) {
       out,
       'trim',
       [
-        ring(x, z, y + 14.02 * scale, 0.13 * scale, n),
+        ring(x, z, y + 13.83 * scale, 0.13 * scale, n),
         ring(x, z, y + 14.38 * scale, 0.046 * scale, n),
       ],
       turquoise,
     );
 }
 function mosque(out, tier) {
-  box(out, 'base', [-73, 0, -22], [73, 0.46, 22.6], stone);
-  box(out, 'plaster', [-73, 0.45, -21.8], [73, 8.52, 20.75], pink);
-  box(out, 'roof', [-73.2, 8.44, -22], [73.2, 8.89, 21.01], top);
-  box(out, 'trim', [-73.2, 8.59, 20.83], [73.2, 9.31, 21.26], cream);
-  box(out, 'trim', [-73.1, 1.07, 20.74], [73.1, 1.62, 21.03], pale);
-  box(out, 'plaster', [-10.65, 0.49, 19.6], [10.65, 15.45, 23.0], pink);
-  box(out, 'trim', [-10.92, 14.77, 22.89], [10.92, 15.57, 23.32], cream);
-  box(out, 'trim', [-10.3, 1.0, 22.92], [-8.95, 15.2, 23.4], cream);
-  box(out, 'trim', [8.95, 1.0, 22.92], [10.3, 15.2, 23.4], cream);
-  box(out, 'plaster', [-8.72, 1.74, 23.0], [8.72, 14.2, 23.13], pale);
-  opening(out, 0, 1.85, 23.17, 6.02, 6.24, 4.18, tier, 'glass', turquoise, 0.59);
-  opening(out, 0, 1.85, 23.33, 3.23, 4.29, 2.73, tier, 'door', brown, 0.28);
-  for (const p of [
-    [-10.8, 23.5, 8.6, 0.83],
-    [10.8, 23.5, 8.6, 0.83],
-    [-67.6, 19.3, 7.4, 0.6],
-    [67.6, 19.3, 7.4, 0.6],
-  ])
-    minaret(out, ...p, tier);
-  cup(out, 0, 1, 9.2, 8.2, 4.65, tier === 2 ? 20 : tier === 1 ? 12 : 8);
-  const rows = tier === 2 ? 4 : tier === 1 ? 2 : 1;
-  const count = tier === 2 ? 19 : tier === 1 ? 9 : 4;
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < count; i++) {
-      const x = -67 + (i * 134) / (count - 1),
-        z = -15 + (j * 28) / Math.max(1, rows - 1);
-      if (Math.abs(x) < 10 && Math.abs(z - 1) < 8) continue;
-      cup(out, x, z, 8.74, Math.abs(x) < 10 ? 2.36 : 2.67, 1.02, tier === 2 ? 8 : 5);
+  const x = 12.73;
+  box(out, 'base', [-126.15, 0, -6.8], [126.35, 0.64, 7.24], stone);
+  box(out, 'plaster', [-125.95, 0.61, -6.59], [126.17, 8.81, 7.04], pale);
+  box(out, 'roof', [-126, 8.68, -6.7], [126.21, 9.06, 7.21], top);
+  box(out, 'trim', [-126.16, 8.39, 7.01], [126.34, 9.17, 7.42], cream);
+  // The forward and rear steps at the iwan fix its offset within the long range.
+  box(out, 'base', [4.76, 0, -8.93], [20.78, 0.68, 11.26], stone);
+  box(out, 'plaster', [4.89, 0.59, -8.78], [20.56, 14.95, 11.09], pink);
+  box(out, 'trim', [4.66, 14.08, 10.97], [20.79, 15.12, 11.49], cream);
+  opening(
+    out,
+    x,
+    0.67,
+    11.14,
+    4.25,
+    7.42,
+    3.41,
+    tier,
+    'plaster',
+    [0.73, 0.77, 0.77],
+    tier ? 0.31 : 0,
+  );
+  opening(out, x + 0.73, 0.68, 11.22, 1.81, 3.23, 1.66, tier, 'door', brown, tier ? 0.19 : 0);
+  for (const sign of [-1, 1]) {
+    minaret(out, x + sign * 7.42, 10.89, 9.12, 0.88, tier);
+    if (tier) minaret(out, x + sign * 15.2, 7.06, 5.62, 0.68, tier);
+    if (tier) {
+      const u = x + sign * 6.02;
+      box(out, 'trim', [u - 1.04, 0.71, 11.06], [u + 1.04, 13.9, 11.28], cream);
+      for (const base of [1.7, 9.83])
+        opening(
+          out,
+          u,
+          base,
+          11.33,
+          0.72,
+          1.58,
+          0.82,
+          tier,
+          'plaster',
+          pink,
+          tier === 2 ? 0.12 : 0,
+        );
+      if (sign === 1) box(out, 'trim', [x - 5.18, 12.88, 11.16], [x + 5.18, 13.18, 11.41], pale);
     }
-  const perSide = tier === 2 ? 13 : tier === 1 ? 10 : 5;
-  for (const side of [-1, 1])
-    for (let i = 0; i < perSide; i++) {
-      const x = side * (13.85 + (i * 55.9) / perSide),
-        w = 19.6 / perSide;
+  }
+  for (const [a, b, count] of [
+    [-125.95, 4.89, 21],
+    [20.56, 126.17, 17],
+  ]) {
+    const width = (b - a) / count;
+
+    for (let j = 0; j < count; j++) {
+      const u = a + (j + 0.5) * width;
       opening(
         out,
-        x,
-        2.08,
-        20.86,
-        w,
-        2.79,
-        1.62,
+        u,
+        0.73,
+        7.11,
+        width * 0.364,
+        4.15,
+        1.87,
         tier,
-        'glass',
-        i % 3 === 0 ? turquoise : brown,
-        tier === 2 ? 0.21 : 0,
+        'door',
+        brown,
+        tier === 2 ? 0.24 : 0,
       );
+      if (!tier) continue;
+      if (tier === 2)
+        box(
+          out,
+          'trim',
+          [a + j * width - 0.21, 0.68, 7.01],
+          [a + j * width + 0.21, 8.39, 7.26],
+          cream,
+        );
+      // Break up the long blind rear into bays at the arcade rhythm.
+      if (tier === 2) {
+        const start = a + j * width;
+        box(out, 'trim', [start - 0.18, 0.67, -6.76], [start + 0.18, 8.58, -6.56], cream);
+        box(out, 'plaster', [u - 1.24, 5.64, -6.67], [u + 1.24, 7.68, -6.54], pink);
+      }
+      for (const z of tier === 2 ? [-2.84, 3.21] : [0.24])
+        cup(out, u, z, 9.01, tier === 2 ? 2.58 : 2.92, 1.19, tier === 2 ? 8 : 5);
     }
-  box(out, 'base', [-72, 0, 21.4], [72, 0.32, 76], stone);
-  box(out, 'base', [-16, 0, 22.8], [16, 1.5, 28.2], pale);
-  for (let k = 0; k < (tier === 0 ? 2 : 6); k++) {
-    const n = tier === 0 ? 2 : 6,
-      z = 28.2 + (k * 4.1) / n;
-    box(
-      out,
-      'base',
-      [-16.4 - 0.13 * k, 0, z],
-      [16.4 + 0.13 * k, 1.45 * (1 - k / n), z + 4.1 / n + 0.08],
-      pale,
-    );
   }
-  if (tier === 0) return;
-  box(out, 'trim', [-1.86, 0.31, 35.9], [1.86, 0.53, 72], cream);
-  box(out, 'water', [-1.57, 0.53, 36.15], [1.57, 0.57, 71.7], [0.4, 0.54, 0.52]);
-  if (tier !== 2) return;
-  for (const x of [-8.3, 8.3]) {
-    const z = 23.29;
-    box(out, 'trim', [x - 0.11, 2.0, z], [x + 0.11, 13.98, z + 0.16], cream);
-    box(out, 'glass', [x - 0.53, 12.11, z], [x + 0.53, 13.05, z + 0.18], turquoise);
+  if (!tier) return;
+  box(out, 'trim', [4.92, 12.32, 11.08], [20.55, 12.56, 11.32], cream);
+  for (let j = 0; j < 3; j++) {
+    const z = 11.21 + j * 0.39;
+    box(out, 'base', [6.18 - j * 0.14, 0, z], [19.3 + j * 0.14, 0.66 - j * 0.2, z + 0.43], stone);
   }
+  loft(out, 'glass', [ring(x, 3.5, 14.92, 0.49, 8), ring(x, 3.5, 16.21, 0.44, 8)], turquoise);
+  cup(out, x, 3.5, 16.19, 0.62, 0.43, 8);
 }
 export const buildModel = (out) => mosque(out, 2);
 export const buildDistrict = (out) => mosque(out, 1);

@@ -1,144 +1,403 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.key_route_inn",
-  "inputHash": "sha256:85497c2d6aa67c5544b7f9869c490c89553f39d3bf6e1a3e85b7b3ff4e39fe72",
-  "sourceHash": "sha256:4360f750abf6957687cc27ad0f04866f3f2f7a1c72bbf6dc5b23eef724fbff22",
-  "runtimeHash": "sha256:e1dd73efc2d7bb19da02fcd9172594b1912b68dbbd075befe215dff4f8501f58",
-  "placementHash": "sha256:42974b2f2aea251aa2423e7e4e76d2084aa54f221fbb27f7f18a7ad41ed8ed51",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:fec239936a8511e23aab5e17abf55d88d2e2a90a06f03222ca6773c56fe6e9cf",
+  "sourceHash": "sha256:8c8eda547ba1d063eb94bcbc5c1583cc545c4eb93dac05c044fc13c046721e93",
+  "runtimeHash": "sha256:bc781708f89841a7d5176ec94d441eae5fb3716f076811a714f5401a666656f4",
+  "placementHash": "sha256:b19be71aecd21f0cacd278c0facb7eb471449f868e0959c07ae6bd4a0a5eb625",
+  "reviewedBy": "Codex",
+  "reviewedOn": "2026-12-26",
+  "status": "passed",
   "placementId": "key-route-inn",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "key-route-inn",
-    "status": "preview",
+  "entry": {
+    "id": "key-route-inn",
+    "title": "Key Route Inn",
+    "asset": "molen.worldgen.structure.key_route_inn",
+    "anchor": [
+      -122.2671,
+      37.81155
+    ],
+    "heading": 1.121234406520326,
     "datum": "terrain",
-    "heading": 64.2,
-    "baseElevation": 6.81,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 6.56,
-    "siteGrades": [],
-    "planM2": 4840,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.079,
-      "modelOutsideMapped": 0.92,
-      "centroidOffsetM": 29.2,
-      "buildings": [
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        -122.26682349929217,
+        37.81144459739787
+      ],
+      "modelHeight": 0,
+      "basis": "Original Mapzen terrain near the central Broadway frontage and former hotel entrance, using present grade as an approximation."
+    },
+    "bounds": [
+      -122.26793361555335,
+      37.81114204580712,
+      -122.26660306535955,
+      37.81214624566517
+    ],
+    "minLevel": 14,
+    "status": "historical",
+    "appearance": {
+      "kind": "historical",
+      "currentWorldEligible": false,
+      "representedDate": "1912-01-01",
+      "validFrom": "1907-05-07",
+      "validUntil": "1930-09-08"
+    },
+    "mapIdentity": {
+      "provider": "1912 Sanborn fire insurance map, Oakland, with current street registration",
+      "wikidata": "Q6398085",
+      "featureIds": [
+        "loc/sanborn00727_005",
+        "loc/sanborn00727_005/northHotel",
+        "loc/sanborn00727_005/southHotel",
+        "loc/sanborn00727_005/broadwayPortal",
+        "loc/sanborn00727_005/westTrainShed"
+      ],
+      "identities": {
+        "name": "Key Route Inn",
+        "wikidataId": "Q6398085",
+        "address": "Formerly west side of Broadway at the present West Grand Avenue intersection, Oakland, California"
+      },
+      "names": [
+        "Key Route Inn"
+      ],
+      "scope": "Georegistered 1912 Sanborn plan corroborated by the Oakland municipal site history and original hotel illustrations."
+    },
+    "source": "https://www.loc.gov/item/sanborn00727_005/",
+    "note": "The 1912 Sanborn plan and early views represent the intact inn from opening up to the 1930 fire. The later remodel and demolition are outside this reconstruction. West Grand Avenue now crosses the site. The historical date applies to the inn alone.",
+    "buildingCutout": {
+      "outline": [
+        [
+          10.3819,
+          -63.2927
+        ],
+        [
+          18.2029,
+          -30.6388
+        ],
+        [
+          28.3372,
+          -33.0477
+        ],
+        [
+          42.6262,
+          26.6111
+        ],
+        [
+          27.4225,
+          27.0213
+        ],
+        [
+          25.1463,
+          18.6792
+        ],
+        [
+          11.0635,
+          22.0267
+        ],
+        [
+          -4.6647,
+          25.474
+        ],
+        [
+          -11.3456,
+          24.8776
+        ],
+        [
+          -11.9388,
+          23.5624
+        ],
+        [
+          -22.9289,
+          25.8835
+        ],
+        [
+          -33.3902,
+          -18.3752
+        ],
+        [
+          -15.4576,
+          -22.4921
+        ],
+        [
+          -22.8181,
+          -55.5467
+        ]
+      ],
+      "basis": "Use the 1912 Sanborn envelope from map-frame.json during the intact hotel's historical dates. Trim only the intersecting portions of modern buildings, leaving the rest of each block in place."
+    }
+  },
+  "method": "Checked the heading and anchor against map-frame.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. Water is omitted. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/oakland-copan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/36978525",
-          "id": 35184409067357,
-          "areaM2": 5194,
-          "covered": 0.28
-        },
-        {
-          "osm": "relation/17240168",
-          "id": 52776575373416,
-          "areaM2": 4398,
-          "covered": 0.33
-        },
-        {
-          "osm": "way/36979448",
-          "id": 35184409068280,
-          "areaM2": 382,
-          "covered": 1
-        },
-        {
-          "osm": "way/36979444",
-          "id": 35184409068276,
-          "areaM2": 2032,
-          "covered": 0.02
-        },
-        {
-          "osm": "way/128642796",
-          "id": 35184500731628,
-          "areaM2": 796,
-          "covered": 0.03
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:018d4ff5558ada97758d2fca8641583f2be21e74f0ea9169d5f633f79728ebfe",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:708e3062fc7558f8174a479f8d20354a862e6fa7e3adfec9b2546f777a822db5",
+          "camera": {
+            "eye": [
+              0,
+              806.8099871968393,
+              0
+            ],
+            "look": [
+              0,
+              14.849987196839303,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:27db6391bbf22e8ac4be2b251e582700057909a4e0a3f941b4644af5e18936c5",
+          "camera": {
+            "eye": [
+              222.06892931277892,
+              103.1693871968393,
+              11.543291750449887
+            ],
+            "look": [
+              0,
+              14.849987196839303,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:75eb89e6ef35bcdfb47f286da782688968bc5d9f8dab1bf02155e8ddd7e8e139",
+          "camera": {
+            "eye": [
+              -222.06892931277892,
+              103.1693871968393,
+              -11.543291750449887
+            ],
+            "look": [
+              0,
+              14.849987196839303,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184409020141,
-        "osm": "way/36931309",
-        "kind": "primary",
-        "level": "ground",
-        "insideM": 173
-      },
-      {
-        "id": 35184496732758,
-        "osm": "way/124643926",
-        "kind": "crossing",
-        "level": "ground",
-        "insideM": 42
-      },
-      {
-        "id": 35184765607487,
-        "osm": "way/393518655",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 17
-      },
-      {
-        "id": 35184986217988,
-        "osm": "way/614129156",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 126
-      },
-      {
-        "id": 35184409020141,
-        "osm": "way/36931309",
-        "kind": "primary",
-        "level": "ground",
-        "insideM": 39
-      },
-      {
-        "id": 35184397262062,
-        "osm": "way/25173230",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 56
-      },
-      {
-        "id": 35184478885754,
-        "osm": "way/106796922",
-        "kind": "crossing",
-        "level": "ground",
-        "insideM": 42
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.06,
-      "gapP95": 10.92,
-      "gapMax": 11.19,
-      "zeroMin": -0.19,
-      "zeroP50": 0.39,
-      "zeroMax": 1.16,
-      "floatingRimShare": 0.12
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 6.84,
-      "groundAtAnchor": 6.41,
-      "gapP50": -0.85,
-      "gapMax": 11.32,
-      "zeroMin": -0.12,
-      "zeroP50": 0.52,
-      "zeroMax": 1.29,
-      "floatingRimShare": 0.12
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:caa19c5cd271dfdd5236c187cbaa3b6c97613bc20ab1e57ca0dfbeafb59a45fb",
+          "camera": {
+            "eye": [
+              -27.10724731459012,
+              36.8099871968393,
+              12.45781453649261
+            ],
+            "look": [
+              -23.47320153650216,
+              22.409987196839303,
+              16.43194479137368
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:c06ea4dd8c78694103cd7495db669cc04c70c8f829a7f5586fb35b43566e1c64",
+          "camera": {
+            "eye": [
+              -43.532825906854356,
+              24.8099871968393,
+              21.187096746923835
+            ],
+            "look": [
+              -23.47320153650216,
+              22.409987196839303,
+              16.43194479137368
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:7a469b6548ebde01689787cdb3d8e25209044bb2709994d1ba3f01d0e3cf378c",
+          "camera": {
+            "eye": [
+              -69.09712841743465,
+              8.609987196839302,
+              -15.575199660503408
+            ],
+            "look": [
+              -56.55119353207806,
+              6.809987196839302,
+              -13.962897625401848
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:996bf82f32b1e9c7596054639d68d246bc8c70515743017f57b543a545c67bf9",
+          "camera": {
+            "eye": [
+              -54.52944978909166,
+              7.809987196839302,
+              2.5571675148358075
+            ],
+            "look": [
+              -43.01013453322385,
+              6.809987196839302,
+              -5.20848609808893
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:02ac7fb98aed36a30d62bc34c7d673d68667c332cd0942046c3e0a959eba5901",
+          "camera": {
+            "eye": [
+              41.42932801411342,
+              9.309987196839302,
+              19.990267139260457
+            ],
+            "look": [
+              18.881893360017163,
+              7.809987196839302,
+              6.890145364282224
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:d2e3a7c3a400642edf4e6b05c1f704e4c3d58bcd891747bf0e729cf54e6fd66e",
+          "camera": {
+            "eye": [
+              -50.24673057340863,
+              8.809987196839302,
+              -10.920900452036125
+            ],
+            "look": [
+              -0.4030755087753901,
+              6.809987196839302,
+              3.1364837213391463
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:b66e2866eae10a9dc6a2f284e9dc3e5b80ac4be2116e28110918ac24308b05da",
+          "camera": {
+            "eye": [
+              72.35322800362891,
+              28.8099871968393,
+              -7.280823954394819
+            ],
+            "look": [
+              17.04912271297761,
+              13.809987196839302,
+              3.7851571589342194
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The ground is right and nothing was changed: the block is almost level, both terrains follow the USGS bare-earth survey within 0.3 m in most places, and the brick ground storey reaches about a meter into the ground all round. The spots counted as floating, up to 11 m, are the wide eaves, the gable ends and the open west end of the train shed, which hang free on purpose. It stays pending because the hotel is gone and stands across the present city: about 210 m of the lanes of West Grand Avenue run through it, with their sidewalks, two crossings and a service lane; today's building at the south corner is taken away, and the two large buildings to the north stay partly inside the walls, with 28 and 33 % of their area. Its place comes from the 1912 insurance map and agrees with the present Broadway line. A record shown only for the years in which the hotel stood would solve this; that choice is left to the owner. The roof has two small see-through spots of 3.1 and 2.6 m2 near (-25, 15.6, -14)."
+  "checks": {
+    "frameHash": "sha256:5f871a5cdcda887c8743c66ff3d33ecf0d39de6e115d9f82ac9e221b9b0b86e3",
+    "mappedBuildingIntersections": [
+      {
+        "id": 35184409067357,
+        "intersectionM2": 1316,
+        "coverage": 0.253,
+        "iou": 0.159
+      },
+      {
+        "id": 35184409068280,
+        "intersectionM2": 355.4,
+        "coverage": 0.931,
+        "iou": 0.08
+      },
+      {
+        "id": 52776575373416,
+        "intersectionM2": 1315.7,
+        "coverage": 0.299,
+        "iou": 0.176
+      }
+    ],
+    "viewingDate": "1912-01-01",
+    "gradedViewDate": "1912-07-01",
+    "appearance": {
+      "kind": "historical",
+      "currentWorldEligible": false,
+      "representedDate": "1912-01-01",
+      "validFrom": "1907-05-07",
+      "validUntil": "1930-09-08"
+    },
+    "base": 6.809987196839302,
+    "baseR": 6.8420703840052965,
+    "structure": 6.809987196839302,
+    "contacts": [
+      {
+        "maxGap": 0.4567955752800117,
+        "half": -1,
+        "probes": 671,
+        "below": 92,
+        "maxEmbed": 1.5699145619429373,
+        "minY": 5.159987449645996
+      },
+      {
+        "maxGap": 0.30702466255615946,
+        "half": 1,
+        "probes": 56,
+        "below": 38,
+        "maxEmbed": 1.7608266188303787,
+        "minY": 5.159987449645996
+      }
+    ],
+    "planetGaps": [
+      -1.8337016653649698,
+      0.1646269876516726,
+      0.29540764509249584
+    ],
+    "regionalGaps": [
+      -1.7608266188303787,
+      0.3392705402560523,
+      0.5248027586929993
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-5254-12661",
+      "hash": "sha256:19724039022c7a84db98fd98454c85033daf54df634899da6f84843ccfd382a7"
+    },
+    {
+      "path": "hd-15-5255-12661",
+      "hash": "sha256:efcb18fd26bf1a2438ca25bb609bbe74b60a93c75958c5d33b639491d4ffffa4"
+    },
+    {
+      "path": "world-13-1313-3165",
+      "hash": "sha256:a4dfb2a4c9a08a984c9623405d66d9cba9735544efe077ada3fabfdeeceac8bc"
+    },
+    {
+      "path": "terrarium-14-2627-6330",
+      "hash": "sha256:bde8a6138bf3e5cab38c4b607c68a1fadeccb951f54b223c33b4071a0000f601"
+    }
+  ],
+  "notes": "The anchor and heading match the 1912 Sanborn registration. The historical mask follows the hotel and shed outline and clips only the intersecting parts of the modern block. Both hotel ranges and the shed posts reach grade. Raised samples include rails, sleepers and the top of the ballast, supported by sides reaching the footing. The dated preview is specific to the building. Modern streets, including West Grand Avenue, can still cross the historic site in a full present-day road layer. Default and modern date queries omit the inn entirely."
 }

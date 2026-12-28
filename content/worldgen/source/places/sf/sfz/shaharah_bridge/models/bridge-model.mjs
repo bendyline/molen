@@ -80,7 +80,7 @@ function gorge(out, tier) {
   const s = layout.sections,
     cols =
       tier === 0
-        ? [0, 2, 4, 6, 8, 9, 10, 12, 14, 16, 18]
+        ? [0, 4, 8, 9, 10, 14, 18]
         : tier === 1
           ? [0, 1, 2, 4, 6, 8, 9, 10, 12, 14, 16, 17, 18]
           : s[0].points.map((_, i) => i);
@@ -535,7 +535,7 @@ export function buildBridgeLevel(out, level) {
   approaches(out, tier, layout.east);
   gate(out, tier);
 }
-export const buildBridgeSkyline = outward((out) => buildBridgeLevel(out, 'skyline'), { ground: ['paving', 'rock'], grade: -24, maxTriangles: 1000 });
-export const buildBridgeDistrict = outward((out) => buildBridgeLevel(out, 'district'), { ground: ['paving', 'rock'], grade: -24 });
-export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'), { ground: ['paving', 'rock'], grade: -24 });
-export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'), { ground: ['paving', 'rock'], grade: -24 });
+export const buildBridgeSkyline = outward((out) => buildBridgeLevel(out, 'skyline'), { grade: -24, maxTriangles: 1000 });
+export const buildBridgeDistrict = outward((out) => buildBridgeLevel(out, 'district'), { grade: -24 });
+export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'), { grade: -24 });
+export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'), { grade: -24 });

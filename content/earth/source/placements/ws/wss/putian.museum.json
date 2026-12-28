@@ -3,14 +3,14 @@
   "title": "Putian Museum",
   "asset": "molen.worldgen.structure.putian_museum",
   "anchor": [
-    119.01249,
-    25.4609
+    119.0124883,
+    25.4609021
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/1424329960",
     "names": [
@@ -21,5 +21,34 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/1424329960",
-  "note": "Named OSM building way marks the present municipal museum by Yanshou Creek. The original smaller exhibitions elsewhere in the city are separate."
+  "note": "Use the two rounded lobes of the museum outline. Place the broader lobe at the southern end.",
+  "elevation": 6,
+  "buildingCutout": {
+    "outline": [
+      [
+        -44.8,
+        -91.8
+      ],
+      [
+        44.8,
+        -91.8
+      ],
+      [
+        44.8,
+        91.8
+      ],
+      [
+        -44.8,
+        91.8
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Match only the archived building footprint for OSM way/1424329960 with a small allowance for tile rounding."
+  },
+  "bounds": [
+    119.012022665,
+    25.46005948,
+    119.012953935,
+    25.46174472
+  ]
 }

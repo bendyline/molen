@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 /** Main indoor arena at Jinjiang Second Sports Center and its local raised concourse. */
 import {
   beam,
@@ -16,7 +17,7 @@ export const surfaces = {
 };
 
 const rail = rgb('a2aaa8');
-const silver = rgb('c7c9c4');
+const silver = rgb('e1e0db');
 const pale = rgb('d0d0c5');
 const cloud = rgb('bfc6c4');
 const glass = rgb('64757b');
@@ -40,69 +41,35 @@ function suite(out, detail) {
     'base',
     n,
     [
-      [0, 104.1, 80.1, 3, 1.5],
+      [-2, 104.1, 80.1, 3, 1.5],
       [0.4, 104.1, 80.1, 3, 1.5],
       [4.2, 102.4, 79.4, 4.4, 0.3],
       [5.75, 97.8, 75.15, 3.6, 0.55],
     ],
     stone,
   );
-  shape(
-    out,
-    'glazing',
-    n,
-    [
-      [4.65, 91.5, 70.3],
-      [12.72, 94.9, 72.72],
-      [21, 95.8, 73.5],
-    ],
-    glass,
-  );
+  // Continuous skin. Meet the glass at the back of each projecting silver belt.
   const strips = [
     [12.6, 13.69, 94.7, 72.7],
-    [17.4, 18.84, 96.4, 74.12],
+    [17.4, 18.84, 96, 73.9],
     [22.25, 24.21, 97.5, 75.0],
     [27.1, 28.82, 95.7, 73.9],
     [30.75, 31.66, 92, 71.05],
   ];
+  let top = [4.65, 91.5, 70.3];
   for (const [i, [y0, y1, sx, sz]] of strips.entries()) {
-    const lighten = i % 2 ? pale : silver;
+    const bottom = [y0, sx - 0.72, sz - 0.6];
+    shape(out, 'glazing', n, [top, bottom], i > 1 ? grey : glass, false);
+    top = [y1 + 0.14, sx - 0.72, sz - 0.6];
     shape(
       out,
       'wall',
       n,
-      [
-        [y0, sx - 0.72, sz - 0.6],
-        [y0 + 0.31, sx, sz],
-        [y1, sx - 0.2, sz - 0.22],
-      ],
-      lighten,
+      [bottom, [y0 + 0.31, sx, sz], [y1, sx - 0.2, sz - 0.22], top],
+      i % 2 ? pale : silver,
       false,
     );
-    if (detail.rail)
-      shape(
-        out,
-        'trim',
-        n,
-        [
-          [y1 + 0.02, sx - 0.23, sz - 0.26],
-          [y1 + 0.15, sx - 0.32, sz - 0.33],
-        ],
-        rail,
-        false,
-      );
   }
-  shape(
-    out,
-    'glazing',
-    n,
-    [
-      [19.2, 95.5, 73.25],
-      [24.7, 96.32, 74.1],
-      [31.04, 91.8, 70.65],
-    ],
-    grey,
-  );
   if (!detail.rail) return;
   for (let i = 0; i < n; i++) {
     const a = (-2 * Math.PI * i) / n;
@@ -115,21 +82,21 @@ function suite(out, detail) {
 
 function crown(out, detail) {
   const n = detail.sides;
-  const contour = [
-    [29.7, 92.74, 72.24],
-    [32.66, 90.73, 69.8],
-    [35.58, 82.38, 62.5],
-    [37.85, 68.42, 49.8],
-    [39.61, 49.2, 35.94],
-    [40.56, 28.6, 19.38],
-    [41.22, 8.65, 5.8],
-  ];
+  // A shallow elliptic dome, with a rise near a quarter of the full height.
+  const contour = Array.from({ length: 7 }, (_, i) => {
+    const t = i / 6;
+    return [
+      31.8 + 9.42 * (1 - (1 - t) * (1 - t)),
+      91.28 - (91.28 - 8.65) * t,
+      70.45 - (70.45 - 5.8) * t,
+    ];
+  });
   const rings = detail.sides <= 16 ? contour.filter((_, i) => [0, 2, 4, 6].includes(i)) : contour;
   shape(out, 'roof', n, rings, silver, false);
   shape(
     out,
     'roof',
-    n >= 20 ? 20 : n,
+    n,
     [
       [40.89, 9.7, 6.3],
       [41.22, 8.65, 5.8],
@@ -162,7 +129,7 @@ function approach(out, detail) {
       box(
         out,
         'base',
-        [x - 10.8, 0, z],
+        [x - 10.8, -2, z],
         [x + 10.8, 0.24 + 5.59 * t, edge - (edge - z) * 0.89 * t],
         stone,
       );
@@ -181,7 +148,9 @@ function build(out, detail) {
   approach(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { sides: 15, rail: 0, steps: 2 });
-export const buildDistrict = (out) => build(out, { sides: 31, rail: 1, steps: 5 });
-export const buildStreet = (out) => build(out, { sides: 64, rail: 2, steps: 10 });
-export const buildCloseup = (out) => build(out, { sides: 112, rail: 2, steps: 18 });
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => build(out, { sides: 10, rail: 0, steps: 2 }),
+  buildDistrict: (out) => build(out, { sides: 28, rail: 1, steps: 5 }),
+  buildStreet: (out) => build(out, { sides: 64, rail: 2, steps: 10 }),
+  buildCloseup: (out) => build(out, { sides: 96, rail: 2, steps: 18 }),
+});

@@ -1,0 +1,228 @@
+{
+  "id": "mount_wuyi",
+  "title": "Mount Wuyi",
+  "assetId": "molen.worldgen.structure.mount_wuyi",
+  "quallaRank": 81,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.945,
+    "latitude": 27.648
+  },
+  "visualBrief": "Central turns of Jiuqu Xi through the red sandstone towers in the scenic sector of Wuyishan.",
+  "referencePages": [
+    "https://qualla.com/a/mount-wuyi-wk",
+    "https://qualla.com/mount-wuyi/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6779/3440.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6780/3440.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6779/3441.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6780/3441.png",
+    "https://www.openstreetmap.org/way/50893946/history/32",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13559/6881.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsg/mount_wuyi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model follows the rafting gorge southwest of the general story coordinates. It depicts part of the Nine-Bend Stream.",
+    "Water width, surface gradient, individual cliff breaks, buttresses and tree cover are interpreted from the gorge description and DEM."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1840,
+      -39,
+      -1335
+    ],
+    "max": [
+      1840,
+      373,
+      1335
+    ]
+  },
+  "size": [
+    3680,
+    412,
+    2670
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186396,
+    "sha256": "sha256:bea127eef1a71edeef388c8e12d5251bab09aa3be864b29687d9f9781951cedb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2212.01235283455,
+        2227.8,
+        3607.8837773558275
+      ],
+      "lookAt": [
+        0,
+        167,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        455.5598468428064,
+        1087,
+        4540.403006996687
+      ],
+      "lookAt": [
+        0,
+        167,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        765.5624202079706,
+        5392.599999999999,
+        743.5254002152948
+      ],
+      "lookAt": [
+        0,
+        167,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -39,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        167,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

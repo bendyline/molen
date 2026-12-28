@@ -1,0 +1,1160 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.mes_bridge",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.mes_bridge",
+    "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3"
+  },
+  "sourceHash": "sha256:48e9c29ae3338def6507e8e4f5691732b20cbabfbfd9f1e4a9c7d0d74936550d",
+  "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 5312,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+      "bytes": 81984,
+      "gzipBytes": 25040,
+      "triangles": 1000,
+      "cpuBytes": 79296,
+      "gpuBytes": 79296,
+      "errorMeters": 1.8,
+      "drawCalls": 2
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+      "bytes": 198028,
+      "gzipBytes": 56238,
+      "triangles": 2554,
+      "cpuBytes": 194140,
+      "gpuBytes": 194140,
+      "errorMeters": 0.4,
+      "drawCalls": 3
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:38206072b11158c51a6868f52fb5a92e5728562ec1231f4c2de6816b5ed97779",
+      "bytes": 347308,
+      "gzipBytes": 96728,
+      "triangles": 4547,
+      "cpuBytes": 343400,
+      "gpuBytes": 343400,
+      "errorMeters": 0.2,
+      "drawCalls": 3
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+      "bytes": 499540,
+      "gzipBytes": 139639,
+      "triangles": 6638,
+      "cpuBytes": 495628,
+      "gpuBytes": 495628,
+      "errorMeters": 0.16,
+      "drawCalls": 3
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:5961ecdd8d3d642d77b1414df59775ab1dde5651ae8129c6210af7c07375262a"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:e5a0cf11f05be4fc4f7ff65cdfad5822a8cdc4a1d8f4be213adeebcb0ce01d2b"
+    }
+  },
+  "fixtureEntities": [
+    {
+      "id": "review-river",
+      "components": {
+        "transform": {
+          "pos": [
+            -6.4,
+            -3.38,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            16,
+            0.06,
+            200
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#527a85",
+          "shadows": {
+            "cast": false,
+            "receive": false
+          }
+        }
+      }
+    }
+  ],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:972701fa0a2f62c2c9d8de3c0957d91c133fb6d0da322f59608b1321be80ced8",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 44716,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          40.7919,
+          27.3572,
+          70.5954
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:4a09f2bfddbe41f2b8bd833adbec801c191a9b86db9b6c5db72ad386253f6b44",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 44716,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          40.7919,
+          27.3572,
+          70.5954
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:2916d32174e70cecd76a45d57c59e2a5f13db725f7ca2eed395f08add4034a99",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 44716,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          40.7919,
+          27.3572,
+          70.5954
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:d3c694339ac24b8444280127569418f8dbcd32ddb249cd9745cda42c3bee7c0e",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 44716,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          40.7919,
+          27.3572,
+          70.5954
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:775eb9c05bb290a4a13b78f6d974e69150466249ead3f908055c2e86f4c25e8b",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 40632,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:f777cccb959655660b05305c1e31245ee83bf9a0fc78783725869a7530f01db5",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40632,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:0f3b2019c0fe6f08f8d44204eaed0dfb33892c8da5c6e2cf050a016918325601",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 40632,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:80fd0022779548377c65f39f8a20cabdff2b1bb9663b87c516b93cfbf983c293",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40632,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:b383e103564685706ea30a4b3a3be70eaeb63b6e0c2f06b96060857a3bc84ec5",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 39078,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          164.8919,
+          90.2572,
+          285.64539999999994
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:82a089a02f490586351521404f1d18c56a7288b51d8b74c787657e78dc7e4b1e",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 39078,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          164.8919,
+          90.2572,
+          285.64539999999994
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:c585db62ecb007fa2f82838489eb656761d34194839a1d3aec2c1a80ff10f52b",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 39078,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          164.8919,
+          90.2572,
+          285.64539999999994
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:71d2017711ec810128b2b350337a13b3a9fe23167b38279c25657f98578d1d0f",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 39078,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          164.8919,
+          90.2572,
+          285.64539999999994
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:e39b10c9f4ed5b4138920992c898b6da3fcc4f8d0b3692a96fa87d67d5f74284",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 33766,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          164.8919,
+          90.2572,
+          285.64539999999994
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:e0c9cdeb19f74aaee846e70195aab21aa23401e716cd4f9ef19fd21a13fca612",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:1e92b33d3f3977afeb80aefd383738c3624196eb3e85e03686c8895d4c37d432",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 39078,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:f777cccb959655660b05305c1e31245ee83bf9a0fc78783725869a7530f01db5",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:c549f3ab32e998307e7d25b0b6ef1eb3c55ccaf93adf6810cbd7fb9541871436",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40632,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:d38c143ec95cb0c922036854908a52cb8b5913f652cebc0ad4eaa44064311445",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:38206072b11158c51a6868f52fb5a92e5728562ec1231f4c2de6816b5ed97779",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 42625,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:91c32c2d8c4fbadbbfb977939000f3ad4362c7c814097da5992ac7cee112aa8a",
+      "state": {
+        "assetId": "molen.worldgen.structure.mes_bridge",
+        "runtimeHash": "sha256:8779a96e2c55150ee2c81bf99385bad02baa19734c227b7e88b23d9585f893c3",
+        "lodHash": "sha256:b7afc41dad763d18fb1356f199b60da1c8012c448f5c1ec7c354ed48b55e2f30",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 44716,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srm/mes_bridge/terrain-review.height.png"
+        },
+        "position": [
+          82.4419,
+          57.95719999999999,
+          142.84539999999998
+        ],
+        "lookAt": [
+          -0.0081,
+          14.607199999999999,
+          0.0454
+        ],
+        "graphReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          -0.0081,
+          5.2572,
+          0.0454
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 18,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 5,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

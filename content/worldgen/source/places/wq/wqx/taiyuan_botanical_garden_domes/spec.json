@@ -6,13 +6,13 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.4629586,
-    "latitude": 37.7464932
+    "longitude": 112.462943099,
+    "latitude": 37.746504606
   },
   "visualBrief": [
     "Three broad tapered gridshells of different sizes beside the Haowen Lake shore",
     "Pale blue-gray panels with a timber lattice and denser north-side paneling",
-    "Linked waterside approaches and small aquatic dome on a lakeside foundation"
+    "Curving planted terrace, linked approaches and a small lakeside dome"
   ],
   "sourceFacts": {
     "heightMeters": 30,
@@ -31,20 +31,20 @@
   },
   "actualBounds": {
     "min": [
-      -142.27999877929688,
-      0,
+      -140.77999877929688,
+      -4,
       -46.029998779296875
     ],
     "max": [
       50.779998779296875,
       30.198532104492188,
-      123.4000015258789
+      208
     ]
   },
   "size": [
-    193.05999755859375,
-    30.198532104492188,
-    169.43000030517578
+    191.55999755859375,
+    34.19853210449219,
+    254.02999877929688
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -76,24 +76,38 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/1053824118",
+    "https://www.openstreetmap.org/way/1053824119",
+    "https://www.openstreetmap.org/way/1415650944",
+    "https://www.openstreetmap.org/relation/19365834",
+    "https://www.openstreetmap.org/way/1415432825",
+    "https://www.openstreetmap.org/way/1415650940",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/FB/2026/10/S2B_49SFB_20261006_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/FB/2026/4/S2C_49SFB_20260404_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/S/FB/2026/5/S2C_49SFB_20260504_0_L2A/TCI.tif",
     "https://www.dmaa.at/work/taiyuan-botanical-garden-greenhouse/",
-    "https://and.dmaa.at/long-span-timber-gridshells",
     "https://www.bollinger-grohmann.com/en.projects.taiyuan-botanical-garden-domes.html",
-    "https://www.goshanxi.com.cn/taiyuan/2022-09/21/c_815852.htm",
-    "https://www.amap.com/place/B0HGB5QPND",
-    "https://mapcarta.com/N13006858155",
-    "https://mapcarta.com/W415271012"
+    "https://www.openstreetmap.org/way/1415360304",
+    "https://www.openstreetmap.org/relation/15087397"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
+    "datum": "sea-level",
+    "elevation": 804.9,
+    "bounds": [
+      112.46130717,
+      37.74460018,
+      112.46457903,
+      37.74840903
+    ],
     "anchor": [
-      112.4629586,
-      37.7464932
+      112.462943099,
+      37.746504606
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.amap.com/place/B0HGB5QPND",
-    "note": "The architect documents the highly glazed south-facing shell. Amap's numbered hall feature gives the largest rainforest pavilion control following approximate inverse GCJ-02 conversion. The park opening and garden centroid are separate features. Mid dome placement is estimated against Mapcarta's named desert greenhouse distance. The smallest dome is placed relative to the architect's layout and remains provisional."
+    "source": "https://www.openstreetmap.org/way/1053824118",
+    "note": "Center each shell independently on the tropical, desert and lakeside greenhouse outlines. Use the published 95, 60 and 43 m outer spans and 30, 21 and 12 m heights. Approximate the bank building with a low planted roof around the west side. The lattice pattern and walkways are schematic."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -139,11 +153,11 @@
         "metallic": 0.09,
         "roughness": 0.74
       },
-      "water": {
-        "slot": "trim",
+      "grass": {
+        "slot": "roof",
         "localRef": "palette:#ffffff",
-        "metallic": 0.17,
-        "roughness": 0.37
+        "metallic": 0,
+        "roughness": 0.96
       }
     },
     "authoredLevels": {
@@ -189,11 +203,11 @@
             "metallic": 0.09,
             "roughness": 0.74
           },
-          "water": {
-            "slot": "trim",
+          "grass": {
+            "slot": "roof",
             "localRef": "palette:#ffffff",
-            "metallic": 0.17,
-            "roughness": 0.37
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       },
@@ -239,11 +253,11 @@
             "metallic": 0.09,
             "roughness": 0.74
           },
-          "water": {
-            "slot": "trim",
+          "grass": {
+            "slot": "roof",
             "localRef": "palette:#ffffff",
-            "metallic": 0.17,
-            "roughness": 0.37
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       },
@@ -289,11 +303,11 @@
             "metallic": 0.09,
             "roughness": 0.74
           },
-          "water": {
-            "slot": "trim",
+          "grass": {
+            "slot": "roof",
             "localRef": "palette:#ffffff",
-            "metallic": 0.17,
-            "roughness": 0.37
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       }
@@ -302,10 +316,19 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The authoring scale follows DMAA outer diameters; engineering publications give other values for clear span.",
-    "A placement draft uses the transformed numbered hall pin as the large dome origin, with middle and small centers estimated. Satellite fit and the exact smallest dome center remain pending.",
-    "The included water patch represents only the immediate aquatic pavilion setting. Distant landscape and full lake are outside the scope."
+    "Center each shell independently on the tropical, desert and lakeside greenhouse outlines. Use the published 95, 60 and 43 m outer spans and 30, 21 and 12 m heights. Approximate the bank building with a low planted roof around the west side. The lattice pattern and walkways are schematic.",
+    "Sentinel scenes place three small light roofs along a dark shoreline. Use muted blue-grey glass and warm timber as material estimates. A dull green terrace follows the mapped grass roof."
   ],
+  "mediumFiContext": {
+    "scale": 2.8,
+    "focus": {
+      "center": [
+        -43,
+        10,
+        66
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "three-lakeside-gridshells",
@@ -352,14 +375,14 @@
     {
       "name": "aquatic-dome-and-boardwalk",
       "position": [
-        -5,
-        20,
-        124
+        10,
+        26,
+        169
       ],
       "lookAt": [
-        -64,
+        -55,
         6,
-        84
+        113
       ],
       "fov": 58
     }
@@ -368,10 +391,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 45930,
-    "vertices": 95144,
+    "triangles": 45836,
+    "vertices": 94996,
     "materials": 6,
-    "bytes": 3980000,
-    "sha256": "sha256:4d8f90afe9ee7c7a040f2437e8d1528281687fa717ff6676f5f26d5b464217b5"
+    "bytes": 3973524,
+    "sha256": "sha256:923f8b08739775060a747ab312ee61d3ef4e733b57e21ece834185845ed06d35"
   }
 }

@@ -1,5 +1,6 @@
 /** Browser geometry derived from the retained individual Bernabeu recipe; master is unchanged. */
 
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
@@ -9,7 +10,7 @@ import { bernabeuGroundOutline as outline } from '../../../../../../../../packag
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 export const bernabeuBrowserSurfaces = {
   far: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.8 },
-  silver: { slot: 'wall', graph: 'metal_stainless', roughness: 0.33, metallic: 0.92 },
+  silver: { slot: 'wall', graph: 'metal_painted', roughness: 0.52, metallic: 0.18 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.62 },
   membrane: { slot: 'roof', graph: 'membrane', roughness: 0.86 },
@@ -19,7 +20,7 @@ export const bernabeuBrowserSurfaces = {
 };
 const T = Math.PI * 2,
   col = {
-    silver: [0.71, 0.73, 0.73],
+    silver: [0.78, 0.8, 0.8],
     concrete: [0.6, 0.62, 0.61],
     white: [0.84, 0.86, 0.84],
     glass: [0.09, 0.13, 0.15],
@@ -289,8 +290,8 @@ function skin(o, S) {
       radial(a),
     );
     for (let j = 0; j < S.rows; j++) {
-      const lo = S.detail ? (j + 0.06) / S.rows : j / S.rows,
-        hi = S.detail ? (j + 0.88) / S.rows : (j + 1) / S.rows;
+      const lo = S.detail ? (j + (S.returns ? 0.07 : 0.04)) / S.rows : j / S.rows,
+        hi = S.detail ? (j + (S.returns ? 0.83 : 0.96)) / S.rows : (j + 1) / S.rows;
       face(
         o,
         'silver',
@@ -303,20 +304,21 @@ function skin(o, S) {
         col.silver,
         radial(a),
       );
-      if (S.returns && j % 3 === 0) {
-        const p = facadePoint(a, lo, 0.09),
-          q = facadePoint(b, lo, 0.09);
+      if (S.returns) {
+        // The visible top return reflects the pale metal above each dark gap.
+        const p = facadePoint(a, hi, 0.32),
+          q = facadePoint(b, hi, 0.32);
         face(
           o,
           'silver',
           [
             p,
             q,
-            q.map((v, k) => (k === 1 ? v + 0.13 : v * 0.996)),
-            p.map((v, k) => (k === 1 ? v + 0.13 : v * 0.996)),
+            q.map((v, k) => (k === 1 ? v - 0.12 : v * 0.996)),
+            p.map((v, k) => (k === 1 ? v - 0.12 : v * 0.996)),
           ],
           col.silver,
-          [0, -1, 0],
+          [0, 1, 0],
         );
       }
     }
@@ -496,12 +498,12 @@ export function buildBernabeuBrowser(target, level = 'skyline') {
         supports: 12,
       },
       closeup: {
-        n: 112,
+        n: 100,
         rows: 60,
         radial: 8,
         circle: 48,
         detail: true,
-        steps: [28, 13, 18, 23],
+        steps: [12, 6, 9, 11],
         supports: 44,
         returns: true,
       },
@@ -527,5 +529,5 @@ export function buildBernabeuBrowser(target, level = 'skyline') {
 export const buildBernabeuSkyline = outward((o) => buildBernabeuBrowser(o, 'skyline'), { grade: -10, maxTriangles: 1000 });
 export const buildBernabeuDistrict = outward((o) => buildBernabeuBrowser(o, 'district'), { grade: -10, maxTriangles: 4000 });
 
-export const buildBernabeuStreet = outward((o) => buildBernabeuBrowser(o, 'street'), { grade: -10, maxTriangles: 16000, dropUnseen: true, bowl: true });
-export const buildBernabeuCloseup = outward((o) => buildBernabeuBrowser(o, 'closeup'), { grade: -10, maxTriangles: 64000, dropUnseen: true, bowl: true });
+export const buildBernabeuStreet = layered(outward((o) => buildBernabeuBrowser(o, 'street'), { grade: -10, maxTriangles: 16000, dropUnseen: true, bowl: true }), { grade: -10, over: ['metal', 'silver'] });
+export const buildBernabeuCloseup = layered(outward((o) => buildBernabeuBrowser(o, 'closeup'), { grade: -10, maxTriangles: 64000, dropUnseen: true, bowl: true }), { grade: -10, over: ['metal', 'silver'] });

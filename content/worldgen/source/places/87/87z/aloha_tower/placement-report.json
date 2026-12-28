@@ -1,19 +1,27 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.aloha_tower",
-  "inputHash": "sha256:e4b11aa79e67d21900ef89b57164959be7f1b2408345a0969c2202191087cd8e",
-  "placementHash": "sha256:63024b7aaee871be40ef41bb8681ae9396bd98242c570dd197bbd62f61642c8c",
+  "inputHash": "sha256:2d34fbb24347b74fcc636b191db32268bb20058843cbc0d11ecee1336e894873",
+  "sourceHash": "sha256:b914f9b18cbf54baa4d68227e58ff81c08a76d777ee45ca3dd6e53552ae51fbf",
+  "runtimeHash": "sha256:95deb4cccffbfa61897c4348b50348985200c3744256e53bdf95d6166d5289b6",
+  "placementHash": "sha256:1caf49a2a4ced3ce4db8d312fafc8618d350c7c769e1f0d25542f15bcf6dfa07",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "aloha.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "aloha.tower",
     "title": "Aloha Tower",
     "asset": "molen.worldgen.structure.aloha_tower",
     "anchor": [
-      -157.8660116,
-      21.3070599
+      -157.866011,
+      21.30706
     ],
-    "heading": 0.473356,
+    "heading": 0.466003,
     "datum": "sea-level",
-    "elevation": 0.99,
+    "elevation": 1,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q448450",
@@ -23,35 +31,187 @@
     "buildingCutout": {
       "outline": [
         [
-          -6.9,
-          -6.5
+          -10,
+          -10
         ],
         [
-          6.9,
-          -6.5
+          10,
+          -10
         ],
         [
-          6.9,
-          6.5
+          10,
+          10
         ],
         [
-          -6.9,
-          6.5
+          -10,
+          10
         ]
       ],
       "minimumCoverage": 0.8,
-      "basis": "The mapped tower, which the model replaces; the marketplace beside it stays."
+      "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -157.8660994,
-      21.3069797,
-      -157.8659238,
-      21.3071401
+      -157.8661405,
+      21.3069392,
+      -157.8658815,
+      21.3071808
     ],
-    "minLevel": 13,
+    "minLevel": 11,
     "status": "preview",
-    "source": "https://www.openstreetmap.org/#map=19/21.30706/-157.86601",
-    "note": "Origin in the middle of the mapped tower, square to its walls. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "source": "https://www.openstreetmap.org/way/61956192",
+    "note": "Replaces the outline of the tower only; the buildings of the harbor and the old marketplace stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/61956192",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:cdaed1af9e499a58f1619aaa20654ac5a6d66350f0736dd553f071e53b91d17a",
+  "fixtureHash": "sha256:049d30b29c5c74b6a38617841c9f375388d768477cca9af2bc0c6fc1773e95b6",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:7996c4eaaa024ff7ff623b5bb5b1494273504fe17201d5ce1c88fcae2dd53d15",
+      "camera": {
+        "eye": [
+          0,
+          1051,
+          0
+        ],
+        "look": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9a01c94795128a55028f7f77daeb6d8c7c15083ed43bb23c9b9a66a8754c6983",
+      "camera": {
+        "eye": [
+          112.79853777643036,
+          66.28,
+          54.01725164703599
+        ],
+        "look": [
+          0,
+          30.24,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:8a3c6f48bb207428f4464f3158cb33995619702ce4f76574d4680e05b2806c81",
+      "camera": {
+        "eye": [
+          -116.48109789629336,
+          75.8,
+          -68.1495108777321
+        ],
+        "look": [
+          0,
+          21.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:6d3fc902716bab4572a073148569c6da046bd6d988f1a058f5fc3ac1e04374cd",
+      "camera": {
+        "eye": [
+          54.54305351463981,
+          15,
+          -7.283907831592742
+        ],
+        "look": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:b75f6483d39812b2e4fafea908b9d9bc28cbc5e572d4a641b60df6213b7217ed",
+      "camera": {
+        "eye": [
+          30.427293927724307,
+          59,
+          7.0837690699140925
+        ],
+        "look": [
+          0,
+          51,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 204,
+    "resolution": 137,
+    "buildingPieces": 5,
+    "removedBuildingIds": [
+      35184434045024
+    ],
+    "identifiedFeatures": [
+      35184434045024
+    ],
+    "bottomRanges": [
+      [
+        -1.4918361902236938,
+        -1.4918361902236938,
+        -1.4918361902236938
+      ],
+      [
+        -1.50003182888031,
+        -1.5000099064138794,
+        -1.4956155971187854
+      ]
+    ],
+    "baseVertices": 228,
+    "modelMin": -0.5,
+    "modelMax": 69,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-503-3599",
+      "hash": "sha256:2d5268b68dc202c6ef2543927f0097330e8429bb59c22f7c271800c0130dda15"
+    },
+    {
+      "path": "hd-15-2014-14398",
+      "hash": "sha256:81c592393b4e2b65224e1ddfb1e85284a577bf9a19aa5a88ac72354dfb3f8b24"
+    },
+    {
+      "path": "14-1007-7199.png",
+      "hash": "sha256:131923f4595d94a51139fa45b5ec07776a022a395419278d34fa1e8f1a6ea3c1"
+    }
+  ],
+  "notes": "The tower stands over way 61956192 at the measured 26.7° rotation. Only its mapped building is removed. The wider modeled base follows the photograph, clear of the marketplace. The footing sits about 1.49 m into the graded harbor terrain."
 }

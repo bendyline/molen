@@ -17,10 +17,10 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.38 },
   door: { slot: 'door', localRef: 'palette:#ffffff', name: 'dark timber', roughness: 0.84 },
 };
-const brick = rgb('9a6357');
-const darkBrick = rgb('8c594f');
+const brick = rgb('a36c58');
+const darkBrick = rgb('915e4d');
 const trim = rgb('c2a991');
-const green = rgb('487467');
+const green = rgb('416964');
 const glass = rgb('485053');
 const timber = rgb('655245');
 const stone = rgb('aaa193');
@@ -175,7 +175,7 @@ const roofCapTriangles = [
 ];
 const shell = outwardRing(cathedralOutline);
 const westWall = wallFace(cathedralOutline[1], cathedralOutline[0]);
-const threshold = -0.34;
+const threshold = 1.43;
 const eave = 15.25;
 
 function sidePanel(out, slot, a, b, lowA, lowB, highA, highB, color) {
@@ -317,7 +317,7 @@ function build(out, detail) {
     [0, 0],
     [
       [22.1, 6.53],
-      [29.7, 8.1],
+      [29.7, 6.53],
       [32.2, 6.28],
     ],
     s,
@@ -427,17 +427,25 @@ function build(out, detail) {
     Math.PI / 8,
   );
   cross(out, 0, 37.2, 17.55, 1.72);
+  // Paired dark openings below the tented belfry and a lighter archivolt over the door.
+  if (!skyline) {
+    abox(out, 'bands', [-3.77, 20.86, 20.31], [3.77, 21.18, 20.69], trim);
+    for (const x of [-1.24, 1.24])
+      arch(out, (u, y, p) => [x - u, y, 20.64 + p], 21.79, 1.69, 4.4, 0.065, detail);
+    arch(out, (u, y, p) => [-u, y, 20.46 + p], 15.84, 2.17, 4.45, 0.065, detail);
+    abox(out, 'bands', [-3.58, 26.84, 20.19], [3.58, 27.18, 20.77], trim);
+  }
   if (skyline) return;
   if (detail === 'master')
     for (let i = 0; i < 16; i++) {
       const angle = ((i + 0.5) * Math.PI) / 8;
-      const r = 6.523;
+      const r = 6.55;
       const mount = (x, y, p) => [
-        (r + p) * Math.cos(angle) + x * Math.sin(angle),
+        (r + p) * Math.cos(angle) - x * Math.sin(angle),
         y,
-        (r + p) * Math.sin(angle) - x * Math.cos(angle),
+        (r + p) * Math.sin(angle) + x * Math.cos(angle),
       ];
-      arch(out, mount, 23.35, 0.93, 5.6, 0.059, detail);
+      arch(out, mount, 23.35, 1.46, 5.6, 0.059, detail);
     }
 }
 export const buildMaster = (out) => build(out, 'master');

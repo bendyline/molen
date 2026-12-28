@@ -1,9 +1,7 @@
 # Vietnam National Convention Center
 
-A long, silver wave rises above glazed conference halls and a formal entrance plaza flanked by reflecting pools.
+Silver undulating roof with a high central sweep, deep eaves, gridded blue-gray glass, pale stone piers and a broad entry stair facing the southeast plaza.
 
-The model covers the main hall, wave canopy, entry stairs and illustrative reflecting pools. The full convention-campus park, independent expo halls and approach infrastructure are separate.
+Way 208251764 has a long southeast axis. The two projecting central ends span about 250 m including the canopy. The 155 m width aligns with the narrow side. The front faces between the mapped ponds. The campus, gate and reflecting pools are separate.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/w7/w7e/vietnam_national_convention_center/models/generate.mjs`
+See [the geometry review](geometry-review.md) for the visual comparison and limitations. The evidence records are [qa.json](qa.json) and [placement-report.json](placement-report.json).

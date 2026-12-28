@@ -1,0 +1,343 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_palace_of_mexico",
+  "inputHash": "sha256:98571ff2cf563f256d184c8443c1f7dee8662e2115b30edaf726674b2c5258a0",
+  "sourceHash": "sha256:662a239c6a1a5fba3b74a1d60a800ee0634b1109f4dbaeef63e4883b49505f5e",
+  "runtimeHash": "sha256:9207b810f35b0fc64b8335f911c0606e2477124a87adffec81e4d3b95edc23f9",
+  "placementHash": "sha256:3e744c5359a61c1f2db7320ced0614c2dc4e91ae33aa8d06d11023225b428030",
+  "entry": {
+    "id": "national.palace.of.mexico",
+    "title": "National Palace of Mexico",
+    "asset": "molen.worldgen.structure.national_palace_of_mexico",
+    "anchor": [
+      -99.13138,
+      19.4325
+    ],
+    "heading": -0.11,
+    "datum": "sea-level",
+    "elevation": 2241,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q1517884",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -72,
+          -110.5
+        ],
+        [
+          72.4,
+          -106.2
+        ],
+        [
+          72.4,
+          -96.3
+        ],
+        [
+          65.3,
+          -96.3
+        ],
+        [
+          65.3,
+          -89.6
+        ],
+        [
+          56,
+          -89.6
+        ],
+        [
+          56,
+          -38.5
+        ],
+        [
+          94,
+          -38.5
+        ],
+        [
+          94,
+          -21.6
+        ],
+        [
+          135,
+          -21.4
+        ],
+        [
+          135,
+          92
+        ],
+        [
+          -62,
+          92
+        ],
+        [
+          -62,
+          95.2
+        ],
+        [
+          -72,
+          95.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -99.1321613,
+      19.4315438,
+      -99.1300794,
+      19.4335594
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/6191295",
+    "note": "Origin 19.4325 N, 99.13138 W, +X 6.3 degrees south of east; the front faces -X. Replaces the mapped palace and the chapel in its garden. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -0.11,
+    "anchor": [
+      -99.13138,
+      19.4325
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -67,
+          -78.43,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.22,
+          -77.9,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.75,
+          -77.68,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -68.28,
+          -77.9,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -68.5,
+          -78.43,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -68.28,
+          -78.96,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.75,
+          -79.18,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.22,
+          -78.96,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67,
+          -70.63,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.22,
+          -70.1,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -67.75,
+          -69.88,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          -68.28,
+          -70.1,
+          -0.2,
+          -0.2,
+          -0.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.1998286247253418,
+          "half": -1,
+          "probes": 102,
+          "below": 102,
+          "maxEmbed": 0.3997797966003418,
+          "minY": 2240.60009765625
+        },
+        {
+          "maxGap": -0.2999262809753418,
+          "half": 1,
+          "probes": 112,
+          "below": 112,
+          "maxEmbed": 0.3997797966003418,
+          "minY": 2240.60009765625
+        }
+      ],
+      "base": 2241,
+      "baseR": 2241,
+      "structure": 2241,
+      "modelMin": 2240.60009765625,
+      "modelMax": 2281.39990234375,
+      "planetGaps": [
+        -0.3997797966003418,
+        0.00012254714965820312,
+        0.0601811408996582
+      ],
+      "regionalGaps": [
+        -0.3997797966003418,
+        0.00012254714965820312,
+        0.0601811408996582
+      ],
+      "baseVertices": 2325,
+      "mappedParts": 0,
+      "nearby": 195
+    },
+    "siteGrades": [
+      "Mexico City Metropolitan Cathedral and the Zocalo",
+      "national-palace-of-mexico-block",
+      "national-palace-of-mexico-plaza-corner"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 7360,
+          "z": 14580
+        },
+        {
+          "level": 15,
+          "x": 7361,
+          "z": 14580
+        }
+      ],
+      "gridHash": "sha256:33d8b475a16108a0af9b5241c5b82bc8ff1d0c4a97478d6ea0b31eca766e58f7",
+      "withinFiveCentimetresOrBelow": 101,
+      "count": 101,
+      "largestSignedDeltaMetres": -0.18
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-7360-14580",
+      "hash": "sha256:801140f1aceba5e69775a76733fd8cd1cf2525941f619eb20fb87b7ef92ef2ef"
+    },
+    {
+      "path": "hd-15-7361-14580",
+      "hash": "sha256:186c892f74d90dd2ab34b00d07490610f24f4dc76ad626bc7ec5dfbe5c96e332"
+    },
+    {
+      "path": "world-13-1840-3645",
+      "hash": "sha256:07ea70d9e6297374a9603d2edd2df086a31af7226b0827248d75533487174477"
+    },
+    {
+      "path": "terrarium-14-3680-7290",
+      "hash": "sha256:52caae4b4f799cc4cfa38dff696b221cf61e02d974dea071240aee64eb61366a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:0625a4649a1b5040fab7ca09dfd99340588865199522af269032949e896f7d4e",
+      "camera": {
+        "eye": [
+          134.32220411859268,
+          2446.1832,
+          454.0498964296359
+        ],
+        "look": [
+          0,
+          2258.12,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:12f8e7b8f8ace6d959bd3447a4417f269afc8cb73773d1f0205fc4052d1dc28e",
+      "camera": {
+        "eye": [
+          0,
+          3041,
+          0
+        ],
+        "look": [
+          0,
+          2258.12,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3b0146d6ace6cc5a3cb7412dfaed040d66e77cccf40c66691e0163e690c9b9c7",
+      "camera": {
+        "eye": [
+          134.32220411859268,
+          2446.1832,
+          454.0498964296359
+        ],
+        "look": [
+          0,
+          2258.12,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e456eca98b84d84605c473713bb447f872e01605e2962501875e559e7e21f2d7",
+      "camera": {
+        "eye": [
+          -134.32220411859268,
+          2446.1832,
+          -454.0498964296359
+        ],
+        "look": [
+          0,
+          2258.12,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The facade follows the east side of the Zócalo. A local floor closes a 9 cm gap. All 101 deep samples now reach grade. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

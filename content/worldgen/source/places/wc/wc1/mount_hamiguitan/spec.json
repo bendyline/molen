@@ -1,0 +1,225 @@
+{
+  "id": "mount_hamiguitan",
+  "title": "Mount Hamiguitan",
+  "assetId": "molen.worldgen.structure.mount_hamiguitan",
+  "quallaRank": 90,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.181667,
+    "latitude": 6.74
+  },
+  "visualBrief": "The narrow forested spine of the Pujada Peninsula. Branching spurs fall sharply into valleys on either side, with patches of lower, lighter canopy high on the ridge.",
+  "referencePages": [
+    "https://qualla.com/a/mount-hamiguitan-wp",
+    "https://qualla.com/mount-hamiguitan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3483/1970.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3483/1971.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13934/7884.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "bedrock": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "rainforest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "upland": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wc/wc1/mount_hamiguitan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rainforest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "upland": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rainforest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "upland": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rainforest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "upland": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 1,612 m central DEM high point is raised locally to the 1,637 m story elevation. The model covers the high ridge rather than the entire sanctuary.",
+    "Forest types are interpreted by height and exposure. The light upland canopy indicates the reported altitude band for pygmy forest, not a mapped forest boundary."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3150,
+      -1413,
+      -3900
+    ],
+    "max": [
+      3150,
+      0,
+      3900
+    ]
+  },
+  "size": [
+    6300,
+    1413,
+    7800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186412,
+    "sha256": "sha256:5050dcf1b9c6051eed07e9ca7923bea76bab7e2e5c7d8ca2ad3791289064b1a3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4688.504443508013,
+        3661.5,
+        7647.1449628737655
+      ],
+      "lookAt": [
+        0,
+        -706.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        965.5888058081222,
+        1243.5,
+        9623.680286569064
+      ],
+      "lookAt": [
+        0,
+        -706.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1622.6594776147203,
+        10369.5,
+        1575.950576543288
+      ],
+      "lookAt": [
+        0,
+        -706.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1413,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        -706.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

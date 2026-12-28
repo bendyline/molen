@@ -1,75 +1,320 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.khalid_ibn_al_walid_mosque",
-  "inputHash": "sha256:4251b1c880c35dbe7f11361a01d1151ba964ac8fc89a99ef2dc86652d5bd4bbd",
-  "sourceHash": "sha256:3c4e83939a04868f408fe9ac7805b734fa7856c86b37a19a4ac30a40f6223c8b",
-  "runtimeHash": "sha256:5b8f2ee7d7229aea662ba064276c260e569303c2bcd7b53e770ce9867d2de9ec",
+  "inputHash": "sha256:a820f9ff29947bb2407c289c796bea3e197e97c65631d51e4af92c870d0f4ccc",
+  "sourceHash": "sha256:28432575b83b7ce3506a0d4c15f5381cdca21ed4e97b0fdb92a17b87fd91c7ae",
+  "runtimeHash": "sha256:d577ac83ca77ee3771b141464860e7130e9f1ac8ae9ce63245ab3f64d0b26ec0",
   "placementHash": "sha256:4ac1a50811bfcdbabe4773d0deed062e37fe65ccd0360d322d96d77b7f66653f",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "khalid-ibn-al-walid-mosque",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "khalid-ibn-al-walid-mosque",
+    "title": "Khalid ibn al-Walid Mosque",
+    "asset": "molen.worldgen.structure.khalid_ibn_al_walid_mosque",
+    "anchor": [
+      36.715745424999994,
+      34.736624000000006
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        36.714907953145605,
+        34.73627683636529
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed SW exterior5m beyond namedwholeprecinct before floors/heights/geometry; unsurveyed reference."
+    },
+    "bounds": [
+      36.71496260599304,
+      34.73632175054148,
+      36.71634589400696,
+      34.737282449458526
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap contributors",
+      "way": 1235112950,
+      "wikidata": "Q4022343",
+      "scope": "Whole mapped prayerhall/four native corners/both taggedminarets/centraldome/lowerdomes/openablaq courtyardarcades. Named worshipprecinct context is not a building footprint; park and eastern ancillarybuilding excluded. Height/hiddenrear/courtyardsections/currentfinish original bounded estimates."
+    },
+    "source": "https://www.openstreetmap.org/way/1235112950",
+    "note": "Whole Khalid ibn al-Walid Mosque Q4022343: entire mapped prayer hallway1235112950/four nativecorners and both tagged minaretcornernodes, central silver dome, lower halfdomes and corner domes, basalt exterior with pale limestone window surrounds/quoins, slender twin minarets with galleries/finials, north-facing open ablaq arcade and bounded three-sided courtyard arcades. Native named worship precinctway150212190 is identity/acquisition context, not an invented building footprint. Eastern ancillaryway1235112951 retained in nativecontext but separately identified, not silently substituted for the hall. Exclude surrounding gardens, park monument, roads/landscape, people, signage and private tomb/prayer interior. Hidden roof/courtyard sections and precise current restored finish are original bounded estimates from three clear2006-09 published Qualla originals and mapped surviving hall. Independent400mfield/16641samples/two original rawTerrariumtiles frozen before any floor/geometry/sectionchoice. FixedSWproviderdatum500.642m/floor+2.5m is a single unsurveyed structural reference, not terrainfitting. Nativehall36.63x32.86m/four exactcorners andtwo tagged northernminarets retained. Body10.8m, central steppedsquare17.4m/drum17.4..19.2m/main pale dome7.8mradius+7.6mrise, fourlower outwardhalfdomes on continuous supporting drums andfour cornerdomes; small domed sideprojection. Minaretgallery23.7..25.2m/narrow uppershaft32.4m/cap37.2m/finial40.3m are bounded originalphotoproportion estimates. Court northlimit-47m/three surrounding lowarcades are bounded intrinsicarchitectural estimates within namedprecinct, not an exactmapped modernplan. Windows/finial/balustradecensus/hiddenroof andcurrentrestoredfinish estimated. No park/landscapebody/artificialterrainplate or privateinterior. Grid/PNG/rawtilesunchanged; exacthostcontact unresolved."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. The Homs footing datum is 0.5 m above model zero. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "khalid-ibn-al-walid-mosque",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 501.12,
-    "groundAtAnchor": 503.01,
+    "headingDegrees": 0,
     "siteGrades": [],
-    "planM2": 2425,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.496,
-      "modelOutsideMapped": 0.5,
-      "centroidOffsetM": 15.4,
-      "buildings": [
+    "footprintWays": [
+      "way/1235112950",
+      "way/1235112951"
+    ],
+    "siteWidthMeters": 194,
+    "graded": {
+      "base": 501.12042048,
+      "baseR": 500.71149677,
+      "structure": 501.12042048,
+      "modelMin": 501.62042236,
+      "modelMax": 543.92041016,
+      "planetGaps": [
+        -1.75424583,
+        -0.52439487,
+        -0.32513285
+      ],
+      "regionalGaps": [
+        -1.95298959,
+        -1.35677828,
+        -0.60999915
+      ],
+      "baseVertices": 168,
+      "footings": [
+        -1.75424583,
+        -0.52439487,
+        -0.32513285
+      ],
+      "highestPoint": [
+        -1.78295135,
+        -49.07283783
+      ],
+      "mappedParts": 3,
+      "nearby": 26
+    }
+  },
+  "fixtureHash": "sha256:6bb6f05f3a52fe68d39804cb68550ad9cda89fa5ba59c49fbb79a90e25e88922",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19725-13008",
+      "hash": "sha256:a16c0b82cda3b91e89201095dad113780d653a08f9bd158053de9ab6fde69973"
+    },
+    {
+      "path": "hd-15-19726-13008",
+      "hash": "sha256:736f61ccaa90f9f5c35cc4f4809e055dfeec4435b176f909a3d537162b1f3aaf"
+    },
+    {
+      "path": "world-13-4931-3252",
+      "hash": "sha256:7d9c30ee17a25532577c8d4d134daa851486811874d4f585d59b88ef72d11a6e"
+    },
+    {
+      "path": "terrarium-14-9862-6504",
+      "hash": "sha256:95d339a1ce858ffd8c34f0c7bcf83db91f81df437694d2e3735d91f47ca1d8c1"
+    },
+    {
+      "path": "terrarium-14-9863-6504",
+      "hash": "sha256:5c4866b34664c95eaf25ee0b675ff05247008ae182102d1edca9f4c9b7810e18"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:ad884bf4eff8d0cc61411d6a57918b7083042eb7d096ed65d564e5d0ff2e563a",
+      "camera": {
+        "eye": [
+          0,
+          1551.12042048,
+          0
+        ],
+        "look": [
+          0,
+          501.12042048,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:34573cf7af65c3f7886d8cfca88e90ae1ee61c8fa3be92ce86a722b8df72b622",
+      "camera": {
+        "eye": [
+          -68,
+          539.12042048,
+          83
+        ],
+        "look": [
+          0,
+          514.12042048,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:27836b21a28eaac6bf915a6f0dff8fcd86569fc4c860ae94ba11f9a1f32c7127",
+      "camera": {
+        "eye": [
+          68,
+          539.12042048,
+          -105
+        ],
+        "look": [
+          0,
+          514.12042048,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:7bfa9e65cc8f52256d680e9f65909432d006f24855db61bb8b14e646b59f3852",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
         {
-          "osm": "way/1235112950",
-          "id": 35185607201782,
-          "areaM2": 1203,
-          "covered": 1
-        },
-        {
-          "osm": "way/1235112951",
-          "id": 35185607201783,
-          "areaM2": 928,
-          "covered": 0.02
+          "path": "skyline.png",
+          "hash": "sha256:1d9f394649200dcbdd77390a5648880cef58b029efc6bf586f58cc107ce9b586",
+          "camera": {
+            "eye": [
+              -68,
+              539.12042048,
+              83
+            ],
+            "look": [
+              0,
+              514.12042048,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:33dc17047b0dcb7ae62a7857c6a90123f1e79ddd6574e96fda2cba5ff0c8e514",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:f138241df56cc2f2326987c8e4a5aff5d2b31a29e5b67c084e4752ca79808cc9",
+          "camera": {
+            "eye": [
+              -68,
+              539.12042048,
+              83
+            ],
+            "look": [
+              0,
+              514.12042048,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.91,
-      "gapP95": 1.43,
-      "gapMax": 1.63,
-      "zeroMin": -2.26,
-      "zeroP50": -1.33,
-      "zeroMax": -0.83,
-      "floatingRimShare": 0.92
+    {
+      "level": "street",
+      "variantHash": "sha256:3edc1ebffafcdee1cf3380ee2a26e229c79e9e557cf566c435077a61d5de40b3",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:3bd5626b77a51362baff02093be613cb9977a478e417686400c5c80de05366c3",
+          "camera": {
+            "eye": [
+              -68,
+              539.12042048,
+              83
+            ],
+            "look": [
+              0,
+              514.12042048,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 500.71,
-      "groundAtAnchor": 503.08,
-      "gapP50": 0.4,
-      "gapMax": 1.05,
-      "zeroMin": -2.46,
-      "zeroP50": -2.04,
-      "zeroMax": -1.03,
-      "floatingRimShare": 0.5
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e21f2dce22630f900db9bc72030f02db3d37a1c79691d43d37f43880841ec778",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:34573cf7af65c3f7886d8cfca88e90ae1ee61c8fa3be92ce86a722b8df72b622",
+          "camera": {
+            "eye": [
+              -68,
+              539.12042048,
+              83
+            ],
+            "look": [
+              0,
+              514.12042048,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:3c4e83939a04868f408fe9ac7805b734fa7856c86b37a19a4ac30a40f6223c8b",
+    "runtimeHash": "sha256:5b8f2ee7d7229aea662ba064276c260e569303c2bcd7b53e770ce9867d2de9ec",
+    "fixtureHash": "sha256:79e678103712f95f8d8b0168138bdaffffa2116624ffe62d78860488c3d862bb",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:ac05a3e4caa18e2fb5da1ae6c410b9a49225548be2e6c4c0f6883083343b9e6d",
+    "camera": {
+      "eye": [
+        -56,
+        537.12042048,
+        60
+      ],
+      "look": [
+        0,
+        514.12042048,
+        0
+      ]
     }
   },
-  "notes": "The mapped prayer hall goes (way/1235112950, 1203 m²); the model has it on the same outline, with the arcaded court to the north, which the map does not draw. The long building to the east (way/1235112951) stays; it touches the model on 15 m² only. The base is not right: the walls end 1.9 to 2.5 m above the model's zero level, where the south-west corner outside the precinct was taken, and have no foundation below that. So nearly the whole rim (92 %) hangs in the air on the planet terrain: 0.4 to 0.6 m on the south and west, 0.7 to 1.4 m round the court, 1.4 to 1.6 m on the east; on the regional terrain it is 0.1 to 1.0 m. A foundation 2 m deep would close it on both."
+  "footingAudit": {
+    "comparison": "The original level is the finished floor, before adding the foundation. It does not include shallow steps.",
+    "loweredVertices": 168,
+    "edgeSamples": 668,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 1.67486384,
+        "x": -1.78295064,
+        "z": -49.07283783,
+        "drop": 2,
+        "above": 836
+      },
+      "after": {
+        "max": -0.32513616,
+        "x": -1.78295064,
+        "z": -49.07283783,
+        "drop": 2,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 1.44633781,
+        "x": 1.11397593,
+        "z": -49.58380236,
+        "drop": 2,
+        "above": 836
+      },
+      "after": {
+        "max": -0.55366219,
+        "x": 1.11397593,
+        "z": -49.58380236,
+        "drop": 2,
+        "above": 0
+      }
+    }
+  },
+  "notes": "The prayer hall fits OSM way 1235112950. The modeled arcade occupies the open court to its north. The separate long building 1235112951 remains in the plan and is omitted from the isolated obliques. The eastern edge is approximate where the outlines touch. The pale domes and twin minarets remain distinct across four levels. A two-meter foundation beneath the hall, minarets and court closes the measured gaps. The paving meets the flight at its north end. Both obliques show the lower walls tied into the terrain, at least 32 cm below grade on both grids."
 }

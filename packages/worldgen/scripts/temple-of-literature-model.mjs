@@ -783,8 +783,7 @@ function basins(f, tier) {
   }
 }
 function paving(f, tier) {
-  if (tier === 0) return;
-  const stride = tier === 1 ? 3 : 1,
+  const stride = tier === 0 ? 12 : tier === 1 ? 3 : 1,
     p = ([x, z, y]) => [x, y + 0.245, z];
   for (const pad of layout.pads)
     for (let i = stride; i < pad.rows.length; i += stride) {

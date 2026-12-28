@@ -325,7 +325,8 @@ export function buildFontainebleau(face, detail, r) {
       }
   const arch = (e, backRole = 'dark') => {
     const [x, z] = e.center,
-      w = e.width,
+      // Inset the arcade lining 3 cm from each existing masonry return.
+      w = e === r.entry || detail < 2 ? e.width : e.width - 0.06,
       h = e.spring + e.rise,
       n = e.normal,
       t = e.tangent,

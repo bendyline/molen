@@ -118,7 +118,7 @@ function shell(out, ring, bottom, top, tier, style = 'office') {
   for (const [i, a] of ring.entries()) {
     const b = ring[(i + 1) % ring.length];
     const e = edge(a, b);
-    const material = tier === 0 || crown ? 'tint' : 'panes';
+    const material = crown ? 'tint' : 'panes';
     const tint =
       material === 'tint' ? blue : glass.map((channel) => channel * (0.94 + (i % 4) * 0.02));
     panel(out, e, material, 0, e.length, bottom, top, 0, tint, podium ? [2.3, 15.5] : [3.25, 4.6]);
@@ -166,6 +166,13 @@ function base(out, tier) {
   const outline = site.outline;
   const rim = outline.map(([x, z]) => [x * 0.975, z * 0.975]);
   cap(out, outline, 0, 'pavers', pavement);
+  // The proposed plaza is level. At Greenwich Street the current ground falls
+  // 1.32 m below it on graded Qualla terrain and 2.27 m on raw Terrarium.
+  // Return the edge down 2.6 m for cover, keeping the design height above Y0.
+  for (const [i, a] of outline.entries()) {
+    const e = edge(a, outline[(i + 1) % outline.length]);
+    panel(out, e, 'pavers', 0, e.length, -2.6, 0, 0, pavement);
+  }
   cap(out, outline, 13.7, 'ceiling', pale, false);
   box(out, 'ceiling', [-25, 0.02, -11], [30, 13.68, 11], [0.66, 0.58, 0.46]);
   for (const [i, a] of rim.entries()) {

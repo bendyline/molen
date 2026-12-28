@@ -9,11 +9,11 @@
     "longitude": 91.83461,
     "latitude": 22.33483
   },
-  "visualBrief": "A long red brick courthouse with layered arched verandas, a central southern pavilion, domed square towers, and a laterally extended east wing.",
+  "visualBrief": "Historic Fairy Hill courthouse with a long red brick south arcade, square domed towers, short west return and an extended east wing on falling ground.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +X faces east along the principal range. Local +Z faces the southern facade. The main pedestrian entrance is on the east.",
-    "origin": "Local Y 0 is an estimated southern forecourt level. Northern down-slope lower storey is interpreted below that level."
+    "front": "+Z south-southwest toward the forecourt",
+    "origin": "Foundation datum 10 m below the principal floor approach"
   },
   "sourceFacts": {
     "constructionYears": [
@@ -24,25 +24,100 @@
     "mainRangeStories": 2,
     "northEndStories": 3
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "OSM composite footprint split at the south arcade and two return wings, following the written architectural description. Exterior color and architectural details checked against open views.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/1115754798/history/1",
+    "https://www.openstreetmap.org/node/1329024520",
+    "https://www.openstreetmap.org/way/779588364",
     "https://en.banglapedia.org/index.php/Chittagong_Court_Building",
-    "https://www.bip.org.bd/admin/uploads/bip-publication/publication-12/paper/20141118151352.pdf#page=6",
-    "https://www.thedailystar.net/news/bangladesh/news/ctg-admin-lawyers-face-over-parir-pahar-2179156",
-    "https://mapcarta.com/N1329024520",
-    "https://whc.unesco.org/en/statesparties/bd/"
+    "https://commons.wikimedia.org/wiki/File:Chittagong_Court_Building.JPG",
+    "https://commons.wikimedia.org/wiki/File:Front_Side_View_of_Chittagong_Court_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_of_Colonial-Era_Court_Building_-_Chittagong_-_Bangladesh_(13080727805).jpg",
+    "https://commons.wikimedia.org/wiki/File:Side_View_of_Chittagong_Court_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Upper_View_of_Chittagong_Court_Building.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "chittagong.court.building",
+    "title": "Chittagong Court Building",
+    "asset": "molen.worldgen.structure.chittagong_court_building",
     "anchor": [
-      91.83461,
-      22.33483
+      91.8345739268491,
+      22.33510953887913
     ],
-    "heading": 0,
-    "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/1329024520",
-    "sourceDocument": "site-reference.json",
-    "note": "The courthouse node identifies Fairy Hill. Banglapedia independently establishes the east-west range, east entrance, return wings and extra lower storey on the north end. The node is an identity point. Precisely locate the main range center, north grade drop and Court Road contact before activation."
+    "heading": -0.27,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1115754798",
+    "note": "The southern court frontage of OSM way 1115754798 aligns with the forecourt north of service way 779588364. The southward western end, longer eastern wing and abrupt fall to the north agree with the published account of the historic courthouse. Local +X follows the range toward east-southeast. +Z faces the court. Preserve the rest of the larger merged building, the distinct structure in the court and the service loop. The rear depth and extent of the historic fabric are estimates.",
+    "minLevel": 14,
+    "mapIdentity": {
+      "names": [
+        "Chittagong Court Building",
+        "Court Building",
+        "চটগম আদলত ভবন"
+      ],
+      "wikidata": "Q18987428",
+      "maxDistance": 115,
+      "featureIds": [
+        "way/1115754798"
+      ]
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -60.6,
+          -10.8
+        ],
+        [
+          35.43,
+          -10.8
+        ],
+        [
+          35.43,
+          -60.51
+        ],
+        [
+          57.76,
+          -60.51
+        ],
+        [
+          57.76,
+          19.37
+        ],
+        [
+          35.03,
+          19.37
+        ],
+        [
+          35.03,
+          11.72
+        ],
+        [
+          -42.14,
+          11.72
+        ],
+        [
+          -42.14,
+          25.75
+        ],
+        [
+          -60.61,
+          25.75
+        ]
+      ],
+      "basis": "Trim only the two-storey south arcade, projecting west end and east return from merged OSM way 1115754798. The remaining western and eastern buildings and the separate object in the forecourt stay native."
+    },
+    "bounds": [
+      91.83393895,
+      22.33475842,
+      91.83527227,
+      22.33576631
+    ],
+    "elevation": 30.65,
+    "groundModelY": 10,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -87,19 +162,20 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The asset includes the recognizable historic courthouse exterior and return wings. Site landscape, street, retaining walls and later court annexes are separate.",
-    "The extent, facade bay intervals and lower grade offset are estimates. The depression is documented, without an as-built elevation."
+    "The extent, facade bay intervals and lower grade offset are estimates. The depression is documented, without an as-built elevation.",
+    "OSM way 1115754798 merges several court buildings. The division behind the south arcade and the tower spacing are approximate. The small mapped structure near the porch is left in place. Its function is unknown."
   ],
   "qaCameras": [
     {
       "name": "south-courtyard",
       "position": [
-        47,
-        26,
-        103
+        38,
+        34,
+        121
       ],
       "lookAt": [
-        0,
-        9,
+        -2,
+        17,
         1
       ],
       "fov": 54
@@ -107,64 +183,64 @@
     {
       "name": "east-pedestrian-entry",
       "position": [
-        102,
-        16,
-        0
+        129,
+        23,
+        -19
       ],
       "lookAt": [
-        45,
-        7,
-        -3
+        48,
+        17,
+        -10
       ],
       "fov": 58
     },
     {
       "name": "terrace-and-return-wings",
       "position": [
-        -72,
-        82,
-        -72
+        -103,
+        103,
+        -111
       ],
       "lookAt": [
         0,
-        6,
-        -7
+        13,
+        -12
       ],
-      "fov": 56
+      "fov": 54
     },
     {
       "name": "southern-domes-and-arches",
       "position": [
-        -19,
-        8,
-        37
+        -12,
+        19,
+        46
       ],
       "lookAt": [
         0,
-        8,
-        9
+        19,
+        11
       ],
-      "fov": 65
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    110.5,
-    24.040000677108765,
-    54.59000015258789
+    115.4000015258789,
+    29.59000015258789,
+    84.27000045776367
   ],
   "actualBounds": {
     "min": [
-      -55.400001525878906,
-      -2.430000066757202,
-      -33.86000061035156
+      -60.290000915527344,
+      0,
+      -59.06999969482422
     ],
     "max": [
-      55.099998474121094,
-      21.610000610351562,
-      20.729999542236328
+      55.11000061035156,
+      29.59000015258789,
+      25.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -190,10 +266,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4440,
-    "vertices": 9348,
+    "triangles": 5017,
+    "vertices": 11351,
     "materials": 5,
-    "bytes": 393076,
-    "sha256": "sha256:37aed2be3f1b1fbb63812e7134746f373adad038380894e16e57a88daefd9ea4"
+    "bytes": 472092,
+    "sha256": "sha256:3a2c4058c60f978904e4db60f5899fe328e70649bcac66005a7771985532d3da"
   }
 }

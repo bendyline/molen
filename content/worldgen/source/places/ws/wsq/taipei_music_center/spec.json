@@ -10,7 +10,7 @@
     "longitude": 121.59839,
     "latitude": 25.05274
   },
-  "visualBrief": "A lifted faceted concert hall overlooking an outdoor terrace, with the taller dark Cultural Cube, pale crystalline Creative Hub and elevated loop across the adjoining public plaza.",
+  "visualBrief": "Warm grey folded panels turn darker at the brows. Shadowed blue grey glazing recedes behind the concert hall skirt. Keep the dark tower distinct from the pale angular roofs.",
   "sourceFacts": {
     "heightMeters": 46.7,
     "publishedConcertHallHeightMeters": 35.5,
@@ -24,19 +24,19 @@
   "actualBounds": {
     "min": [
       -58.79999923706055,
-      0,
+      -0.625,
       -59.15999984741211
     ],
     "max": [
-      237.94000244140625,
+      228.94000244140625,
       46.70000076293945,
-      156.3800048828125
+      163.5
     ]
   },
   "size": [
-    296.7400016784668,
-    46.70000076293945,
-    215.5400047302246
+    287.7400016784668,
+    47.32500076293945,
+    222.6599998474121
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -63,17 +63,24 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/558011738",
+    "https://www.openstreetmap.org/way/1021360169",
+    "https://www.openstreetmap.org/way/1021360172",
+    "https://www.openstreetmap.org/way/1442282612",
+    "https://www.openstreetmap.org/way/1442282613",
+    "https://www.openstreetmap.org/way/1442282614",
+    "https://commons.wikimedia.org/wiki/File:202409_%E8%87%BA%E5%8C%97%E6%B5%81%E8%A1%8C%E9%9F%B3%E6%A8%82%E4%B8%AD%E5%BF%83%E8%A1%A8%E6%BC%94%E5%BB%B3_%E6%99%9A%E9%96%93%E6%99%AF%E8%B1%A1A.jpg",
+    "https://commons.wikimedia.org/wiki/File:2020._08.27_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E5%8C%97%E9%83%A8%E6%B5%81%E8%A1%8C%E9%9F%B3%E6%A8%82%E4%B8%AD%E5%BF%83%E9%96%8B%E5%B9%95%E5%95%9F%E5%8B%95%E5%84%80%E5%BC%8F%E3%80%8D_(50274192826).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nangang_Road_side,_Taipei_Music_Center_20210821.jpg",
     "https://www.reiser-umemoto.com/reiser-umemoto-selected-projects/taipei-music-center",
     "https://www.twarchitect.org.tw/works/%E8%87%BA%E5%8C%97%E6%B5%81%E8%A1%8C%E9%9F%B3%E6%A8%82%E4%B8%AD%E5%BF%83/",
     "https://www.archdaily.com/947530/taipei-music-center-rur-architecture-dpc",
     "https://www.tmc.taipei/en/introduction",
     "https://www.tmc.taipei/tw/introduction",
-    "https://www.tmc.taipei/files/20240802115732123.pdf#page=6",
-    "https://www.openstreetmap.org/way/558011738",
-    "https://whc.unesco.org/en/list/"
+    "https://www.tmc.taipei/files/20240802115732123.pdf#page=6"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       121.59839,
       25.05274
@@ -81,7 +88,7 @@
     "heading": -0.13947406336961052,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/558011738",
-    "note": "The southern concert hall chord from OSM node 5380888699 to 5380888698 establishes local +X. The Civic Boulevard frontage, public foyer and Cultural Cube at OSM way 1021360169 sign local +Z at 187.99 degrees compass. The draft is anchored in the main concert hall footprint, with the Cultural Cube and Creative Hub positioned from separate named map records."
+    "note": "Keep the southern frontage of the concert hall facing Civic Boulevard. Place the tower at the center of part 1442282614 on the western end of the Cultural Cube and the Creative Hub over 1442282613. Leave the two small neighboring service buildings in place."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -234,10 +241,19 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The major venue dimensions follow project records and the separately mapped footprint anchors. Exact fold shape, cladding modules and bridge soffit are visual estimates.",
-    "The broad three-building layout, event terrace and elevated pedestrian connection are represented. Public highways and all interiors remain outside the recipe.",
-    "The event bridge still needs a live clearance review against Civic Boulevard and native elevations. The source uses the main hall grade as the common draft datum."
+    "Round the footprint corners to meters and approximate the folds with triangular faces. Use a generic raised walk along the tile crossing from the foyer to the low south wing. Omit the mechanical yards and interiors.",
+    "The broad three-building layout, event terrace and elevated pedestrian connection are represented. Public highways and all interiors remain outside the recipe."
   ],
+  "mediumFiContext": {
+    "scale": 3.4,
+    "focus": {
+      "center": [
+        60,
+        16,
+        45
+      ]
+    }
+  },
   "qaCameras": [
     {
       "name": "linked-campus-and-roofs",
@@ -294,16 +310,44 @@
         24
       ],
       "fov": 64
+    },
+    {
+      "name": "footbridge",
+      "position": [
+        87,
+        13,
+        71
+      ],
+      "lookAt": [
+        33,
+        7,
+        75
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-wing",
+      "position": [
+        46,
+        13,
+        169
+      ],
+      "lookAt": [
+        -16,
+        17,
+        133
+      ],
+      "fov": 68
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 9620,
-    "vertices": 19316,
+    "triangles": 12124,
+    "vertices": 24308,
     "materials": 4,
-    "bytes": 813648,
-    "sha256": "sha256:4f074b7c7fc8d80fc93e74ee67e2cec9ec68063b432acf2cd4d4b5f60f458ec3"
+    "bytes": 1023404,
+    "sha256": "sha256:b074b2735c44eb29251a59b3fdad07a7c4217f8d2d93522e881375a3a49fe187"
   }
 }

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_louisiana_state_capitol",
+  "kind": "static-structure",
+  "title": "Old Louisiana State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_louisiana_state_capitol",
+        "output": "assets/places/9v/9vr/old_louisiana_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2565fe7da093cfb97cee619825f2ad8f81955f93ba71787b05f53c3c69d75b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_louisiana_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

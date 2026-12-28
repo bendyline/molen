@@ -1,0 +1,991 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.matthias_church",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.matthias_church",
+    "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b"
+  },
+  "sourceHash": "sha256:c7a96c46173df0285265f3ea2b180df27bb653b738169809103e1e7d84df1896",
+  "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 4556,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+      "bytes": 94472,
+      "gzipBytes": 20642,
+      "triangles": 986,
+      "cpuBytes": 93036,
+      "gpuBytes": 93036,
+      "errorMeters": 1.5,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+      "bytes": 229824,
+      "gzipBytes": 64820,
+      "triangles": 2479,
+      "cpuBytes": 221200,
+      "gpuBytes": 221200,
+      "errorMeters": 0.6,
+      "drawCalls": 7
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:fa7262f0da624c4befd284301f19ce142243fe9328c50085e4dde2ac52b5f020",
+      "bytes": 712912,
+      "gzipBytes": 190005,
+      "triangles": 7574,
+      "cpuBytes": 704248,
+      "gpuBytes": 704248,
+      "errorMeters": 0.17,
+      "drawCalls": 7
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+      "bytes": 893676,
+      "gzipBytes": 224904,
+      "triangles": 9363,
+      "cpuBytes": 885012,
+      "gpuBytes": 885012,
+      "errorMeters": 0.07,
+      "drawCalls": 7
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:500b1ef75997e6be3f8bfc28679d4637cdef47a4fad039a1e3429a656a1dc8cf"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:d73bee454538a3b7fcd77f1aad6ed8f6445ef17dfb1f1c3c7fa80dedfb2c918c"
+    }
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:c118cf08e0003a58614527b2174390f41428b6696c5c61a656b2e3eb75c16e6b",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 34721,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          52.6287,
+          65.0788,
+          91.22500000000001
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:911228bb3c8ef595a2b6c059f32e3fb24796977d972c8926e38c7f265b9cc0af",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 34721,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          52.6287,
+          65.0788,
+          91.22500000000001
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:629411010dc67aedb3a956ff503e37c99e60219aed91ce280c9dce67360acae3",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 34721,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          52.6287,
+          65.0788,
+          91.22500000000001
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:d749576dcbd41f950625ffdf3540a0dbfc03e9b2607693aad37dc7da74cdb9f1",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 34721,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          52.6287,
+          65.0788,
+          91.22500000000001
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:90c8141ea261c8dc62959c8ea194594e28d0b58b62f4e86215a194a7ceb90fd9",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 27837,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:585646c962e5edd32ebe538386b89bf196ef437d9e71a6870b11ff720ea5f206",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 27837,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:f188f03084094dacdd44b25792eb8de4753d27994a8ef192c1df2e978d6e8e7c",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 27837,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:4e3033ef1c2e7e05ff88476c4de66cf23eefafd1083767c5e1b75e9e553d67d8",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 27837,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:f45439d37e05183fc98fed0b05540b79e89617295872eed8e1c3c8a1f3ac836c",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 26344,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          213.2287,
+          146.4788,
+          369.52500000000003
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:353caa82a973199833e6033c62b2df7aea872c123a0fc0d99ef416fb48bcde29",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 26344,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          213.2287,
+          146.4788,
+          369.52500000000003
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:8cfb71a0ed77af4963c90bc991394e0a910419d800b1e2df7a181aa1ff7983c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 26344,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          213.2287,
+          146.4788,
+          369.52500000000003
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:ac34dcaecb566ac04c81a8dfe77325d66cd70ff7dff5f3a1ae4e17d1ecf3cd28",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 26344,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          213.2287,
+          146.4788,
+          369.52500000000003
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:d754a7ac22bfa71116b886b82864403a6949d7b4128057088c272b14139e03a8",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 21788,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          213.2287,
+          146.4788,
+          369.52500000000003
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:b30eb5bba679f407430552f650dc53274d9ee35f0ed81f7c63610ddef59cca49",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:606db9df724c853ae4f5f9820a3cadab00f02ef51126dd19a5dccd2765974d33",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 26344,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:585646c962e5edd32ebe538386b89bf196ef437d9e71a6870b11ff720ea5f206",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:5f97be221cbd20bcc2f350fd6ead8a8248dfc36c42cb5c77d4e0bb0d0f7014fa",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 27837,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:2411f701f9aac32d36e0f5babbbcb2257779fc67b227c6d85acb4bf6a443f50a",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:fa7262f0da624c4befd284301f19ce142243fe9328c50085e4dde2ac52b5f020",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 32932,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:df58f496c61d9efee38a0271bb6692ed537296b5d72c3a7369b0e27a9112e0c4",
+      "state": {
+        "assetId": "molen.worldgen.structure.matthias_church",
+        "runtimeHash": "sha256:d87aaccf03405d8d7de3ffaeb2f45c62980b1fe07d88b22f8750efdb2e06c45b",
+        "lodHash": "sha256:a53759c4a72093ca58d7856c3149daf05d23fc71b6b0d88bfaf3c9f67bb74a61",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 34721,
+        "groundY": -33,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2m/matthias_church/terrain-review.height.png"
+        },
+        "position": [
+          106.5287,
+          104.6788,
+          184.72500000000002
+        ],
+        "lookAt": [
+          -0.1713,
+          48.5788,
+          -0.075
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 1.1,
+        "reviewCenter": [
+          -0.1713,
+          36.4788,
+          -0.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "sky-pmrem"
+      }
+    }
+  ],
+  "errors": []
+}

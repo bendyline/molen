@@ -1,5 +1,7 @@
 # Dammam Heritage Village
 
-Model the five-story purpose-built sand-clad museum with round corner bastions, crenellations, arched dark doors and windows, and recessed upper terraces. Use official guide and visible exterior photographs for the exterior sequence.
+A broad five-storey castle-style museum with a pair of round towers flanking the northeast gate. Lower square projections mark the rear.
 
-Model +Z is the three-arch visitor frontage. Published attraction locator supplies a provisional anchor. Site review must resolve the main block center, forecourt approach and frontage bearing. Pending native viewer footprint, terrain contact and overlap review.
+The mapped castle-like outline on the Ash Shati Al Gharbi waterfront matches the large bright roof in Sentinel-2. OSM way 723109984 gives a pair of rounded projections about 17 m apart on the northeast, flanking the central entrance bay. +Z faces this inferred public approach. The narrower square pair and larger corner sit at the back. Wall heights, roof steps and entrance appearance are estimates.
+
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

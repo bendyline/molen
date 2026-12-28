@@ -306,6 +306,49 @@ describe('Earth road alignments', () => {
     expect(source.transportation[0].lines).toEqual([[end, start], other]);
   });
 
+  it('meets the Novakovića Brod boardwalk at the last step in both map archives', () => {
+    const alignment = createEarthRoadAlignments(
+      readEarthRoadAlignments(alignmentCatalog),
+      descriptor,
+    );
+    assert(alignment);
+    // OSM steps in the published and HD Qualla tiles, in 4096-unit tile coordinates.
+    for (const [level, x, z, points] of [
+      [
+        13,
+        4451,
+        2950,
+        [
+          [846, 87],
+          [853, 87],
+          [865, 80],
+        ],
+      ],
+      [
+        15,
+        17804,
+        11800,
+        [
+          [3383, 349],
+          [3413, 347],
+          [3437, 336],
+          [3458, 319],
+        ],
+      ],
+    ] as const) {
+      const line = points.map(([u, v]): TerrainSemanticPoint => [u / 4096, v / 4096]);
+      const source = createEmptyTerrainSemanticTile();
+      source.transportation = [
+        { id: 35184520686874, class: 'path', subclass: 'steps', bridge: true, lines: [line] },
+      ];
+      const [steps] = alignment.transformFeatures(source, { level, x, z }, level).transportation;
+      const profile = steps?.bridgeApproachProfile;
+      expect(profile).toHaveLength(points.length);
+      expect(profile?.at(-1)?.elevation).toBeCloseTo(515.24142, 2);
+      expect(profile?.[0]?.elevation).toBeGreaterThan(513.5);
+    }
+  });
+
   it('rejects invalid road grade stations', () => {
     const document = {
       format: 'molen/earth-road-alignments@1',

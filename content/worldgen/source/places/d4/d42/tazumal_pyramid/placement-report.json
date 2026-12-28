@@ -1,0 +1,602 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tazumal_pyramid",
+  "inputHash": "sha256:6a4409b4c1643ec284d8fbec2f063962a94fce2b5101f797817c3c800b882b8e",
+  "sourceHash": "sha256:9acde381cfb626bc7fd09aa594b152d9c7214efe55b828d55e540859fd9ffe73",
+  "runtimeHash": "sha256:4287478446b5df00ef9ce4d75b065411d55aa5f0d3ace7c91d2c362e2cb5a988",
+  "placementHash": "sha256:01958282b9b52f067cfddbc418cb783dcb862b142695324808c8737448b2bfad",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tazumal.pyramid",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "tazumal.pyramid",
+    "title": "Tazumal",
+    "asset": "molen.worldgen.structure.tazumal_pyramid",
+    "anchor": [
+      -89.674181,
+      13.979499
+    ],
+    "heading": -1.881465,
+    "datum": "sea-level",
+    "elevation": 727.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q690372",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -64,
+          -60
+        ],
+        [
+          -10,
+          -60
+        ],
+        [
+          36,
+          -46
+        ],
+        [
+          56,
+          -20
+        ],
+        [
+          58,
+          30
+        ],
+        [
+          46,
+          66
+        ],
+        [
+          20,
+          78
+        ],
+        [
+          -40,
+          72
+        ],
+        [
+          -66,
+          48
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -89.6749251,
+      13.9789642,
+      -89.673471,
+      13.9801965
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/364714282",
+    "note": "Y = 0 is the lawn in front of the platform at 727.5 m; the lawn behind the pyramid is graded 5.2 m higher (terrain/site-grades.json). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "The World Explorer landmark fixture uses current placed runtime assets at zoom 16 on a local grid sampled from open Qualla planetary elevation and regional Terrarium terrain. Apply published site grades and native HD building context. North is up on the plan. Pink lines trace open mapped controls and dark blue marks other HD footprints. The obliques use planetary relief and an HD water overlay. The variant views use the same angle. The terrain sample excludes streaming and road grading. Positive gaps at or below the model datum can include stairs, raised floors and spans, and negative values include embedded footings. For an independent footing check, bin local vertices horizontally to 0.5 m, keep each bin's lowest vertex, and compare against both surface grids before any ground opening. Report minimum, median, 95th percentile and maximum in metres. Deepest samples lie within 5 cm of the model minimum. Deck checks give local X, Z, absolute deck height and clearances over both bare terrain grids before any road connections.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/merge-gulf-2026-12-26.md",
+  "referenceViews": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Estructuras_Tazumal.png",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "Plan: places of the stairs, the pillars, the small temple, platforms 1a to 1c, the excavation and Structure B1-2."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:ES_Tazumal_06_2011_2216.jpg",
+      "author": "Mariordo",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The front: stair between cheeks, small temple with two pillars, knolls of grass, number and height of the steps."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:ES_Tazumal_06_2011_2224.jpg",
+      "author": "Mariordo",
+      "license": "CC BY-SA 3.0",
+      "accessed": "2026-12-26",
+      "observation": "The north-west bastion: smooth sloping tiers with rubble above."
+    }
+  ],
+  "checks": {
+    "fit": {
+      "id": "tazumal_pyramid",
+      "levels": [
+        {
+          "level": "main",
+          "assetHash": "sha256:4287478446b5df00ef9ce4d75b065411d55aa5f0d3ace7c91d2c362e2cb5a988",
+          "deepest": [
+            -8.045,
+            -5.496,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -54.989,
+            -15.292,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.045,
+            -2,
+            -1.2,
+            -1
+          ],
+          "open": 0,
+          "underCount": 222,
+          "modes": [
+            [
+              -1.2,
+              101
+            ],
+            [
+              -3,
+              70
+            ],
+            [
+              0.757,
+              54
+            ],
+            [
+              1.514,
+              54
+            ],
+            [
+              -2,
+              37
+            ]
+          ]
+        },
+        {
+          "level": "skyline",
+          "assetHash": "sha256:6f8e483a2468fd23f18d09a8ed8bac91c7add99889f875fbaa3ddb47b68373f9",
+          "deepest": [
+            -8.045,
+            -5.503,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -55,
+            -8.8,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.045,
+            -2.008,
+            -1.1,
+            -1
+          ],
+          "open": 0,
+          "underCount": 42,
+          "modes": [
+            [
+              -1,
+              12
+            ],
+            [
+              -3,
+              8
+            ],
+            [
+              -2,
+              8
+            ],
+            [
+              -1.2,
+              8
+            ],
+            [
+              -1.5,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "district",
+          "assetHash": "sha256:e6a51af3dd7b510dfbbd6bc33af3b06cc1f20190284a719bef4396fcd42cce24",
+          "deepest": [
+            -8.045,
+            -5.503,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -55,
+            -8.8,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.045,
+            -1.2,
+            -1.2,
+            -1
+          ],
+          "open": 0,
+          "underCount": 89,
+          "modes": [
+            [
+              -1.2,
+              52
+            ],
+            [
+              -2,
+              15
+            ],
+            [
+              -1,
+              8
+            ],
+            [
+              -3,
+              8
+            ],
+            [
+              -1.5,
+              6
+            ]
+          ]
+        },
+        {
+          "level": "street",
+          "assetHash": "sha256:ca9c9957e586ec4851ce94bcd1361ab00e1a8703c6d0f04120b39539c0743fc8",
+          "deepest": [
+            -8.045,
+            -5.503,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -54.959,
+            -16.04,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.045,
+            -1.232,
+            -1.2,
+            -1
+          ],
+          "open": 0,
+          "underCount": 117,
+          "modes": [
+            [
+              -1.2,
+              56
+            ],
+            [
+              -3,
+              24
+            ],
+            [
+              -2,
+              23
+            ],
+            [
+              1.325,
+              17
+            ],
+            [
+              1.17,
+              11
+            ]
+          ]
+        },
+        {
+          "level": "closeup",
+          "assetHash": "sha256:3c52b910e55c31d97a756af7a0f8a06b65d13a4bfc822c7bbb0df37c7a2d9b43",
+          "deepest": [
+            -8.045,
+            -5.496,
+            -3,
+            -3
+          ],
+          "deepestPointXZMax": [
+            -54.989,
+            -15.292,
+            -3
+          ],
+          "datum": [],
+          "belowAndAtDatum": [
+            -8.045,
+            -2,
+            -1.2,
+            -1
+          ],
+          "open": 0,
+          "underCount": 222,
+          "modes": [
+            [
+              -1.2,
+              101
+            ],
+            [
+              -3,
+              70
+            ],
+            [
+              0.757,
+              54
+            ],
+            [
+              1.514,
+              54
+            ],
+            [
+              -2,
+              37
+            ]
+          ]
+        }
+      ],
+      "roadChecks": []
+    },
+    "placement": "tazumal.pyramid",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -107.8,
+    "siteGrades": [
+      {
+        "name": "tazumal-pyramid-lawn",
+        "elevation": 727.5,
+        "gradeHash": "sha256:0bab8d26c3ef7fd5698110c66cbc4b04ee99b9eed5e9e8448a7c3897324a1d96",
+        "basis": "The lawns round Structure B1-1 of Tazumal: level at 727.5 m in front of the platform (west and north) and 5.2 m higher behind the pyramid, as in photographs and the elevation data; the raw surface holds a smoothed hump of the pyramid itself."
+      }
+    ],
+    "mappedControls": [
+      {
+        "id": "way/356865893",
+        "version": 5
+      },
+      {
+        "id": "way/356865991",
+        "version": 4,
+        "name": "Estructura B 1-2",
+        "classification": "yes"
+      },
+      {
+        "id": "way/356866023",
+        "version": 3,
+        "name": "Tazumal Dig Site",
+        "classification": "yes"
+      },
+      {
+        "id": "way/377232622",
+        "version": 2
+      },
+      {
+        "id": "way/377232623",
+        "version": 2,
+        "classification": "yes"
+      },
+      {
+        "id": "way/364714282",
+        "version": 3
+      },
+      {
+        "id": "way/364711405",
+        "version": 3,
+        "name": "Museo \"Stanley H. Boggs\"",
+        "classification": "yes"
+      },
+      {
+        "id": "way/364714469",
+        "version": 1,
+        "classification": "yes"
+      }
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 253,
+    "graded": {
+      "supports": {},
+      "base": 727.5,
+      "baseR": 727.5,
+      "structure": 727.5,
+      "modelMin": 724.5,
+      "modelMax": 751.7000122070312,
+      "planetGaps": [
+        -8.045371678999345,
+        -1.9999618530273438,
+        -0.9999618530273438
+      ],
+      "regionalGaps": [
+        -8.045371678999345,
+        -1.9999618530273438,
+        -0.9999618530273438
+      ],
+      "baseVertices": 687,
+      "footings": [
+        -8.045371678999345,
+        -5.4162044072304525,
+        -2.9999618530273438
+      ],
+      "highestPoint": [
+        -59.197540283203125,
+        -5.3526458740234375
+      ],
+      "mappedParts": 5,
+      "nearby": 42
+    }
+  },
+  "fixtureHash": "sha256:c916482fad4e1b59531db020a9807662a738c251a1270905baab06df22854c19",
+  "sourceTiles": [
+    {
+      "path": "hd-15-8221-15098",
+      "hash": "sha256:390ac6d67939c06cac2dcf3a98c6867ad6b38d1f81e04957bc361871e68420f9"
+    },
+    {
+      "path": "world-13-2055-3774",
+      "hash": "sha256:6dd022caf7317ecc2f0fe512ba603a9f005aa2deed4e3523e3b6d80ef0a2cc9e"
+    },
+    {
+      "path": "terrarium-14-4110-7549",
+      "hash": "sha256:ab0e252fdfa4380ed582892ed5c3428499ffe024b9b8a544d8648825eb02c5a7"
+    },
+    {
+      "path": "tazumal_pyramid-bbox.json",
+      "hash": "sha256:afb90f692ff7048c266a5a3a013426508999a595f779f638fe8f2a1459e5188e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:bf65fe49d96c8931886086bf601d717b8362e8705fed43182f454731c9f19474",
+      "camera": {
+        "eye": [
+          0,
+          1282.9,
+          0
+        ],
+        "look": [
+          0,
+          727.5,
+          0
+        ],
+        "view": "north at top"
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:0ff89bd7499b75acdbf7c77066be1d598ab398bafc73c73e48c657806f23f09d",
+      "camera": {
+        "eye": [
+          -79.50764962249328,
+          741.5,
+          -40.23100361048484
+        ],
+        "look": [
+          -5.101385498481317,
+          736.5,
+          -3.7384309537404223
+        ],
+        "view": "front"
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f152114bd7557c5c4dd11c71b5b951e0fb609304470abf5a6498e996904ed6ce",
+      "camera": {
+        "eye": [
+          149.58982935604908,
+          766.7609410858154,
+          -14.087073245261557
+        ],
+        "look": [
+          -2.859626350512092,
+          734.0280001831055,
+          -8.007498508592233
+        ],
+        "view": "opposite"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:6f8e483a2468fd23f18d09a8ed8bac91c7add99889f875fbaa3ddb47b68373f9",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:a09af1ee77f71d8fff03968791a2c859bc0d127961c60ba31344e4c0a8b2264c",
+          "camera": {
+            "eye": [
+              -79.50764962249328,
+              741.5,
+              -40.23100361048484
+            ],
+            "look": [
+              -5.101385498481317,
+              736.5,
+              -3.7384309537404223
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:e6a51af3dd7b510dfbbd6bc33af3b06cc1f20190284a719bef4396fcd42cce24",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:23108c074656f8f1b229930e72687280ead48e4f1186af5fdd1c96782b0d4eb1",
+          "camera": {
+            "eye": [
+              -79.50764962249328,
+              741.5,
+              -40.23100361048484
+            ],
+            "look": [
+              -5.101385498481317,
+              736.5,
+              -3.7384309537404223
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:ca9c9957e586ec4851ce94bcd1361ab00e1a8703c6d0f04120b39539c0743fc8",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:f236590836dc1f8eb306f8d1ffaa333fc15f414d1381322e7da3700e1255da8e",
+          "camera": {
+            "eye": [
+              -79.50764962249328,
+              741.5,
+              -40.23100361048484
+            ],
+            "look": [
+              -5.101385498481317,
+              736.5,
+              -3.7384309537404223
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:3c52b910e55c31d97a756af7a0f8a06b65d13a4bfc822c7bbb0df37c7a2d9b43",
+      "fixtureHash": "sha256:1f3b56a17c06481ada98d670ce1278e8c63f05c703f01a2fcf9b54e687f69fd7",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:0ff89bd7499b75acdbf7c77066be1d598ab398bafc73c73e48c657806f23f09d",
+          "camera": {
+            "eye": [
+              -79.50764962249328,
+              741.5,
+              -40.23100361048484
+            ],
+            "look": [
+              -5.101385498481317,
+              736.5,
+              -3.7384309537404223
+            ],
+            "view": "front"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "B1-1 and B1-2 sit inside the mapped group with the museum and excavation oriented to the same lawn. The west stair meets the lower lawn and the graded rise of 5.2 m seats the rear. No duplicate hall or intersection with nearby buildings appears. The north limit is approximate."
+}

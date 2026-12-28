@@ -1,0 +1,313 @@
+{
+  "id": "lincoln_tomb",
+  "planId": "lincoln_tomb",
+  "title": "Lincoln Tomb",
+  "assetId": "molen.worldgen.structure.lincoln_tomb",
+  "wikidataId": "Q3409587",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.655711,
+    "latitude": 39.823201
+  },
+  "visualBrief": "The tomb of Abraham Lincoln in Oak Ridge Cemetery, Springfield (Larkin Mead, 1869-1874, rebuilt 1901 and 1931): a terrace of pale granite with a round room at either end, outside stairs and a balustrade, a pedestal with four round bastions that carry bronze groups of infantry, cavalry, artillery and the navy, Lincoln on his block in front, and a tapering obelisk with two pairs of grooves and portholes under its point.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp0/lincoln_tomb/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Lincoln_Tomb_(7167048461).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lincoln_Tomb_in_Spring.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln's_Tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_of_Lincoln_Tomb_Spire.jpg",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Lincoln_Tomb"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the lawn: terrace 4.5 m, balustrade 5.3 m, bastions 8.8 m, pedestal 9.95 m, Lincoln's block 11.85 m, point of the obelisk 35.65 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/"
+    },
+    {
+      "fact": "Plan: terrace 22.2 by 21.8 m, 34.8 m long over the round rooms, bastions 8.9 m apart",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/"
+    },
+    {
+      "fact": "Obelisk 117 ft tall",
+      "source": "https://en.wikipedia.org/wiki/Lincoln_Tomb"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 177.8,
+    "anchor": [
+      -89.655711,
+      39.823201
+    ],
+    "heading": 0.043633,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -89.6558778,
+      39.8230257,
+      -89.6555442,
+      39.8233763
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.6,
+          -15.4
+        ],
+        [
+          -6.8,
+          -15.4
+        ],
+        [
+          -6.8,
+          -19.2
+        ],
+        [
+          6.8,
+          -19.2
+        ],
+        [
+          6.8,
+          -15.4
+        ],
+        [
+          13.6,
+          -15.4
+        ],
+        [
+          13.6,
+          15.4
+        ],
+        [
+          6.8,
+          15.4
+        ],
+        [
+          6.8,
+          19.2
+        ],
+        [
+          -6.8,
+          19.2
+        ],
+        [
+          -6.8,
+          15.4
+        ],
+        [
+          -13.6,
+          15.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped tomb; graded to the lawn round it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp0/lincoln_tomb/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "bronze": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-east",
+      "position": [
+        24,
+        4,
+        36
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "south-front",
+      "position": [
+        -3,
+        3,
+        44
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -26,
+        14,
+        -34
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "bronzes",
+      "position": [
+        9,
+        8,
+        20
+      ],
+      "lookAt": [
+        -1,
+        10,
+        2
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The bronze groups are simple figures in the poses of Mead's bronzes, without folds or faces.",
+    "The bronze head of Lincoln by Gutzon Borglum and the paved forecourt before the south door are left out.",
+    "The state names on the shields are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.149999618530273,
+      -1.2000000476837158,
+      -17.700000762939453
+    ],
+    "max": [
+      12.149999618530273,
+      36.099998474121094,
+      17.700000762939453
+    ]
+  },
+  "size": [
+    24.299999237060547,
+    37.29999852180481,
+    35.400001525878906
+  ],
+  "mesh": {
+    "triangles": 12960,
+    "vertices": 25116,
+    "materials": 3,
+    "bytes": 1062152,
+    "sha256": "sha256:037ab571c4f02e195f4f55eb9331e1dbd29a4af5aa788e9acea370d507736383"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

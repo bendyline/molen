@@ -44,10 +44,10 @@
     "datum": "sea-level",
     "elevation": 64.5,
     "bounds": [
-      10.987062694206974,
-      45.43988864152308,
-      10.987414405793025,
-      45.44104206396431
+      10.987066559541738,
+      45.4398001,
+      10.987409077318215,
+      45.44103749819348
     ],
     "minLevel": 15,
     "status": "preview",
@@ -55,7 +55,6 @@
     "mapIdentity": {
       "wikidata": "Q1809027",
       "names": [
-        "Ponte Scaligero",
         "Ponte Scaligero",
         "Ponte di Castelvecchio",
         "Castelvecchio Bridge",
@@ -292,9 +291,31 @@
             -6.497954005142674,
             -61.47633019508794
           ]
+        ],
+        [
+          [
+            2.847,
+            71.409
+          ],
+          [
+            1.515,
+            62.749
+          ],
+          [
+            8.177,
+            61.415
+          ],
+          [
+            8.621,
+            66.079
+          ],
+          [
+            9.953,
+            70.299
+          ]
         ]
       ],
-      "basis": "Replace only the archived bridge solid. Preserve the adjoining Castelvecchio shells and distinct native riverbanks.",
+      "basis": "Remove only the bridge solid and the small gatehouse at the mouth of the mapped castle passage (OSM way 138834903). Keep the surrounding buildings and riverbanks.",
       "minimumCoverage": 0.95
     },
     "groundCutout": {
@@ -328,7 +349,7 @@
           60.58254178178191
         ]
       ],
-      "minHeight": -10.52,
+      "minHeight": -13.57,
       "preservePaving": true,
       "basis": "Bounded cut under river-only span; leave both dry landings, neighboring river geometry and retained bridge approaches intact."
     },
@@ -450,10 +471,12 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184396004290
+        35184396004292,
+        35184395253199
       ],
       "approachFeatureIds": [
-        35184391813070
+        35184391813070,
+        35184382514420
       ],
       "deckEndpoints": [
         [
@@ -508,10 +531,12 @@
       ]
     },
     "surfacePassageIds": [
-      35185243906940
+      35185243906940,
+      35185243906945,
+      35184396979206
     ],
     "source": "https://www.openstreetmap.org/way/116634447",
-    "note": "Deck height 64.5 m above sea level from the Veneto terrain model and the photographs. The landings need corrected terrain.",
+    "note": "OSM way 116634447. The north landing follows the Veneto DTM. The south landing meets a short estimated grade through the mapped passage down to the castle court. Retain both Qualla HD and base tile feature IDs for the passage and path. © OpenStreetMap contributors, ODbL 1.0. Checked 2026-12-26.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:68e145e540a58d84125cf212bf7197f957375c24733b0081514047530014edb8"
   },
@@ -731,10 +756,10 @@
     }
   ],
   "limitations": [
-    "The bridge is shown as rebuilt from 1949 to 1951. The castle, its keep, the river walls and the passage into the court stay with the map.",
+    "The bridge is shown as rebuilt from 1949 to 1951. Only the small entrance at the south end is included. The adjacent keep, walls and the rest of the castle remain with the map.",
     "Heights of the walls, merlons and rings are read from photographs against the mapped pier widths; no survey was used.",
     "Platforms and stairs behind the merlons are simplified: every bay has one level floor.",
-    "Deck and river heights come from the Veneto terrain model. The terrain of the map is several metres too low at both landings."
+    "The OSM tunnel centreline and its small gate footprint establish the opening. The 2.3 m clear span is estimated at one third of the gate width. Its half-round arch and sloping passage are generic. The site grades interpolate to the court from the Veneto DTM and the existing deck heights. The river keeps the terrain provider’s stage."
   ],
   "importOptions": {
     "optimize": false
@@ -748,20 +773,20 @@
     "max": [
       10.128984451293945,
       5.760738372802734,
-      61.98451232910156
+      70.91218566894531
     ]
   },
   "size": [
     23.75314712524414,
     18.790738105773926,
-    124.36276245117188
+    133.29043579101562
   ],
   "mesh": {
-    "triangles": 11079,
-    "vertices": 22155,
+    "triangles": 11751,
+    "vertices": 23519,
     "materials": 5,
-    "bytes": 933932,
-    "sha256": "sha256:fff48af92fe4d382c1cde1cda46c32a733b4748bbd2cf44ffe484ac4aa866675"
+    "bytes": 991104,
+    "sha256": "sha256:f6ca12200bff0000f1867b07a0d3f90279d9997205f189b8402a017b41eb2573"
   },
   "sharedSurfaces": [
     {

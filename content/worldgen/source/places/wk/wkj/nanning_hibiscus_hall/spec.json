@@ -6,38 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 108.378614,
-    "latitude": 22.808414
+    "longitude": 108.37594302,
+    "latitude": 22.81214072
   },
-  "visualBrief": "Twelve pale folded hibiscus petals rise from a meeting rotunda above the broad terraced head building of Nanning’s exhibition campus.",
+  "visualBrief": "The white, fluted flower roof draws in from a round glazed hall and turns outward at the tips. The adjoining exhibition building stays separate.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z points along the nominal visitor approach. The roof hall’s exact center, uphill entry and terrain datum must be identified."
+    "note": "X points east and +Z south. One tip of the twelve-fold canopy points north."
   },
   "sourceFacts": {
     "roofPetalCount": 12
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
-    "https://www.gmp.de/en/projects/403/nanning-international-convention-and-exhibition-center-china",
     "https://eng.nicec.cn/html/zgjs/zggk/",
-    "https://steller.co/p/nanning-international-convention-34aL6NUkRs8j6Byb6npTLCY",
-    "https://www.tradefairdates.com/Exhibition-Centre-Nanning-International-Convention-Exhibition-Center-Nanning-ZS8859.html",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/993728167",
+    "https://www.openstreetmap.org/relation/13334926",
+    "https://www.openstreetmap.org/relation/13340053",
+    "https://www.openstreetmap.org/way/549941022",
+    "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%AE%81%E5%9B%BD%E9%99%85%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nanning_International_Convention_%26_Exhibition_Center.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nanning_International_Convention_and_Exhibition_Center.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/11/S2C_48QZL_20261110_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      108.378614,
-      22.808414
+      108.37594302,
+      22.81214072
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.tradefairdates.com/Exhibition-Centre-Nanning-International-Convention-Exhibition-Center-Nanning-ZS8859.html",
+    "source": "https://www.openstreetmap.org/way/993728167",
     "sourceDocument": "site-reference.json",
-    "note": "Independent WGS84 listings corroborate the convention compound. Current anchor is approximate and requires extraction of the original Hibiscus Hall roof and entry. Later exhibition halls, hotel and tower are outside scope."
+    "note": "Use the named Hibiscus Hall on OSM way 993728167 and the ring of twelve petals in relation 13334926, centered in the hole of the main exhibition building. Preserve the rest of that building. Match the roof to the entrance structure in the open Copernicus scene."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,50 +86,49 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the OSM outline of the twelve folds, about 74 m across, with a 20 m crown. Estimate the white canopy at roughly 45 m tall above a rotunda about 25 m high from its proportions in the frontal open photograph. The interior, banners, temporary decorations and other exhibition wings are omitted."
   ],
   "qaCameras": [
     {
       "name": "hibiscus-crown",
       "position": [
-        132,
-        72,
-        158
+        60,
+        43,
+        -122
       ],
       "lookAt": [
         0,
-        18,
+        34,
         0
       ],
       "fov": 45
     },
     {
-      "name": "terraced-forecourt",
+      "name": "petal-ridges",
       "position": [
-        49,
-        12,
-        84
+        17,
+        9,
+        -94
       ],
       "lookAt": [
         0,
-        21,
-        11
+        34,
+        0
       ],
       "fov": 53
     },
     {
       "name": "folded-roof",
       "position": [
-        -108,
-        100,
-        -119
+        -58,
+        119,
+        -59
       ],
       "lookAt": [
         0,
-        18,
+        32,
         0
       ],
       "fov": 48
@@ -135,20 +138,20 @@
     "optimize": false
   },
   "size": [
-    182,
-    44.8867301940918,
-    147
+    74.07981872558594,
+    77.6072006225586,
+    74.07981872558594
   ],
   "actualBounds": {
     "min": [
-      -91,
-      0,
-      -75
+      -37.03990936279297,
+      -5,
+      -37.03990936279297
     ],
     "max": [
-      91,
-      44.8867301940918,
-      72
+      37.03990936279297,
+      72.6072006225586,
+      37.03990936279297
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +177,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2034,
-    "vertices": 4092,
+    "triangles": 12672,
+    "vertices": 24608,
     "materials": 5,
-    "bytes": 174956,
-    "sha256": "sha256:fb846f65a59a0db9e75b30c557570f8e6cff14ff123722294ab28f6f9829da67"
+    "bytes": 1041268,
+    "sha256": "sha256:ffe1f2991fa077379a873363578b92c6697b5181e3cf3007640597500c3fc2ab"
   }
 }

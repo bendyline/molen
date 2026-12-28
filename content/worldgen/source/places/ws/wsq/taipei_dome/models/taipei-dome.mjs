@@ -19,10 +19,10 @@ export const surfaces = {
 
 const titanium = ['c4c8c5', 'c0c5c4', 'c1c6c5', 'c5c9c5', 'bec4c3', 'c3c7c5'].map(rgb);
 const trim = rgb('9daca8');
-const glass = ['5d736f', '607a7a', '536d71', '708786', '526b6d'].map(rgb);
-const dark = rgb('596964');
+const glass = ['485461', '52606b', '475462', '606d77', '45505d'].map(rgb);
+const dark = rgb('bec1c1');
 const paving = rgb('b4b0a5');
-const pier = rgb('a6aba3');
+const pier = rgb('d3d4ce');
 
 const domeProfile = [
   [1.0, 15.1],
@@ -151,8 +151,19 @@ function lobby(out, options) {
       at(i, d0 + 0.019, 0.76),
       dark,
     );
+    if (options.lobbyRows > 1) {
+      ringPatch(
+        out,
+        'edge',
+        at(i, d0 + 0.014, 0.3),
+        at(i + 1, d1 + 0.014, 0.3),
+        at(i + 1, d1 + 0.014, 0.365),
+        at(i, d0 + 0.014, 0.365),
+        pier,
+      );
+    }
     if (options.seams && i % 2 === 0)
-      beam(out, 'edge', at(i, d0 + 0.012, 0.012), at(i, d0 + 0.012, 0.96), 0.12, 0.15, pier);
+      beam(out, 'edge', at(i, d0 + 0.012, 0.012), at(i, d0 + 0.012, 0.96), 0.58, 0.62, pier);
     const [x0, y0, z0] = at(i, d0, 1);
     const [x1, y1, z1] = at(i + 1, d1, 1);
     const a = [x0, y0, z0];
@@ -177,7 +188,7 @@ function steps(out, options) {
     const y = 1.29 - (1.2 * i) / count;
     const z = stairStart + (stairRun * i) / count;
     const next = stairStart + (stairRun * (i + 1)) / count;
-    abox(out, 'plaza', [-25.1, retainedGrade.stairBaseY, z], [24.9, y, next], paving);
+    abox(out, 'plaza', [-25.1, retainedGrade.stairBaseY - 0.18, z], [24.9, y, next], paving);
   }
   abox(out, 'shell', [-25.1, 5.45, 70.3], [25.1, 5.83, 79.95], titanium[1]);
   for (const x of [-22.5, 22.5])

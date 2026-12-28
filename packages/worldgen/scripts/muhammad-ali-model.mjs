@@ -1,4 +1,5 @@
 /** Muhammad Ali Mosque: cascading pale domes, twin pencil minarets and open fountain court. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -912,9 +913,9 @@ function build(out, d) {
   clock(face, d);
 }
 export const buildMuhammadAliSkyline = (o) => build(o, 0),
-  buildMuhammadAliDistrict = (o) => build(o, 1),
-  buildMuhammadAliStreet = (o) => build(o, 2),
-  buildMuhammadAliCloseup = (o) => build(o, 3);
+  buildMuhammadAliDistrict = layered((o) => build(o, 1)),
+  buildMuhammadAliStreet = layered((o) => build(o, 2)),
+  buildMuhammadAliCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const muhammadAliStudy = {
   id: 'muhammad_ali_mosque',

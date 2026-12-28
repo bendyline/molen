@@ -154,7 +154,30 @@ export function readFaces(bytes) {
   const walk = (node, parent) => {
     const { mesh, children = [] } = gltf.nodes[node];
     const world = multiply(parent, localMatrix(gltf.nodes[node]));
-    if (mesh !== undefined) addMesh(mesh, world);
+    // An instanced node draws its mesh once per transform, with no extra copy at the origin.
+    const attributes = gltf.nodes[node].extensions?.EXT_mesh_gpu_instancing?.attributes;
+    if (mesh !== undefined && attributes) {
+      const [first, ...rest] = Object.values(attributes);
+      const count = gltf.accessors[first]?.count;
+      if (!count || rest.some((id) => gltf.accessors[id]?.count !== count))
+        throw new Error('Invalid EXT_mesh_gpu_instancing attribute counts');
+      const column = (id) => {
+        if (id === undefined) return () => undefined;
+        const { data, size } = accessor(id);
+        return (i) => data.subarray(i * size, (i + 1) * size);
+      };
+      const translation = column(attributes.TRANSLATION);
+      const rotation = column(attributes.ROTATION);
+      const scale = column(attributes.SCALE);
+      for (let i = 0; i < count; i++) {
+        const instance = localMatrix({
+          translation: translation(i),
+          rotation: rotation(i),
+          scale: scale(i),
+        });
+        addMesh(mesh, multiply(world, instance));
+      }
+    } else if (mesh !== undefined) addMesh(mesh, world);
     for (const child of children) walk(child, world);
   };
   for (const node of gltf.scenes[gltf.scene ?? 0].nodes) walk(node, IDENTITY);

@@ -1,14 +1,7 @@
-# Quanzhou Strait Sports Center Stadium geometry review
+# Quanzhou Strait Sports Center Stadium site review
 
-Reviewed offline on 2026-12-01. Aerial views resolve the two prominent red petal canopies, two lower end canopies, track, blue seats and corner floodlights. Close views show the twin east stair runs, underside panels and truss braces around the open bowl. The foundations contact local Y=0.
+Use pitch way 303573396 to sign the long axis. Keep the separate smaller field to the northwest and the indoor hall to the east.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 740 | Open bowl, screen of red petals, track and four masts |
-| District | 2,388 | Four independent covers, raised concourse and denser stand rhythm |
-| Street | 6,556 | Lane markings, multiple seat courses and canopy supports |
-| Closeup | 14,180 | Finer blue seats, visible canopy underside and divided stairs |
+Center the 400 m track on way 303573396, with an oval shell inside the outer edge of way 303573400. The 10 m open scenes show pale cover along the two long sides and at the ends. Use generic blue seating and a dark red track based on the published description. Estimate the stand tops at three to four platform heights, with the roof and floodlights one and three more platform heights above respectively. The exact overhang and support pattern remain schematic.
 
-The master regenerates byte-for-byte. The master and four tiers passed import and hash verification. The isolated scene validates and runs for 30 ticks. Concrete and painted metal use shared surface graphs. Browser material evaluation remains open.
-
-The draft uses the named stadium point. The signed east-facing public model approach and north–south long axis follow the published sports-field design and the east public stairs. Exact footprint, native grades and overhang clearances remain pending.
+Use the typical central pitch level of 1.9 m and blend outside the track toward the athletic park. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

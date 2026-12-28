@@ -1,0 +1,335 @@
+{
+  "id": "parliament_building_quebec",
+  "planId": "parliament_building_quebec",
+  "title": "Quebec's Parliament Building",
+  "assetId": "molen.worldgen.structure.parliament_building_quebec",
+  "wikidataId": "Q1067302",
+  "category": "parliament building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.214193,
+    "latitude": 46.808685
+  },
+  "visualBrief": "The Hôtel du Parlement in Quebec City (Eugène-Étienne Taché, 1877-1886): four Second Empire wings of grey limestone round a courtyard, 95 m on a side, three storeys under a mansard roof with dormers, a mansarded tower at each corner and bulging four-sided domes over the middles of three sides. In the middle of the front stands the Jacques Cartier tower with its clock, four corner turrets, blue-grey roof, iron crown and the Fleurdelisé; bronzes from Quebec's history stand in niches and before the piers of the front.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f2/f2m/parliament_building_quebec/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_nationale_du_Qu%C3%A9bec,_Canada.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hôtel_du_Parlement_du_Québec_-_Vue_aérienne_11-2024_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hôtel_du_Parlement_du_Québec_-_Vue_aérienne_11-2024_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Vieux-Québec–Cap-Blanc–colline_Parlementaire_(cropped).jpg",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Parliament_Building_(Quebec)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 95 by 92 m, court 56 by 58 m; walls to 21.3 m, mansard to 24.6 m, corner towers to 35.8 m, domes to 33 m, tower roof to 55.4 m over the ground at the front",
+      "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+    },
+    {
+      "fact": "Bays, storeys, cornices, clock and turrets of the front, read off a photograph square to it and scaled between the surveyed heights (21.9 pixels to a metre)",
+      "source": "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_nationale_du_Qu%C3%A9bec,_Canada.jpg"
+    },
+    {
+      "fact": "Built 1877-1886, architect Eugène-Étienne Taché; central tower named after Jacques Cartier",
+      "source": "https://en.wikipedia.org/wiki/Parliament_Building_(Quebec)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 84.3,
+    "anchor": [
+      -71.214193,
+      46.808685
+    ],
+    "heading": 0.699877,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -71.2151066,
+      46.8080587,
+      -71.2132875,
+      46.8093067
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -49.4,
+          -49.4
+        ],
+        [
+          -6,
+          -49.4
+        ],
+        [
+          -6,
+          -59.2
+        ],
+        [
+          4.6,
+          -59.2
+        ],
+        [
+          4.6,
+          -49.4
+        ],
+        [
+          48.6,
+          -49.4
+        ],
+        [
+          48.6,
+          -7
+        ],
+        [
+          56.5,
+          -7
+        ],
+        [
+          56.5,
+          7
+        ],
+        [
+          48.6,
+          7
+        ],
+        [
+          48.6,
+          49.4
+        ],
+        [
+          -49.4,
+          49.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped building; the Pamphile-Le May building behind the covered bridge stays. The World holds the ground here one to two metres higher than the survey and steeper; the site is graded."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f2/f2m/parliament_building_quebec/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.66
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        150,
+        26,
+        0
+      ],
+      "lookAt": [
+        40,
+        22,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-corner",
+      "position": [
+        105,
+        45,
+        100
+      ],
+      "lookAt": [
+        20,
+        16,
+        18
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above-the-west",
+      "position": [
+        -105,
+        75,
+        70
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tower",
+      "position": [
+        95,
+        30,
+        -35
+      ],
+      "lookAt": [
+        46,
+        36,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The sunken forecourt of the 2019 visitor entrance in front of the tower, its ramps, the Fontaine des Abénaquis and the monuments in the gardens are not modelled.",
+    "The back and the north-western side are drawn like the south-eastern one, whose photographs were the best; the walls round the court are plain rows of windows.",
+    "Bronze figures are simple standing figures in the right places; the reliefs, trophies and arms on the walls are left out.",
+    "The buildings in the courtyard are plain blocks at their surveyed heights.",
+    "A crane hides part of the tower in the elevation survey; its upper storeys were scaled from the photograph."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -46.849998474121094,
+      -3,
+      -60.400001525878906
+    ],
+    "max": [
+      55.400001525878906,
+      69.30000305175781,
+      48.25
+    ]
+  },
+  "size": [
+    102.25,
+    72.30000305175781,
+    108.6500015258789
+  ],
+  "mesh": {
+    "triangles": 49784,
+    "vertices": 97488,
+    "materials": 4,
+    "bytes": 4109804,
+    "sha256": "sha256:76a7ab080e7d133944d8ff28ddd6a3bb01e13c230de6edaddbbee73864f453f5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

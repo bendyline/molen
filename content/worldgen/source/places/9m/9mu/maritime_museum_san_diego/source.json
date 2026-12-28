@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maritime_museum_san_diego",
+  "kind": "static-structure",
+  "title": "Maritime Museum of San Diego — Star of India",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maritime_museum_san_diego",
+        "output": "assets/places/9m/9mu/maritime_museum_san_diego/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c25d43edb5c0fb23a6171b15aa09930d14aff6c39551fbd32746c4492d8bb7ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maritime_museum_san_diego",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

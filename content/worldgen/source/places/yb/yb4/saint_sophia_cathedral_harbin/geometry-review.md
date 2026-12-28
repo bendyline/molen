@@ -1,16 +1,5 @@
-# Saint Sophia Cathedral, Harbin geometry review
+# Saint Sophia Cathedral, Harbin
 
-The shell follows the retained Latin-cross footprint and rounded east apse. The west belfry and entrance face their mapped square. The eight exterior treads meet the displayed grade and the footing follows the church perimeter. Neighboring plaza structures and routes remain intact.
+Keep the mapped cruciform plan, west belfry and rounded east apse. Use 53.35 m to the tip of the principal cross. Approximate the arches, gilded details and dome ribs. Use the earlier 132.75 m west stair survey minus its 1.81 m central drop, rounded to 131 m. Retain the original entrance sill within 3 cm. Keep the mapped cruciform plan, west belfry and rounded east apse. Use 53.35 m to the tip of the principal cross. Approximate the arches, gilded details and dome ribs. Use the earlier 132.75 m west stair survey minus its 1.81 m central drop, rounded to 131 m. Retain the original entrance sill within 3 cm. The native placement report records the previous mesh and terrain. See qa.json for the current result.
 
-Representative exterior. Dome profiles, brick ornament and entrance stair dimensions are approximate. The shell retains the published 53.35 m height. The retained viewer renders parts of the public square as grass where it lacks mapped paving.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 987 |
-| district | 3864 |
-| street | 6224 |
-| closeup | 6224 |
-
-Source sha256:c2d86ba987f445e6dfab7a076690d63c787da4f9710b11138e85455f863159f8. Runtime sha256:bb10db5568b902f42d514b070de558345c4f3ff8eafe5845f3c7b00dfbf178ad.
-
-[Native geographic placement review](native-placement-review.json)
+The west elevation shows russet to orange brick, a deep blue green bulb dome and gold finials. Keep the shaded brick a muted brown red and pick out the doorway and belfry with lighter stone.

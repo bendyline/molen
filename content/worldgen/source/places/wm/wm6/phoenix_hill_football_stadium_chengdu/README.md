@@ -1,5 +1,5 @@
 # Phoenix Hill Sports Park Football Stadium
 
-Original medium-fi model of the professional football venue. The raised plinth, partially covered bowl, varied silver panels and layered seating are modeled as separate surfaces. The playing field comes from the named soccer pitch in the sports park.
+A silver football bowl on a raised platform. Its undulating rim opens onto a light blue canopy, a dark upper seating tier and yellow lower seats.
 
-The draft uses an approximate pitch-facing orientation. The adjacent indoor arena and connecting club have separate footprints. Exact orientation and terrain contact await native review.
+See [geometry](geometry-review.md), [authoring details](authoring.json) and [open sources](reference-rights/sources.json).

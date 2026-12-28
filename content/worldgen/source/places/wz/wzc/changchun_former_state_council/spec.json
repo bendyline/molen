@@ -9,7 +9,7 @@
     "longitude": 125.30313,
     "latitude": 43.8743
   },
-  "visualBrief": "A stone institutional building with a tall central pagoda-like roof tower, monumental classical entrance columns, projecting wings and a long formal facade.",
+  "visualBrief": "Four open courts between brick wings, with a west portico and a stepped tiled tower.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,24 +19,41 @@
   "sourceFacts": {
     "originalUse": "State Council building"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Turn the portico west toward Xinmin Avenue, over the covered service road. Match the crossbar, both long end wings and the eastern return to the mapped 128 by 93 m plan. Leave four courts open. Estimate a 45 m crown above four storeys and two smaller tiers. Shorten the ranges at the rear by up to 10 m to clear the older tile outlines of the campus buildings.",
   "referencePages": [
-    "https://zhuanti.cnjiwang.com/ztgdwm/wmnr/202502/3925975.html",
-    "https://www.sucaisucai.com/sucai/06052923.html",
-    "https://mapcarta.com/W297866376",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/297866376",
+    "https://www.openstreetmap.org/way/1499228349",
+    "https://www.openstreetmap.org/way/1499228361",
+    "https://www.openstreetmap.org/way/366625301",
+    "https://www.openstreetmap.org/way/366625303",
+    "https://www.openstreetmap.org/way/1499228357",
+    "https://commons.wikimedia.org/wiki/File:%E6%BB%A1%E6%B4%B2%E5%9B%BD%E5%8F%82%E8%AE%AE%E5%BA%9C%E3%80%81%E5%9B%BD%E5%8A%A1%E9%99%A2%E6%97%A7%E5%9D%80_the_Senate_and_State_Council_of_Manchukuo_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%A1%8C%E6%91%84%E6%A2%93%E5%9C%B0_www.hiroko.cn_20110821165640.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%A5%BC%E4%B8%9C%E5%8D%97%E8%A7%92_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%BB%A1%E6%B4%B2%E5%9B%BD%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%A4%A7%E9%99%A2%E5%86%85_-_panoramio_(1).jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2B_51TXJ_20260904_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260911_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260918_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       125.30313,
       43.8743
     ],
-    "heading": 0,
+    "heading": -1.564,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/297866376",
     "sourceDocument": "site-reference.json",
-    "note": "The exact mapped historic State Council building in the Jilin University district is physically separate from Tongde Hall and other preserved institutional buildings."
+    "note": "Turn the portico west toward Xinmin Avenue, over the covered service road. Match the crossbar, both long end wings and the eastern return to the mapped 128 by 93 m plan. Leave four courts open. Estimate a 45 m crown above four storeys and two smaller tiers. Shorten the ranges at the rear by up to 10 m to clear the older tile outlines of the campus buildings. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 240.15,
+    "datum": "sea-level",
+    "bounds": [
+      125.30248871,
+      43.87368605,
+      125.30377129,
+      43.87491395
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,7 +67,7 @@
         "surfaces": {
           "block": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.91
           },
           "trim": {
@@ -90,8 +107,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Turn the portico west toward Xinmin Avenue, over the covered service road. Match the crossbar, both long end wings and the eastern return to the mapped 128 by 93 m plan. Leave four courts open. Estimate a 45 m crown above four storeys and two smaller tiers. Shorten the ranges at the rear by up to 10 m to clear the older tile outlines of the campus buildings.",
+    "The facade views show brown brick, pale stone piers and a dark brown grey stepped tile roof with lifted corners. Warm the walls and keep the tower trim light.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -141,25 +159,25 @@
     "optimize": false
   },
   "size": [
-    146.32000732421875,
-    45.56999969482422,
-    63.369998931884766
+    122.91999816894531,
+    47.06999969482422,
+    86.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -73.16000366210938,
-      0,
-      -31.489999771118164
+      -61.459999084472656,
+      -1.5,
+      -40.20000076293945
     ],
     "max": [
-      73.16000366210938,
+      61.459999084472656,
       45.56999969482422,
-      31.8799991607666
+      46.20000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -190,10 +208,20 @@
     }
   ],
   "mesh": {
-    "triangles": 8696,
-    "vertices": 20800,
+    "triangles": 14972,
+    "vertices": 31636,
     "materials": 7,
-    "bytes": 857348,
-    "sha256": "sha256:7a5fa515c4eb8fc2c77135384107cf9d0b8c5c2abd3b360ae8d374c1172db179"
+    "bytes": 1322756,
+    "sha256": "sha256:08dd16129cc1db82e0bb5e24193354fa7b209a8a4362ef0395cf24ac94c8bdde"
+  },
+  "mediumFiContext": {
+    "scale": 1.75,
+    "focus": {
+      "center": [
+        0,
+        17,
+        0
+      ]
+    }
   }
 }

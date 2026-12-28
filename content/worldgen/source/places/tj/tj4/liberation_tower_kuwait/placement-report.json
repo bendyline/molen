@@ -5,66 +5,191 @@
   "sourceHash": "sha256:97a5f6e7115942bf332dc195ba6bf55fe6ff0edb4b8b7efeafd02c1acf0eba55",
   "runtimeHash": "sha256:f707a54a737981cfdc242875d266e902cda14c2cdca7ccf6da3786db444eb9cb",
   "placementHash": "sha256:385a5a611e5e3862735ec5382182a6634b1c1cc8a500138fdddd4dd36bc6c2d3",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "liberation.tower.kuwait",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "liberation.tower.kuwait",
+    "title": "Liberation Tower",
+    "asset": "molen.worldgen.structure.liberation_tower_kuwait",
+    "anchor": [
+      47.97501,
+      29.36824
+    ],
+    "heading": 0.436332,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      47.97477807,
+      29.368037,
+      47.97524193,
+      29.368443
+    ],
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        47.97501,
+        29.36824
+      ],
+      "modelHeight": 0,
+      "basis": "Open terrain at the axis of the tower. It carries the roofs of the ministry buildings and is several meters above the real ground."
+    },
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1456434409",
+      "wikidata": "Q80688",
+      "names": [
+        "Liberation Tower",
+        "Burj al-Tahreer",
+        "برج التحرير"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1456434409",
+    "note": "Position from the mapped tower, OpenStreetMap way 1456434409, a round outline of about 12 m radius in the map tiles; it is replaced by the model. The buildings beside it stay. The glass strips are turned to the street grid (25 degrees), because no open photograph fixes their direction. The open terrain rises from 15 to 24 m across the small site, which is the shape of the roofs, and needs a site grade."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 OpenStreetMap buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the base, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "liberation.tower.kuwait",
     "status": "preview",
     "datum": "terrain",
-    "heading": 25,
-    "baseElevation": 21.69,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 21.69,
-    "siteGrades": [],
-    "planM2": 1519,
-    "footprint": {
-      "mappedIdentity": "way/1456434409",
-      "overlapIoU": 0.303,
-      "modelOutsideMapped": 0.7,
-      "centroidOffsetM": 0.7,
-      "buildings": [
-        {
-          "osm": "way/1456434409",
-          "id": 35185828523241,
-          "areaM2": 460,
-          "covered": 1
-        }
-      ]
+    "headingDegrees": 24.99998,
+    "siteGrades": [
+      {
+        "name": "Liberation Tower — level ground beneath the building",
+        "elevation": 14,
+        "gradeHash": "sha256:d2d57ef572825dc77f5986b0a59f12891729484fbf7a8c9772c25052e1eb2dca",
+        "basis": "Use 14 m, the upper end of the surrounding streets at 12–14 m in GEDTM30. Open terrain at the anchor includes rooftop elevations. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/1456434409"
+    ],
+    "siteWidthMeters": 194,
+    "ungraded": {
+      "base": 21.68910205,
+      "baseR": 20.29509842,
+      "structure": 21.68910205,
+      "modelMin": 17.68910217,
+      "modelMax": 393.68908691,
+      "planetGaps": [
+        -5.96301097,
+        -1.31765387,
+        1.65616182
+      ],
+      "regionalGaps": [
+        -5.44832998,
+        -0.9257692,
+        1.82380921
+      ],
+      "baseVertices": 468,
+      "mappedParts": 1,
+      "nearby": 3
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 144.57,
-      "gapP95": 148.02,
-      "gapMax": 148.27,
-      "zeroMin": -3.01,
-      "zeroP50": 0.32,
-      "zeroMax": 3.51,
-      "floatingRimShare": 1
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 20.3,
-      "groundAtAnchor": 20.3,
-      "gapP50": 144.41,
-      "gapMax": 148.4,
-      "zeroMin": -2.96,
-      "zeroP50": -0.03,
-      "zeroMax": 3.56,
-      "floatingRimShare": 1
+    "graded": {
+      "base": 14.00002837,
+      "baseR": 14.00002837,
+      "structure": 14.00002837,
+      "modelMin": 10.00002861,
+      "modelMax": 386.00003052,
+      "planetGaps": [
+        -3.99999976,
+        -0.00671268,
+        -0.00671268
+      ],
+      "regionalGaps": [
+        -3.99999976,
+        -0.00671268,
+        -0.00671268
+      ],
+      "baseVertices": 468,
+      "mappedParts": 1,
+      "nearby": 3
     }
   },
-  "notes": "Needs a site grade. The axis lies in the middle of OpenStreetMap way 1456434409, the one building that the viewer takes away; the buildings beside it stay and no street crosses the model. The open terrain carries the roofs around: planet 21.7 m and Terrarium 20.3 m at the tower, 7 to 27 m within 120 m. GEDTM30 gives 16.5 m at the tower and 12 to 14 m on the streets around, so a ground of about 13 to 14 m fits the evidence and the tower stands several meters too high now. The red rim in the fit figure is the overhanging disc at 148 m, not the foot."
+  "fixtureHash": "sha256:4e0bd61fa40f4faf7c5f25d3d6ec779141d37cf0751c107e4e961fc350813404",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20750-13585",
+      "hash": "sha256:8629d161d4ebe0ec15e74add09dd9f13b327447a3070d949a42880797d9767f0"
+    },
+    {
+      "path": "world-13-5187-3396",
+      "hash": "sha256:e952b0f111190ca6fc7dc8489e341613ba4b9ebf420cec3e517cfe51a5b89a54"
+    },
+    {
+      "path": "terrarium-14-10375-6792",
+      "hash": "sha256:35aa61f1e769cd3ef590e961ee26b75eaaf082491f47df5ec823d5fbea5c3f71"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:1f2a74baccb4b46b922e444b6e91fdfb1b4a853ff6809641b3929de1c570f2bb",
+      "camera": {
+        "eye": [
+          -75,
+          49.68910205,
+          65
+        ],
+        "look": [
+          0,
+          30.41910205,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:7baab20e9dcf37255fa437bfc853eba5b9748d1f72e85ba0eb1c09048140aad1",
+      "camera": {
+        "eye": [
+          0,
+          1064.00002837,
+          0
+        ],
+        "look": [
+          0,
+          14.00002837,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5e464edf084cfc64c220f8793cbf252abcd886e478a56a0c8b827419373c5c26",
+      "camera": {
+        "eye": [
+          -75,
+          42.00002837,
+          65
+        ],
+        "look": [
+          0,
+          22.73002837,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:f794f1988b1eec4d176795b86c6f5c2c49ca86a732a877354f20a1527beb7ab8",
+      "camera": {
+        "eye": [
+          -75,
+          42.00002837,
+          -65
+        ],
+        "look": [
+          0,
+          22.73002837,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The circular observation deck overhangs the concentric foot at OSM way 1456434409. The shaft meets the 14 m grade continuously in both west obliques. The two office blocks to the north remain separate with their ground floors visible. The 25° heading follows the street grid as an estimate. The site height uses nearby bare-earth street samples in place of the apparent roof elevations at the anchor."
 }

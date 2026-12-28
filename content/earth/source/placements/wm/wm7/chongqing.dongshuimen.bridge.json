@@ -7,7 +7,7 @@
     29.56057245
   ],
   "heading": -0.2956616375196654,
-  "datum": "terrain",
+  "datum": "sea-level",
   "orientation": "fixed",
   "mapIdentity": {
     "wikidata": "Q17001296",
@@ -17,7 +17,96 @@
     ]
   },
   "replaceFootprint": false,
-  "status": "draft",
+  "status": "preview",
   "source": "https://www.openstreetmap.org/way/1255686315",
-  "note": "The midpoints of the two terminal edges of OSM way 1255686315 are [106.58379305, 29.5615644] at Yuzhong and [106.5912811, 29.5595805] at Nan’an. The anchor is their midpoint, and local +X follows the signed line at 106.94 degrees compass. Native terrain, seasonal water level, bridge approach elevations, and span contacts could not be reviewed. The geographic entry is provisional."
+  "note": "The signed axis runs from Yuzhong to Nan’an on OSM way 1255686315. End the 858 m steel truss at the paired Nan’an approach nodes 381 m east along this axis and carry the extra 100 m into the straight Yuzhong viaduct. Replace only the upper twin carriageways and the lower Line 6 crossing. Keep bank streets and both rail tunnels mapped.",
+  "elevation": 150,
+  "minLevel": 14,
+  "bounds": [
+    106.58259,
+    29.5593,
+    106.59152,
+    29.56202
+  ],
+  "replaceRoads": {
+    "length": 858.3,
+    "width": 24,
+    "outline": [
+      [
+        -477,
+        -12
+      ],
+      [
+        381.3,
+        -12
+      ],
+      [
+        381.3,
+        12
+      ],
+      [
+        -477,
+        12
+      ]
+    ],
+    "deckEndpoints": [
+      [
+        -477,
+        0
+      ],
+      [
+        381,
+        0
+      ]
+    ],
+    "deckHeights": [
+      82,
+      101
+    ],
+    "deckProfile": [
+      [
+        -477,
+        82,
+        0
+      ],
+      [
+        381,
+        101,
+        0
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184905512476
+    ],
+    "approachFeatureIds": [
+      35184669058701
+    ],
+    "additionalDecks": [
+      {
+        "length": 758,
+        "width": 16,
+        "outline": [
+          [
+            -375,
+            -8
+          ],
+          [
+            383,
+            -8
+          ],
+          [
+            383,
+            8
+          ],
+          [
+            -375,
+            8
+          ]
+        ],
+        "bridgeFeatureIds": [
+          35184699823267
+        ]
+      }
+    ]
+  }
 }

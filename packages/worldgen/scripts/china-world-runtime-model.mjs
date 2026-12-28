@@ -191,7 +191,9 @@ function diamonds(o, short, level) {
   }
 }
 function walls(o, level) {
-  const detail = level >= 2,
+  // Wider panes replace many pale edge fins. Carry some of their reflection in the glass.
+  const tint = level === 1 ? mix(glass, pale, 0.18) : level === 2 ? mix(glass, pale, 0.12) : glass,
+    detail = level >= 2,
     ys = detail
       ? floors
       : [
@@ -234,7 +236,7 @@ function walls(o, level) {
           out,
           'glass',
           [mix(b, c, 0.08), mix(a, d, 0.08), d, c],
-          service ? [0.38, 0.44, 0.45] : glass,
+          service ? [0.38, 0.44, 0.45] : tint,
         );
         face(out, 'glass', [b, a, mix(a, d, 0.08), mix(b, c, 0.08)], [0.34, 0.39, 0.4]);
       }

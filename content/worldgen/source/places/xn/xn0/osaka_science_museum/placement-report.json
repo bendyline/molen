@@ -1,0 +1,261 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.osaka_science_museum",
+  "inputHash": "sha256:097f50511beed6dcea6f376838fecd8ba3d7e4a5c2522e2ced6e2515f348c050",
+  "sourceHash": "sha256:bc426ebcd2cd2fc013260de81215c60383eee0e636c91a67715f94d0c7b0d95d",
+  "runtimeHash": "sha256:7f87e2680e6e58a35c2386c5eb2e1d57ff1c50ba5e45ee288d2e0992c04bdc84",
+  "placementHash": "sha256:db0c9d94d231998cfdb6c08db30bc517e9f346addf522c5a4a2f1b6840900684",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "osaka.science.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "osaka.science.museum",
+    "title": "Osaka Science Museum",
+    "asset": "molen.worldgen.structure.osaka_science_museum",
+    "anchor": [
+      135.49150366490517,
+      34.69119663328354
+    ],
+    "heading": 0.5437933066329571,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/231449111",
+      "names": [
+        "Osaka Science Museum",
+        "大阪市立科学館"
+      ],
+      "wikidata": "Q875709"
+    },
+    "source": "https://www.openstreetmap.org/way/231449111",
+    "note": "The 50.9 m straight side of OSM way 231449111 v11 fixes the long axis at about 31 degrees north of east. Local +X points toward the rounded plaza end and the neighbouring art museum. The northern atrium faces local -Z. The eastern entrance uses a 3.55 m datum from GSI DEM5A near the raised walk. The retained OSM identity leaves the art museums and small south building in place.",
+    "minLevel": 13,
+    "elevation": 3.55,
+    "bounds": [
+      135.49090279528295,
+      34.690765440046086,
+      135.49210453452739,
+      34.69162782652099
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json for this building. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:49fbb054179a7c23a61b3ab88c9453160ae8c36219d7a3f44801464515fcdec3",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3f8cd2845f3ddac762a07166909eac74f4967ab264fdd815fa780d333e7da4a6",
+          "camera": {
+            "eye": [
+              0,
+              3503.55,
+              0
+            ],
+            "look": [
+              0,
+              23.27,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2f7695e40cc7d39099eaa74a58a6ab7143b25ab3169074974b30331a5ac5744c",
+          "camera": {
+            "eye": [
+              440.9085418695224,
+              239.8942,
+              321.05106165208616
+            ],
+            "look": [
+              0,
+              23.27,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f36db4e263183774bdedd1f6dd4e52367af4518e5af3a70421d46659e91aa823",
+          "camera": {
+            "eye": [
+              -440.9085418695224,
+              239.8942,
+              -321.05106165208616
+            ],
+            "look": [
+              0,
+              23.27,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:fe6c6ece1bdd23e1c16f3e325f063aa249df5a7ab64784daad5e1f224fbff91d",
+          "camera": {
+            "eye": [
+              60.59906205139659,
+              9.05,
+              -33.13236602615314
+            ],
+            "look": [
+              29.95132839022572,
+              18.55,
+              -18.108504291101987
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:890d53267684277a5934423d5af370ddea17f96d61ccd1622c0a9dc3bdda1c5c",
+          "camera": {
+            "eye": [
+              49.7929768725782,
+              6.55,
+              -33.61040693247989
+            ],
+            "look": [
+              34.9068223944936,
+              6.55,
+              -23.441709628763853
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:b98ae3610b31c38dc6a2ff157b7ad4ec3ee3afa89ead049a623f84438386c8ca",
+          "camera": {
+            "eye": [
+              -32.8333445538829,
+              17.55,
+              -73.63403754654507
+            ],
+            "look": [
+              1.8708514482170546,
+              17.55,
+              -4.636800066716717
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:c821035bcbd12c840d2875c629cc506f792c4bc7096e529579fda30db80871bb",
+          "camera": {
+            "eye": [
+              -9.993612362715702,
+              82.55,
+              87.84149197243735
+            ],
+            "look": [
+              0.8557522397207348,
+              21.55,
+              -0.5173858368886282
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:e40b754d92a293e37fa397f9f13edca636478c6c59c37a5cdb76147d5060bda5",
+          "camera": {
+            "eye": [
+              34.25172930063842,
+              22.55,
+              -65.1138928333715
+            ],
+            "look": [
+              23.762370812843116,
+              24.55,
+              -22.546612458481246
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/231449111 v11"
+    ],
+    "base": 3.55,
+    "baseR": 3.55,
+    "structure": 3.55,
+    "contacts": [
+      {
+        "maxGap": -1.2725587813139327,
+        "half": -1,
+        "probes": 82,
+        "below": 82,
+        "maxEmbed": 4.139083170876688,
+        "minY": -0.8700000643730164
+      },
+      {
+        "maxGap": -1.5634609527639896,
+        "half": 1,
+        "probes": 137,
+        "below": 137,
+        "maxEmbed": 4.206828576665089,
+        "minY": -0.8700000643730164
+      }
+    ],
+    "planetGaps": [
+      -4.206828576665089,
+      -2.776498409205601,
+      0.11998403072357178
+    ],
+    "regionalGaps": [
+      -4.206828576665089,
+      -2.776498409205601,
+      0.11998403072357178
+    ],
+    "grades": [
+      {
+        "name": "Osaka Science Museum, Nakanoshima",
+        "hash": "sha256:48aa2aa234332ac4209fe0754233bade26ef7c3fb5273c39ff31ca669d8beb7d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28716-13013",
+      "hash": "sha256:8cc9f4ad8bfdcdaf05469a36b6d01901b439887fe08362c67a08c657a706abc4"
+    },
+    {
+      "path": "world-13-7179-3253",
+      "hash": "sha256:9088e8237045318d8120673d1477720b0f6520bb7e11c78980ab505ca47bf846"
+    },
+    {
+      "path": "terrarium-14-14358-6506",
+      "hash": "sha256:1043095b9f32f4d2a2e942968040cdaa436946c7cc30595638e55f7aa92f68ab"
+    },
+    {
+      "path": "dem5a-28716-13013.txt",
+      "hash": "sha256:ee5668872965af69e7e4dcec1951b1b9ee413b2b82ded3f809be44d094ad7f02"
+    }
+  ],
+  "notes": "Re-derived the building axis from way 231449111 v11 and rebuilt the profile around the museum’s published 31 m roof and 40.5 m tower. The rounded entry faces the art museum. The grade follows GSI DEM5A, with a 3.49 m walk below the doors. All 219 low probes meet both grids. The entrance and north glass remain clear and the two nearby museums remain independent."
+}

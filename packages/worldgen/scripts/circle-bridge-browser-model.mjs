@@ -337,7 +337,7 @@ function build(target, tier) {
         );
       }
   }
-  if (tier > 1) {
+  if (tier > 0) {
     const p = circlePlatforms[2];
     loft(
       out,

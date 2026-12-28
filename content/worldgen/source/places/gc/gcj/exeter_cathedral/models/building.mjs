@@ -643,7 +643,16 @@ function screen(out, detail) {
     flat(out, 'trim', S, -13, 12.9, 4.8, 7.4, 0.08, SHADE);
     return;
   }
-  for (const y of [0.7, 4.35, 7.55]) fbox(out, 'trim', S, -13.1, 13, y, y + 0.28, -0.1, 0.3, PALE, { bottom: true });
+  // Stop the string courses at the jambs and over the crown of the central doorway.
+  for (const y of [0.7, 4.35, 7.55]) {
+    let start = -13.1;
+    for (const [u, half, spring, rise] of [...doors].sort(([a], [b]) => a - b)) {
+      if (y >= spring + rise + 0.5) continue;
+      fbox(out, 'trim', S, start, u - half - 0.4, y, y + 0.28, -0.1, 0.3, PALE, { bottom: true });
+      start = u + half + 0.4;
+    }
+    fbox(out, 'trim', S, start, 13, y, y + 0.28, -0.1, 0.3, PALE, { bottom: true });
+  }
   const n = 29;
   for (let i = 0; i < n; i++) {
     const u = -12.5 + (i * 24.9) / (n - 1);

@@ -1,8 +1,24 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:b12d6fbcc3cdd7d9b73959bcf0fcda9efd15acbe121e662356c999637b23ee03",
+    "levels": [
+      52.991172345417816,
+      53.44057115009573
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.central_radio_tv_tower_beijing",
-  "inputHash": "sha256:3e8beb688a2a1f5079f09f1f6a3e842e607e21f5159fb63637975751ee57088f",
+  "inputHash": "sha256:d874c820e4633759258c89c6b376fcc389eb3ad2b6da52062e245ee88f5048f7",
+  "sourceHash": "sha256:861fe8ff26413b8b3815413a02d52c8650cd07a3eba2c27d05608866e7959f29",
+  "runtimeHash": "sha256:03439f4ca940bdc8f00a2e0e621abfb085c5275c3b806536dd561e5a1645cb56",
   "placementHash": "sha256:73bbd103adee88a6c5b09df35f4268637aef7a82237d554bd184b98501b778ab",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "central.radio.tv.tower.beijing",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "central.radio.tv.tower.beijing",
     "title": "Central Radio & TV Tower, Beijing",
@@ -347,5 +363,284 @@
     "source": "https://www.openstreetmap.org/#map=19/39.91818/116.30030",
     "note": "Origin on the axis of the tower (middle of the mapped podium), 13 m north-west of the point of the story, which lies on the podium; +Z faces east along the forecourt, +X north. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d657f006c53a920073c10c9ec218719ac35ab971c816da9b3c1cda7841da79af",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:31d3e5ab73b015059bf18b574f4c4d057dbc9c95374dea1c70d2a1261d04ebc9",
+          "camera": {
+            "eye": [
+              0,
+              3557,
+              0
+            ],
+            "look": [
+              0,
+              82.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:8ef3d469e6cb227a5bc81b3e6be9ad4a13e56f932b4e8b2e478e43d4e4c8465d",
+          "camera": {
+            "eye": [
+              652.8000895992827,
+              363.816,
+              -274.1757866682769
+            ],
+            "look": [
+              0,
+              82.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1e3ef2af95e9fe05fd98ab584545e60d49fce903e27600b2a93a5c5cccee7311",
+          "camera": {
+            "eye": [
+              -652.8000895992827,
+              363.816,
+              274.1757866682769
+            ],
+            "look": [
+              0,
+              82.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:8bb9192325dd81649205645fbc91b7d2d8018d46f9a5e05a8bc2dff7dbf46c2f",
+          "camera": {
+            "eye": [
+              860.0000849666271,
+              58.5,
+              -259.9997189563751
+            ],
+            "look": [
+              0,
+              256,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b80b1beb0e1415e8dc0891a645ebecf8f11dda1da9b5624ec00dd52f85a2acee",
+          "camera": {
+            "eye": [
+              513.0000392153602,
+              59.3,
+              -119.99983235421166
+            ],
+            "look": [
+              0,
+              289,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:b20fdf543c8c709142ce07f639f191e6e73fbc9d78ddf58d5e6e87026d7aa038",
+          "camera": {
+            "eye": [
+              276.0000019607547,
+              62,
+              -5.999909804608235
+            ],
+            "look": [
+              0,
+              182,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f6de3150afcc23e43c0fa90029b6d93e234955c2c1893ac6faf27150b1b46ebf",
+          "camera": {
+            "eye": [
+              150.00001111101847,
+              61,
+              -33.9999509807637
+            ],
+            "look": [
+              0,
+              71,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:887bd36aef4551bbcea31c41700545e41fc218112b1180bb988fc43645c2aad7",
+          "camera": {
+            "eye": [
+              66.00000457512503,
+              60.4,
+              -13.99997843153608
+            ],
+            "look": [
+              29.999999346408604,
+              62,
+              2.0000098038467895
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:fed00d650fae668b3d353d26d36062d8193fed4c77faa82def3b3adc1c6d5c49",
+          "camera": {
+            "eye": [
+              75.00002287563875,
+              303,
+              -69.99997549037903
+            ],
+            "look": [
+              0,
+              293,
+              0
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:1f5a93379de9f97be732456a82195bf020d450eefd15c335bbd241855a35dc2d",
+          "camera": {
+            "eye": [
+              70.0000150325615,
+              357,
+              -45.999977124354785
+            ],
+            "look": [
+              0,
+              385,
+              0
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:7026f63a92ab27a11e70afcba958f6474a7ffd77c21df8b7142a07a94a1f37bb",
+          "camera": {
+            "eye": [
+              330.00007516280857,
+              247,
+              -229.99989215767187
+            ],
+            "look": [
+              39.99999999999786,
+              127,
+              0.000013071795861525534
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:7ded0c4f2b8a1b0f76c389a8a13b74cf0ba1dbed1e1cdac261eca82a2f6cf24a",
+    "features": [
+      "way/403383764 v7"
+    ],
+    "base": 57,
+    "baseR": 57,
+    "structure": 57,
+    "contacts": [
+      {
+        "maxGap": -0.30001044273376465,
+        "half": -1,
+        "probes": 89,
+        "below": 89,
+        "maxEmbed": 1.5000112056732178,
+        "minY": 55.5
+      },
+      {
+        "maxGap": -0.30001044273376465,
+        "half": 1,
+        "probes": 86,
+        "below": 86,
+        "maxEmbed": 1.5010383223125245,
+        "minY": 55.5
+      }
+    ],
+    "planetGaps": [
+      -1.5010383223125245,
+      -1.5000112056732178,
+      -0.30001044273376465
+    ],
+    "regionalGaps": [
+      -1.5013337262862478,
+      -1.5000112056732178,
+      -0.30001044273376465
+    ],
+    "grades": [
+      {
+        "name": "central-radio-tv-tower-beijing-ground",
+        "hash": "sha256:91c458ee7e69c333009457f49f4d06953d91aca1c0b54279dcb0a4f41c86db0f"
+      },
+      {
+        "name": "central-radio-tv-tower-beijing-ground-2",
+        "hash": "sha256:e58d7c3ee22c1025515602d9b78eeeab064c63001007fa049f52f313d8c30590"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26969-12414",
+      "hash": "sha256:f6c03d315412378b7ffd36d2a5b8dd45bd0606911785dbbe81e833ca6ca81a19"
+    },
+    {
+      "path": "hd-15-26969-12415",
+      "hash": "sha256:e50f267ed5d34a7230646e48ced922d3aa959b1383445ea8426f826b70267031"
+    },
+    {
+      "path": "hd-15-26970-12414",
+      "hash": "sha256:b66d0eaa033b26f0c0dc4395e4b03684232560edb71229abd0ac532ff4d4b74f"
+    },
+    {
+      "path": "hd-15-26970-12415",
+      "hash": "sha256:1cbd94642f07f0ec17dc02bf62567a9a810d864a3c0779862dc93006f2b7b1dd"
+    },
+    {
+      "path": "world-13-6742-3103",
+      "hash": "sha256:5a2b3f65e0c51e5de4347d600b174be2a87403b51a841fd458878034879f762b"
+    },
+    {
+      "path": "terrarium-14-13484-6207",
+      "hash": "sha256:ef57b91a622f4344628881fde9aacd2e5db6a6c053bda0996cc9f333e2ca0b06"
+    },
+    {
+      "path": "terrarium-14-13485-6207",
+      "hash": "sha256:cf79899c289d507ecdebbc0e1839ba3712a9970fffdbdc2b2499434c10de79d7"
+    }
+  ],
+  "notes": "Placed the shaft on the mapped podium axis. The tower center is about 13 m northwest of the story point. All 175 low samples reach the two grids. The high camera now shows the antenna and base together."
 }

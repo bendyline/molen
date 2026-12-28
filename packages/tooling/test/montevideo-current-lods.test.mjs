@@ -6,6 +6,7 @@ import { MeshBufferBuilder } from '../../worldgen/dist/kernel.mjs';
 import { cross as meshCross, normalize } from '../../worldgen/scripts/authored-structure-mesh.mjs';
 import { montevideoStudy } from '../../worldgen/scripts/montevideo-tower-model.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../worldgen/scripts/standard-materials.mjs';
+import { expectLayeredTowerGround } from './fixtures/layered-tower-ground.mjs';
 import { runtimeLodFixture } from './fixtures/runtime-lod-fixture.mjs';
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { buildModelLandmarkLods } from '../scripts/source-runtime-lods.mjs';
@@ -117,7 +118,7 @@ it('keeps the projecting quay wing physically open, recessed loggias, shifted ro
       ts = geometry(bytes),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
     expect(Math.max(...ps.map((p) => p.max[1])), `${name} full tip`).toBeCloseTo(152.317, 3);
-    expect(Math.min(...ps.map((p) => p.min[1])), `${name} ground`).toBe(0);
+    expectLayeredTowerGround(name, ts, ps);
     expect(nearest(ts, [35, 4, 25], [0, 0, -1]), `${name} open quay underside`).toBeGreaterThan(18);
     const soffit = nearest(ts, [35, 2, 16], [0, 1, 0]);
     expect(soffit, `${name} underside exists`).toBeGreaterThan(5.5);

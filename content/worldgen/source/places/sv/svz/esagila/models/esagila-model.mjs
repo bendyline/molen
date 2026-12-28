@@ -1,3 +1,4 @@
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
   beam,
@@ -358,7 +359,8 @@ export function buildEsagila(out, level) {
   sanctuary(out, settings);
 }
 
-export const buildSkyline = (out) => buildEsagila(out, 'skyline');
-export const buildDistrict = (out) => buildEsagila(out, 'district');
-export const buildStreet = (out) => buildEsagila(out, 'street');
-export const buildCloseup = (out) => buildEsagila(out, 'closeup');
+const surfaceOrder = { over: ['plaster', 'roof'] };
+export const buildSkyline = layered((out) => buildEsagila(out, 'skyline'), surfaceOrder);
+export const buildDistrict = layered((out) => buildEsagila(out, 'district'), surfaceOrder);
+export const buildStreet = layered((out) => buildEsagila(out, 'street'), surfaceOrder);
+export const buildCloseup = layered((out) => buildEsagila(out, 'closeup'), surfaceOrder);

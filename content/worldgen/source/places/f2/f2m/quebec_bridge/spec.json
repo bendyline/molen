@@ -1,0 +1,522 @@
+{
+  "id": "quebec_bridge",
+  "planId": "quebec_bridge",
+  "title": "Quebec Bridge",
+  "assetId": "molen.worldgen.structure.quebec_bridge",
+  "wikidataId": "Q1427489",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.287929,
+    "latitude": 46.745577
+  },
+  "visualBrief": "The riveted steel cantilever bridge over the St. Lawrence above Quebec City (1904-1917), still the longest cantilever span in the world: two K-braced trusses 26.8 m apart on masonry piers, anchor arms of 157 m, cantilever arms of 177 m and a hung span of 195 m, with a road, one railway track and a footway between them; the northern arm painted grey, the rest rust brown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f2/f2m/quebec_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Québec,_vue_est.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Québec_vue_ouest.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Québec_vue_de_la_rive-sud.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Québec_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Pont-de-Québec_rive_Nord.JPG",
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Québec.jpg",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec,_vue_est.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Panel points of both trusses: portals 431 m, main piers 273.5 m and joints of the hung span 97.5 m from the middle; tops of the main posts 110 m, portals 73-75 m, road 52-56.6 m above sea level; trusses 26.8 m apart; piers' plans and heights",
+      "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+    },
+    {
+      "fact": "Main span 549 m, total length 987 m, width 29 m, height 104 m, cantilever arms 177 m, hung span 195 m; opened 1917 for trains, 1919 officially; road since 1929",
+      "source": "https://en.wikipedia.org/wiki/Quebec_Bridge"
+    },
+    {
+      "fact": "K-bracing, sub-struts, width of the members, perforations, deck trusses of the approach, piers and colours, read from a photograph of the whole northern half",
+      "source": "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec,_vue_est.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.7,
+    "anchor": [
+      -71.287929,
+      46.745577
+    ],
+    "heading": -1.18184,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the World's river surface, 4.7 m above sea level. The main piers go down 12 m into the river, the anchor piers, the pier on the northern bank and the abutments into the banks.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "source": "https://www.openstreetmap.org/way/25734031",
+    "notes": "Origin at the middle of the hung span, +X to the south shore. replaceRoads takes Route 175 with the footway and, as a second deck, the railway track off the bridge from end to end and hands their heights to the map's road and railway on both banks.",
+    "bounds": [
+      -71.2908488,
+      46.7414599,
+      -71.2851882,
+      46.7499938
+    ],
+    "replaceRoads": {
+      "length": 990,
+      "width": 15.700000000000001,
+      "outline": [
+        [
+          -513,
+          -13.3
+        ],
+        [
+          477,
+          -13.3
+        ],
+        [
+          477,
+          2.4
+        ],
+        [
+          -513,
+          2.4
+        ]
+      ],
+      "deckHeights": [
+        47.3,
+        47.6
+      ],
+      "deckEndpoints": [
+        [
+          -513,
+          -3.2
+        ],
+        [
+          477,
+          -3.2
+        ]
+      ],
+      "deckProfile": [
+        [
+          -513,
+          47.3,
+          -3.2
+        ],
+        [
+          -432,
+          48,
+          -3.2
+        ],
+        [
+          -353,
+          48.8,
+          -3.2
+        ],
+        [
+          -274,
+          49.6,
+          -3.2
+        ],
+        [
+          -186,
+          50.6,
+          -3.2
+        ],
+        [
+          -98,
+          51.4,
+          -3.2
+        ],
+        [
+          -49,
+          51.75,
+          -3.2
+        ],
+        [
+          0,
+          51.9,
+          -3.2
+        ],
+        [
+          49,
+          51.75,
+          -3.2
+        ],
+        [
+          98,
+          51.4,
+          -3.2
+        ],
+        [
+          186,
+          50.6,
+          -3.2
+        ],
+        [
+          274,
+          49.6,
+          -3.2
+        ],
+        [
+          353,
+          48.8,
+          -3.2
+        ],
+        [
+          432,
+          48,
+          -3.2
+        ],
+        [
+          477,
+          47.6,
+          -3.2
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184397822863,
+        25734031,
+        35184411545093,
+        39456261
+      ],
+      "additionalDecks": [
+        {
+          "length": 990,
+          "width": 10.6,
+          "outline": [
+            [
+              -513,
+              2.4
+            ],
+            [
+              477,
+              2.4
+            ],
+            [
+              477,
+              13
+            ],
+            [
+              -513,
+              13
+            ]
+          ],
+          "deckHeights": [
+            46.3,
+            46.6
+          ],
+          "deckEndpoints": [
+            [
+              -513,
+              6
+            ],
+            [
+              477,
+              4.4
+            ]
+          ],
+          "deckProfile": [
+            [
+              -513,
+              46.3,
+              6
+            ],
+            [
+              -432,
+              47,
+              6
+            ],
+            [
+              -353,
+              47.8,
+              6
+            ],
+            [
+              -274,
+              48.6,
+              6
+            ],
+            [
+              -186,
+              49.6,
+              6
+            ],
+            [
+              -98,
+              50.4,
+              6
+            ],
+            [
+              -49,
+              50.75,
+              6
+            ],
+            [
+              0,
+              50.9,
+              6
+            ],
+            [
+              49,
+              50.75,
+              6
+            ],
+            [
+              98,
+              50.4,
+              6
+            ],
+            [
+              186,
+              49.6,
+              6
+            ],
+            [
+              274,
+              48.6,
+              6
+            ],
+            [
+              353,
+              47.8,
+              6
+            ],
+            [
+              432,
+              47,
+              6
+            ],
+            [
+              477,
+              46.6,
+              4.4
+            ]
+          ],
+          "includeConnectedApproaches": true,
+          "bridgeFeatureIds": [
+            35184397822861,
+            25734029
+          ]
+        }
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f2/f2m/quebec_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 4.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-water",
+      "position": [
+        -60,
+        6,
+        -420
+      ],
+      "lookAt": [
+        -260,
+        50,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "northern-arm",
+      "position": [
+        -470,
+        85,
+        -170
+      ],
+      "lookAt": [
+        -300,
+        50,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "on-the-road",
+      "position": [
+        330,
+        54,
+        -3.2
+      ],
+      "lookAt": [
+        200,
+        56,
+        -1
+      ],
+      "fov": 62
+    },
+    {
+      "name": "southern-portal",
+      "position": [
+        500,
+        58,
+        -22
+      ],
+      "lookAt": [
+        420,
+        58,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "whole-from-upstream",
+      "position": [
+        60,
+        130,
+        760
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The World's river stands at 4.7 m above sea level here, some 3 m over the surveyed low water; the model is placed on it, so the piers show that much less.",
+    "The World's southern bank is 10 to 15 m higher than the surveyed one under the anchor arm: the southern anchor pier stands deep in it.",
+    "Built-up members are plain boxes with a row of dark slots for their lacing; pins, gusset plates, lattice of the small members, cables, lamps, lane signals and maintenance platforms are left out.",
+    "The number of sway panels above the main posts and the split of the northern approach into two spans are read from photographs and approximate; the southern approach is drawn as a single span.",
+    "The Pierre Laporte Bridge beside it is not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -515.8499755859375,
+      -12,
+      -25.472000122070312
+    ],
+    "max": [
+      479.8500061035156,
+      106.42555236816406,
+      25.472000122070312
+    ]
+  },
+  "size": [
+    995.6999816894531,
+    118.42555236816406,
+    50.944000244140625
+  ],
+  "mesh": {
+    "triangles": 40848,
+    "vertices": 81696,
+    "materials": 3,
+    "bytes": 3433676,
+    "sha256": "sha256:c17575ea329b82d3afaaa379c7163991468648cc814115e00f115ed17fb2d830"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

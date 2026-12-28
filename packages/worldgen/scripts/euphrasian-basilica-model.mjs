@@ -1,4 +1,5 @@
 /** Euphrasian Basilica: atrium, basilica, baptistery and campanile. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -876,10 +877,11 @@ function build(out, d) {
   palace(face, d);
   tower(stable, face, d);
 }
+const surfaceOrder = { over: ['trim', 'door', 'roof'] };
 export const buildEuphrasianSkyline = (o) => build(o, 0),
   buildEuphrasianDistrict = (o) => build(o, 1),
-  buildEuphrasianStreet = (o) => build(o, 2),
-  buildEuphrasianCloseup = (o) => build(o, 3);
+  buildEuphrasianStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildEuphrasianCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const euphrasianStudy = {
   id: 'euphrasian_basilica',
   key: 'euphrasian_basilica',

@@ -39,3 +39,7 @@ Juan de Villanueva's museum of 1785 to 1819 on the Paseo del Prado: the long two
 - Cristina Iglesias's bronze gates are plain dark panels.
 - The inner court of the south pavilion is simplified, the rooms and the cloister inside the cube are not modelled, and the stone office building behind the cube and the church of San Jerónimo are left to the map.
 - The World's terrain stands about 12 m above the survey here and is rougher; the ground round the museum is graded to the surveyed fall.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying museo-del-prado-museum and museo-del-prado-north-entrance-court and museo-del-prado-cloister-square. The grid follows the model axes and measures metres relative to 646.2 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

@@ -14,8 +14,8 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.84 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.23 },
 };
-const wall = ['8f7a64', '947e67', '9a836a', '98846e'].map(rgb);
-const dark = ['746858', '786c59', '7d7160', '7c6e5c'].map(rgb);
+const wall = ['654b47', '6c5351', '694d4b', '705451'].map(rgb);
+const dark = ['a9998f', '9e8c86', '997e72', 'a48d86'].map(rgb);
 const panel = [
   'a75e4a',
   'b88551',
@@ -31,61 +31,67 @@ const glass = ['647271', '5d6b68', '606b68', '677675'].map(rgb);
 const stone = rgb('aaa69b'),
   coping = rgb('978e80'),
   trim = rgb('898c82');
+// Relative to the center of OSM way 671094641. The split between the
+// folded wings and central hall is an estimate.
 const blocks = [
   {
-    bottom: [
-      [-83, 24],
-      [-29, 30],
-      [-20, -35],
-      [-45, -57],
-      [-84, -48],
-    ],
-    top: [
-      [-81, 25, 24.1],
-      [-22, 34, 26.4],
-      [-18, -33, 25.2],
-      [-48, -58, 23.6],
-      [-84, -48, 23.4],
-    ],
     index: 0,
-  },
-  {
     bottom: [
-      [-29, 27],
-      [41, 24],
-      [47, -42],
-      [-21, -52],
+      [-54, 55],
+      [-21, 33],
+      [-17, -46],
+      [-34, -49],
+      [-33, -15],
     ],
     top: [
-      [-22, 25, 22.8],
-      [45, 24, 25.2],
-      [49, -40, 24.1],
-      [-17, -48, 22.8],
+      [-55.5, 56, 29],
+      [-21, 34, 27],
+      [-17, -48, 28],
+      [-34.6, -49.5, 29],
+      [-34, -15, 29],
     ],
+  },
+  {
     index: 1,
-  },
-  {
     bottom: [
-      [35, 29],
-      [83, 20],
-      [83, -49],
-      [47, -63],
-      [36, -43],
+      [-22, 33],
+      [26, 35],
+      [29, -43],
+      [-18, -46],
     ],
     top: [
-      [32, 28, 30.1],
-      [87, 17, 31.8],
-      [85, -52, 33.2],
-      [45, -64, 31.9],
-      [34, -38, 29.7],
+      [-22, 33.5, 25],
+      [26, 36, 25],
+      [29, -44, 25],
+      [-18, -48, 25],
     ],
+  },
+  {
     index: 2,
+    bottom: [
+      [26, 51],
+      [47, 54],
+      [53, -15],
+      [47, -17],
+      [55, -55],
+      [27, -43],
+      [25, 36],
+    ],
+    top: [
+      [25.7, 51.1, 30],
+      [48.4, 55.1, 30],
+      [53.7, -15.7, 30],
+      [47.3, -17.5, 30],
+      [55.6, -55.9, 30],
+      [26.2, -43.9, 30],
+      [25, 37, 30],
+    ],
   },
 ];
 function angularBlock(out, block, detail) {
   const n = block.bottom.length,
-    bands = detail === 'master' ? 19 : detail === 'district' ? 11 : 4,
-    divisions = detail === 'master' ? 8 : detail === 'district' ? 4 : 1;
+    bands = detail === 'master' ? 25 : detail === 'district' ? 12 : 4,
+    divisions = detail === 'master' || block.index === 1 ? 6 : detail === 'district' ? 4 : 1;
   for (let edge = 0; edge < n; edge++) {
     const k = (edge + 1) % n;
     const a = block.bottom[edge],
@@ -112,14 +118,17 @@ function angularBlock(out, block, detail) {
           q = point(U, t),
           r = point(U, T),
           s = point(u, T);
-        const color = wall[(edge + i + j + block.index) % 4];
-        tri(out, 'bronze', p, q, r, color);
-        tri(out, 'bronze', p, r, s, color);
-        const fascia = (j % 2 === 0 || edge === 0) && detail !== 'skyline';
+        const accent = block.index === 1 && edge === 0 && (u < 0.13 || U > 0.87);
+        const color = accent
+          ? panel[(i * 7 + j + Math.floor(j / 3)) % panel.length]
+          : wall[(edge + i + j + block.index) % 4];
+        tri(out, accent ? 'mural' : 'bronze', p, q, r, color);
+        tri(out, accent ? 'mural' : 'bronze', p, r, s, color);
+        const fascia = !accent && detail !== 'skyline';
         if (fascia) {
           const lower = (j + 0.12) / bands,
-            upper = (j + 0.45) / bands,
-            o = j % 3 === 0 ? 0.23 : 0.16;
+            upper = (j + 0.26) / bands,
+            o = j % 3 === 0 ? 0.12 : 0.11;
           quad4(
             out,
             'ribbon',
@@ -136,53 +145,59 @@ function angularBlock(out, block, detail) {
   const middle = top.reduce((a, b) => a.map((v, i) => v + b[i] / n), [0, 0, 0]);
   for (let i = 0; i < n; i++) tri(out, 'roof', top[i], top[(i + 1) % n], middle, coping);
 }
-function mural(out, detail) {
-  const n = detail === 'master' ? 21 : detail === 'district' ? 11 : 5;
-  const m = detail === 'master' ? 9 : detail === 'district' ? 6 : 3;
-  for (let i = 0; i < n; i++)
-    for (let j = 0; j < m; j++) {
-      const x = -28 + (i * 39) / n,
-        X = -28 + ((i + 1) * 39) / n,
-        y = 12.24 + (j * 9.37) / m,
-        Y = 12.24 + ((j + 1) * 9.37) / m;
-      const z = 29.63 + (i % 3) * 0.035;
-      const index = (i * 5 + j * 3 + Math.floor((i + j) / 5)) % panel.length;
-      quad4(
-        out,
-        'mural',
-        [x + 0.035, y + 0.035, z],
-        [X - 0.035, y + 0.035, z],
-        [X - 0.035, Y - 0.035, z],
-        [x + 0.035, Y - 0.035, z],
-        panel[index],
-      );
-    }
-  abox(out, 'bronze', [-28.23, 11.98, 27.11], [11.22, 21.99, 29.57], wall[3]);
-}
 function ground(out, detail) {
-  abox(out, 'stone', [-88, 0, -67], [89, 2.22, 35], stone);
-  const n = detail === 'master' ? 15 : detail === 'district' ? 9 : 5;
+  // The base fills the height difference between the eastern terrace and
+  // the lower western service street. Keep all three folds supported.
+  for (const block of blocks) {
+    const top = block.bottom.map(([x, z]) => [x, 2.21 + block.index * 0.003, z]);
+    const center = top.reduce((v, p) => v.map((a, i) => a + p[i] / top.length), [0, 0, 0]);
+    for (let i = 0; i < top.length; i++) {
+      let a = top[i],
+        b = top[(i + 1) % top.length];
+      const low = ([x, , z]) => [x, -9, z];
+      quad4(out, 'stone', low(a), low(b), b, a, stone);
+      tri(out, 'stone', a, b, center, stone);
+    }
+  }
+  const n = detail === 'master' ? 18 : detail === 'district' ? 9 : 4;
   for (let i = 0; i < n; i++) {
-    const z = 44.5 - (i * 9.5) / n;
-    abox(out, 'stone', [-50, 0, z - 9.5 / n - 0.04], [52, (2.21 * (i + 1)) / n, z], stone);
+    const z = 47 - (i * 9) / n;
+    abox(out, 'stone', [-15, -3, z - 9 / n - 0.03], [15, 0.4 + (1.86 * (i + 1)) / n, z], stone);
   }
 }
 function foyer(out, detail) {
-  const n = detail === 'master' ? 22 : detail === 'district' ? 12 : 5;
-  const z = 34.66;
-  abox(out, 'bronze', [-32, 10.09, 25.41], [35, 11.44, 37.62], wall[2]);
+  const n = detail === 'master' ? 23 : detail === 'district' ? 12 : 5;
+  abox(out, 'stone', [-17, -3, 32], [18, 2.26, 38.05], stone);
+  abox(out, 'bronze', [-17, 8.89, 32.6], [18, 9.56, 38.65], wall[1]);
   for (let i = 0; i < n; i++) {
-    const x = -31.5 + (i * 66.1) / n,
-      X = x + 66.1 / n;
-    quad4(out, 'glass', [x, 2.22, z], [X, 2.22, z], [X, 10.1, z], [x, 10.1, z], glass[i % 4]);
+    const x = -17 + (35 * i) / n,
+      X = x + 35 / n;
+    quad4(
+      out,
+      'glass',
+      [x, 2.22, 37.7],
+      [X, 2.22, 37.7],
+      [X, 8.92, 37.7],
+      [x, 8.92, 37.7],
+      glass[i % 4],
+    );
     if (detail !== 'skyline')
-      beam(out, 'bronze', [x, 2.22, z + 0.07], [x, 10.17, z + 0.07], 0.13, 0.15, trim);
+      beam(out, 'bronze', [x, 2.21, 37.76], [x, 8.93, 37.76], 0.14, 0.16, trim);
+  }
+  for (const x of [-17, 18]) {
+    const z = x < 0 ? 32 : 35;
+    const a = [x, 2.2, z],
+      b = [x, 2.2, 37.7],
+      c = [x, 8.95, 37.7],
+      d = [x, 8.95, z];
+    if (x < 0) quad4(out, 'glass', a, b, c, d, glass[1]);
+    else quad4(out, 'glass', d, c, b, a, glass[2]);
   }
 }
 function make(out, detail) {
   ground(out, detail);
   for (const b of blocks) angularBlock(out, b, detail);
-  mural(out, detail);
+
   foyer(out, detail);
 }
 export const buildMaster = (out) => make(out, 'master');

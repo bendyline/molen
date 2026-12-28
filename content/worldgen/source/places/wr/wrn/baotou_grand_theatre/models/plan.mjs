@@ -32,6 +32,7 @@ export const podium = [
 ];
 export const wings = [
   {
+    pale: true,
     shape: [
       [
         [
@@ -68,6 +69,7 @@ export const wings = [
     ],
     y0: 12.15,
     y1: 15.85,
+    pale: true,
     slopeX: 0.018,
     slopeZ: 0.006,
   },
@@ -121,12 +123,8 @@ export const entry = {
   upperZ: 27.55,
   steps: 11,
 };
+// A level lower landing, one small lip above the graded entrance.
 export const sideGrade = [
-  [-51, -0.705],
-  [-48, -0.66],
-  [-33, -0.518],
-  [-20, -0.04],
-  [-5, 0.54],
-  [7, 1.113],
-  [11, 1.36],
+  [-51, 0.025],
+  [11, 0.025],
 ];

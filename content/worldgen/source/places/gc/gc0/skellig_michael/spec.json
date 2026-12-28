@@ -1,0 +1,231 @@
+{
+  "id": "skellig_michael",
+  "title": "Skellig Michael",
+  "assetId": "molen.worldgen.structure.skellig_michael",
+  "quallaRank": 17,
+  "category": "island",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -10.54,
+    "latitude": 51.77
+  },
+  "visualBrief": "Twin ridges of Skellig Michael rising from the Atlantic, with Christ’s Saddle between them. A walled terrace and clustered corbelled cells occupy the northeast shoulder.",
+  "referencePages": [
+    "https://qualla.com/a/skellig-michael-wp",
+    "https://qualla.com/skellig-michael/",
+    "https://en.wikipedia.org/wiki/Skellig_Michael",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15424/10857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15425/10857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15424/10858.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15425/10858.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7712/5428.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "masonry": {
+        "slot": "trim",
+        "graph": "stone_drywall",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gc0/skellig_michael/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The coastal DEM is heavily smoothed with invalid negative cells. Only positive data inform the lower shoulders. Ridge and shore plan are reconstructed from site orientation and area, with elevations fixed to the published profile.",
+    "The six cells and retaining walls are a schematic arrangement on a modelled shelf. Fine stone courses and vegetation are illustrative. No individual archaeological footprint survey."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -450,
+      -8,
+      -360
+    ],
+    "max": [
+      450,
+      216.08815002441406,
+      360
+    ]
+  },
+  "size": [
+    900,
+    224.08815002441406,
+    720
+  ],
+  "mesh": {
+    "triangles": 47076,
+    "vertices": 141096,
+    "materials": 3,
+    "bytes": 5646772,
+    "sha256": "sha256:6547b08ff932a2af253a67968b50fda5f8b4a06d70d0a0bfd4105a878c7b965a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        518.7428639088612,
+        491.04407501220703,
+        906.0032235834665
+      ],
+      "lookAt": [
+        0,
+        104.04407501220703,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        242.11212999437012,
+        293.04407501220703,
+        1034.0337114957078
+      ],
+      "lookAt": [
+        0,
+        104.04407501220703,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        262.12035752209727,
+        1382.044075012207,
+        259.7189214756751
+      ],
+      "lookAt": [
+        0,
+        104.04407501220703,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        104.04407501220703,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,11 +1,5 @@
-# Dammam Heritage Village exterior review
+# Heritage Village exterior
 
-The foreground architecture keeps the three pointed arch bays, rounded corner masses and articulated light battlements. The close view checks window depth cues and the sand, carved wood and trim bindings. Exterior dimensions are proportional estimates from the facade views.
+Use the nearly rectangular outline and mapped twin projections with centers about 17 m apart for the round tower pair. The opposite narrow returns are square. Estimate four metres per level above the gate and step back the two upper levels. Use pale sand plaster, lime battlements, a broad pointed portal and repeated smaller openings as generic castle details. The light roof agrees with the broad Sentinel-2 patch. No commercial image, photograph or plan informed this reconstruction.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:5e9e4974d1048366df63975517e96af7ef4459415eb2cf0baadb4ee306545a13
-
-Staged runtime hash sha256:072d58e35ed27898b92363fe39f7fe3165a71351bd437f03088ab47233ba0551
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The mapped castle-like outline on the Ash Shati Al Gharbi waterfront matches the large bright roof in Sentinel-2. OSM way 723109984 gives a pair of rounded projections about 17 m apart on the northeast, flanking the central entrance bay. +Z faces this inferred public approach. The narrower square pair and larger corner sit at the back. Wall heights, roof steps and entrance appearance are estimates. Use an estimated finish at the midpoint of planet and regional forecourt samples between the mapped turret pair. The stepped walls run to a foundation datum of 0.15 m to carry the lower, southwest side of the building. The grade ends within the forecourt clear of park, service lanes and shore. The foundation reaches 4.01 m below the approach to carry the lower rear wall. The nearby detached structure remains outside both the mask and the grade.

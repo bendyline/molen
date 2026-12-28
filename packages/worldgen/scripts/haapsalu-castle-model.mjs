@@ -99,7 +99,7 @@ function safe(out) {
     },
   };
 }
-function face(out, polygon, slot, d, target, tint = colors[slot]) {
+function face(out, polygon, slot, _detail, target, color = colors[slot]) {
   let p = polygon.map((q) => q.map(Math.fround));
   for (let i = 1; i < p.length - 1; i++) {
     const n = normalFor(p[0], p[i], p[i + 1]);
@@ -107,7 +107,6 @@ function face(out, polygon, slot, d, target, tint = colors[slot]) {
     if (target && n.reduce((s, x, j) => s + x * target[j], 0) < 0) p = [...p].reverse();
     break;
   }
-  const color = d === 0 && means[slot] ? tint.map((v, i) => v * means[slot][i]) : tint;
   for (let i = 1; i < p.length - 1; i++) {
     const t = [p[0], p[i], p[i + 1]],
       n = normalFor(...t);

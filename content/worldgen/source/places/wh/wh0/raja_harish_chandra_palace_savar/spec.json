@@ -12,9 +12,8 @@
   "visualBrief": "The present exposed northern shrine mound in Majidpur, Savar. Build its low, broad, irregularly keyed red-brick terraces and narrow inset stairs, with green terrace tops and a worn upper crown. Represent visible masonry only.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate terrain under the northern shrine sector",
-    "note": "Local +Z faces nominal south toward the documented surviving former south approach. The surveyed complex point is a provisional anchor for the exposed northern shrine, and the exact stair bearing and WGS84 base center need native review."
+    "front": "+Z toward the south approach",
+    "origin": "Center of the exposed base at grade"
   },
   "sourceFacts": {
     "architecturalWidthMeters": 26.21,
@@ -37,27 +36,41 @@
     "monumentRecord": "BD-C-13-33",
     "scope": "Visible brick stupa ruins; the earlier enclosure and the separate historic southern vihara are outside the model. Terrace profile, surviving course heights and the current stair geometry are interpreted from views."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Low brick terraces dimensioned by the published base widths with shoulders, keying, turf and stepped approach checked against two open views.",
   "referencePages": [
-    "https://mapcarta.com/W1013952597",
+    "https://www.openstreetmap.org/way/1013952597/history/1",
     "https://www.academia.edu/25431178/Chapter_5_Ancient_Sites_and_Settlement",
-    "https://www.academia.edu/figures/3175591/figure-23-ground-plan-of-raja-harish-chandraer-prasad-vihare",
     "https://commons.wikimedia.org/wiki/File:View_of_Raja_Harish_Chandra_Palace,_Savar.jpg",
-    "https://commons.wikimedia.org/wiki/File:The_palace_of_Raja_Harishchandra.jpg",
-    "https://en.banglapedia.org/index.php?title=Savar_Upazila",
-    "https://dailyasianage.com/news/189413/the-palace-of-raja-harishchandra"
+    "https://commons.wikimedia.org/wiki/File:The_palace_of_Raja_Harishchandra.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "raja.harish.chandra.palace.savar",
+    "title": "Raja Harish Chandra’s Palace Ruins",
+    "asset": "molen.worldgen.structure.raja_harish_chandra_palace_savar",
     "anchor": [
       90.2626,
       23.846736111111113
     ],
-    "heading": 0,
+    "heading": 0.024,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/1013952597",
+    "mapIdentity": {
+      "osmFeature": "W1013952597",
+      "names": [
+        "Raja Harish Chandra’s Palace",
+        "Raja Harish Chandraer Prasad",
+        "রজ হরশচনর ঢব"
+      ],
+      "featureIds": [
+        "way/1013952597"
+      ]
+    },
+    "note": "Use the published site coordinate for the northern shrine within OSM ruins way 1013952597. The measured 26.21 by 26.61 m base fits the narrow northern part of the enclosure. Its 31 m north edge runs 0.75 m northward toward the east. Align local X with that edge and +Z toward the documented south approach and former vihara. This is an estimate of the surviving stair axis. The OSM area covers multiple remains and stays unmasked.",
     "groundModelY": 0,
-    "source": "https://www.academia.edu/25431178/Chapter_5_Ancient_Sites_and_Settlement",
-    "sourceDocument": "site-reference.json",
-    "note": "Local +Z faces nominal south toward the documented surviving former south approach. The surveyed complex point is a provisional anchor for the exposed northern shrine, and the exact stair bearing and WGS84 base center need native review. Pending native viewer footprint, terrain contact and overlap review."
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -159,8 +172,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Only the northern shrine is represented. The measured point and mapped northern enclosure constrain its estimated center.",
+    "The north boundary gives the approximate stair axis. Courses and surviving setbacks are estimates from open photographs."
   ],
   "qaCameras": [
     {

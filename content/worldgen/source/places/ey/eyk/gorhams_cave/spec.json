@@ -1,0 +1,165 @@
+{
+  "id": "gorhams_cave",
+  "title": "Gorham's Cave",
+  "assetId": "molen.worldgen.structure.gorhams_cave",
+  "quallaRank": 88,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.34200577,
+    "latitude": 36.12045659
+  },
+  "visualBrief": "Tall tapering limestone cleft over a broken shelf of pale shore rock, with a slanting brow.",
+  "referencePages": [
+    "https://qualla.com/a/gorham-s-cave-wp",
+    "https://qualla.com/a/gorham-s-cave-wp",
+    "https://www.openstreetmap.org/node/2547617555",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7948/6426.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ey/eyk/gorhams_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The offshore Terrarium sample is below sea level. Hold the mouth at 1.2 m above sea level and blend into the abrupt western rise. Use a narrow triangular cleft about three times as high as its half-width. The beach is illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.384431838989258,
+      -4.139999866485596,
+      -20.085975646972656
+    ],
+    "max": [
+      12.414148330688477,
+      27.572175979614258,
+      13.554207801818848
+    ]
+  },
+  "size": [
+    23.798580169677734,
+    31.712175846099854,
+    33.640183448791504
+  ],
+  "mesh": {
+    "triangles": 24032,
+    "vertices": 72096,
+    "materials": 1,
+    "bytes": 2885384,
+    "sha256": "sha256:be02975c35e8c5b6557e409eeed9fa3b2ffb777d64c54410b5c1260185c0bb19"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7.05988229359752,
+        22.81734859466553,
+        34.86265629507094
+      ],
+      "lookAt": [
+        0.5148582458496094,
+        11.716088056564331,
+        -3.2658839225769043
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -11.012993600510502,
+        20.126133918762207,
+        36.82341682647209
+      ],
+      "lookAt": [
+        0.5148582458496094,
+        11.716088056564331,
+        -3.2658839225769043
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.49282781463463,
+        59.48514855384826,
+        5.6418951200020135
+      ],
+      "lookAt": [
+        0.5148582458496094,
+        11.716088056564331,
+        -3.2658839225769043
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4.139999866485596,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.5148582458496094,
+        11.716088056564331,
+        -3.2658839225769043
+      ]
+    },
+    "cameraYaw": -0.28
+  }
+}

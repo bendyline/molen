@@ -1,7 +1,9 @@
 # Former Manchukuo State Council Building
 
-A stone institutional building with a tall central pagoda-like roof tower, monumental classical entrance columns, projecting wings and a long formal facade.
+Four open courts between brick wings, with a west portico and a stepped tiled tower.
 
-Local archive and built photographs identify multiple green roofs, window surrounds and raised classical portico. Exact dimensions remain estimated.
+Turn the portico west toward Xinmin Avenue, over the covered service road. Match the crossbar, both long end wings and the eastern return to the mapped 128 by 93 m plan. Leave four courts open. Estimate a 45 m crown above four storeys and two smaller tiers. Shorten the ranges at the rear by up to 10 m to clear the older tile outlines of the campus buildings. The facade views show brown brick, pale stone piers and a dark brown grey stepped tile roof with lifted corners. Warm the walls and keep the tower trim light.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wz/wzc/changchun_former_state_council/models/generate.mjs`

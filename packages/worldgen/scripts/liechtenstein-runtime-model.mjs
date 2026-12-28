@@ -17,7 +17,6 @@ const root = new URL(
 const read = (n) => JSON.parse(readFileSync(new URL(n, root)));
 const frame = read('map-frame.json'),
   _refs = read('reference-metadata.json'),
-  means = read('surface-means.json'),
   k = structuredClone(frame.controls);
 const co = Math.cos(k.planAngleRadians),
   si = Math.sin(k.planAngleRadians);
@@ -95,7 +94,7 @@ const scale = (p, a) => {
   const c = center(p);
   return p.map((v) => v.map((x, i) => c[i] + (x - c[i]) * a));
 };
-function face(o, p, color = 'wall', slot = 'masonry', target, d = 3) {
+function face(o, p, color = 'wall', slot = 'masonry', target, _detail) {
   p = p.map((v) => v.map(Math.fround));
   for (let i = 1; i < p.length - 1; i++) {
     const n = normalFor(p[0], p[i], p[i + 1]);
@@ -103,8 +102,7 @@ function face(o, p, color = 'wall', slot = 'masonry', target, d = 3) {
     if (target && n.reduce((s, v, j) => s + v * target[j], 0) < 0) p = [...p].reverse();
     break;
   }
-  const c =
-    d === 0 && means[slot] ? colors[color].map((v, i) => v * means[slot][i]) : colors[color];
+  const c = colors[color];
   for (let i = 1; i < p.length - 1; i++) {
     const q = [p[0], p[i], p[i + 1]],
       n = normalFor(...q);
@@ -675,20 +673,13 @@ const _camera = (name, p, look) => ({ name, position: native(p), lookAt: native(
 
 /** Picture-based Liechtenstein Castle exterior fit to standard viewer PMTiles. */
 const grade = JSON.parse(
-    readFileSync(
-      new URL(
-        '../../../content/worldgen/source/places/u2/u2e/liechtenstein_castle/pmtiles-fit.json',
-        import.meta.url,
-      ),
+  readFileSync(
+    new URL(
+      '../../../content/worldgen/source/places/u2/u2e/liechtenstein_castle/pmtiles-fit.json',
+      import.meta.url,
     ),
   ),
-  MEANS = {
-    masonry: [0.753900431769648, 0.7102426360381505, 0.6162437456625109],
-    stone: [0.753900431769648, 0.7102426360381505, 0.6162437456625109],
-    tile: [0.7544503566060062, 0.6772311575899769, 0.5921952198865599],
-    slate: [0.5949296246834199, 0.6327938708909794, 0.6537532348745474],
-    paving: [0.6893546167686782, 0.6750929657086415, 0.6305210116163465],
-  };
+);
 export function liechtensteinGround(x, z) {
   const g = grade.grid,
     u = Math.max(0, Math.min(g.width - 1.000001, (x - g.origin[0]) / g.stepMeters)),
@@ -707,15 +698,14 @@ function reviewed(o, level) {
   function emit(s, r, p, n, _uv, c) {
     if (far && n[1] < -0.98) return;
     const ps = p.map(([x, y, z]) =>
-        [
-          x,
-          n[1] < 0.98 && baseLevels.some((h) => Math.abs(y - h) < 0.001)
-            ? liechtensteinGround(x, z) - 0.4
-            : y + 3,
-          z,
-        ].map(Math.fround),
-      ),
-      col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
+      [
+        x,
+        n[1] < 0.98 && baseLevels.some((h) => Math.abs(y - h) < 0.001)
+          ? liechtensteinGround(x, z) - 0.4
+          : y + 3,
+        z,
+      ].map(Math.fround),
+    );
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       if (Math.hypot(...normalFor(...t)) < 0.5) continue;
@@ -729,7 +719,7 @@ function reviewed(o, level) {
           [1, 0],
           [0, 1],
         ],
-        col,
+        c,
       );
     }
   }

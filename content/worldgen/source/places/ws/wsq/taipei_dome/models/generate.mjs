@@ -154,6 +154,7 @@ await json('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,
+  mediumFiContext: { scale: 2.34 },
   qaCameras: cameras,
   importOptions: { optimize: false },
   mesh: {

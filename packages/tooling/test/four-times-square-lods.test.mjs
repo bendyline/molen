@@ -159,7 +159,7 @@ it('retains distinct main/curved/crown/low-base roofs and341m antenna;near tiers
         nearest(ts, fourTimesSquareEntryPoint(7.2, 8, -0.4), [0, 1, 0]),
         `${l.name} physical portal ceiling`,
       ).toBeCloseTo(5.5, 2);
-      const N = l.name === 'street' ? 24 : 40,
+      const N = l.name === 'street' ? 24 : 48,
         mod = Math.max(2, Math.round(N / 8)),
         i = Array.from({ length: N }, (_, i) => i).find(
           (i) => i % mod === 0 && i > N * 0.4 && i < N * 0.7,

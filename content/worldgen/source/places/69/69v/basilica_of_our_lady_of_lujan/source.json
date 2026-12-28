@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_our_lady_of_lujan",
+  "kind": "static-structure",
+  "title": "Basilica of Our Lady of Luján",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_lujan",
+        "output": "assets/places/69/69v/basilica_of_our_lady_of_lujan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d1827aa342d09ae8368fd45649608fa200e7edcbbc0b681123eadc6ec5c9514"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_our_lady_of_lujan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

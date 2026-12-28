@@ -452,6 +452,7 @@ import { createWalkLanding } from './walk-landing';
 import {
   authoredWaterHeights,
   earthWaterMeshOptions,
+  excludesAutomaticWaterStage,
   selectEarthWaterFeatures,
   withEarthShorelineRoadMask,
   withEarthWaterShorelines,
@@ -3405,7 +3406,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(waterFeatures?.size
                   ? {
                       exclude: (feature: TerrainWaterFeature) =>
-                        feature.id !== undefined && waterFeatures.has(String(feature.id)),
+                        excludesAutomaticWaterStage(waterFeatures, feature),
                       authored: authoredWaterHeights(waterFeatures),
                     }
                   : {}),

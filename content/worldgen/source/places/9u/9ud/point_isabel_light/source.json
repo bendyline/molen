@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.point_isabel_light",
+  "kind": "static-structure",
+  "title": "Point Isabel Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.point_isabel_light",
+        "output": "assets/places/9u/9ud/point_isabel_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f0f5d6719f90b0395011dfb4633787f6a1c06e386980ee4bb7e96c796aa28c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "point_isabel_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

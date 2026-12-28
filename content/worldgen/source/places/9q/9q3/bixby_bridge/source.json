@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bixby_bridge",
+  "kind": "static-structure",
+  "title": "Bixby Creek Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bixby_bridge",
+        "output": "assets/places/9q/9q3/bixby_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df0e289d26618136003351b36e1814b11d3ff88b75edd0b60f8a86b84f0c7d87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bixby_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

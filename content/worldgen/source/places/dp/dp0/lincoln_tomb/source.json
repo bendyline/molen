@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lincoln_tomb",
+  "kind": "static-structure",
+  "title": "Lincoln Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lincoln_tomb",
+        "output": "assets/places/dp/dp0/lincoln_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:037ab571c4f02e195f4f55eb9331e1dbd29a4af5aa788e9acea370d507736383"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lincoln_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

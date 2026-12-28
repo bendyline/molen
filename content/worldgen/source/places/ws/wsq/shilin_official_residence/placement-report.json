@@ -2,26 +2,143 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shilin_official_residence",
   "inputHash": "sha256:9752d5fd3391ba43a7550e0c28eeaf0b45cbc833f3eafa20b85be570019599f7",
-  "sourceHash": "sha256:1c7d7bf3e6650fdc3da3913cecad5969d80b38b50076d0c10c3c8d96b852894b",
-  "runtimeHash": "sha256:7d6493f98c149cfa220e0ea2553892c7a7ef54ac669f0a9c838ae2b867474790",
-  "placementHash": "sha256:af741239b5249a4ffef2175635d193dcf4f6459aff4ab90bcd9c06d30bb4df11",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:a0e8872a0058cfdcbc91a954f4c26f848b2b16a406e736e1fc9d75c9e7e2b538",
+  "runtimeHash": "sha256:eba0c885841e19ad286c5ffeb5147a4bdae797d31520cee4eecd64c025c3dc5c",
+  "placementHash": "sha256:9417515757e86e2f39814e5119a1954cb19a398e65c456077e2d5c1babda74b3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "shilin-official-residence",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices up to 0.08 m above the base datum. Applied both terrain grading stages without land cover or distant terrain transitions. Checked level 15 viewer heights separately using the road and water stages at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views use the graded viewer grid. Road surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27445/14022.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "use": "Shilin Official Residence, approach and south wings"
+    }
+  ],
   "checks": {
     "placement": "shilin-official-residence",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 21.24,
-    "groundAtAnchor": 25.2,
-    "siteGrades": [],
-    "planM2": 1847,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Shilin Official Residence, approach and south wings"
+    ],
+    "siteGradeHash": "sha256:de85952c7a1c45217f6c47510773d843981e220fb180320cbd87ee9546042e93",
+    "sizeMeters": 170,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 21.245,
+      "regionalBaseMeters": 21.819,
+      "vertices": 305,
+      "planetGapMeters": [
+        -2.976,
+        -0.005,
+        0.503
+      ],
+      "regionalGapMeters": [
+        -0.343,
+        -0.097,
+        0.167
+      ]
+    },
+    "after": {
+      "baseMeters": 10.3,
+      "regionalBaseMeters": 10.3,
+      "vertices": 305,
+      "planetGapMeters": [
+        -0.418,
+        -0.099,
+        0.079
+      ],
+      "regionalGapMeters": [
+        -0.347,
+        -0.087,
+        0.069
+      ]
+    },
+    "viewerFieldHash": "sha256:78a69659283cba82747ab3da0eef0a2559a5addf9e9162371647ac6033656106",
+    "viewerGapRangeMeters": [
+      -0.418,
+      0.079
+    ],
+    "perimeterMethod": "Sampled the lowest mesh edge within 1.5 m at intervals of at most one metre along mapped features against the bilinear grade. Max gives the largest offset and its local x and z. High counts offsets above 25 cm.",
+    "perimeterSamples": [
+      {
+        "id": "osm/way/435039500",
+        "points": 243,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.24,
+          -15.51,
+          11.85
+        ]
+      },
+      {
+        "id": "osm/way/777894245",
+        "points": 193,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          0.09,
+          13.34,
+          -52.25
+        ]
+      }
+    ],
+    "viewerPerimeterSamples": [
+      {
+        "id": "osm/way/435039500",
+        "points": 243,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.24,
+          6.76,
+          18.23
+        ]
+      },
+      {
+        "id": "osm/way/777894245",
+        "points": 193,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          0.08,
+          -18.71,
+          -31.58
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.71,
       "modelOutsideMapped": 0.29,
@@ -34,44 +151,66 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184874446255,
-        "osm": "way/502357423",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 90
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.2,
-      "gapP95": 0.64,
-      "gapMax": 0.93,
-      "zeroMin": -11.39,
-      "zeroP50": -2.14,
-      "zeroMax": 3.49,
-      "floatingRimShare": 0.09
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 21.82,
-      "groundAtAnchor": 22.52,
-      "gapP50": -0.45,
-      "gapMax": 0.15,
-      "zeroMin": -7.18,
-      "zeroP50": -1.28,
-      "zeroMax": 3.33,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The setting takes away way 435039500 (1,312 m2, 8 m high), the mapped residence, which the model covers completely. The overlap of 0.71 comes from the driveway loop with the covered entry, which the model also draws and the map has only as a way. The other houses in the garden stay. Pending because the hill reaches too far down in the open terrain: around the southern wings it stands 5 to 11 m over the base of a house whose ridge is at 10.6 m, so they disappear, and one lane of the driveway loop hangs up to 0.9 m. On the regional terrain it is up to 7 m at the southeast corner. The open Taiwan 20 m bare-ground model has the entrance side level at 10 to 10.6 m, the southern end about 2 m higher, and the steep slope only behind the eastern wall."
+  "capture": {
+    "fixtureHash": "sha256:ccb49fc247ae4567d4865ee57380c7bbcd37109cfd30716da00a04a0e5767922",
+    "sourceTiles": [
+      {
+        "path": "world-13-6861-3505",
+        "hash": "sha256:f8befbbb102f14bd2727ae74b2d76f24b6d3d7ec9014865dab6e7773ac34f286"
+      },
+      {
+        "path": "hd-15-27446-14023",
+        "hash": "sha256:1556c470cb47407976c48297889793365b95c9fb6021c5134fd4c0936ed95172"
+      },
+      {
+        "path": "14-13723-7011.png",
+        "hash": "sha256:da4f65e9e1b603795a48f175c5e5c9b100fd1f265883ddfb3288fea81f0500d2"
+      },
+      {
+        "path": "shilin_official_residence-stage15.json",
+        "hash": "sha256:5d700836c0c231ba56561ddfd72f25193597704304579ae64c11258dffc7ea78"
+      },
+      {
+        "path": "east5-stage15.mjs",
+        "hash": "sha256:86a4401878769ac8ef45a71734d5f53e5120352fb6f83a7490568615798a1a0b"
+      },
+      {
+        "path": "planet.json",
+        "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+      },
+      {
+        "path": "vis-shilin_official_residence-terrain.json",
+        "hash": "sha256:311706da6fd60a56f22bd85d882b988f234b9dd9b7f3edee58c290453a8a4247"
+      },
+      {
+        "path": "vis-shilin_official_residence.json",
+        "hash": "sha256:a7a9e4d996d56f1f5a50dabe458e874fba0f77dcdafde891471bdb333b537e75"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:5bef1a20158bbef8b104e8bf2b07eb895ed41c84c29a7f22bb540df8ac3e369a"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:943467ccdc60ea1857e78121918e4443c5cea112f162674b890f18ad589a92ae"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:e802a6a80832b84f1ffdd23eb73fddf06927d58b6bdacf47ced461603766af0a"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:eef3f6838ed4b10d0e5a6bf86b139620c69336bf1cf11edb2f1a4da78651354f"
+      }
+    ]
+  },
+  "notes": "The house follows way 435039500 and its drive follows way 777894245. The loop, covered entry and southern wings are visible from both approaches. The grade follows the relative heights of the modeled paving and supports the stepped floors. The small garden pond shown on the detailed map lies within the blend. The viewer has no staged lake there."
 }

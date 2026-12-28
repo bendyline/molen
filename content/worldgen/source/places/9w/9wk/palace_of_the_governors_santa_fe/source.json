@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_governors_santa_fe",
+  "kind": "static-structure",
+  "title": "Palace of the Governors",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_governors_santa_fe",
+        "output": "assets/places/9w/9wk/palace_of_the_governors_santa_fe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bbbab7700ac4dbe8c3dffb7197c925200a6384d9adc435ab1effd77aa0597ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_governors_santa_fe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

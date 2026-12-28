@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.united_states_botanic_garden",
+  "kind": "static-structure",
+  "title": "United States Botanic Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.united_states_botanic_garden",
+        "output": "assets/places/dq/dqc/united_states_botanic_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7664bf4148184b6bf77007580602dcd506fbc98a10e5b1c76d31ae3e16bd5e13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "united_states_botanic_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

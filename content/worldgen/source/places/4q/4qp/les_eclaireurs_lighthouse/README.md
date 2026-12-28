@@ -6,7 +6,7 @@ Small isolated rough-masonry lighthouse with a red-white-red taper, low recessed
 
 ## Identity and evidence
 
-Exact catalog identity **Q3378140**. Source facts: `{"heightMeters":11,"baseDiameterApproxMeters":3,"year":1920,"basis":"Provincial tourism publishes11m height. National Argentina tourism photograph supplies the three bands, door, gallery, lantern and small inclined panels. Base diameter and component dimensions are photograph-scaled; mapped exact-QID node8127284556 fixes position.","originalMasterHash":"sha256:738d6fada7a6d09478850bb02aa34b5013a70907662f19fd4865b9ceceddd074","originalMasterRecipe":"packages/worldgen/scripts/eclaireurs-browser-model.mjs#buildEclaireursMaster"}`. The source specification keeps published dimensions separate from reconstructed details.
+Exact catalog identity **Q3378140**. Source facts: `{"heightMeters":11,"baseDiameterApproxMeters":3,"year":1920,"basis":"The provincial tourism height is for the 11 m tower above the rock. The original 3 m base diameter estimate, panel orientation and 1.1 m rise above the terrain sample remain approximate. The public CC BY-SA 2.0 photograph Faro Les Éclaireurs (5524759191) shows a rough low outcrop below red, white and red bands.","originalMasterHash":"sha256:738d6fada7a6d09478850bb02aa34b5013a70907662f19fd4865b9ceceddd074","originalMasterRecipe":"packages/worldgen/scripts/eclaireurs-browser-model.mjs#buildEclaireursMaster"}`. The source specification keeps published dimensions separate from reconstructed details.
 
 - https://tierradelfuego.tur.ar/es/actividades/s/7
 - https://turismoushuaia.com/actividad/faro-les-eclaireurs/
@@ -18,9 +18,9 @@ Original geometry and shared procedural materials. Official photographs are rese
 
 ## Authored geometry and materials
 
-8,320 triangles, 15,728 vertices, 4 surface groups; 668,840 source bytes. SHA-256: `sha256:738d6fada7a6d09478850bb02aa34b5013a70907662f19fd4865b9ceceddd074`. Actual bounds: -1.530, 0.000, -1.530 to 1.530, 11.000, 1.523 m.
+8,360 triangles, 25,080 vertices, 5 surface groups; 1,006,516 source bytes. SHA-256: `sha256:8bfc28f667b4bb8685aab43d217e06947abeacd461e07941802fbbc6439b8f39`. Actual bounds: -4.570, -0.080, -5.042 to 4.647, 12.100, 4.800 m.
 
-Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.plaster_lime` (2 × 2 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.wood_plain` (2 × 0.25 m). Model-native axes: {"up":"+Y","front":"+Z doorway approximately south; exact door/panel compass phase is not claimed.","origin":"Mapped lighthouse anchor; Y0 standard viewer PMTiles zero datum."}.
+Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.plaster_lime` (2 × 2 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.wood_plain` (2 × 0.25 m), `matgraph:molen.worldgen.material.stone_limestone_weathered` (1.2 × 1.2 m). Model-native axes: {"up":"+Y","front":"+Z doorway approximately south; exact door/panel compass phase is not claimed.","origin":"Mapped lighthouse anchor; Y0 standard viewer PMTiles zero datum."}.
 
 ## Placement proposal
 

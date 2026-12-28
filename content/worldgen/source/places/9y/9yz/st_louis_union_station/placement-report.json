@@ -1,0 +1,370 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_louis_union_station",
+  "inputHash": "sha256:f44358b82d12830a50ada17df9c377d3bcbabceb5aeaf4b229777d9294a0e5d9",
+  "sourceHash": "sha256:5c6c05c173b86378359a17ceda4acdb1e8b5e4c468befd47c31e5c29eedda0a2",
+  "runtimeHash": "sha256:3786625f34939f079323dd122993ff83db286ccb3c97680db10319daaf9bc6e6",
+  "placementHash": "sha256:0b061e9e815108c1b46b869457d2c35b2b04ae0ecb01be10a0e71eac8056411f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.louis.union.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "st.louis.union.station",
+    "title": "St. Louis Union Station",
+    "asset": "molen.worldgen.structure.st_louis_union_station",
+    "anchor": [
+      -90.207586,
+      38.6292508
+    ],
+    "heading": -0.263545,
+    "datum": "sea-level",
+    "elevation": 140.4,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2320348",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -141.8,
+          -13
+        ],
+        [
+          -88.2,
+          -13.2
+        ],
+        [
+          -88.2,
+          -15.2
+        ],
+        [
+          -66,
+          -15.2
+        ],
+        [
+          -66,
+          -13.4
+        ],
+        [
+          -18.8,
+          -13.4
+        ],
+        [
+          -18.8,
+          -21.6
+        ],
+        [
+          18,
+          -21.6
+        ],
+        [
+          18,
+          -24.2
+        ],
+        [
+          32.4,
+          -24.2
+        ],
+        [
+          32.4,
+          -21.6
+        ],
+        [
+          61,
+          -21.6
+        ],
+        [
+          61,
+          -16.4
+        ],
+        [
+          71.2,
+          -16.4
+        ],
+        [
+          71.2,
+          -14.9
+        ],
+        [
+          88.9,
+          -14.9
+        ],
+        [
+          88.9,
+          10.6
+        ],
+        [
+          93.2,
+          10.6
+        ],
+        [
+          93.2,
+          33.8
+        ],
+        [
+          90.4,
+          34.5
+        ],
+        [
+          90.6,
+          285.6
+        ],
+        [
+          -99.6,
+          286
+        ],
+        [
+          -99.6,
+          140.2
+        ],
+        [
+          -112,
+          140.2
+        ],
+        [
+          -112,
+          132
+        ],
+        [
+          -128.8,
+          132
+        ],
+        [
+          -128.8,
+          125.6
+        ],
+        [
+          -138,
+          125.2
+        ],
+        [
+          -138,
+          38.8
+        ],
+        [
+          -130.6,
+          36.8
+        ],
+        [
+          -130.6,
+          18.2
+        ],
+        [
+          -136.5,
+          13.6
+        ],
+        [
+          -141.8,
+          8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -90.2095485,
+      38.6265572,
+      -90.2065544,
+      38.6296961
+    ],
+    "surfacePassageIds": [
+      35184574330507,
+      35184609921204,
+      35184609932287,
+      35184480795389,
+      35184718682027,
+      35184480795399,
+      35184538655078
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Origin on the head house, -Z Market Street, +X 18th Street, +Z the shed. The outline runs 1.5 m or more outside the mapped head house, midway, shed, hotel wing and canopy. The listed service roads and the siding run on under the open shed. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:d9d637ba2d91d674a4b0074d1e57bf597e94829b60591e33f52fc0d39153d68d",
+  "fixtureHash": "sha256:62bf17a1048863b92812fdc9007f593cb9cbeea35dc1c8527f2920f5f256f4ab",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:aaf59cf47f3927b97c2e582204112a63f57762064457b3cda41acfc52930b655",
+      "camera": {
+        "eye": [
+          0,
+          1190.4,
+          0
+        ],
+        "look": [
+          0,
+          140.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:6dd1d6174007f927f8c7f7da40386ef8abd8d811d92d18480bcf5077c4b4f955",
+      "camera": {
+        "eye": [
+          86.8918458403522,
+          246.08100105285644,
+          465.925455883952
+        ],
+        "look": [
+          -57.24322299481384,
+          171.96200065612794,
+          119.85101577838462
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c0101a3f029e8a71ed4a9f92b5f9bf20384fb61fba4bc9c732230616da4100ed",
+      "camera": {
+        "eye": [
+          -181.37158761344915,
+          244.6180014038086,
+          -265.16099702557085
+        ],
+        "look": [
+          -57.24322299481384,
+          162.42000045776368,
+          119.85101577838462
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:667f9de4e89147bd33b81781b5fe86b6926bcdeb288bcdca7f4ecec74f053961",
+      "camera": {
+        "eye": [
+          13.253646584357142,
+          156.4,
+          -125.894165282657
+        ],
+        "look": [
+          14.482088357546004,
+          158.4,
+          3.907571727330218
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:45f6fdb4d944037a35095fc61b171d85fbc21f9628ec6ef1a5c7011b6aab224d",
+      "camera": {
+        "eye": [
+          168.26631393944135,
+          154.4,
+          -47.816812871973845
+        ],
+        "look": [
+          59.85929854452349,
+          168.4,
+          16.1512964729649
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 851,
+    "resolution": 225,
+    "buildingPieces": 167,
+    "removedBuildingIds": [
+      35184480794019,
+      35184853551607,
+      35185604151560,
+      35185669348498,
+      35185669348499,
+      35185669570846,
+      35184853551606,
+      35184994246510
+    ],
+    "identifiedFeatures": [
+      35184480794019,
+      35184853551607,
+      35184853551606,
+      35184994246510,
+      35184480794029,
+      35185669570846
+    ],
+    "bottomRanges": [
+      [
+        -7.839831180605643,
+        -3.561283817038884,
+        -1.4043484304152116
+      ],
+      [
+        -7.784170148255498,
+        -3.516724065588278,
+        -1.3022506334586978
+      ]
+    ],
+    "baseVertices": 2217,
+    "modelMin": 135.89999389648438,
+    "modelMax": 213.8000030517578,
+    "grades": [
+      {
+        "hash": "sha256:80d7c0aceeefb808dd360586c8ebeed8f4df7694b83ae4ef1aaf84b5c183da9a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2043-3141",
+      "hash": "sha256:9990e40e7d55cce8004b19f0c9eb3eea6393aa3896649fbeb6e469bcecd4e0c9"
+    },
+    {
+      "path": "hd-15-8172-12566",
+      "hash": "sha256:ac951794e7221276430d7777fffc806aa95a4fc5ed6eea758fe947d5102292f1"
+    },
+    {
+      "path": "hd-15-8172-12567",
+      "hash": "sha256:cc81709be19d2c9a9a6b9f15962234eb191496fccf5bdedd0aa9cd115e04bab1"
+    },
+    {
+      "path": "hd-15-8173-12566",
+      "hash": "sha256:3e593ae8d82b656f44d287a4ec9e3d30474a613ba79c28e9ca6492bfb51a29cd"
+    },
+    {
+      "path": "hd-15-8173-12567",
+      "hash": "sha256:1770e566a39cc89703983118387c03792303d999edf99f68703356e024bf1c16"
+    },
+    {
+      "path": "14-4086-6283.png",
+      "hash": "sha256:fc9b876240de7461d73b6260e2d32c56073c3d82dc2519cc3a83cf21453569e7"
+    }
+  ],
+  "notes": "The head house faces Market Street to the north, with the shed extending south. The cutout removes roof and commercial parts while the mapped public building east of the shed stays. The rising pavement meets the tower and the shed supports reach the grade."
+}

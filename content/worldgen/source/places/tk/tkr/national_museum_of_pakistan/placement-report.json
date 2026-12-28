@@ -2,74 +2,228 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
   "inputHash": "sha256:fe2588345823078a9cdcebdb7e9a9910b6205f23d98d6708f00f0e820b9c104b",
-  "sourceHash": "sha256:61902c854931561ff211330f2db106032f54a6da45453b993ab40687e9610c1b",
-  "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+  "sourceHash": "sha256:b3862021704ed9ea32f70daf1901405db6934f60bb867419abe208f2d1b9652b",
+  "runtimeHash": "sha256:4c087ff9cc5bb8fb4bdf6cffe6b85cfe20bf5ac09a71c2ed45dc09cd26f4dfbd",
   "placementHash": "sha256:e4d9af7b3a27d9faa1ce170fd6d3c2b7ab0bc3ec2d1a939129070ba71c8ca13b",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "national-museum-of-pakistan",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "national-museum-of-pakistan",
+    "title": "National Museum of Pakistan",
+    "asset": "molen.worldgen.structure.national_museum_of_pakistan",
+    "anchor": [
+      67.01784185,
+      24.852718275
+    ],
+    "heading": -1.504123466914844,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        67.01748992878733,
+        24.85269185517518
+      ],
+      "modelHeight": 0,
+      "basis": "Unmodified terrain at the main Burns Garden approach, just outside the photographed entrance."
+    },
+    "bounds": [
+      67.01746966670494,
+      24.852478956424847,
+      67.01817651027066,
+      24.852955482143205
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q1967486",
+      "featureIds": [
+        "relation/7605753",
+        "way/527596131",
+        "way/737434325"
+      ],
+      "identities": {
+        "name": "National Museum of Pakistan",
+        "wikidataId": "Q1967486",
+        "museum": "https://doam.gov.pk/public/heritage-sites/792"
+      },
+      "names": [
+        "National Museum of Pakistan"
+      ],
+      "scope": "OpenStreetMap relation 7605753 records the approximately 48 m by 64 m museum envelope, two enclosed courtyards, and a 37 m section of west facade where the Burns Garden pedestrian approach meets the building."
+    },
+    "source": "https://www.openstreetmap.org/relation/7605753",
+    "note": "The garden entrance has a projecting sign canopy under nine cream masonry screens set against dark openings. The red fascia separates this base from the repeated concrete fins, two rows of inset glazing and two stepped folded rooflines."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "national-museum-of-pakistan",
     "status": "preview",
     "datum": "terrain",
-    "heading": -86.2,
-    "baseElevation": 2.81,
-    "groundAtAnchor": 11.84,
-    "siteGrades": [],
-    "planM2": 3241,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.799,
-      "modelOutsideMapped": 0.2,
-      "centroidOffsetM": 0.4,
-      "buildings": [
-        {
-          "osm": "relation/7605753",
-          "id": 52776565739001,
-          "areaM2": 2589,
-          "covered": 1
-        },
-        {
-          "osm": "way/737425538",
-          "id": 35185109514370,
-          "areaM2": 1257,
-          "covered": 0.01
-        }
-      ]
+    "headingDegrees": -86.17993,
+    "siteGrades": [
+      {
+        "name": "National Museum of Pakistan — level ground beneath the building",
+        "elevation": 11.8,
+        "gradeHash": "sha256:3b318b9f3b90cd9ac1838f92e42d3af9c1c377072dd54a18eeb44d326a39e4e6",
+        "basis": "Use the open terrain at the museum center, 11.8 m within the 8–16 m garden range. Include the west approach beyond the local depression in front. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 11 m margin on the north, south and east. Carry the grade 104 m west over the entrance approach and the neighboring 56 m long building so that its eastern end does not sink into the slope. The radar depression there falls below sea level."
+      }
+    ],
+    "footprintWays": [
+      "relation/7605753",
+      "way/737425538"
+    ],
+    "siteWidthMeters": 275,
+    "ungraded": {
+      "base": 2.8077365,
+      "baseR": 1.34661242,
+      "structure": 2.8077365,
+      "modelMin": 0.50773656,
+      "modelMax": 27.83773804,
+      "planetGaps": [
+        -16.41423134,
+        -0.54024473,
+        -0.05391699
+      ],
+      "regionalGaps": [
+        -17.20024296,
+        -1.17277298,
+        -0.03010508
+      ],
+      "baseVertices": 72,
+      "footings": [
+        -16.41423134,
+        -4.9387624,
+        -4.13477792
+      ],
+      "mappedParts": 2,
+      "nearby": 58
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -12.05,
-      "gapP95": -0.16,
-      "gapMax": -0.03,
-      "zeroMin": -14.19,
-      "zeroP50": -9.75,
-      "zeroMax": 0.21,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1.37,
-      "groundAtAnchor": 10.46,
-      "gapP50": -12.24,
-      "gapMax": -0.04,
-      "zeroMin": -15.04,
-      "zeroP50": -9.94,
-      "zeroMax": 0.2,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 11.80002093,
+      "baseR": 11.80002093,
+      "structure": 11.80002093,
+      "modelMin": 9.50002098,
+      "modelMax": 36.8300209,
+      "planetGaps": [
+        -2.29999995,
+        -0.23999953,
+        -0.23999953
+      ],
+      "regionalGaps": [
+        -2.29999995,
+        -0.23999953,
+        -0.23999953
+      ],
+      "baseVertices": 72,
+      "footings": [
+        -2.29999995,
+        -2.29999995,
+        -2.29999995
+      ],
+      "mappedParts": 2,
+      "nearby": 58
     }
   },
-  "notes": "The mapped museum goes (relation/7605753, 2589 m²) and the model stands on its outline, with the two light courts open inside and the entrance terrace to the west (overlap 80 %). The long building behind (way/737425538) stays; the walls only touch. The height is wrong. The floor was taken from the terrain in front of the west entrance (2.8 m), which lies at the edge of a hollow that falls below sea level 50 m farther west. The rest of the garden and the streets lie at 8 to 16 m, and the ground at the building's own middle is 11.8 m. So the model is buried by 9 to 13 m on the north, east and south, up to its roof; only the west front is free. It should stand near 11 or 12 m, with a level site grade that takes in the entrance side."
+  "fixtureHash": "sha256:bbaed75419f470a96eb7102d9d6cc03c207551f3aafc5a440508def9933f67f2",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22483-14047",
+      "hash": "sha256:3c3a4701fcf4801db09c6eb9ed88b6b44d42fdff96bb5e368d6eee0a04e5b5c7"
+    },
+    {
+      "path": "hd-15-22484-14047",
+      "hash": "sha256:ddedfc7f5a83c271fd7e57561134f549873a357b03c82701cfe2a167d1cc59de"
+    },
+    {
+      "path": "world-13-5620-3511",
+      "hash": "sha256:81b8bf2598b025c9d3ea794a6faa4fd6b40d8821defb4980de428af0c05bd656"
+    },
+    {
+      "path": "world-13-5621-3511",
+      "hash": "sha256:5f8928bceeae100af36933d956594b463ac2c799de810acda48f750652c10e02"
+    },
+    {
+      "path": "terrarium-14-11241-7023",
+      "hash": "sha256:b7691d6d94dad8a60c66e1d2169919b35c3bc4ee357df713b2fe1a1930dd09d1"
+    },
+    {
+      "path": "terrarium-14-11242-7023",
+      "hash": "sha256:572e8e4034a4f35fdd6c1115b77d007b5273dd48b1606f482ece2b817ea70fae"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:348c58373e110c261eb7d444f065d0dd37f1b4ce6bd0eeb5083a91319ec95c32",
+      "camera": {
+        "eye": [
+          -116,
+          41.8077365,
+          80
+        ],
+        "look": [
+          0,
+          13.5327365,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:e24e39dc82d7f88fb5c8701f0dbd8e2e5383616dda4e3f702d712a7f46ad0caa",
+      "camera": {
+        "eye": [
+          0,
+          1061.80002093,
+          0
+        ],
+        "look": [
+          0,
+          11.80002093,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5d3d5d8886763fe807da5a622510c97bcf36d2470ec64153db4df010e5c4481b",
+      "camera": {
+        "eye": [
+          -116,
+          50.80002093,
+          80
+        ],
+        "look": [
+          0,
+          22.52502093,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:0588627b3d8bba326d0596a9cc821ec619b0c6fa4f3ad936358d87a10149e8c7",
+      "camera": {
+        "eye": [
+          116,
+          50.80002093,
+          -80
+        ],
+        "look": [
+          0,
+          22.52502093,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The outline follows OSM relation 7605753 with paired courts inside. The west entrance and steps are clear at 11.8 m, replacing a terrain depression that buried much of the wing. The approach grade extends west beneath the long narrow HD building to keep its ground floor visible. The separate block immediately east on way 737425538 remains visible in the reverse view and hides part of the rear wall."
 }

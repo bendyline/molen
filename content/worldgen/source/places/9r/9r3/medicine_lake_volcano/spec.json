@@ -1,0 +1,256 @@
+{
+  "id": "medicine_lake_volcano",
+  "title": "Medicine Lake Volcano",
+  "assetId": "molen.worldgen.structure.medicine_lake_volcano",
+  "quallaRank": 36,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.57,
+    "latitude": 41.6
+  },
+  "visualBrief": "A broad forested shield centred on the summit caldera, with a low lake basin to the southwest and rougher lava ridges to the east.",
+  "referencePages": [
+    "https://qualla.com/a/medicine-lake-volcano-wp",
+    "https://qualla.com/a/medicine-lake-volcano-wk",
+    "https://qualla.com/medicine-lake-volcano/",
+    "https://en.wikipedia.org/wiki/Medicine_Lake_Volcano",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/332/762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/332/763.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2659/6106.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "lava": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "lake": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.28,
+        "metallic": 0
+      },
+      "pumice": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9r/9r3/medicine_lake_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "lava": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          },
+          "pumice": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "lava": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          },
+          "pumice": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "lava": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.28,
+            "metallic": 0
+          },
+          "pumice": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The patch is limited to the upper volcanic complex. The story summit is in its northeastern half. The highest DEM cell receives an 11 m correction to the published elevation.",
+    "Medicine Lake follows the near-level 2,030–2,032 m DEM cells around the mapped lake point. Lava outlines, bare pumice and tree cover are interpreted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5750,
+      -333,
+      -4600
+    ],
+    "max": [
+      5750,
+      271,
+      4600
+    ]
+  },
+  "size": [
+    11500,
+    604,
+    9200
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186868,
+    "sha256": "sha256:ffbafa0257235be45b3300a8800189b9cb3c778c036b35b2fd71a7203c480705"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6340.402748040584,
+        12044,
+        11606.029381000179
+      ],
+      "lookAt": [
+        0,
+        -31,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        712.7029537998728,
+        2844,
+        14242.178713232219
+      ],
+      "lookAt": [
+        0,
+        -31,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2273.2652646778192,
+        16299,
+        2440.1823776941924
+      ],
+      "lookAt": [
+        0,
+        -31,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -333,
+    "scale": 55,
+    "focus": {
+      "center": [
+        0,
+        -31,
+        0
+      ]
+    },
+    "cameraYaw": 0.04999999999999999
+  }
+}

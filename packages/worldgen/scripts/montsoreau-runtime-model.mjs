@@ -1,6 +1,6 @@
 /** Reviewed Montsoreau plan; original detailed recipe remains separately reproducible. */
 import earcut from 'earcut';
-import { beam } from './authored-structure-mesh.mjs';
+import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { montsoreauMeshHelpers } from './montsoreau-castle-model.mjs';
 import { box } from './structure-mesh.mjs';
 
@@ -259,6 +259,34 @@ function renaissanceStair(o) {
 function build(out, detail) {
   const o = { ...out, detail };
   precinct(o);
+  // Keep the court at its own elevation. The river range rests on a much
+  // lower bank, where the lowest retained ground sample is about 24 m.
+  if (detail === 'skyline') {
+    // The distant range consists of simple solids. Extend them directly.
+    const solids = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
+        name,
+        (slot, ref, points, normal, uv, color) => {
+          if (!points.some((p) => p[1] === 0))
+            return out[name](slot, ref, points, normal, uv, color);
+          const wall = points.map(([x, y, z]) => [x, y === 0 ? -13 : y, z]);
+          out[name](slot, ref, wall, normalFor(...wall), uv, color);
+        },
+      ]),
+    );
+    return buildings({ ...solids, detail });
+  }
+  for (const [x0, x1, z0, z1] of [
+    [-31.45, -25.3, -21.7, -11.5],
+    [-25.3, -15.1, -27.15, -15.7],
+    [-15.1, 5.2, -24.8, -14],
+    [5.2, 17.1, -27.1, -15.7],
+    [-25.1, -15.1, -15.7, -14],
+    [5.2, 17.0, -15.7, -14],
+    [-24, -16.3, -14, -5.7],
+    [12.2, 24, -14, -5.7],
+  ])
+    box(o, 'limestone', [x0, -13, z0], [x1, 0, z1], [0.6, 0.58, 0.5]);
   buildings(o);
 }
 export const buildMontsoreauReviewedMaster = (out) => build(out);

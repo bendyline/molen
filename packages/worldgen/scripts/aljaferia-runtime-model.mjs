@@ -1,4 +1,5 @@
 /** Picture-based Aljafería exterior fit to standard viewer PMTiles. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { aljaferiaParts } from './aljaferia-palace-model.mjs';
@@ -86,6 +87,7 @@ function reviewed(o, level) {
 }
 export const buildAljaferiaReviewedMaster = (o) => reviewed(o, 'closeup');
 export const buildAljaferiaReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildAljaferiaReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildAljaferiaReviewedStreet = (o) => reviewed(o, 'street');
-export const buildAljaferiaReviewedCloseup = (o) => reviewed(o, 'closeup');
+const surfaceOrder = { over: ['brick', 'limestone', 'tile'] };
+export const buildAljaferiaReviewedDistrict = layered((o) => reviewed(o, 'district'), surfaceOrder);
+export const buildAljaferiaReviewedStreet = layered((o) => reviewed(o, 'street'), surfaceOrder);
+export const buildAljaferiaReviewedCloseup = layered((o) => reviewed(o, 'closeup'), surfaceOrder);

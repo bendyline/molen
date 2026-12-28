@@ -5,6 +5,12 @@
   "sourceHash": "sha256:1e544640a9d57c44488e69abfd0eb2a82427660371a4d70736b9498d3d992f2b",
   "runtimeHash": "sha256:68f524685fd80d3f8f90125e3363633843bde0562d7bdcb93e8630897c32813d",
   "placementHash": "sha256:d9fb03ea399f7634b290c34297f5ae2ba426d5f5185f6f318ca167236647135b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "haapsalu.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "haapsalu.castle",
     "title": "Haapsalu Castle",
@@ -287,97 +293,215 @@
     "source": "https://www.openstreetmap.org/node/687056785",
     "note": "Exact castle identity node687056785 and independently mapped cathedral, museum, entrance connector and open ring-wall controls. Native +X east/+Z south and heading0 preserve their signed map coordinates. Exterior contact datum7.2m EH2000, official terrain grid and local terrain renders are in the source bundle. Absolute placement expects compatible mean-sea-level host terrain; no survey precision is claimed. A building cutout removes the mapped buildings that the model shows. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "haapsalu.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "haapsalu.castle",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 7.2,
-    "groundAtAnchor": 14.96,
-    "siteGrades": [],
-    "planM2": 4751,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.477,
-      "modelOutsideMapped": 0.52,
-      "centroidOffsetM": 14.4,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "A cutout removes the mapped cathedral, the main castle and the two mapped wall towers, which the model shows in their places; the house at the northern curtain wall (way 148059411, 69 m²) stays, because the model does not have it and the simple setting would have taken it. The other houses inside and outside the ring wall stay too. The plan is right, the ground is not. The model stands at 7.2 m above sea level after the Estonian survey, whose ground in the castle yard lies near 7.2 m at the median. The published terrain is right at the sea, 0 m on the bay 500 m away, but shows a hill of 15 m at the castle. So the castle is buried by 7 to 8 m, the ring wall by 3 to 8 m, and nearly a third of the model's surfaces lie under the terrain. The site needs the survey heights that are in its bundle.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.477,
+        "modelOutsideMapped": 0.52,
+        "centroidOffsetM": 14.4,
+        "buildings": [
+          {
+            "osm": "way/112303709",
+            "id": 35184484392541,
+            "areaM2": 1063,
+            "covered": 1
+          },
+          {
+            "osm": "way/106803938",
+            "id": 35184478892770,
+            "areaM2": 1003,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/148059418",
+            "id": 35184520148250,
+            "areaM2": 179,
+            "covered": 1
+          },
+          {
+            "osm": "way/148227922",
+            "id": 35184520316754,
+            "areaM2": 35,
+            "covered": 1
+          },
+          {
+            "osm": "way/148059411",
+            "id": 35184520148243,
+            "areaM2": 69,
+            "covered": 0.2
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/112303709",
-          "id": 35184484392541,
-          "areaM2": 1063,
-          "covered": 1
-        },
-        {
-          "osm": "way/106803938",
-          "id": 35184478892770,
-          "areaM2": 1003,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/148059418",
-          "id": 35184520148250,
-          "areaM2": 179,
-          "covered": 1
-        },
-        {
-          "osm": "way/148227922",
-          "id": 35184520316754,
-          "areaM2": 35,
-          "covered": 1
-        },
-        {
-          "osm": "way/148059411",
-          "id": 35184520148243,
-          "areaM2": 69,
-          "covered": 0.2
+          "id": 35184450604294,
+          "osm": "way/78515462",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 5
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
+    "siteGrade": {
+      "name": "Haapsalu Castle — castle yard and walls",
+      "anchor": [
+        23.538611111,
+        58.947222222
+      ],
+      "heading": 0,
+      "bounds": [
+        -125,
+        -90,
+        145,
+        125
+      ],
+      "blend": 36,
+      "elevation": 7.2,
+      "surfaceSpacing": 2.5,
+      "reference": "Elevation data: Republic of Estonia Land and Spatial Development Board, extracted 2026-10-09. Open Data License. https://geoportaal.maaamet.ee/eng/Maps-and-Data/Topographicdata/Elevation-data-p308.html, checked 2026-12-26. content/worldgen/source/places/ud/ud2/haapsalu_castle/terrain-grid.json",
+      "basis": "Use the Estonian Land and Spatial Development Board DTM in the model bundle. The planet terrain buries the castle by about 8 m. Retain the 2.5 m samples within the wall area, rounded to centimetres.",
+      "gridHash": "sha256:472331ad90b58086fec7ec8e5f05fe568859af65b67593815323d97375375024",
+      "gridSize": [
+        109,
+        87
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 380,
+    "original": {
+      "foundationPlanet": [
+        -9.048733711242676,
+        -7.606499294608398,
+        -3.2547004379814553
+      ],
+      "foundationRegional": [
+        -9.06394651722053,
+        -7.601907286779351,
+        -3.2212133830585117
+      ],
+      "base": 7.2,
+      "baseR": 7.2,
+      "structure": 7.2,
+      "modelMin": 4.629964828491211,
+      "modelMax": 45.20000076293945,
+      "planetGaps": [
+        -9.048733711242676,
+        -7.670788038297815,
+        -3.2199981409937664
+      ],
+      "regionalGaps": [
+        -9.06394651722053,
+        -7.6578645167327295,
+        -3.186613453738005
+      ],
+      "baseVertices": 1536,
+      "mappedParts": 5,
+      "nearby": 132
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.418837402913937,
+        -0.14989053996964685,
+        0.17713346861580703
+      ],
+      "foundationRegional": [
+        -4.418837402913937,
+        -0.14989053996964685,
+        0.17713346861580703
+      ],
+      "base": 7.2,
+      "baseR": 7.2,
+      "structure": 7.2,
+      "modelMin": 4.629964828491211,
+      "modelMax": 45.20000076293945,
+      "planetGaps": [
+        -4.418837402913937,
+        -0.1486154629392331,
+        0.17713346861580703
+      ],
+      "regionalGaps": [
+        -4.418837402913937,
+        -0.1486154629392331,
+        0.17713346861580703
+      ],
+      "baseVertices": 1536,
+      "mappedParts": 5,
+      "nearby": 132
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184450604294,
-        "osm": "way/78515462",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 5
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:462d4dc63c56e40c88d1f181a27cb3b7b6fdd443fd822983e4c1a98c26efeaa9"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:b583c492f5838c6753de05c8efe9c06fe50da83fd40ab0ad4a70fdc7037f6e54"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:6721c70e7703bfb71efb30c4e75119a85f1f0862fb395dd9712ffef7f50603db"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:a531d465f7d66415f538099c810ca78e3b929e95b022c39b5bcaeef06a93ef76"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:1b1a8cfff28456543c09881f7f301a462cc5e6a1bf01abc785c1ba6e0dbe7e5e"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:3b5baf22ca5c392f5c2159c04b12ac67c6d8e99c1227200a23bb8e2b15daa94c"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.63,
-      "gapP95": -2.89,
-      "gapMax": -1.09,
-      "zeroMin": -7.98,
-      "zeroP50": -5.18,
-      "zeroMax": -2.92,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 7.2,
-      "groundAtAnchor": 14.95,
-      "gapP50": -5.58,
-      "gapMax": -1.13,
-      "zeroMin": -8.04,
-      "zeroP50": -5.26,
-      "zeroMax": -2.92,
-      "floatingRimShare": 0
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-18526-9704",
+        "hash": "sha256:c19f33751c513224a9e023b95148bc81b41c3608e9b4d61e4532a244f4c129e8"
+      },
+      {
+        "path": "world-13-4631-2426",
+        "hash": "sha256:8141a0c6d8f6b5629dc846e8b099a66d2755a4ebf0c39493bbb29814dd16ae0d"
+      },
+      {
+        "path": "terrarium-14-9263-4852",
+        "hash": "sha256:f9f95734865c51c0248d142876597d65431f119a9ec9190a7081c1eca93d5210"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://teenus.maaamet.ee/ows/wcs-dtm?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=dtm-1&FORMAT=image%2Ftiff&SUBSET=y%286534100%2C6534570%29&SUBSET=x%28473200%2C473700%29",
+        "license": "Open Data License",
+        "licenseUrl": "https://geoportaal.maaamet.ee/eng/Maps-and-Data/Topographicdata/Elevation-data-p308.html",
+        "attribution": "Elevation data: Republic of Estonia Land and Spatial Development Board, extracted 2026-10-09.",
+        "used": "Grading the castle court and ring wall from the 2.5 m grid of EH2000 heights in terrain-grid.json",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "A cutout removes the mapped cathedral, the main castle and the two mapped wall towers, which the model shows in their places; the house at the northern curtain wall (way 148059411, 69 m²) stays, because the model does not have it and the simple setting would have taken it. The other houses inside and outside the ring wall stay too. The plan is right, the ground is not. The model stands at 7.2 m above sea level after the Estonian survey, whose ground in the castle yard lies near 7.2 m at the median. The published terrain is right at the sea, 0 m on the bay 500 m away, but shows a hill of 15 m at the castle. So the castle is buried by 7 to 8 m, the ring wall by 3 to 8 m, and nearly a third of the model's surfaces lie under the terrain. The site needs the survey heights that are in its bundle."
+  "notes": "The cathedral, circular chapel, clock tower and curtain follow the mapped complex around node 687056785. The house on the north side remains separate. Both oblique sides show the windows clear and the wall continuing down into the slope. The model datum is 7.2 m EH2000. I checked the base vertices by material against the 2.5 m grid. Only the gravel overlay projects above that grid at or below zero. Interpolating it again on the viewer fixture produces local differences up to 18 cm. This is an approximate terrain fit."
 }

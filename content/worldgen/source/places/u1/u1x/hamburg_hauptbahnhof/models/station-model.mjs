@@ -1,4 +1,5 @@
 /** Original Hamburg station: complete bent barrel shed, Wandelhalle and clock towers. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -4623,5 +4624,6 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
 }
 export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
 export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+const surfaceOrder = { grade: -8, over: ['metal'] };
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'), surfaceOrder);
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'), surfaceOrder);

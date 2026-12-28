@@ -35,8 +35,8 @@ const roofGrey = rgb('abaea9');
 const recess = rgb('77878b');
 const darkGlass = rgb('697b84');
 const metal = rgb('a8adaa');
-const upperMirror = [rgb('9daeb2'), rgb('97a8ad'), rgb('a4b4b7')];
-const lowerMirror = [rgb('82959d'), rgb('869ba2'), rgb('90a4a9')];
+const upperMirror = [rgb('446573'), rgb('3c5b67'), rgb('506f76')];
+const lowerMirror = [rgb('354f61'), rgb('385764'), rgb('3d5662')];
 const outline = site.nativeOutline;
 const indices = ShapeUtils.triangulateShape(
   outline.map(([x, z]) => new Vector2(x, z)),
@@ -135,11 +135,27 @@ function walls(out, detail) {
       panel(out, 'stone', e, 0, 1, 10.8, 12.65, white);
       mirrorHall(out, e, 12.65, 23.65, upperMirror, detail);
       panel(out, 'stone', e, 0, 1, 23.65, roofLevel, white);
+    } else if (i === 3) {
+      // The east elevation is about 500 pixels across in the open photograph.
+      // Parameterize from its north corner, which is on the right of the view.
+      panel(out,'stone',e,0,1,0,roofLevel,white);
+      const openings=[
+        [.09,.56,0,4.7],[.83,.94,.1,8.5],[.83,.94,10.4,18.6],
+        [.12,.23,6.9,8.6],[.32,.43,13,17.8],[.24,.38,19.6,21.6],
+        [.49,.54,6.6,11.5],[.45,.52,20.1,25],[.69,.7,6.9,27.3],
+      ];
+      for(const [left,right,bottom,top] of openings){
+        panel(out,'glass',e,left,right,bottom,top,bottom<1?darkGlass:recess,.05);
+        if(detail){
+         const bays=Math.round((right-left)*e.width/2.5);
+         for(let j=1;j<bays;j++){const at=left+j*(right-left)/bays;panel(out,'trim',e,at-.001,at+.001,bottom,top,metal,.09)}
+        }
+      }
     } else if (i === 12) {
       panel(out, 'stone', e, 0, 1, 0, 4.8, pale);
       recessOpening(out, e, 0.11, 0.88, 4.8, 8.2, darkGlass, 0.76);
       panel(out, 'stone', e, 0, 1, 8.2, roofLevel, white);
-    } else if (i === 0 || i === 3 || i === 4 || i === 9) {
+    } else if (i === 0 || i === 4 || i === 9) {
       // Plaza-side entrance and framed views sit behind deep stone returns.
       const [b, t] = i === 0 ? [0, 9.3] : i === 4 ? [0, 5.4] : [8, 14.1];
       if (b > 0) panel(out, 'stone', e, 0, 1, 0, b, pale);
@@ -162,7 +178,16 @@ function walls(out, detail) {
 function rooftop(out) {
   planar(out, 'terrace', outline, roofLevel, [0, 1, 0], granite);
   planar(out, 'foundation', outline, -1.15, [0, -1, 0], granite);
-  // The walkable roof surrounds stepped volumes and sawtooth gallery clerestories.
+  // The tall square shaft at the northeast corner is attached to the museum.
+  // The separate riverside signal tower is outside the building way.
+  const east=edge(outline[3],outline[4]),side=12;
+  const corners=[point(east,.01,roofLevel,0),point(east,.01+side/east.width,roofLevel,0),point(east,.01+side/east.width,roofLevel,-side),point(east,.01,roofLevel,-side)];
+  for(let i=0;i<4;i++){
+    const strip=([x,,z])=>[x,z];
+    panel(out,'stone',edge(strip(corners[i]),strip(corners[(i+1)%4])),0,1,roofLevel,46,white);
+  }
+  quad(out,'roof',corners.map(([x,,z])=>[x,46,z]),[0,1,0],roofGrey);
+  // Low glazed rooftop rooms and a light-baffled roof volume estimated as centered boxes.
   box(out, 'roof', [-20, roofLevel, -13], [-2, 29.45, 14], roofGrey);
   box(out, 'stone', [-1, roofLevel, -15], [20, 28.65, 1.8], pale);
   box(out, 'glass', [4, roofLevel, 11.5], [23, 29.45, 23.2], recess);
@@ -195,15 +220,16 @@ function rooftop(out) {
 }
 
 function riverBridge(out, detail) {
-  // The published second-floor plan places the bridge on the southeast return of the mirror hall.
-  const dx = 0.594;
+  // From the center of the mapped notch, point toward the waterfront path
+  // between the two nearest cycleway nodes. Round to a 3:4 direction.
+  const dx = 0.6;
   const dz = Math.sqrt(1 - dx * dx);
   const length = 53;
-  const halfWidth = 3.7;
+  const halfWidth = 3.5;
   const point = (along, cross, y) => [
-    28.1 + along * dx - cross * dz,
+    28.5 + along * dx - cross * dz,
     y,
-    35.5 + along * dz + cross * dx,
+    35.7 + along * dz + cross * dx,
   ];
   const yStart = 4.8;
   const yEnd = 2.9;

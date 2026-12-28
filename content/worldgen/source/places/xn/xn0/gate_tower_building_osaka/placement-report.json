@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gate_tower_building_osaka",
   "inputHash": "sha256:d29a7c649b03b6636cdd7a1d82af67422a5c38c5a20055c993b49eb0f563d474",
+  "sourceHash": "sha256:597575e6b2c4c6219e0439e7eb01797825fcd4290c91d54db9ca73b073245fed",
+  "runtimeHash": "sha256:100261e2a293398cb7756604100aadb3f10bfceb487984cc447f891ff31312e5",
   "placementHash": "sha256:cc720359df8a11735d1c7b216fa28d6778aecebc3e035e9779e0f7f419563472",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gate.tower.building.osaka",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gate.tower.building.osaka",
     "title": "Gate Tower Building",
@@ -298,5 +306,327 @@
     "source": "https://www.openstreetmap.org/#map=19/34.69805/135.48954",
     "note": "Origin in the middle of the mapped circle. The exit ramp (two mapped bridge ways that end at the tower) is replaced from 27 m west to 33 m north of it; its remaining pieces join the deck of the model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:efa4d5edfb6f9bfb6495aade79b9dbb1d3a2e4a48ab2cb5800082e3c2d7bdfbd",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:815697291048eaa9081f521796f1d5d1a803bdbadd9036146a6ef22b21dd0f26",
+          "camera": {
+            "eye": [
+              0,
+              3500.5,
+              0
+            ],
+            "look": [
+              0,
+              17.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:db7caaa290569589c0ac13255aa9e20e8160e497c93aaeeacd58f026c93a4099",
+          "camera": {
+            "eye": [
+              178.6428,
+              200.4098,
+              425.34000000000003
+            ],
+            "look": [
+              0,
+              17.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:9e8e790c54891ce975533b62756a1583e9f3f0ba505933183e0bd7a42bfdbdd3",
+          "camera": {
+            "eye": [
+              -178.6428,
+              200.4098,
+              -425.34000000000003
+            ],
+            "look": [
+              0,
+              17.18,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:5ed90c57fd18f938787e6b614cd1977589633c22a57e73c9d1455be8901a50db",
+          "camera": {
+            "eye": [
+              31,
+              2.2,
+              -38
+            ],
+            "look": [
+              1,
+              31.5,
+              -1
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:2e9231a20054043c4a17d46f35a03ba00f5370466f595d5998fbc1748e4ed829",
+          "camera": {
+            "eye": [
+              33,
+              190.5,
+              -807
+            ],
+            "look": [
+              2,
+              35.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c4ae8910809fe71a716e57c1f887ff21b9b146b569c92eb76dcdd58eb4c0d5d5",
+          "camera": {
+            "eye": [
+              -52,
+              25,
+              12.5
+            ],
+            "look": [
+              0,
+              30.5,
+              1
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f14161cc45a1a7e5b37c594636785a0b10b0e4802b76c49fcadf6b2b21b6068e",
+          "camera": {
+            "eye": [
+              33,
+              2.5,
+              6
+            ],
+            "look": [
+              9,
+              22.5,
+              -7
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:c61c528b0dfe6ec1a152ffc318f49154a45579a21bffe5369bd89f6878855042",
+          "camera": {
+            "eye": [
+              -34,
+              2.2,
+              -7
+            ],
+            "look": [
+              -4,
+              24.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:908e91b0f9ce64928253fb2850dd97ca3b9c1ecd7eb1cc76ffbe969a65616b65",
+          "camera": {
+            "eye": [
+              34,
+              58.5,
+              14
+            ],
+            "look": [
+              4,
+              63.5,
+              2
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:12d315f076ac66dc34798b59fdcb5d07b0a66b6a70b422ffec3213725a80cf9a",
+          "camera": {
+            "eye": [
+              62,
+              60.5,
+              -62
+            ],
+            "look": [
+              4,
+              28.5,
+              -4
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:532eb3e334bee4664a60d91e675a62b0fbec49c04be2aac39e86b0a7eda810f7",
+          "camera": {
+            "eye": [
+              25,
+              26.5,
+              -34
+            ],
+            "look": [
+              11,
+              24,
+              -11
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:3dccc0630ebde6a4ceb896929ba06d66c0d6fc61b03a080b8080fb4a7f1e7062",
+    "deckEnds": [
+      [
+        22.2,
+        0.73,
+        0.67
+      ],
+      [
+        22.2,
+        0.66,
+        0.6
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184523887287,
+          -27,
+          -11.29,
+          5.7
+        ],
+        [
+          35184523887322,
+          9.08,
+          12.52,
+          -10.3
+        ],
+        [
+          35184523887322,
+          12.52,
+          15.71,
+          -15.58
+        ],
+        [
+          35184523887322,
+          15.71,
+          17.92,
+          -21.96
+        ],
+        [
+          35184523887322,
+          17.92,
+          18.6,
+          -28.63
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184523887287,
+          22.2
+        ],
+        [
+          35184523887322,
+          22.2
+        ]
+      ]
+    },
+    "features": [
+      "way 136809309",
+      "way 179073746",
+      "way 179073781"
+    ],
+    "base": 0.5,
+    "baseR": 0.5,
+    "structure": 0.5,
+    "contacts": [
+      {
+        "maxGap": -0.2687733769416809,
+        "half": -1,
+        "probes": 120,
+        "below": 120,
+        "maxEmbed": 1.500023365020752,
+        "minY": -1
+      },
+      {
+        "maxGap": -0.7680233716964722,
+        "half": 1,
+        "probes": 92,
+        "below": 92,
+        "maxEmbed": 1.5245682410471773,
+        "minY": -1
+      }
+    ],
+    "planetGaps": [
+      -1.539299510020669,
+      -1.500023365020752,
+      0.05997663736343384
+    ],
+    "regionalGaps": [
+      -1.5245682410471773,
+      -1.500023365020752,
+      0.05997663736343384
+    ],
+    "grades": [
+      {
+        "name": "gate-tower-building-osaka-ground",
+        "hash": "sha256:2b8fdeaad3e8be58f8244fcbe759dbd07f8f5fbbd50d8637a33eca4779d2b720"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28716-13012",
+      "hash": "sha256:5c0b9fe610cecb4628dab22fccfdccdddb433fd19673297103b9cad22e142d76"
+    },
+    {
+      "path": "hd-15-28716-13013",
+      "hash": "sha256:8cc9f4ad8bfdcdaf05469a36b6d01901b439887fe08362c67a08c657a706abc4"
+    },
+    {
+      "path": "world-13-7179-3253",
+      "hash": "sha256:9088e8237045318d8120673d1477720b0f6520bb7e11c78980ab505ca47bf846"
+    },
+    {
+      "path": "terrarium-14-14358-6506",
+      "hash": "sha256:1043095b9f32f4d2a2e942968040cdaa436946c7cc30595638e55f7aa92f68ab"
+    }
+  ],
+  "notes": "The tower is centered on the mapped round shell. The curve replaces five overlapping bridge segments, leaving none in the test. Both neighbouring road connections meet the model at 22.2 m. The native terrain fixture isolates the ends from the remaining road network. All 212 low samples reach both grids."
 }

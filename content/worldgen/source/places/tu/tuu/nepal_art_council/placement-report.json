@@ -1,69 +1,338 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.nepal_art_council",
-  "inputHash": "sha256:8ad08f3a32a60c2313a4daeed66574c1627a72f5a257e665417d65760939f185",
-  "sourceHash": "sha256:23d867359f8a5c520da9befcaabaa2ac5e71882d0a32783f0722a0577413d59b",
-  "runtimeHash": "sha256:5a5c5f16406602b527ed9ce73ba1b124fad0d791ac8b70fa5e9f67ca4417dab2",
-  "placementHash": "sha256:0fbe8ef1016da4d33250134665719b4d80fd99ac198c7a999f2110c12285c820",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:c8173172cdb22fd209f961b7915619059ce734169b9c411d9200bd189b6d326f",
+  "sourceHash": "sha256:79f620d880511f68101acab0d934f3e5a584a0c572771c11a8b897844a64f476",
+  "runtimeHash": "sha256:f004e8889dc17e9b3b5f827c76045a3ea28ff22abf30923577de782b17e2b263",
+  "placementHash": "sha256:138b5b19eda2209201ce5d09876a08103cbf46daca724ec922ff6e9e33da484e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "nepal.art.council",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "nepal.art.council",
+    "title": "Nepal Art Council",
+    "asset": "molen.worldgen.structure.nepal_art_council",
+    "anchor": [
+      85.323462,
+      27.6922191
+    ],
+    "heading": -0.328,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/207293089",
+    "note": "The named rectangle on OSM way 207293089 sets the axis and dimensions. Face the entrance toward the closest vehicle approach, Ukti Marga on the southwest. This is an estimate. The gallery platform and entrance steps share a level at 1305.6 m with the plinth extending into the slope.",
+    "minLevel": 15,
+    "mapIdentity": {
+      "names": [
+        "Nepal Art Council",
+        "Nepal Art Council Gallery"
+      ],
+      "featureIds": [
+        "way/207293089"
+      ],
+      "maxDistance": 55
+    },
+    "bounds": [
+      85.32320836951777,
+      27.691976554603837,
+      85.32371563048224,
+      27.69246164485728
+    ],
+    "elevation": 1305.6,
+    "buildingCutout": {
+      "outline": [
+        [
+          7.40222,
+          -12.49993
+        ],
+        [
+          7.30868,
+          12.66619
+        ],
+        [
+          -7.73989,
+          12.76024
+        ],
+        [
+          -7.73152,
+          -12.65617
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact building way 207293089 from the prepared retained z15 map."
+    }
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "nepal.art.council",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -18.8,
-    "baseElevation": 1305.6,
-    "groundAtAnchor": 1305.26,
-    "siteGrades": [],
-    "planM2": 404,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.942,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0.2,
-      "buildings": [
+    "headingDegrees": -18.79302,
+    "siteGrades": [
+      {
+        "name": "Nepal Art Council, gallery and steps",
+        "elevation": 1305.6,
+        "gradeHash": "sha256:6e14bfa3b269db6cab037356faf6f8495c9e1a45394dae0cd7ba3bfb066cc1ff",
+        "basis": "The planetary grid meets the mapped gallery near 1305.6 m at the southwest approach. Carry this level across the gallery platform and step foot to prevent the eastern and western corners from lifting or burying the stairs on the two terrain grids. The surrounding service road and footway keep their existing level."
+      }
+    ],
+    "footprintWays": [
+      "way/207293089"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/207293089"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 100,
+    "ungraded": {
+      "supports": {},
+      "base": 1305.6,
+      "baseR": 1305.6,
+      "structure": 1305.6,
+      "modelMin": 1301.949951171875,
+      "modelMax": 1319.949951171875,
+      "planetGaps": [
+        -4.59482069939304,
+        -0.4419216557917025,
+        0.7031191761129776
+      ],
+      "regionalGaps": [
+        -5.90004452653875,
+        -1.8735776210542099,
+        -1.0107730640525006
+      ],
+      "baseVertices": 126,
+      "footings": [
+        -4.59482069939304,
+        -2.221308994277024,
+        -1.3854167522140415
+      ],
+      "highestPoint": [
+        -0.38475799560546875,
+        12.988487243652344
+      ],
+      "mappedParts": 1,
+      "nearby": 12
+    },
+    "graded": {
+      "supports": {},
+      "base": 1305.6,
+      "baseR": 1305.6,
+      "structure": 1305.6,
+      "modelMin": 1301.949951171875,
+      "modelMax": 1319.949951171875,
+      "planetGaps": [
+        -3.6500959396362305,
+        -0.00007152557373046875,
+        -0.00007152557373046875
+      ],
+      "regionalGaps": [
+        -3.650112026638908,
+        -0.00007152557373046875,
+        -0.00007152557373046875
+      ],
+      "baseVertices": 126,
+      "footings": [
+        -3.6500959396362305,
+        -3.650079852633553,
+        -3.6500589922557083
+      ],
+      "highestPoint": [
+        -8.086185455322266,
+        11.90468978881836
+      ],
+      "mappedParts": 1,
+      "nearby": 12
+    }
+  },
+  "fixtureHash": "sha256:ccd57dd1942dd2806920de3c140e5c929cfea4b45442e9a1a6b8d75f966e1090",
+  "sourceTiles": [
+    {
+      "path": "hd-15-24150-13759",
+      "hash": "sha256:b847654c8fd7ff1a1c3393be7bc06314782f0b5e4fa025369ae8e4255b5043a1"
+    },
+    {
+      "path": "world-13-6037-3439",
+      "hash": "sha256:641b45ae7f33bdd76250f4cb27d25e870300e06b8c7d5916c87baa1ff83739c9"
+    },
+    {
+      "path": "terrarium-14-12075-6879",
+      "hash": "sha256:68290e9b8fa61bf1e26384376b84158d89c5e5196e5c1789b8734cf02feac749"
+    },
+    {
+      "path": "osm-207293089.json",
+      "hash": "sha256:508a5852e61437004f0d7cc519adfa5a8dee39fe660f1d5eba0942c99d0744c6"
+    },
+    {
+      "path": "nepal_art_council-bbox.json",
+      "hash": "sha256:7336e8e37f400c2224290eefb300c64c51c38dcbb9b15125318181ab122d3df3"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:e417af77657d35d2b341248e9b6cd14d846a2c41eefaf41d294943abb7a38876",
+      "camera": {
+        "eye": [
+          11,
+          1315.6,
+          40
+        ],
+        "look": [
+          0,
+          1310.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:73fdc43fc6b59a8e4949ef28403179e82083f1a6065ca2b94c5e91df1405674d",
+      "camera": {
+        "eye": [
+          0,
+          2355.6,
+          0
+        ],
+        "look": [
+          0,
+          1305.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:89b2a56df08c542b6e497b19725a17b2c217b695a8aa180a1d82787eec444d24",
+      "camera": {
+        "eye": [
+          11,
+          1315.6,
+          40
+        ],
+        "look": [
+          0,
+          1310.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:000b6326890b57a796450e41a3619d8b144e2a4031113818d2954480759ffb0d",
+      "camera": {
+        "eye": [
+          -11,
+          1315.6,
+          -40
+        ],
+        "look": [
+          0,
+          1310.6,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:35530409025d365d251c301ff2fc516bc0eae76d928056e425893a20b1942b71",
+      "fixtureHash": "sha256:1fa7c2c1c14b06ffae4a49a9695bcfdeeb0dd6d113b6b956914fb1c434cdc668",
+      "frames": [
         {
-          "osm": "way/207293089",
-          "id": 35184579381921,
-          "areaM2": 381,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:7dd66cb133c9d11323d0f8142f1e6c664b411c25cbc71c2a963088f8eea55087",
+          "camera": {
+            "eye": [
+              11,
+              1315.6,
+              40
+            ],
+            "look": [
+              0,
+              1310.6,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
+    {
+      "level": "district",
+      "variantHash": "sha256:c6630f45a7a65c295688368d0ef5adf7110db466c9f0133f8520a0368fc924df",
+      "fixtureHash": "sha256:1fa7c2c1c14b06ffae4a49a9695bcfdeeb0dd6d113b6b956914fb1c434cdc668",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:d0211ef6eb80942ae8875791c83c52296e2cd8d5e5a37b1724a6473542f316b6",
+          "camera": {
+            "eye": [
+              11,
+              1315.6,
+              40
+            ],
+            "look": [
+              0,
+              1310.6,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.83,
-      "gapP95": -1.53,
-      "gapMax": -1.38,
-      "zeroMin": -1.04,
-      "zeroP50": 0.82,
-      "zeroMax": 2.27,
-      "floatingRimShare": 0
+    {
+      "level": "street",
+      "variantHash": "sha256:3f65c568b74ca3a12bb7a867fe4738ba2c47453c0fb3d522d1d9bbe26811f0e5",
+      "fixtureHash": "sha256:1fa7c2c1c14b06ffae4a49a9695bcfdeeb0dd6d113b6b956914fb1c434cdc668",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a01a7418114374e4d4f8092e2ba3fabb0a3244c866028bef72f6d5e4e746dda1",
+          "camera": {
+            "eye": [
+              11,
+              1315.6,
+              40
+            ],
+            "look": [
+              0,
+              1310.6,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1305.6,
-      "groundAtAnchor": 1306,
-      "gapP50": -4.38,
-      "gapMax": -1.93,
-      "zeroMin": -2.25,
-      "zeroP50": -0.73,
-      "zeroMax": 1.72,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:3f65c568b74ca3a12bb7a867fe4738ba2c47453c0fb3d522d1d9bbe26811f0e5",
+      "fixtureHash": "sha256:1fa7c2c1c14b06ffae4a49a9695bcfdeeb0dd6d113b6b956914fb1c434cdc668",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:a01a7418114374e4d4f8092e2ba3fabb0a3244c866028bef72f6d5e4e746dda1",
+          "camera": {
+            "eye": [
+              11,
+              1315.6,
+              40
+            ],
+            "look": [
+              0,
+              1310.6,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The body covers the mapped building way 207293089 (overlap 0.942, center offset 0.2 m), no road passes through it and no generic building is left inside. The ground falls by about 3 m along the house and the plinth reaches into it everywhere. The base was raised by 0.45 m, so that the entrance step is clear. No open source shows which of the two short sides holds the entrance."
+  ],
+  "notes": "The long sides match the named OSM rectangle, within 0.3 m of its centre. The closest service approach on Ukti Marga faces the southwest short side. The step and plinth meet a level platform on both grids. The mapped footway and adjacent buildings remain outside the blend."
 }

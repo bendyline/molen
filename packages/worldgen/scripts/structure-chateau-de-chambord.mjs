@@ -990,17 +990,8 @@ function stack(o, d, f, bottom = null) {
     w = Math.min(f.bounds[0][1] - f.bounds[0][0], f.bounds[1][1] - f.bounds[1][0]);
   if (d <= 1) {
     if (top <= 30.1) return;
-    B(
-      o,
-      'stone',
-      x,
-      Math.max(start, 30),
-      z,
-      Math.max(w, 1),
-      top - Math.max(start, 30),
-      Math.max(w, 1),
-      cream,
-    );
+    // A simplified stack still starts at its mapped roof seat, including paired lower shafts.
+    B(o, 'stone', x, start, z, Math.max(w, 1), top - start, Math.max(w, 1), cream);
     return;
   }
   const y0 = bottom ? Math.max(start, 21) : start,
@@ -1382,9 +1373,14 @@ function sample(x, z) {
   );
 }
 function paving(o, d) {
-  if (d !== 3) return;
-  const ring = frame.authoredComponents.whole[1],
-    step = 3,
+  const ring = frame.authoredComponents.whole[1];
+  if (d === 0) {
+    // At skyline distance one sheet clears the highest IGN sample in the court by 5 cm.
+    cap(o, [clean(ring, 2.2)], 0.3, rgb('bdb7a7'), 'paving');
+    return;
+  }
+  // Coarser clips retain the measured court boundary and the same ground sampler.
+  const step = d === 1 ? 12 : d === 2 ? 9 : 3,
     clip = (ps, k, value, sign) => {
       const out = [];
       for (let i = 0; i < ps.length; i++) {
@@ -1449,6 +1445,7 @@ function build(o, d) {
     roofDetails(o, 1, 2);
     exteriorStairs(o, 1, true);
     entrance(o, 2);
+    paving(o, 2);
     return;
   }
   base(o, d);
@@ -1462,9 +1459,15 @@ function build(o, d) {
   paving(o, d);
 }
 export const chambordClose = (o) => build(o, 3),
-  chambordStreet = layered(outward((o) => build(o, 2), { grade: -4, maxTriangles: 16000 })),
-  chambordDistrict = layered(outward((o) => build(o, 1), { grade: -4 })),
-  chambordSkyline = layered(outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }));
+  // Keep the master’s paving and front faces. Budget only the optional reverse faces.
+  chambordRuntimeClose = layered(outward(chambordClose, { grade: -4, maxTriangles: 64000 })),
+  chambordStreet = layered(
+    outward((o) => build(o, 2), { grade: -4, ground: ['paving'], maxTriangles: 16000 }),
+  ),
+  chambordDistrict = layered(outward((o) => build(o, 1), { grade: -4, ground: ['paving'] })),
+  chambordSkyline = layered(
+    outward((o) => build(o, 0), { grade: -4, ground: ['paving'], maxTriangles: 1000 }),
+  );
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
@@ -1510,6 +1513,7 @@ export const chambordModel = {
     errorMeters: 3,
     surfaces,
     authoredLevels: {
+      closeup: { export: 'chambordRuntimeClose', errorMeters: 0, surfaces },
       district: { export: 'chambordDistrict', errorMeters: 1.3, surfaces },
       street: { export: 'chambordStreet', errorMeters: 0.4, surfaces },
     },

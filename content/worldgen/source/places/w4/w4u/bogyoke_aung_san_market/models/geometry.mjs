@@ -1,197 +1,198 @@
-/** Historic Scott Market frontage, central clock cupola and original shed courts. */
-import {
-  beam,
-  loft,
-  normalFor,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   box,
-  gable,
+  profile,
   quad,
+  gable,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.82 },
-  roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.69 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.63 },
+  wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.9, metallic: 0 },
+  roof: { graph: 'metal_painted', slot: 'roof', roughness: 0.74, metallic: 0 },
+  trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.68, metallic: 0.07 },
   shade: {
-    slot: 'trim',
-    localRef: 'palette:#554f48',
-    name: 'Covered shop recess',
-    roughness: 0.82,
+    localRef: 'palette:#ffffff',
+    name: 'Arcade shade',
+    slot: 'window',
+    roughness: 0.79,
+    metallic: 0,
   },
+  footing: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.92, metallic: 0 },
 };
-const cream = rgb('e4d5bd'),
-  pale = rgb('cabea7'),
-  brick = rgb('a35448');
-const red = rgb('a26055'),
-  roofRed = rgb('b07161'),
-  shade = rgb('665e54'),
-  steel = rgb('786c60');
-const steps = [3, 5, 8, 12];
-
-function panel(out, a, b, c, d, tint, slot = 'wall') {
-  const points = [a, b, c, d];
-  quad(out, slot, points, normalFor(a, b, c), tint);
+const cream = [0.84, 0.76, 0.69],
+  red = [0.28, 0.048, 0.038],
+  tile = [0.378, 0.098, 0.076],
+  dark = [0.051, 0.048, 0.047],
+  stone = [0.55, 0.49, 0.43],
+  pale = [0.86, 0.84, 0.78];
+function front(out, x0, y0, x1, y1, z, col, slot = 'shade') {
+  quad(
+    out,
+    slot,
+    [
+      [x0, y0, z],
+      [x1, y0, z],
+      [x1, y1, z],
+      [x0, y1, z],
+    ],
+    [0, 0, 1],
+    col,
+  );
 }
-function arch(out, x, z, base, top, radius, rise, count, portal = false) {
-  const shoulder = top - rise;
-  const extent = portal ? 0.38 : 0.2;
-  const arc = (angle, margin = 0) => [
-    x + (radius + margin) * Math.cos(angle),
-    shoulder + (rise + margin) * Math.sin(angle),
+function arc(out, x, y, z, r, w, n, fill) {
+  const pt = (a, b) => [
+    x + b * Math.cos((a * Math.PI) / n),
+    y + b * Math.sin((a * Math.PI) / n),
     z,
   ];
-  for (let i = 0; i < count; i++) {
-    const a = arc((Math.PI * i) / count);
-    const b = arc((Math.PI * (i + 1)) / count);
-    panel(out, a, [a[0], top + 0.43, z], [b[0], top + 0.43, z], b, cream);
-    panel(
-      out,
-      [b[0], b[1], z + 0.08],
-      [a[0], a[1], z + 0.08],
-      [...arc((Math.PI * i) / count, extent).slice(0, 2), z + 0.08],
-      [...arc((Math.PI * (i + 1)) / count, extent).slice(0, 2), z + 0.08],
-      red,
-      'trim',
-    );
-  }
-  for (const sign of [-1, 1]) {
-    const center = x + sign * (radius + 0.22);
-    box(out, 'wall', [center - 0.25, base, z - 1.48], [center + 0.25, shoulder, z + 0.2], cream);
+  for (let i = 0; i < n; i++) {
+    if (fill)
+      out.addTriangle(
+        'shade',
+        'palette:#ffffff',
+        [[x, y, z], pt(i, r), pt(i + 1, r)],
+        [0, 0, 1],
+        [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+        ],
+        fill,
+      );
+    quad(out, 'trim', [pt(i, r), pt(i, r + w), pt(i + 1, r + w), pt(i + 1, r)], [0, 0, 1], red);
   }
 }
-function front(out, detail) {
-  box(out, 'wall', [-50, -0.34, 15], [50, 0.63, 32.5], pale);
-  box(out, 'wall', [-49.8, 0.61, 15.2], [49.8, 10.8, 27.6], cream);
-  gable(out, -50.4, 50.4, 13.8, 32.4, 11.02, 3.45, roofRed);
-  for (const side of [-1, 1]) {
-    const lo = side < 0 ? -49.8 : 5.1;
-    const hi = side < 0 ? -5.1 : 49.8;
-    box(out, 'shade', [lo, 0.8, 27.61], [hi, 10.25, 27.69], shade);
-    for (const y of [0.65, 5.18, 10.16]) {
-      box(out, 'wall', [lo, y, 26.7], [hi, y + 0.38, 32.06], pale);
-      box(out, 'trim', [lo, y + 0.41, 31.81], [hi, y + 0.52, 32.1], brick);
-    }
-    const bays = detail ? 8 : 3;
-    const width = (hi - lo) / bays;
-    for (let i = 0; i < bays; i++) {
-      const x = lo + (i + 0.5) * width;
-      arch(out, x, 31.72, 1.15, 4.83, (width - 0.57) / 2, 1.0, steps[detail]);
-      arch(out, x, 31.72, 5.69, 9.86, (width - 0.57) / 2, 0.9, steps[detail]);
-      if (detail) {
-        beam(
-          out,
-          'trim',
-          [x - width * 0.44, 6.47, 31.4],
-          [x + width * 0.44, 6.47, 31.4],
-          0.09,
-          0.09,
-          steel,
-        );
-        for (let bar = 1; bar < detail * 2 + 2; bar++) {
-          const bx = x + width * (-0.43 + (0.86 * bar) / (2 * detail + 2));
-          beam(out, 'trim', [bx, 5.58, 31.4], [bx, 6.46, 31.4], 0.055, 0.055, steel);
-        }
-      }
-    }
-  }
-  box(out, 'wall', [-5.9, 0.3, 20.1], [5.9, 13.05, 31.5], cream);
-  box(out, 'shade', [-4.14, 0.55, 31.53], [4.14, 10.53, 31.61], shade);
-  arch(out, 0, 32.26, 0.59, 10.4, 4.17, 2.98, steps[detail] + 2, true);
-  box(out, 'wall', [-5.92, 10.83, 31.4], [5.92, 12.71, 32.29], cream);
-  box(out, 'trim', [-5.97, 12.61, 31.34], [5.97, 12.97, 32.38], brick);
-  const cap = [
-    [12.78, 4.76],
-    [13.47, 4.76],
-    [14.54, 4.14],
-    [15.66, 3.1],
-    [16.34, 1.74],
-    [16.58, 0.55],
-  ];
-  loft(
+function market(out, t) {
+  // The long street wing and two returns follow the inner and outer edges of OSM way 186939487.
+  box(out, 'footing', [-72.4, 0, 5.9], [72.4, 0.32, 22.75], stone);
+  box(out, 'wall', [-72.35, 0.29, 5.98], [72.35, 10.1, 22.68], cream);
+  gable(out, -72.66, 72.66, 5.68, 23.02, 10.02, 3.1, tile);
+  box(out, 'wall', [-7.7, 0.16, 7.9], [7.7, 16.4, 23.06], cream);
+  box(out, 'roof', [-8.3, 15.38, 7.25], [8.3, 15.75, 23.75], tile);
+  box(out, 'wall', [-6.76, 16.34, 8.9], [6.76, 17.37, 22.1], cream);
+  profile(
     out,
-    'roof',
-    cap.map(([y, r]) => radialRing(y, r, r, [8, 12, 18, 24][detail], [0, 26.86])),
-    roofRed,
+    [
+      [17.24, 6.56, 6.56],
+      [18.5, 6.47, 6.47, 'wall', cream],
+      [18.9, 6.38, 6.38, 'trim', red],
+      [20.84, 5.4, 5.4, 'wall', cream],
+      [22.52, 3.53, 3.53, 'wall', cream],
+      [23.43, 1.5, 1.5, 'wall', cream],
+      [23.57, 0.38, 0.38, 'wall', cream],
+    ],
+    t > 1 ? 28 : t ? 16 : 10,
+    [0, 15.5],
   );
-  box(out, 'trim', [-0.11, 16.57, 26.75], [0.11, 18.6, 26.97], red);
-  const ring = radialRing(0, 0.68, 0.68, [8, 12, 16, 20][detail]);
-  out.addConvexPolygon(
-    'trim',
-    'palette:#ffffff',
-    ring.map(([x, , y]) => [x, 11.83 - y, 32.31]),
-    [0, 0, 1],
-    (p) => [p[0], p[1]],
-    brick,
-  );
-  out.addConvexPolygon(
-    'wall',
-    'palette:#ffffff',
-    ring.map(([x, , y]) => [x * 0.77, 11.83 - y * 0.77, 32.35]),
-    [0, 0, 1],
-    (p) => [p[0], p[1]],
-    pale,
-  );
-  if (detail) {
-    beam(out, 'trim', [0, 11.53, 32.38], [0, 12.16, 32.38], 0.064, 0.051, shade);
-    beam(out, 'trim', [0, 11.82, 32.39], [0.35, 11.93, 32.39], 0.058, 0.051, shade);
-    for (let i = -3; i <= 3; i++) {
-      const x = i * 0.85;
-      beam(
+  front(out, -3.35, 0.33, 3.35, 7.1, 23.12, dark);
+  const n = t > 1 ? 16 : 8;
+  arc(out, 0, 13.2, 23.14, 1.08, 0.29, n, pale);
+  arc(out, 0, 13.2, 23.14, -1.08, -0.29, n, pale);
+  if (t) {
+    front(out, -0.08, 13.12, 0.08, 14.02, 23.2, dark);
+    front(out, 0, 13.12, 0.66, 13.27, 23.21, dark);
+    front(out, -5.3, 9.65, 5.3, 10.37, 23.11, red, 'trim');
+    box(out, 'trim', [-4.02, 7.13, 22.96], [4.02, 7.46, 23.89], red);
+    for (const s of [-1, 1])
+      quad(
         out,
         'trim',
-        [x, 7.46, 32.1],
-        [x, 7.45 + 2.62 * Math.sqrt(1 - Math.pow(x / 4.24, 2)), 32.1],
-        0.065,
-        0.065,
-        steel,
+        [
+          [s * 4, 7.44, 23.92],
+          [s * 4, 7.67, 23.92],
+          [0, 9.11, 23.92],
+          [0, 8.88, 23.92],
+        ],
+        [0, 0, 1],
+        red,
       );
-    }
   }
-}
-function sheds(out, detail) {
-  for (const x of [-38, -19, 0, 19, 38]) {
-    const end = x === 0 ? -31 : -26 + Math.abs(x) * 0.08;
-    const r = 7.48;
-    box(out, 'wall', [x - r, -0.32, end], [x + r, 6.84, 16.1], pale);
-    const p1 = [x - r - 0.56, 6.8, end - 0.8],
-      p2 = [x + r + 0.56, 6.8, end - 0.8];
-    const p3 = [x, 10.67, end - 0.8],
-      p4 = [x, 10.67, 16.9];
-    panel(out, p1, [p1[0], 6.8, 16.9], p4, p3, red, 'roof');
-    panel(out, p2, p3, p4, [p2[0], 6.8, 16.9], roofRed, 'roof');
-    out.addTriangle(
-      'wall',
-      'palette:#ffffff',
-      [p1, p3, p2],
-      [0, 0, -1],
+  for (const s of [-1, 1]) {
+    const end = s * 64.4,
+      left = Math.min(s * 7.77, s * 57.3),
+      right = Math.max(s * 7.77, s * 57.3);
+    box(out, 'footing', [end - 7.53, 0, -22.79], [end + 7.53, 0.31, 6.03], stone);
+    box(out, 'wall', [end - 7.45, 0.24, -22.72], [end + 7.45, 10.22, 6.12], cream);
+    box(out, 'wall', [end - 6.7, 0.19, 20], [end + 6.7, 13.7, 23.28], cream);
+    gable(out, end - 7.68, end + 7.68, -23.06, 6.53, 10.18, 2.37, tile);
+    front(out, end - 3.1, 0.33, end + 3.1, 7.78, 23.34, dark);
+    arc(out, end, 7.78, 23.34, 3.1, 0.35, n, dark);
+    if (t) {
+      front(out, end - 3.1, 4.43, end + 3.1, 4.94, 23.4, cream, 'wall');
+      for (let k = 1; k < 8; k++) {
+        const a = (k * Math.PI) / 8;
+        const v = [3.06 * Math.cos(a), 3.06 * Math.sin(a)];
+        quad(
+          out,
+          'trim',
+          [
+            [end - 0.075, 7.78, 23.43],
+            [end + 0.075, 7.78, 23.43],
+            [end + v[0] + 0.075, 7.78 + v[1], 23.43],
+            [end + v[0] - 0.075, 7.78 + v[1], 23.43],
+          ],
+          [0, 0, 1],
+          pale,
+        );
+      }
+      for (let k = 0; k < 6; k++) {
+        let z = -21.4 + k * 4.45;
+        quad(
+          out,
+          'shade',
+          [
+            [s * 72, 0.42, z],
+            [s * 72, 0.42, z + 3.32],
+            [s * 72, 7.74, z + 3.32],
+            [s * 72, 7.74, z],
+          ],
+          [s, 0, 0],
+          dark,
+        );
+      }
+    }
+    front(out, left, 4.91, right, 8.6, 22.77, dark);
+    box(out, 'trim', [left, 2.94, 22.62], [right, 3.11, 22.85], red);
+    quad(
+      out,
+      'roof',
       [
-        [0, 0],
-        [1, 1],
-        [1, 0],
+        [left, 8.43, 23.7],
+        [right, 8.43, 23.7],
+        [right, 9.03, 22.6],
+        [left, 9.03, 22.6],
       ],
-      cream,
+      [0, 0.88, 0.48],
+      tile,
     );
-    box(out, 'shade', [x - 3.1, 0.55, end - 0.04], [x + 3.1, 5.3, end + 0.09], shade);
-    if (detail) {
-      for (const sign of [-1, 1]) {
-        const px = x + sign * (r + 0.045);
-        for (let i = 0; i < 4 + detail; i++) {
-          const z = end + 3.4 + (i * (13 - end)) / (4 + detail);
-          box(out, 'shade', [px - 0.075, 2.06, z], [px + 0.075, 4.85, z + 2.7], shade);
-        }
+    const count = t ? 10 : 8;
+    for (let i = 0; i < count; i++) {
+      const x = left + ((i + 0.5) * (right - left)) / count;
+      front(out, x - 1.36, 0.34, x + 1.36, 2.94, 22.75, dark);
+      front(out, x + 1.77, 4.83, x + 2.21, 8.6, 22.83, cream, 'wall');
+      if (!t) continue;
+      if (i % 2 === 0) arc(out, x, 3.12, 22.81, 1.45, 0.2, t > 1 ? 12 : 6, null);
+      else front(out, x - 0.76, 3.57, x + 0.76, 4.35, 22.79, stone);
+      front(out, x - 2.18, 5.7, x + 2.16, 5.83, 22.88, pale, 'trim');
+      if (t > 1) {
+        for (let j = 0; j < 10; j++)
+          front(out, x - 2.21 + j * 0.44, 4.9, x - 2.15 + j * 0.44, 5.7, 22.9, pale, 'trim');
+        quad(
+          out,
+          'shade',
+          [
+            [x - 1.53, 0.55, 5.92],
+            [x - 1.53, 7.85, 5.92],
+            [x + 1.53, 7.85, 5.92],
+            [x + 1.53, 0.55, 5.92],
+          ],
+          [0, 0, -1],
+          dark,
+        );
       }
     }
   }
 }
-function market(out, detail) {
-  front(out, detail);
-  sheds(out, detail);
-}
-export const buildSkyline = (out) => market(out, 0);
-export const buildDistrict = (out) => market(out, 1);
-export const buildStreet = (out) => market(out, 2);
-export const buildCloseup = (out) => market(out, 3);
+export const buildSkyline = outward((out) => market(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => market(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => market(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = buildStreet;

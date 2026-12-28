@@ -2,26 +2,84 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cloncurry_courthouse",
   "inputHash": "sha256:7e469f159413f6b01a766e8f9e13412decf3c5e750c2164cd08008934953501c",
-  "sourceHash": "sha256:9c4d9eee47e252e6c46d956b19ab45c0c5b8c8ae8158026af17f61eb90699429",
-  "runtimeHash": "sha256:e5568c3a98ceb6cef3038c46b643774bfe2d1685d555a944c6aefec59b63a31e",
-  "placementHash": "sha256:b4cea3349e6aeaff6790b00f8bdb36aadf3e473128998452447d749f8ee19898",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:1cd5aa9c409b222840ec71d746492b0719ee62d943a42ecd4e5fe7fba858f7a4",
+  "runtimeHash": "sha256:5334e060f49eded978b1cfb7738ffd4c0d5c743d2061734fcb6d406eba5879a3",
+  "placementHash": "sha256:c706eb655b4ea4a4e2360ea0f82af6e743c9cf627c362fb62a803acff25104c8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "cloncurry-courthouse",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7BF3A75F63-6349-4B17-AA70-BFBCF41DC795%7D",
+      "license": "State of Queensland, CC BY 4.0",
+      "use": "Cloncurry Courthouse, court grounds"
+    }
+  ],
   "checks": {
     "placement": "cloncurry-courthouse",
     "status": "preview",
-    "datum": "terrain",
-    "heading": -0.3,
-    "baseElevation": 194.06,
-    "groundAtAnchor": 192.95,
-    "siteGrades": [],
-    "planM2": 902,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": -0.005153105761879976,
+    "siteGrades": [
+      "Cloncurry Courthouse, court grounds"
+    ],
+    "siteGradeHash": "sha256:2348ca0cf5ee75531d549cc355a3c639722f1066da4b07f53f02552f44bc63ef",
+    "sizeMeters": 132,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 193.6,
+      "regionalBaseMeters": 193.6,
+      "vertices": 1944,
+      "planetGapMeters": [
+        -0.717,
+        0.171,
+        0.427
+      ],
+      "regionalGapMeters": [
+        -0.821,
+        -0.027,
+        0.477
+      ]
+    },
+    "after": {
+      "baseMeters": 193.6,
+      "regionalBaseMeters": 193.6,
+      "vertices": 1944,
+      "planetGapMeters": [
+        -0.333,
+        -0.265,
+        -0.201
+      ],
+      "regionalGapMeters": [
+        -0.333,
+        -0.265,
+        -0.201
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.955,
       "modelOutsideMapped": 0.04,
@@ -34,36 +92,46 @@
           "covered": 0.99
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.81,
-      "gapP95": 1.83,
-      "gapMax": 1.83,
-      "zeroMin": -0.02,
-      "zeroP50": 1.11,
-      "zeroMax": 1.11,
-      "floatingRimShare": 0.75
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 193.6,
-      "groundAtAnchor": 193.3,
-      "gapP50": 0.28,
-      "gapMax": 1.49,
-      "zeroMin": -0.45,
-      "zeroP50": 0.54,
-      "zeroMax": 0.77,
-      "floatingRimShare": 0.24
     }
   },
-  "notes": "The mapped courthouse (way 924071838, 872 m2) goes and the model covers it with the court room in the west and the three rear ranges (IoU 0.96, 0.1 m off centre); the houses behind stay. The model stands on low stumps. The height is read on the street side at 194.1 m, but on the planet terrain the ground under the building lies at 193.0 m, so the stumps end 0.8 m above it along the north, east and south sides, 75% of the rim, and the floor edge is 1.8 m up. On the regional terrain (base 193.6 m) the stumps are in the ground or up to 0.5 m free. The base should be about 193.2 m."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-7293-4577",
+        "hash": "sha256:b6dd05025e3f4621f0f611308c47e88a656dd02ec80fa70bd9791393560263bf"
+      },
+      {
+        "path": "hd-15-29173-18310",
+        "hash": "sha256:634f9c4b68d787348d689fc9f8ddbcd9581d304ca67d76ee90a388de2d919b4e"
+      },
+      {
+        "path": "hd-15-29173-18311",
+        "hash": "sha256:3def36dd42a5c873c7c1ed5a011fc7028696cfc356c2dd3ba2f43f8ba5db307b"
+      },
+      {
+        "path": "14-14586-9155.png",
+        "hash": "sha256:92c49c51c5cebdd5cabb22a2f1fc9efe7eedaa070f786e1055a8261d4e00d80c"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:130923975448b3e0a504184ed8fa257e7ee85db6af42129f14a19805d5fd108c"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:34580a30c59fb68b89a84c46c4d2cb38fbffbbdb449670329428ac25d3b1a9e8"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:904d41d5d1f3877911811c673535ab39d910c2d4ff575e41403b10573455fc21"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:63330705c31037c101f95f73789bb24af726ca6e41d9d3c861eea19317fda907"
+      }
+    ]
+  },
+  "notes": "The western courtroom and three rear ranges match way 924071838. The plan leaves both buildings to the east outside the outline. The elevated timber floor remains clear and the stump ends penetrate the existing Queensland LiDAR grade on both sides."
 }

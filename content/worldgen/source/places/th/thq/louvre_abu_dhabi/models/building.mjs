@@ -504,7 +504,8 @@ function buildings(out, detail) {
   b(10, -95.5, 34, -84, 8, { win: 0.14 });
   b(43, -93.8, 63, -82, 7.4, { win: 0.14, least: 1 });
   // --- the left side: a pier in the water and a box with a glass front
-  terrace(-144.5, -42.4, -89, -35.6, 1.6);
+  // Beyond the dredged apron the open terrain drops to about -4.5 m at the outer corner.
+  terrace(-144.5, -42.4, -89, -35.6, 1.6, { base: -6 });
   terrace(-106, -54.5, -89, -42.4, 1.6, { least: 1 });
   b(-111.6, -35, -89, 17, 7.6, { win: 0.1 });
   if (detail) flat(out, 'glass', facade([-100.3, 17], [1, 0]), -9.6, 9.6, 1.6, 6.6, 0.12, GLASS);

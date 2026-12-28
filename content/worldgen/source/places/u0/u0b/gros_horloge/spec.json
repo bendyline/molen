@@ -275,12 +275,6 @@
     "module": "content/worldgen/source/places/u0/u0b/gros_horloge/models/gros-lods.mjs",
     "export": "grosSkyline",
     "errorMeters": 0.5,
-    "caps": {
-      "street": {
-        "triangles": 16000,
-        "errorMeters": 0.06
-      }
-    },
     "authoredLevels": {
       "closeup": {
         "export": "grosCloseup",
@@ -326,6 +320,47 @@
       "district": {
         "export": "grosDistrict",
         "errorMeters": 0.5,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.94
+          },
+          "limestone_raw": {
+            "graph": "stone_limestone_raw",
+            "slot": "wall",
+            "roughness": 0.94
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.93
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 1
+          },
+          "carvedstone": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.94
+          }
+        }
+      },
+      "street": {
+        "export": "grosStreet",
+        "errorMeters": 0.12,
         "surfaces": {
           "limestone": {
             "graph": "stone_limestone",

@@ -5,55 +5,225 @@
   "sourceHash": "sha256:93287f45f4aa2e24a85356bc2b4dc88b468741d261a867ed3b9e958dbca0958f",
   "runtimeHash": "sha256:e9b30a55f30fcfa9cdafdab360dd77ceaaf81874213b0552977bad4192405c3d",
   "placementHash": "sha256:2df21661901d1c92fc03d9e37e2abb5ce370e7871b35c0792c2445766f009a4f",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "agrigento-temple-of-olympian-zeus",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "agrigento-temple-of-olympian-zeus",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 73.45,
-    "groundAtAnchor": 73.45,
-    "siteGrades": [],
-    "planM2": 630,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184450268830,
-        "osm": "way/78179998",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 17
-      }
+  "entry": {
+    "id": "agrigento-temple-of-olympian-zeus",
+    "title": "Temple of Olympian Zeus, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_temple_of_olympian_zeus",
+    "anchor": [
+      13.584213,
+      37.290828
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.31,
-      "gapP95": -0.21,
-      "gapMax": -0.1,
-      "zeroMin": -0.93,
-      "zeroP50": 0.32,
-      "zeroMax": 3.87,
-      "floatingRimShare": 0
-    }
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 73.44716,
+    "bounds": [
+      13.583577674668582,
+      37.29044159866368,
+      13.585004147489977,
+      37.291174516137694
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2000309",
+      "names": [
+        "Temple of Olympian Zeus, Agrigento",
+        "Tempio di Giove Olimpico",
+        "Tempio di Zeus Olimpico",
+        "Olympieion at Agrigento"
+      ],
+      "maxDistance": 30
+    },
+    "source": "https://www.openstreetmap.org/node/918323935",
+    "note": "Additive basement outline on stock Terrarium at the mapped archaeological point. Preserve all routes, surrounding archaeological features and both telamon exhibit sites. Separate eastern altar outside the platform. Position: the anchor is OpenStreetMap node 918323935 (\"Tempio di Giove Olimpico\"). The model is the published 113.45 × 56.30 m five-step basement, not a trace of the surviving stones. Its long axis is square to the long sides of the mapped altar (way 1093202753), and its centre is the middle of the positions where it stays clear of the mapped carob tree (node 1506501737) and the loop of visitor paths around the ruins. Both are approximate: the centre may be 15 to 20 m off and the bearing a few degrees."
   },
-  "notes": "The basement is centred on the mapped point of the temple (node 918323935), but the map has no outline of the ruin, and the record allows 15 to 20 m of error in the centre and a few degrees in the bearing. The plan suggests that error is real: mapped paths run over the walls, way 484589003 for 13.9 m and way 1246020312 for 4.4 m, where the wall stands about 1.5 m above the ground. The walls themselves end at least 0.10 m below open terrain."
+  "method": "Current catalog preview in the landmark library using the registered Earth grading stages. Resample both open height fields on a local grid centred on the model. Render the planet field with available HD building geometry, nearby landmarks and a plan overlay of paths and footprints. Roads are linework only. Excludes vegetation and transport meshes.",
+  "fixtureHash": "sha256:2ed1242d036bb521c0d299da350a3975603a7de47ecb84e175ac660ac5d89f2d",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:cbe51d4ccafd172950a987b2482f676c58dbcb7c88d34dfcb2b64badecde72ea",
+      "camera": {
+        "eye": [
+          0,
+          873.4471599999999,
+          0
+        ],
+        "look": [
+          0,
+          74.24479472318649,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:aadb38fef95f3b2317ac2b81b4e570bcfb191ec2a7484a4f8cf94790fe71163c",
+      "camera": {
+        "eye": [
+          122.92655181884766,
+          237.3492290917969,
+          292.68226623535156
+        ],
+        "look": [
+          0,
+          74.24479472318649,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3216fde89f46b7c6ddf125a87d5a4ac0e9fff3e0a4e012a9d108ab08e480828e",
+      "camera": {
+        "eye": [
+          -122.92655181884766,
+          237.3492290917969,
+          -292.68226623535156
+        ],
+        "look": [
+          0,
+          74.24479472318649,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:c40d7963850d487a8151da0423c86b58fd21dcd971a28135e57f3a6425675e60",
+      "camera": {
+        "eye": [
+          80.90282363891602,
+          115.82482952514648,
+          192.62577056884766
+        ],
+        "look": [
+          0,
+          74.24479472318649,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:54fcaefda7c1ed0b7b51002231d07fcd7f198c129dee29134793899d353db117",
+      "camera": {
+        "eye": [
+          -56.031637573242186,
+          172.1695690576172,
+          -133.40866088867188
+        ],
+        "look": [
+          0,
+          74.24479472318649,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-17620-12720",
+      "hash": "sha256:ebaad1f90b554c191c1b0c14369305986580a88b137a9dfae1544a215c11db66"
+    },
+    {
+      "path": "hd-15-17620-12721",
+      "hash": "sha256:88cce176132b3a33ffc25be52d3799b945af0a388c06a21eef11f76e3b142fea"
+    },
+    {
+      "path": "world-13-4405-3180",
+      "hash": "sha256:7a2363a030387b2275d7767f5b9b8de83c1d2351e6a3babd7a967bbad080fcc6"
+    },
+    {
+      "path": "terrarium-14-8810-6360",
+      "hash": "sha256:b2a3afbb3f1da330ead9087e7390c083adb8e5da266a580c968e3b09d5c0d8a5"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "Chthonic Sanctuary, north enclosure",
+      "hash": "sha256:0e03c64cdce0c9baec2a5399d0826c0d81820f17df81145d3f0f37fff21e8c2a"
+    },
+    {
+      "name": "Chthonic Sanctuary, south enclosure",
+      "hash": "sha256:8b0521bbedabd851f5155cb0a1d3fb8f882a764c294518b821b7f6ce191a9033"
+    },
+    {
+      "name": "Chthonic Sanctuary, open altar pair",
+      "hash": "sha256:3b1a31d9e24b2d8a8c2e671b58584c3d230377352f3e850ef21ca2a9d4c3293b"
+    },
+    {
+      "name": "Olympian Zeus basement",
+      "hash": "sha256:50530e3479b1d5c86edb1774310ce8c9dd0d41bab3481ce1deed066fe1d7144d"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 266,
+    "resolution": 257,
+    "planetBase": 73.44716,
+    "regionalBase": 73.44716,
+    "foundation": {
+      "rule": "Lower vertices of the basement and rubble within 8 mm of the 0.25 and 0.18 m foundation offsets, evaluated against the full two-metre local Terrarium control grid.",
+      "probes": 1356,
+      "maximumGapMetres": -0.15244779397608,
+      "minimumGapMetres": -0.2586598295843032,
+      "aboveTolerance": 0
+    },
+    "neighborFit": [
+      [
+        "agrigento-olympian-zeus-east-altar",
+        -1.0747110147126477,
+        39659
+      ],
+      [
+        "agrigento-zeus-raised-telamon",
+        -1.4988030211372916,
+        243
+      ],
+      [
+        "agrigento-zeus-recumbent-telamon",
+        -0.18621928493530504,
+        144
+      ]
+    ],
+    "neighborFitUnits": "Placement id, lowest height relative to planet grade in metres and number of vertices within or below 1 cm of that surface. These measurements describe neighbours in the frame, outside the scope of this pass.",
+    "buildingFeatures": 4,
+    "roadFeatures": 46
+  },
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/node/918323935",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Mapped reference from the source bundle for the approximate position.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Zoom 15 building footprints and path approaches.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The 113.45 by 56.30 m basement stands inside the path loop with its long axis normal to the eastern altar. The near view shows the broken perimeter courses and scattered masonry, clear of both separate telamons. The 8 m approximation to the open elevation controls supports the full-width stepped foot. The mapped point and available space constrain the centre only to about 15–20 m."
 }

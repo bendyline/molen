@@ -1,5 +1,7 @@
 # Tjong A Fie Mansion
 
-Green and cream two-storey mansion with timber porch bays, ceramic-trimmed Chinese ridges and four roofed wings enclosing an open-air courtyard.
+Cream courtyard mansion with green shutters, six upper fanlights, a clay-red canopy and upturned dark roof ridges.
 
-Local +Z points toward the southwestern photographed formal garden frontage and Ahmad Yani entrance. The exterior keeps the open-air court separate from the four roofed wings. Map center is for the named building, and exact case and approach fit remain draft. Pending native viewer footprint, terrain contact and overlap review.
+The courtyard house and projecting two-story entrance follow the southwest front of the historic manor on Jalan Ahmad Yani. The gate and garden are separate.
+
+See [the geometry review](geometry-review.md) for the visual comparison and limitations. The evidence records are [qa.json](qa.json) and [placement-report.json](placement-report.json).

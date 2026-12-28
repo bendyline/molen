@@ -9,8 +9,8 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -98.646,
-    "latitude": 19.87
+    "longitude": -98.64599774463193,
+    "latitude": 19.869886802964256
   },
   "visualBrief": "A low stone arch spans the ravine at Acelotla. The narrow covered channel rises above retaining walls on the mapped approaches.",
   "sourceGeometry": {
@@ -19,28 +19,29 @@
   },
   "referencePages": [
     "https://whc.unesco.org/en/list/1463/",
-    "https://whc.unesco.org/en/list/1463/"
+    "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_50_000/889463866497_geo.pdf"
   ],
   "geographicProposal": {
     "id": "padre-tembleque-acelotla-arcade",
     "title": "Padre Tembleque Aqueduct — Acelotla",
     "asset": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
     "anchor": [
-      -98.646,
-      19.87
+      -98.64599774463193,
+      19.869886802964256
     ],
-    "heading": 0,
+    "heading": -0.26371183446226615,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 2499.4,
+    "elevation": 2503.4,
     "bounds": [
-      -98.64600955180808,
-      19.869928134777272,
-      -98.64599044819192,
-      19.87007186522273
+      -98.64605982082861,
+      19.869793601852134,
+      -98.64593566843529,
+      19.869980004021564
     ],
     "minLevel": 14,
-    "status": "draft",
+    "status": "preview",
     "replaceFootprint": false,
     "mapIdentity": {
       "wikidata": "Q2840764",
@@ -50,10 +51,9 @@
       ],
       "maxDistance": 55
     },
-    "source": "https://whc.unesco.org/en/list/1463/",
-    "note": "Withdrawn on 2026-12-15: OpenStreetMap does not map this arcade, and its earlier position and axis came from commercial imagery. The anchor is an approximate locality (rounded to 0.001°) at the documented site, the arcade is drawn on a generic north-south axis, and the placement is a draft until it is re-sourced from open data. Terrarium sets the local placement datum, and the neighboring ground and water layers remain the viewer’s map context.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:c20677cdfe635850b36ae75a645055781c4de4e1e496d1e4ea615da2e218ace7"
+    "source": "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "note": "Published UTM zone 14Q reference point 537061 E, 2197122 N converted assuming WGS84. The Acelotla crossing is near the 537 km easting and 2197 km northing. The local intermittent stream trends east and slightly south. The estimated perpendicular points 0.27 m west per metre south. Approximate position and heading from the reference point and INEGI sheet E14B12. Allow tens of metres for point and map uncertainty. A single 4 m round opening and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road.",
+    "orientationPolicy": "approximate-visualization"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -145,65 +145,68 @@
   },
   "mediumFiContext": {
     "groundY": 0,
-    "scale": 1,
+    "scale": 0.27,
     "focus": {
       "center": [
-        2.852717,
-        -0.811646,
-        -8.115743
+        0,
+        2.436,
+        0
       ]
     },
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
       "heightmap": "terrain-review.height.png"
-    }
+    },
+    "cameraYaw": -1.3
   },
   "qaCameras": [
     {
-      "name": "the-arcade-in-context",
+      "name": "arcade-in-context",
       "position": [
-        -30,
-        12,
-        -17
+        -23.5,
+        7.249999999999999,
+        7.249999999999999
       ],
       "lookAt": [
         0,
-        1.5,
+        2.436,
         0
       ],
-      "fov": 46
+      "fov": 53
     },
     {
       "name": "masonry-channel-and-abutments",
       "position": [
-        -12,
-        8.5,
-        -12
+        10,
+        12.768,
+        8
       ],
       "lookAt": [
         0,
-        2.4,
+        4.768,
         0
       ],
-      "fov": 51
+      "fov": 53
     },
     {
-      "name": "low-arch-and-stone-approach",
+      "name": "arch-and-stone-approach",
       "position": [
         -13,
-        3.4,
-        5
+        1.6825999999999999,
+        3
       ],
       "lookAt": [
         0,
-        1.8,
+        2.8752999999999997,
         0
       ],
-      "fov": 58
+      "fov": 61
     }
   ],
   "limitations": [
-    "The single small arch is modeled on a generic north-south axis at the approximate documented locality. Its 4 m semicircular opening, 6 m abutments, face depth and covered channel follow a generic rule, not measurement."
+    "The Acelotla crossing is near the 537 km easting and 2197 km northing. The local intermittent stream trends east and slightly south. The estimated perpendicular points 0.27 m west per metre south.",
+    "A single 4 m round opening and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed.",
+    "Take the higher of the two relief grids across the strip every metre. Allow for the fall, arch rise, 0.9 m of masonry over the crown and at least 0.85 m below the spring. Round the minimum required start height up to a decimetre. Extend each pier 0.65 m below the lower sampled relief under its widened foot. No changes to the terrain in Earth."
   ],
   "importOptions": {
     "optimize": false
@@ -211,26 +214,26 @@
   "actualBounds": {
     "min": [
       -1.3899999856948853,
-      -1.145048975944519,
+      -3.987600088119507,
       -8
     ],
     "max": [
       1.3899999856948853,
-      4.424984931945801,
+      5.800000190734863,
       8
     ]
   },
   "size": [
     2.7799999713897705,
-    5.57003390789032,
+    9.78760027885437,
     16
   ],
   "mesh": {
-    "triangles": 246,
-    "vertices": 492,
+    "triangles": 222,
+    "vertices": 444,
     "materials": 2,
-    "bytes": 22640,
-    "sha256": "sha256:d80c4546fc852e1ecd47e8de58db61c7f1e0bcf0b3f86de65424e005ea0d311b"
+    "bytes": 20624,
+    "sha256": "sha256:218557fdd21b7dc488acc7ab1f087719be113c9285ce8b081fe8c23fc850a4a3"
   },
   "sharedSurfaces": [
     {

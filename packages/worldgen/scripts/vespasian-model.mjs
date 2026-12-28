@@ -12,8 +12,7 @@ const source = new URL(
   frame = read('map-frame.json'),
   r = frame.reconstruction,
   scope = read('review-scope.json'),
-  fit = read('pmtiles-fit.json'),
-  means = read('surface-means.json');
+  fit = read('pmtiles-fit.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
       const v = parseInt(s, 16) / 255;
@@ -43,8 +42,7 @@ function build(out, detail) {
     let p = ps.map((a) => a.map(Math.fround));
     if (normalFor(p[0], p[1], p[2]).reduce((n, v, i) => n + v * target[i], 0) < 0)
       p = p.toReversed();
-    const color =
-      detail === 0 ? palette[role].map((v, i) => v * (means[role]?.[i] ?? 1)) : palette[role];
+    const color = palette[role];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (

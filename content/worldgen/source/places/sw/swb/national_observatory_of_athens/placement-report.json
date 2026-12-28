@@ -5,131 +5,216 @@
   "sourceHash": "sha256:de534a26886b533a8819692019faa22d4f6a2dd6a3cf1b4580b9fb546c9c87f5",
   "runtimeHash": "sha256:5ab7654a360c82d132293d582964128676766ef6cbaf990d1dc03b894ada82bd",
   "placementHash": "sha256:2ed4344028e8bc9f9dc06795900649515b307a71fa271a30c5774ab03da0c290",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "national-observatory-of-athens",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "national-observatory-of-athens",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "national-observatory-of-athens",
+    "title": "National Observatory of Athens — Sinas Building",
+    "asset": "molen.worldgen.structure.national_observatory_of_athens",
+    "anchor": [
+      23.71828975,
+      37.97339135
+    ],
     "heading": 0,
-    "baseElevation": 93.34,
-    "groundAtAnchor": 91.07,
-    "siteGrades": [],
-    "planM2": 292,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.929,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 0,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        23.71828975,
+        37.97323863710025
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed south long-arm approach local[0,17] beyond nativecross edge, before all source floors/sections/geometry; provider-relative unsurveyed datum."
+    },
+    "bounds": [
+      23.7181695258791,
+      37.97326670500198,
+      23.71839517140082,
+      37.97351599499802
+    ],
+    "minLevel": 16,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap contributors",
+      "way": 759263422,
+      "wikidata": "Q1816405",
+      "aliases": [
+        "National Observatory of Athens",
+        "Sinas Building",
+        "Sinas/Hansen observatory",
+        "Εθνικό Αστεροσκοπείο Αθηνών"
+      ],
+      "scope": "Whole actual cruciform Sinas759263422/212subdivision controls retained in map and20physical corners in source geometry within1cm. Separate circular208073867 and administration989754423 excluded. Main entry side/hidden elevations/heights/finish and fine ornament bounded original photo/drawing estimates."
+    },
+    "source": "https://www.openstreetmap.org/way/759263422",
+    "note": "Whole historic Sinas/Hansen cruciform observatory: actual native18x27m cross with all20corners/212subdivisioncontrol envelope, pale neoclassical wings/raised stone basement, actual deep tall red shuttered recesses/pilasters/sills/cornices/four triangular pediments/acroteria/low metal wing roofs, closed recessed west entry/independent steps, central square terrace/open rails/red-windowed circular drum/closed ribbed dark metal rotating dome/finial. One cleared published2015creatorCC0 whole exterior plus two expired namedHansen plan/section sheets. Hidden/current finish/precise ornament/windowcensus/entryside/heights conservative original estimates. Separate circular observatory/admin/whole institution grounds/trees/hills/interiors/telescope/inscriptions/photo/page pixels excluded. All floors/sections/geometry follow original400m129x12916641sample independent sourcefield/two rawtile freeze. Fixed southapproach[0,17]92.0898m provider-relative floor0, no surveyed foundations. Actual native212subdivisioncontrol whole18x27m cruciform scope; collinear controls condensed to20corners within1cm for wall tessellation/distant levels without changing whole extent. Architectural vertical sections original photographic/Hansen-drawing proportion estimates: stonebasement1.65m, creamwalls6.05m/cornice6.35m, lowgabled wings7.12m, centralterrace7.22m, red-windowed circulardrum7.23..9.52m, closed ribbed dome12.58m/finial12.93m. Currentphoto governs exterior, historical cutaway interiors/telescope/terrain outline nevercopied. Eastend two red shuttered openings/triangularpediment; westend closed recessed entry, long-arm side window rhythm/cornerpilasters, four wing roofs/central terrace open rails/drum/dome. Main entry side/hidden elevation/currentfinefinish/ornament/section and precise census are original conservative estimates. No terrain fit/flatten/reacquisition/modelraising; sourcegrade exact thresholds unresolved, preview."
+  },
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/759263422",
-          "id": 35185131352254,
-          "areaM2": 271,
-          "covered": 1
-        },
-        {
-          "osm": "relation/10508411",
-          "id": 52776568641659,
-          "areaM2": 271,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260190",
-          "id": 35185131349022,
-          "areaM2": 67,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260343",
-          "id": 35185131349175,
-          "areaM2": 67,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260389",
-          "id": 35185131349221,
-          "areaM2": 67,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260390",
-          "id": 35185131349222,
-          "areaM2": 67,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260226",
-          "id": 35185131349058,
-          "areaM2": 61,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260127",
-          "id": 35185131348959,
-          "areaM2": 60,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260148",
-          "id": 35185131348980,
-          "areaM2": 60,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260319",
-          "id": 35185131349151,
-          "areaM2": 60,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260339",
-          "id": 35185131349171,
-          "areaM2": 59,
-          "covered": 1
-        },
-        {
-          "osm": "way/759260340",
-          "id": 35185131349172,
-          "areaM2": 59,
-          "covered": 1
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2d85f6e3ee81041a6109a6394e7c63ea82b0273d8b3fb4338a7b72ea7c8d4858",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 2.35,
-      "gapP95": 3.71,
-      "gapMax": 3.8,
-      "zeroMin": 0.51,
-      "zeroP50": 2.35,
-      "zeroMax": 3.8,
-      "floatingRimShare": 1
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 92.22,
-      "groundAtAnchor": 90.13,
-      "gapP50": 2.15,
-      "gapMax": 3.69,
-      "zeroMin": 0.45,
-      "zeroP50": 2.15,
-      "zeroMax": 3.69,
-      "floatingRimShare": 1
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:174819707850255baec768fb91027c4c193b51968f8c1e4f5d95d418e113b86c",
+          "camera": {
+            "eye": [
+              0,
+              893.2999849319458,
+              0
+            ],
+            "look": [
+              0,
+              96.2999849319458,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5255b88ca28463522dd2719766336f8cd9e31618581bbb88f2da8c43c6550cfe",
+          "camera": {
+            "eye": [
+              32.129999999999995,
+              129.25498493194578,
+              76.5
+            ],
+            "look": [
+              0,
+              96.2999849319458,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b7f1e29881e53d3f2addb6e70bd0937e178c3ede5405d1996c01b6f34b129789",
+          "camera": {
+            "eye": [
+              -32.129999999999995,
+              129.25498493194578,
+              -76.5
+            ],
+            "look": [
+              0,
+              96.2999849319458,
+              0
+            ]
+          }
+        },
+        {
+          "path": "before-south.png",
+          "hash": "sha256:92a8060d7ce17f5bf3fcf9ea945dd4b59ad0fbde6db2f027178886551570f172",
+          "camera": {
+            "eye": [
+              32.129999999999995,
+              129.2951879446801,
+              76.5
+            ],
+            "look": [
+              0,
+              96.34018794468011,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The mapped observatory goes with its many mapped roof strips and the drum (way/759263422 and relation/10508411, 271 m²); the model stands exactly on the cross-shaped outline, dome over the middle, with the small west entrance step beyond it (overlap 93 %). No other building is near. The ground is not right: the floor height is taken 17 m south of the anchor, on top of the hill, and the walls have no foundation. The hill falls to the north, so the whole base hangs in the air: 0.5 m on the south, about 2.3 m on the east and west, 3.8 m at the north end; the regional terrain gives the same. It needs a foundation about 4.5 m deep, or a level site grade near 93.3 m."
+  "checks": {
+    "featureIds": [
+      35185131348959,
+      35185131348980,
+      35185131349022,
+      35185131349058,
+      35185131349151,
+      35185131349171,
+      35185131349172,
+      35185131349175,
+      35185131349221,
+      35185131349222,
+      35185131352254,
+      52776568641659
+    ],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 57,
+        "below": 0,
+        "maxEmbed": -0.00000286102294921875,
+        "minY": 93.29998779296875
+      },
+      {
+        "half": 1,
+        "probes": 43,
+        "below": 0,
+        "maxEmbed": -0.00000286102294921875,
+        "minY": 93.29998779296875
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        0.00000286102294921875,
+        0.00000286102294921875,
+        0.00000286102294921875
+      ],
+      "regional": [
+        0.00000286102294921875,
+        0.00000286102294921875,
+        0.00000286102294921875
+      ]
+    },
+    "before": {
+      "planet": [
+        0.5788030735370739,
+        2.381726619703386,
+        3.7532320180894203
+      ],
+      "regional": [
+        0.5018050634246265,
+        2.2002827934984452,
+        3.6401769827211865
+      ]
+    },
+    "mapFrameHash": "sha256:f188eb84ec99eeb82e0c37a4601c4120d97798b242311a20bbe98ff242e51d88",
+    "base": 93.2999849319458,
+    "grades": [
+      "Athens, Sinas observatory hilltop"
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-18542-12642",
+      "hash": "sha256:e1ce69529630bef73342c1db80de2f562f4379e640a726d19cf18f0452ac5f3f"
+    },
+    {
+      "path": "world-13-4635-3160",
+      "hash": "sha256:73f779633625ba2a7d22ba5527ddfb213b3903c2223b0f18a3bdac02ac1bca69"
+    },
+    {
+      "path": "terrarium-14-9271-6321",
+      "hash": "sha256:fbd12492ddda999850b4eb2fe39a6c0e8eede7f5a2e8b9f25ea78e1ccb010c8a"
+    }
+  ],
+  "notes": "The dome sits at the center of the cross formed by way 759263422 and relation 10508411. The short entrance stair projects to the west and the detached nearby building remains. The north end formerly stood up to 3.76 m above ground. The estimated 93.3 m hilltop holds the plinth and the stair within a millimetre on both grids."
 }

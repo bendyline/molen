@@ -132,7 +132,7 @@ function makeRim(which, tier) {
   all.sort((a, b) => a.s - b.s);
   if (tier >= 2) return all;
   const anchors = all.flatMap((r, i) => (r.break || i === 0 || i === all.length - 1 ? [i] : []));
-  const tolerance = which === 0 ? [4.1, 1.92][tier] : [2.8, 1.7][tier];
+  const tolerance = which === 0 ? [2.8, 1.92][tier] : [2.8, 1.7][tier];
   return [
     ...anchors
       .slice(1)
@@ -221,7 +221,8 @@ function walkway(out, outer, inner) {
 }
 
 function portal(out, g, tier) {
-  const count = [4, 7, 12, 18, 22][tier];
+  // Spend the skyline budget on the repeated outer towers and keep a three-segment arch.
+  const count = [3, 7, 12, 18, 22][tier];
   const [a, b] = g.mouths;
   const lateral = normalize(sub(a.samples.at(-1).p, a.samples[0].p)),
     dir = g.dir;

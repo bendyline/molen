@@ -10,22 +10,22 @@
     "longitude": 69.19009,
     "latitude": 34.5177
   },
-  "visualBrief": "A long pale gallery of pointed arches and small roof domes around a taller central iwan, with slender pinnacles facing an open assembly courtyard.",
+  "visualBrief": "A long pale arcade with a taller golden entrance, fine flanking pinnacles and repeated low roof domes facing the open assembly ground.",
   "size": [
-    146.39999389648438,
-    20.535400390625,
-    98
+    252.51000213623047,
+    21.77440071105957,
+    21.350000381469727
   ],
   "actualBounds": {
     "min": [
-      -73.19999694824219,
+      -126.16000366210938,
       0,
-      -22
+      -8.930000305175781
     ],
     "max": [
-      73.19999694824219,
-      20.535400390625,
-      76
+      126.3499984741211,
+      21.77440071105957,
+      12.420000076293945
     ]
   },
   "nativeAxes": {
@@ -65,73 +65,137 @@
     }
   ],
   "referencePages": [
-    "https://whc.unesco.org/document/1352#page=5",
-    "https://commons.wikimedia.org/wiki/File%3AId_Gah_Mosque_centre.jpg",
-    "https://www.afintl.com/pa/202511076992",
-    "https://mapcarta.com/26541622",
-    "https://prayertime.live/mosques/eidgah-mosque",
-    "https://whc.unesco.org/en/statesparties/af/"
+    "https://www.openstreetmap.org/way/199407058/history/7",
+    "https://commons.wikimedia.org/wiki/File:Id_Gah_Mosque_centre.jpg",
+    "https://whc.unesco.org/document/1352#page=5"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       69.19009,
       34.5177
     ],
-    "heading": 1.9059,
+    "heading": 1.8883,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26541622",
-    "note": "OpenStreetMap way 199407058 identifies the long prayer hall. Model +Z points toward the courtyard on the east-northeastern side, using the reciprocal of the local west-southwestern qibla direction as an approximate facade normal. That angle is an inference. The exact local footprint and z15 terrain tile 22681/13032 are absent."
+    "source": "https://www.openstreetmap.org/way/199407058",
+    "note": "OpenStreetMap way 199407058 v7 fixes the 252 m long exterior and the projecting portal 13 m north of the center. The arcade faces the open assembly grounds east of the range. The 2004 open entrance photograph gives the pointed opening and slender flanking pinnacles. Historical published dimensions differ from the current mapped footprint. The extent of the older building, the level of the court and the counting of roof bays remain approximate.",
+    "buildingCutout": {
+      "outline": [
+        [
+          20.588,
+          -6.597
+        ],
+        [
+          126.258,
+          -6.599
+        ],
+        [
+          126.264,
+          7.074
+        ],
+        [
+          20.583,
+          7.073
+        ],
+        [
+          20.592,
+          11.112
+        ],
+        [
+          4.868,
+          11.11
+        ],
+        [
+          4.87,
+          7.075
+        ],
+        [
+          -126.005,
+          7.078
+        ],
+        [
+          -126.011,
+          -6.595
+        ],
+        [
+          4.863,
+          -6.599
+        ],
+        [
+          4.866,
+          -8.818
+        ],
+        [
+          20.591,
+          -8.816
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the named mosque way 199407058. Keep adjoining buildings outside the mask."
+    },
+    "bounds": [
+      69.18956636,
+      34.51659739,
+      69.19064915,
+      34.51881402
+    ],
+    "terrainReference": {
+      "anchor": [
+        69.19009,
+        34.5177
+      ],
+      "modelHeight": 0,
+      "basis": "Read the central floor datum on the graded prayer hall footprint."
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original exterior represents the central iwan and peripheral pinnacles, the long roof and the nearby part of the assembly courtyard.",
-    "Finer carving and the inner prayer rooms are outside scope. Arcade count, irregular finish and water channel geometry are interpreted from site photography.",
-    "Native facade azimuth and courtyard-to-terrain contact await visual review."
+    "The current OSM building outline and earlier reported measurements differ. The 2004 palette and portal proportions are a historical interpretation. Recent repainting has not been verified.",
+    "The two rows of small domes, arcade spacing, height of the rear walls and finished grade are estimates. The surrounding court and interiors are outside this exterior model."
   ],
   "qaCameras": [
     {
       "name": "east-courtyard-entrance",
       "position": [
-        3,
-        7,
-        62
+        8,
+        8,
+        44
       ],
       "lookAt": [
-        0,
+        12.7,
         9,
-        18
+        10
       ],
-      "fov": 67
+      "fov": 54
     },
     {
       "name": "long-arcade-and-pinnacles",
       "position": [
-        -77,
-        12,
-        71
+        -118,
+        18,
+        68
       ],
       "lookAt": [
         -12,
         7,
-        17
+        4
       ],
-      "fov": 64
+      "fov": 61
     },
     {
       "name": "prayer-hall-and-roof-domes",
       "position": [
-        55,
-        119,
-        -92
+        71,
+        140,
+        -129
       ],
       "lookAt": [
         0,
-        6,
-        12
+        5,
+        1
       ],
-      "fov": 59
+      "fov": 58
     }
   ],
   "runtimeLodOverlay": {
@@ -177,13 +241,6 @@
         "name": "Recessed timber",
         "roughness": 0.72,
         "metallic": 0
-      },
-      "water": {
-        "slot": "foundation",
-        "localRef": "palette:#718d88",
-        "name": "Courtyard reflecting channel",
-        "roughness": 0.26,
-        "metallic": 0.08
       }
     },
     "authoredLevels": {
@@ -228,13 +285,6 @@
             "name": "Recessed timber",
             "roughness": 0.72,
             "metallic": 0
-          },
-          "water": {
-            "slot": "foundation",
-            "localRef": "palette:#718d88",
-            "name": "Courtyard reflecting channel",
-            "roughness": 0.26,
-            "metallic": 0.08
           }
         }
       }
@@ -244,10 +294,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9876,
-    "vertices": 22328,
-    "materials": 7,
-    "bytes": 926264,
-    "sha256": "sha256:f570c40e9cfe1a94ce4eeb6ab602f4140f4487e4a550dcb06ed8c094c982e4b2"
+    "triangles": 13720,
+    "vertices": 31904,
+    "materials": 6,
+    "bytes": 1316800,
+    "sha256": "sha256:43e59304a925d971dadc49b0aa5557d52b8c7084324180148798f79d04ee18f9"
   }
 }

@@ -1,4 +1,5 @@
 /** Present-day Vincennes compound: attributed map plans, individually authored medium-fi LODs. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1180,6 +1181,6 @@ function reviewed(o, level) {
 }
 export const buildVincennesReviewedMaster = (o) => reviewed(o, 'closeup');
 export const buildVincennesReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildVincennesReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildVincennesReviewedStreet = (o) => reviewed(o, 'street');
-export const buildVincennesReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildVincennesReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildVincennesReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildVincennesReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

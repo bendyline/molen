@@ -1,0 +1,313 @@
+{
+  "water": {
+    "fixtureHash": "sha256:f24dad7058acc4042edd2679cc160f1d3ae3465e83acd156650ed9035de19930",
+    "levels": [
+      80.75
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lake_heart_pavilion_taichung",
+  "inputHash": "sha256:bd13685a0fe179da6441f359a33eff287c8581a39c3189a6cb40f5fddad58c27",
+  "sourceHash": "sha256:39b19fca6cf3fe95f850e9a621d4858b4fd8bac8a90ec5dffda28e88cd7a4705",
+  "runtimeHash": "sha256:0e15cb7ee4a5662741c8ac65ce0756f1c63b05959f2e4b7f73331722b29d4d79",
+  "placementHash": "sha256:89aa7c66c612221e9e3f8aec783aa19edf974449e3582d11369937302e6a8dca",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lake.heart.pavilion.taichung",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "lake.heart.pavilion.taichung",
+    "title": "Lake Heart Pavilion",
+    "asset": "molen.worldgen.structure.lake_heart_pavilion_taichung",
+    "anchor": [
+      120.6842109561,
+      24.1436525524
+    ],
+    "heading": 0,
+    "status": "preview",
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 80.75,
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "bounds": [
+      120.68408,
+      24.14354,
+      120.68434,
+      24.14377
+    ],
+    "source": "https://www.openstreetmap.org/way/322820685",
+    "mapIdentity": {
+      "osmFeature": "way/322820685",
+      "names": [
+        "Lake Heart Pavilion",
+        "湖心亭"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.8174,
+          -8.719
+        ],
+        [
+          8.4466,
+          -8.719
+        ],
+        [
+          8.719,
+          0.5449
+        ],
+        [
+          2.4522,
+          0.5449
+        ],
+        [
+          0.5449,
+          2.4522
+        ],
+        [
+          0.8174,
+          8.719
+        ],
+        [
+          -8.719,
+          8.9915
+        ],
+        [
+          -8.719,
+          -0.2725
+        ],
+        [
+          -5.7219,
+          -0.5449
+        ],
+        [
+          -0.8174,
+          -5.7219
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Only named W322820685 is within the twin-pavilion site outline. Neighboring park bridges, trails and lake stay in the native context."
+    },
+    "note": "Stands on the mapped roof outline, way 322820685. y = 0 is the surface of the lake, 80.7 to 80.8 m by six ICESat-2 passes; the shore lies at 81.4 to 81.7 m. The planet terrain draws the lake at 85.5 m and the ground under the pavilion at 86 to 87.5 m, so shore and lake need a site grade and a water level at the measured heights."
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5dbaf1ad60d8756bf888154ab0ad63b3d4c51a3a99bdca055738064b87f020c8",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:391a79f7e706fe52df9e87cbd8d238653b23ee228e800f66bc30cc1b9e303816",
+          "camera": {
+            "eye": [
+              0,
+              3580.75,
+              0
+            ],
+            "look": [
+              0,
+              86.67,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5486a5d1f26e488a5682f19f5c248f533feb1f8a28a6be487370cc0f218ff0ee",
+          "camera": {
+            "eye": [
+              63.4032,
+              151.7012,
+              150.96
+            ],
+            "look": [
+              0,
+              86.67,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:60152483b2ded288b3e1260c6479be756fe012d05a18052d11f4d5ca7399b546",
+          "camera": {
+            "eye": [
+              -63.4032,
+              151.7012,
+              -150.96
+            ],
+            "look": [
+              0,
+              86.67,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7ca6d92e0742b57798a3587119dc84051d877650fd9597378f3c89ebf542b06e",
+          "camera": {
+            "eye": [
+              -18.4,
+              83.35,
+              -26.4
+            ],
+            "look": [
+              0.6,
+              85.05,
+              0.5
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:c0a3a6cb2c7c73b09ec6fa67c9fbd7381ee7210944e4b95527af522e6f24f2e3",
+          "camera": {
+            "eye": [
+              17.6,
+              82.85,
+              -6.2
+            ],
+            "look": [
+              4.4,
+              85.45,
+              -4.3
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:45ebde9ecca93a82d1cc9b41cb90a7a5a8ea8a358738f425489d1dbc799e049d",
+          "camera": {
+            "eye": [
+              17,
+              88.25,
+              19
+            ],
+            "look": [
+              0,
+              84.15,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6014471dd9bdf87766f6deaabee9e1671eab13f7a681d9060f99df8dd7afe1df",
+          "camera": {
+            "eye": [
+              -20,
+              99.75,
+              17
+            ],
+            "look": [
+              0,
+              84.35,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:79e9a43c658c199344eb025d1ca34db17158069eb8e8412973a831d8ea1dade7",
+          "camera": {
+            "eye": [
+              10.6,
+              82.45,
+              -14.6
+            ],
+            "look": [
+              4.6,
+              84.85,
+              -6.2
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/322820685 v7"
+    ],
+    "base": 80.75,
+    "baseR": 80.75,
+    "structure": 80.75,
+    "contacts": [
+      {
+        "maxGap": -0.7638333893230538,
+        "half": -1,
+        "probes": 71,
+        "below": 71,
+        "maxEmbed": 1.2900118827819824,
+        "minY": 80.05000305175781
+      },
+      {
+        "maxGap": -0.6455552606187211,
+        "half": 1,
+        "probes": 73,
+        "below": 73,
+        "maxEmbed": 1.2900118827819824,
+        "minY": 80.05000305175781
+      }
+    ],
+    "planetGaps": [
+      -1.2900118827819824,
+      -1.0811043525334298,
+      -0.16762010768206892
+    ],
+    "regionalGaps": [
+      -1.2900118827819824,
+      -1.0811043525334298,
+      -0.16762010768206892
+    ],
+    "grades": [
+      {
+        "name": "Taichung Park pond and pavilion island",
+        "hash": "sha256:bb1208a8b86dbfa42d18ff12daedbda926b77a7be05866f600ff1f7eef12d1fb"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27368-14118",
+      "hash": "sha256:cb9f15ec96c6e9f3bf4dedcd90f550e9eac976fc74163acbefdd3e30962fa113"
+    },
+    {
+      "path": "hd-15-27369-14118",
+      "hash": "sha256:34bf303a024b6fd5b1295beec9130007d34c289a72fb48c1e0ae3ef866d40baf"
+    },
+    {
+      "path": "world-13-6842-3529",
+      "hash": "sha256:eb79a4cf0e10ff32a8db89789b71afb2d664e14e8554cfe530c5e561f0fe0d05"
+    },
+    {
+      "path": "terrarium-14-13684-7059",
+      "hash": "sha256:9931094bdeb6e41116fd88001889bdcfb643652d3936bf5cb5eac13fad4027ec"
+    }
+  ],
+  "notes": "The two pointed roofs follow the stepped outline of way 322820685. The entry deck is on the island side and the balcony faces the lake. The archived 86.18 m water level covered most of the pavilion. The local outline sets both lake fragments to the 80.75 m midpoint of six ICESat-2 passes, leaving another pond with the same feature ID at 76.64 m. The island reaches 81.34 m under the 81.42 m deck. All 144 foot points reach both grids."
+}

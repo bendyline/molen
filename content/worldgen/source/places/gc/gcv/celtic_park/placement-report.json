@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.celtic_park",
-  "inputHash": "sha256:bf0cde95bc616994d979a7b431d5ae73d2c2ffe7f4eebef5f29427586382ce86",
-  "placementHash": "sha256:c7510a7989f01b14de558857982da9022a9eca1278c4b8dc5bd526fdecb8e7da",
+  "inputHash": "sha256:fd840bfa21a474443df6ecb0b89985a820409f68348ce17bb5363b5a30d68189",
+  "sourceHash": "sha256:02a257075ef56eda22f427c87935ef0986b49e2e701d51780af3652f39b53ada",
+  "runtimeHash": "sha256:33964c4985f21fa5dbd94d4d81aaf2be4891f89e7e7129f80addf4e2fa9ce39f",
+  "placementHash": "sha256:38b139514e815da55b8822df050f5e5b6a9a9813081a23291b4ed29443a5c51e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "celtic.park",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "celtic.park",
     "title": "Celtic Park",
@@ -251,15 +259,243 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -4.2073354,
-      55.8486943,
-      -4.2034946,
-      55.8507956
+      -4.207401094,
+      55.848672392,
+      -4.20348237,
+      55.850819359
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/193158442",
-    "note": "The origin is the middle of the pitch and +X runs along it to the Jock Stein Stand. The model replaces all the mapped stands and corners. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The origin is the middle of the pitch and +X runs along it to the Jock Stein Stand. The model replaces all the mapped stands and corners. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Selection bounds include the outermost vertices at all four detail levels with a 2 m margin. The building mask is unchanged."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a1cc9926552504cb6bbf57b6438e8019b2d88eaeddf8609b7ed8ff5b9451fc01",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:064eb0b132fc440b76e16c1a95c453a922912e3de0f4acde359019e251996b95",
+          "camera": {
+            "eye": [
+              0,
+              3526.3,
+              0
+            ],
+            "look": [
+              0,
+              40.58,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bf530b7e5d2fb5df784325ea9f8e6e728afc76ae4682624457d98f5bab5da39b",
+          "camera": {
+            "eye": [
+              133.25100349410556,
+              197.4458,
+              -371.7961621819863
+            ],
+            "look": [
+              0,
+              40.58,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:217ada38ce0789becdf355d1eb48ca981c84d6de26ae86e703b575b1c04ac37a",
+          "camera": {
+            "eye": [
+              -133.25100349410556,
+              197.4458,
+              371.7961621819863
+            ],
+            "look": [
+              0,
+              40.58,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:786049dc41609f54b7321cd2b31ccd13618e444cd13716359001802a9cfe09a1",
+          "camera": {
+            "eye": [
+              -238.95372917793338,
+              121.3,
+              38.74422940205264
+            ],
+            "look": [
+              0,
+              36.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:85e540f9e95e2f632961ac9fef0fe49f8c1fe1bb24fedee9bd1e035ef5e74af0",
+          "camera": {
+            "eye": [
+              -100.10474988794036,
+              38.3,
+              138.848979289993
+            ],
+            "look": [
+              -42.00995518662332,
+              40.3,
+              42.88547149347784
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1a16687b527513180b124cbb20084f75875587402e1c6dac3f048fa20551d072",
+          "camera": {
+            "eye": [
+              59.011929470397064,
+              56.3,
+              216.8354034289163
+            ],
+            "look": [
+              30.724851452471185,
+              42.3,
+              55.280950636033566
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:5fd4e7c8bf62dc53cd3a3cdf34e66bf35548e1757f84782fc1308b71ddf28172",
+          "camera": {
+            "eye": [
+              21.26659142057712,
+              38.3,
+              65.60283598557487
+            ],
+            "look": [
+              -2.467500907563526,
+              40.3,
+              -56.514701089815325
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:8d94b8cf7c5fea560b2709b165d289a356b757c226628033b410a7073217f646",
+    "features": [
+      "way 193158439",
+      "way 193158440",
+      "way 193158441",
+      "way 193158442",
+      "way 193158443",
+      "way 193158444",
+      "way 193158445",
+      "way 193158446",
+      "way 193158448",
+      "way 193158449",
+      "way 193158450",
+      "way 193158451",
+      "relation 16512125",
+      "way 1207843461"
+    ],
+    "base": 26.3,
+    "baseR": 26.3,
+    "structure": 26.3,
+    "contacts": [
+      {
+        "maxGap": -0.19996798038482666,
+        "half": -1,
+        "probes": 260,
+        "below": 260,
+        "maxEmbed": 1.1999679803848267,
+        "minY": 25.100000381469727
+      },
+      {
+        "maxGap": -0.19996798038482666,
+        "half": 1,
+        "probes": 259,
+        "below": 259,
+        "maxEmbed": 1.1999679803848267,
+        "minY": 25.100000381469727
+      }
+    ],
+    "planetGaps": [
+      -1.1999679803848267,
+      -1.1999679803848267,
+      0.000030875205993652344
+    ],
+    "regionalGaps": [
+      -1.1999679803848267,
+      -1.1999679803848267,
+      0.000030875205993652344
+    ],
+    "grades": [
+      {
+        "name": "Celtic Park",
+        "hash": "sha256:dda0a88abe72117f1c8c447d4982bf48f653087a43c88e27595e68c25a4d3466"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16000-10227",
+      "hash": "sha256:7d91d5b60316c0fe0d9a34d432f8da07fdeedcab06501f4633c8a2b8b6224447"
+    },
+    {
+      "path": "hd-15-16000-10228",
+      "hash": "sha256:e483f42fccca2aee058eaf885d0a4e103e21db6915a10eb2308b47e0c3c9dbb7"
+    },
+    {
+      "path": "hd-15-16001-10227",
+      "hash": "sha256:e05624b339161a29ac007ec193049b2a12745ac1532782db6dc0895390e08ee3"
+    },
+    {
+      "path": "hd-15-16001-10228",
+      "hash": "sha256:e8e61911c6ad69ebc115df66cfa8aae7729473bcba8600e3f1eed2b108e78591"
+    },
+    {
+      "path": "world-13-4000-2556",
+      "hash": "sha256:b8c1775c5e7b2e64915a4156ab79971f95d76343f76f28724032776640f6cf02"
+    },
+    {
+      "path": "world-13-4000-2557",
+      "hash": "sha256:0bd9eb1180083dbc0e5f68c40d2c86715b56e3904e5ebf935d18c287eed78902"
+    },
+    {
+      "path": "terrarium-14-8000-5113",
+      "hash": "sha256:763e765a80f811fecf91a2447ca05dd4c48841b24c92a8df8cf688c98afcdef8"
+    },
+    {
+      "path": "terrarium-14-8000-5114",
+      "hash": "sha256:4c15ebf6859cad65366fb994a7084ae539925c7cb74909cb69ea6935ad673183"
+    }
+  ],
+  "notes": "The mapped envelope includes the lower stand beside the red entrance and the rounded ends of the roof. The bowl is clear of adjoining buildings. All 519 low samples meet both terrain grids."
 }

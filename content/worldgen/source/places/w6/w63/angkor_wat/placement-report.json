@@ -4,24 +4,189 @@
   "inputHash": "sha256:a8f9d313749fdac8540cc2c6bf1217c0e205384097f1e8c1a54fd2deb3e54744",
   "sourceHash": "sha256:f562e79242aced23ff319f7a38ac183143e3182002b66960cc5d9eae25e6e879",
   "runtimeHash": "sha256:0854e5cdf1f79ee160f95ae67f2743e5105478fe059d7686500f2ba1cbce6db0",
-  "placementHash": "sha256:b3f84867102f337c1bf4130198daf100ad2468cf73f5f57968f60680941bde17",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:33377415a59eb302c09ae715816e14a8e39fdb06a83e901d27a25ce855d24d16",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "angkor-wat",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Outline checks give the minimum and maximum height above terrain at one-metre intervals on the mapped perimeter. Angkor Wat uses the west approach datum and low stonework. Bái Đính uses each hall floor and interpolates the gallery profile between consecutive mapped corners. Its way values measure the top of a stone plinth 45 cm thick. For the four point sites, the ranges measure the lowest source vertex in each occupied one-metre cell near the shrine floor. Used level 15 terrain with the road, water and site grades for the corrected planet views. The regional comparison uses the site grades alone. Original views are local reconstructions without road grading. The 513-sample window interpolates an initial grid of 257 samples per side. The Angkor vertex ranges also give the median for runtime vertices at most 8 cm above the datum. The oblique views omit road surfaces.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
   "checks": {
     "placement": "angkor-wat",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 28.7,
-    "groundAtAnchor": 44.17,
-    "siteGrades": [],
-    "planM2": 71688,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Angkor Wat, central galleries",
+      "Angkor Wat, western enclosure",
+      "Angkor Wat, eastern enclosure",
+      "Angkor Wat, east gate",
+      "Angkor Wat, northern enclosure",
+      "Angkor Wat, southern enclosure",
+      "Angkor Wat, processional axis",
+      "Angkor Wat, libraries",
+      "Angkor Wat, moat crossing",
+      "Angkor Wat, causeway platforms",
+      "Angkor Wat, west landing",
+      "Angkor Wat, gate landing"
+    ],
+    "siteGradeHash": "sha256:69b5d84e7f8217236e161bca14577926db02c4c0cf436c113827bc0b635d2e2b",
+    "localGradesHash": "sha256:4907aca90b6d49f45e1dff06c4fa941d3ac12de77f67796b1abb7e277d924bea",
+    "sizeMeters": 1740,
+    "samplesPerSide": 513,
+    "before": {
+      "baseMeters": 28.664,
+      "regionalBaseMeters": 29.097,
+      "vertices": 7304,
+      "planetGapMeters": [
+        -15.836,
+        -1.795,
+        6.184
+      ],
+      "regionalGapMeters": [
+        -15.994,
+        -1.116,
+        6.568
+      ]
+    },
+    "after": {
+      "baseMeters": 28.7,
+      "regionalBaseMeters": 28.7,
+      "vertices": 7304,
+      "planetGapMeters": [
+        -1.5,
+        -0.2,
+        0.01
+      ],
+      "regionalGapMeters": [
+        -1.5,
+        -0.2,
+        0.01
+      ]
+    },
+    "viewerFieldHash": "sha256:5c5dc511dd4d9b76b4f59a9704bab5a90e1efedd0600fb32a58170e7132beabf",
+    "viewerGapRangeMeters": [
+      -1.5,
+      0.01
+    ],
+    "outlineChecks": {
+      "way/39842240": {
+        "samples": 140,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/240011220": {
+        "samples": 137,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/1092292990": {
+        "samples": 700,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/1462271693": {
+        "samples": 164,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/1092279918": {
+        "samples": 137,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/502932535": {
+        "samples": 137,
+        "viewer": [
+          0,
+          0
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "way/471925578": {
+        "samples": 602,
+        "viewer": [
+          0,
+          0.1
+        ],
+        "regional": [
+          0,
+          0
+        ]
+      },
+      "all stonework": {
+        "samples": 847,
+        "viewer": [
+          -1.5,
+          0.01
+        ],
+        "regional": [
+          -1.5,
+          0.01
+        ]
+      }
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.31,
       "modelOutsideMapped": 0.69,
@@ -100,93 +265,98 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184612100072,
-        "osm": "way/240011240",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 32
-      },
-      {
-        "id": 35184612324989,
-        "osm": "way/240236157",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 19
-      },
-      {
-        "id": 35184612324990,
-        "osm": "way/240236158",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 140
-      },
-      {
-        "id": 35184818453176,
-        "osm": "way/446364344",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 151
-      },
-      {
-        "id": 35184391749054,
-        "osm": "way/19660222",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 3
-      },
-      {
-        "id": 35184818422273,
-        "osm": "way/446333441",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 1107
-      },
-      {
-        "id": 35184885768145,
-        "osm": "way/513679313",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 25
-      },
-      {
-        "id": 35184885768124,
-        "osm": "way/513679292",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 31
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.21,
-      "gapP95": 4.5,
-      "gapMax": 7.13,
-      "zeroMin": -15.47,
-      "zeroP50": -3.93,
-      "zeroMax": 8.63,
-      "floatingRimShare": 0.22
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 29.08,
-      "groundAtAnchor": 43.9,
-      "gapP50": -3.74,
-      "gapMax": 7.58,
-      "zeroMin": -16.27,
-      "zeroP50": -3.42,
-      "zeroMax": 9.08,
-      "floatingRimShare": 0.25
     }
   },
-  "notes": "A cutout takes away the plain buildings the model rebuilds: the central temple with its three galleries, porches and towers, the building on the terrace west of it, the two libraries by the causeway (ways 39842240 and 240011220), the western gate (way 1092292990, 2,293 m2) and the eastern gate. All of them lie under the model. The small Chey Non stupa behind the eastern gallery is not in the model and stays, which the simple setting would not have allowed; the monastery houses stay too. The overlap of 0.31 is low because causeway and enclosure wall are not mapped as buildings. Pending because of the terrain, which was measured over trees and roofs: along the western causeway it lies 3 to 8 m under the base, so causeway, western gate and the libraries hang in the air, while the eastern enclosure wall is covered by 3 to 13 m of ground and the south wall by up to 14 m. The island is flat in reality; the model expects ground near its base of 28.7 m."
+  "capture": {
+    "fixtureHash": "sha256:e9673477b71bd60ca39545d827326fad4f0519594b4dc13627737c6cd79e85aa",
+    "sourceTiles": [
+      {
+        "path": "world-13-6459-3787",
+        "hash": "sha256:6f5c62624d9cba34107acdf4e52199d03cef0872d0dd6615c6dd7cb32fe8bbf6"
+      },
+      {
+        "path": "world-13-6459-3788",
+        "hash": "sha256:987895538146aaedad2db622fcb961db94fa7bbec6831c08ac0ac1d2e174f13c"
+      },
+      {
+        "path": "hd-15-25837-15151",
+        "hash": "sha256:f467a894a7e106ee312327c20cb69f20cc7c75ed4e0815daefec9f41143cbd4c"
+      },
+      {
+        "path": "hd-15-25837-15152",
+        "hash": "sha256:78af9d3dee359ab42db2b3db42f7f9821a6ee0b907a4472f9eba8bc6be8fa423"
+      },
+      {
+        "path": "hd-15-25838-15151",
+        "hash": "sha256:6cc36aa986a8eaf47abe5ea2ca2f4c0db7bcded2eab2880ca2141e20017d1fca"
+      },
+      {
+        "path": "hd-15-25838-15152",
+        "hash": "sha256:ed4bc9902db0ccd4d00d338c2c7b5477b33c23acc188926aab1ef81da9aa9074"
+      },
+      {
+        "path": "14-12918-7575.png",
+        "hash": "sha256:5e58ed2a8314f7f528b872c74c61ea6f53b02baa007c75955dda53b85d75555a"
+      },
+      {
+        "path": "14-12919-7575.png",
+        "hash": "sha256:f43bbcbcf31e520c7e0d530835706be3609520fae4b8c4659d0c5c6b6d2b4663"
+      },
+      {
+        "path": "14-12918-7576.png",
+        "hash": "sha256:4a6ddbca2bbb97965f74db4d9ae69a6efe02bb2886735003fd4f29a0b84fb3a6"
+      },
+      {
+        "path": "14-12919-7576.png",
+        "hash": "sha256:dabecfb35b24a288bfb94705b61f8d59fb1570feecd724aa6b0569dcb4f4b45a"
+      },
+      {
+        "path": "vis-angkor_wat-terrain.json",
+        "hash": "sha256:c73bae147375dec9b2be48c1b049b195644afe434635dacf1d319e28d519f2dd"
+      },
+      {
+        "path": "vis-angkor_wat.json",
+        "hash": "sha256:4907aca90b6d49f45e1dff06c4fa941d3ac12de77f67796b1abb7e277d924bea"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:ae64b7a8cddbfd4495e8e7319827a74269f624f4d19adf2f9705518d68b28975"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:fcbe5401574af9a57f80e0bab2e8e200edaac5ec491e8c39e796ef37b97e4d78"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:16ca0f6e3d533a592ae108b1c609b9178b7d4c8e8f680413ad437fc0cf5941ba"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:19be2c6458bc248a28be85ea8faf4e5d93e7e03c6cb00c9554afe76ab322fff5"
+      },
+      {
+        "path": "entry.png",
+        "hash": "sha256:cfba2994d271b9a9bf19a5b6c10e229ea0a8f47409d92763f9766b84dfce3c26"
+      },
+      {
+        "path": "exit.png",
+        "hash": "sha256:3ec0ce87f9f3a7ef6b9c326a7202bc8ddb324e194f030bd1fac0df97b1362ae9"
+      },
+      {
+        "path": "detail.png",
+        "hash": "sha256:13f4d628a0c3fcfbc127f7437a66d87c9ef64db9bd54cd6dd48d3e4e66f401dd"
+      },
+      {
+        "path": "core.png",
+        "hash": "sha256:f88e13648f8c1ee8b98cdac74ffba902e98307428a085986040b0f34b08f2e63"
+      }
+    ]
+  },
+  "notes": "Kept the existing OSM-aligned cutouts for the galleries, gateways, libraries and temple. They leave the Chey Non stupa and the two monasteries alone. The 28.7 m west approach estimate now follows the stonework, with separate corrections for the four enclosure walls, libraries and narrow causeway including the projecting platforms. The interior ponds stay beyond the blends. Inspected both approaches, the north and south walls, the western libraries, central stairs and outline overlay. Rendered the mapped moat at approximately 21 m for context. Its actual tile levels vary. At the causeway the perimeter stands at most 0.1 m above the interpolated ground, within the buried stonework. No other placement is within 1.4 km of the graded area."
 }

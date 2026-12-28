@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yungang_grottoes",
+  "kind": "static-structure",
+  "title": "Yungang Grottoes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yungang_grottoes",
+        "output": "assets/places/wx/wx0/yungang_grottoes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:295dda99a98ea6ee555be6796e771ea8a81fad193ae75136939703d8953b8c36"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yungang_grottoes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-/** Original longitudinal fold study based on the Port of Yokohama's terminal plan. */
+/** Original longitudinal fold study using the OSM pier and open deck photographs. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -30,8 +30,8 @@ export const surfaces = {
   },
 };
 
-const timber = [0.62, 0.52, 0.43];
-const grass = [0.23, 0.43, 0.19];
+const timber = [0.29, 0.237, 0.19];
+const grass = [0.13, 0.285, 0.078];
 const apron = [0.54, 0.56, 0.54];
 const retained = [0.34, 0.37, 0.38];
 const rib = [0.19, 0.24, 0.25];
@@ -42,7 +42,7 @@ const up = [0, 1, 0];
 export const quayDeckMeters = 2.62;
 
 // Station, outer roof edges, inside lanes, and dry deck heights in the mean-sea-level frame.
-// The roof breaklines generalize the operator plan and GSI waterfront profiles.
+// The roof breaklines generalize the mapped pier, open photos and GSI waterfront profiles.
 const foldStations = [
   [
     -216.5,
@@ -299,7 +299,7 @@ function apronSlab(out) {
   for (let i = 0; i < perimeter.length; i++) {
     const a = perimeter[i];
     const b = perimeter[(i + 1) % perimeter.length];
-    const lower = ([x, , z]) => [x, 0, z];
+    const lower = ([x, , z]) => [x, -1, z];
     plate(out, 'quay', [a, b, lower(b), lower(a)], [a[2] - b[2], 0, b[0] - a[0]], retained);
   }
 }
@@ -356,7 +356,7 @@ function roofPanel(out, a, b, c, d, band, segment) {
       return;
     }
   }
-  const variation = 0.95 + 0.025 * ((segment + 2 * band) % 4);
+  const variation = 0.89 + 0.051 * ((segment + 2 * band) % 4);
   if ((band === 3 || band === 6) && a[2] >= 84 && a[2] <= 124) {
     // Low seating terraces flank the sunken event floor. Both ends meet the adjacent promenade.
     const slopedUp = band === 6;

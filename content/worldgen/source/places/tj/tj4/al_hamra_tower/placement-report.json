@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.al_hamra_tower",
-  "inputHash": "sha256:f044ee9094582eca54fb197bb4c46e71a1ccc077181dc2cb139df7c45613edf9",
+  "inputHash": "sha256:da007e2d108b85762835f451ef17c995ff5948913a0dc74b775112abe96901b5",
   "sourceHash": "sha256:59f5ca998d6ae6d4d3ef459aeacfdca2f7852cdddf7c25c9a063f5baa7eb9927",
   "runtimeHash": "sha256:805ed22542ac8a555869bf1e71ce2bcedc738bd4ad9d7ab78cd3ac9c0f9e201c",
   "placementHash": "sha256:02d125eb2a2cabc8d3b8d458a3d222b017a2b83e3eb1120d0b63f1c8017c857b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "al.hamra.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "al.hamra.tower",
     "title": "Al Hamra Tower",
@@ -62,71 +68,147 @@
     "source": "https://www.openstreetmap.org/way/188381326",
     "note": "Fresh OSM API on 2026-10-10 confirms exact Q557933 whole way 188381326; independently retained map-parts geometry is unchanged. Signed heading -0.16301785935 puts native +X east-southeast, +Z south-southwest and -Z north-northeast. Architectural Record printed page 152 site/lobby plans with north arrows independently establish the northern entry, southern shopping mall and eastern parking block. Printed page 150 sections establish the courtyard moving southwest at grade to southeast near the top; a coarse whole rectangle is not the occupied floor shape. Native Y=0 is reconstructed street entry; no measured local grade. Accept 2 m footprint / 1 degree reconstruction allowance. Separate shopping mall, parking block, neighbouring towers and road grade are outside this tower scope. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "al.hamra.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 OpenStreetMap buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the base, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "al.hamra.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": -9.3,
-    "baseElevation": 6.97,
-    "groundAtAnchor": 6.97,
-    "siteGrades": [],
-    "planM2": 3376,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.781,
-      "modelOutsideMapped": 0.1,
-      "centroidOffsetM": 4.8,
-      "buildings": [
-        {
-          "osm": "way/1456434410",
-          "id": 35185828523242,
-          "areaM2": 7372,
-          "covered": 0.42
-        },
-        {
-          "osm": "way/188381326",
-          "id": 35184560470158,
-          "areaM2": 3519,
-          "covered": 0.86
-        }
-      ]
+    "headingDegrees": -9.34024,
+    "siteGrades": [
+      {
+        "name": "Al Hamra Tower — level ground beneath the building",
+        "elevation": 7,
+        "gradeHash": "sha256:19043ce90f8510b6432d78507e83ee8467216cc7b47c8684b369a36f83480fd3",
+        "basis": "Use the anchor elevation from both terrain sources rounded to 7 m to level the tower base. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/1456434410",
+      "way/188381326"
+    ],
+    "siteWidthMeters": 194,
+    "ungraded": {
+      "base": 6.97249174,
+      "baseR": 6.99998438,
+      "structure": 6.97249174,
+      "modelMin": 6.97249174,
+      "modelMax": 419.56481934,
+      "planetGaps": [
+        -7.22567318,
+        -0.89575735,
+        0.60481988
+      ],
+      "regionalGaps": [
+        -4.92465959,
+        -0.91797215,
+        1.38659449
+      ],
+      "baseVertices": 1174,
+      "mappedParts": 2,
+      "nearby": 3
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.01,
-      "gapP95": 289.46,
-      "gapMax": 316.16,
-      "zeroMin": -7.29,
-      "zeroP50": -1.04,
-      "zeroMax": 0.62,
-      "floatingRimShare": 0.41
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 7,
-      "groundAtAnchor": 7,
-      "gapP50": 0.1,
-      "gapMax": 317.63,
-      "zeroMin": -4.99,
-      "zeroP50": -0.58,
-      "zeroMax": 1.43,
-      "floatingRimShare": 0.47
+    "graded": {
+      "base": 6.99998438,
+      "baseR": 6.99998438,
+      "structure": 6.99998438,
+      "modelMin": 6.99998426,
+      "modelMax": 419.59228516,
+      "planetGaps": [
+        -1.2e-7,
+        -1.2e-7,
+        0.07108104
+      ],
+      "regionalGaps": [
+        -1.2e-7,
+        -1.2e-7,
+        0.07108104
+      ],
+      "baseVertices": 1174,
+      "mappedParts": 2,
+      "nearby": 3
     }
   },
-  "notes": "A cutout takes away the mapped tower (way/188381326, 3519 m²) and the part of the mapped block round it (way/1456434410) down to the line of the tower's south wall. South of that line the same block is the shopping mall, 3500 m² of it in this view, which the model does not show; the plain setting would have removed it. The model stands exactly on the tower's outline. For the cutout the record now names its own anchor as the terrain reference, which leaves the height as it was. The ground is nearly right: on the north, where the entrance is, it lies 0.4 to 1.6 m above the floor, and on the south-east, towards the mall, the terrain climbs to 7 m above it. Only along the west side does the wall end 0.4 to 0.6 m above the planet terrain, for about 20 m, and up to 1.4 m above the regional one, because it has no foundation; 2 m would close it. The other marks are the canopy in the north, 5 to 7 m up, and the edge of the great cut in the south face."
+  "fixtureHash": "sha256:4e0bd61fa40f4faf7c5f25d3d6ec779141d37cf0751c107e4e961fc350813404",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20752-13584",
+      "hash": "sha256:b8e891d030881a5cc676ce28003d0f71c360e342477b912271599bbeb03b08cf"
+    },
+    {
+      "path": "world-13-5188-3396",
+      "hash": "sha256:05410cb18f3447c40c4a0380bdfc084c0f3a0e1e03cced43943497ed76bfc3ae"
+    },
+    {
+      "path": "terrarium-14-10376-6792",
+      "hash": "sha256:ec1f0da77bb4636ac046ba8f0fdba3452989130d724d5de83fe9219459123fa7"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:844f196662b32fd5a173317212608850ff9b93a31eb5fc3212b774af00c45605",
+      "camera": {
+        "eye": [
+          -87,
+          22.97249174,
+          35
+        ],
+        "look": [
+          0,
+          15.70249174,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:66d2634b6157416e629aa754adba2a168a4b8632c26e9684edf4dc04d1984236",
+      "camera": {
+        "eye": [
+          0,
+          1056.99998438,
+          0
+        ],
+        "look": [
+          0,
+          6.99998438,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:262464a47c3135464933779ab25af74451af5d8326cdf03e531da5e98fdb24d9",
+      "camera": {
+        "eye": [
+          -87,
+          22.99998438,
+          35
+        ],
+        "look": [
+          0,
+          15.72998438,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:94171a1061c21111ce0dbcb330e55db29f482a5418953922830e4aff5d6e6ea9",
+      "camera": {
+        "eye": [
+          -87,
+          22.99998438,
+          -35
+        ],
+        "look": [
+          0,
+          15.72998438,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan shows the rounded tower aligned to OSM way 188381326. The cutout leaves the shopping mall to the south on way 1456434410 and clears the part over the tower. The west obliques show the glass and pale stone sides seated continuously at 7 m. The first row of openings on the south wall is clearer above grade. The projecting northern canopy is above the base by design."
 }

@@ -18,7 +18,6 @@ const source = new URL(
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
   scope = read('review-scope.json'),
-  means = read('surface-means.json'),
   floor = frame.reconstruction.palaceFloorY;
 const palette = {
   plaster: '#e5d2bc',
@@ -83,12 +82,12 @@ export function pidhirtsiGround(x, z) {
     fit.datumMeters
   );
 }
-function writer(out, d) {
+function writer(out) {
   return (slot, polygon, direction) => {
     let p = polygon.map((v) => v.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((n, v, k) => n + v * direction[k], 0) < 0)
       p = p.toReversed();
-    const color = d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot];
+    const color = colors[slot];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -189,7 +188,7 @@ function nearby(h, r) {
 }
 function masonry(out, d, r, b, t, holes = [], slot = 'stone') {
   const hs = holes.filter((h) => nearby(h, r)).map((h) => prepareOpening(h, 0, d)),
-    face = writer(openingBuilder(out, hs), d);
+    face = writer(openingBuilder(out, hs));
   sides(face, r, b, t, slot);
   cap(face, r, t, slot);
   openingReveals(
@@ -202,7 +201,7 @@ function masonry(out, d, r, b, t, holes = [], slot = 'stone') {
     (p) => (typeof b === 'function' ? b(p) : b),
     (p) => (typeof t === 'function' ? t(p) : t),
     hs,
-    d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+    colors[slot],
   );
 }
 function wallLoop(out, d, r, width, inward, b, t, holes) {
@@ -507,7 +506,7 @@ function windowFrame(face, h, d) {
 }
 function palace(out, d) {
   const r = simplify(frame.geometry.outline, d === 0 ? 0.6 : 0.12),
-    face = writer(out, d),
+    face = writer(out),
     windows = windowDefinitions(d, r),
     top = (p) => (Math.abs(p[0]) > 17.6 && p[1] < 2.15 ? 25 : 23.5);
   wallLoop(
@@ -550,7 +549,7 @@ function rail(face, d, a, b, y) {
     box(face, 'trim', lerp(a, b, i / count), 0.22, 0.22, y + 0.15, y + 1.15);
 }
 function fort(out, d) {
-  const face = writer(out, d),
+  const face = writer(out),
     r = frame.reconstruction.lowerWings.outline,
     holes = [
       remember(pidhirtsiArches, gate, d),
@@ -695,7 +694,7 @@ function bridge(face, d) {
   }
 }
 function build(out, d) {
-  const face = writer(out, d);
+  const face = writer(out);
   fort(out, d);
   palace(out, d);
   roofs(face, d);

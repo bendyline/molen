@@ -1,0 +1,226 @@
+{
+  "id": "mount_olympus",
+  "title": "Mount Olympus",
+  "assetId": "molen.worldgen.structure.mount_olympus",
+  "quallaRank": 72,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 22.35,
+    "latitude": 40.084
+  },
+  "visualBrief": "The high Olympus massif in Greece. Mytikas and the neighbouring serrated ridge stand above the deeply cut northern basin and the eastern folds of the limestone wall.",
+  "referencePages": [
+    "https://qualla.com/a/mount-olympus-wp",
+    "https://qualla.com/mount-olympus/",
+    "https://en.wikipedia.org/wiki/Mount_Olympus",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2301/1549.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2302/1549.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9209/6197.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "scree": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sr/srp/mount_olympus/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The upper 5.4 × 5 km is centred near the story pin. The Mytikas buttress is sharpened around its published position to recover the 2,917.7 m summit lost to DEM smoothing.",
+    "Scree, notches and the transition from lower forest to bare limestone are interpreted using height and exposure. This is a snow-free view."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2700,
+      -1460,
+      -2500
+    ],
+    "max": [
+      2700,
+      257.70001220703125,
+      2500
+    ]
+  },
+  "size": [
+    5400,
+    1717.7000122070312,
+    5000
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186436,
+    "sha256": "sha256:8f3756cbc998b0fc35b56020323272acf3c7e3a6787bd282c22baeea998b3812"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3245.8876916593936,
+        2422.850006103516,
+        5294.17728198953
+      ],
+      "lookAt": [
+        0,
+        -601.1499938964844,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        668.4845578671615,
+        748.8500061035156,
+        6662.54789070166
+      ],
+      "lookAt": [
+        0,
+        -601.1499938964844,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1123.3796383486526,
+        7066.850006103516,
+        1091.042706837661
+      ],
+      "lookAt": [
+        0,
+        -601.1499938964844,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1460,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -601.1499938964844,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

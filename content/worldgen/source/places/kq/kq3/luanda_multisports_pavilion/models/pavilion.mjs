@@ -133,12 +133,12 @@ function sectionDeck(out, tier) {
     innerService,
     [
       [7.04, 0],
-      [23.45, 0],
+      [25.75, 0],
     ],
     n,
     shadow,
   );
-  for (const y of [7.16, 11.86, 16.1, 20.65]) {
+  for (const y of [7.16, 12, 17, 22]) {
     wall(
       out,
       'wall',
@@ -168,9 +168,9 @@ function sectionDeck(out, tier) {
     'membrane',
     roofEdge,
     [
-      [22.84, -1.12],
-      [23.55, -1.37],
-      [23.98, -2.32],
+      [25.14, -1.12],
+      [25.85, -1.37],
+      [26.28, -2.32],
     ],
     n,
     roof,
@@ -181,8 +181,8 @@ function sectionDeck(out, tier) {
     'metal',
     roofEdge,
     [
-      [23.6, -0.72],
-      [24, -0.81],
+      [25.9, -0.72],
+      [26.3, -0.81],
     ],
     n,
     lip,
@@ -216,8 +216,8 @@ function sailGallery(out, tier) {
       roofEdge,
       [
         [7.28, 0.0],
-        [14.85, 0.93],
-        [23.94, -0.02],
+        [16.8, 0.93],
+        [26.24, -0.02],
       ],
       tier.ring,
       canvas,
@@ -229,13 +229,13 @@ function sailGallery(out, tier) {
     const t1 = (i + 0.83) / count;
     const u = (i + 0.18) / count;
     const v = (i + 0.985) / count;
-    const middle = 15.1 + 1.15 * Math.sin((i * quarter) / 9.5);
+    const middle = 16.8 + 1.2 * Math.sin((i * 8 * Math.PI) / count);
     const outer = 1.4 + 0.27 * Math.sin((i * quarter) / 4.25);
     const backOffset = -0.56;
     const a = roofEdge(u, 7.34, 0.25);
     const b = roofEdge(v, 7.34, backOffset);
-    const c = roofEdge(t, 23.97, 0.14);
-    const d = roofEdge(t1, 23.97, backOffset);
+    const c = roofEdge(t, 26.27, 0.14);
+    const d = roofEdge(t1, 26.27, backOffset);
     const p = roofEdge(t, middle, outer);
     const q = roofEdge((t1 + v) / 2, middle, backOffset);
     const shade = tint(canvas, 0.89 + (i % 7) * 0.024);
@@ -281,7 +281,7 @@ function stair(out, { x, z, w, run, starter, landing, count, direction = 1, rota
 
 function entries(out, tier) {
   const count = tier.steps;
-  stair(out, { x: -1.8, z: 60.8, w: 38, run: 13.6, starter: 0.12, landing: 2.48, count });
+  stair(out, { x: -1.8, z: 60.8, w: 38, run: 7, starter: 0.12, landing: 2.48, count });
   stair(out, { x: 47.7, z: 0, w: 36, run: 8.4, starter: 1.83, landing: 2.48, count, rotate: true });
   stair(out, {
     x: -47.7,
@@ -349,16 +349,16 @@ function roofDeck(out, tier) {
     [23.5, -58],
     [-23.5, -58],
   ];
-  const bottom = central.map(([x, z]) => [x, 23.87, z]);
-  const top = central.map(([x, z]) => [x, 24.0, z]);
+  const bottom = central.map(([x, z]) => [x, 26.17, z]);
+  const top = central.map(([x, z]) => [x, 26.3, z]);
   loft(out, 'membrane', [bottom, top], roof, { cap: true });
-  const stride = tier.lights === 24 ? 1 : 2;
+  const stride = tier.lights === 32 ? 1 : 2;
   for (let i = 0; i < 4; i += stride)
-    for (let j = 0; j < 6; j += stride) {
-      const x = -25.6 + 17.0 * i;
-      const z = -37.4 + 15.05 * j;
-      box(out, 'metal', [x - 1.3, 23.98, z - 1.06], [x + 1.3, 24.1, z + 1.06], lip);
-      box(out, 'glass', [x - 0.99, 24.09, z - 0.81], [x + 0.99, 24.19, z + 0.81], skylight);
+    for (let j = 0; j < 8; j += stride) {
+      const x = -27 + 18 * i;
+      const z = -42 + 12 * j;
+      box(out, 'metal', [x - 1.3, 26.28, z - 1.06], [x + 1.3, 26.4, z + 1.06], lip);
+      box(out, 'glass', [x - 0.99, 26.39, z - 0.81], [x + 0.99, 26.49, z + 0.81], skylight);
     }
 }
 
@@ -368,11 +368,17 @@ function build(out, tier) {
   entries(out, tier);
   roofDeck(out, tier);
 }
-export const buildSkyline = outward((out) =>
-  build(out, { ring: 20, sails: 0, glass: 0, steps: 1, lights: 0, struts: false }), { maxTriangles: 1000 });
-export const buildDistrict = outward((out) =>
-  build(out, { ring: 40, sails: 78, glass: 31, steps: 4, lights: 6, struts: false }), { maxTriangles: 4000 });
+export const buildSkyline = outward(
+  (out) => build(out, { ring: 20, sails: 0, glass: 0, steps: 1, lights: 0, struts: false }),
+  { maxTriangles: 1000 },
+);
+export const buildDistrict = outward(
+  (out) => build(out, { ring: 40, sails: 78, glass: 31, steps: 4, lights: 8, struts: false }),
+  { maxTriangles: 4000 },
+);
 export const buildStreet = outward((out) =>
-  build(out, { ring: 64, sails: 156, glass: 86, steps: 8, lights: 24, struts: true }));
+  build(out, { ring: 64, sails: 156, glass: 86, steps: 8, lights: 32, struts: true }),
+);
 export const buildCloseup = outward((out) =>
-  build(out, { ring: 96, sails: 156, glass: 132, steps: 13, lights: 24, struts: true }));
+  build(out, { ring: 96, sails: 156, glass: 132, steps: 13, lights: 32, struts: true }),
+);

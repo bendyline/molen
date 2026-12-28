@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.dormition_cathedral_moscow",
   "inputHash": "sha256:f5c5c1f13773f76c341408277e97161e4fc8137af5edcfb8294bed5d39cea5a2",
+  "sourceHash": "sha256:fe5f99155fb38815511b9ccc153ed97ce9d2f051428ede11cc7731273f5ba728",
+  "runtimeHash": "sha256:dfb6fae58d3bdb0063b82a34b5e12a1ab245907ad81943d9904e2cee04436b6f",
   "placementHash": "sha256:fef2a425060a948ecba3d5fff89fb5d1584d912eb04306396368dac401dec946",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "dormition.cathedral.moscow",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "dormition.cathedral.moscow",
     "title": "Dormition Cathedral, Moscow",
@@ -85,5 +93,209 @@
     "source": "https://www.openstreetmap.org/#map=19/55.750933/37.617117",
     "note": "The central dome stands at the anchor; +X runs along the mapped walls to the apses. The site and Cathedral Square are graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c42e40d061efdf8b17703a6174c48cc47458300783c4729df8a933648965261e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:00ae4113a6bdb62a6e93ab5aa942ce4d810c586256d636159d54da601cba84bc",
+          "camera": {
+            "eye": [
+              87.3697993706066,
+              214.925,
+              107.19314650638796
+            ],
+            "look": [
+              0,
+              160,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:71fb9a2fa06a14336e2693ec2a72966cc147c321620e9ab27ce60ebce111c25b",
+          "camera": {
+            "eye": [
+              0,
+              955,
+              0
+            ],
+            "look": [
+              0,
+              160,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f5ca6f18f75c1b5cf867b2554a4489fab747688e9bae33238a7644831313c8fb",
+          "camera": {
+            "eye": [
+              87.3697993706066,
+              214.925,
+              107.19314650638796
+            ],
+            "look": [
+              0,
+              160,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:346367c9ca7759f44e1010b8dfb3b162767214743e1dba38893f3252ec91d404",
+          "camera": {
+            "eye": [
+              -87.3697993706066,
+              214.925,
+              -107.19314650638796
+            ],
+            "look": [
+              0,
+              160,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:4a3f3c5e3a9395ef5e57cbc4185501ea37df3c91cc597f823fdda2499a8305bd",
+    "base": 155,
+    "baseR": 155,
+    "structure": 155,
+    "contacts": [
+      {
+        "maxGap": -0.000030994415283203125,
+        "half": -1,
+        "probes": 120,
+        "below": 120,
+        "maxEmbed": 1.2000279426574707,
+        "minY": 153.8000030517578
+      },
+      {
+        "maxGap": -1.130575622206834,
+        "half": 1,
+        "probes": 191,
+        "below": 191,
+        "maxEmbed": 1.2000865327265728,
+        "minY": 153.8000030517578
+      }
+    ],
+    "planetGaps": [
+      -1.2000865327265728,
+      -1.2000279426574707,
+      -0.000030994415283203125
+    ],
+    "regionalGaps": [
+      -1.2000865327265728,
+      -1.2000279426574707,
+      -0.000030994415283203125
+    ],
+    "grades": [
+      {
+        "name": "Grand Kremlin Palace west court and return",
+        "hash": "sha256:a96380d8efbc9dc43a149775f75205d487d0f010fc7798aa94457c08948020f5"
+      },
+      {
+        "name": "Grand Kremlin Palace historic northwest return",
+        "hash": "sha256:36c37f737fab186de058a063b392ec747f28cbc62436a8c4834a4ae1b6402deb"
+      },
+      {
+        "name": "Grand Kremlin Palace southern terrace",
+        "hash": "sha256:c4cd845d6223dc606b767b526074c1efa5a38c67624f4cd0d6544b62912bf9d3"
+      },
+      {
+        "name": "Grand Kremlin Palace east arcade court",
+        "hash": "sha256:0b8ba8b03e402728c256bd2fe5cfda9b19241e5a267df4e950f858f3844f1b00"
+      },
+      {
+        "name": "dormition-cathedral-moscow",
+        "hash": "sha256:8d7aa6ea22ced1c4691d463cd9a3307e7586e272ab63746a3d31ab04dc6f50cb"
+      },
+      {
+        "name": "cathedral-square-moscow",
+        "hash": "sha256:39fe9f6143351f3800926225ff5b1751e3f4279faa0554ab01c4968ff5f8b8b7"
+      },
+      {
+        "name": "cathedral-of-the-archangel-moscow",
+        "hash": "sha256:a76a7de4e22f543326347423382aedeb030ca85d58e40f6881ed00151e042029"
+      },
+      {
+        "name": "spasskaya-tower-wall-north",
+        "hash": "sha256:4705c16ebd940ce93de94cab447d3a839e261ae6149efae01df856d0639c1834"
+      },
+      {
+        "name": "ivan-the-great-bell-tower-ground",
+        "hash": "sha256:2a8e604f75cdc738651ca934d970716723e836b1a6bfe663b8b0536f7f4d90dc"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19807-10244",
+      "hash": "sha256:dc5e4fb7eaa4700ee8e7331bcd7170dec0590e200130fa2ea4bc8d573ec5b61d"
+    },
+    {
+      "path": "hd-15-19808-10244",
+      "hash": "sha256:ed140f85194d84846d093ab07f4aa036402966b0e0750c606816ee8da225fea3"
+    },
+    {
+      "path": "world-13-4951-2561",
+      "hash": "sha256:b1d1d42a125e3030ce95e3f063afc136d0d611d532b52071b42e2698b75b38b6"
+    },
+    {
+      "path": "world-13-4952-2561",
+      "hash": "sha256:c79a6836c523916bd65bf5cd2d49698e0dcbdba806bcfbd5c8a070ba38d46385"
+    },
+    {
+      "path": "terrarium-14-9903-5122",
+      "hash": "sha256:a73c95d3fe645ac144769008726c9808ef115da72bb589082c29b42b6aa5e443"
+    },
+    {
+      "path": "terrarium-14-9904-5122",
+      "hash": "sha256:c0a29e12bf810256236f9401b47570caa72d5604d16c5c50b5318b6670487c5a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Dormition Cathedral, Moscow. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The dome footprints align in plan and the prominent painted portal faces the square. The neighbouring ranges remain beyond the walkways and all foundation samples seat on the existing terrace."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.church_of_st_john_the_baptist_parnell",
   "inputHash": "sha256:aee6ce75554e93f899a4feb477c202363374c261288a7a682015e895b04861b4",
+  "sourceHash": "sha256:1fee97b0057bbe223011a55d0db3c9b1f45c1a4a2e5eef12bbe9b94cd3d396e1",
+  "runtimeHash": "sha256:0beab75077686c8b5894e549a4e2b032c9684a8235804b76f6982b87495541fb",
   "placementHash": "sha256:56209467a0ab148658df2b96500b48a2f2e92b9445bc4e18e59067df2c7c4134",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "church.of.st.john.the.baptist.parnell",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "church.of.st.john.the.baptist.parnell",
     "title": "Church of St John the Baptist, Parnell",
@@ -61,5 +69,223 @@
     "source": "https://www.openstreetmap.org/way/331964378",
     "note": "Front square to the mapped long walls, facing Parnell Road. The mapped outline fits the wider rear part; the nave is 0.95 m narrower on each side, fitted in the photographs. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "church.of.st.john.the.baptist.parnell",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -62.57662,
+    "siteGrades": [
+      {
+        "name": "church-of-st-john-the-baptist-parnell-ground",
+        "elevation": 39.59,
+        "gradeHash": "sha256:297c2fdb033e2436e0586987a396d0bcf71b91e5899b89dbba7435f31c775c29",
+        "basis": "The photograph from the south-west shows the yard beside the church level with the pavement at the entrance; the tiles let it fall by more than two metres."
+      }
+    ],
+    "footprintWays": [
+      "way/331964378"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/331964378/history/7"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 111,
+    "graded": {
+      "supports": {},
+      "base": 38.64,
+      "baseR": 38.64,
+      "structure": 38.64,
+      "modelMin": 34.63999938964844,
+      "modelMax": 53.4900016784668,
+      "planetGaps": [
+        -4.950016617774963,
+        -3.795325466668146,
+        -1.8091120954338749
+      ],
+      "regionalGaps": [
+        -5.2754189870797745,
+        -4.4206620298480175,
+        -1.9500166177749634
+      ],
+      "baseVertices": 117,
+      "footings": [
+        -4.950016617774963,
+        -4.948307250403332,
+        -2.4033202425466698
+      ],
+      "highestPoint": [
+        -10.607318878173828,
+        1.3128585815429688
+      ],
+      "mappedParts": 1,
+      "nearby": 20
+    }
+  },
+  "fixtureHash": "sha256:98602bbca58ffd59768e63d754aeea62ec25540b1ec3fcbdaa4143e294b6a8ed",
+  "sourceTiles": [
+    {
+      "path": "hd-15-32292-19997",
+      "hash": "sha256:55ecfdf1ea5168c8e61c867cecfdf59b12d0b9dae7295ca056eb90a1b92d1d95"
+    },
+    {
+      "path": "world-13-8073-4999",
+      "hash": "sha256:a1eaa5446ab6d2b758eb71cc4f0c8d1a1ba2fdd7ff549255cc1230da568982c0"
+    },
+    {
+      "path": "terrarium-14-16146-9998",
+      "hash": "sha256:5e8b2c660091d7dc626432910f1196123bd7763c03418925177a32cc14c734cf"
+    },
+    {
+      "path": "church_of_st_john_the_baptist_parnell-bbox.json",
+      "hash": "sha256:618b820a51a8ae82eb7470cb1ddbb6205d84d0c390490acd544cdc044dacd5ed"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:457465891b28e79188cab36621f67601facb77815b866b6b55571a666f1f5f75",
+      "camera": {
+        "eye": [
+          0,
+          1088.64,
+          0
+        ],
+        "look": [
+          0,
+          38.64,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:ca619f34d207ab06b5e57e8ed6fc1258255d654844813389c5fbad36ba5a3f3a",
+      "camera": {
+        "eye": [
+          -28,
+          56.64,
+          40
+        ],
+        "look": [
+          0,
+          44.64,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:9bdce89e50c4175d8255e61776738007d60876c5fd96a35019f9fbeee9b3f3cb",
+      "camera": {
+        "eye": [
+          28,
+          56.64,
+          -40
+        ],
+        "look": [
+          0,
+          44.64,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:d24f5e3de72b959d080c7d1de701e09a36655d16c2716f0d9148947cd0378772",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:effe6c34483bf9de6f9e4f282739341fa0e0417e7f9cf8baa89adbfdbe82782b",
+          "camera": {
+            "eye": [
+              -28,
+              56.64,
+              40
+            ],
+            "look": [
+              0,
+              44.64,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:c46b08db88a6071b3079ff613feded6e26789310564ce3a708c944c40a9f462f",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:bc8716390ea8a93c68451fba1905a3ababa4352fb27fe79b3863c65a72fa7e55",
+          "camera": {
+            "eye": [
+              -28,
+              56.64,
+              40
+            ],
+            "look": [
+              0,
+              44.64,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:68adbe03dcd7b29cbaa2117aa07e7b721cd3c5aaa939060e133174646f2ea0a1",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:1239327f3d30eff9ddb014af0f09740e8365c7df50b5be2a0e1e43f44cd7074a",
+          "camera": {
+            "eye": [
+              -28,
+              56.64,
+              40
+            ],
+            "look": [
+              0,
+              44.64,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:8b1b989dbe7e23c5a963ddeaceeb331df07a0f4767f5f3cee92cce6b453b502a",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:ca619f34d207ab06b5e57e8ed6fc1258255d654844813389c5fbad36ba5a3f3a",
+          "camera": {
+            "eye": [
+              -28,
+              56.64,
+              40
+            ],
+            "look": [
+              0,
+              44.64,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Way 331964378 v7 locates the long nave and wider rear return. The entrance faces Parnell Road at the graded pavement. The plinth deepens toward the downhill end on Denby Street and remains seated across both grids. The neighboring roofs are preserved at all levels."
 }

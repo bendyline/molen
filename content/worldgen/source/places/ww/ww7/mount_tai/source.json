@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_tai",
+  "kind": "static-structure",
+  "title": "Mount Tai",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_tai",
+        "output": "assets/places/ww/ww7/mount_tai/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:346b12c0fc59bade26982b956081c5d767e318d7bbbf7f9b061e9df5cce09364"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_tai",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

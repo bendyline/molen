@@ -24,3 +24,7 @@ The main sanctuary of the Naiku, Ise's inner shrine, as rebuilt in 2013 on the w
 - The mapped outer gate is about 10 m farther in than the mapped fence it belongs to; the fence is drawn through the gate.
 - Colours show timber and thatch some years after the rebuilding. The hangings before the gates, lanterns, notice boards and guards are left out.
 - The World's ground here is the top of the forest, some 8 m too high; the courts are set level with it, 1.5 m of fall is kept of the real four and the stairs come down 3.2 m.
+
+## Preview ground
+
+The preview samples the [Qualla world 2026-10 height grid](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13. It applies the ise-shrine-courts correction in Earth site-grades.json. The 513 by 513 grid spans 218 m, rotated to the model axes and relative to 36 m above sea level. The placement report records the source tile hashes and the two height checks.

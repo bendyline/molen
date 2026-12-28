@@ -159,7 +159,7 @@ function building(out, b, d) {
     }
     return;
   }
-  prism(out, 'wall', p, bottom, top, west ? 'cream' : 'light');
+  prism(out, 'wall', p, bottom, top, west ? 'cream' : d === 0 ? 'roof' : 'light');
   const raised = main ? 0.64 : b.height > 3 ? 0.25 : 0.05;
   if (d === 0 && main && west)
     prism(out, 'roof', roof, top - 0.13, top + 0.08, west ? 'roof' : 'blue');

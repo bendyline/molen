@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_09",
-  "inputHash": "sha256:a2dede81f8cf35e531ff6410d007f21fbef66ebb2250fc61ba460f2b016b74e1",
-  "sourceHash": "sha256:dc0f9f6163d57bcb985d7217c89409eb081b8ad40e587ce50ac8d4ceb4fca0c1",
-  "runtimeHash": "sha256:7c7ffeea9abb8311e181a5cff76f00d8d17be56d9a77864f12b7166c8c00d908",
-  "placementHash": "sha256:296c58b958d00baaffa8242e1e9c4a428d2a72df5cc66405b4bedd3aaf4fe942",
+  "inputHash": "sha256:ffb6a48de27e19ca9d5338b1572da7c20cabf89f36cacf0ad570159b062d9c94",
+  "sourceHash": "sha256:adb752cee7194a7babd671ea0b5bffd0f94758892a1c0091d803a60e41d24de2",
+  "runtimeHash": "sha256:33f64ff0e68467af359a8734c5966a82367be654811d2dae2caf560be7d533b5",
+  "placementHash": "sha256:47f6910d73dba117a7ef0768b5bba05b9ec2096ef59aaa13a2bf4f5f14121e8c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.09",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.09",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 09",
@@ -679,61 +685,80 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: ICESat-2 laser passes (ATL03) hit the decks at 12.3 m 180 m from the south end and at 16.7 to 17.5 m near 970 m, on the way up. The rise of 2.0 percent beyond that is an estimate up to the navigation span. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.09",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected current shared-material views with bounded placement on flat ground. Checked anchor and heading against the OSM map frame. Transformed both layout centerlines to the assembly frame and measured distance to the stored Protomaps zoom 15 lines. Compared adjacent lane endpoints and sampled the two open terrain grids at regular pier centers. Water coverage comes from the previous site survey of the same footprint. The elevation samples describe the water surface, not seabed depth. Sources and measurement limits are in the parent reference-observations.json and README.",
+  "capture": {
+    "command": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=sheikh_jaber_al_ahmad_al_sabah_causeway_main_09 --target-only --bounded-placement --reflections --adaptive-clipping --out-dir .artifacts/reviews-jaber",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "captureReportHash": "sha256:b9ac2e43f39fe613b1ac763351de4c01cf6b6712591a92913031051fb1e82fda",
+    "inspectedFrames": [
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:1324eb3a402b686a315fae29230e2734003c669eb9411aa6ae1462f2437f955d"
+      },
+      {
+        "path": "shots/shared/section.png",
+        "hash": "sha256:f17c7cc896d335e442dd3ef8c86a39831fcddc11ea4596c75c44c60a1a9e23b6"
+      },
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:4c142a313e4c986b16e5594066987ea9da7c36e3b7b1ea1df7b64efa2a24a397"
+      }
+    ]
+  },
   "checks": {
-    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.09",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 51.8,
-    "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 50378,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 3,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "axisMaxM": 0,
+    "deckM": [
+      12.361,
+      26.155
+    ],
+    "ends": [
+      [
+        "main_08",
+        0,
+        0
+      ],
+      [
+        "navigation_span",
+        0,
+        0
+      ],
+      [
+        "main_08",
+        0,
+        0
+      ],
+      [
+        "navigation_span",
+        0,
+        0.0001
+      ]
+    ],
+    "piers": 48,
+    "footM": [
+      -7.4,
+      -7.4
+    ],
+    "planetM": [
+      0.076,
+      0.076
+    ],
+    "regionalM": [
+      0,
+      0
+    ],
     "waterShare": 1,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 11.57,
-      "gapP95": 21.24,
-      "gapMax": 22.27,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": -0.08,
-      "floatingRimShare": 1
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 11.64,
-      "gapMax": 22.34,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 1
-    }
+    "osm": [
+      35184844573950,
+      35185059492620,
+      35185059492600,
+      35185059492640,
+      35185059492610,
+      35185059492630
+    ],
+    "endsOrder": "First carriageway start and end, then second start and end. Each tuple gives adjacent section, horizontal separation and height difference in metres.",
+    "osmSource": "© OpenStreetMap contributors via Protomaps, ODbL 1.0. IDs from map-frame.json."
   },
-  "notes": "Plan opened: the climb to the navigation span, from 9.06 m at main_08 to 25.46 m, within 1.5 m of way 687403816 and over open water. The joint with main_08 closes; at the navigation span the deck there lies 0.08 m higher, without a gap. The red double line in the upper half is the slit between the two decks. All 48 piers reach well below the water. No other road touches the piece."
+  "notes": "The gap between the decks stays open up the rise to the high span. Taller piers carry the rising end. The deck profile spans 12.361 to 26.155 m above sea level. The paired centerlines meet main_08 and navigation_span within 0.01 m in plan and 0.001 m in height in the authored layout. All 48 regular pier bases at −7.4 m extend below both sampled surfaces. Foundation depths and pier spacing are estimates."
 }

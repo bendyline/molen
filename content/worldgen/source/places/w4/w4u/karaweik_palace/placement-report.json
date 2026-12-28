@@ -1,0 +1,272 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.karaweik_palace",
+  "inputHash": "sha256:6b52ed9190996ebfe19970bc3813b3c26167641903f7c2ca7c04364b5e1505b2",
+  "sourceHash": "sha256:2fb3826685a1a5315ff7185a2c2d1fa5b6d70a216a664ac54045053d913c3d2f",
+  "runtimeHash": "sha256:b5669f84a5c432f9f53be98315e3f4ba6be3a946d00000e62ad49a51ee711d59",
+  "placementHash": "sha256:908c5c89a301be3eff769cf1f9031cca54c3fd9fd2f90ebf4b265d172441e277",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "karaweik.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "karaweik.palace",
+    "title": "Karaweik Palace",
+    "asset": "molen.worldgen.structure.karaweik_palace",
+    "anchor": [
+      96.16798,
+      16.79523
+    ],
+    "heading": -1.7455,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/117381678",
+    "note": "OSM way 117381678 identifies the twin barge pavilion. Its long side sets the west-northwest prow direction and approximately 82 m length. The base follows the staged surface of Kandawgyi Lake.",
+    "elevation": 18.589,
+    "minLevel": 15,
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "featureIds": [
+        "way/117381678"
+      ],
+      "names": [
+        "Karaweik Palace"
+      ],
+      "scope": "OSM way 117381678 identifies the twin barge pavilion. Its long side sets the west-northwest prow direction and approximately 82 m length. The base follows the staged surface of Kandawgyi Lake."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid. Oblique views omit roads and neighboring buildings. A separate water plane is included for Karaweik Palace. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/117381678",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "OSM way nodes and named feature tags from the public API. OSM way 117381678 identifies the twin barge pavilion. Its long side sets the west-northwest prow direction and approximately 82 m length. The base follows the staged surface of Kandawgyi Lake."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9fa46761b7eeed32a62619463a1ad8e1875b7c5f4836d54517bd9f06fddcf941",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:1e9a10a87054670144db39a1dc3efc9b0661859fe394102f284778f767d21eb0",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:0a89b5a4cf08621d525c7018c2d193386446696af904a64ab865489953627758",
+          "camera": {
+            "eye": [
+              0,
+              1068.589,
+              0
+            ],
+            "look": [
+              0,
+              18.589,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6a1a2ff6b3e327055e9a07e132f75e9682e3e7eecc4e06c74c419b44c0be746b",
+          "camera": {
+            "eye": [
+              -91.99174476841631,
+              44.589,
+              43.675151911155965
+            ],
+            "look": [
+              0,
+              26.589,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:becb9b6a902fb8ebbf16dbaa925154a94dac396fb2619faffd08a7d27f38f536",
+          "camera": {
+            "eye": [
+              89.1531069457908,
+              42.589,
+              -39.098894126463335
+            ],
+            "look": [
+              0,
+              29.589,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:47b5c08379d27a7baedf296750e18b0785fff00e54fffa050dd95be9f9581512",
+          "camera": {
+            "eye": [
+              -75.19076738999178,
+              21.589,
+              -11.240484834034081
+            ],
+            "look": [
+              -25.604230302985115,
+              29.589,
+              -4.519224556458635
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:f0f423acb0d1f8a99b5d3444d630ffb431ae06da852c0e77c58be04b99e59160",
+          "camera": {
+            "eye": [
+              65.92364203526002,
+              23.589,
+              -34.05985056935657
+            ],
+            "look": [
+              23.634674125832415,
+              26.589,
+              4.17159189826951
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:f95b7c6e7778486314bf4e810a4255600d35a65ff0a3d079c5ff0268ffbca6ff",
+          "camera": {
+            "eye": [
+              -12.281752821965906,
+              99.589,
+              29.311406442204927
+            ],
+            "look": [
+              0,
+              26.589,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:24a424969beffcb7fc650300463b1659209162b4158d16db5032ce3df35152cf",
+          "camera": {
+            "eye": [
+              -18.712956998464733,
+              23.589,
+              65.7481957195299
+            ],
+            "look": [
+              -2.954334265729052,
+              27.589,
+              -0.5214489872836887
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [],
+    "headingRadians": -1.7455,
+    "base": 18.589,
+    "baseR": 18.589,
+    "structure": 18.589,
+    "baseVertices": 780,
+    "planetGaps": [
+      -1.190299378395082,
+      -1.1002993450164809,
+      -0.4390846269960207
+    ],
+    "regionalGaps": [
+      -6.162312620921341,
+      -4.439173489380494,
+      -4.136580378585393
+    ],
+    "waterSamples": [
+      17.907884892168,
+      18.823702155448586,
+      20.64564824104309
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6284-3708",
+      "hash": "sha256:573428af0b576ce9f50d0eb32a81295225ea35712d17e2c168e82733d671a90f"
+    },
+    {
+      "path": "hd-15-25137-14832",
+      "hash": "sha256:e5d275939d7b339b87852a15a5e243a6397819e04dbd07ad2b8485432cb47ed6"
+    },
+    {
+      "path": "14-12568-7416.png",
+      "hash": "sha256:229ffc1330571a943e26cbe462875944f4dbc1f78a5d9d6335e60558e0af5efd"
+    },
+    {
+      "path": "osm7-117381678.json",
+      "hash": "sha256:12bcd0ff924a1db963fd02a75e79b49f8db94b6a2887820cca33d000fa43fdaf"
+    },
+    {
+      "path": "karaweik_palace-stage15.json",
+      "hash": "sha256:9e36a057527940f3ccd1532373270d2242af064c6347328017f458608aab76d5"
+    },
+    {
+      "path": "karaweik_palace-stage15.json",
+      "hash": "sha256:9e36a057527940f3ccd1532373270d2242af064c6347328017f458608aab76d5"
+    },
+    {
+      "path": "d8-stage.mjs",
+      "hash": "sha256:86a4401878769ac8ef45a71734d5f53e5120352fb6f83a7490568615798a1a0b"
+    },
+    {
+      "path": "vis-karaweik_palace-terrain.json",
+      "hash": "sha256:bb0d035e4f4d22b22946323981bb1fb2a251fd90d14c57a90c134631b8d8a022"
+    },
+    {
+      "path": "vis-karaweik_palace.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The twin hulls follow the long sides of OSM way 117381678 at −1.7455 radians. They point west-northwest and remain separate from the shore. No building needs to be removed. Both feet pass through the staged surface of Kandawgyi Lake at 18.589 m and into the lakebed. The regional grid has no explicit water cut and is used only for the lower support check. The shore walk and landing remain outside the model."
+}

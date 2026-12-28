@@ -28,3 +28,7 @@ The European Southern Observatory's Very Large Telescope on Cerro Paranal in the
 - All telescopes are closed as by day; which way each enclosure faces, and where the four auxiliary telescopes stand, changes from day to day.
 - Rails, fences, the wind screen, the laser stations and small instruments are left out; the station lids are placed by eye along the tracks.
 - The control building shows two plain bands of windows on the ocean side.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 11 after applying very-large-telescope-summit. The grid follows the model axes and measures metres relative to 2635 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.

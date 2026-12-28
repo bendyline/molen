@@ -5,6 +5,12 @@
   "sourceHash": "sha256:61cf21c5bf16a87254076fb19933f193888cbe3ad4b121e93fd049b16f1b05cb",
   "runtimeHash": "sha256:46eb4c94e672a3c55972d4d4cea4c65a799f6063ef9573910cc9e74b300adfcd",
   "placementHash": "sha256:a79fa545aa15e06d1cec4cf0c6f51da20c88dde1f7f8f7c56c90d211440c378f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "karnan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "karnan",
     "title": "Kärnan",
@@ -27,79 +33,154 @@
     "source": "https://www.openstreetmap.org/way/236992894",
     "note": "Native-X faces southwest toward the city/sea; native-Z is the northwest privy side; native+Z southeast. Exact-Q1779457 way236992894 contains the asymmetric stair-turret projection. Hikuin19 article p43 explicitly names southwest principal facade/stair turret and northwest privy; inspected Fig2 plan and current2015/2025 exterior photos agree. Heading0.909308291221rad follows the mapped long edge, not a surveyed azimuth;±3degree map/photo estimate. Static restored exterior: main34.5m battlements and approximately15m plan are city/preservation documented;38.5m turret,44.08m mast,5.8m threshold and minor openings are photographic proportions. Original detailed source is preserved. Current collar-wall remnants and timber approach are approximate plan/photo reconstructions, not surveyed ruins or terrain. Shared brick provides canonical repeating joints with original weathering in the detailed source; no scan or copied individual brick repair. Browser skyline uses facade marks, district omits subpixel putlog holes, street uses original flat dark marks, close-up retains physical putlog/window recesses. Small roof paving joints are averaged into an intact floor. Hidden interiors, archaeological predecessor, distant Terrace Stairs, landscape and temporary visitor equipment are excluded. Host must fit terrain contact locally. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "karnan",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Compared the south view before grading with the corrected plan and both sides. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "karnan",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 52.1,
-    "baseElevation": 33.8,
-    "groundAtAnchor": 33.8,
-    "siteGrades": [],
-    "planM2": 304,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.868,
-      "modelOutsideMapped": 0.13,
-      "centroidOffsetM": 0.6,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.868,
+        "modelOutsideMapped": 0.13,
+        "centroidOffsetM": 0.6,
+        "buildings": [
+          {
+            "osm": "way/236992894",
+            "id": 35184609081726,
+            "areaM2": 267,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/236992898",
+            "id": 35184609081730,
+            "areaM2": 13,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/236992894",
-          "id": 35184609081726,
-          "areaM2": 267,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/236992898",
-          "id": 35184609081730,
-          "areaM2": 13,
-          "covered": 1
+          "id": 35184412545679,
+          "osm": "way/40456847",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 8
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Kärnan — level ground beneath the building",
+      "anchor": [
+        12.697479224,
+        56.04827929
+      ],
+      "heading": 0.909308291221,
+      "bounds": [
+        -26,
+        -23,
+        25,
+        23
+      ],
+      "blend": 20,
+      "elevation": 33.8,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u3/u3c/karnan/placement-report.json",
+      "basis": "The keep, stair turret and low surrounding wall have a common flat base. Set the court to 33.8 m from the local anchor heights of 33.8 and 33.7 m, keeping the drop outside the court. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 108,
+    "original": {
+      "base": 33.795103430747986,
+      "baseR": 33.69854390621185,
+      "structure": 33.795103430747986,
+      "modelMin": 33.795103430747986,
+      "modelMax": 77.87510526180267,
+      "planetGaps": [
+        -1.3170991833926564,
+        0.028191721355142363,
+        1.0274218916629252
+      ],
+      "regionalGaps": [
+        -1.1552364053823112,
+        0.08784009728719866,
+        0.9754363066770111
+      ],
+      "baseVertices": 14175,
+      "mappedParts": 2,
+      "nearby": 2
+    },
+    "corrected": {
+      "base": 33.800020813941956,
+      "baseR": 33.800020813941956,
+      "structure": 33.800020813941956,
+      "modelMin": 33.800020813941956,
+      "modelMax": 77.88002264499664,
+      "planetGaps": [
+        0,
+        0,
+        0.005730087403208017
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0.005730087403208017
+      ],
+      "baseVertices": 14175,
+      "mappedParts": 2,
+      "nearby": 2
+    },
+    "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
+    "inspected": [
       {
-        "id": 35184412545679,
-        "osm": "way/40456847",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 8
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:e1d7dc57105e64f8c1336fdd62e5894b69550d6e205ef4c0c113b146aa4eb5b6"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:37615ca60088f3dcce3dcc07a3021115f2ffd7e1874712978c324546766244c0"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:0072ba0ae601fb1ab59062a27d6ba9e94d6f6dc2c6582eb7a6530d8ef1dced69"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:d19370448cfda5fe72457767242d9abe5da032141c7d3082f9d437dd1676e94d"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.09,
-      "gapP95": 0.84,
-      "gapMax": 1.03,
-      "zeroMin": -1.32,
-      "zeroP50": 0.09,
-      "zeroMax": 1.03,
-      "floatingRimShare": 0.34
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 33.7,
-      "groundAtAnchor": 33.7,
-      "gapP50": 0.15,
-      "gapMax": 0.98,
-      "zeroMin": -1.16,
-      "zeroP50": 0.15,
-      "zeroMax": 0.98,
-      "floatingRimShare": 0.35
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-17539-10195",
+        "hash": "sha256:89fc734f0b2fb9618d2b18f157609eb925e33f5c130072e153f3e3bcb6077a81"
+      },
+      {
+        "path": "world-13-4384-2548",
+        "hash": "sha256:039c22884bc6b4ccf4cd53eb3c2b6d5e9ab2ef7277fb5995a1d9e69345ec7e94"
+      },
+      {
+        "path": "terrarium-14-8769-5097",
+        "hash": "sha256:389b453652efdd51b07c551de771729f027abc3be6748249c1fd840fb6a5baaf"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped keep (way 236992894, 267 m²) and its stair turret (way 236992898, 13 m²) go and the model stands on them, turret in the southwest, overlap 0.868, centres 0.6 m apart; what reaches past the outline are the low remains of the collar wall around it and the timber approach, which meets the mapped steps. Nothing else is mapped on the hill. The base does not follow the slope: the model is flat below, while the ground falls from 1.3 m above its zero level in the east to 1.0 m below it in the southwest. The keep, the turret and the collar wall hang 0.3 to 1.0 m free on the south and west sides (34 % of the rim), the side of the entrance, and the collar wall is covered in the northeast. Both terrains agree. A foundation 1.5 m deep and a collar wall that follows the ground are needed."
+  "notes": "The keep follows way 236992894 with the projecting stair turret on the southwest at way 236992898. The timber entrance points through the collar opening toward the mapped steps. The low east wall that disappears into the hillside in the original south view is now visible, and the north view confirms that the far wall sits on the same level as the keep."
 }

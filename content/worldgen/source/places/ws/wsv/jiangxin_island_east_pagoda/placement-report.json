@@ -1,0 +1,386 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jiangxin_island_east_pagoda",
+  "inputHash": "sha256:f5dd47a722bd89632e02d349f36994cdcd32eb91b88e635a414606574e37cfc7",
+  "sourceHash": "sha256:b80e7a02b85c0da1bc6b9b6780068627b0fcf91d2ad55d8e1d96a1f4a435e604",
+  "runtimeHash": "sha256:6772000dea032341c9fc4f537a1169089a1e9112b579377b7d84a850ee40b9fd",
+  "placementHash": "sha256:a67ea7a7af2813c4caa82f2182bad05440a6b1c06d89b3c666c45dda82c4170b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "jiangxin.island.east.pagoda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "jiangxin.island.east.pagoda",
+    "title": "Jiangxin Island East Pagoda",
+    "asset": "molen.worldgen.structure.jiangxin_island_east_pagoda",
+    "anchor": [
+      120.6445008,
+      28.0304581
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "node/1941233415",
+      "names": [
+        "Jiangxin Island East Pagoda",
+        "East Pagoda of Jiangxin Islet",
+        "江心屿东塔",
+        "东塔"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/node/1941233415",
+    "note": "Center the east pagoda on the named OSM point at the summit. Approximate the faces with a cardinal axis.",
+    "elevation": 12.7,
+    "buildingCutout": {
+      "outline": [
+        [
+          -5,
+          -5
+        ],
+        [
+          7,
+          -5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          -5,
+          8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Cover only the small archived building containing the East Tower node."
+    },
+    "bounds": [
+      120.644409208,
+      28.030368268,
+      120.644592392,
+      28.030547932
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/node/1941233415",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Center the east pagoda on the named OSM point at the summit. Approximate the faces with a cardinal axis."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b3f11f32bc9c01219f9032c59ff4ac2caecbc698c23c5de610102d3a3b10a114",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71e06f04eb7f200ee2efcb9197a9a837a4d47727cc0d9f515693c8a7474e6097",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:4319fc96aa1aaa19eded6844a89c0f341709a7f7b0a500dceb19c5c00291215b",
+          "camera": {
+            "eye": [
+              36.37254250049591,
+              36.02470122337341,
+              47.083656578063966
+            ],
+            "look": [
+              -0.03234660625457764,
+              18.873953466415404,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:db16c0ada1eff8e65595b6dd6edaa43e80afb3867ca5cae85af1b796c4345a8a",
+          "camera": {
+            "eye": [
+              0,
+              1062.7,
+              0
+            ],
+            "look": [
+              0,
+              12.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c6d97ae0448df799a93d87a87495fa05ed94f5bbbd7db5feebc61ed3a35efe24",
+          "camera": {
+            "eye": [
+              36.37254250049591,
+              43.76550537109375,
+              47.083656578063966
+            ],
+            "look": [
+              -0.03234660625457764,
+              26.61475761413574,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0cad3de6eb98b45c26ea4cb066da94d203b1f9a3554474672722b87b59530512",
+          "camera": {
+            "eye": [
+              -34.98104014873505,
+              48.29589157104492,
+              -53.87923587799073
+            ],
+            "look": [
+              -0.03234660625457764,
+              22.407970428466797,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:47cf42a5ecbcb6d48d7bb7e1fa76f05783a28a1a64ea4a8929c8afea68c4f1b1",
+          "camera": {
+            "eye": [
+              5.3999999999999995,
+              14.7,
+              36
+            ],
+            "look": [
+              0,
+              22.7,
+              2.5
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:8cd139dbd0a9fdc9b42a44d8210a6302a0ad926050bf787da3cf39aef99989e9",
+          "camera": {
+            "eye": [
+              -36,
+              14.7,
+              -21.599999999999998
+            ],
+            "look": [
+              -2.25,
+              22.7,
+              -1.25
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:4931d3b117502fe75540e664123bc70fcacc1deb53b91b7e798b47891fcc942d",
+          "camera": {
+            "eye": [
+              9,
+              100.7,
+              -18
+            ],
+            "look": [
+              0,
+              17.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:334fd3d3642728ee4c0019748d27a418df843966c73d3c6cda3113876573c5fe",
+          "camera": {
+            "eye": [
+              36,
+              14.7,
+              14.4
+            ],
+            "look": [
+              2.5,
+              22.7,
+              1.25
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      8841473297814581
+    ],
+    "bottomRanges": [
+      [
+        -1.9969309600280667,
+        -1.9887903890327152,
+        -1.982581177831662
+      ],
+      [
+        -1.9999767541885376,
+        -1.9999767541885376,
+        -1.9999767541885376
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3.25,
+        0,
+        -0.003,
+        0
+      ],
+      [
+        -3.25,
+        0,
+        -0.007,
+        0
+      ],
+      [
+        0,
+        3.25,
+        -0.006,
+        0
+      ],
+      [
+        0,
+        -3.25,
+        -0.002,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        7.468
+      ],
+      [
+        3.25,
+        0,
+        0,
+        7.194
+      ],
+      [
+        -3.25,
+        0,
+        0,
+        7.731
+      ],
+      [
+        0,
+        3.25,
+        0,
+        7.958
+      ],
+      [
+        0,
+        -3.25,
+        0,
+        6.962
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 12.7,
+    "baseR": 12.7,
+    "structure": 12.699999809265137,
+    "baseVertices": 18,
+    "planetGaps": [
+      -1.9969309600280667,
+      -1.9887903890327152,
+      -1.982581177831662
+    ],
+    "regionalGaps": [
+      -1.9999767541885376,
+      -1.9999767541885376,
+      -1.9999767541885376
+    ],
+    "waterSamples": [
+      2.865792338874826,
+      4.124951183178609,
+      14.66412869692374
+    ],
+    "grades": [
+      {
+        "name": "Jiangxin Island East Pagoda entrance grade",
+        "hash": "sha256:893036f4343d2e0eafdbcf13b680f9260e64c3f31be0fff07e57255f515601c6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6841-3431",
+      "hash": "sha256:230213ff8965b1e4bc273468bbfb6db3f288b17f211bc12b90a1f52156a1fb43"
+    },
+    {
+      "path": "hd-15-27365-13724",
+      "hash": "sha256:5f7845199adece9e1a82cee4e2a4589a8f6f7f921e247996d0cf52f917213c31"
+    },
+    {
+      "path": "14-13682-6862.png",
+      "hash": "sha256:208378a10d61c9370e11251fcd26146e66cb32b310a14232e27cc04cc73d1188"
+    },
+    {
+      "path": "prior-jiangxin_island_east_pagoda-terrain.json",
+      "hash": "sha256:ae9ba69a5374ec4daf45b12a1eb17e8a6246faa00d8acb82e588c8e0e2010b4f"
+    },
+    {
+      "path": "vis-jiangxin_island_east_pagoda-terrain.json",
+      "hash": "sha256:b4e942687fe7d13edc0461c61a0f02b300bb62c30a8b9b0fae8024d0d54a2d50"
+    },
+    {
+      "path": "vis-jiangxin_island_east_pagoda.json",
+      "hash": "sha256:e17b4a91c62fcc725141d02cc6389ab69ba43b4d84a9f935b68f27a921390e50"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Centered the tower on node 1941233415. A 42 m blend restores the summit formerly pressed down to road level, placing the base at 12.7 m with five controls within 0.007 m. The footpath reaches 7.3% and the stairs 26.8% while river levels remain unchanged."
+}

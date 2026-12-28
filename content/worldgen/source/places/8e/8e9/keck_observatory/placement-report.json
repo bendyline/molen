@@ -1,0 +1,450 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.keck_observatory",
+  "inputHash": "sha256:f5b2e6f2e82d37339e345fc5947c1de6cde999b575e1063bc17ed6d3d363e433",
+  "sourceHash": "sha256:a6353a9c97aa357667f34c7d7899e6df0562cf1679965f67f0290448128978fa",
+  "runtimeHash": "sha256:b7de5714c2533c3ee79f0d71c7925e2f0eb40101f9359dfc856f5eccca4f9ed0",
+  "placementHash": "sha256:d70e82432eb89f1e36e8757c3297582186d4fc0b53fd9f7fa11f36b91de8a36d",
+  "entry": {
+    "id": "keck.observatory",
+    "title": "W. M. Keck Observatory",
+    "asset": "molen.worldgen.structure.keck_observatory",
+    "anchor": [
+      -155.4744554,
+      19.8263396
+    ],
+    "heading": 0.918043,
+    "datum": "sea-level",
+    "elevation": 4146.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q210997",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -36.5,
+          -20
+        ],
+        [
+          36.5,
+          -20
+        ],
+        [
+          42.4,
+          -20.3
+        ],
+        [
+          52.4,
+          -17.5
+        ],
+        [
+          59.8,
+          -10.2
+        ],
+        [
+          62.6,
+          0
+        ],
+        [
+          59.8,
+          9.7
+        ],
+        [
+          52.4,
+          17
+        ],
+        [
+          42.4,
+          19.8
+        ],
+        [
+          33,
+          19.3
+        ],
+        [
+          -14,
+          19.3
+        ],
+        [
+          -14,
+          27.6
+        ],
+        [
+          -36.8,
+          27.6
+        ],
+        [
+          -36.8,
+          19.4
+        ],
+        [
+          -42.4,
+          19.8
+        ],
+        [
+          -52.4,
+          17
+        ],
+        [
+          -59.8,
+          9.7
+        ],
+        [
+          -62.6,
+          0
+        ],
+        [
+          -59.8,
+          -10.2
+        ],
+        [
+          -52.4,
+          -17.5
+        ],
+        [
+          -42.4,
+          -20.3
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -36.5,
+            -20
+          ],
+          [
+            36.5,
+            -20
+          ],
+          [
+            42.4,
+            -20.3
+          ],
+          [
+            52.4,
+            -17.5
+          ],
+          [
+            59.8,
+            -10.2
+          ],
+          [
+            62.6,
+            0
+          ],
+          [
+            59.8,
+            9.7
+          ],
+          [
+            52.4,
+            17
+          ],
+          [
+            42.4,
+            19.8
+          ],
+          [
+            33,
+            19.3
+          ],
+          [
+            -14,
+            19.3
+          ],
+          [
+            -14,
+            27.6
+          ],
+          [
+            -36.8,
+            27.6
+          ],
+          [
+            -36.8,
+            19.4
+          ],
+          [
+            -42.4,
+            19.8
+          ],
+          [
+            -52.4,
+            17
+          ],
+          [
+            -59.8,
+            9.7
+          ],
+          [
+            -62.6,
+            0
+          ],
+          [
+            -59.8,
+            -10.2
+          ],
+          [
+            -52.4,
+            -17.5
+          ],
+          [
+            -42.4,
+            -20.3
+          ]
+        ],
+        [
+          [
+            -19.5,
+            -52
+          ],
+          [
+            17.5,
+            -52
+          ],
+          [
+            17.5,
+            -34.5
+          ],
+          [
+            -19.5,
+            -34.5
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -155.474963,
+      19.8258591,
+      -155.4740225,
+      19.8268228
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/48029298",
+    "note": "Replaces the two domes, the building between them and the mapped low walls (way 807331620). The pad is graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.918043,
+    "anchor": [
+      -155.4744554,
+      19.8263396
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -33.75,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -33.05,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -33.75,
+          25.7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -33.05,
+          25.7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -27.7,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -27,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -27.7,
+          25.7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -27,
+          25.7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -22,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -21.3,
+          25.98,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -22,
+          25.7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -21.3,
+          25.7,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.9998722076416016,
+          "half": -1,
+          "probes": 113,
+          "below": 113,
+          "maxEmbed": 2.9998722076416016,
+          "minY": 4143.5
+        },
+        {
+          "maxGap": -1.9998722076416016,
+          "half": 1,
+          "probes": 74,
+          "below": 74,
+          "maxEmbed": 2.9998722076416016,
+          "minY": 4143.5
+        }
+      ],
+      "base": 4146.5,
+      "baseR": 4146.5,
+      "structure": 4146.5,
+      "modelMin": 4143.5,
+      "modelMax": 4181.75,
+      "planetGaps": [
+        -2.9998722076416016,
+        -2.9998722076416016,
+        0.0001277923583984375
+      ],
+      "regionalGaps": [
+        -2.9998722076416016,
+        -2.9998722076416016,
+        0.0001277923583984375
+      ],
+      "baseVertices": 609,
+      "mappedParts": 3,
+      "nearby": 1
+    },
+    "siteGrades": [
+      "keck-observatory-pad"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 2232,
+          "z": 14542
+        }
+      ],
+      "gridHash": "sha256:74569e5188b9270017a7b02878e65dcd128af1c2e9d8911530421110affddb71",
+      "withinFiveCentimetresOrBelow": 103,
+      "count": 103,
+      "largestSignedDeltaMetres": -2.18
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-2232-14542",
+      "hash": "sha256:df70f7826dea7f35f0f6d7ec5eb298522d409d037a49f1f98cbb122eb5e7e619"
+    },
+    {
+      "path": "world-13-558-3635",
+      "hash": "sha256:f632b172249d5fc676aaaaf200371911c0a05f38149e09549277f8b901a97264"
+    },
+    {
+      "path": "terrarium-14-1116-7271",
+      "hash": "sha256:96a54439d68e3ab10eb7108af56f813dff6a3d5a9c20b3e8ddf7eb3bc608dc62"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:f0ac6286de68b147a8f5ee7047667ec7cf5bdee18e206908387d218d323ca10d",
+      "camera": {
+        "eye": [
+          0,
+          4946.5,
+          0
+        ],
+        "look": [
+          0,
+          4154.26,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4eeb40380e52e790201a5694d7417a03c49d9f1c0bff6579638ecd0ad5525e40",
+      "camera": {
+        "eye": [
+          207.67751809636113,
+          4239.5036,
+          54.16408855963145
+        ],
+        "look": [
+          0,
+          4154.26,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:71f71167ee33e7c869c7e8bfa25f4d9539554363f638b6eac5800bc3b2dbc7c1",
+      "camera": {
+        "eye": [
+          -207.67751809636113,
+          4239.5036,
+          -54.16408855963145
+        ],
+        "look": [
+          0,
+          4154.26,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The drums follow the mapped pads. The shutter angle represents one pose. The placement follows the map where the lidar differs. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

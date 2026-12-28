@@ -3,14 +3,14 @@
   "title": "Jiangxin Island East Pagoda",
   "asset": "molen.worldgen.structure.jiangxin_island_east_pagoda",
   "anchor": [
-    120.6445,
-    28.03046
+    120.6445008,
+    28.0304581
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "node/1941233415",
     "names": [
@@ -21,5 +21,34 @@
     ]
   },
   "source": "https://www.openstreetmap.org/node/1941233415",
-  "note": "Named OSM East Tower node isolates the historic tower from its separately placed West counterpart. Both are on Jiangxin Island."
+  "note": "Center the east pagoda on the named OSM point at the summit. Approximate the faces with a cardinal axis.",
+  "elevation": 12.7,
+  "buildingCutout": {
+    "outline": [
+      [
+        -5,
+        -5
+      ],
+      [
+        7,
+        -5
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        -5,
+        8
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Cover only the small archived building containing the East Tower node."
+  },
+  "bounds": [
+    120.644409208,
+    28.030368268,
+    120.644592392,
+    28.030547932
+  ]
 }

@@ -1,75 +1,329 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sepahsalar_mosque",
-  "inputHash": "sha256:d6d38225d754658bc3d5fd7dd18f251f1ace7bd29493e3702ccc91d31979d93a",
-  "sourceHash": "sha256:38c6ce97dafd2528c19a6eff9788864ffaad2dbf5a1bf5d0213fac8482263542",
-  "runtimeHash": "sha256:800c24870cddb8df183951aa3140fb2a9f48d49c0c89738a23fddf077bc87c4c",
+  "inputHash": "sha256:ea9352a272d10da3b1646c4ad4e5d3509a838cde63c724a8008846874b9c0847",
+  "sourceHash": "sha256:0ef880b85b940329ba135aadcdf04975b7591e93b7d64beaa7bd111e232c0767",
+  "runtimeHash": "sha256:245ca3ff7b7d8b3878ab24b3332114624c0f2b722ddeaca132d38789ccd88035",
   "placementHash": "sha256:58fdc71aab56abaaf40db13c7f3ee3c9e1a242b55b9e08c5fb42a25766b09fcf",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "sepahsalar-mosque",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "sepahsalar-mosque",
+    "title": "Sepahsalar Mosque",
+    "asset": "molen.worldgen.structure.sepahsalar_mosque",
+    "anchor": [
+      51.43311085,
+      35.688866725
+    ],
+    "heading": -0.6690777411150395,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        51.43311085,
+        35.688866725
+      ],
+      "modelHeight": 0,
+      "basis": "Original elevation at the center of the mapped open courtyard under the pool."
+    },
+    "bounds": [
+      51.432088706111955,
+      35.68799767209951,
+      51.43389008444717,
+      35.68948689847052
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap named Motahhari mosque dome, court and streets, with overlapping Overture summer hall outline",
+      "featureIds": [
+        "way/832472312",
+        "way/832472317",
+        "overture/37636e77-a30d-4e01-a1b4-9c7ad6d353dc"
+      ],
+      "identities": {
+        "name": "Sepahsalar Mosque",
+        "aliases": [
+          "Shahid Motahhari Mosque",
+          "Masjid-i Sipahsalar"
+        ],
+        "way": 832472312,
+        "courtWay": 832472317,
+        "heritageId": 260
+      },
+      "names": [
+        "Sepahsalar Mosque"
+      ],
+      "scope": "OpenStreetMap’s named Motahhari dome, exact adjacent park quadrilateral and public street edges locate the court, dome and western gate. A distinct Overture roof polygon surrounds the mapped dome. Other roof runs and portals are fitted to the mapped court using the published descriptions."
+    },
+    "source": "https://www.openstreetmap.org/way/832472312",
+    "note": "Archnet and Arel describe the four iwans, six courtyard minarets with two more at the west entrance, tiled slender brick shafts, low dome, arcaded dormitory ranges, northeastern clock, and cross-shaped summer prayer hall. The Rietberg photograph establishes open balustraded minaret lanterns and profiles of vaults and pointed openings."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. The broad sample includes upper surfaces of stairs and paving. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "sepahsalar-mosque",
     "status": "preview",
     "datum": "terrain",
-    "heading": -38.3,
-    "baseElevation": 1168.9,
-    "groundAtAnchor": 1168.9,
+    "headingDegrees": -38.33533,
     "siteGrades": [],
-    "planM2": 8902,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.225,
-      "modelOutsideMapped": 0.77,
-      "centroidOffsetM": 42,
-      "buildings": [
+    "footprintWays": [
+      "relation/13454694",
+      "way/832472312"
+    ],
+    "siteWidthMeters": 257,
+    "graded": {
+      "base": 1168.89694333,
+      "baseR": 1168.22862625,
+      "structure": 1168.89694333,
+      "modelMin": 1163.53808594,
+      "modelMax": 1207.37695313,
+      "planetGaps": [
+        -3.11927093,
+        -1.74025848,
+        -0.80509689
+      ],
+      "regionalGaps": [
+        -3.1574396,
+        -2.00459132,
+        -1.86691495
+      ],
+      "baseVertices": 621,
+      "footings": [
+        -1.99950952,
+        -1.99950952,
+        -1.99950952
+      ],
+      "highestPoint": [
+        49.18885803,
+        1.21417236
+      ],
+      "mappedParts": 2,
+      "nearby": 36
+    }
+  },
+  "fixtureHash": "sha256:51d62e08dca7d519d02fcf70803c4013a27217a5bada46b87bb3634e64947de3",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21065-12902",
+      "hash": "sha256:7a61b0c767d0e8412084be6af1e05fec2fe89f88718038f1885706a2c59a4c03"
+    },
+    {
+      "path": "world-13-5266-3225",
+      "hash": "sha256:39f36d4837e2295580b34c4f9a1237e43070d9063d2b2063f19435fd969ebb62"
+    },
+    {
+      "path": "terrarium-14-10532-6451",
+      "hash": "sha256:916e4ce051c842716fea5ff39930848b0c483745727abca323a1884a55734697"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:00e0f29812142b84e51c8ff12bfb0dedfa87544a1688ef3c2939adef5216dd28",
+      "camera": {
+        "eye": [
+          0,
+          2218.89694333,
+          0
+        ],
+        "look": [
+          0,
+          1168.89694333,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:c6738b1b064f96002acbb48d09cb0419bdf9dbce6748a71b6db858b8eef5ebdc",
+      "camera": {
+        "eye": [
+          139,
+          1233.89694333,
+          132
+        ],
+        "look": [
+          0,
+          1178.91994333,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e0564dc058d679331da1863fc6ee13ca7cd0f6c92f286d801214eb6cd350f836",
+      "camera": {
+        "eye": [
+          -139,
+          1233.89694333,
+          -132
+        ],
+        "look": [
+          0,
+          1178.91994333,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:9b0444430749ff4eaef9ce396c2907798fbf9e42f3085455e683687490a4fd55",
+      "fixtureHash": "sha256:7b5a845b41d99c64919071b57a48500d30ab719a5c47844e2ba9c47c457f0930",
+      "frames": [
         {
-          "osm": "relation/13454694",
-          "id": 52776571587942,
-          "areaM2": 1744,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/832472312",
-          "id": 35185204561144,
-          "areaM2": 284,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:48f3db70e0551ea91e82b6edcbe3ab90591dc3ea80273cc941cf705fc93cb0ea",
+          "camera": {
+            "eye": [
+              139,
+              1233.89694333,
+              132
+            ],
+            "look": [
+              0,
+              1178.91994333,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:dc1a2c01458fbbaf29575ecdc5d9b39c5fca0cf52bea3bf2407eb2f1b6c855eb",
+      "fixtureHash": "sha256:7b5a845b41d99c64919071b57a48500d30ab719a5c47844e2ba9c47c457f0930",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:ce544ac4c35324aa23efb544adef4f0da10a7bf46ee07714af8608706cbe84cc",
+          "camera": {
+            "eye": [
+              139,
+              1233.89694333,
+              132
+            ],
+            "look": [
+              0,
+              1178.91994333,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0.03,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.14,
-      "gapP95": 1.18,
-      "gapMax": 4.06,
-      "zeroMin": -2.16,
-      "zeroP50": 0.05,
-      "zeroMax": 3.39,
-      "floatingRimShare": 0.21
+    {
+      "level": "street",
+      "variantHash": "sha256:9c747bc4d02c1605ca99240ce9e1a3183c46685a1311660dd011591298ecf566",
+      "fixtureHash": "sha256:7b5a845b41d99c64919071b57a48500d30ab719a5c47844e2ba9c47c457f0930",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:65e57d4bf11b768a2b430f20544952e69d424f3d0bbb95d1a6b1a558e4183f51",
+          "camera": {
+            "eye": [
+              139,
+              1233.89694333,
+              132
+            ],
+            "look": [
+              0,
+              1178.91994333,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1168.23,
-      "groundAtAnchor": 1168.23,
-      "gapP50": -0.39,
-      "gapMax": 3.99,
-      "zeroMin": -2.91,
-      "zeroP50": -0.67,
-      "zeroMax": 3.34,
-      "floatingRimShare": 0.05
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e154e7f9f4f3e33d7535a697f6c29915740dbddbce8123bfeeabb576a022b473",
+      "fixtureHash": "sha256:7b5a845b41d99c64919071b57a48500d30ab719a5c47844e2ba9c47c457f0930",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:4fdde19fc43090767511efd3c3dffb3aa4eacb69e270a038eeefcb99284158ff",
+          "camera": {
+            "eye": [
+              139,
+              1233.89694333,
+              132
+            ],
+            "look": [
+              0,
+              1178.91994333,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:74b465a804650fc0ee0f65bcb4df6bc371ba4beb1333eaed8f5b7f3130322d2f",
+    "runtimeHash": "sha256:8c542455c6be5e853ad27eb52aeef9c3a0dee3cc89ab55ffff36ed7e2ef33ef0",
+    "placementHash": "sha256:58fdc71aab56abaaf40db13c7f3ee3c9e1a242b55b9e08c5fb42a25766b09fcf",
+    "fixtureHash": "sha256:c302172d5d3a8eb19264385d47520357b71ce4dc158a1429ae950c01bbdfdbac",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:55de8d94de08aa3b0a6a9a74d257a83044de8c0aa27cc55b06f27177414259a3",
+    "camera": {
+      "eye": [
+        107,
+        1224.89694333,
+        109
+      ],
+      "look": [
+        0,
+        1178.91994333,
+        0
+      ]
     }
   },
-  "notes": "The mapped summer prayer hall (relation 13454694, 1,744 m2) and its dome (way 832472312) now go; the model has hall and dome on the same lines, 99% and 100% covered. The other ranges round the court are not in the map as buildings, which is why the overlap is only 0.23. No street runs through and the block south of the road stays. The ranges on the east side do not reach the ground: their walls end at the model's zero or up to 1 m above it, and there the published terrain is 0.4 to 0.9 m lower, so some 36 m of outer wall in the south-east hang about 1 m free and the north-east corner 0.65 m; the south-west corner of the prayer hall hangs 0.5 m. The regional terrain shows a gap only in the south-east, up to 0.9 m. Single dots at 4 m are undersides of arches. The foundations of the east ranges and the hall should go about 1.5 m deeper."
+  "footingAudit": {
+    "comparison": "The test identifies extended feet at unchanged plan coordinates and samples each bottom edge at intervals of at most 1.5 m. It excludes other parts of the structure.",
+    "loweredVertices": 621,
+    "edgeSamples": 1608,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 1.70743925,
+        "x": 38.57411169,
+        "z": 14.25636772,
+        "drop": 1.75000004,
+        "above": 1179
+      },
+      "after": {
+        "max": -0.0425608,
+        "x": 38.57411169,
+        "z": 14.25636772,
+        "drop": 1.75000004,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 0.91962968,
+        "x": 50.22236501,
+        "z": 23.46727226,
+        "drop": 1.75000001,
+        "above": 234
+      },
+      "after": {
+        "max": -0.83037033,
+        "x": 50.22236501,
+        "z": 23.46727226,
+        "drop": 1.75000001,
+        "above": 0
+      }
+    }
+  },
+  "notes": "The turquoise dome matches the mapped drum southwest of the open court. The summer hall follows the mapped relation, with the court axis diagonal to the street. The gate and northern rooms are estimates. Nearby low buildings remain. The minarets, dome and hall frame the court at all levels. The arches stay distinct from the wall at the near levels. Lowering the masonry feet by 1.75 m closes gaps of up to 1.71 m while preserving the courtyard steps and neighboring terrain. No water change."
 }

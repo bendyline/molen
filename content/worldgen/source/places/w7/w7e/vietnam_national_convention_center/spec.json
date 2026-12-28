@@ -9,42 +9,36 @@
     "longitude": 105.78704,
     "latitude": 21.00647
   },
-  "visualBrief": "A long, silver wave rises above glazed conference halls and a formal entrance plaza flanked by reflecting pools.",
+  "visualBrief": "Silver undulating roof with a high central sweep, deep eaves, gridded blue-gray glass, pale stone piers and a broad entry stair facing the southeast plaza.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the southeastern water plaza and main approach from Thăng Long Avenue.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the southeast entry and paired pools",
+    "origin": "Middle of the mapped main hall at estimated entry grade"
   },
   "sourceFacts": {
-    "architects": "Meinhard von Gerkan and Nikolaus Goetze, gmp with INROS LACKNER and VNCC",
-    "completed": 2006,
-    "publishedLengthMeters": 220,
-    "publishedWidthMeters": 150,
-    "publishedHeightMeters": 55,
-    "publishedHallCapacity": 3500,
-    "areaSquareMetersApprox": 60000
+    "levels": 4,
+    "architecturalHeightMeters": 50
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original construction from OSM and open photographs.",
   "referencePages": [
-    "https://www.gmp.de/en/projects/490/national-conference-center-ncc",
-    "https://inros-lackner.com/en/projects/complex-buildings/event-buildings-and-museums/national-convention-center-hanoi",
-    "https://ncc.gov.vn/introduce",
-    "https://vncc.vn/wp-content/uploads/2025/03/01.-VNCC-Presentation-VNCC-VN-2025.pdf#page=16",
-    "https://cityguide.vn/en/hanoi/places/trung-tam-hoi-nghi-quoc-gia",
-    "https://mapcarta.com/W208251764",
-    "https://whc.unesco.org/en/list/1328/maps/"
+    "https://www.openstreetmap.org/way/208251764",
+    "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "https://commons.wikimedia.org/wiki/File:Vietnam_National_Convention_Center,_Hanoi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vietnam_national_convention_center.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vietnam_National_Convention_Center_(20140720_170912).jpg",
+    "https://commons.wikimedia.org/wiki/File:Vietnam_National_Convention_Center_(20140720_171735).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       105.78704,
       21.00647
     ],
-    "heading": 0.67,
+    "heading": 0.654,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W208251764",
+    "source": "https://www.openstreetmap.org/way/208251764",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap W208251764 identifies the exact convention building rather than the much larger convention precinct. The working 0.670 radian heading follows the line from the named building center to the published Gate 1 location. Confirm the roof, arrival axis, pool geometry and grade independently against the live scene."
+    "note": "Way 208251764 has a long southeast axis. The two projecting central ends span about 250 m including the canopy. The 155 m width aligns with the narrow side. The front faces between the mapped ponds. The campus, gate and reflecting pools are separate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,7 +53,7 @@
           "stone": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.82,
+            "roughness": 0.84,
             "metallic": 0
           },
           "base": {
@@ -71,26 +65,21 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.55,
-            "metallic": 0.19
+            "roughness": 0.6,
+            "metallic": 0.18
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.59,
-            "metallic": 0.16
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "Cool reflective entrance panels",
             "slot": "window",
-            "roughness": 0.24,
-            "metallic": 0.14
-          },
-          "pool": {
-            "localRef": "palette:#dcfbf6",
-            "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0
+            "roughness": 0.3,
+            "metallic": 0.13
           }
         }
       }
@@ -99,85 +88,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the main hall, wave canopy, entry stairs and illustrative reflecting pools. The full convention-campus park, independent expo halls and approach infrastructure are separate.",
-    "The engineer’s 220 by 150 m overall dimensions govern the roof. Transition curves, roof seams and each planting or basin control are visual estimates pending native fit."
+    "The roof folds and raised auditorium are estimated from the visible profile scaled to the mapped height and width. The glazing, stone slots and structure below the eaves are simplified.",
+    "The approach is limited to the stairs. Reflecting pools, covered walkways, grounds and other buildings remain separate."
   ],
   "qaCameras": [
     {
-      "name": "water-plaza-arrival",
+      "name": "plaza-entry",
       "position": [
-        115,
-        63,
-        260
+        163,
+        76,
+        271
       ],
       "lookAt": [
         0,
         18,
-        27
+        3
       ],
-      "fov": 51
+      "fov": 47
     },
     {
-      "name": "wave-and-glazed-front",
+      "name": "long-elevation",
       "position": [
-        -170,
-        33,
-        111
+        -269,
+        36,
+        99
       ],
       "lookAt": [
         1,
         22,
         5
       ],
-      "fov": 56
+      "fov": 55
     },
     {
-      "name": "high-roof-crest",
+      "name": "silver-roofs",
       "position": [
-        69,
-        167,
-        -113
+        89,
+        229,
+        -180
       ],
       "lookAt": [
         0,
-        26,
-        -8
+        22,
+        -2
       ],
-      "fov": 54
+      "fov": 55
     },
     {
-      "name": "deep-overhang-and-colonnade",
+      "name": "steps-and-canopy",
       "position": [
-        19,
-        6.7,
-        102
+        30,
+        8,
+        151
       ],
       "lookAt": [
-        -6,
+        0,
         16,
-        58
+        98
       ],
-      "fov": 68
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    220,
-    54.976463317871094,
-    221.41583251953125
+    154.47999572753906,
+    50,
+    248.1999969482422
   ],
   "actualBounds": {
     "min": [
-      -110,
+      -77.23999786376953,
       0,
-      -75
+      -124.0999984741211
     ],
     "max": [
-      110,
-      54.976463317871094,
-      146.41583251953125
+      77.23999786376953,
+      50,
+      124.0999984741211
     ]
   },
   "sharedSurfaces": [
@@ -203,10 +192,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6822,
-    "vertices": 13508,
-    "materials": 6,
-    "bytes": 571748,
-    "sha256": "sha256:5999e36a7da16bb7e6e8c1f69038c10f296955941d2562c349a16666d120a929"
+    "triangles": 4876,
+    "vertices": 9592,
+    "materials": 5,
+    "bytes": 407076,
+    "sha256": "sha256:f4e14499128ceed5095b3e5f3717c1378d9f7806a8ba1af1b832b9a042e3b3fe"
   }
 }

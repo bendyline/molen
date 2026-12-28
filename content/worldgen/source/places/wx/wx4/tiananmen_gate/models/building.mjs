@@ -743,6 +743,7 @@ const BRIDGES = [
   [23.4, 3.1, 45.4, 78.6],
 ];
 function bridges(out, detail) {
+  // Carry the side walls below the eastern channel bed on both elevation grids.
   const n = pick(detail, 2, 4, 8, 14);
   for (const [x, w, z0, z1] of BRIDGES) {
     const rise = w > 4 ? 1.5 : 1.25;
@@ -752,11 +753,11 @@ function bridges(out, detail) {
         za = z0 + (z1 - z0) * a,
         zb = z0 + (z1 - z0) * b;
       quad4(out, 'pave', [x - w, y(b), zb], [x + w, y(b), zb], [x + w, y(a), za], [x - w, y(a), za], PAVE);
-      quad4(out, 'marble', [x - w, -4.5, za], [x - w, -4.5, zb], [x - w, y(b), zb], [x - w, y(a), za], MARBLE);
-      quad4(out, 'marble', [x + w, -4.5, zb], [x + w, -4.5, za], [x + w, y(a), za], [x + w, y(b), zb], MARBLE);
+      quad4(out, 'marble', [x - w, -5, za], [x - w, -5, zb], [x - w, y(b), zb], [x - w, y(a), za], MARBLE);
+      quad4(out, 'marble', [x + w, -5, zb], [x + w, -5, za], [x + w, y(a), za], [x + w, y(b), zb], MARBLE);
     }
-    quad4(out, 'marble', [x - w, -4.5, z1], [x + w, -4.5, z1], [x + w, y(1), z1], [x - w, y(1), z1], MARBLE);
-    quad4(out, 'marble', [x + w, -4.5, z0], [x - w, -4.5, z0], [x - w, y(0), z0], [x + w, y(0), z0], MARBLE);
+    quad4(out, 'marble', [x - w, -5, z1], [x + w, -5, z1], [x + w, y(1), z1], [x - w, y(1), z1], MARBLE);
+    quad4(out, 'marble', [x + w, -5, z0], [x - w, -5, z0], [x - w, y(0), z0], [x + w, y(0), z0], MARBLE);
     if (detail === 0) continue;
     for (const s of [-1, 1])
       balustrade(out, [x + s * (w - 0.22), 0, z0 + 0.2], [x + s * (w - 0.22), 0, z1 - 0.2], y, detail, 1.75, 1.05, { segments: pick(detail, 1, 4, 6, 7) });

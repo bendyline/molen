@@ -1,4 +1,5 @@
 /** Poznań Cathedral: brick twin-tower front, copper roofs and three open choir lanterns. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1007,10 +1008,11 @@ function build(out, d) {
         'trim',
       );
 }
+const surfaceOrder = { over: ['stucco', 'trim'] };
 export const buildPoznanCathedralSkyline = (o) => build(o, 0),
-  buildPoznanCathedralDistrict = (o) => build(o, 1),
-  buildPoznanCathedralStreet = (o) => build(o, 2),
-  buildPoznanCathedralCloseup = (o) => build(o, 3);
+  buildPoznanCathedralDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildPoznanCathedralStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildPoznanCathedralCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const poznanCathedralStudy = {
   id: 'archcathedral_basilica_of_st_peter_and_st_paul',

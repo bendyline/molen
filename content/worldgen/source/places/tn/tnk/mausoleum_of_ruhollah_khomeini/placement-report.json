@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mausoleum_of_ruhollah_khomeini",
   "inputHash": "sha256:3cd89d60ed8bf4a194ba3ce8b9466e5588e95be5b46d0e50194a3fb58a01b2e1",
+  "sourceHash": "sha256:b6cad8ab21ab5eb45b6e881acfc44efedf3072a3c0f665e559ee50494e236a31",
+  "runtimeHash": "sha256:9a3b55fac3bf5665ad6638ab9ce203f403615f28c61c97a0dde696f8c1ef6e9b",
   "placementHash": "sha256:11e5ea8c8dcf55951168ad05ff2d439d184899be38033a5cd3e2f5674986fe1f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mausoleum.of.ruhollah.khomeini",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "mausoleum.of.ruhollah.khomeini",
     "title": "Mausoleum of Ruhollah Khomeini",
@@ -1041,5 +1049,261 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The middle of the main dome is the anchor, +Z runs southeast along the axis of the courts. Y = 0 is the ground at 1032 m, graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "mausoleum.of.ruhollah.khomeini",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 51.69999,
+    "siteGrades": [
+      {
+        "name": "khomeini-mausoleum-southwest-hall",
+        "elevation": 1032,
+        "gradeHash": "sha256:4cd00fb0a6cfc432c1f1e29aeec4b5136ea377b93c80e283bb345aaa899d5147",
+        "basis": "The elevation model shows the halls themselves as hills of up to 1043 m. The ground outside lies at 1030-1035 m on the northwest and southeast, 1031-1034 m on the northeast and 1028-1031 m on the southwest; the open courts read 1030-1033 m."
+      },
+      {
+        "name": "khomeini-mausoleum-northeast-hall",
+        "elevation": 1032,
+        "gradeHash": "sha256:2ac22e6f15c5521e57a35abd69fa6973632d7eb313011841e12dc7ec11faa3bb",
+        "basis": "The elevation model shows the halls themselves as hills of up to 1043 m. The ground outside lies at 1030-1035 m on the northwest and southeast, 1031-1034 m on the northeast and 1028-1031 m on the southwest; the open courts read 1030-1033 m."
+      },
+      {
+        "name": "khomeini-mausoleum-courts",
+        "elevation": 1032,
+        "gradeHash": "sha256:e8b4f9763208ee0e2dee0152255438f91a2830b453ad24403e8f84e5ea59628f",
+        "basis": "The elevation model shows the halls themselves as hills of up to 1043 m. The ground outside lies at 1030-1035 m on the northwest and southeast, 1031-1034 m on the northeast and 1028-1031 m on the southwest; the open courts read 1030-1033 m."
+      }
+    ],
+    "footprintWays": [
+      "way/537848068",
+      "way/684420472",
+      "way/537848069",
+      "way/684420488",
+      "way/537848066",
+      "way/537848062",
+      "way/537848061",
+      "way/684420480",
+      "way/537848070",
+      "way/684420469",
+      "way/1012516278",
+      "way/1012516286",
+      "way/537848063",
+      "way/1012516283",
+      "way/1012516282",
+      "way/537848072",
+      "way/537848065",
+      "way/1012516280",
+      "way/684420477",
+      "way/684420476",
+      "way/1012516281",
+      "way/684420481",
+      "way/1012516279",
+      "way/1012516277",
+      "way/1012516285",
+      "way/1012516284"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 980,
+    "graded": {
+      "base": 1032,
+      "baseR": 1032,
+      "structure": 1032,
+      "modelMin": 1028.5,
+      "modelMax": 1123,
+      "planetGaps": [
+        -3.5000148642852764,
+        0.000024557113647460938,
+        0.02004408836364746
+      ],
+      "regionalGaps": [
+        -3.5000148642852764,
+        0.000024557113647460938,
+        0.02004408836364746
+      ],
+      "baseVertices": 4449,
+      "footings": [
+        -3.5000148642852764,
+        -3.4999754428863525,
+        -3.4999754428863525
+      ],
+      "highestPoint": [
+        -80.84414672851562,
+        -40.910430908203125
+      ],
+      "mappedParts": 29,
+      "nearby": 104
+    }
+  },
+  "fixtureHash": "sha256:549dbb0431cfbf7cbec509bff904d70b0953da62a4eb82aa0d2186d6219335cb",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21059-12917",
+      "hash": "sha256:f0fa1e36db37909bf86553c023721f6b30aabeb62221d0be83ed64428b193958"
+    },
+    {
+      "path": "hd-15-21059-12918",
+      "hash": "sha256:5be0dffa5626fc2d5f4918f4d36e9409585ba153da019feba5b9207d0ffc9937"
+    },
+    {
+      "path": "world-13-5264-3229",
+      "hash": "sha256:9d59ce25b0961de80aeea7075c5d7fda65219a90397937a5e76a4d9fcc46fb28"
+    },
+    {
+      "path": "terrarium-14-10529-6458",
+      "hash": "sha256:9622c945fbf443d7547e63e8e77e0f859dc5ee07e6fd4757921266b91e9104c6"
+    },
+    {
+      "path": "terrarium-14-10529-6459",
+      "hash": "sha256:5e4d4876c8b25ea55374c0a48cb19fa2165c8c347669c9c05a4d1a4843ce9f2a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:243abb41f5dfddb38766617c09ff8e440e8c472766eaad50221d8c584c77b5b4",
+      "camera": {
+        "eye": [
+          0,
+          2082,
+          0
+        ],
+        "look": [
+          0,
+          1032,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9410d07ca013f3e8a77dd1fb048532898d7b6b6b6929a8d1d7531709f5b6a0ac",
+      "camera": {
+        "eye": [
+          456,
+          1387,
+          548
+        ],
+        "look": [
+          0,
+          1059,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1d7c5ff7f31977965cf48ea7644322fc7dcba74fb085a9735e40f41989075867",
+      "camera": {
+        "eye": [
+          -456,
+          1387,
+          -548
+        ],
+        "look": [
+          0,
+          1059,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:e1aaaf753e1e99cbfadb0a8989861c19244672842a6b58b4f7ea28d6ee33f423",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:ef489ba871f548e577aa3036dfd7f4ee8c6645263d69bcaa337496c095500837",
+          "camera": {
+            "eye": [
+              456,
+              1387,
+              548
+            ],
+            "look": [
+              0,
+              1059,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:d7fc8e7dbcfafe9a9356a74f5d9371a51a9ddf630a1d9438a2664d5ae8ea260e",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:cba2dbb26bb684090eed6c0f47f12a4bd8e31d7ae20bc000bf7aa5372b66adc0",
+          "camera": {
+            "eye": [
+              456,
+              1387,
+              548
+            ],
+            "look": [
+              0,
+              1059,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:9136d35d17e6fccab6863e42f06d6763e11953b7f6937161079df421619a2199",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:3aef00817aa537d97805ea314cd15a91cbba03b29cce239e4ea7e06ae32a1f40",
+          "camera": {
+            "eye": [
+              456,
+              1387,
+              548
+            ],
+            "look": [
+              0,
+              1059,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:fd8e7e72e87462eaa0cb88ac4c1aec613faee9be6d6522b5e56ee1df245f4e91",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:9410d07ca013f3e8a77dd1fb048532898d7b6b6b6929a8d1d7531709f5b6a0ac",
+          "camera": {
+            "eye": [
+              456,
+              1387,
+              548
+            ],
+            "look": [
+              0,
+              1059,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The main dome anchors the NW to SE sequence of courts. The transverse halls, pavilions and outer arcades align with mapped parts. The existing three grades keep the entrances clear and embed 3.5 m footings on both terrain grids. Retained the small mapped court buildings and separate pools."
 }

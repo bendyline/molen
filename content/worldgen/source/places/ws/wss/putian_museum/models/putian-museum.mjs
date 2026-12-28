@@ -1,6 +1,6 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  abox,
   lathe,
   quad4,
   rgb,
@@ -15,14 +15,14 @@ export const surfaces = {
   foundation: { slot: 'foundation', graph: 'stone_granite', roughness: 0.94 },
 };
 const glass = ['697978', '657675', '6d7f7b', '627375', '717e7d'].map(rgb);
-const rust = ['9f6254', 'a36c5b', 'ab7160', 'a06859'].map(rgb);
-const zinc = ['a1a69e', 'a8aba2', 'a3a7a1', 'adb0a7'].map(rgb);
+const rust = ['b77a5e', 'bc8065', 'b87459', 'be8064'].map(rgb);
+const zinc = ['c4a894', 'ccb19b', 'cfac95', 'cfbaab'].map(rgb);
 const gray = rgb('aaa79b'),
   limestone = rgb('bab1a0'),
   trim = rgb('96998d');
 const halls = [
-  [-48, -23, 37, 31, 22.7],
-  [49, 23, 31.5, 27.6, 28.2],
+  [18.5, -65, 24, 24, 20],
+  [-1, 48, 41, 40.5, 28],
 ];
 function point(x, z, a, rx, rz, y, f = 1) {
   return [x + rx * f * Math.cos(a), y, z + rz * f * Math.sin(a)];
@@ -35,11 +35,11 @@ function circularHall(out, hall, index, detail) {
     'foundation',
     [x, z],
     [
-      [0, rx * 1.015, rz * 1.015],
-      [1.16, rx * 1.015, rz * 1.015],
-      [1.75, rx, rz],
+      [-4, rx * 1.015, rz * 1.015],
+      [index ? 1.16 : 4.26, rx * 1.015, rz * 1.015],
+      [index ? 1.75 : 5.1, rx, rz],
     ],
-    Math.ceil(n / 2),
+    n,
     gray,
   );
   for (let i = 0; i < n; i++) {
@@ -50,8 +50,8 @@ function circularHall(out, hall, index, detail) {
       upper = 3.71 + 1.6 * Math.cos(b + index);
     const T = Y + 0.92 * Math.sin(a + index * 0.9),
       t = Y + 0.92 * Math.sin(b + index * 0.9);
-    const a0 = p(a, 1.7),
-      b0 = p(b, 1.7);
+    const a0 = p(a, index ? 1.7 : 5),
+      b0 = p(b, index ? 1.7 : 5);
     const c = p(b, upper + 8.41),
       d = p(a, lower + 8.41);
     const facing = (Math.sin(a) > -0.6 || index === 0) && detail !== 'skyline';
@@ -60,12 +60,14 @@ function circularHall(out, hall, index, detail) {
     const u = p(a, T, 1.034),
       v = p(b, t, 1.034);
     quad4(out, 'cladding', d, u, v, c, index ? rust[i % 4] : zinc[i % 4]);
+    if (detail === 'skyline') quad4(out, 'cladding', c, v, u, d, gray);
     const topA = p(a, T + 0.42, 1.034),
       topB = p(b, t + 0.42, 1.034);
     quad4(out, 'roof', u, topA, topB, v, zinc[i % 4]);
+    if (detail === 'skyline') quad4(out, 'roof', v, topB, topA, u, gray);
     tri(out, 'roof', [x, Y + 0.21, z], topB, topA, zinc[(index + i) % 4]);
     if (detail !== 'skyline') {
-      const P = p(a, 1.75, 1.006),
+      const P = p(a, index ? 1.75 : 5.1, 1.006),
         Q = p(a, lower + 8.41, 1.006);
       beam(out, 'cladding', P, Q, 0.14, 0.16, index ? rust[0] : trim);
       if (detail === 'master')
@@ -82,23 +84,7 @@ function circularHall(out, hall, index, detail) {
   }
 }
 function curve(t) {
-  const m = 1 - t;
-  const points = [
-    [-48, -23],
-    [-15, 66],
-    [27, -63],
-    [49, 23],
-  ];
-  return [
-    m * m * m * points[0][0] +
-      3 * m * m * t * points[1][0] +
-      3 * m * t * t * points[2][0] +
-      t * t * t * points[3][0],
-    m * m * m * points[0][1] +
-      3 * m * m * t * points[1][1] +
-      3 * m * t * t * points[2][1] +
-      t * t * t * points[3][1],
-  ];
+  return [1 + 27 * t, -65 + 98 * t];
 }
 function connector(out, detail) {
   const n = detail === 'master' ? 32 : detail === 'district' ? 16 : 8;
@@ -109,7 +95,7 @@ function connector(out, detail) {
     const dx = X - x0,
       dz = Z - z0,
       l = Math.hypot(dx, dz);
-    return [x + (side * 12 * dz) / l, y, z - (side * 12 * dx) / l];
+    return [x + (side * 8 * dz) / l, y === 1.68 ? 5.03 - 3.35 * t : y, z - (side * 8 * dx) / l];
   }
   for (let i = 0; i < n; i++) {
     const a = i / n,
@@ -120,7 +106,10 @@ function connector(out, detail) {
       Q = edge(b, -1, 1.68),
       R = edge(b, 1, 1.68),
       S = edge(a, 1, 1.68);
-    quad4(out, 'foundation', P, Q, R, S, gray);
+    const floor = (q) => [q[0], -4, q[2]];
+    quad4(out, 'foundation', floor(S), floor(R), floor(Q), floor(P), gray);
+    quad4(out, 'foundation', floor(P), floor(Q), Q, P, gray);
+    quad4(out, 'foundation', floor(R), floor(S), S, R, gray);
     const p = edge(a, -1, topA),
       q = edge(b, -1, topB),
       r = edge(b, 1, topB),
@@ -139,16 +128,7 @@ function connector(out, detail) {
 function make(out, detail) {
   for (let i = 0; i < halls.length; i++) circularHall(out, halls[i], i, detail);
   connector(out, detail);
-  abox(out, 'foundation', [16.3, 0, 35.5], [76.8, 1.69, 58.6], gray);
-  for (let i = 0; i < 6; i++)
-    abox(
-      out,
-      'foundation',
-      [17.4, 0, 57.9 + i * 0.74],
-      [75.9, 1.63 - i * 0.259, 58.7 + i * 0.74],
-      gray,
-    );
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

@@ -1,4 +1,5 @@
 /** Original individual Palazzo Chigi exterior and open court arcades. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
@@ -1004,5 +1005,5 @@ export function buildChigiLevel(output, level = 'master') {
 }
 export const buildChigiSkyline = (o) => buildChigiLevel(o, 'skyline'),
   buildChigiDistrict = (o) => buildChigiLevel(o, 'district'),
-  buildChigiStreet = (o) => buildChigiLevel(o, 'street'),
-  buildChigiCloseup = (o) => buildChigiLevel(o, 'closeup');
+  buildChigiStreet = layered((o) => buildChigiLevel(o, 'street')),
+  buildChigiCloseup = layered((o) => buildChigiLevel(o, 'closeup'));

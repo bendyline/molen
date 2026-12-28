@@ -319,7 +319,13 @@ function rearFacade(out, detail) {
       base,
       roofY,
       pierced ? -0.62 : -0.04,
-      pierced ? dark : glass,
+      // The narrow bays of the master's pale screen are wider in the reduced grid.
+      // Carry their lost webs into the backing colour, leaving close views open.
+      pierced
+        ? detail.level === 'closeup'
+          ? dark
+          : mix(dark, white, detail.level === 'district' ? 0.55 : 0.33)
+        : glass,
     );
     if (pierced)
       for (const sign of [-1, 1]) {
@@ -482,7 +488,9 @@ function build(out, level) {
     base,
     roofY,
     level === 'skyline' ? 'mosaic' : 'glass',
-    level === 'skyline' ? white : glass,
+    // At district distance the four surviving blades stand in for three per floor.
+    // Use the pale concrete and shaded glass together for the unresolved bands.
+    level === 'skyline' ? white : level === 'district' ? mix(glass, white, 0.67) : glass,
   );
   const stride = level === 'skyline' ? 0 : level === 'district' ? 8 : 1;
   if (stride)

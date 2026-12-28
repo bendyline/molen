@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_baden_springs_hotel",
+  "kind": "static-structure",
+  "title": "West Baden Springs Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_baden_springs_hotel",
+        "output": "assets/places/dn/dnf/west_baden_springs_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9b80f0a66313f796b9f9eb209546d1ffecf2c10540772b275253b03807f5196"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_baden_springs_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -311,7 +311,7 @@ it('rebuilds four exact budgeted tiers with shared graphs and no private images,
         'window_grid',
         'metal_painted',
         'metal_bronze_cast',
-        'metal_stainless_polished',
+        'metal_stainless',
         'stone_granite',
       ])
         expect(
@@ -320,10 +320,14 @@ it('rebuilds four exact budgeted tiers with shared graphs and no private images,
           ),
         ).toBe(true);
     if (name !== 'skyline') {
-      const shellRef = 'matgraph:molen.worldgen.material.metal_stainless_polished';
-      expect(
-        g.materials.find((m) => m.extras?.molenSurface?.ref === shellRef)?.extras.molenSurface.slot,
-      ).toBe('wall');
+      // The runtime shell uses a softer reflection than the polished source master.
+      const shellRef = 'matgraph:molen.worldgen.material.metal_stainless',
+        shell = g.materials.find((m) => m.extras?.molenSurface?.ref === shellRef);
+      expect(shell?.extras.molenSurface.slot).toBe('wall');
+      expect(shell?.pbrMetallicRoughness).toMatchObject({
+        metallicFactor: 0.32,
+        roughnessFactor: 0.36,
+      });
       const doc = await new NodeIO().readBinary(bytes),
         colors = new Set();
       for (const mesh of doc.getRoot().listMeshes())

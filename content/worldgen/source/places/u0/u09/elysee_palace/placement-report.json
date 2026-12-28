@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.elysee_palace",
   "inputHash": "sha256:9274fbc576f38069168c8fec0dabdcb8fb89c0d493538490aee72cd9f8a56e2a",
+  "sourceHash": "sha256:e66ec1ce0afd09fbb5853ecd1c1a8f39204b148396301ae87a84809df5308352",
+  "runtimeHash": "sha256:c59d9a7a871ebe96e054d7b31a1e17aa8e019abe16d2d8de40e056bea492d774",
   "placementHash": "sha256:60f06061e82fe215c38ece540716c7f38879d4068a785e71410107deb91c2212",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "elysee.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "elysee.palace",
     "title": "Élysée Palace",
@@ -132,5 +140,177 @@
     "source": "https://www.openstreetmap.org/relation/1060803",
     "note": "The origin lies in the main building; +Z faces the garden and the street gate stands at z = -70. The site falls about a metre from garden to street and is graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a1f84d58583c40e6860e885779f139e218f90076e2f420590544fe1ab356c9fc",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:3c1a5e8d7e952a8a7964d7bcff6446d125293cdf30a67015854af2681a0d4d2d",
+          "camera": {
+            "eye": [
+              -22.15926474963459,
+              202.07840000000002,
+              371.0598063702341
+            ],
+            "look": [
+              0,
+              54.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:263640034566d0f67b43ab0a4c4426f9a516d7ebda5ceee1c0a03b781a5932e2",
+          "camera": {
+            "eye": [
+              0,
+              841,
+              0
+            ],
+            "look": [
+              0,
+              54.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:8432ef1b8d05237592d8d9ea5659a95feb7c0d26d5e8f747db7b2913461e2422",
+          "camera": {
+            "eye": [
+              -22.15926474963459,
+              202.07840000000002,
+              371.0598063702341
+            ],
+            "look": [
+              0,
+              54.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:14e8946ac252bb2989f624be15b82f5827e60efa36ead0539558c951745d73aa",
+          "camera": {
+            "eye": [
+              22.15926474963459,
+              202.07840000000002,
+              -371.0598063702341
+            ],
+            "look": [
+              0,
+              54.44,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:8b5417b2cc4d583415dbaa305447a1ca325358199c10b1f011f30fdd4ddf3500",
+    "base": 41,
+    "baseR": 41,
+    "structure": 41,
+    "contacts": [
+      {
+        "maxGap": 0.00003612041473388672,
+        "half": -1,
+        "probes": 150,
+        "below": 72,
+        "maxEmbed": 1.1999646425247192,
+        "minY": 39.79999923706055
+      },
+      {
+        "maxGap": 0.00003612041473388672,
+        "half": 1,
+        "probes": 76,
+        "below": 72,
+        "maxEmbed": 1.1999646425247192,
+        "minY": 39.79999923706055
+      }
+    ],
+    "planetGaps": [
+      -1.1999646425247192,
+      -0.799963116645813,
+      0.00003612041473388672
+    ],
+    "regionalGaps": [
+      -1.1999646425247192,
+      -0.799963116645813,
+      0.00003612041473388672
+    ],
+    "grades": [
+      {
+        "name": "grand_palais",
+        "hash": "sha256:bb81fc46572a16557447faecc21d229376c6ba9b8a5524e227bfbf241cbc43bc"
+      },
+      {
+        "name": "petit_palais",
+        "hash": "sha256:2d367c09fce73a2c81a121e53afb499e6144a5e1a3a8c6d71d39d181b8e017e4"
+      },
+      {
+        "name": "Élysée Palace, Paris",
+        "hash": "sha256:88de57ba98732f80cf6c13a5adc87843ae2eb99a53024d540dcb9fb94b82b911"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16594-11271",
+      "hash": "sha256:57d526092522056b2e93a587dbb2709b63c68beba755443836bd282ee5b3c874"
+    },
+    {
+      "path": "hd-15-16595-11271",
+      "hash": "sha256:76e737209d8e74c3571b055e5308b6c26c46ebedca6772ee774ff4de819c6bba"
+    },
+    {
+      "path": "world-13-4148-2817",
+      "hash": "sha256:95e8747c629c838dde593b0526785c4563efebddaab69e4685eae02c03f8d1b8"
+    },
+    {
+      "path": "terrarium-14-8297-5635",
+      "hash": "sha256:c3435ac8d1197f5159eae18ebdd92c73f8af21b5b1ca7d889c417d0df2c94fbb"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Élysée Palace. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The main range faces the garden and the gate lines up with the street to the north. The court path stays open through the mask. The 226 low points meet the 41 m grade within a centimetre on both grids."
 }

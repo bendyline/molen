@@ -5,6 +5,12 @@
   "sourceHash": "sha256:7b1febee7e416a692627a7d1d5ed4c7fee5a11c5aecdb7349a2fc256cd90a583",
   "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
   "placementHash": "sha256:87637f6aee5a47ff8af0e46fcf5c747e89eeb7cb81cd8937a3a7bd035daa4842",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bran.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "bran.castle",
     "title": "Bran Castle",
@@ -35,110 +41,287 @@
     "source": "https://www.openstreetmap.org/relation/3300200",
     "note": "Fresh exact-Q390275 relation 3300200 v30 and seven outer, court and roof/tower ways match retained coordinates within 0.672 mm. Native +X southeast at 129.515 degrees, +Z southwest at 219.515 degrees. Round western tower, northeast keep/belfry, eastern tower and southwest stair/entrance sign the frame. Retained Terrarium public numeric terrain and a 4225-value 4 m native grid establish contact against one viewer terrain product. Y0 is the decoded 764.9841 m anchor working datum; no regional survey or ellipsoid conversion is asserted. Reconstructed courtyard floor 3.849 m above that datum uses highest mapped outer-boundary sample plus 0.25 m. Architecture receives one rigid -0.151 m translation from the original court basis; footprints and vertical proportions remain intact. Occupied perimeter feet extend 4 m below sampled terrain, court paving stays a thin architectural slab, and host terrain supplies the geological knoll. The model replaces the mapped castle buildings under it; no cutout. Coarse terrain cannot establish precise cliff or architectural elevations; local Romanian public terrain service was unreachable. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "bran.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "bran.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -39.5,
-    "baseElevation": 766.01,
-    "groundAtAnchor": 766.01,
-    "siteGrades": [],
-    "planM2": 1120,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.815,
-      "modelOutsideMapped": 0.18,
-      "centroidOffsetM": 0.4,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The six mapped parts of the castle (1175 m2) are replaced and nothing stays inside. Outline, round west tower, court and east tower agree with the map (overlap 0.82, centers 0.4 m apart). Only the foot of the stair is wrong: it needs about 2 m more flight, or a landing block that reaches the ground. The walls reach 4 to 5 m into the terrain, but the entrance stair in the south ends in the air: its lowest step stands 1.3 m above the published terrain and 1.6 m above the regional one.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.815,
+        "modelOutsideMapped": 0.18,
+        "centroidOffsetM": 0.4,
+        "buildings": [
+          {
+            "osm": "relation/3300200",
+            "id": 52776561433448,
+            "areaM2": 912,
+            "covered": 1
+          },
+          {
+            "osm": "way/394381222",
+            "id": 35184766470054,
+            "areaM2": 92,
+            "covered": 1
+          },
+          {
+            "osm": "way/394381228",
+            "id": 35184766470060,
+            "areaM2": 80,
+            "covered": 1
+          },
+          {
+            "osm": "way/394381215",
+            "id": 35184766470047,
+            "areaM2": 61,
+            "covered": 1
+          },
+          {
+            "osm": "way/394381218",
+            "id": 35184766470050,
+            "areaM2": 17,
+            "covered": 1
+          },
+          {
+            "osm": "way/394381225",
+            "id": 35184766470057,
+            "areaM2": 13,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/3300200",
-          "id": 52776561433448,
-          "areaM2": 912,
-          "covered": 1
+          "id": 35184411217795,
+          "osm": "way/39128963",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 4
         },
         {
-          "osm": "way/394381222",
-          "id": 35184766470054,
-          "areaM2": 92,
-          "covered": 1
-        },
-        {
-          "osm": "way/394381228",
-          "id": 35184766470060,
-          "areaM2": 80,
-          "covered": 1
-        },
-        {
-          "osm": "way/394381215",
-          "id": 35184766470047,
-          "areaM2": 61,
-          "covered": 1
-        },
-        {
-          "osm": "way/394381218",
-          "id": 35184766470050,
-          "areaM2": 17,
-          "covered": 1
-        },
-        {
-          "osm": "way/394381225",
-          "id": 35184766470057,
-          "areaM2": 13,
-          "covered": 1
+          "id": 35184808293418,
+          "osm": "way/436204586",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 3
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184411217795,
-        "osm": "way/39128963",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184808293418,
-        "osm": "way/436204586",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 3
+        "name": "Bran Castle — terrain beneath the castle",
+        "anchor": [
+          25.367082771,
+          45.515080804
+        ],
+        "heading": -0.689652279939,
+        "bounds": [
+          -32,
+          -24,
+          32,
+          28
+        ],
+        "blend": 18,
+        "elevation": 764.98,
+        "surfaceSpacing": 3,
+        "reference": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for plan. https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u8/u84/bran_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Use the higher resolution Terrarium samples at the rock, with an estimated level landing at the lowest step, 6 cm above the working datum from 8 to 16 m to the right and 12 to 20 m out along model Z. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          17,
+          14
+        ],
+        "gridHash": "sha256:853c67800ff175891dbec5dde3de5a773d3571dc9b6891cc56c7fe2f3b73236a"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.23,
-      "gapP95": 0.01,
-      "gapMax": 0.79,
-      "zeroMin": -4.36,
-      "zeroP50": 0.23,
-      "zeroMax": 3.37,
-      "floatingRimShare": 0.03
+    "support": {
+      "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+      "datum": 764.98,
+      "spacing": 0.2411372947692871,
+      "edgeCells": 618,
+      "edgeStats": [
+        -4.75,
+        7.01,
+        21.68,
+        31.51,
+        31.98,
+        35.71
+      ],
+      "withinOneMeter": [
+        -4.75,
+        -4.01,
+        -3.78,
+        -0.01,
+        1.59,
+        17.12
+      ],
+      "above12cm": 28
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 765.09,
-      "groundAtAnchor": 765.09,
-      "gapP50": -4.34,
-      "gapMax": 1.04,
-      "zeroMin": -3.84,
-      "zeroP50": 0.33,
-      "zeroMax": 3.18,
-      "floatingRimShare": 0.05
-    }
+    "impact": {
+      "radius": 67.94115100585212,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 6,
+        "affected": 6,
+        "changeRange": [
+          -1.86,
+          0.1
+        ]
+      },
+      "buildings": {
+        "sampled": 2,
+        "affected": 2,
+        "changeRange": [
+          -0.58,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 94,
+    "original": {
+      "foundationPlanet": [
+        -4.547111217937754,
+        -4.058605377284721,
+        -3.7434927000856533
+      ],
+      "foundationRegional": [
+        -4.105506093529129,
+        -4.017782538961228,
+        -3.9777220896487506
+      ],
+      "base": 766.0121619701385,
+      "baseR": 765.0900781154633,
+      "structure": 766.0121619701385,
+      "modelMin": 758.8388669490814,
+      "modelMax": 806.261162519455,
+      "planetGaps": [
+        -4.547111217937754,
+        -4.0553908924805455,
+        0.6463807835837088
+      ],
+      "regionalGaps": [
+        -4.105506093529129,
+        -4.016527696363255,
+        0.9042865526157584
+      ],
+      "baseVertices": 1638,
+      "mappedParts": 8,
+      "nearby": 2
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.539074747340237,
+        -4.003359483097029,
+        -3.8132775859919548
+      ],
+      "foundationRegional": [
+        -4.539074747340237,
+        -4.003359483097029,
+        -3.8132775859919548
+      ],
+      "base": 764.9799585342407,
+      "baseR": 764.9799585342407,
+      "structure": 764.9799585342407,
+      "modelMin": 757.8066635131836,
+      "modelMax": 805.2289590835571,
+      "planetGaps": [
+        -4.539074747340237,
+        -4.0030998258048385,
+        -0.011051680892705917
+      ],
+      "regionalGaps": [
+        -4.539074747340237,
+        -4.0030998258048385,
+        -0.011051680892705917
+      ],
+      "baseVertices": 1638,
+      "mappedParts": 8,
+      "nearby": 2
+    },
+    "fixtureHash": "sha256:2c254975619eb93b66eb7bc263942657f5f085a0b9ac2d0ecb96ad436dfac04d",
+    "isolatedFixtureHash": "sha256:012d2993a09a8d813acd84e0f11f10c9b8ee03b0c0d2b8fca985cfc8cc5898ed",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:88714b01fabde84a4dae174dc04b9896b4587ad5f65b0ca7d16d29a824b8f27c"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:2858db2bf027bc903255a73d0e0c714c7dceb62c317f3d875c83f386c3a0950f"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:212e66d47c2cd24930ca139184defb91cd3e368c9602fabbd8b387f4e69cd497"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:4fafdf295c5848119e7800a47f04548b71d82ee5cf7b0aa67db54ce5616cb6fa"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:212e66d47c2cd24930ca139184defb91cd3e368c9602fabbd8b387f4e69cd497"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:4fafdf295c5848119e7800a47f04548b71d82ee5cf7b0aa67db54ce5616cb6fa"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18692-11720",
+        "hash": "sha256:54f9a3536c22ddb4bda3b908684b5540eb542062e7b6ef25cb88a3f982debc07"
+      },
+      {
+        "path": "hd-15-18693-11720",
+        "hash": "sha256:da3ce29984d79fcc4efda7f9c259500c33c02e291d5c317647c3c038bf1abd89"
+      },
+      {
+        "path": "world-13-4673-2930",
+        "hash": "sha256:955e9b1662e0fb784f129dc87eec8dcfb974704f82245f39694cea2208b0ece4"
+      },
+      {
+        "path": "terrarium-14-9346-5860",
+        "hash": "sha256:907792edb47b59a03b4daaaa85b8f799367a699fb711b61a0eb401524a82eb9e"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for plan.",
+        "license": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for plan.",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u8/u84/bran_castle/site-grade.json",
+        "hash": "sha256:a0938a361827a3d078725cb15a5938e03b945781750d39788b8a0b06738f731a"
+      }
+    ]
   },
-  "notes": "The six mapped parts of the castle (1175 m2) are replaced and nothing stays inside. Outline, round west tower, court and east tower agree with the map (overlap 0.82, centers 0.4 m apart). Only the foot of the stair is wrong: it needs about 2 m more flight, or a landing block that reaches the ground. The walls reach 4 to 5 m into the terrain, but the entrance stair in the south ends in the air: its lowest step stands 1.3 m above the published terrain and 1.6 m above the regional one."
+  "notes": "The plan follows relation 3300200 with the round western tower and stairs on the south side. The side view before grading shows sky under the last step. The new landing meets it at 765.04 m and the frontal view shows an unobstructed approach. The corrected ground stays below the nearby building outlines and no mapped water crosses the site."
 }

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_technology_telescope",
+  "kind": "static-structure",
+  "title": "New Technology Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_technology_telescope",
+        "output": "assets/places/66/66v/new_technology_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c67ef61d5d54003ace05ce99e60b2ca2c28e958a28bed65392d24acbd792695c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_technology_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

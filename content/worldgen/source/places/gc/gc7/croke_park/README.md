@@ -33,3 +33,9 @@ The headquarters of the Gaelic games: three tiers of blue-gray seats in one piec
 - Sponsors' boards are plain coloured strips; the letters painted on the seats and the crests are left out.
 - The buildings on the canal's far side are plain blocks on the mapped outline; no open photograph shows their fronts.
 - Heights are read from solved photographs, not surveyed.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Croke Park. The grid follows the model axes and measures metres relative to 8 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.

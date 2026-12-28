@@ -702,10 +702,11 @@ function coveredWork(out, building, lod) {
       w = edge(a, b, sign),
       h = crown(a),
       k = crown(b);
-    face(
-      out,
-      'stone',
-      [loc(a, grade(a) - 0.32), loc(b, grade(b) - 0.32), loc(b, k), loc(a, h)],
+    // Keep the low courses proud of the simplified rampart face where the
+// measured outlines share a run.
+const points=[loc(a, grade(a) - 0.32), loc(b, grade(b) - 0.32), loc(b, k), loc(a, h)];
+if(lod===1&&low)for (const p of points){p[0]+=w.normal[0]*0.05;p[2]+=w.normal[2]*0.05;}
+face(out,'stone',points,
       w.normal,
       c.darkStone,
     );
@@ -888,7 +889,10 @@ function draw(out, lod) {
   ramparts(out, lod);
   westernRoute(out, lod);
   for (const building of buildings) {
-    if (lod === 0 && !majorOrder.has(building.id)) continue;
+    if(lod===0 && !majorOrder.has(building.id)){
+  if(building.type==='earthwork' && ![439809399,1300938856,1302241956].includes(building.id))cap(out,'stone',simplify(building.outline,1.5,4),p=>Math.max(grade(p)+0.17,building.level+0.26),c.turf);
+  continue;
+}
     if (building.type === 'pavilion') pavilionBody(out, building, lod);
     else if (building.type === 'earthwork') coveredWork(out, building, lod);
     else if (lod === 0 && building.type !== 'gatehouse') coarseMass(out, building);

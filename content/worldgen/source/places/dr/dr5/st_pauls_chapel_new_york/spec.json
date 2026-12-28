@@ -1,0 +1,351 @@
+{
+  "id": "st_pauls_chapel_new_york",
+  "planId": "st_pauls_chapel_new_york",
+  "title": "St. Paul's Chapel",
+  "assetId": "molen.worldgen.structure.st_pauls_chapel_new_york",
+  "wikidataId": "Q1325500",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0091294,
+    "latitude": 40.7113216
+  },
+  "visualBrief": "Manhattan's oldest surviving church building (1764-1766), a Georgian chapel of dark Manhattan schist with brownstone quoins and seven bays of round-headed windows in two rows. On Broadway stands the Ionic portico of 1768 with its four tall columns, white tympanum, the figure of Saint Paul in a niche and two round lights, sheltering the great window behind the altar. At the churchyard end the brownstone tower rises from a pedimented bay with a small porch through a belfry with paired columns to the wooden steeple of 1796: clocks over four pediments, two octagonal stages with columns and louvred openings, and a slim spire with a gilt ball and vane.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/st_pauls_chapel_new_york/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:St_Paul's_Chapel_sunny_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:St_Pauls_Chapel_NYC.jpg",
+    "https://commons.wikimedia.org/wiki/File:St_Paul_steeple_sun_jeh.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Paul's_Chapel_February_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Paul's_Chapel_from_the_south.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Paul's_Chapel_and_graveyard.jpg",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/St._Paul%27s_Chapel"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and part heights of the mapped OpenStreetMap building: chapel 34.8 x 23.2 m, eaves at 15 m with the balustrade; portico 20.8 m wide and 5 m deep; tower 6.7-7.3 m square; octagonal stages 6.4 m and 5.1 m across; porch 7.3 x 3.9 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1764-1766, steeple added 1794-1796, 218 ft (66 m) high; Manhattan mica-schist with brownstone quoins; woodwork, carving and door hinges handmade; the octagonal tower stage after the Choragic Monument of Lysicrates",
+      "source": "https://en.wikipedia.org/wiki/St._Paul%27s_Chapel"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 10.7,
+    "anchor": [
+      -74.0091294,
+      40.7113216
+    ],
+    "heading": -0.577193,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -74.0094955,
+      40.7111121,
+      -74.0088923,
+      40.7115158
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -31,
+          -1.4
+        ],
+        [
+          -24.8,
+          -1.4
+        ],
+        [
+          -24.8,
+          -9.6
+        ],
+        [
+          13.2,
+          -9.6
+        ],
+        [
+          13.2,
+          -8.4
+        ],
+        [
+          18.4,
+          -8.4
+        ],
+        [
+          18.4,
+          15.8
+        ],
+        [
+          13.2,
+          15.8
+        ],
+        [
+          13.2,
+          16.8
+        ],
+        [
+          -24.8,
+          16.8
+        ],
+        [
+          -24.8,
+          9
+        ],
+        [
+          -31,
+          9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/40.7113/-74.00921",
+    "notes": "The origin lies in the nave; +X runs to Broadway along the mapped side walls. The churchyard is level within 0.5 m here, so the ground is left as it is."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/st_pauls_chapel_new_york/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "schist": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "wood": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "broadway-portico",
+      "position": [
+        62,
+        12,
+        -10
+      ],
+      "lookAt": [
+        8,
+        12,
+        3.6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-side",
+      "position": [
+        -5,
+        20,
+        80
+      ],
+      "lookAt": [
+        -5,
+        22,
+        3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "churchyard",
+      "position": [
+        -85,
+        24,
+        -28
+      ],
+      "lookAt": [
+        -15,
+        24,
+        3.6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "steeple",
+      "position": [
+        -60,
+        48,
+        40
+      ],
+      "lookAt": [
+        -21,
+        38,
+        3.6
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Heights of the steeple stages are read from one oblique photograph and scaled to the published height; they may be off by 0.5-1 m.",
+    "Capitals are simplified: blocks with volutes for the Ionic order, stepped bells for the Corinthian. Fluting is left out.",
+    "The Montgomery monument under the portico, the obelisk and the graves in the churchyard, and the iron fence are not drawn.",
+    "The figure of Saint Paul is a plain faceted figure. The vane is a simple arrow for the comet-like original."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.700000762939453,
+      -1.2000000476837158,
+      -8.619999885559082
+    ],
+    "max": [
+      17.799999237060547,
+      66.4000015258789,
+      15.819999694824219
+    ]
+  },
+  "size": [
+    47.5,
+    67.60000157356262,
+    24.4399995803833
+  ],
+  "mesh": {
+    "triangles": 26068,
+    "vertices": 50810,
+    "materials": 5,
+    "bytes": 2145128,
+    "sha256": "sha256:4053a789dab3c640441d601a8eefec255826d80f31d0fb669a25d8baa37c53ed"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

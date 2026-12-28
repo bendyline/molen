@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.royal_opera_house_london",
-  "inputHash": "sha256:7ae0a5edc97060f432d945816905db54255931143a22931a32ccf4521ce1bb24",
+  "inputHash": "sha256:d55e1fdcce645f97956512f687ee618459db055b21fcc771d0eee3927618bd4b",
+  "sourceHash": "sha256:5b6a0ba2658700c29c63e5b0c065de7de9d1e981fb911fcd19525518940d9818",
+  "runtimeHash": "sha256:e6cc8b0c7a9857a12295fe73d11f59034665aec5c583dab1a99eeaac481baacc",
   "placementHash": "sha256:edd04154185ffe922d2b61c1c5c813e938a67606ba456b87321b2046b488e830",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "royal.opera.house.london",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "royal.opera.house.london",
     "title": "Royal Opera House, London",
@@ -101,5 +109,327 @@
     "source": "https://www.openstreetmap.org/way/33721672",
     "note": "The anchor lies in the middle of the block; the heading is that of the stage house, the Bow Street front is turned 2.6 degrees against it and the Piazza wings about 5. Y = 0 is the pavement at the portico. The bridge crosses Floral Street outside the outline, 14 m up. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:87d037a98cd8b28ae3f5f05faefb2b5202a45bcafb055993ed97fc3d76175971",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:af654684b2d528fbdaed7162748a08f39486b1a85c61fcc7ebf53087a9e764b4",
+          "camera": {
+            "eye": [
+              0,
+              3522.6,
+              0
+            ],
+            "look": [
+              0,
+              31.840000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:78bb1f4cbe0934ab109cd2a479b519a9a38b8ae5b3a8be646996f926c6cf1fd4",
+          "camera": {
+            "eye": [
+              114.8971405220444,
+              133.3414,
+              -228.27306513913896
+            ],
+            "look": [
+              0,
+              31.840000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cb4cfd7733663db5fe5961802426e9dd648ff877a2313c55db2d52607c68936f",
+          "camera": {
+            "eye": [
+              -114.8971405220444,
+              133.3414,
+              228.27306513913896
+            ],
+            "look": [
+              0,
+              31.840000000000003,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b6c2ac20a59eb50c944d1bfcc3ac56b9e870362334c44e574ade7257aa118fd7",
+          "camera": {
+            "eye": [
+              38.46723520010077,
+              30.6,
+              -101.23868734856319
+            ],
+            "look": [
+              3.5180457416615614,
+              35.6,
+              -26.676269494807123
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:50f792480bb1a027fc997efe63960be6c04f6e6764ed53fc02b34fcc3c1a1e12",
+          "camera": {
+            "eye": [
+              18.569431695898857,
+              27.6,
+              -73.72364753924853
+            ],
+            "look": [
+              8.318691627629132,
+              35.6,
+              -42.61219742754899
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:d545da843c37adec93e521cb34768da0a5bb41d11e83c3de42a0e5d370559658",
+          "camera": {
+            "eye": [
+              -19.727895615484485,
+              52.6,
+              115.48077820392686
+            ],
+            "look": [
+              -0.9202525563232502,
+              30.6,
+              29.717892509943912
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:69c69fb937dd5c851d6296b07007a67c9540017c0372ab5a0c2ddf1c092d69bb",
+          "camera": {
+            "eye": [
+              6.738929688792929,
+              102.6,
+              -130.6888932796108
+            ],
+            "look": [
+              -8.80829312142466,
+              27.6,
+              12.78334746015546
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:95ef1ecb52afea8d9af194a31acffc5e8bbeb2ee8605124024b47b4123a98f79",
+    "features": [
+      "way 33721672",
+      "way 44599803",
+      "way 80119137",
+      "way 80207928",
+      "way 80207929",
+      "way 80207930",
+      "way 80208384",
+      "way 80208389",
+      "way 83247415",
+      "way 109548831",
+      "way 123318572",
+      "way 123318574",
+      "way 123318575",
+      "way 123318579",
+      "way 123318580",
+      "way 123318583",
+      "way 123318584",
+      "way 173544268",
+      "way 173544657",
+      "way 173544659",
+      "way 173544660",
+      "way 173544661",
+      "way 173544662",
+      "way 173544663",
+      "way 173544664",
+      "way 175155084",
+      "way 183360800",
+      "way 183360801",
+      "way 183360806",
+      "way 183360808",
+      "way 183360809",
+      "way 183360820",
+      "way 257262442",
+      "way 257262443",
+      "way 257262444",
+      "way 257262446",
+      "way 257262450",
+      "way 257269034",
+      "way 559584191",
+      "way 559946401",
+      "way 559946421",
+      "way 628560502",
+      "way 629940821",
+      "way 633218124",
+      "way 633218126",
+      "way 633218128",
+      "way 633218130",
+      "way 633218133",
+      "way 633220236",
+      "way 633220237",
+      "way 633220238",
+      "way 633220239",
+      "way 633220240",
+      "way 633369346",
+      "way 633378144",
+      "way 633378147",
+      "way 633378150",
+      "way 633378158",
+      "way 633388534",
+      "way 633388542",
+      "way 633388543",
+      "way 633392616",
+      "way 633401583",
+      "way 633401589",
+      "way 633414830",
+      "way 633414831",
+      "way 633414833",
+      "way 633414834",
+      "way 633425066",
+      "way 633425068",
+      "way 633425069",
+      "way 633425073",
+      "way 633425082",
+      "way 633425086",
+      "way 633425105",
+      "way 633425107",
+      "way 633470819",
+      "way 986906889",
+      "way 986906890",
+      "way 986906891",
+      "way 986906892",
+      "way 986906895",
+      "way 986906896",
+      "way 986920659",
+      "way 987016404",
+      "way 1128257885",
+      "way 1128257887",
+      "way 1128257912",
+      "way 1128257913",
+      "way 1128257914",
+      "way 1128257915",
+      "way 1128257916",
+      "way 1128257917",
+      "way 1128257918",
+      "way 1128257919",
+      "way 1128257920",
+      "way 1128257921",
+      "way 1149488348",
+      "way 1149488350",
+      "way 1149488351",
+      "way 1149488352",
+      "way 1366277913",
+      "way 1366277915",
+      "way 1366277916",
+      "way 1366277917",
+      "way 1366277918",
+      "way 1366277919",
+      "way 1366277920",
+      "way 1366277921",
+      "way 1366277922",
+      "way 1366277923",
+      "way 1366277924",
+      "way 1366277925",
+      "way 1366277926",
+      "way 1366277927",
+      "way 1366277928",
+      "way 1366277930",
+      "way 1366277934",
+      "way 1366277935",
+      "way 1366277936",
+      "way 1366277937",
+      "way 1366277938",
+      "way 1366277939",
+      "way 1366277940",
+      "way 1366277941",
+      "way 1368800548",
+      "way 1442192984",
+      "way 1442192985",
+      "way 1450691294"
+    ],
+    "base": 22.6,
+    "baseR": 22.6,
+    "structure": 22.6,
+    "contacts": [
+      {
+        "maxGap": 1.1466539279813333,
+        "half": -1,
+        "probes": 782,
+        "below": 33,
+        "maxEmbed": 1.9750598761579568,
+        "minY": 19.799999237060547
+      },
+      {
+        "maxGap": -1.9081080109606319,
+        "half": 1,
+        "probes": 23,
+        "below": 23,
+        "maxEmbed": 3.4024363580030013,
+        "minY": 19.799999237060547
+      }
+    ],
+    "planetGaps": [
+      -3.4024363580030013,
+      0.6966952188855657,
+      1.1610888242721558
+    ],
+    "regionalGaps": [
+      -3.747687904055283,
+      0.7374035726355714,
+      1.2154140448224098
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16372-10895",
+      "hash": "sha256:d2f406ebc5e83a297ad367f8fea594d84cceecb7ffe419fec8651d2a3e5a1702"
+    },
+    {
+      "path": "hd-15-16373-10895",
+      "hash": "sha256:176be1faac756c84749312ea0d83867bde5c7fc6069fa2e27889909cd83b5174"
+    },
+    {
+      "path": "world-13-4093-2723",
+      "hash": "sha256:f9f75a5eb415dcfb2d4ec04ae904684721af570b078dac8855526aa7766995eb"
+    },
+    {
+      "path": "terrarium-14-8186-5447",
+      "hash": "sha256:476699b28b004c929befec460c3f671a0424ddfdb6a427bdd81707159c2e86cf"
+    }
+  ],
+  "notes": "The hall and portico share the street frontage and the fly tower sits behind them. One front camera is obstructed by a neighbouring wall. The side glazing terminates above ground. A separate low view confirms the masonry below it. All 56 footing samples reach both grids. The rest of the low samples include the lower glazing."
 }

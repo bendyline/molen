@@ -1,72 +1,531 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bridge_of_the_americas",
-  "inputHash": "sha256:d855d446f089f0415fbd63c685ca2c1ef7d21a1da7d905952d91d0c42a917eec",
-  "sourceHash": "sha256:6e36b5c11092437c1cd4bad8e5e76286eaa621eb0e0c145aa898b82431d0c6be",
-  "runtimeHash": "sha256:73c64dbb01bd92f38a084a60b1df20773c03d1a48349c3c6d31a14af34887a7e",
-  "placementHash": "sha256:b337ba9c357aaf4123b0cc877b3b89d432dbceb2637a8630c5e90fc9a90c5f28",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
+  "inputHash": "sha256:7c1e97aadce1f712e2d2cbbb8a4dedd44d421169cdbef8aea0b54fbe2758336a",
+  "sourceHash": "sha256:4ecf205f86a94620b4ca043a2136ecf7d0613f27ef7ed59250ef631ead7de54a",
+  "runtimeHash": "sha256:b5b5d0e4447d7d5573775c8ae68ae4b4ee8bcedd7e2ad90ccba6f46a454fd57f",
+  "placementHash": "sha256:09284c0b09f7c2865402d1d78b6fd39e326c3b3886acf1e405c87954116174db",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
   "status": "passed",
   "placementId": "bridge-of-the-americas",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "bridge-of-the-americas",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 22.8,
-    "baseElevation": 71.66,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 7.66,
-    "siteGrades": [],
-    "planM2": 7217,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184519701209,
-        "osm": "way/147612377",
-        "kind": "trunk",
-        "level": "bridge",
-        "insideM": 324
-      }
+  "entry": {
+    "id": "bridge-of-the-americas",
+    "title": "Bridge of the Americas",
+    "asset": "molen.worldgen.structure.bridge_of_the_americas",
+    "anchor": [
+      -79.56501277296486,
+      8.943190636170607
     ],
-    "roadsReplaced": 2,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.79,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 40.77,
-      "gapP95": 61.29,
-      "gapMax": 63.94,
-      "zeroMin": 14.12,
-      "zeroP50": 56.47,
-      "zeroMax": 75.67,
-      "floatingRimShare": 0.94
+    "heading": 0.3987355330286376,
+    "datum": "sea-level",
+    "elevation": 66.1,
+    "orientation": "fixed",
+    "replaceFootprint": false,
+    "bounds": [
+      -79.57113276,
+      8.94043068,
+      -79.55685635,
+      8.94681453
+    ],
+    "replaceRoads": {
+      "length": 1677.8,
+      "width": 24,
+      "outline": [
+        [
+          -717.35,
+          -12.5
+        ],
+        [
+          961.05,
+          -12.5
+        ],
+        [
+          961.05,
+          12.5
+        ],
+        [
+          -717.35,
+          12.5
+        ]
+      ],
+      "deckHeights": [
+        -29.75,
+        -42.55
+      ],
+      "deckEndpoints": [
+        [
+          -717,
+          0
+        ],
+        [
+          960.7,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184519701209,
+        35185666892250,
+        35184754416868
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 71.64,
-      "groundAtAnchor": 7.64,
-      "gapP50": 41.08,
-      "gapMax": 65.28,
-      "zeroMin": 15.73,
-      "zeroP50": 59.27,
-      "zeroMax": 71.64,
-      "floatingRimShare": 0.96
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/745707421",
+    "note": "Full original named native bridge envelope and deck endpoints retained; anchor at exact bridge/Canalcenterline intersection. Open paired steel cantilever/tied arch/46hangers and Hpiers follow three already-published clear QuallaPDphotos. The deck stands at 66.1 m above the sea: 61.3 m of clearance at high water, a 2.7 m deck section and the canal as drawn at 2.1 m (before, the record read 7.7 m of open terrain on the water, and the bridge stood 5.6 m higher). Both deck ends stand at the height to which the explorer itself leads the joining roads (36.35 m west, 23.55 m east; 1.4 and 1.3 m above the drawn ground at the mapped abutments), because a lower deck end pulls the last metres of road into the ground; the road gradient between, hidden sections and pier feet remain approximate. Nearby fourthbridge and port/water meshes excluded. No mapped building lies under the model; way 1187691668 beside the eastern approach stays (checked against the zoom-15 building tiles). The model carries the mapped trunk road (way 147612377) and the footways beside it (way 1294803418; the coarser map level merges them under way 382328036), so the record replaces them between the two deck ends, and the roads behind the ends (ways 863696428 and 74450909) join the deck there."
+  },
+  "method": "Compared the current runtime mesh with the mapped deck, footways, building footprints and canal waterline in plan and from both banks. The pre-correction west bank rose to about 55 m under the truss. Applied the two grades to Qualla and Terrarium. Measured deck elevations independently with withoutStructureRoads on the decoded map tiles. Each segment in the road test spans at least 0.1 m along the model axis with midpoint inside the deck strip. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "before": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:711b132c80e35feabad63bfb81cff65b9e6933d8ef54caa8915a42d38f75ad65",
+          "camera": {
+            "eye": [
+              193.59195310329955,
+              129.1,
+              227.69970508028743
+            ],
+            "look": [
+              0,
+              81.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:d174e5236d4de070a09647c48c0a65957eedc61c520b8d053aea3a3dc911893b",
+          "camera": {
+            "eye": [
+              -172.87538854829324,
+              59.099999999999994,
+              246.4530381924245
+            ],
+            "look": [
+              -158.50705823761282,
+              49.099999999999994,
+              66.77958137678023
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:7b1b3341fb86229b0997beb5300ae857b9621b30819a8986af86985b9346e9a6",
+          "camera": {
+            "eye": [
+              53.89397805086944,
+              78.1,
+              12.018283149119188
+            ],
+            "look": [
+              0,
+              94.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6fe06f9e3d4bcb196f6c13a675502daa41335e8cfb0ca0cbcfb5c41504df433b",
+          "camera": {
+            "eye": [
+              -681.9826770938088,
+              50.349999999999994,
+              356.7697130418468
+            ],
+            "look": [
+              -660.7532602114442,
+              36.349999999999994,
+              278.37767352995013
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:5ad10d1739fe3292e38a57ccbdc1b7dbd7757a5fd27bb0b762e5a3561745cb8d",
+          "camera": {
+            "eye": [
+              956.2614940050537,
+              37.55,
+              -333.42832075758463
+            ],
+            "look": [
+              885.3356444702015,
+              23.549999999999997,
+              -372.9950222597254
+            ]
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:fdb929142263612213de534975775a9c3fbac816573c085946189c487e03b36b",
+          "camera": {
+            "eye": [
+              0,
+              3566.1,
+              0
+            ],
+            "look": [
+              0,
+              154.89999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2604442e4d49ad45068c6203d012e355a8a6f14546b9693a666b56f1e8789a6d",
+          "camera": {
+            "eye": [
+              1367.964194368139,
+              806.0098,
+              3246.980225890932
+            ],
+            "look": [
+              0,
+              154.89999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4c0c8d1bcf9a1c9c89a1b3ca531da4311034187c16b4f68f7883faff8ea16fcb",
+          "camera": {
+            "eye": [
+              -1367.964194368139,
+              806.0098,
+              -3246.980225890932
+            ],
+            "look": [
+              0,
+              154.89999999999998,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2e5ceab60c5fb51033cbf7d391ea7ce90cbc2e40b554d75e619dff2401cc67fe",
+          "camera": {
+            "eye": [
+              193.59195310329955,
+              129.1,
+              227.69970508028743
+            ],
+            "look": [
+              0,
+              81.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:776f04941d5a04750e30955e9d7f70830581715c8bc797d9d6593781707868f1",
+          "camera": {
+            "eye": [
+              -172.87538854829324,
+              59.099999999999994,
+              246.4530381924245
+            ],
+            "look": [
+              -158.50705823761282,
+              49.099999999999994,
+              66.77958137678023
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:7b1b3341fb86229b0997beb5300ae857b9621b30819a8986af86985b9346e9a6",
+          "camera": {
+            "eye": [
+              53.89397805086944,
+              78.1,
+              12.018283149119188
+            ],
+            "look": [
+              0,
+              94.1,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6fe06f9e3d4bcb196f6c13a675502daa41335e8cfb0ca0cbcfb5c41504df433b",
+          "camera": {
+            "eye": [
+              -681.9826770938088,
+              50.349999999999994,
+              356.7697130418468
+            ],
+            "look": [
+              -660.7532602114442,
+              36.349999999999994,
+              278.37767352995013
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:5ad10d1739fe3292e38a57ccbdc1b7dbd7757a5fd27bb0b762e5a3561745cb8d",
+          "camera": {
+            "eye": [
+              956.2614940050537,
+              37.55,
+              -333.42832075758463
+            ],
+            "look": [
+              885.3356444702015,
+              23.549999999999997,
+              -372.9950222597254
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:abc3c10e94c89d77aa62d9a9437a29f88123d7c02816737874e258ff4103a97c",
+          "camera": {
+            "eye": [
+              294.0573274705654,
+              54.099999999999994,
+              33.45576423979398
+            ],
+            "look": [
+              158.50705823761282,
+              30.099999999999994,
+              -66.77958137678023
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:d497608afeddb298ad29900be1676fde59331b137f08ad0cbdcb3e2233c3a017",
+          "camera": {
+            "eye": [
+              -112.97446537710235,
+              16.099999999999994,
+              221.21656848608313
+            ],
+            "look": [
+              -158.50705823761282,
+              16.099999999999994,
+              66.77958137678023
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:b77693991adc5cfb1af0a7bdbe3c9087b5b122ad5bbf10ad9af9b0f51a3bf499",
+          "camera": {
+            "eye": [
+              263.1552816921665,
+              13.099999999999994,
+              19.34677537773365
+            ],
+            "look": [
+              162.1932688943015,
+              14.099999999999994,
+              -68.33259489717047
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "Original named/wikidata bridge envelopeway745707421/Q216061and Route1bridge centerlines863696429/147612377control the full native plan. The exact original channelway179053882intersection anchors its main span. Native polygon suspension tag is not adopted as design, and nearby186mnewbridge piers are excluded. Fixed channel crossing establishes approximate water-relative deck datum before acquisition; source DEM/water height, tide, pier bases, approach grade and actual host-ground contact remain approximate/unverified. Actual flat-host target-only transform/envelope passes; unmodified source relief is preserved. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 8 shared frames: the model is unchanged and sits on its mapped outline as before. 2026-12-25 (Claude): no mapped building lies under the model, so the record takes none away any more; the building beside the eastern approach (way 1187691668), which had vanished, is back in the map data. The mapped footway along the deck (way 1294803418) is named in the record and stays away. Seen in the explorer and not changed here: the mapped trunk road (way 147612377) still draws its own second, lower deck beneath the eastern approach."
+  "checks": {
+    "ends": [
+      [
+        36.35,
+        35.1,
+        33.78
+      ],
+      [
+        23.55,
+        22.42,
+        22
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184519701209,
+          -152.69,
+          262.38,
+          -0.82
+        ],
+        [
+          35184519701209,
+          -717,
+          -152.69,
+          -0.38
+        ],
+        [
+          35185666892250,
+          -716.64,
+          264.9,
+          -7.23
+        ],
+        [
+          35185666892250,
+          -717,
+          259.29,
+          6.66
+        ],
+        [
+          35184519701209,
+          221.41,
+          960.7,
+          -0.38
+        ],
+        [
+          35185666892250,
+          223.92,
+          960.7,
+          -6.41
+        ],
+        [
+          35185666892250,
+          218.31,
+          960.53,
+          6.6
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35185235785260,
+          36.349999999999994
+        ],
+        [
+          35185666892248,
+          36.349999999999994
+        ],
+        [
+          35184446539741,
+          23.549999999999997
+        ],
+        [
+          35185060845448,
+          23.549999999999997
+        ]
+      ]
+    },
+    "grades": [
+      {
+        "name": "Bridge of the Americas west pier and breakwater",
+        "hash": "sha256:af0d800212c8a952686b8b12f6b3d6d2a425a45690d144f065d0e613b4e18ef4"
+      },
+      {
+        "name": "Bridge of the Americas east pier and breakwater",
+        "hash": "sha256:5f5b8617c41e8bc8c4c36a43ddcfd9c01dc9252060c732cc2100510228b568f9"
+      }
+    ],
+    "mappedBridgeAxes": [
+      [
+        "147612377",
+        -717,
+        960.7,
+        -0.88,
+        0.12
+      ],
+      [
+        "1294803418",
+        -717,
+        960.7,
+        -7.71,
+        6.74
+      ]
+    ],
+    "waterElevation": 2.15,
+    "terrainUnderBreakwaters": 4.2
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9140-15565",
+      "hash": "sha256:3e988e6727ded914ca43214165127742e58b15f7a2d7baec6110a313cbd2700e"
+    },
+    {
+      "path": "hd-15-9140-15566",
+      "hash": "sha256:82a9d47e551d009719e854e557c87964cf9c1f39293b621bf721d921bfe5009a"
+    },
+    {
+      "path": "hd-15-9140-15567",
+      "hash": "sha256:bf3090150c251fe505f35e6d0f60d698b4862e266ed8639af2241d52fa1fd243"
+    },
+    {
+      "path": "hd-15-9141-15565",
+      "hash": "sha256:7b7ec5dda5160836aca248a43c11158c6dfc109cf02fd8f02b452d5637e9aa74"
+    },
+    {
+      "path": "hd-15-9141-15566",
+      "hash": "sha256:2a11a326b9c250a2c4aac01a2a2a66ea2b9e4c202a3c23b8dd4896eb9f35cf1e"
+    },
+    {
+      "path": "hd-15-9141-15567",
+      "hash": "sha256:9efe783069d784b6db56c441d9ef68db0f9e42c3f19add3dc986f28b11e32d0b"
+    },
+    {
+      "path": "hd-15-9142-15565",
+      "hash": "sha256:0e47c7eeff4a6f565222c0e3e0d51609885e36bcce9a6f4869d9538c8ab87d9f"
+    },
+    {
+      "path": "hd-15-9142-15566",
+      "hash": "sha256:7b5f61bae9297e7660548d7f1812066587e78180cc74797f3eb41df0c7b14cc5"
+    },
+    {
+      "path": "hd-15-9142-15567",
+      "hash": "sha256:1d3483b2302a14909a7ebc21b6d3a125a0d37a32ce5d366e27d102acecb52a92"
+    },
+    {
+      "path": "world-13-2285-3891",
+      "hash": "sha256:becb8ecfad71c67dde3a9b3be8433581914cc7a64823280c055689004eea36e2"
+    },
+    {
+      "path": "terrarium-14-4570-7782",
+      "hash": "sha256:f5928bc1de1e09de783f8651f3937485a46d2f81818b11cc375f18ec04775156"
+    },
+    {
+      "path": "terrarium-14-4571-7782",
+      "hash": "sha256:4e44d70c0ff19c49dc9e998f44b186db8b458e237a47e3702fc2c5cc36be06e7"
+    },
+    {
+      "path": "terrarium-14-4570-7783",
+      "hash": "sha256:014b1078f0d958a6216dc9f315e9f68668b9b98709235b762e576ab39e29b116"
+    },
+    {
+      "path": "terrarium-14-4571-7783",
+      "hash": "sha256:93de93f1ea0887a03391917ec802bbabbe29095bc1d88ebe1496263cf3243561"
+    },
+    {
+      "path": "bridge_of_the_americas-sea.json",
+      "hash": "sha256:60a1d4b092b27e7fd3d8386b0e266f5e4c948457a819e66f843c1f78e6af7c78"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The mapped Route 1 centerline runs within 0.9 m of the bridge axis throughout the span. In the current HD zoom 15 tiles, Earth removes all seven overlapping bridge segments including the eastern deck. The connected roads inherit the 36.35 and 23.55 m deck ends, 1.25 and 1.13 m above the local Qualla relief. The corrected breakwaters stand about 2 m above the canal. Both H piers reach them, and the lower steel chords are clear of the terrain. The eastern tank farm and both approaches remain outside the corrections. The close views omit approach road surfacing. Breakwater elevations, tide and foundations below the surface remain approximate."
 }

@@ -1,4 +1,5 @@
 /** Al-Azhar: open decorated court,five distinct minarets and paired western portals. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -937,10 +938,11 @@ function build(target, d) {
   }
   for (const t of rec.towers) minaret(out, face, t, d);
 }
+const surfaceOrder = { over: ['wall', 'roof'] };
 export const buildAzharSkyline = (o) => build(o, 0),
-  buildAzharDistrict = (o) => build(o, 1),
-  buildAzharStreet = (o) => build(o, 2),
-  buildAzharCloseup = (o) => build(o, 3);
+  buildAzharDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildAzharStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildAzharCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const azharStudy = {
   id: 'al_azhar_mosque',

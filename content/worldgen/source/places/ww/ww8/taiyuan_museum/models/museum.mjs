@@ -22,41 +22,45 @@ const slate = rgb('777267');
 const base = rgb('aaa396');
 const glass = rgb('4a5b5d');
 
+// Approximate the five lobes of OSM way 422861196 v2 in the registered local axes.
+// Each centre is the middle of the corresponding arc, with rounded radii.
 const volumes = [
-  { x: -84, z: -5, rx: 25.2, rz: 23.6, top: 20.8, lean: -0.52 },
-  { x: -46, z: -1, rx: 23.5, rz: 25.5, top: 24.1, lean: -1.27 },
-  { x: -4, z: 1.4, rx: 29.1, rz: 29.6, top: 27.47, lean: 0.0 },
-  { x: 44, z: -1, rx: 27.6, rz: 26.9, top: 25.7, lean: 1.42 },
-  { x: 87, z: -4, rx: 24.3, rz: 25.6, top: 23.03, lean: 2.22 },
+  { x: -80, z: 44, rx: 26, rz: 26, top: 20.8, lean: -0.52 },
+  { x: -46, z: 10, rx: 26, rz: 27, top: 24.1, lean: -1.27 },
+  { x: -14, z: -23, rx: 27, rz: 27, top: 27.47, lean: 0.0 },
+  { x: 40, z: -42, rx: 22, rz: 31, top: 25.7, lean: 1.42 },
+  { x: 85, z: -37, rx: 22, rz: 31, top: 23.03, lean: 2.22 },
 ];
 
 function pavement(out, level) {
-  loft(
-    out,
-    'stone',
-    [
-      [0, 117, 40],
-      [1.3, 116.3, 39.65],
-      [1.5, 115.6, 39.2],
-    ].map(([y, x, z]) => radialRing(y, x, z, [18, 24, 34, 48][level], [0, 2.2])),
-    base,
-  );
-  box(out, 'stone', [-23.2, 0, 26.06], [44.0, 0.5, 49.73], base);
-  box(out, 'glass', [-96, 1.48, -10.2], [104.5, 7.9, 9.8], glass);
-  box(out, 'glass', [13.7, 1.48, 6.03], [24.6, 9.1, 24.64], glass);
-  box(out, 'bronze', [13.0, 8.78, 5.96], [25.8, 9.44, 26.97], patina[3]);
+  // Give each drum a plinth, then connect successive centres with low glazed passages.
+  for (const [i, { x, z, rx, rz }] of volumes.entries()) {
+    const ring = (y, factor) =>
+      radialRing(y, rx * factor, rz * factor, [10, 18, 26, 36][level], [x, z]);
+    loft(out, 'stone', [ring(0, 0.84), ring(1.48, 0.82)], base);
+    if (!i) continue;
+    const previous = volumes[i - 1];
+    const link = (slot, height, width, depth, color) =>
+      beam(out, slot, [previous.x, height, previous.z], [x, height, z], width, depth, color);
+    link('stone', 0.74, 16, 1.48, base);
+    link('glass', 4.62, 14, 6.32, glass);
+    link('roof', 7.96, 14.4, 0.42, slate);
+  }
+  box(out, 'stone', [-36, 0, -14], [-17, 1.48, 13], base);
+  box(out, 'glass', [-34, 1.47, -12], [-19, 9.1, 4], glass);
+  box(out, 'bronze', [-35, 8.98, -13], [-18, 9.45, 7], patina[3]);
   if (level === 0) return;
   for (let i = 0; i < 7; i++) {
-    const x = 13.3 + i * 1.9;
-    beam(out, 'bronze', [x, 1.48, 24.8], [x, 8.82, 24.8], 0.13, 0.16, patina[1]);
+    const x = -33 + i * 2.2;
+    beam(out, 'bronze', [x, 1.48, 4.2], [x, 9, 4.2], 0.13, 0.16, patina[1]);
   }
-  for (let i = 0; i < 3; i++)
-    box(out, 'stone', [-4.2, i * 0.34, 34.65], [28.9, (i + 1) * 0.34, 48.4 - i * 1.78], base);
+  for (let i = 0; i < 4; i++)
+    box(out, 'stone', [-35, 0, 12.95], [-18, 0.36 * (i + 1), 17.2 - i], base);
 }
 
 function lantern(out, volume, index, level) {
   const { x, z, rx, rz, top, lean } = volume;
-  const n = [12, 24, 40, 56][level];
+  const n = [10, 24, 40, 56][level];
   const ring = (y, scale, inset = 0) =>
     radialRing(y, rx * scale + inset, rz * scale + inset, n, [
       x + (lean * y) / top,

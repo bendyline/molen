@@ -14,8 +14,8 @@ const arches = [
 ];
 const deck = (x) => 12.08 - Math.abs(x) * 0.177,
   bottom = (x) => (Math.abs(x) < 22 ? 0 : Math.min(4.6, (Math.abs(x) - 22) * 0.47)),
-  color = [0.39, 0.385, 0.344].map((v) => v * 0.7011092892788303);
-function polygon(o, p, n, far = true) {
+  color = [0.365, 0.353, 0.315];
+function polygon(o, p, n) {
   p = p.map((v) => v.map(Math.fround));
   for (let i = 1; i < p.length - 1; i++) {
     let t = [p[0], p[i], p[i + 1]],
@@ -35,17 +35,7 @@ function polygon(o, p, n, far = true) {
       t,
       normal,
       t.map((v) => [v[0], v[1]]),
-      far
-        ? color
-        : [0.39, 0.385, 0.344].map(
-            (v, j) =>
-              v *
-              [
-                0.7011092892788303 / 0.44849861649919487,
-                0.7011092892788303 / 0.44906994842942866,
-                0.7011092892788303 / 0.37575318374011624,
-              ][j],
-          ),
+      color,
     );
   }
 }
@@ -62,31 +52,6 @@ function prism(o, p, z0 = -1.775, z1 = 1.775) {
 }
 function build(out, resolution = 1) {
   // Keep geometric detail in the arches, not in disconnected masonry slivers.
-  // The authoring wrapper supplies metric UVs and a common wall texture for closer levels.
-  const far = resolution === 1;
-  const destination = out;
-  out = {
-    addTriangle(slot, ref, p, n, uv, c) {
-      destination.addTriangle(
-        slot,
-        ref,
-        p,
-        n,
-        uv,
-        far
-          ? c
-          : [0.39, 0.385, 0.344].map(
-              (v, j) =>
-                v *
-                [
-                  0.7011092892788303 / 0.44849861649919487,
-                  0.7011092892788303 / 0.44906994842942866,
-                  0.7011092892788303 / 0.37575318374011624,
-                ][j],
-            ),
-      );
-    },
-  };
   const cuts = [-32.85, 0, 32.85];
   for (const a of arches) {
     const n = (a.rx > 3 ? 8 : 4) * resolution;

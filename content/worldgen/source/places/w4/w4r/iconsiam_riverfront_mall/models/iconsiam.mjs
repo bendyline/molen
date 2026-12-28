@@ -514,5 +514,22 @@ function build(out, tier) {
 
 export const buildSkyline = layered(outward((out) => build(out, 'skyline'), { open: ['rail'], maxTriangles: 1000 }));
 export const buildDistrict = layered(outward((out) => build(out, 'district'), { open: ['rail'] }));
-export const buildStreet = layered(outward((out) => build(out, 'street'), { open: ['rail'] }));
-export const buildCloseup = layered(outward((out) => build(out, 'closeup'), { open: ['rail'] }));
+// At the two closer runtime levels, use one concrete_plain draw for both the
+// podium and flat roofs. The shared repeat and each face's vertex tint stay intact.
+function combineConcrete(buildLevel) {
+  return (out) => {
+    const emit = (method) => (component, ...args) =>
+      out[method](component === 'roof' ? 'ground' : component, ...args);
+    buildLevel({
+      addQuad: emit('addQuad'),
+      addTriangle: emit('addTriangle'),
+      addConvexPolygon: emit('addConvexPolygon'),
+    });
+  };
+}
+
+export const buildMaster = layered(outward((out) => build(out, 'closeup'), { open: ['rail'] }));
+export const buildStreet = combineConcrete(
+  layered(outward((out) => build(out, 'street'), { open: ['rail'] })),
+);
+export const buildCloseup = combineConcrete(buildMaster);

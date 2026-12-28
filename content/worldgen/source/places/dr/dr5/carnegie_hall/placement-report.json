@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.carnegie_hall",
-  "inputHash": "sha256:f471083e5f303e634cbad3c652dcc95f5b3095da3ec73848b4ad589c347cbe43",
+  "inputHash": "sha256:62f2c9b6d1a8d9b8a47a1910844e9be6d377db91c5180739645628485b672360",
+  "sourceHash": "sha256:dd524caad1c2fa445cf52f65e4b7d560265cf986998dbf3849a075dd040c9ab8",
+  "runtimeHash": "sha256:ea3bef96f3e98d72619105d28f39efc73091800ed31b2ad9efc75ab3787940ff",
   "placementHash": "sha256:73a5e8993ce9f4dcffde62411f56ba438d2020dc47d22623329b7aefd4f0a795",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "carnegie.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "carnegie.hall",
     "title": "Carnegie Hall",
@@ -69,5 +77,150 @@
     "source": "https://www.openstreetmap.org/way/265148502",
     "note": "+Z looks across 57th Street, +X across Seventh Avenue. Y = 0 is the sidewalk at the main entrance (23.6 m); the street falls about 1.3 m from the corner to the east end and the walls run down with it, so no grade. Carnegie Hall Tower next door stays the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:60970c2db4d7076fc27cf723ae668ced56331e25db0f01381931fc449af61d89",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3711571ea767401e03a27c726bfff2a741fe2c119176b9b2600a0d0afaa39732",
+          "camera": {
+            "eye": [
+              0,
+              823.6,
+              0
+            ],
+            "look": [
+              0,
+              30.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2a8dcd85ec34c59b9044fff7ab39b82fd1c29bbea655c7e907b382212adfe7ba",
+          "camera": {
+            "eye": [
+              22.09524757841593,
+              111.80959999999999,
+              -202.35873504696679
+            ],
+            "look": [
+              0,
+              30.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6e8a2b30ed43948cea5487e463c8d8e667a1fbf7227c1ec0accaff74867abcf6",
+          "camera": {
+            "eye": [
+              -22.09524757841593,
+              111.80959999999999,
+              202.35873504696679
+            ],
+            "look": [
+              0,
+              30.96,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:dee3f382a76370f2e026838763ce44f83923ec1497766b2f3faa6845452c50a8",
+          "camera": {
+            "eye": [
+              -10.435199093922751,
+              25.6,
+              -59.532399748961865
+            ],
+            "look": [
+              16.490668580227258,
+              23.6,
+              -29.733110328001434
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:e340c85d36bba7a487259b8b5e2a1cef4a6e0d590946dfed0b4934d1dcece02f",
+    "features": [
+      "way 265148502",
+      "way 265148505",
+      "way 265148529",
+      "way 265148526"
+    ],
+    "base": 23.6,
+    "baseR": 23.6,
+    "structure": 23.6,
+    "contacts": [
+      {
+        "maxGap": -0.7138549789884792,
+        "half": -1,
+        "probes": 30,
+        "below": 30,
+        "maxEmbed": 1.7505751265244953,
+        "minY": 21.399999618530273
+      },
+      {
+        "maxGap": -1.5620750928479765,
+        "half": 1,
+        "probes": 90,
+        "below": 90,
+        "maxEmbed": 2.7277713085211417,
+        "minY": 21.399999618530273
+      }
+    ],
+    "planetGaps": [
+      -2.7277713085211417,
+      -1.7232817019096274,
+      -0.7138549789884792
+    ],
+    "regionalGaps": [
+      -2.8368936475435476,
+      -1.8877217181135393,
+      -0.9380148454418986
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9650-12313",
+      "hash": "sha256:35d84b0fdff3957643163207ab009890f8574bc7e93e59e9f8f4e89451aede5c"
+    },
+    {
+      "path": "world-13-2412-3078",
+      "hash": "sha256:f17c861540896ec41638d68dda95bfd27b02135b8035d2773042793c02b7fe6a"
+    },
+    {
+      "path": "terrarium-14-4825-6156",
+      "hash": "sha256:5e48a17a29583b5f6c3c5026689549738526313f91ba161be3227b4cd5bea79f"
+    }
+  ],
+  "notes": "The two public elevations meet at the avenue corner. The blank elevation faces the adjoining block. Low views show a seated base among the taller street walls with at least 0.71 m overlap on the sampled surfaces."
 }

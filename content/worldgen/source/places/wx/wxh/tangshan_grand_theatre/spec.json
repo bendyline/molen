@@ -21,24 +21,36 @@
     "performanceVolumes": 3,
     "buildingCompleted": 2016
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Use the mapped 216 by 86 m rectangle and the southwest to northeast long axis. The paired halls share a covered passage. The southeast frontage faces the open apron by estimate. The taller fly tower reaches the mapped height of 47.5 m. Assume evenly spaced fins.",
   "referencePages": [
-    "https://ccdc.cscec.com/zjsjyjy/ywly/jzsj/kjwt/202510/3907109.html",
-    "https://us.trip.com/travel-guide/attraction/tangshan/tangshan-grand-theater-80054605/",
-    "https://mapcarta.com/W437527744",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/437527744",
+    "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%B1%B1%E5%A4%A7%E5%89%A7%E9%99%A2%E9%9F%B3%E4%B9%90%E5%8E%85%E5%8C%97%E4%BE%A7.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%B1%B1%E5%A4%A7%E5%89%A7%E9%99%A2%E4%B8%9C%E5%8C%97%E4%BE%A7.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%B1%B1%E5%A4%A7%E5%89%A7%E9%99%A2%E8%A5%BF%E5%8C%97%E4%BE%A7%E5%8D%97%E5%90%91.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%B1%B1%E5%A4%A7%E5%89%A7%E9%99%A2.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/9/S2B_50SNJ_20260910_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/8/S2B_50SNJ_20260831_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/10/S2C_50SNJ_20261005_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       118.14555,
       39.60172
     ],
-    "heading": 0,
+    "heading": 0.776,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/437527744",
     "sourceDocument": "site-reference.json",
-    "note": "Named OSM theater way identifies the Tangshan Grand Theatre. Nearby archive, exhibition and park buildings are separate physical structures."
+    "note": "Use the mapped 216 by 86 m rectangle and the southwest to northeast long axis. The paired halls share a covered passage. The southeast frontage faces the open apron by estimate. The taller fly tower reaches the mapped height of 47.5 m. Assume evenly spaced fins. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 14.7,
+    "datum": "sea-level",
+    "bounds": [
+      118.14421787,
+      39.60070113,
+      118.14688213,
+      39.60273887
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -87,8 +99,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Use the mapped 216 by 86 m rectangle and the southwest to northeast long axis. The paired halls share a covered passage. The southeast frontage faces the open apron by estimate. The taller fly tower reaches the mapped height of 47.5 m. Assume evenly spaced fins.",
+    "The daylight elevation shows cool grey screening over a recessed dark base. Night views reveal a fine golden lattice under lamplight. Keep the metal muted in daylight, with a brown roof from the mapped color.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -138,20 +151,20 @@
     "optimize": false
   },
   "size": [
-    206,
-    37.54999923706055,
-    145.44000244140625
+    214.24000549316406,
+    49.5239679813385,
+    87.26399993896484
   ],
   "actualBounds": {
     "min": [
-      -103,
-      0,
-      -70
+      -107.12000274658203,
+      -2.023967981338501,
+      -42
     ],
     "max": [
-      103,
-      37.54999923706055,
-      75.44000244140625
+      107.12000274658203,
+      47.5,
+      45.263999938964844
     ]
   },
   "sharedSurfaces": [
@@ -185,7 +198,17 @@
     "triangles": 4260,
     "vertices": 8520,
     "materials": 6,
-    "bytes": 361528,
-    "sha256": "sha256:a2e2c678129112e3af46686632ec45ea58e22b23ee9a9a710709c02c07a9a402"
+    "bytes": 361564,
+    "sha256": "sha256:3c348e9e128fd710ab65fab045925da86f0662283eb1c440c1d2361a02fb238d"
+  },
+  "mediumFiContext": {
+    "scale": 2.38,
+    "focus": {
+      "center": [
+        0,
+        18,
+        0
+      ]
+    }
   }
 }

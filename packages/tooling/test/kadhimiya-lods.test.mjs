@@ -370,19 +370,19 @@ it('rebuilds four exact budgeted tiers with six shared graphs, no image copies a
     expect(l.triangles).toBeLessThanOrEqual(cap);
     expect(l.drawCalls).toBeLessThanOrEqual(8);
     expect(g.images ?? []).toHaveLength(0);
-    if (name !== 'skyline')
-      for (const graph of [
+    if (name !== 'skyline') {
+      const graphs = [
         'brick_flemish',
         'stone_marble',
         'tile_mosaic',
         'membrane',
-        'metal_stainless_polished',
-      ])
-        expect(
-          g.materials.some(
-            (m) => m.extras?.molenSurface?.ref === `matgraph:molen.worldgen.material.${graph}`,
-          ),
-        ).toBe(true);
+        'metal_bronze_cast',
+      ];
+      if (name !== 'district') graphs.push('metal_painted');
+      expect(g.materials.map((m) => m.extras?.molenSurface?.ref).sort()).toEqual(
+        graphs.map((graph) => `matgraph:molen.worldgen.material.${graph}`).sort(),
+      );
+    }
     for (const p of g.meshes.flatMap((m) => m.primitives)) {
       const a = g.accessors[p.attributes.POSITION],
         n = g.accessors[p.attributes.NORMAL];

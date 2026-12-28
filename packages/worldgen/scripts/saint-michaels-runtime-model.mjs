@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildSaintMichaelRuntime } from './saint-michaels-castle-model.mjs';
 
@@ -38,8 +39,13 @@ function reviewed(o, level) {
   const far = level === 'skyline';
   function emit(s, r, p, n, _uv, c) {
     if (far && n[1] < -0.98) return;
+    // The south gate's granite threshold already fills the passage.
+    if (s === 'stone' && n[1] > 0.98 && p.every((point) => point[1] === 0)) return;
     const ps = p.map(([x, y, z]) =>
-        [x, y === 0 && n[1] < 0.98 ? -21.75 : y - 21, z].map(Math.fround),
+        // Extend only the wet face and obelisk plinths below the moat bed.
+        [x, y === 0 && n[1] < 0.98 ? (z + 0.34 * x > 53 ? -23.8 : -21.75) : y - 21, z].map(
+          Math.fround,
+        ),
       ),
       col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
     for (let i = 1; i < ps.length - 1; i++) {
@@ -62,19 +68,21 @@ function reviewed(o, level) {
     Object.fromEntries(['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [k, emit])),
     level,
   );
-  // Bounded paved apron fills the viewer's reversible ground opening.
+  // Keep the court opening inside the palace, clear of the canal and south moat.
   const inner = [
-      [-83, -84],
-      [86, -84],
-      [86, 86],
-      [-83, 86],
+      [-52, -29],
+      [-49, -32],
+      [31, -60],
+      [37, -57],
+      [66, 24],
+      [63, 30],
+      [-18, 58],
+      [-24, 55],
     ],
-    outer = [
-      [-85, -86],
-      [88, -86],
-      [88, 88],
-      [-85, 88],
-    ],
+    outer = inner.map(([x, z]) => {
+      const scale = 2 / Math.hypot(x, z);
+      return [x * (1 + scale), z * (1 + scale)];
+    }),
     color = [0.485, 0.445, 0.38].map((v, i) => (far ? v * MEANS.paving[i] : v));
   function floor(points) {
     const ps = points.map((p) => p.map(Math.fround));
@@ -94,9 +102,11 @@ function reviewed(o, level) {
       );
     }
   }
-  floor(inner.map(([x, z]) => [x, -21.15, z]).reverse());
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4,
+  // At skyline distance a single slab reaches under the walls.
+  floor((far ? outer : inner).map(([x, z]) => [x, -21.15, z]).reverse());
+  if (far) return;
+  for (let i = 0; i < inner.length; i++) {
+    const j = (i + 1) % inner.length,
       a = inner[i],
       b = inner[j],
       A = outer[i],
@@ -104,23 +114,20 @@ function reviewed(o, level) {
     floor([
       [b[0], -21.15, b[1]],
       [a[0], -21.15, a[1]],
-      [A[0], saintMichaelGround(...A) + 0.05, A[1]],
-      [B[0], saintMichaelGround(...B) + 0.05, B[1]],
+      [A[0], -21.75, A[1]],
+      [B[0], -21.75, B[1]],
     ]);
   }
 }
-export const buildSaintMichaelReviewedMaster = outward((o) => reviewed(o, 'closeup'), {
-  grade: -24,
-});
-export const buildSaintMichaelReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
-  grade: -24,
-});
-export const buildSaintMichaelReviewedDistrict = outward((o) => reviewed(o, 'district'), {
-  grade: -24,
-});
-export const buildSaintMichaelReviewedStreet = outward((o) => reviewed(o, 'street'), {
-  grade: -24,
-});
-export const buildSaintMichaelReviewedCloseup = outward((o) => reviewed(o, 'closeup'), {
-  grade: -24,
-});
+function palace(level, maxTriangles) {
+  const options = { grade: -24, ground: ['paving'], maxTriangles };
+  return layered(
+    outward((o) => reviewed(o, level), options),
+    { ...options, over: ['granite', 'stone'] },
+  );
+}
+export const buildSaintMichaelReviewedMaster = palace('closeup', 64000);
+export const buildSaintMichaelReviewedSkyline = palace('skyline', 1000);
+export const buildSaintMichaelReviewedDistrict = palace('district', 4000);
+export const buildSaintMichaelReviewedStreet = palace('street', 16000);
+export const buildSaintMichaelReviewedCloseup = buildSaintMichaelReviewedMaster;

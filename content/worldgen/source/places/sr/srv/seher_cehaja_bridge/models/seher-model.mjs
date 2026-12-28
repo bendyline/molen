@@ -1,4 +1,5 @@
 /** Original photo-led Šeher-Ćehaja Bridge. Shared controls keep all four arches open at every tier. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   loft,
   normalFor,
@@ -384,7 +385,7 @@ export function buildSeherLevel(target, level = 'master') {
       );
   }
 }
-export const buildSeherSkyline = (o) => buildSeherLevel(o, 'skyline');
-export const buildSeherDistrict = (o) => buildSeherLevel(o, 'district');
-export const buildSeherStreet = (o) => buildSeherLevel(o, 'street');
-export const buildSeherCloseup = (o) => buildSeherLevel(o, 'closeup');
+export const buildSeherSkyline = layered((o) => buildSeherLevel(o, 'skyline'));
+export const buildSeherDistrict = layered((o) => buildSeherLevel(o, 'district'));
+export const buildSeherStreet = layered((o) => buildSeherLevel(o, 'street'));
+export const buildSeherCloseup = layered((o) => buildSeherLevel(o, 'closeup'));

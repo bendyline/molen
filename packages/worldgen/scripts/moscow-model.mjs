@@ -723,7 +723,7 @@ function hall(out, face, d) {
   const hs = moscowHallFields(d),
     r = plans.whole.outline;
   if (d >= 2) shell(out, d, r, 0.12, 22, hs, 'wall');
-  else solid(face, r, 0.12, 22, 'wall');
+  else sides(face, r, 0.12, 22, 'wall');
   for (const h of hs) finish(face, h, d);
   cap(face, r, 22, 'roof');
   if (d >= 1) {
@@ -734,7 +734,7 @@ function hall(out, face, d) {
   }
   const p = plans.mainCenter,
     podium = rect(-18, -12.5, 20, 24.7);
-  solid(face, podium, 22, 26, 'wall');
+  sides(face, podium, 22, 26, 'wall');
   cap(face, podium, 26, 'roof');
   if (d >= 1) {
     band(face, podium, 25.4, 0.55);
@@ -763,7 +763,7 @@ function hall(out, face, d) {
       r = rect(-5, back, 7, z),
       h = moscowGableField();
     if (d >= 2) shell(out, d, r, footing, 24.5, [h]);
-    else solid(face, r, footing, 24.5, 'wall');
+    else sides(face, r, footing, 24.5, 'wall');
     finish(face, h, d);
     cap(face, r, 24.5, 'roof');
     face('wall', [at([-5, z], 24.5), at([7, z], 24.5), at([1, z], 30)], [0, 0, 1]);

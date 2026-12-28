@@ -26,3 +26,7 @@ The cathedral of Exeter: two square Norman towers over the transepts with tiers 
 - The two towers are drawn alike but for one taller turret; the real ones differ in the pattern of their arcades.
 - The new cloister gallery, the southwest range and the Bishop's Palace stay as the map draws them.
 - Colours are estimated from photographs.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 38.2 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

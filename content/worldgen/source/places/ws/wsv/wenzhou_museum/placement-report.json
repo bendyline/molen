@@ -1,0 +1,336 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.wenzhou_museum",
+  "inputHash": "sha256:aec740aa5f61c9b5c7a32c6f19da289eaa1b6d45ecc30f01dd3837e013808b7b",
+  "sourceHash": "sha256:333ec5b7b4befbd7d7fbb094158ce4c4d3c561cf2c89e926bd8236577f5f736b",
+  "runtimeHash": "sha256:6b4c277653dde60b66b81bd7d230a7b102afe749f0a13c4c9883b3190076b1b9",
+  "placementHash": "sha256:47c81686f96cb522e107feb828a22e8d9df9308d193f7a9b8a96422a3f180b79",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "wenzhou.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "wenzhou.museum",
+    "title": "Wenzhou Museum",
+    "asset": "molen.worldgen.structure.wenzhou_museum",
+    "anchor": [
+      120.6940742,
+      27.9917693
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/276856058",
+      "names": [
+        "Wenzhou Museum",
+        "Wenzhou City Museum",
+        "温州博物馆"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/276856058",
+    "note": "Align the curved south wing with the museum footprint. Keep the water to its north outside the entry terrace.",
+    "elevation": 4,
+    "buildingCutout": {
+      "outline": [
+        [
+          -63.8,
+          -57.8
+        ],
+        [
+          -38,
+          -57.8
+        ],
+        [
+          29,
+          -35.8
+        ],
+        [
+          63.8,
+          -34
+        ],
+        [
+          63.8,
+          57.8
+        ],
+        [
+          -63.8,
+          57.8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/276856058 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      120.693404799,
+      27.991232107,
+      120.694743601,
+      27.992306493
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/276856058",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Align the curved south wing with the museum footprint. Keep the water to its north outside the entry terrace."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c7d1659815273ee56963357abd906488e071979593fe18f16e09e6b2c5523b6f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71386a6ff714e11defd479a4931cfa416a950c2c29fd1516f5eb3c3a3482443a",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:91aeba22331991aea4c62f5f6a26c27ae4b19551e7b438796e6aa3f373f0b8b3",
+          "camera": {
+            "eye": [
+              0,
+              1054,
+              0
+            ],
+            "look": [
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c56e56ee9884f5abafc6a97011436a06099603affb642e924ed81fb50dacb540",
+          "camera": {
+            "eye": [
+              92.55000114440918,
+              43.4620002746582,
+              122.75300178527831
+            ],
+            "look": [
+              0,
+              14.75,
+              3.0550003051757812
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:710e3f07483f2c29626aff6115b53a3c1e0f9cea9bd2a6d1500f8923c0230ea7",
+          "camera": {
+            "eye": [
+              -88.8480010986328,
+              41.80800018310547,
+              -133.91900138854982
+            ],
+            "look": [
+              0,
+              11.5,
+              3.0550003051757812
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:21db56f047593582010ac7848dbf6bb6cae11f2d2395865f90d00201edc490d2",
+          "camera": {
+            "eye": [
+              15.344999999999999,
+              11,
+              102.3
+            ],
+            "look": [
+              0,
+              19,
+              28
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:61906b42909faea6e7a80fb51c38c2c5325052348733bf38ada9375823dc5988",
+          "camera": {
+            "eye": [
+              -102.3,
+              11,
+              -61.379999999999995
+            ],
+            "look": [
+              -27.900000000000002,
+              19,
+              -14
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:a196d6e8bcc8c305e2f259b089eafc51f042b696c28ada97f6ba004ae75f06cf",
+          "camera": {
+            "eye": [
+              25.575,
+              174.5,
+              -51.15
+            ],
+            "look": [
+              0,
+              9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:0c9cc2cf0ededf1d781be5f229f9d2ab48a0817770da1dbc189ceb97da4d4030",
+          "camera": {
+            "eye": [
+              102.3,
+              11,
+              40.92
+            ],
+            "look": [
+              31,
+              19,
+              14
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35184648944890
+    ],
+    "bottomRanges": [
+      [
+        -6.8325154413690825,
+        -5.410273697671073,
+        -3.00428872404143
+      ],
+      [
+        -6.797194797736438,
+        -4.909480318665942,
+        -2.121387880303928
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0.044,
+        0.055
+      ],
+      [
+        40.300000000000004,
+        0,
+        2.553,
+        1.802
+      ],
+      [
+        -40.300000000000004,
+        0,
+        0.229,
+        -0.22
+      ],
+      [
+        0,
+        36.4,
+        2.055,
+        1.931
+      ],
+      [
+        0,
+        -36.4,
+        0.948,
+        1
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 4,
+    "baseR": 4,
+    "structure": 4,
+    "baseVertices": 720,
+    "planetGaps": [
+      -6.8325154413690825,
+      -5.089231684012248,
+      -3.00428872404143
+    ],
+    "regionalGaps": [
+      -6.797194797736438,
+      -5.101946454238828,
+      -2.121387880303928
+    ],
+    "waterSamples": [
+      2.975478768348694,
+      5.70342548278802,
+      7.481784512200079
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6842-3432",
+      "hash": "sha256:6d3ff7ef81bd484fff5f371afc3cb4df76845fb4253199131671962c2e6476f6"
+    },
+    {
+      "path": "hd-15-27369-13728",
+      "hash": "sha256:0a9750c724bb9d95bdf61a2acfead99744a59327cee7aa3eb4b77351916157c6"
+    },
+    {
+      "path": "14-13684-6864.png",
+      "hash": "sha256:89cf6e110fabbca8d2b2e84e96b570e9ad162850bc30a77e2c29561681936a88"
+    },
+    {
+      "path": "vis-wenzhou_museum-terrain.json",
+      "hash": "sha256:37cc0bf90d84679d174ddf434165f3d7a91b1fc98ecff0f7d550e019b2b0630a"
+    },
+    {
+      "path": "vis-wenzhou_museum.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The footprint follows way 276856058 with the detached small building north of the diagonal wall excluded from the cutout. The 4 m datum and lowered footings give over 2 m embedment on both native surfaces. The steps descend to the sloping plaza. The water edge is untouched."
+}

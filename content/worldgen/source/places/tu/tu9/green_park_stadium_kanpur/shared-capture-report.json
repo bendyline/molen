@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.green_park_stadium_kanpur",
-  "inputHash": "sha256:c6abdc15fedfe883c07009782810622216958d5192350a6fe2223020cf399bdb",
+  "inputHash": "sha256:7c46b358a907868b68af40cbd9cccfd42aa551db28056de070287f7b2f74c4a0",
   "sourceHash": "sha256:425ad700494c58dd28d89991c80246a67cf61a7ee1fb9e9a8664adb86fbe06e0",
   "runtimeHash": "sha256:517cbc68230c812eba8b53b2853f6dc04ad53fbe9167dc978614752342317f00",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:72cb53c93a14f253e4147787c0dabb74021c6c8ba82dc6c8f6f5567e6b0b6f26",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:d96f658bf6bfa07636340555562dbc1eed5df151902563dfdb832fa43d21eb3b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -30,55 +31,76 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d3a295a15a543e6ffd1c1c2a58dcf5c62fedde42882b25cc8e82a4dddcd82450",
+      "hash": "sha256:94e34ccd11c13903e2f018869254de877470c6b2c914f274e5d2e7615c88a301",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -86,55 +108,76 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:120eb558a4229fe19b6afff568f272b87904e7976b22b7caa470df3a337f71ea",
+      "hash": "sha256:8cef9616c1cf4aea8442addc5e3e8c8ab476782853541561db618330bd43fda5",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -142,55 +185,76 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0c5eae5389c92e34b1cbc3e8c715ae05a27e55d0aa21531b2eec0e65a513df06",
+      "hash": "sha256:4cffb28fc7c6ea81b8e0ba89a000518860a9dbefaedda063efc1e8f3ebd73268",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -198,55 +262,76 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f1446b71c8a700d5e0a7b113f4d2196f690383003977b76ee784915d02afb676",
+      "hash": "sha256:2f9c050320d7ee06ddb5be01a69c45dc7de43144922a5e425b13b629d938c7d3",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -254,7 +339,7 @@
     },
     {
       "path": "shots/shared/from-the-west-in-the-air.png",
-      "hash": "sha256:5ca505db2c7e9501513d6382fdb6120f8833cbe122e5851d5e6f5bd4a4582525",
+      "hash": "sha256:14e0ecc9c36c9d17a5c7e15b8021de48a9438550ac7d793e74c800cf604c9dd4",
       "camera": {
         "name": "from-the-west-in-the-air",
         "position": [
@@ -271,48 +356,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -320,7 +426,7 @@
     },
     {
       "path": "shots/shared/pavilion-from-the-field.png",
-      "hash": "sha256:2216ce45abdea34df5914c7df0768725b6f924feedc923ef8d602dbb3e4ebcfd",
+      "hash": "sha256:db726a65bf0a7d39aeaa077f9bffc671fe694bf8f63216819dc3adc27407c89d",
       "camera": {
         "name": "pavilion-from-the-field",
         "position": [
@@ -337,48 +443,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -386,7 +513,7 @@
     },
     {
       "path": "shots/shared/north-stand-and-terraces.png",
-      "hash": "sha256:5b0f4819506a95c8888d27f840813ce9561eaafdb72366b96b0776eb6e6f6be9",
+      "hash": "sha256:1be21076e77c343044b099696131af372dd24d1507d9aeebff89e7398f2d3fd2",
       "camera": {
         "name": "north-stand-and-terraces",
         "position": [
@@ -403,48 +530,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -452,7 +600,7 @@
     },
     {
       "path": "shots/shared/road-side-of-the-pavilion.png",
-      "hash": "sha256:ad8abdec4691b1864e3b3b8fafccf390a050d902b521c4e64483f051311cae60",
+      "hash": "sha256:9eca21e1464a5cb3143b1027bec97fa728b0480cb0924ded59ff2236b9b527f6",
       "camera": {
         "name": "road-side-of-the-pavilion",
         "position": [
@@ -469,48 +617,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140
@@ -518,7 +687,7 @@
     },
     {
       "path": "shots/shared/southeast-stand-and-media-block.png",
-      "hash": "sha256:c36b813d6350341e6f88917623cfb8d1777adab140b35d5bbd8a4ad81e02b129",
+      "hash": "sha256:1ae5b726f6898a8a7280e0732aa2da3fe960d697fa7b47f714c5f3cbaac7a803",
       "camera": {
         "name": "southeast-stand-and-media-block",
         "position": [
@@ -535,48 +704,146 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
         "position": [
+          -138.91772917471826,
           0,
-          0,
-          0
+          -132.61037894012406
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 15138,
         "bounds": {
           "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
             -119.1272201538086,
-            -1.5,
+            122,
             -121.02458953857422
           ],
           "max": [
             111.06056213378906,
-            48,
+            171.5,
             125.56216430664062
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "413bf0ee-5ca1-4fc6-abd8-2b3615e5f1d2",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8888e1f7-1a06-4fbe-8b6d-a50114f86752",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8a9d4236-e8b6-471b-870f-0528cd559da7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e56240df-bd06-4839-bd83-06c79944954a"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.green_park_stadium_kanpur"
         ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 15140
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:8295a82eb51f61b61c18ef907b4ade69faa211093d8a86d503d0786ebb08cbb6",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.green_park_stadium_kanpur",
+        "mode": "geographic-flat-terrain",
+        "placementId": "green.park.stadium.kanpur",
+        "position": [
+          -138.91772917471826,
+          0,
+          -132.61037894012406
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 15138,
+        "bounds": {
+          "min": [
+            -119.12722090445459,
+            122,
+            -121.02458925964311
+          ],
+          "max": [
+            111.0605575684458,
+            171.5,
+            125.56216744659469
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -119.1272201538086,
+            122,
+            -121.02458953857422
+          ],
+          "max": [
+            111.06056213378906,
+            171.5,
+            125.56216430664062
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
+        },
+        "loads": [
+          "molen.worldgen.structure.green_park_stadium_kanpur"
+        ],
+        "selectionBounds": [
+          80.34638174061844,
+          26.48081283402979,
+          80.34908925938154,
+          26.483236264500782
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "green.park.stadium.kanpur"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 7,
         "renderedTriangles": 15140

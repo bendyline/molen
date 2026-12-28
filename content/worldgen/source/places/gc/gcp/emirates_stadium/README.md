@@ -27,3 +27,7 @@ Arsenal's oval ground of 2006: a glass and concrete ring with eight mural-clad c
 - The figures on the murals, the crest, sponsors' signs, the cannon in the seats and the statues are left out: the murals are plain panels in their colors.
 - The podium itself, its bridges and steps are the map's, not the model's.
 - Heights are read from a solved photograph, not surveyed.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Emirates Stadium. The grid follows the model axes and measures metres relative to 32 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

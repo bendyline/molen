@@ -3,15 +3,15 @@
   "title": "Bara Imambara",
   "asset": "molen.worldgen.structure.bara_imambara_lucknow",
   "anchor": [
-    80.91270833,
-    26.86844722
+    80.91268469,
+    26.8684257
   ],
-  "heading": 3.12,
+  "heading": 2.83,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
+  "status": "preview",
   "source": "https://www.openstreetmap.org/way/212500740",
-  "note": "The main hall uses the separate National Monuments Authority GPS. It corresponds to the building feature, not the broader site way 212500767. The front axis is provisional from the north forecourt and geotagged photo. The mapped exterior and grade need native review.",
+  "note": "The main hall lies within way 212500740 v3, separate from the compound walls, mosque and gateways. The front edge of the mapped hall sets a north-northeast approach. The model represents the main rectangular hall only, with an approximate 84 by 42 m envelope within the broader outline.",
   "minLevel": 14,
   "mapIdentity": {
     "names": [
@@ -19,6 +19,58 @@
       "Asafi Imambara"
     ],
     "wikidata": "Q3630998",
-    "maxDistance": 85
+    "maxDistance": 85,
+    "featureIds": [
+      "way/212500740"
+    ]
+  },
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        50.43,
+        67.26
+      ],
+      [
+        50.34,
+        -26.32
+      ],
+      [
+        -48.56,
+        -26.68
+      ],
+      [
+        -48.27,
+        24.25
+      ],
+      [
+        -43.11,
+        25.53
+      ],
+      [
+        43.6,
+        25.57
+      ],
+      [
+        42.86,
+        70.9
+      ]
+    ],
+    "minimumCoverage": 0.75,
+    "basis": "Only the mapped structure replaced by the model within OSM way 212500740."
+  },
+  "bounds": [
+    80.91211084,
+    26.86805485,
+    80.91323231,
+    26.86915896
+  ],
+  "terrainReference": {
+    "anchor": [
+      80.91268469,
+      26.8684257
+    ],
+    "modelHeight": 0,
+    "basis": "The centre of the graded site fixes the horizontal plane under the model. The grade is an estimate from the local open terrain samples."
   }
 }

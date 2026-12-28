@@ -1,7 +1,14 @@
 /** Incheon's three joined, upward-flaring reverse shells and their approach over water. */
 import { readFileSync } from 'node:fs';
-import { loft, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, prism, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  loft,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  box,
+  prism,
+  quad,
+} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
@@ -40,10 +47,10 @@ const profile = [
   [roofY, 1],
 ];
 const skylineProfile = [profile[0], profile[2], profile[4], profile[6], profile[8], profile[9]];
-const concrete = [0.51, 0.52, 0.49];
+const concrete = [0.54, 0.54, 0.51];
 const silver = [0.72, 0.76, 0.77];
 const silverSeam = [0.43, 0.47, 0.48];
-const roof = [0.35, 0.39, 0.4];
+const roof = [0.52, 0.54, 0.55];
 const stone = [0.4, 0.39, 0.35];
 const paving = [0.62, 0.58, 0.5];
 const water = [0.105, 0.2, 0.215];
@@ -188,14 +195,27 @@ function basin(out) {
   prism(out, 'water', inside, 0.25, 0.45, water);
   for (let i = 0; i < perimeter.length; i++) {
     const next = (i + 1) % perimeter.length;
-    prism(out, 'stone', [perimeter[i], perimeter[next], inside[next], inside[i]], 0.24, 0.59, stone);
+    prism(
+      out,
+      'stone',
+      [perimeter[i], perimeter[next], inside[next], inside[i]],
+      0.24,
+      0.59,
+      stone,
+    );
   }
 }
 
 function approach(out, detail) {
   const [start, entry] = plan.footbridge;
   const [x, z] = entry;
-  box(out, 'stone', [start[0] - 2.55, 0.22, start[1] - 0.2], [start[0] + 2.55, 1.21, start[1] + 4.4], paving);
+  box(
+    out,
+    'stone',
+    [start[0] - 2.55, 0.22, start[1] - 0.2],
+    [start[0] + 2.55, 1.21, start[1] + 4.4],
+    paving,
+  );
   const [dx, dz] = deck(out, start, entry, 4.2, 1.22, 'stone', paving);
   if (detail) {
     for (const sign of [-1, 1]) {
@@ -214,14 +234,22 @@ function approach(out, detail) {
   box(out, 'glass', [x - 3.1, 1.22, z + 0.13], [x + 3.1, 3.36, z + 0.27], glass);
   if (detail) {
     for (const offset of [-3.12, -1.05, 1.05, 3.12]) {
-      box(out, 'silver', [x + offset, 1.22, z + 0.23], [x + offset + 0.08, 3.41, z + 0.31], silverSeam);
+      box(
+        out,
+        'silver',
+        [x + offset, 1.22, z + 0.23],
+        [x + offset + 0.08, 3.41, z + 0.31],
+        silverSeam,
+      );
     }
   }
 }
 
 function inset(outline, scale) {
-  const center = [0, 1].map(axis => outline.reduce((sum, point) => sum + point[axis], 0) / outline.length);
-  return outline.map(point => point.map((value, i) => center[i] + (value - center[i]) * scale));
+  const center = [0, 1].map(
+    (axis) => outline.reduce((sum, point) => sum + point[axis], 0) / outline.length,
+  );
+  return outline.map((point) => point.map((value, i) => center[i] + (value - center[i]) * scale));
 }
 
 function shellLink(out) {
@@ -237,7 +265,11 @@ function shellLink(out) {
 
 function skylights(out) {
   for (const [x, z] of plan.skylights) {
-    const base = [[x - 1.3, roofY, z + 0.9], [x + 1.3, roofY, z + 0.9], [x + 0.2, roofY, z - 1.25]];
+    const base = [
+      [x - 1.3, roofY, z + 0.9],
+      [x + 1.3, roofY, z + 0.9],
+      [x + 0.2, roofY, z - 1.25],
+    ];
     const top = [x - 0.12, skylightY, z + 0.33];
     for (let i = 0; i < base.length; i++) {
       const triangle = [base[i], base[(i + 1) % base.length], top];

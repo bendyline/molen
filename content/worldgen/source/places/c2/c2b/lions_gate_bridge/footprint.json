@@ -1,0 +1,42 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/c2b.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/c2b.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/c2b.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/c2b.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-123.136393,49.3178001 --radius=900 --features=35184897592315 --anchor=-123.136393,49.3178001 --heading=59.06215"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [-123.136393, 49.3178001],
+  "heading": 1.030829,
+  "headingBasis": "59.06215 deg counterclockwise from east",
+  "groundAtAnchor": 7.43,
+  "groundRelative": {
+    "min": 0.78,
+    "max": 1.05
+  },
+  "features": [
+    {
+      "id": "35184897592315",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/5175/11209",
+          "crossesTileEdge": true,
+          "outline": [
+            [8.3, -45.2],
+            [15.91, -32.52],
+            [-0.68, -32.56],
+            [-0.64, -38.93],
+            [8.27, -38.83],
+            [8.3, -45.2]
+          ],
+          "holes": [],
+          "groundAtVertices": [1.04, 0.91, 0.78, 0.86, 1.05, 1.04]
+        }
+      ]
+    }
+  ]
+}

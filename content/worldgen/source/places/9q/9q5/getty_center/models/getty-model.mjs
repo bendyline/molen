@@ -308,15 +308,15 @@ function roofParts(out, b, d) {
   }
 }
 function platform(out, d) {
-  if (d < 2) return;
   for (const polygon of layout.baseUnion) {
-    const ring = d === 2 ? slimRing(polygon[0], 0.58) : polygon[0];
+    const ring = d < 2 ? slimRing(polygon[0], d === 0 ? 7 : 3) : d === 2 ? slimRing(polygon[0], 0.58) : polygon[0];
     const center = ring.reduce(
       ([x, z], [u, v]) => [x + u / ring.length, z + v / ring.length],
       [0, 0],
     );
     const h = Math.min(6.32, Math.max(-8, ground(...center) + 0.17));
     plane(out, 'deck', 'pale', [ring, ...polygon.slice(1)], h);
+ if (d < 2) continue;
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i],
         b = ring[(i + 1) % ring.length],

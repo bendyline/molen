@@ -1,11 +1,83 @@
 {
-"id":"id_gah_mosque_kabul","title":"Id Gah Mosque","category":"mosque","wikidataId":"Q3407426",
-"visualBrief":"A long pale gallery of pointed arches and small roof domes around a taller central iwan, with slender pinnacles facing an open assembly courtyard.",
-"axes":{"up":"+Y up","longitudinal":"+X north-northwest along the frontage","front":"+Z east-northeast toward the ceremonial courtyard","origin":"Grade beneath the mapped prayer hall center"},
-"facts":{"locality":"Chaman-e-Hozori, Kabul","heritageReportYear":1898,"publishedHallLengthMeters":146,"publishedHallDepthMeters":44,"publishedSmallRoofDomes":76,"composition":"Central iwan, long shabestan and assembly grounds"},
-"geographic":{"status":"draft","anchor":[69.19009,34.5177],"heading":1.9059,"groundModelY":0,"source":"https://mapcarta.com/26541622","note":"OpenStreetMap way 199407058 identifies the long prayer hall. Model +Z points toward the courtyard on the east-northeastern side, using the reciprocal of the local west-southwestern qibla direction as an approximate facade normal. That angle is an inference. The exact local footprint and z15 terrain tile 22681/13032 are absent."},
-"limitations":["Original exterior represents the central iwan and peripheral pinnacles, the long roof and the nearby part of the assembly courtyard.","Finer carving and the inner prayer rooms are outside scope. Arcade count, irregular finish and water channel geometry are interpreted from site photography.","Native facade azimuth and courtyard-to-terrain contact await visual review."],
-"documents":["geometry-review.md","preview.png"],
-"preview":{"position":[111,60,134],"lookAt":[0,7,8],"fov":56},
-"cameras":[{"name":"east-courtyard-entrance","position":[3,7,62],"lookAt":[0,9,18],"fov":67},{"name":"long-arcade-and-pinnacles","position":[-77,12,71],"lookAt":[-12,7,17],"fov":64},{"name":"prayer-hall-and-roof-domes","position":[55,119,-92],"lookAt":[0,6,12],"fov":59}]
+  "id": "id_gah_mosque_kabul",
+  "title": "Id Gah Mosque",
+  "category": "mosque",
+  "wikidataId": "Q3407426",
+  "visualBrief": "A long pale arcade with a taller golden entrance, fine flanking pinnacles and repeated low roof domes facing the open assembly ground.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X north-northwest along the frontage",
+    "front": "+Z east-northeast toward the ceremonial courtyard",
+    "origin": "Grade beneath the mapped prayer hall center"
+  },
+  "facts": {
+    "locality": "Chaman-e-Hozori, Kabul",
+    "heritageReportYear": 1898,
+    "publishedHallLengthMeters": 146,
+    "publishedHallDepthMeters": 44,
+    "publishedSmallRoofDomes": 76,
+    "composition": "Central iwan, long shabestan and assembly grounds"
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [69.19009, 34.5177],
+    "heading": 1.8883,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/199407058",
+    "note": "OpenStreetMap way 199407058 v7 fixes the 252 m long exterior and the projecting portal 13 m north of the center. The arcade faces the open assembly grounds east of the range. The 2004 open entrance photograph gives the pointed opening and slender flanking pinnacles. Historical published dimensions differ from the current mapped footprint. The extent of the older building, the level of the court and the counting of roof bays remain approximate.",
+    "buildingCutout": {
+      "outline": [
+        [20.588, -6.597],
+        [126.258, -6.599],
+        [126.264, 7.074],
+        [20.583, 7.073],
+        [20.592, 11.112],
+        [4.868, 11.11],
+        [4.87, 7.075],
+        [-126.005, 7.078],
+        [-126.011, -6.595],
+        [4.863, -6.599],
+        [4.866, -8.818],
+        [20.591, -8.816]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mask follows the named mosque way 199407058. Keep adjoining buildings outside the mask."
+    },
+    "bounds": [69.18956636, 34.51659739, 69.19064915, 34.51881402],
+    "terrainReference": {
+      "anchor": [69.19009, 34.5177],
+      "modelHeight": 0,
+      "basis": "Read the central floor datum on the graded prayer hall footprint."
+    }
+  },
+  "limitations": [
+    "The current OSM building outline and earlier reported measurements differ. The 2004 palette and portal proportions are a historical interpretation. Recent repainting has not been verified.",
+    "The two rows of small domes, arcade spacing, height of the rear walls and finished grade are estimates. The surrounding court and interiors are outside this exterior model."
+  ],
+  "documents": ["geometry-review.md", "preview.png", "site-reference.json"],
+  "preview": {
+    "position": [137, 70, 178],
+    "lookAt": [0, 7, 0],
+    "fov": 55
+  },
+  "cameras": [
+    {
+      "name": "east-courtyard-entrance",
+      "position": [8, 8, 44],
+      "lookAt": [12.7, 9, 10],
+      "fov": 54
+    },
+    {
+      "name": "long-arcade-and-pinnacles",
+      "position": [-118, 18, 68],
+      "lookAt": [-12, 7, 4],
+      "fov": 61
+    },
+    {
+      "name": "prayer-hall-and-roof-domes",
+      "position": [71, 140, -129],
+      "lookAt": [0, 5, 1],
+      "fov": 58
+    }
+  ]
 }

@@ -104,8 +104,13 @@ function merlons(out, w, left, right, y, lod, scale = 1) {
   }
 }
 
+// The ground falls by up to 8 m below the earlier wall feet near Delhi Gate
+// and the northern rampart. The inner courts fall by up to 4.8 m.
+const rampartDepth = 8.5;
+const palaceDepth = 5.25;
+
 function wallPolygon(out, lod, polygon, top, grade, light = false, opening) {
-  const base = (p) => Math.min(grade(p) - 0.5, top - 2.2);
+  const base = (p) => Math.min(grade(p) - 0.5, top - 2.2) - rampartDepth;
   const color = light ? C.warm : C.red;
   const sign = areaSign(polygon);
   shell(
@@ -161,8 +166,8 @@ function rampartLine(out, lod, points, grade) {
         out,
         'plinth',
         [
-          w.p(0, ya - 0.45, wide),
-          w.p(w.length, yb - 0.45, wide),
+          w.p(0, ya - 0.45 - rampartDepth, wide),
+          w.p(w.length, yb - 0.45 - rampartDepth, wide),
           w.p(w.length, yb + 2.8, edgeOffset),
           w.p(0, ya + 2.8, edgeOffset),
         ],
@@ -233,6 +238,8 @@ function archSpan(
 ) {
   const height = Math.max(0.95, (top - base) * 0.31);
   const sill = base + spring;
+  // Palace arches start on the hall plinth. Gate jambs reach the approach.
+  const foot = scalloped ? base : base - rampartDepth;
   const profile = archProfile(
     width,
     sill,
@@ -245,13 +252,13 @@ function archSpan(
     [u + width / 2, right, 1],
   ]) {
     if (last - first <= 0.009) continue;
-    panel(out, slot, w, first, last, base, top, 0, color);
+    panel(out, slot, w, first, last, foot, top, 0, color);
     if (depth > 0) {
       const x = trim < 0 ? last : first;
       const p = w.p(x, top);
-      const q = w.p(x, base);
+      const q = w.p(x, foot);
       const direction = [w.normal[2] * trim, 0, -w.normal[0] * trim];
-      face(out, slot, [q, p, w.p(x, top, -depth), w.p(x, base, -depth)], direction, color);
+      face(out, slot, [q, p, w.p(x, top, -depth), w.p(x, foot, -depth)], direction, color);
     }
   }
   for (const [[x, y], [a, b]] of pairs(profile)) {
@@ -350,7 +357,11 @@ function chhatri(out, c, y, radius, lod, marble = false) {
 function fortTower(out, c, y, radius, top, lod, topped = false, octagon = true) {
   const n = octagon || lod < 2 ? 8 : 14;
   const poly = polygonAt(c, radius, n);
-  shell(out, poly, () => y, top, { wall: 'sandstone', color: C.red, roofColor: C.rust });
+  shell(out, poly, () => y - rampartDepth, top, {
+    wall: 'sandstone',
+    color: C.red,
+    roofColor: C.rust,
+  });
   if (lod > 0) {
     ring(
       out,
@@ -452,7 +463,7 @@ function barbican(out, lod, polygon, west, grade, height, bridge) {
     const [length, width] = bridge;
     const [x, , z] = position;
     const walkway = rect(x - width / 2, z - length, x + width / 2, z + 0.15);
-    shell(out, walkway, (p) => Math.min(grade(p) - 0.2, base - 0.21), base + 0.12, {
+    shell(out, walkway, (p) => Math.min(grade(p) - 0.2, base - 0.21) - rampartDepth, base + 0.12, {
       wall: 'plinth',
       color: C.stone,
     });
@@ -485,7 +496,7 @@ function palaceHall(
   const slot = stone ? 'marble' : 'sandstone';
   const color = stone ? C.parchment : C.warm;
   const sign = areaSign(polygon);
-  shell(out, polygon, (p) => grade(p) - 0.28, y, {
+  shell(out, polygon, (p) => grade(p) - 0.28 - palaceDepth, y, {
     wall: 'plinth',
     color: C.stone,
     roofColor: C.stone,
@@ -648,7 +659,8 @@ function build(out, lod, dimensions, grade) {
         'moti-masjid',
         'mumtaz-mahal',
       ].includes(role);
-      shell(out, poly, grade, base + h, {
+      const depth = role.includes('gate') || role.includes('barbican') ? rampartDepth : palaceDepth;
+      shell(out, poly, (point) => grade(point) - depth, base + h, {
         wall: stone ? 'marble' : 'sandstone',
         color: stone ? C.parchment : C.red,
       });
@@ -657,7 +669,7 @@ function build(out, lod, dimensions, grade) {
         for (const d of [-19, 19]) {
           const loc = role === 'lahori-gate' ? [c[0], c[1] + d] : [c[0] + d, c[1]];
           const cross = polygonAt(loc, 4.8, 6);
-          shell(out, cross, () => base, base + h + 2.3, { wall: 'sandstone', color: C.red });
+          shell(out, cross, () => base - depth, base + h + 2.3, { wall: 'sandstone', color: C.red });
           dome(out, loc, base + h + 3.6, 2.6, 2.8, 0, false);
         }
       }

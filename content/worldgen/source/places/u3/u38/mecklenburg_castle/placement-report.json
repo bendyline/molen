@@ -5,94 +5,426 @@
   "sourceHash": "sha256:2a3f9db11e3d8e95d901f6580377b5e7d076091dbfdfef5eb819359764772035",
   "runtimeHash": "sha256:8fef2ae31d75082852df05c9c5d259157d9dfa1f04b78cffae6f29cd9f41dece",
   "placementHash": "sha256:9b871c164e17edbca2c5def13b412b515675717c07372e81bbe218c7a9c6ef3b",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "mecklenburg-castle",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "mecklenburg-castle",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "mecklenburg-castle",
+    "title": "Mecklenburg Castle",
+    "asset": "molen.worldgen.structure.mecklenburg_castle",
+    "anchor": [
+      11.4711,
+      53.8372
+    ],
     "heading": 0,
-    "baseElevation": 26.3,
-    "groundAtAnchor": 34.71,
-    "siteGrades": [],
-    "planM2": 26027,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.001,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": 49.2,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": false,
+    "groundCutout": {
+      "outline": [
+        [
+          -64,
+          -113
+        ],
+        [
+          45,
+          -113
+        ],
+        [
+          71,
+          -105
+        ],
+        [
+          105,
+          -67
+        ],
+        [
+          114,
+          -16
+        ],
+        [
+          114,
+          70
+        ],
+        [
+          107,
+          112
+        ],
+        [
+          83,
+          136
+        ],
+        [
+          57,
+          139
+        ],
+        [
+          -15,
+          139
+        ],
+        [
+          -56,
+          111
+        ],
+        [
+          -78,
+          66
+        ],
+        [
+          -95,
+          20
+        ],
+        [
+          -96,
+          -63
+        ],
+        [
+          -83,
+          -92
+        ]
+      ],
+      "minHeight": -4.6,
+      "basis": "The outline replaces the general terrain only over the surveyed earthwork and its immediate apron."
+    },
+    "terrainReference": {
+      "anchor": [
+        11.470701144109194,
+        53.83810729428674
+      ],
+      "modelHeight": 0,
+      "basis": "Current paved Am Burgwall approach immediately north of the earthwork, sampled from the original state DGM."
+    },
+    "bounds": [
+      11.469638536615749,
+      53.83595134175508,
+      11.472835487768798,
+      53.83821509627106
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap native building footprint",
+      "wikidata": "Q318146",
+      "featureIds": [
+        "way/1312840512",
+        "way/179021467",
+        "way/616763470",
+        "way/179021464",
+        "way/92226134",
+        "way/616763471",
+        "way/92226132",
+        "way/1312840511",
+        "way/90607175",
+        "node/1893719624"
+      ],
+      "identities": {
+        "name": "Mecklenburg Castle",
+        "wikidataId": "Q318146",
+        "osm": 1312840512,
+        "address": "Am Burgwall, 23972 Dorf Mecklenburg, Mecklenburg-Vorpommern, Germany"
+      },
+      "names": [
+        "Mecklenburg Castle"
+      ],
+      "scope": "The native OpenStreetMap archaeological site and 1 metre state bare-earth grid jointly locate the present fortification. No medieval buildings are visible in the released present ground photographs."
+    },
+    "source": "https://www.openstreetmap.org/way/1312840512",
+    "note": "The unchanged state DGM fixes the surviving ditch, elevated bank, interior basin and modern cutting. Paving and entrance furnishings are based on the direct 2015 photographs."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "Nothing is removed. The only mapped building inside is the small funeral hall of the cemetery in the rampart (way 179021463, 38 m²). The model rebuilds the earthwork with bank, ditch, entrance and trees, but not this hall, so its mapped block is right and stays. The village houses in the north are outside. The outline follows the oval rampart, and the ground opening lies under all of it with no gap at its edge. The edge itself is not right: the model follows the state survey, where the ditch lies at about 25 m, while the open terrain has smoothed bank and ditch into one hill. It stands above the model along nearly the whole edge of the opening, up to 4.3 m in the southeast (5.3 m on the regional terrain), so the ditch ends at a bare earth step.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.001,
+        "modelOutsideMapped": 1,
+        "centroidOffsetM": 49.2,
+        "buildings": [
+          {
+            "osm": "way/179021463",
+            "id": 35184551110295,
+            "areaM2": 38,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/179021463",
-          "id": 35184551110295,
-          "areaM2": 38,
-          "covered": 1
+          "id": 35184418912167,
+          "osm": "way/46823335",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 111
+        },
+        {
+          "id": 35184464314962,
+          "osm": "way/92226130",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 600
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "siteGrades": [
+      {
+        "name": "Mecklenburg Castle — terrain beneath the castle",
+        "anchor": [
+          11.4711,
+          53.8372
+        ],
+        "heading": 0,
+        "bounds": [
+          -108,
+          -126,
+          126,
+          144
+        ],
+        "blend": 32,
+        "elevation": 25.12,
+        "surfaceSpacing": 2.25,
+        "reference": "© GeoBasis-DE/M-V 2026 (CC BY 4.0) CC BY 4.0 https://www.geoportal-mv.de/portal/Geowebdienste/Metadatenviewer/a78b6941-7aae-4b2f-9951-89c362e3e79e content/worldgen/source/places/u3/u38/mecklenburg_castle/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Follow the bank and the ditch through the edge of the terrain opening. The model uses the paved approach at 25.13 m as its reference. Resample the local 2.25 m grid every 2.25 m and round to centimetres.",
+        "gridSize": [
+          105,
+          121
+        ],
+        "gridHash": "sha256:69a0abbf42e7ab748a74279d98ae1bce0b95342b5095f85ff46ab5ab6694da8a"
+      }
+    ],
+    "support": {
+      "runtimeHash": "sha256:8fef2ae31d75082852df05c9c5d259157d9dfa1f04b78cffae6f29cd9f41dece",
+      "datum": 25.116536014651285,
+      "spacing": 0.5,
+      "edgeCells": 1485,
+      "edgeStats": [
+        -4.52,
+        -2.55,
+        -2.09,
+        -1.93,
+        -0.01,
+        0.04
+      ],
+      "withinOneMeter": [
+        -4.52,
+        -2.55,
+        -2.1,
+        -1.93,
+        -0.02,
+        0
+      ],
+      "above12cm": 0
     },
-    "genericBuildingsLeftInsideModel": [
-      {
-        "osm": "way/179021463",
-        "areaM2": 38,
-        "coveredByModel": 1
+    "impact": {
+      "radius": 236.51638421048128,
+      "landmarks": [],
+      "water": {
+        "sampled": 3,
+        "affected": 3,
+        "changeRange": [
+          -4.07,
+          0.53
+        ],
+        "features": [
+          {
+            "id": 35184462694741,
+            "kind": "stream",
+            "low": -4.07,
+            "high": 0.53,
+            "elevation": [
+              21.63,
+              24.75
+            ]
+          },
+          {
+            "id": 35184462694763,
+            "kind": "stream",
+            "low": 0.01,
+            "high": 0.27,
+            "elevation": [
+              21.96,
+              22.18
+            ]
+          },
+          {
+            "id": 1790214682,
+            "kind": "water",
+            "low": -2.67,
+            "high": -2.06,
+            "elevation": [
+              22.5,
+              22.81
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 6,
+        "affected": 5,
+        "changeRange": [
+          -6.37,
+          3.6
+        ]
+      },
+      "buildings": {
+        "sampled": 34,
+        "affected": 19,
+        "changeRange": [
+          -1.36,
+          1.55
+        ]
       }
-    ],
-    "replaceFootprintWouldRemove": [
+    },
+    "gridWidthMeters": 348,
+    "original": {
+      "foundationPlanet": [
+        -7.22457989800364,
+        -3.5361922619058532,
+        0.7143450167313858
+      ],
+      "foundationRegional": [
+        -8.11507484293793,
+        -4.040771504349777,
+        0.5673886804579524
+      ],
+      "base": 26.295123836876655,
+      "baseR": 25.841854585775536,
+      "structure": 26.295123836876655,
+      "modelMin": 21.695123932244087,
+      "modelMax": 50.067231914879585,
+      "planetGaps": [
+        -7.22457989800364,
+        -3.486239540490942,
+        0.7143450167313858
+      ],
+      "regionalGaps": [
+        -8.11507484293793,
+        -4.002797393598939,
+        0.5673886804579524
+      ],
+      "baseVertices": 189465,
+      "mappedParts": 1,
+      "nearby": 34
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.511954914761645,
+        -0.01819997861389311,
+        0.1638298767870765
+      ],
+      "foundationRegional": [
+        -4.511954914761645,
+        -0.01819997861389311,
+        0.1638298767870765
+      ],
+      "base": 25.11332784639967,
+      "baseR": 25.11332784639967,
+      "structure": 25.11332784639967,
+      "modelMin": 20.513327941767102,
+      "modelMax": 48.8854359244026,
+      "planetGaps": [
+        -4.511954914761645,
+        -0.018155198011527318,
+        0.1638298767870765
+      ],
+      "regionalGaps": [
+        -4.511954914761645,
+        -0.018155198011527318,
+        0.1638298767870765
+      ],
+      "baseVertices": 189465,
+      "mappedParts": 1,
+      "nearby": 34
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
       {
-        "osm": "way/179021463",
-        "areaM2": 38,
-        "outsideModelM2": 0
-      }
-    ],
-    "staysInside": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184418912167,
-        "osm": "way/46823335",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 111
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:3aea17570ad93f10e65f4bc27be63478aec412cf79f263bc639f5c1d448371ec"
       },
       {
-        "id": 35184464314962,
-        "osm": "way/92226130",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 600
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:a249c8786be31651ba8c160b7d53195b2ece5993c8b5acb3b57b3f64f3689e61"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:27b62542fd0fa2dc475ff8e6ecae858d283b3d08d477290b5584edc03e4ce998"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:47e1d23032208b514625f9a0bbbc5c924d163bc6e5955fc2b48489c23e1fb08a"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:ca399ed7e72b8d48eb6865ddca82f1f82a1dc20b067bdb491bb1220f7f71d862"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:465088aa24130fb2857b3ccb38e53909428fceed370f947e9e12351146f7f367"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.72,
-      "gapP95": -3.55,
-      "gapMax": -3.24,
-      "zeroMin": -2.62,
-      "zeroP50": -1.12,
-      "zeroMax": 1.36,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 25.84,
-      "groundAtAnchor": 34.41,
-      "gapP50": -6.29,
-      "gapMax": -3.58,
-      "zeroMin": -3.51,
-      "zeroP50": -1.69,
-      "zeroMax": 1.02,
-      "floatingRimShare": 0
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-17427-10546",
+        "hash": "sha256:9e2ae2ec681f2fac8d23cbc0867847ab170201dc92964f74168d2f43d838dc93"
+      },
+      {
+        "path": "hd-15-17428-10546",
+        "hash": "sha256:cc4193eb61d1eb69e8b6c09423d0e1d27d7b862393a048f4222ea3ea2fb1c338"
+      },
+      {
+        "path": "world-13-4356-2636",
+        "hash": "sha256:692788fb85cf1c0a02ae49e903fcc1ad93ca5925dbf2ededa0f9f4c09ca07463"
+      },
+      {
+        "path": "world-13-4357-2636",
+        "hash": "sha256:f33cc9f8332cac1de6fc0de136721f67d10a1ef74552e653db89297ff4c83945"
+      },
+      {
+        "path": "terrarium-14-8713-5273",
+        "hash": "sha256:a6a52a1a67ce05bb0410c0475d7db608c8de368ab4adc5502b45efc559992b0a"
+      },
+      {
+        "path": "terrarium-14-8714-5273",
+        "hash": "sha256:96883677fd0622688713fc8d5112aa0df58142126d10b78688c96581b6783ccc"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.geoportal-mv.de/portal/Geowebdienste/Metadatenviewer/a78b6941-7aae-4b2f-9951-89c362e3e79e",
+        "attribution": "© GeoBasis-DE/M-V 2026 (CC BY 4.0)",
+        "license": "CC BY 4.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u3/u38/mecklenburg_castle/terrain-grid.json",
+        "hash": "sha256:b1cfac3d3efe082b0b9dc153105534f835a16a78888422584f362ebca5c48ad5"
+      }
+    ]
   },
-  "notes": "Nothing is removed. The only mapped building inside is the small funeral hall of the cemetery in the rampart (way 179021463, 38 m²). The model rebuilds the earthwork with bank, ditch, entrance and trees, but not this hall, so its mapped block is right and stays. The village houses in the north are outside. The outline follows the oval rampart, and the ground opening lies under all of it with no gap at its edge. The edge itself is not right: the model follows the state survey, where the ditch lies at about 25 m, while the open terrain has smoothed bank and ditch into one hill. It stands above the model along nearly the whole edge of the opening, up to 4.3 m in the southeast (5.3 m on the regional terrain), so the ditch ends at a bare earth step."
+  "notes": "The mapped path enters the oval from the north. The small funeral hall on way 179021463 has no modeled replacement and its outline remains distinct within the bank. The north and south profiles show the outer edge meeting the terrain instead of an abrupt drop along the ditch. The resampled bank follows the state survey, with the paved northern approach at about 25.13 m."
 }

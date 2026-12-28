@@ -432,7 +432,48 @@ function buildSaintJacques(out) {
   animal(out, -4.75, 54.75, -4.75, 'angel', trim, Math.PI);
 }
 
-function buildPowder(out) {
+function buildPowder(out, reduced = false) {
+  const statue = reduced
+    ? (wall, x, y, z, height, shade) => {
+        // Keep each recessed figure and hood, compressing the fine folds and crockets.
+        archBay(
+          wall,
+          'limestone',
+          x,
+          height * 0.53,
+          y,
+          y + height * 0.86,
+          height * 0.4,
+          y + height * 1.3,
+          z,
+          0.21,
+          shade,
+          { pointed: true, trim: 0.075 },
+        );
+        loft(
+          wall,
+          'carvedstone',
+          [
+            [0, 0.19],
+            [0.65, 0.16],
+            [0.8, 0.095],
+          ].map(([h, r]) =>
+            radialRing(y + h * height, r * height, r * height * 0.65, 8, [x, z + 0.07]),
+          ),
+          shade,
+        );
+        sphere(
+          wall,
+          'carvedstone',
+          [x, y + 0.87 * height, z + 0.06],
+          [height * 0.09, height * 0.12, height * 0.09],
+          shade,
+          8,
+          6,
+        );
+        finial(wall, x, y + height * 1.3, z + 0.12, height * 0.3, shade);
+      }
+    : niche;
   const stone = [0.41, 0.36, 0.29],
     trim = [0.65, 0.57, 0.44],
     roof = [0.47, 0.44, 0.34],
@@ -516,23 +557,23 @@ function buildPowder(out) {
     for (const y of [13.5, 25.3, 42.6, 43.7])
       box(wall, 'limestone', [-w / 2 - 0.1, y, z - 0.15], [w / 2 + 0.1, y + 0.36, z + 0.31], trim);
     if (side % 2 === 0) {
-      for (const x of [-4.8, 4.8]) niche(wall, x, 17.2, z + 0.24, 3.4, trim, 'king');
+      for (const x of [-4.8, 4.8]) statue(wall, x, 17.2, z + 0.24, 3.4, trim, 'king');
       for (const x of [-4.8, 0, 4.8])
-        niche(wall, x, 35.8, z + 0.23, 2.0, trim, side === 0 ? 'saint' : 'angel');
+        statue(wall, x, 35.8, z + 0.23, 2.0, trim, side === 0 ? 'saint' : 'angel');
       for (const x of [-2.2, 2.2]) {
         pointedLine(wall, x, 22, 23.5, 2.8, 4.1, z + 0.32, trim, 0.14);
-        rosette(wall, x, 24.25, z + 0.36, 0.45, trim);
+        if (!reduced) rosette(wall, x, 24.25, z + 0.36, 0.45, trim);
       }
       for (let i = 0; i < 7; i++) {
         const x = (i - 3) * 1.76;
         pointedLine(wall, x, 38.7, 40.7, 1.6, 1.72, z + 0.26, trim, 0.15);
-        crockets(wall, x, 42.34, z + 0.28, 0.53, trim);
+        if (!reduced) crockets(wall, x, 42.34, z + 0.28, 0.53, trim);
       }
     }
     for (let i = 0; i < 14; i++) {
       const x = (i - 6.5) * (w / 14);
       box(wall, 'limestone', [x - 0.25, 42.95, z + 0.04], [x + 0.25, 43.65, z + 0.52], trim);
-      rosette(wall, x, 44.93, z + 0.2, 0.38, trim, 4);
+      if (!reduced) rosette(wall, x, 44.93, z + 0.2, 0.38, trim, 4);
       box(wall, 'limestone', [x - 0.045, 43.9, z + 0.02], [x + 0.045, 46, z + 0.36], trim);
     }
     box(wall, 'limestone', [-w / 2 - 0.1, 43.83, z - 0.02], [w / 2 + 0.1, 44.08, z + 0.4], trim);
@@ -573,7 +614,7 @@ function buildPowder(out) {
           ].map(([y, r]) => radialRing(y, r, r, 8, [x, z])),
           trim,
         );
-        crockets(a, x, yy + 0.2, z, 0.92, trim);
+        if (!reduced) crockets(a, x, yy + 0.2, z, 0.92, trim);
       }
     }
   // A steep chisel roof with a north/south ridge, two front dormers and golden ridge fittings.
@@ -614,7 +655,7 @@ function buildPowder(out) {
         ],
         roof,
       );
-      crockets(wall, 0, y + 1.9, 0.58, 0.36, gold);
+      if (!reduced) crockets(wall, 0, y + 1.9, 0.58, 0.36, gold);
     }
     beam(a, 'metal', [s * 3.25, 62.3, 0], [s * 3.25, 65, 0], 0.09, 0.09, gold);
     sphere(a, 'metal', [s * 3.25, 63.55, 0], [0.2, 0.23, 0.2], gold, 16, 10);
@@ -645,6 +686,71 @@ function buildPowder(out) {
     roof,
   );
 }
+
+// Preserve the open passage and the original pointed roof profile at skyline scale.
+export const powderSkyline = outward(
+  (out) => {
+    const a = transform(out, 0, [-0.4, 0, 0]),
+      stone = [0.41, 0.36, 0.29],
+      trim = [0.65, 0.57, 0.44],
+      roof = [0.47, 0.44, 0.34];
+    for (const sign of [-1, 1])
+      box(
+        a,
+        'limestone',
+        [sign < 0 ? -7.25 : 3.575, 0, -7.075],
+        [sign < 0 ? -3.575 : 7.25, 13.8, 7.075],
+        stone,
+      );
+    archBay(a, 'limestone', 0, 7.15, 0, 5.5, 4.65, 13.8, 7.075, 14.15, stone, {
+      pointed: true,
+      back: false,
+      trim: 0.3,
+    });
+    box(a, 'limestone', [-7.25, 13.8, -7.075], [7.25, 45.75, 7.075], stone);
+    for (const y of [13.5, 25.3, 42.6, 45.84])
+      box(a, 'limestone', [-7.56, y, -7.39], [7.56, y + 0.36, 7.39], trim);
+    for (const x of [-6.85, 6.7])
+      for (const z of [-6.6, 6.6]) {
+        const tip = (y, r) => radialRing(y, r, r, 6, [x, z]);
+        loft(a, 'limestone', [tip(13.8, 0.43), tip(44.1, 0.85), tip(46.25, 0.69)], trim);
+        loft(a, 'slate', [tip(46.2, 0.76), tip(52.1, 0.055)], roof);
+      }
+    loft(
+      a,
+      'slate',
+      [
+        [
+          [-6.9, 45.7, -6.65],
+          [-6.9, 45.7, 6.65],
+          [6.9, 45.7, 6.65],
+          [6.9, 45.7, -6.65],
+        ],
+        [
+          [-3.2, 62.5, -0.07],
+          [-3.2, 62.5, 0.07],
+          [3.2, 62.5, 0.07],
+          [3.2, 62.5, -0.07],
+        ],
+      ],
+      roof,
+    );
+    for (const x of [-3.25, 3.25])
+      beam(a, 'metal', [x, 62.3, 0], [x, 65, 0], 0.09, 0.09, [0.84, 0.63, 0.21]);
+    loft(
+      out,
+      'limestone',
+      [
+        radialRing(0, 0.8, 0.8, 8, [7.45, -3.68]),
+        radialRing(26, 0.8, 0.8, 8, [7.45, -3.68]),
+        radialRing(28, 0.04, 0.04, 8, [7.45, -3.68]),
+      ],
+      stone,
+    );
+  },
+  { maxTriangles: 1000 },
+);
+export const powderCloseup = outward((out) => buildPowder(out, true), { maxTriangles: 64000 });
 
 function buildVictoria(out) {
   const stone = [0.77, 0.64, 0.42],

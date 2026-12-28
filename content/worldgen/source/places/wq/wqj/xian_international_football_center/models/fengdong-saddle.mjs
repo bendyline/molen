@@ -21,15 +21,15 @@ export const surfaces = {
   seats: { graph: 'metal_painted', slot: 'wall', metallic: 0.03, roughness: 0.81 },
 };
 const white = [0.85, 0.86, 0.82],
-  silver = [0.62, 0.67, 0.64],
+  silver = [0.79, 0.82, 0.83],
   stone = [0.63, 0.64, 0.58];
-const concrete = [0.5, 0.52, 0.49],
+const concrete = [0.23, 0.27, 0.29],
   red = [0.56, 0.25, 0.24],
   green = [0.27, 0.46, 0.24];
 const tau = 2 * Math.PI;
 const tint = (rgb, f) => rgb.map((x) => x * f);
 const round = (v) => Math.sign(v) * Math.sqrt(Math.abs(v));
-const sq = (a, x, z, y) => [x * round(Math.cos(a)), y, z * round(Math.sin(a))];
+const sq = (a, x, z, y) => [x * round(Math.cos(a)) - 0.38, y, z * round(Math.sin(a)) + 18.5];
 const horizontal = (a) => [Math.cos(a), 0, Math.sin(a)];
 function surface(out, key, pts, dir, color) {
   const n = normalFor(...pts.slice(0, 3));
@@ -38,7 +38,7 @@ function surface(out, key, pts, dir, color) {
 }
 const roofPoint = (a, r, bias = 0) => {
   const y = 54.0 + 9.9 * Math.cos(a) * Math.cos(a) - 17.7 * r + 2.88 * Math.sin(Math.PI * r) + bias;
-  return sq(a, 58.5 + 99 * r, 84 + 61 * r, y);
+  return sq(a, 50 + 74.5 * r, 84 + 64 * r, y);
 };
 function roof(out, tier) {
   const div = [20, 44, 82][tier],
@@ -99,10 +99,10 @@ function roof(out, tier) {
 function concourse(out, tier) {
   const count = [14, 32, 65][tier];
   const walks = [
-    [154, 141, 0],
-    [156, 143, 2.5],
-    [150, 138, 4.25],
-    [134, 122, 4.25],
+    [122, 141, -1.5],
+    [124, 143, 2.5],
+    [120, 138, 4.25],
+    [91, 98, 4.25],
   ];
   for (let i = 0; i < count; i++) {
     const a = (i * tau) / count,
@@ -123,7 +123,7 @@ function concourse(out, tier) {
       [13.8, 1],
       [22.7, 0.92],
     ]) {
-      const p = (t, f) => sq(t, 137.2 * r * f, 128.5 * r * f, y);
+      const p = (t, f) => sq(t, 110 * r * f, 128.5 * r * f, y);
       if (tier > 0)
         surface(out, 'concrete', [p(a, 0.83), p(b, 0.83), p(b, 1), p(a, 1)], [0, 1, 0], stone);
       const down = ([x, , z]) => [x, y - 1.2, z];
@@ -133,7 +133,7 @@ function concourse(out, tier) {
   const cols = [14, 40, 64][tier];
   for (let i = 0; i < cols; i++) {
     const a = ((i + 0.17) * tau) / cols;
-    const low = sq(a, 142, 132, 4.22);
+    const low = sq(a, 112, 132, 4.22);
     const top = roofPoint(a, 0.87, -0.72);
     beam(out, 'concrete', low, top, tier === 0 ? 4.0 : 2.95, tier === 0 ? 3.75 : 2.8, white);
   }
@@ -146,7 +146,7 @@ function bowl(out, tier) {
       b = ((i + 1) * tau) / n,
       d = horizontal((a + b) / 2);
     const side = (t) => 18.4 + 18.9 * Math.cos(t) * Math.cos(t);
-    const seat = (t, r, y) => sq(t, 37.8 + 87 * r, 58.4 + 51 * r, y);
+    const seat = (t, r, y) => sq(t, 37.8 + 63 * r, 58.4 + 51 * r, y);
     surface(
       out,
       'concrete',
@@ -178,8 +178,18 @@ function bowl(out, tier) {
     }
   }
 }
-function pitch(out, tier) {
-  box(out, 'field', [-42, 0, -62], [42, 2.31, 62], tint(green, 0.78));
+function pitch(target, tier) {
+  const shift =
+    (method) =>
+    (slot, ref, points, ...rest) =>
+      target[method](
+        slot,
+        ref,
+        points.map(([x, y, z]) => [x - 0.38, y, z + 18.5]),
+        ...rest,
+      );
+  const out = { addQuad: shift('addQuad'), addTriangle: shift('addTriangle') };
+  box(out, 'field', [-42, -1.5, -62], [42, 2.31, 62], tint(green, 0.78));
   box(out, 'field', [-34, 2.31, -52.5], [34, 2.45, 52.5], green);
   if (tier === 0) return;
   const mark = (a, b, c, d) => box(out, 'field', [a, 2.45, b], [c, 2.49, d], white);

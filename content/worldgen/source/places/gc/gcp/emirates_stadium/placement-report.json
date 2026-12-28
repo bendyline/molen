@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.emirates_stadium",
-  "inputHash": "sha256:4f7f7cce8c88fe5765f9ad7d00be855ddf5d444f5c494a29f5416d5538edb822",
+  "inputHash": "sha256:6250cca2743649b5ec586c6996c34539f719e6fb255ce534f24efcfafef4e0c3",
+  "sourceHash": "sha256:ada8f9c53a3279cc4fb2e60b659e345f24a56354d569858aba987dda952346db",
+  "runtimeHash": "sha256:d58b5f01d9ba2a6c12f1f1bebda99b9957c0f92ba98d7c5921cd082ba70fd38c",
   "placementHash": "sha256:d84cbad75dfcdf3000d39a512cc1a256eee3545b59b2f3a3db204482ce619f64",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "emirates.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "emirates.stadium",
     "title": "Emirates Stadium",
@@ -229,5 +237,232 @@
     "source": "https://www.openstreetmap.org/way/193811136",
     "note": "The origin is the middle of the pitch and +X runs along it to the North Bank. The model replaces the four mapped stands. The ground is leveled at the podium in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b3b52d5d2bc85df4e694828f84ee0339500af9326a1ee3943071a57d5a85a7cd",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1fdc1a46c64d9ce1ea2b716e7b9e6d47c53898dcdcff9d53724d47dc4342e77e",
+          "camera": {
+            "eye": [
+              0,
+              3532,
+              0
+            ],
+            "look": [
+              0,
+              46.92,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f4d3ed037f32696818ba6ebddb21d4ead6e5bf3d5c5b46f1f5bafe670052f75a",
+          "camera": {
+            "eye": [
+              383.77602359199136,
+              210.81619999999998,
+              -151.65632885626394
+            ],
+            "look": [
+              0,
+              46.92,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e72e213e7bf02a02eb77279b8ed42e9b5b427a70bc70a82a7b9843335cf42012",
+          "camera": {
+            "eye": [
+              -383.77602359199136,
+              210.81619999999998,
+              151.65632885626394
+            ],
+            "look": [
+              0,
+              46.92,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:bca3bdbee7df70b257972bdafbaf4b5a298eb99cba883302cbfe4c907e4833bb",
+          "camera": {
+            "eye": [
+              -134.01595611031937,
+              152,
+              187.189004772815
+            ],
+            "look": [
+              0,
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b92a9d2c768189fa6af79fa8ae3f0b438ff7b978015768f8f87feaeaf2ddd977",
+          "camera": {
+            "eye": [
+              173.58105398271863,
+              92,
+              -166.34186994935618
+            ],
+            "look": [
+              10.210650234277566,
+              44,
+              -9.784815879373895
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:eff9e831e50dd82b84c8f8eb772e662f3acd1584a83e03e8d6d50c8de5599218",
+          "camera": {
+            "eye": [
+              98.17222170162196,
+              40,
+              -147.9432826665935
+            ],
+            "look": [
+              46.48021899787864,
+              50,
+              -69.02600409924685
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6fd369ac94586a8a1e4b80a63b679eb316ac4b4a4e8e7d4321eb667e04978f92",
+          "camera": {
+            "eye": [
+              28.84532126891939,
+              40,
+              -39.39476413043778
+            ],
+            "look": [
+              -21.06005200091064,
+              48,
+              49.56283092922498
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:4eead940058efd1661fc0d30898ebd083156845bbdbc185acd75b89b22b386cf",
+    "features": [
+      "way 193811136",
+      "way 193811141",
+      "way 193811140",
+      "way 193811138",
+      "way 30479844"
+    ],
+    "base": 32,
+    "baseR": 32,
+    "structure": 32,
+    "contacts": [
+      {
+        "maxGap": -0.20003581047058105,
+        "half": -1,
+        "probes": 310,
+        "below": 310,
+        "maxEmbed": 1.200035810470581,
+        "minY": 30.799999237060547
+      },
+      {
+        "maxGap": -0.20003581047058105,
+        "half": 1,
+        "probes": 310,
+        "below": 310,
+        "maxEmbed": 1.200035810470581,
+        "minY": 30.799999237060547
+      }
+    ],
+    "planetGaps": [
+      -1.200035810470581,
+      -1.200035810470581,
+      -0.00003504753112792969
+    ],
+    "regionalGaps": [
+      -1.200035810470581,
+      -1.200035810470581,
+      -0.00003504753112792969
+    ],
+    "grades": [
+      {
+        "name": "Emirates Stadium",
+        "hash": "sha256:10edf368896079a1589aa30ee48ac27b88b888b96b422699a790f3039aad4544"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16373-10888",
+      "hash": "sha256:a80cb1b20088266eaaa62738224a78331d037961d859b927f82d4d995003d24d"
+    },
+    {
+      "path": "hd-15-16373-10889",
+      "hash": "sha256:342a76b8e4d686a8607475bf5e48b132413c6448c3d9e7d1dc79fab1f613a0b9"
+    },
+    {
+      "path": "hd-15-16374-10888",
+      "hash": "sha256:c97615ef96e9888c33fb875c0b45949e7c297a43a43d5a65e30c96519e7b3c54"
+    },
+    {
+      "path": "hd-15-16374-10889",
+      "hash": "sha256:a3b388031bcd4df04f9ee1c84ca139fe76516a4235aaee7f0cf645e1d1815dc9"
+    },
+    {
+      "path": "world-13-4093-2722",
+      "hash": "sha256:990633ea92dbe3a0c3e0f6e7781a91e72b4befc1642f30e641935dde2b32503f"
+    },
+    {
+      "path": "terrarium-14-8186-5444",
+      "hash": "sha256:71e745f6aa07a2f312f99d8bd38e4d6ec576bed014225ea7ccafb3e4428fa0d0"
+    },
+    {
+      "path": "terrarium-14-8187-5444",
+      "hash": "sha256:ad71047273ba5d7890027750e5a5878c566f4716456a60c50c8f68004d1105bf"
+    },
+    {
+      "path": "emirates_stadium-sea.json",
+      "hash": "sha256:34e9e4de81263c90182d5fe479673114613b9a971e8f1fc01080c31037770441"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The pitch runs towards the North Bank. The mapped oval coincides with the roof ring and the access space outside remains clear of adjacent blocks. All 620 low points meet both surfaces."
 }

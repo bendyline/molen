@@ -3,6 +3,8 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const frame = JSON.parse(
@@ -110,7 +112,7 @@ function slab(o, rings, y, col = 'paving', slot = 'limestone') {
       true,
     );
 }
-function shell(o, outer, holes, base, top, col = 'wall', slot = 'plaster') {
+function shell(o, outer, holes, base, top, col = 'wall', slot = 'plaster', deck = col) {
   const rs = [ring(outer), ...holes.map((p) => ring(p, true))];
   for (const r of rs)
     for (let i = 0; i < r.length; i++) {
@@ -128,7 +130,7 @@ function shell(o, outer, holes, base, top, col = 'wall', slot = 'plaster') {
         slot,
       );
     }
-  slab(o, rs, top, col, slot);
+  slab(o, rs, top, deck, slot);
 }
 function panel(o, x, y, z, w, h, col = 'glass', slot = 'glass') {
   face(
@@ -520,28 +522,32 @@ function ranges(o, d) {
   }
 }
 function grounds(o, d) {
-  // Separate architectural terraces leave the hillside between them empty for actual terrain.
-  slab(
+  // Carry the exposed edges of the upper court down to the rock. The lower
+  // corners follow the retained ground in reviewed(), as on the bastions.
+  shell(
     o,
     [
-      [
-        [-116, -15],
-        [-72, -20],
-        [-65, 0],
-        [-60, 31],
-        [-5, 35],
-        [12, 14],
-        [40, 12],
-        [48, -26],
-        [86, -29],
-        [97, 23],
-        [36, 48],
-        [-9, 65],
-        [-89, 54],
-        [-111, 36],
-      ],
+      [-116, -15],
+      [-72, -20],
+      [-65, 0],
+      [-60, 31],
+      [-5, 35],
+      [12, 14],
+      [40, 12],
+      [48, -26],
+      [86, -29],
+      [97, 23],
+      [36, 48],
+      [-9, 65],
+      [-89, 54],
+      [-111, 36],
     ],
+    [],
+    0,
     30,
+    'stone',
+    'limestone',
+    'paving',
   );
   slab(
     o,
@@ -826,8 +832,15 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildHohensalzburgReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildHohensalzburgReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildHohensalzburgReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildHohensalzburgReviewedStreet = (o) => reviewed(o, 'street');
-export const buildHohensalzburgReviewedCloseup = (o) => reviewed(o, 'closeup');
+function fortress(level, maxTriangles) {
+  const options = { grade: -55, maxTriangles };
+  return layered(
+    outward((o) => reviewed(o, level), options),
+    { ...options, over: ['limestone', 'plaster', 'glass'] },
+  );
+}
+export const buildHohensalzburgReviewedMaster = fortress('closeup', 64000);
+export const buildHohensalzburgReviewedSkyline = fortress('skyline', 1000);
+export const buildHohensalzburgReviewedDistrict = fortress('district', 4000);
+export const buildHohensalzburgReviewedStreet = fortress('street', 16000);
+export const buildHohensalzburgReviewedCloseup = buildHohensalzburgReviewedMaster;

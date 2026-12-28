@@ -1,8 +1,23 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "water": {
+    "fixtureHash": "sha256:bf4b4580eda25b759837e2c480015dd9d074bb2ce37b026629bf6bb014f5f4a7",
+    "levels": [
+      2.15
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tsing_ma_bridge",
-  "inputHash": "sha256:1356d07106e42a54aab72a002da2399e008bb9320647bd23538f8d9eda925175",
+  "inputHash": "sha256:0ffb75816a93056ba3ef9b1fe67ef4de87453fec69d2de96cfa6ef67165a8e4c",
+  "sourceHash": "sha256:45cf9069dd46e4cc8ed61e624a56d30db46aff1b3d3093bf8f2e8ee86a779163",
+  "runtimeHash": "sha256:4bff946e8d8673585985bdb0339f00ccf7d5946d72ca7b03adce8dfb3394b96b",
   "placementHash": "sha256:5b2a96ffb81353d9a19be1470878b4a7334055310a8b6aacac91cae85adf5532",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tsing.ma.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tsing.ma.bridge",
     "title": "Tsing Ma Bridge",
@@ -471,5 +486,642 @@
     "source": "https://www.openstreetmap.org/way/635348630",
     "note": "Origin at the middle between the towers, +X to Tsing Yi. replaceRoads takes the carriageways, the railway and the sheltered lanes off between the ends of the model and hands the road's heights, 63 m and 68.2 m, to the mapped bridges beyond. Three grades in terrain/site-grades.json (tsing-ma-bridge-ma-wan, -island, -tsing-yi) set the ground under the bridge. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:3f584aa8507495e54d6ee1aba63045916ef7cce83cc1fb59ac99c368c6bb9940",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:54298a39782ec472be9c7cba3933ba52aa5bf482fccfbfdde5b3361d1f8aad97",
+          "camera": {
+            "eye": [
+              0,
+              3500,
+              0
+            ],
+            "look": [
+              0,
+              113.60000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:459651dfa65deec0afd1958e0cfb668d679f101d337e4cba52221e5c947885bd",
+          "camera": {
+            "eye": [
+              1991.8362415657564,
+              1361.496,
+              2429.874574771546
+            ],
+            "look": [
+              0,
+              113.60000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:996aad85b33914d69211716eef490aee1ef704da6bc552c48e4f6993700832ee",
+          "camera": {
+            "eye": [
+              -1991.8362415657564,
+              1361.496,
+              -2429.874574771546
+            ],
+            "look": [
+              0,
+              113.60000000000001,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ed093952b509de3c39fae1b747641e62bfb3a3a00f95c86a865f0d643871769d",
+          "camera": {
+            "eye": [
+              -244.5299464737735,
+              8,
+              510.88658749034846
+            ],
+            "look": [
+              -613.4538581665443,
+              95,
+              182.41261990493274
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:a439ca3e40fe576324c40dcaa070d61145f2ce3b2adbabd9bdd2faa0a4afe08e",
+          "camera": {
+            "eye": [
+              -934.1780954384782,
+              30,
+              121.2900902915716
+            ],
+            "look": [
+              -1063.9590352576001,
+              40,
+              316.3718876476177
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:503782a88c5e8175cae6abf0bf9bffdef0a244daa19ea16df9c0b565c271e8db",
+          "camera": {
+            "eye": [
+              751.0044423093124,
+              115,
+              -421.53567776841703
+            ],
+            "look": [
+              632.6242912342487,
+              100,
+              -188.1130142769619
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:02e8d4d0d8b946e17c4d022a8f25a9760fe394fbbdda5c6cff8ee224c0d6d27e",
+          "camera": {
+            "eye": [
+              -55.231141454301856,
+              79,
+              24.769356343169246
+            ],
+            "look": [
+              287.5564960155676,
+              100,
+              -85.50591558043722
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:12012c01cc313c028b9a81d5ebc003017ba1c8982741a50a77ea8b0c260041f0",
+          "camera": {
+            "eye": [
+              -599.7729116736743,
+              214,
+              228.42165926742356
+            ],
+            "look": [
+              -660.4214191824202,
+              190,
+              196.37858611640416
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:32e859384302465868feedd0534d55bc56e38252c5c9741249ee4701d84be94d",
+    "deckEnds": [
+      [
+        63,
+        12.5,
+        12.5
+      ],
+      [
+        68.2,
+        27.5,
+        27.5
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184889799884,
+          -441.63,
+          -309.54,
+          8
+        ],
+        [
+          35184889799884,
+          -494.83,
+          -304.89,
+          -7.72
+        ],
+        [
+          35184889799881,
+          -464.92,
+          -307.41,
+          0.96
+        ],
+        [
+          35184889799881,
+          -480.8,
+          -306,
+          -3.78
+        ],
+        [
+          35184889799880,
+          -449.57,
+          -308.83,
+          5.62
+        ],
+        [
+          35184889799880,
+          -496.42,
+          -304.58,
+          -8.49
+        ],
+        [
+          35184889799884,
+          -1195,
+          -371.2,
+          -7.25
+        ],
+        [
+          35184889799884,
+          -1195,
+          -319.06,
+          9.22
+        ],
+        [
+          35184398410650,
+          -1195,
+          -358.5,
+          -2.32
+        ],
+        [
+          35184398410650,
+          -1195,
+          -342.62,
+          2.68
+        ],
+        [
+          35184598943436,
+          -1195,
+          -373.85,
+          -6.91
+        ],
+        [
+          35184598943436,
+          -1195,
+          -327.26,
+          7.13
+        ],
+        [
+          35184483994087,
+          712.31,
+          823.84,
+          -12.49
+        ],
+        [
+          35184483994087,
+          823.84,
+          850,
+          -12.98
+        ],
+        [
+          35184529901108,
+          823.84,
+          850,
+          -15.94
+        ],
+        [
+          35184756617366,
+          -341.77,
+          482.4,
+          -8.22
+        ],
+        [
+          35184756617366,
+          482.4,
+          712.31,
+          -9.52
+        ],
+        [
+          35184756617366,
+          689.84,
+          850,
+          7.21
+        ],
+        [
+          35184756617366,
+          -159.88,
+          689.84,
+          7.6
+        ],
+        [
+          35184756617366,
+          -346.49,
+          -159.88,
+          7.66
+        ],
+        [
+          35184889799881,
+          -342.95,
+          716.75,
+          -5.96
+        ],
+        [
+          35184889799881,
+          716.75,
+          811.81,
+          -9.44
+        ],
+        [
+          35184889799881,
+          716.82,
+          805,
+          -4.39
+        ],
+        [
+          35184889799881,
+          -344.36,
+          716.82,
+          -1.26
+        ],
+        [
+          35184889799880,
+          -341.53,
+          811.04,
+          -10.89
+        ],
+        [
+          35184889799880,
+          716.88,
+          804.72,
+          0.33
+        ],
+        [
+          35184889799880,
+          -345.7,
+          716.88,
+          3.3
+        ],
+        [
+          35184889799884,
+          -346.49,
+          -319.06,
+          7.91
+        ],
+        [
+          35184889799883,
+          -345.7,
+          -327.26,
+          5.36
+        ],
+        [
+          35184483994091,
+          840.89,
+          850,
+          -17.14
+        ],
+        [
+          35184486526169,
+          839.71,
+          850,
+          -12.06
+        ],
+        [
+          35185556299639,
+          833.89,
+          850,
+          6.77
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184889799884,
+          [
+            63,
+            -1195,
+            -6.8
+          ]
+        ],
+        [
+          35184889799884,
+          [
+            63,
+            -1195,
+            10.64
+          ]
+        ],
+        [
+          35184398410650,
+          [
+            63,
+            -1195,
+            -0.71
+          ]
+        ],
+        [
+          35184398410650,
+          [
+            63,
+            -1195,
+            4.56
+          ]
+        ],
+        [
+          35184598943436,
+          [
+            63.00000000001286,
+            -1195,
+            -5.34
+          ]
+        ],
+        [
+          35184598943436,
+          [
+            63,
+            -1195,
+            8.89
+          ]
+        ],
+        [
+          35184483994087,
+          [
+            68.2000000000056,
+            850,
+            -11.46
+          ],
+          [
+            68.2000000000056,
+            875.64,
+            -9.46
+          ]
+        ],
+        [
+          35184529901108,
+          [
+            68.2,
+            850,
+            -17.38
+          ]
+        ],
+        [
+          35184756617366,
+          [
+            68.20000000000466,
+            850,
+            6.53
+          ],
+          [
+            68.20000000000466,
+            855.63,
+            6.49
+          ]
+        ],
+        [
+          35184598943437,
+          [
+            68.20000000000992,
+            850,
+            -2.58
+          ]
+        ],
+        [
+          35184483994091,
+          [
+            68.20000000000148,
+            850,
+            -17.66
+          ]
+        ],
+        [
+          35184486526169,
+          [
+            68.2,
+            850,
+            -11.46
+          ]
+        ],
+        [
+          35185556299639,
+          [
+            68.20000000000945,
+            850,
+            6.6
+          ],
+          [
+            68.20000000000945,
+            855.63,
+            6.49
+          ]
+        ]
+      ]
+    },
+    "features": [
+      "way/384528534 v31",
+      "way/517711052 v27",
+      "way/635348630 v11",
+      "way/1184210807 v10",
+      "way/1184210808 v10",
+      "way/1184210809 v10",
+      "way/1184210810 v10",
+      "way/1184210811 v10",
+      "way/1184210812 v12"
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -6.599986433982849,
+        "half": -1,
+        "probes": 40,
+        "below": 40,
+        "maxEmbed": 15.500002980232239,
+        "minY": -3
+      },
+      {
+        "maxGap": -5.489472349124867,
+        "half": 1,
+        "probes": 24,
+        "below": 24,
+        "maxEmbed": 9.98557479588635,
+        "minY": -3
+      }
+    ],
+    "planetGaps": [
+      -15.50002721937824,
+      -7.931086944266212,
+      -6.216005402656492
+    ],
+    "regionalGaps": [
+      -15.500002980232239,
+      -7.262500736639595,
+      -5.489472349124867
+    ],
+    "grades": [
+      {
+        "name": "tsing-ma-bridge-ma-wan",
+        "hash": "sha256:269c6dd88be5d2b0554190e5840c86f0d0e1caca15bd88c5c5c0f562280e1d6e"
+      },
+      {
+        "name": "tsing-ma-bridge-island",
+        "hash": "sha256:921013118972c0976059af5aee66e766f6c0018b1da8c9d8c2a42835ff0c45c4"
+      },
+      {
+        "name": "tsing-ma-bridge-tsing-yi",
+        "hash": "sha256:97c9f75055d6964ce06d2e18732c6d7d91a53eb34941b87afe7dc36fa94fdda9"
+      },
+      {
+        "name": "ting-kau-bridge-ground",
+        "hash": "sha256:f9c6db9004ebb5ad06c5bbee72815c52dbddc6138c876d1b8dfdf7e99787b3a5"
+      },
+      {
+        "name": "ting-kau-bridge-ground-2",
+        "hash": "sha256:bbf4b6fcee2dcd5a357bff2da4d861d97c8aa975574519956d6fdf530df1a894"
+      },
+      {
+        "name": "ting-kau-bridge-ground-3",
+        "hash": "sha256:12bb945396b3c0fa8984d7863048a5f1f1ed1c7a73bcfcddbe7c49aad91fae82"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26766-14294",
+      "hash": "sha256:8e58272cf3e17229027adc4acc431999887f39a59c308342fb512c420e686483"
+    },
+    {
+      "path": "hd-15-26766-14295",
+      "hash": "sha256:dd589481de0a689148d2726861a0a8bfb1d9bf719140468204d96d751795ecbc"
+    },
+    {
+      "path": "hd-15-26766-14296",
+      "hash": "sha256:9af1b2f3979e4955bba59792b2988a73e6352ca71cd6e58cbac92d50b3703bef"
+    },
+    {
+      "path": "hd-15-26766-14297",
+      "hash": "sha256:0e1ffd26812727c05dec04e6b9b2898270a37858307d4fbea9a82d1cc686769d"
+    },
+    {
+      "path": "hd-15-26767-14294",
+      "hash": "sha256:6b47954364e6d5df20d9e0097d7b9018228e27e0c4a9cc7f6a1a14aee5002330"
+    },
+    {
+      "path": "hd-15-26767-14295",
+      "hash": "sha256:8eca3bef14c14f8e092f574eb254e39fc77a7ed4784d5c76d9425bcddc7e142d"
+    },
+    {
+      "path": "hd-15-26767-14296",
+      "hash": "sha256:52cf4702a3398956d77d8c09fbfc24b2157376d73a4589cb56472b090105b1f6"
+    },
+    {
+      "path": "hd-15-26767-14297",
+      "hash": "sha256:ea95295553b99eefe0bbb1d5446cb6c8844f84fce546296e27bfd0c3c2915450"
+    },
+    {
+      "path": "hd-15-26768-14294",
+      "hash": "sha256:3aa4b37621ebef70d590e1bf823f616a92dcc1502c7f3ae69f3960839c4946fb"
+    },
+    {
+      "path": "hd-15-26768-14295",
+      "hash": "sha256:c86a37341c3af5652793616ed5624353f7551a061a27abf25416b6d585e99162"
+    },
+    {
+      "path": "hd-15-26768-14296",
+      "hash": "sha256:9707390b1032b0e4a27c13ea51115cab27858ff1fad3865872327f2c2d792c00"
+    },
+    {
+      "path": "hd-15-26768-14297",
+      "hash": "sha256:f7923718fb6f9aa39629c4a320be4e30ea04fd117c8ef4fa194a56a0c8c9ca34"
+    },
+    {
+      "path": "world-13-6691-3573",
+      "hash": "sha256:8966f552d31df47c640bbd4d7c32d8612ac53c845fc5b5e77faecb4708f91c89"
+    },
+    {
+      "path": "world-13-6692-3573",
+      "hash": "sha256:5a76713c342a0cb141121888ef2efc1e0002c7b48ca00b7a33bec1b3111f6455"
+    },
+    {
+      "path": "world-13-6691-3574",
+      "hash": "sha256:35cda11306833a1b69558704cf922ba54c377a179bb166c56ce18a13dca04887"
+    },
+    {
+      "path": "world-13-6692-3574",
+      "hash": "sha256:7a9d458a48b56d021a60bf28aca3f4265ef7fb6593735468b967b60d8ca5c915"
+    },
+    {
+      "path": "terrarium-14-13383-7147",
+      "hash": "sha256:6300ac77bfa31624a40fa5d4167ba6b407667786ed6ddc9c5aceecfc5f996080"
+    },
+    {
+      "path": "terrarium-14-13384-7147",
+      "hash": "sha256:320677be90a1c9430323469947d021fdaa93d7ad2e490c4c514abd57c7120778"
+    },
+    {
+      "path": "terrarium-14-13383-7148",
+      "hash": "sha256:a0a2107ad69627e4c1ad46012e91b680c566aaeba84e407f38590693100b73a6"
+    },
+    {
+      "path": "terrarium-14-13384-7148",
+      "hash": "sha256:42d1eebf9ef85012060df5c0b50494f1ab8ea999243b181484407f1eabcb39ee"
+    }
+  ],
+  "notes": "Check both carriageways from Ma Wan to Tsing Yi, spanning the open channel between the two pylons. The local X axis runs from Ma Wan toward Tsing Yi. Overlaying the staged 2.15 m water leaves the deck open between the shore grades. All 64 low points reach both terrain grids in aggregate. The road test removed all 32 overlapping segments and connected 13 ends at the deck levels of 63 and 68.2 m."
 }

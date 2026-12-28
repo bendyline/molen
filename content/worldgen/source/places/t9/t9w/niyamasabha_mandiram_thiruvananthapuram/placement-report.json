@@ -1,77 +1,205 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
-  "inputHash": "sha256:99c8fdb796a8e04f4b0207f27cbe60bbe5a98bfc14c693aefeec7e4290d2ac50",
-  "sourceHash": "sha256:83ea70bb3e687803f10121af50a1e7d6350c930dcbfefe7a4677ca4f27258e5a",
-  "runtimeHash": "sha256:191751027a81725d82f6c89af45ba237c34056ac9f9957b39f4a1708d66d18ef",
-  "placementHash": "sha256:f206e4893ca494f191bed9066b9498d3e131751eebaa7fb968ca4fba71e91777",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
+  "inputHash": "sha256:1ab2a941af9b8bd4c48abd5825bd7e74d4d57fa107c76c8e3329f5c069f0b4d0",
+  "sourceHash": "sha256:f90732e3f85ef9191d5370d287526889060bb81aada703b5458640eaad1fe04e",
+  "runtimeHash": "sha256:2c51601446705dca7408feac079615ab7631b84c61071e77f1ddd3cec830e7ee",
+  "placementHash": "sha256:9bd52f6f508dda6e5a0a1fd172c890f903a48834d071f4a08f98b1cb6c4a41c5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
   "status": "passed",
   "placementId": "niyamasabha.mandiram.thiruvananthapuram",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "niyamasabha.mandiram.thiruvananthapuram",
+    "title": "Niyamasabha Mandiram",
+    "asset": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
+    "anchor": [
+      76.9491797,
+      8.5067449
+    ],
+    "heading": 1.6651,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      76.94862105,
+      8.50623687,
+      76.94984426,
+      8.5072554
+    ],
+    "datum": "sea-level",
+    "elevation": 44.6,
+    "buildingCutout": {
+      "outline": [
+        [
+          47.88,
+          -53.79
+        ],
+        [
+          47.96,
+          53.59
+        ],
+        [
+          6.58,
+          53.7
+        ],
+        [
+          4.45,
+          89.58
+        ],
+        [
+          -7.87,
+          88.86
+        ],
+        [
+          -5.82,
+          53.72
+        ],
+        [
+          -47.88,
+          53.79
+        ],
+        [
+          -47.96,
+          -53.59
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The outline of OpenStreetMap way 28189770, the assembly building, grown by 0.6 m, and way 1208025983, a strip of 35 by 11 m in front of it that was imported from Microsoft building footprints: open photographs show only the stair, the paved forecourt and a statue there, and no building."
+    },
+    "mapIdentity": {
+      "osmFeature": "way/28189770",
+      "names": [
+        "Kerala Legislative Assembly",
+        "Niyamasabha Mandiram"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/28189770",
+    "note": "Center, size and direction come from OpenStreetMap way 28189770, which is the outline of the deck around the building. The front with stair and emblem faces the garden in the east: the statues, the gate and the lawns are mapped on that side, and the photographs show them before the stair. The earlier draft had the front in the west. The ground level of the model, its zero, stands at 44.6 m on the site grade \"Niyamasabha Mandiram, assembly building and its forecourt, Thiruvananthapuram\". The hill of up to 56.8 m that open terrain shows under the building is not real: the laser altimeter ICESat-2 reads 34.6 to 34.7 m on the roads along the north and the south side. The grade stands 10 m above that, so that the site meets the streets around it as the elevation data draw them."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "niyamasabha.mandiram.thiruvananthapuram",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 95.4,
-    "baseElevation": 52.9,
-    "groundAtAnchor": 44.6,
+    "headingDegrees": 95.4032,
     "siteGrades": [
-      "Niyamasabha Mandiram, assembly building and its forecourt, Thiruvananthapuram"
+      {
+        "name": "Niyamasabha Mandiram, assembly building and its forecourt, Thiruvananthapuram",
+        "elevation": 44.6,
+        "gradeHash": "sha256:a786805157dbd4077370ce4b7bfdc1e9927bd701b34e5591f82a8a38ef3fb2ef",
+        "basis": "The elevation data show a hill of up to 57 m under the assembly building and a slope from 47 m on the north side to 39 m on the south side. The laser altimeter ICESat-2 (NASA, ATL03 photon heights, free to use without restriction, above the EGM2008 geoid) crossed the building lengthwise on two lines (passes of 19 February 2020 and 11 February 2024) and shows that there is no hill: the ground reads 34.6 to 34.7 m on the road along the north side and 34.6 m on the road along the south side, and on the building itself the light returns from the flat main roof at 57.2 to 57.4 m, not from the ground. The hill in the data is the building. The bank behind the south road is real: 10 to 30 m farther south the laser reads 25.8 to 26.8 m. The building, the road around it and the forecourt are therefore level at 44.6 m, 10 m above the true ground, because the elevation data stand 8 to 12 m too high on the streets around and the site has to meet them there (43 to 47 m in the north and east). On the forecourt in the east no laser track passes; it is taken as level, as the open photographs show it. South and west of the ring road the ground runs evenly over 70 m to the elevation data and keeps the bank. Read 2026-12-25."
+      }
     ],
-    "planM2": 10185,
-    "footprint": {
-      "mappedIdentity": "way/28189770",
-      "overlapIoU": 0.99,
-      "modelOutsideMapped": 0.01,
-      "centroidOffsetM": 0.2,
-      "buildings": [
-        {
-          "osm": "way/28189770",
-          "id": 35184400278602,
-          "areaM2": 10116,
-          "covered": 1
-        },
-        {
-          "osm": "way/1208025983",
-          "id": 35185580114815,
-          "areaM2": 388,
-          "covered": 0.04
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.7,
-      "gapP95": -5.7,
-      "gapMax": -5.7,
-      "zeroMin": 8.3,
-      "zeroP50": 8.3,
-      "zeroMax": 8.3,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 52.9,
-      "groundAtAnchor": 44.6,
-      "gapP50": -5.7,
-      "gapMax": -5.7,
-      "zeroMin": 8.3,
-      "zeroP50": 8.3,
-      "zeroMax": 8.3,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/28189770",
+      "way/1208025983"
+    ],
+    "siteWidthMeters": 255,
+    "graded": {
+      "base": 44.6,
+      "baseR": 44.6,
+      "structure": 44.6,
+      "modelMin": 38.86999893,
+      "modelMax": 91.65000153,
+      "planetGaps": [
+        -5.73001099,
+        -0.00001144,
+        -0.00001144
+      ],
+      "regionalGaps": [
+        -5.73001099,
+        -0.00001144,
+        -0.00001144
+      ],
+      "baseVertices": 798,
+      "footings": [
+        -5.73001099,
+        -5.73001099,
+        -5.73001099
+      ],
+      "mappedParts": 2,
+      "nearby": 34
     }
   },
-  "notes": "The model covers the mapped outline (overlap 0.99, offset 0.2 m) and its stair faces the garden in the east. The generic building is removed and no road lies inside. The garden level of the model, 8.3 m below its origin, stands at 44.6 m on the site grade, on level ground on both terrains; no part of the rim floats. In the explorer the foot of the stair, the columns of the deck and the ring road stand on level ground, and the hill that the elevation data show under the building is gone. The cutout also removes way 1208025983, a strip in the forecourt that OpenStreetMap took from an automatic building set; the open photographs show no building there, and the place is a free forecourt in the explorer. The quarter is drawn about 10 m above its true height."
+  "fixtureHash": "sha256:bbaed75419f470a96eb7102d9d6cc03c207551f3aafc5a440508def9933f67f2",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23387-15606",
+      "hash": "sha256:a31d8b21c118081ac1167a0617a19db24c38b3c9d6d50452b622c9bdb9ba5d38"
+    },
+    {
+      "path": "hd-15-23388-15606",
+      "hash": "sha256:b83fa802e1c599de5ed8cbb88a67fd365953074d7642ea7d7550ad3bfee186b8"
+    },
+    {
+      "path": "world-13-5846-3901",
+      "hash": "sha256:33f8da89251f713ef2f1329aff929062b853f208e6c0ea4158f4f8d40533bc6d"
+    },
+    {
+      "path": "world-13-5847-3901",
+      "hash": "sha256:ce79aab13d1d15178080c70fb8b6996449423c6ed0f76f8d1f3b907acf29f476"
+    },
+    {
+      "path": "terrarium-14-11693-7803",
+      "hash": "sha256:5060616ad722bf4f1fa1316fb1c6f83d8b0102e9baec8ea976246c155c128e62"
+    },
+    {
+      "path": "terrarium-14-11694-7803",
+      "hash": "sha256:54c557b3b28dd1578b0a2676a98928ebc3367edbbf7521f7547bed6488fb07d5"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:716e296baf6f01248b9fdc1608c02d000d1e44cc8a4511177f4a026699641678",
+      "camera": {
+        "eye": [
+          0,
+          1094.6,
+          0
+        ],
+        "look": [
+          0,
+          44.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:ae5c8157492990deb24e60e5f5b8928b3ea5b455e9df03d932a25bae08ec922e",
+      "camera": {
+        "eye": [
+          163,
+          102.6,
+          -104
+        ],
+        "look": [
+          0,
+          54.545,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:297101d09f0a8a78b800b5a35df329329d1505902e85a31afba122f888cfc1f3",
+      "camera": {
+        "eye": [
+          -163,
+          102.6,
+          104
+        ],
+        "look": [
+          0,
+          54.545,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The perimeter of the deck follows OSM way 28189770. The eastern emblem and stair face the garden, with the forecourt clear of the former strip on way 1208025983. The 44.6 m existing grade reaches the steps and deck supports. The west building remains visible in the reverse view and obscures part of the low deck. The local grade is relative to the surrounding terrain, which the earlier review estimated about 10 m high."
 }

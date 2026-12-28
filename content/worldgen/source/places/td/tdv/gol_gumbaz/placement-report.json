@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gol_gumbaz",
   "inputHash": "sha256:9baea59701899f88a49c7476449e75e838d17ff264472d6e95622dcd94ae3aee",
+  "sourceHash": "sha256:88524d65b4930a7faced31d00215e4ac587957791d51159a176cf44f5d920cb3",
+  "runtimeHash": "sha256:c3515b670b03798c0f5a49bd2553d2791828bdcb375b234f8feff572ad5322bb",
   "placementHash": "sha256:2d0fedf90a313249210628e17a4249bb061b5356da7c1829a9bc7e987a21b8ea",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gol.gumbaz",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gol.gumbaz",
     "title": "Gol Gumbaz",
@@ -245,5 +253,225 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped tomb with its towers, the mapped mosque and the mapped gatehouse. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "gol.gumbaz",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -8.5,
+    "siteGrades": [
+      {
+        "name": "gol-gumbaz-garden",
+        "elevation": 601.4,
+        "gradeHash": "sha256:2ebfb4dd521775e0ab6ee6466568f29d6149ae9fa4ca499ea2aa80c44bfd2a41",
+        "basis": "The World's elevation carries the tomb itself as a hump of up to 8 m (598 to 609 m) that the radar measured. Photographs show the tomb, its mosque and the paved court between them on one level platform in a garden, with the gatehouse to the south at the same level. The garden is set at 601.4 m, about the mean of the ground round the hump, and runs back to the World's own ground over 42 m."
+      }
+    ],
+    "footprintWays": [
+      "way/364565841",
+      "way/364565840",
+      "way/364565845",
+      "way/364565838",
+      "way/364565843",
+      "way/364565839",
+      "way/364565844",
+      "way/364565837",
+      "way/364565842",
+      "way/364565836",
+      "way/1008122418",
+      "way/1008122421",
+      "way/398891763"
+    ],
+    "siteWidthMeters": 423,
+    "graded": {
+      "base": 601.4,
+      "baseR": 601.4,
+      "structure": 601.4,
+      "modelMin": 599.7999999761581,
+      "modelMax": 665.4,
+      "planetGaps": [
+        -1.5999283552170027,
+        -1.1999283790588606,
+        0.00007166862485519232
+      ],
+      "regionalGaps": [
+        -1.5999283552170027,
+        -1.1999283790588606,
+        0.00007166862485519232
+      ],
+      "baseVertices": 1656,
+      "footings": [
+        -1.5999283552170027,
+        -1.598884361747082,
+        -1.5977864058460227
+      ],
+      "highestPoint": [
+        -13.940449023910471,
+        42.53670033375421
+      ],
+      "mappedParts": 13,
+      "nearby": 33
+    }
+  },
+  "fixtureHash": "sha256:e9609ae54bf56b0d9b15df05086047483c13604b54a52c7b9bc388af9a712135",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23277-14829",
+      "hash": "sha256:374ead2c47f1bad238e9a6950f9c46d58396649f6fba40c1b1a31a73290770b6"
+    },
+    {
+      "path": "world-13-5819-3707",
+      "hash": "sha256:9321b97a325c2421024046b8877a651c7519e12689113afd5eee2a8a2433eadf"
+    },
+    {
+      "path": "terrarium-14-11638-7414",
+      "hash": "sha256:5f640d8032a5b9fe0732624e71196b48adba8b12fa5969801f0a59f89cfe1e9d"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:54ce8b9707928b6114e5a2014153b058e194eb73742c0f6f85e3cb7a22be89f0",
+      "camera": {
+        "eye": [
+          0,
+          1651.4,
+          0
+        ],
+        "look": [
+          0,
+          601.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:b6fa5076782677e6622b9b881172e5c086cb4802e46f3410ca068880800ff68b",
+      "camera": {
+        "eye": [
+          -211,
+          738.4,
+          320
+        ],
+        "look": [
+          -16,
+          616.4,
+          41
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:fc1de18763d3970183ad64fd92734ae36024f2619e810626a6ab75cb6d690a69",
+      "camera": {
+        "eye": [
+          136,
+          704.4,
+          -211
+        ],
+        "look": [
+          0,
+          629.4,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:acfa99171688d3f12f533d0be2d650b854752bb0e4bba0d94387b0ac9ea9050d",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:d6542cd9d5c8311679d7ba601834172c9aa115f187f20df537cd8c8d2620893a",
+          "camera": {
+            "eye": [
+              -211,
+              738.4,
+              320
+            ],
+            "look": [
+              -16,
+              616.4,
+              41
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:b2d1866ceee6b858916dc38f1c3eb61687abd09bcdadaf75459ee4f2f4c2e6f0",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:a47575b9004e16715a896188b531e40567f930ab65df8673ee41e3e95c76ad51",
+          "camera": {
+            "eye": [
+              -211,
+              738.4,
+              320
+            ],
+            "look": [
+              -16,
+              616.4,
+              41
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c686d9dc10d993381eb431bad11553fe885dfee0f3f98ecd345fc5eacfe29708",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:e1a69de6036943927bcf9f6dd0362ea5bb10ae1ef3ee3d024a5a9e93e36d94ca",
+          "camera": {
+            "eye": [
+              -211,
+              738.4,
+              320
+            ],
+            "look": [
+              -16,
+              616.4,
+              41
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:300614634a3c2156cb07582b080bd1dc1bf534bb6f352cc5d449843e9e0ae025",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:ead6772d72a607da93baa44d759f6c4744c455d761b9a8aa599c09385e380157",
+          "camera": {
+            "eye": [
+              -211,
+              738.4,
+              320
+            ],
+            "look": [
+              -16,
+              616.4,
+              41
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "In plan the dome, corner towers, western mosque and southern gatehouse match the mapped outlines. The obliques show the three tank locations and a separate low building retained between the tomb and gatehouse. The main platform and west court meet the existing 601.4 m garden terrace on both grids. The three ground openings were tested separately in the shared view. The water overlay indicates the mapped limits only."
 }

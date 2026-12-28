@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.museu_nacional_d_art_de_catalunya",
-  "inputHash": "sha256:465d1a003b4a6324be7bfcdee74b34d3de74acb13e863a3591a250c2d3d1d89b",
+  "inputHash": "sha256:3de47f5e505d5df27de76941a54e0259c1be89b33b68b79cf291486fb46dbf0f",
+  "sourceHash": "sha256:24ef0866457c51ff9c4d526f389be8c55ac89755ff45bafaa43165f7cf633c0b",
+  "runtimeHash": "sha256:641ac1213798a92707b1e45fd922d1c352d97c62e8ee6f5a7c7937f13a2a6e48",
   "placementHash": "sha256:f64c538980f3244b6541c808aa596cbe5c32bddbcd2dfa3d2ddf723a8c57f5f2",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "museu.nacional.d.art.de.catalunya",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "museu.nacional.d.art.de.catalunya",
     "title": "Museu Nacional d'Art de Catalunya",
@@ -269,5 +277,224 @@
     "source": "https://www.openstreetmap.org/way/43995751",
     "note": "Y = 0 is the square before the main doors (77 m), which the World draws near 80 m; the ground rises about 4 m to the south block and is graded in terrain/site-grades.json. The model includes the square and its first flight of steps; the low annex on the east side stays a mapped building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bf7be1a884fa81f7ba5af1fb2cb264bad875e1cf64bd84e9ffa2f82d1c83a89a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9a05cee977994fbe055c804dbdcefa46f2a533c3daaab8f7e54159822989846c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2823e6d9a3281b28b766379304ba51a78b2f474c6cddf3a1269c78e5f233f976",
+          "camera": {
+            "eye": [
+              0,
+              3580,
+              0
+            ],
+            "look": [
+              0,
+              98.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:87cec65019d4f8296a7386e8b39f09bc2cdd22f155b2ce853510e9dc910be049",
+          "camera": {
+            "eye": [
+              -383.80593427721584,
+              298.127,
+              -325.6937225332927
+            ],
+            "look": [
+              0,
+              98.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:be86b1d7b0baf3e99ecf257b3884faf1922ea80d75380cbac1f7c128f699d11c",
+          "camera": {
+            "eye": [
+              383.80593427721584,
+              298.127,
+              325.6937225332927
+            ],
+            "look": [
+              0,
+              98.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:910569b5fd368db2e47fe399d8fe320fa3dbe6ae5bb604290bdbd9fcec699810",
+          "camera": {
+            "eye": [
+              -67.86521774087569,
+              104,
+              -133.76962368558688
+            ],
+            "look": [
+              0,
+              106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:6ac4076f3680f95dcd8522d221584785a2277df0a40146d16e66e1eb32ddb90e",
+          "camera": {
+            "eye": [
+              -65.61102792732171,
+              94,
+              -54.177421628573356
+            ],
+            "look": [
+              -9.048695698783426,
+              98,
+              -17.83594982474492
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4060456efea40cc3c8410a6ef056a50c9afb012b1ce06408294ceb7cdf2f2af4",
+          "camera": {
+            "eye": [
+              192.8475873005011,
+              155,
+              92.78905146823956
+            ],
+            "look": [
+              18.097391397566852,
+              96,
+              35.67189964948984
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:5124b7dc1afb7dec75b558e067238f6e0e4a3904baad24ab8d809895010bc991",
+          "camera": {
+            "eye": [
+              -116.39119661328036,
+              138,
+              -19.444519817385945
+            ],
+            "look": [
+              -13.311601975353206,
+              104,
+              17.966670611155884
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:178b5d5cdea58f774452458964f067275dfa051267aa71f76db2317df40bc8f7",
+    "features": [
+      "way/43995751 v41"
+    ],
+    "base": 80,
+    "baseR": 80,
+    "structure": 80,
+    "contacts": [
+      {
+        "maxGap": -0.14340568091415662,
+        "half": -1,
+        "probes": 58,
+        "below": 58,
+        "maxEmbed": 10.629121989325768,
+        "minY": 73
+      },
+      {
+        "maxGap": -0.7021041582238468,
+        "half": 1,
+        "probes": 56,
+        "below": 56,
+        "maxEmbed": 8.694503460673332,
+        "minY": 73
+      }
+    ],
+    "planetGaps": [
+      -10.629121989325768,
+      0.212834284344126,
+      3.4765894362733434
+    ],
+    "regionalGaps": [
+      -10.629121989325768,
+      0.212834284344126,
+      3.4765894362733434
+    ],
+    "grades": [
+      {
+        "name": "Olympic esplanade and Palau Sant Jordi, Barcelona",
+        "hash": "sha256:08f3522d549fc56211ac5386835b1f8d3f892677e2c0ee93cf5e70ee1853d06e"
+      },
+      {
+        "name": "museu-nacional-d-art-de-catalunya",
+        "hash": "sha256:06ad32fbdd35fa9b482b49bab271a6264d7e640c2b44ea27453fb3976fda0676"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16579-12240",
+      "hash": "sha256:44ca372e57f038b6ccdd7be9a8deb24b9c589a63b86371bfdcd78978201f4676"
+    },
+    {
+      "path": "hd-15-16579-12241",
+      "hash": "sha256:eff53f1f68ffc3de6bd363a823ae1eb3231b6ea1b7a8870adc2f616181b242a5"
+    },
+    {
+      "path": "hd-15-16580-12240",
+      "hash": "sha256:23a835896a988d298ec7200dad39dd0ca231aac7d35048d44576d96eca440ad6"
+    },
+    {
+      "path": "hd-15-16580-12241",
+      "hash": "sha256:e82c7f417827b1c3ce9b5377a2e2dca016820ba690beae6f42b3da9bb92fae0e"
+    },
+    {
+      "path": "world-13-4144-3060",
+      "hash": "sha256:c64fa334003636f8fc3643cde21475ac63c736354e7a2c40c42a4e806a550f58"
+    },
+    {
+      "path": "world-13-4145-3060",
+      "hash": "sha256:029e48aaccae0555e77f54b98bcb37ccceb263596c645d435c7aa2948b7aa3ea"
+    },
+    {
+      "path": "terrarium-14-8289-6120",
+      "hash": "sha256:5997655ce130fe8d1aec167523e1a8d1f3e87c8ebb1c7c9c7144ba37029299e1"
+    },
+    {
+      "path": "terrarium-14-8290-6120",
+      "hash": "sha256:5571c9df40babbbe4de9749a03cd27bbd7b04fa00cf39445e6b6877f14509dae"
+    }
+  ],
+  "notes": "The loggia faces downhill and the rear block follows the rise of Montjuic. The former stair walls ended up to 35 cm above grade. Deepening the footings and extending the flight brings all 114 low samples into the terrain. The separate annex remains visible."
 }

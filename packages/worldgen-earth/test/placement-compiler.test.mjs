@@ -68,6 +68,27 @@ describe('placement source checks', () => {
     expect(() => checkPlacementSources(catalog.entries)).not.toThrow();
   }, 120_000); // Reads all 7,834 source records one at a time: 5-8 s alone, past 30 s in a full run.
 
+  it('requires each numeric way to have its tile ID on the same deck and in the same list', () => {
+    const deck = { length: 40, width: 3, outline: hall.buildingCutout.outline };
+    const packed = 35184379314203;
+    const roads = {
+      ...deck,
+      bridgeFeatureIds: [7225371],
+      approachFeatureIds: [packed],
+      additionalDecks: [{ ...deck, bridgeFeatureIds: [packed], approachFeatureIds: [7225371] }],
+    };
+    expect(placementSourceIssues({ ...hall, replaceRoads: roads })).toEqual([
+      'replaceRoads.bridgeFeatureIds: add packed way ID 35184379314203 beside 7225371',
+      'replaceRoads.additionalDecks.0.approachFeatureIds: add packed way ID 35184379314203 beside 7225371',
+    ]);
+    roads.bridgeFeatureIds.push(packed);
+    roads.additionalDecks[0].approachFeatureIds.push(packed);
+    expect(placementSourceIssues({ ...hall, replaceRoads: roads })).toEqual([]);
+    expect(
+      placementSourceIssues({ ...hall, replaceRoads: { ...deck, bridgeFeatureIds: ['local'] } }),
+    ).toEqual([]);
+  });
+
   it('rejects keys and values the compiler would refuse', () => {
     expect(placementSourceIssues({ ...hall, roof: 'slate' })).toEqual(['Unrecognized key: "roof"']);
     expect(

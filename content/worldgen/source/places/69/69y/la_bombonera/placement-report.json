@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.la_bombonera",
-  "inputHash": "sha256:8cf1ddecf3252f964663462c34c98f53b2bd6a1d56819000db8de65d66f59bc5",
+  "inputHash": "sha256:ea021615739b4b7b47e581acd76eb2d31c44aa2777c581f11c62d4004ae9848c",
+  "sourceHash": "sha256:24f4f185853c4fcd359df775c26024c210a32a50243204029a3628f6da88bf3b",
+  "runtimeHash": "sha256:af8dff9479612af9ece53904cdc515144ed2506f54d349148bcc077d8ada93d9",
   "placementHash": "sha256:de185a0acd4cbebf83695187086b3d92499a00bc4de9e1f3de2dfebb8c4b785a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "la.bombonera",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "la.bombonera",
     "title": "La Bombonera",
@@ -97,5 +105,136 @@
     "source": "https://www.openstreetmap.org/way/369948707",
     "note": "+X runs along the pitch to Brandsen street (heading -63.5 degrees), +Z to the railway, -Z to the boxes on Del Valle Iberlucea. Y = 0 is the street, drawn at 11 m: the elevation data carries the stands and the houses, so the ground is levelled. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d7e874408945a0054b7ae6d069233be652d8832891e4fdadb4abfcbf7842cb31",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:43da07efa4032bde0e0ba6534a94aa75ca671bfc84aeacbaf1d997220bcc4e72",
+          "camera": {
+            "eye": [
+              0,
+              811,
+              0
+            ],
+            "look": [
+              0,
+              24.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ab222dd38dff2f2ba02648071cd93450ffeebc1a664aabc31fd804a3b6b6cdbc",
+          "camera": {
+            "eye": [
+              -236.56749526232284,
+              168.2432,
+              275.155838056093
+            ],
+            "look": [
+              0,
+              24.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:07e04a922a14170c246a61c4120547473a93f4ec2d71c3940b7eff3b7222e3b9",
+          "camera": {
+            "eye": [
+              236.56749526232284,
+              168.2432,
+              -275.155838056093
+            ],
+            "look": [
+              0,
+              24.12,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:fc03085fbec98d4a113b103612e207515517933ba3e665cf34e56c32a36026ee",
+    "features": [
+      "way 369948707",
+      "way 503647155"
+    ],
+    "base": 11,
+    "baseR": 11,
+    "structure": 11,
+    "contacts": [
+      {
+        "maxGap": -0.41475475797085437,
+        "half": -1,
+        "probes": 182,
+        "below": 182,
+        "maxEmbed": 0.849977970123291,
+        "minY": 10.149999618530273
+      },
+      {
+        "maxGap": -0.41185586440019506,
+        "half": 1,
+        "probes": 164,
+        "below": 164,
+        "maxEmbed": 0.849977970123291,
+        "minY": 10.149999618530273
+      }
+    ],
+    "planetGaps": [
+      -0.849977970123291,
+      -0.849977970123291,
+      0.649078320172066
+    ],
+    "regionalGaps": [
+      -0.849977970123291,
+      -0.849977970123291,
+      0.649078320172066
+    ],
+    "grades": [
+      {
+        "name": "la-bombonera-ground",
+        "hash": "sha256:aebc0ce77a5a4fc00579d72c291d240ab5f5d8f6c7ad8b575a4a242ec1fcee3c"
+      },
+      {
+        "name": "la-bombonera-pitch",
+        "hash": "sha256:4e36e19011dd477981ff3f8d7e535e672b3a2132f8e4c2082352d37a494f3f3c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-11071-19748",
+      "hash": "sha256:28e6a56eceea3d43f6711e3fc21b11795710de4c917fc7c7bf6e91e746aaf33b"
+    },
+    {
+      "path": "world-13-2767-4937",
+      "hash": "sha256:510ba7b2837d9935a83fa5efc280d51f81f340639609dbefceffa5fb62ca6552"
+    },
+    {
+      "path": "terrarium-14-5535-9874",
+      "hash": "sha256:3b867f64a79eaa2fc7ea9c07a50dea83f746b4ca069c6daf886e2e0730832efe"
+    }
+  ],
+  "notes": "The straight stand faces the tighter row of small parcels to the east. The rounded ends and angled field follow the mapped stadium perimeter. Both halves have at least 0.41 m of sampled footing embed."
 }

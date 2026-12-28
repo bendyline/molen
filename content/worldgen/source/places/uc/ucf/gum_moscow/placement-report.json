@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gum_moscow",
-  "inputHash": "sha256:4ca9b70d37c63792eab30698692960276f2476c200291f1600a449e154d67b5a",
+  "inputHash": "sha256:d078920a10553ba6edcf9b24649f72673cf38b93a62a6fd5ce0ecf1bcb66e088",
+  "sourceHash": "sha256:58f2d726ba434440f27bf3e678ccdbfe506580a647762477da75304548b8fe11",
+  "runtimeHash": "sha256:06f9222439ab49222b5f3d1128b64f9277a66a78f5887e4bfd5bb1713374acac",
   "placementHash": "sha256:c90383b16a1cde1d0b6cd93cab905362acdcd126e4545c7f8a78d9db42a5c739",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "gum.moscow",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "gum.moscow",
     "title": "GUM (department store)",
@@ -109,5 +117,233 @@
     "source": "https://www.openstreetmap.org/#map=18/55.75472/37.62150",
     "note": "+Z faces Red Square, square to the mapped arcades. The elevation data carries the building itself (up to 157 m), so the site is graded level in terrain/site-grades.json at the height of the square before the front. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:08d099fde3763a43683220abfa5f08b6e35c8179009e39af9174a45feac36e0d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:bd7b6fcdb5c28cad3f045d07e1a6dba1f75b8a8b2665299f6a53384eb7e1ea96",
+          "camera": {
+            "eye": [
+              -196.02055825220478,
+              416.067,
+              581.872769071121
+            ],
+            "look": [
+              0,
+              172.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:0b342eecc680d1a00cc920874f773e931f5c5706c24c8990088a11cf5a0f0780",
+          "camera": {
+            "eye": [
+              0,
+              950,
+              0
+            ],
+            "look": [
+              0,
+              172.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3c36fd4f0b628ada5d33ce8e582979329964b28cbd1b1a4be4e5986563c0360d",
+          "camera": {
+            "eye": [
+              -196.02055825220478,
+              416.067,
+              581.872769071121
+            ],
+            "look": [
+              0,
+              172.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5a34bc629460e1b4aea5585146be10d797804e680c607f2dd1bfde3b3060570d",
+          "camera": {
+            "eye": [
+              196.02055825220478,
+              416.067,
+              -581.872769071121
+            ],
+            "look": [
+              0,
+              172.2,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:67e3b60bd7b758464834db316c037bdb85fa6be699ece19ce763fc779357f8a7",
+    "base": 150,
+    "baseR": 150,
+    "structure": 150,
+    "contacts": [
+      {
+        "maxGap": -0.00002086162567138672,
+        "half": -1,
+        "probes": 390,
+        "below": 390,
+        "maxEmbed": 1.2008297748432142,
+        "minY": 148.8000030517578
+      },
+      {
+        "maxGap": 0.00003115051799795765,
+        "half": 1,
+        "probes": 323,
+        "below": 321,
+        "maxEmbed": 1.2000199876351871,
+        "minY": 148.8000030517578
+      }
+    ],
+    "planetGaps": [
+      -1.2009255195646347,
+      -0.00002086162567138672,
+      0.00003115051799795765
+    ],
+    "regionalGaps": [
+      -1.2008297748432142,
+      -0.00002086162567138672,
+      -0.00002086162567138672
+    ],
+    "grades": [
+      {
+        "name": "Grand Kremlin Palace west court and return",
+        "hash": "sha256:a96380d8efbc9dc43a149775f75205d487d0f010fc7798aa94457c08948020f5"
+      },
+      {
+        "name": "Grand Kremlin Palace historic northwest return",
+        "hash": "sha256:36c37f737fab186de058a063b392ec747f28cbc62436a8c4834a4ae1b6402deb"
+      },
+      {
+        "name": "Grand Kremlin Palace southern terrace",
+        "hash": "sha256:c4cd845d6223dc606b767b526074c1efa5a38c67624f4cd0d6544b62912bf9d3"
+      },
+      {
+        "name": "Grand Kremlin Palace east arcade court",
+        "hash": "sha256:0b8ba8b03e402728c256bd2fe5cfda9b19241e5a267df4e950f858f3844f1b00"
+      },
+      {
+        "name": "saint_basils_cathedral",
+        "hash": "sha256:22ef2ebca7455ccaf646313d98d2cfa56f368c0e95306bf1d3cbf3d40f87e771"
+      },
+      {
+        "name": "lenins_mausoleum",
+        "hash": "sha256:6fe327dc485e43d11d7a1cddb67d1bb3aa1718c60ed2572bf6aa854f65df432f"
+      },
+      {
+        "name": "gum-moscow",
+        "hash": "sha256:6d2ab80a02c74d72e7716625405d130394ecaa070b93f4c5d4d84c2814f4eb3c"
+      },
+      {
+        "name": "dormition-cathedral-moscow",
+        "hash": "sha256:8d7aa6ea22ced1c4691d463cd9a3307e7586e272ab63746a3d31ab04dc6f50cb"
+      },
+      {
+        "name": "cathedral-square-moscow",
+        "hash": "sha256:39fe9f6143351f3800926225ff5b1751e3f4279faa0554ab01c4968ff5f8b8b7"
+      },
+      {
+        "name": "cathedral-of-the-archangel-moscow",
+        "hash": "sha256:a76a7de4e22f543326347423382aedeb030ca85d58e40f6881ed00151e042029"
+      },
+      {
+        "name": "spasskaya-tower",
+        "hash": "sha256:b2eb5829dd78ca95fef00837e7e2d4ad52bafc69b419c1e8adac468eab887fa0"
+      },
+      {
+        "name": "spasskaya-tower-wall-north",
+        "hash": "sha256:4705c16ebd940ce93de94cab447d3a839e261ae6149efae01df856d0639c1834"
+      },
+      {
+        "name": "spasskaya-tower-wall-south",
+        "hash": "sha256:3a721985414f9f00ae7ec3062813106caa4b17b745ce44aab628769e7d136ea1"
+      },
+      {
+        "name": "spasskaya-tower-wall-alarm",
+        "hash": "sha256:9c9465383f03e63be23f85061d200ac00ef125970f4e495333d0a9899aa28892"
+      },
+      {
+        "name": "ivan-the-great-bell-tower-ground",
+        "hash": "sha256:2a8e604f75cdc738651ca934d970716723e836b1a6bfe663b8b0536f7f4d90dc"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19807-10243",
+      "hash": "sha256:20cdd7c279dcb0542070e042631cd333f856bdd48d23e733760ee8498728f522"
+    },
+    {
+      "path": "hd-15-19808-10243",
+      "hash": "sha256:413468cccd106282d48a968aae5cfdf190bdef09718e652e9cdf977e70aa7c36"
+    },
+    {
+      "path": "world-13-4951-2560",
+      "hash": "sha256:2a1d745ec715e9c6b1a46ac6f9a3df859c406e8b3ef1919f0b6cf2ba32b060eb"
+    },
+    {
+      "path": "world-13-4952-2560",
+      "hash": "sha256:982933abba1f069be65601b254509f4578e2ba0d65023acfa1c79d03b564f5d5"
+    },
+    {
+      "path": "terrarium-14-9903-5121",
+      "hash": "sha256:b66c2795620db0470551813b52215ef9022b0d610c4d040711fd23917b3322f5"
+    },
+    {
+      "path": "terrarium-14-9904-5121",
+      "hash": "sha256:bb8e11afcc6cc852d9d818ad520187dcef924de90b7f4ca41a965b919373eefa"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of GUM (department store). See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long facade faces Red Square and the glass galleries follow the mapped interior ranges. The square grade removes the roof return from the height field. The four corners and shop entrances reach it with the bordering streets clear."
 }

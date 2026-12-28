@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_estudillo",
+  "kind": "static-structure",
+  "title": "Casa de Estudillo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_estudillo",
+        "output": "assets/places/9m/9mu/casa_de_estudillo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:967d75ddc0bd1074d1fdb837f50d7e798a68f12b9fdf3ecf170e8f0c7ed83ff6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "casa_de_estudillo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

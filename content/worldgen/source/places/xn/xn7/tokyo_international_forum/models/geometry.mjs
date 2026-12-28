@@ -24,7 +24,7 @@ export const surfaces = {
     roughness: 0.24,
     metallic: 0.06,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.29],
+    baseColorFactor: [1, 1, 1, 0.23],
     doubleSided: true,
   },
   recessed: {
@@ -36,11 +36,11 @@ export const surfaces = {
   },
 };
 
-const glass = [0.4, 0.61, 0.68];
-const roofGlass = [0.39, 0.58, 0.62];
-const steel = [0.64, 0.68, 0.65];
-const dark = [0.32, 0.42, 0.42];
-const granite = [0.64, 0.65, 0.63];
+const glass = [0.17, 0.31, 0.36];
+const roofGlass = [0.24, 0.39, 0.44];
+const steel = [0.875, 0.894, 0.85];
+const dark = [0.125, 0.165, 0.185];
+const granite = [0.477, 0.452, 0.435];
 const paving = [0.47, 0.51, 0.5];
 const graphite = [0.2, 0.29, 0.3];
 const floor = 0.2;
@@ -220,7 +220,7 @@ function envelope(out, stations, detail) {
     if (detail === 'skyline') continue;
     for (let i = 1; i < stations.length - 1; i++) {
       const t = stations[i];
-      const width = i % 4 === 0 ? 0.22 : 0.13;
+      const width = i % 4 === 0 ? 0.36 : 0.19;
       const point = (h, direction) => {
         const here = wallPoint(t, side, h, 0.065);
         const end = wallPoint(stations[i + direction], side, h, 0.065);
@@ -323,9 +323,9 @@ function backWing(out, detail) {
 }
 
 function shipStructure(out, detail) {
-  const ribCount = detail === 'skyline' ? 5 : detail === 'district' ? 13 : 38;
+  const ribCount = detail === 'skyline' ? 5 : detail === 'district' ? 12 : 38;
   const subdivisions = detail === 'skyline' ? 2 : 5;
-  const memberSides = detail === 'master' ? 7 : 4;
+  const memberSides = detail === 'master' ? 6 : 4;
   const keel = (t) => {
     const [x,y,z] = roofPoint(t, 0);
     return [x,y - 2.1 - 10.8 * (1 - t * t),z];
@@ -334,7 +334,7 @@ function shipStructure(out, detail) {
     { length: ribCount + 1 },
     (_, i) => -0.986 + (1.972 * i) / ribCount,
   );
-  tubePath(out, 'frame', chordStations.map(keel), 0.49, steel, memberSides);
+  tubePath(out, 'frame', chordStations.map(keel), 0.78, steel, memberSides);
   for (const side of [-1, 1]) {
     tubePath(
       out,
@@ -343,7 +343,7 @@ function shipStructure(out, detail) {
         const p = roofPoint(t, side * 0.82);
         return [p[0], p[1] - 1.2, p[2]];
       }),
-      0.33,
+      0.53,
       steel,
       memberSides,
     );
@@ -357,7 +357,7 @@ function shipStructure(out, detail) {
         const y = center[1] + Math.sin((f * Math.PI) / 2) * (edge[1] - 1.4 - center[1]);
         return [center[0], y, center[2] + (edge[2] - center[2]) * f];
       });
-      tubePath(out, 'frame', rib, detail === 'skyline' ? 0.29 : 0.24, steel, memberSides);
+      tubePath(out, 'frame', rib, detail === 'skyline' ? 0.4 : 0.41, steel, memberSides);
       if (detail === 'master' && t > -0.88 && t < 0.88) {
         const edge = roofPoint(t, side * 0.9);
         const s = station(t);
@@ -366,7 +366,7 @@ function shipStructure(out, detail) {
           'frame',
           [edge[0], edge[1] - 1.1, edge[2]],
           [s.x, side < 0 ? 34.5 : floor + 0.1, edge[2] + 0.02],
-          0.045,
+          0.087,
           steel,
           5,
         );
@@ -380,7 +380,7 @@ function shipStructure(out, detail) {
       'frame',
       [top[0], floor, top[2]],
       [top[0], top[1] + 0.4, top[2]],
-      1.05,
+      1.21,
       steel,
       detail === 'skyline' ? 6 : 12,
     );

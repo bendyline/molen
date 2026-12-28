@@ -1,0 +1,371 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
+  "inputHash": "sha256:a0ffe11f1c1db97cf8bae3eb716fb6eea5a12b0aed7879b4727a4d702dd34107",
+  "sourceHash": "sha256:09efed45ffc109c9369c0b04b5301d381f2b56ef7e81e0e1426b3d6eb872c822",
+  "runtimeHash": "sha256:ea71d5757048f6ceb8493d2aa00a5f690362528f6ec6b09994df93a891cd8d84",
+  "placementHash": "sha256:73318855c558a9ee9c1c9ea1075173c996cdba610226fd54bcae1059e49afd14",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "guiyang.jiaxiu.pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "guiyang.jiaxiu.pavilion",
+    "title": "Jiaxiu Pavilion",
+    "asset": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
+    "anchor": [
+      106.715938,
+      26.5749445
+    ],
+    "heading": 0.394,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/1058249912",
+      "names": [
+        "Jiaxiu Pavilion",
+        "Jiaxiu Tower",
+        "Jiaxiu Lou",
+        "甲秀楼",
+        "甲秀樓"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1058249912",
+    "note": "Fit the roof and stone landing to the shared center of archived OSM ways 1058249912 and 1058249915. The current online outline lies about 6 m southeast of that center. Follow the archive to preserve the neighboring pedestrian way and Fuyu Bridge. The approach spans stay separate.",
+    "elevation": 1051,
+    "buildingCutout": {
+      "outline": [
+        [
+          -8,
+          -8
+        ],
+        [
+          8,
+          -8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          -8,
+          8
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/1058249912 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      106.715812866,
+      26.574832587,
+      106.716063134,
+      26.575056413
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1058249912",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Fit the roof and stone landing to the shared center of archived OSM ways 1058249912 and 1058249915. The current online outline lies about 6 m southeast of that center. Follow the archive to preserve the neighboring pedestrian way and Fuyu Bridge. The approach spans stay separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c3ef5449c9935db31ce0d0727be9a031e688b0c3114738cd935e5c6c542f6acc",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:f02b08e7aaf409c167852a914f9e9a17e3bcc8646d6fe131a7943be0bfa79055",
+          "camera": {
+            "eye": [
+              37.36216053963577,
+              1073.246378250122,
+              21.323460209197517
+            ],
+            "look": [
+              0,
+              1060.8496785736083,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:e7ba21c80dc954e4a7ae237b4c594676885c823296b26f02c9dc04a8b6f34191",
+          "camera": {
+            "eye": [
+              0,
+              2101,
+              0
+            ],
+            "look": [
+              0,
+              1051,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a3e91de116d514101edb6e9e41ed5d5bf1796af10a5c921f5a3535e44d434736",
+          "camera": {
+            "eye": [
+              37.36216053963577,
+              1073.4543994140624,
+              21.323460209197517
+            ],
+            "look": [
+              0,
+              1061.0576997375488,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:644729a955c4376902a39a3c6864258c35a55a6c1215f44d55e5faf5d0c82cfe",
+          "camera": {
+            "eye": [
+              -38.27586066939987,
+              1076.7289993286133,
+              -26.263072933733397
+            ],
+            "look": [
+              0,
+              1058.0169998168944,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:e8d5f10844b240edf57671087d3d5772a451a789a63074d5e8e564f04f11e5b1",
+          "camera": {
+            "eye": [
+              -2.406826843023204,
+              1057,
+              28.07502777465595
+            ],
+            "look": [
+              0,
+              1062,
+              0
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:e21366a0f04cba3905aa4d03a1a7021644deec016adfe37a96ed9e183890e67f",
+          "camera": {
+            "eye": [
+              14.62876821985458,
+              1058,
+              -16.911509109768197
+            ],
+            "look": [
+              0,
+              1061,
+              0
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:e33376642d2b7c620fe4d6393d2496348c1169bec8900ba03a0c66f115e639a7",
+          "camera": {
+            "eye": [
+              7.179342308973217,
+              1080,
+              -32.22509959659686
+            ],
+            "look": [
+              0,
+              1061,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:fdb9c9a2abb439e99b6207c07de957209b98614eaea2dc6d72d99f68e65eb546",
+          "camera": {
+            "eye": [
+              -24.931284596717774,
+              1054,
+              10.364894999828179
+            ],
+            "look": [
+              0,
+              1057,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185430338744,
+      35185430338747
+    ],
+    "bottomRanges": [
+      [
+        -3.092982480657156,
+        -3.0144021548962883,
+        -2.3021066212695587
+      ],
+      [
+        -3.5429607013224995,
+        -2.9136710109564774,
+        -2.8599858741995376
+      ]
+    ],
+    "controls": [
+      [
+        -7,
+        -7,
+        0.003,
+        0.189
+      ],
+      [
+        -7,
+        7,
+        -0.105,
+        -0.161
+      ],
+      [
+        7,
+        -7,
+        0.028,
+        0.494
+      ],
+      [
+        7,
+        7,
+        -0.63,
+        -0.07
+      ]
+    ],
+    "priorControls": [
+      [
+        -7,
+        -7,
+        0.175,
+        0.607
+      ],
+      [
+        -7,
+        7,
+        0.187,
+        0.078
+      ],
+      [
+        7,
+        -7,
+        0.124,
+        0.589
+      ],
+      [
+        7,
+        7,
+        -0.481,
+        0.02
+      ]
+    ],
+    "headingRadians": 0.394,
+    "base": 1051,
+    "baseR": 1051,
+    "structure": 1051,
+    "baseVertices": 18,
+    "planetGaps": [
+      -3.092982480657156,
+      -3.0144021548962883,
+      -2.3021066212695587
+    ],
+    "regionalGaps": [
+      -3.5429607013224995,
+      -2.9136710109564774,
+      -2.8599858741995376
+    ],
+    "waterSamples": [
+      1049.2740607912456,
+      1056.661502653741,
+      1066.31617163685
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6524-3468",
+      "hash": "sha256:8a36baaa2c7add15338d775796e8aad2dd44c0a51c8b9f20f1086b8d9a8e8635"
+    },
+    {
+      "path": "hd-15-26097-13873",
+      "hash": "sha256:cb6fe42a6f5e3af6e1b0032ab4af39762ce941d5929c9fbb4c5cc4f4f9b535f4"
+    },
+    {
+      "path": "14-13048-6936.png",
+      "hash": "sha256:62dc824f3b9d683141298dac57ee0012e4db68d7bc5badbdd792a64fae436fe3"
+    },
+    {
+      "path": "prior-guiyang_jiaxiu_pavilion-terrain.json",
+      "hash": "sha256:6d27915055ad0ed8d456ee149167e9d2f28215a68d6337a47ac290f5116c2194"
+    },
+    {
+      "path": "vis-guiyang_jiaxiu_pavilion-terrain.json",
+      "hash": "sha256:6d27915055ad0ed8d456ee149167e9d2f28215a68d6337a47ac290f5116c2194"
+    },
+    {
+      "path": "vis-guiyang_jiaxiu_pavilion.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Used the common center of the two archive outlines, about 6 m northwest of the newer online way. The 15.8 m square landing ends before the near approach of the mapped Fuyu Bridge at x near 9.7 m. The stone base reaches at least 2.3 m below both native grids, with a raised terrace. Neither water nor approach grades change. The terrain renders omit the independent bridge deck and river surface."
+}

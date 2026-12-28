@@ -1,6 +1,6 @@
 # Acropolis of Athens
 
-Surviving Acropolis ensemble from native architectural component plans: roofless Parthenon/fluted peristyle and broken pediments, Erechtheion/Ionic porches/six Caryatids, monumental Propylaea, Nike/bastion, Beulé Gate/Agrippa, intrinsic stone fortifications/Roma ruins and lower-slope Odeon/Dionysus theatres/Stoa remains. Genuine open ruins and stage arches, original representative carved detail; no conjectural temple reconstruction or natural hill mesh.
+Surviving Acropolis ensemble from native architectural component plans: roofless Parthenon/fluted peristyle and broken pediments, Erechtheion/Ionic porches/six Caryatids, monumental Propylaea, Nike/bastion, Beulé Gate/Agrippa, intrinsic stone fortifications/Roma ruins and lower-slope Theatre of Dionysus/Stoa remains (the Odeon of Herodes Atticus is a model of its own). Genuine open ruins, original representative carved detail; no conjectural temple reconstruction or natural hill mesh.
 
 ![Molen preview](preview.png)
 
@@ -12,6 +12,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 - [Theatre of Dionysus](https://qualla.com/theatre-of-dionysus/)
 - [undefined](https://qualla.com/parthenon/)
 - [undefined](https://qualla.com/odeon-of-herodes-atticus/)
+
+The Odeon of Herodes Atticus is not drawn here since 2026-12-24: it is a model of its own, odeon_of_herodes_atticus. The plan data, references and notes below still describe it, because this ensemble was first drawn with a rough one.
 
 Original native OSM area supplies precise source coordinates for Parthenon287component members including42complete outer shafts/4broken shafts/inner shafts, surviving irregular cella walls, cornice and pediment fragments; Erechtheum31vertex envelope; Propylaea wall/opening/column multipolygon; Nike outer/inner temple controls; Beulé Gate/Agrippa; original fortification strips excluding natural-cliff members; Odeon and Dionysus/Stoa plans. Native mapped heights are estimates. Column centers/capitals and actual wall voids are retained; regular profiles/fluting and concealed ruination are authored estimates. Archaeological parcels/low foundations never become full buildings. Roof-tagged Parthenon polygons are only surviving pediment fragments, never a complete roof.
 
@@ -25,4 +27,4 @@ Native exact architectural perimeters/columns control plan, but current restorat
 
 Raw source relief frozen separately before geometry at fixed west contact:118.0403m provider datum,800m grid, no flattening/fitting. Discontinuous rocky plateau is not constructed as an asset mesh. Distributed intrinsic masonry/temple platform levels remain approximate; exact host-terrain contact is unverified. Flat review stageY-23 shows the architecture without certifying its fit to any host DEM.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_athens`. Add `--check` to verify exact regeneration. 64000 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_athens`. Add `--check` to verify exact regeneration. 61781 triangles; 4 materials; no embedded photographs.

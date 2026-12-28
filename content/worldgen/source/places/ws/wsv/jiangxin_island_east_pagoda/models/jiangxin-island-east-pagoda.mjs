@@ -17,21 +17,21 @@ export const surfaces = {
   trunk: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.96 },
   leaf: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.95 },
 };
-const brick = ['a49886', 'aa9a86', 'a29383', 'ab9d8a', '9f9383', 'a59687'].map(rgb);
+const brick = ['928e88', '9d9690', '9d9991', 'a6a095', '918e8a', '9f9790'].map(rgb);
 const column = rgb('9e9080'),
   ledge = rgb('aba18f'),
   footing = rgb('aba79a');
 const shadow = ['5f5c52', '696458', '656055'].map(rgb);
-const foliage = ['6e805b', '73875f', '75835d', '687d54', '839365'].map(rgb);
+const foliage = ['4e6748', '546d4d', '546544', '486544', '63754f'].map(rgb);
 const profile = [
   [0.55, 4.02],
   [4.67, 3.83],
   [9.2, 3.64],
-  [13.51, 3.34],
-  [17.53, 3.04],
-  [21.28, 2.79],
-  [24.71, 2.58],
-  [28, 2.28],
+  [13.51, 3.53],
+  [17.53, 3.41],
+  [21.28, 3.33],
+  [24.71, 3.23],
+  [28, 3.15],
 ];
 const rotation = Math.PI / 6;
 const vertex = (i, y, r) => [
@@ -138,7 +138,7 @@ function crownTree(out, detail) {
       out,
       'leaf',
       settle([x, y, z]),
-      [r * 1.12, r * 0.73, r * 0.89],
+      [r * 1.4, r * 0.73, r * 1.2],
       foliage[i],
       detail === 'master' ? 10 : 7,
       detail === 'master' ? 6 : 4,
@@ -147,7 +147,7 @@ function crownTree(out, detail) {
 }
 function make(out, detail) {
   const plinth = [
-    [0, 4.2, 4.2],
+    [-2, 4.2, 4.2],
     [0.24, 4.2, 4.2],
     [0.55, 4.05, 4.05],
   ];
@@ -172,13 +172,15 @@ function make(out, detail) {
     );
   }
   for (let i = 0; i < 6; i++) {
-    const a = vertex(i, 28, 2.37),
-      b = vertex(i + 1, 28, 2.37);
+    const a = vertex(i, 28, 3.24),
+      b = vertex(i + 1, 28, 3.24);
     const c = vertex(i + 1, 27.99, 1.28),
       d = vertex(i, 27.99, 1.28);
     quad4(out, 'ledge', a, b, c, d, ledge);
     quad4(out, 'brick', c, d, vertex(i, 27.42, 1.27), vertex(i + 1, 27.42, 1.27), shadow[1]);
   }
+  for (let j = 0; j < 6; j++)
+    tri(out, 'brick', [0, 27.42, 0], vertex(j, 27.42, 1.27), vertex(j + 1, 27.42, 1.27), shadow[0]);
   crownTree(out, detail);
 }
 export const buildMaster = outward((out) => make(out, 'master'));

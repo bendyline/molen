@@ -19,3 +19,9 @@ No open drawing or survey of this piece was found. What the laser does not show 
 - The south end at 10.85 m, where ramps 13 and 14 join, the rise of 1.5 percent or less to 17.2 m, and the level run after the last measured place.
 - Al-Ghazali Road is mapped 1 to 5 m from the line of the southbound piers. Fourteen of these piers were moved up to 2 m aside and one 7.5 m along the deck. Three, near stations 939, 985 and 1032, still stand inside the mapped southbound carriageway. The true pier places are not known from an open source.
 - Fourteen southbound piers beside the deck axis: the outer edge of the head and one bearing reach past the flat underside of the girder.
+
+## Placement correction, 2026-12-26
+
+This update supersedes the earlier fit estimates above. The underlying controls are [Qualla HD](https://qualla.com/_data/tiles/hd/20261127/archive-set.json), OpenStreetMap contributors via Protomaps, ODbL 1.0, and the open terrain and laser profiles listed in the parent reference-observations.json. Reviewed 2026-12-26.
+
+At the southern junction, continue the ramp girder depth on both decks for 60 m over the crossing of way 154728373 and transition over the next 60 m. The station elevations and plan stay fixed. Test every regular shaft against the mapped ground lines, allowing half the viewer carriageway width and 1.52 m shaft radius. Adjust 29 positions laterally, including small changes to keep a margin. Where the two ground carriageways leave no room, carry the bearing across them on a cap between the adjacent shaft and a shaft 17.5 m farther outward. These forms and the extra depth of the shifted shafts are estimates.

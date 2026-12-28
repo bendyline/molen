@@ -1,0 +1,319 @@
+{
+  "id": "el_mirador_la_danta",
+  "planId": "el_mirador_la_danta",
+  "title": "El Mirador",
+  "assetId": "molen.worldgen.structure.el_mirador_la_danta",
+  "wikidataId": "Q504904",
+  "category": "archaeological_site",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.90287,
+    "latitude": 17.75155
+  },
+  "visualBrief": "La Danta, the main pyramid of the Preclassic Maya city of El Mirador in the forest of northern Petén, Guatemala (about 300 BC to AD 100), as it stands today: the excavated upper pyramid of 25 m, a worn mass of grey limestone courses with the core of its western stair, stumps of the great masks, a tunnel door at the foot, a ledge and the upper block with its flat summit, and the timber stairs and rails of the visitors' path. It stands on the third platform of the complex, 26 m high, drawn with overgrown steps, a cleared way up the west and the mounds of two small temples.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d5/d50/el_mirador_la_danta/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Pirámide_de_la_Danta,_Petén.jpg",
+    "https://commons.wikimedia.org/wiki/File:La_Danta_Petén_Guatemala.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flickr_-_archer10_(Dennis)_-_Guatemala_1828_-_La_Danta_at_the_Mayan_site_of_El_Mirador.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flickr_-_ggallice_-_View_from_La_Danta,_El_Mirador.jpg",
+    "https://commons.wikimedia.org/wiki/File:El_Mirador_4.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+    "https://www.openstreetmap.org/copyright",
+    "https://es.wikipedia.org/wiki/Pir%C3%A1mide_de_La_Danta",
+    "https://www.openstreetmap.org/way/799146212"
+  ],
+  "dimensions": [
+    {
+      "fact": "Whole complex 72 m high above the forest floor; first platform 12 m, second platform 180 by 240 m and 10 m high, main pyramid 25 m above the third platform, front to the west",
+      "source": "https://es.wikipedia.org/wiki/Pir%C3%A1mide_de_La_Danta"
+    },
+    {
+      "fact": "Plan of the mapped pyramid 94 by 95 m, turned about 7 degrees clockwise from north; height 72 m",
+      "source": "https://www.openstreetmap.org/way/799146212"
+    },
+    {
+      "fact": "Position and size of the exposed masonry, about 60 by 50 m, on 10 m pixels",
+      "source": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 320,
+    "anchor": [
+      -89.90287,
+      17.75155
+    ],
+    "heading": -0.139626,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -89.9041076,
+      17.7506988,
+      -89.9019938,
+      17.7524237
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -128,
+          -32
+        ],
+        [
+          -104,
+          -42
+        ],
+        [
+          -100,
+          -84
+        ],
+        [
+          82,
+          -84
+        ],
+        [
+          82,
+          84
+        ],
+        [
+          -100,
+          84
+        ],
+        [
+          -104,
+          42
+        ],
+        [
+          -128,
+          32
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/799146212",
+    "notes": "Y = 0 is the second platform, set at 320 m; the third platform is part of the model up to 346 m and the summit stands 72 m above the forest floor to the west. The slopes below are ground (terrain/site-grades.json) and keep their forest; the outline clears the third platform and the foot of its western stair."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/d5/d50/el_mirador_la_danta/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -190,
+        26,
+        56
+      ],
+      "lookAt": [
+        -10,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -150,
+        110,
+        -125
+      ],
+      "lookAt": [
+        -4,
+        20,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "court-and-crown",
+      "position": [
+        -66,
+        42,
+        26
+      ],
+      "lookAt": [
+        -8,
+        36,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-east",
+      "position": [
+        135,
+        72,
+        -118
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The first two platforms are forested ground shaped after published heights, not surveyed. The third platform is drawn with five overgrown steps and a cleared western way, about 150 m wide and 26 m high: its published height is kept, its plan, steps and stair are estimated, and the forest that grows on it is left out so that the pyramid can be seen. The lower groups of La Pava and the southern courts are not drawn.",
+    "Heights and widths of the ledges, the upper block and the stair's remains are read from photographs against the published 25 m; the back of the pyramid is assumed to be like its sides.",
+    "The shrubs growing on the masonry are left out; the black sheets that covered the summit in 2024 are not drawn.",
+    "El Tigre, the city's second great pyramid 1.9 km to the west, is not part of this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -97,
+      -7,
+      -77.2385482788086
+    ],
+    "max": [
+      74.23675537109375,
+      52.150001525878906,
+      77.2773208618164
+    ]
+  },
+  "size": [
+    171.23675537109375,
+    59.150001525878906,
+    154.515869140625
+  ],
+  "mesh": {
+    "triangles": 18455,
+    "vertices": 37521,
+    "materials": 4,
+    "bytes": 1575000,
+    "sha256": "sha256:8d4b41215b76e25f2d3e6a82aba2cefbe90aa4b953c7e7c7f6d98961a98d0552"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

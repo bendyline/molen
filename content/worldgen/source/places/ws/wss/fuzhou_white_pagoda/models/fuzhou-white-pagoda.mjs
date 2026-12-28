@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   lathe,
@@ -12,13 +13,13 @@ export const surfaces = {
   glaze: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.86 },
   frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.86 },
 };
-const lime = ['c7c5b5', 'c3c2b4', 'd1cfbf', 'c9c7b8'].map(rgb);
-const roof = rgb('696b61');
+const lime = ['d9ddd8', 'd5dad7', 'e2e1da', 'd8ddd7'].map(rgb);
+const roof = rgb('556268');
 const thin = rgb('898d7d');
 const stone = rgb('aaa697');
 const dark = rgb('666860');
-const height = [6.6, 5.5, 5.1, 4.9, 4.7, 4.4, 4.2];
-const radius = [5.2, 4.96, 4.52, 4.11, 3.72, 3.26, 2.81];
+const height = [6.25, 5.7, 5.4, 5.1, 4.8, 4.6, 4.3];
+const radius = [5.4, 5.05, 4.68, 4.18, 3.72, 3.22, 2.81];
 function ring(out, slot, profile, color, top = true) {
   lathe(
     out,
@@ -70,10 +71,8 @@ function build(out, detail) {
     out,
     'footing',
     [
-      [0, 6.44],
+      [-2, 6.44],
       [0.25, 6.44],
-      [0.37, 6.08],
-      [0.59, 6.08],
       [0.71, 5.62],
     ],
     stone,
@@ -144,14 +143,12 @@ function build(out, detail) {
     'frame',
     [
       [39.44, 0.36],
-      [39.85, 0.28],
       [40.24, 0.44],
-      [40.58, 0.17],
       [41, 0.08],
     ],
     thin,
   );
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

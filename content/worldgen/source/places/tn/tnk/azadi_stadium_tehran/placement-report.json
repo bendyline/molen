@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.azadi_stadium_tehran",
-  "inputHash": "sha256:4d4f97f3c297f9656880adc7f417795902127bea1179e17b4c122714238f109a",
+  "inputHash": "sha256:c006809d332625d2ed46350770f7ecfe777f915a590fb274b6271ec095623353",
+  "sourceHash": "sha256:32357b598772082f7db2ccd2586b5d389acfa4d8b52263745969416b4d738af4",
+  "runtimeHash": "sha256:0781559b10f62fef982cbeac7f1ec560db604eebacc038f5231017bf85c93e30",
   "placementHash": "sha256:2e890283e225f2172ecc57ef78cbf9a32822557d35c8d529885801b3ddb3d6e8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "azadi.stadium.tehran",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "azadi.stadium.tehran",
     "title": "Azadi Stadium",
@@ -743,5 +751,372 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The middle of the pitch is the anchor, +Z runs south-southeast along it. Y = 0 is the ground outside at 1275 m; the bowl is cut into the ground by the elevation grid in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "azadi.stadium.tehran",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 13.28002,
+    "siteGrades": [
+      {
+        "name": "azadi-stadium-tehran-bowl",
+        "elevation": 1275,
+        "gradeHash": "sha256:87d1422efe53c29f94c4ab19f84d2e2660d86e5fe3e05eba789e9ef159c21800",
+        "basis": "The elevation model shows a blurred pit with false hills up to 1302 m on the rim. The ground 20-60 m outside the banks lies at 1274-1280 m on the west and east and 1269-1273 m beyond the southern terrace; the stadium stands on 1275 m, its sunken bowl cut out down to the field. The southern approach follows the model terrace between its OSM-derived inner and outer edges. A small allowance below the slab keeps the interpolated terrain from cutting through it."
+      }
+    ],
+    "footprintWays": [
+      "way/119374214",
+      "way/119372471",
+      "way/119372477",
+      "way/119372474",
+      "way/119371989"
+    ],
+    "footprintRelations": [
+      "relation/1640944"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 781,
+    "previous": {
+      "supports": {
+        "innerLip": {
+          "modelHeight": -11.2,
+          "count": 783,
+          "planet": [
+            0.6422076092890165,
+            0.8000373840332031
+          ],
+          "regional": [
+            0.6422076092890165,
+            0.8000373840332031
+          ]
+        },
+        "banks": {
+          "modelHeight": -3,
+          "count": 849,
+          "planet": [
+            -2.699956178665161,
+            -2.699956178665161
+          ],
+          "regional": [
+            -2.699956178665161,
+            -2.699956178665161
+          ]
+        },
+        "terrace": {
+          "modelHeight": -6,
+          "count": 390,
+          "planet": [
+            -5.692345318454045,
+            -2.546575674323776
+          ],
+          "regional": [
+            -5.692345318454045,
+            -2.546573961156355
+          ]
+        },
+        "track": {
+          "modelHeight": -10.6,
+          "count": 540,
+          "planet": [
+            1.2421831952265165,
+            1.4000129699707031
+          ],
+          "regional": [
+            1.2421831952265165,
+            1.4000129699707031
+          ]
+        }
+      },
+      "base": 1275,
+      "baseR": 1275,
+      "structure": 1275,
+      "modelMin": 1263.800048828125,
+      "modelMax": 1324.5103759765625,
+      "planetGaps": [
+        -5.692345318454045,
+        3.9939559207491584,
+        6.7348553328583876
+      ],
+      "regionalGaps": [
+        -5.692345318454045,
+        3.9939559207491584,
+        6.7348553328583876
+      ],
+      "baseVertices": 30036,
+      "footings": [
+        0.6422076092890165,
+        0.736784202288618,
+        0.8000373840332031
+      ],
+      "highestPoint": [
+        43.340484619140625,
+        100.732177734375
+      ],
+      "mappedParts": 6,
+      "nearby": 47
+    },
+    "previousGradeHash": "sha256:bd4ff7af40769b7edbc145881cd4f5386920e9c489a17d10bb18172ec2374e4b",
+    "graded": {
+      "supports": {
+        "innerLip": {
+          "modelHeight": -11.2,
+          "count": 783,
+          "planet": [
+            0.6422076092890165,
+            0.8000373840332031
+          ],
+          "regional": [
+            0.6422076092890165,
+            0.8000373840332031
+          ]
+        },
+        "banks": {
+          "modelHeight": -3,
+          "count": 849,
+          "planet": [
+            -2.699956178665161,
+            -2.699956178665161
+          ],
+          "regional": [
+            -2.699956178665161,
+            -2.699956178665161
+          ]
+        },
+        "terrace": {
+          "modelHeight": -6,
+          "count": 390,
+          "planet": [
+            -5.094883000462232,
+            -1.9566394295588907
+          ],
+          "regional": [
+            -5.094883000462232,
+            -1.9566394295588907
+          ]
+        },
+        "track": {
+          "modelHeight": -10.6,
+          "count": 540,
+          "planet": [
+            1.2421831952265165,
+            1.4000129699707031
+          ],
+          "regional": [
+            1.2421831952265165,
+            1.4000129699707031
+          ]
+        }
+      },
+      "base": 1275,
+      "baseR": 1275,
+      "structure": 1275,
+      "modelMin": 1263.800048828125,
+      "modelMax": 1324.5103759765625,
+      "planetGaps": [
+        -5.094883000462232,
+        3.9939559207491584,
+        6.7348553328583876
+      ],
+      "regionalGaps": [
+        -5.094883000462232,
+        3.9939559207491584,
+        6.7348553328583876
+      ],
+      "baseVertices": 30036,
+      "footings": [
+        0.6422076092890165,
+        0.736784202288618,
+        0.8000373840332031
+      ],
+      "highestPoint": [
+        43.340484619140625,
+        100.732177734375
+      ],
+      "mappedParts": 6,
+      "nearby": 47
+    }
+  },
+  "fixtureHash": "sha256:6fd0c249c88527bc5a2a763dea333c77a6f9820d5d87b7d045076102ab4f3042",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21050-12898",
+      "hash": "sha256:c44fe7e0ed8ff13d5968c8548fbaedb6cd46e6225a4bca34b51fef83a22bb179"
+    },
+    {
+      "path": "hd-15-21051-12898",
+      "hash": "sha256:e62e2eb6df0a1b5aed83b6d473096805a308f6fbfdf81cf7f1fda02ba140bc13"
+    },
+    {
+      "path": "world-13-5262-3224",
+      "hash": "sha256:c3b0da96cf28d1e7ddd4b41e31aadebd667a829e297e0aa76e7340f8e75a2e60"
+    },
+    {
+      "path": "terrarium-14-10525-6449",
+      "hash": "sha256:cf52a061b4290724b8b6a407155a8a30d67ab5fc4b39170d92abf1a4f67a1a06"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:26585d60ee2f45c83de6d88b188cf85c4c57f586a8744c87557ceda7fa255e84",
+      "camera": {
+        "eye": [
+          -283,
+          1537,
+          471
+        ],
+        "look": [
+          0,
+          1288,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:a3098402057433e311ea6c370dbe3fb1aa2889ad337cf5f76bb25220b7528fea",
+      "camera": {
+        "eye": [
+          0,
+          2325,
+          0
+        ],
+        "look": [
+          0,
+          1275,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5841c20b068f914135caf846e4e4fbcd4eee1192bbf3ad362a41631390e6098a",
+      "camera": {
+        "eye": [
+          -283,
+          1537,
+          471
+        ],
+        "look": [
+          0,
+          1288,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a4beb628328eaba500463c7f2bdac39957c6135ba6fb59ff900288df26e300c9",
+      "camera": {
+        "eye": [
+          283,
+          1537,
+          -471
+        ],
+        "look": [
+          0,
+          1288,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:f28d8332d87417fbd066fb6aa8a50de8f04033c2a5e4d2ded2dadf95fd36ca0f",
+      "fixtureHash": "sha256:0021417f839fec4754c06c0bb028ddf325923e547f39a81c59b76b7dd374de9c",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:a0f7c39cacf5066b9a758e3823960f9173ab7f9df4c0c015f77d16695d45416e",
+          "camera": {
+            "eye": [
+              -283,
+              1537,
+              471
+            ],
+            "look": [
+              0,
+              1288,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:2da4cabdb9566d07ced1bcc194d96db6fb0e3396cbc9125a4999271d4b93741a",
+      "fixtureHash": "sha256:0021417f839fec4754c06c0bb028ddf325923e547f39a81c59b76b7dd374de9c",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:ae06ab5d73afe042518a0f3bf6f8517abc069f82ae72941c8f9c67bb76f61840",
+          "camera": {
+            "eye": [
+              -283,
+              1537,
+              471
+            ],
+            "look": [
+              0,
+              1288,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:627db55892cf98b765284983cd6502200095f068d344850e884df955d38f7b67",
+      "fixtureHash": "sha256:0021417f839fec4754c06c0bb028ddf325923e547f39a81c59b76b7dd374de9c",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:798377017d6783781e1c3a068398bfbd11f74ff4bc971b782a8790454df9ec02",
+          "camera": {
+            "eye": [
+              -283,
+              1537,
+              471
+            ],
+            "look": [
+              0,
+              1288,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:c64aacf569b99439005a3dea7706456808d8e168f2c7f40c1b13673ba4453f52",
+      "fixtureHash": "sha256:0021417f839fec4754c06c0bb028ddf325923e547f39a81c59b76b7dd374de9c",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:89ab519400a08520e06f675f195fcdd076d9a4f6e054e2679913e5b1b358a201",
+          "camera": {
+            "eye": [
+              -283,
+              1537,
+              471
+            ],
+            "look": [
+              0,
+              1288,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The pitch heads 13.3 degrees east of south. Six mapped parts align around the bowl. The 1275 m surround carries the banks and the revised south terrace now clears the terrain continuously. Both grids embed the banks and terrace by more than 2 m. The lowest vertices are the inner lip below the raised track, with 0.64 to 0.81 m of clearance above the bowl cut. Larger positive gaps are over that cut under the lower seating. The lake and nearby buildings remain outside the changed grid cells."
 }

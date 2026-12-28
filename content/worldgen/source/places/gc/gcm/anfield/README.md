@@ -24,3 +24,7 @@ Liverpool's ground with its four separate stands: the three-tier Main Stand of 2
 - Heights are read from a solved photograph, not surveyed.
 - The ground falls about 4 m from northeast to southwest across the site; the model stands on one level.
 - Crests, liver birds and the sponsor's sign in the seats, posters and statues are left out; the club shop west of the Main Stand stays as mapped.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Anfield. The grid follows the model axes and measures metres relative to 56.6 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

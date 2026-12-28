@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.capital_museum_beijing",
-  "inputHash": "sha256:2a4775216aa6341243047f9b05a2198c081eedae3fa8e298940be36627ba3cb4",
-  "placementHash": "sha256:e99f80a168b6faff6aec124db8b280eb2214ecb6a0719cf825398eb692b329eb",
+  "inputHash": "sha256:c6b9f4ad938ff79198edf09f3aa136d33ec28adcb64e6b7eada98666c6831860",
+  "sourceHash": "sha256:8204632900d6560d605bef08f72d1ceac3a53f116cf26a2ea4c376036ffac62d",
+  "runtimeHash": "sha256:a6b420bc489dc907130642d563b95837f8d3db8a566be00f34885b6b5bc99631",
+  "placementHash": "sha256:8902fddab3ccac608d3f91248a9239811fbc098fe2f0a9961c23b688f46bcc5d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "capital.museum.beijing",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "capital.museum.beijing",
     "title": "Capital Museum, Beijing",
@@ -99,15 +107,294 @@
       "basis": "The mapped outline is the edge of the roof and the model draws the whole building under it; the small outline at the west end of the forecourt is the vaulted garage exit of the photograph of 2008, drawn here too. The third, 188 square metres in the middle of the forecourt before the entrance, comes from a computed data set; the photograph of 2011 shows open paving with people there, and the model paves it."
     },
     "bounds": [
-      116.3347766,
+      116.33477519,
       39.9046012,
-      116.3368783,
-      39.9056484
+      116.33706066,
+      39.90567071
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/#map=19/39.90502/116.33587",
     "note": "Origin in the middle of the mapped roof outline, 11 m west of the point of the story; +Z faces north (0.4 degrees off), +X west. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9f24205dd990b9753f0149491e106b6df1436a003a40de27abdfeef267720896",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:12889c2fa6eba0a3c509ba67f818bc0c79032f2e38f1ab962d11e4572142c261",
+          "camera": {
+            "eye": [
+              0,
+              3550,
+              0
+            ],
+            "look": [
+              0,
+              65,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b2ad18cbb0cfce606a5a311dfd2e27878559f70631a1638ccb6eca4f4bb5e492",
+          "camera": {
+            "eye": [
+              -158.04275362009315,
+              229.77499999999998,
+              -383.58461977532227
+            ],
+            "look": [
+              0,
+              65,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1382f2f53b7daff080ce9fc1fa15ef511ba0b53ca7b343bf0ea13ada617b9e2c",
+          "camera": {
+            "eye": [
+              158.04275362009315,
+              229.77499999999998,
+              383.58461977532227
+            ],
+            "look": [
+              0,
+              65,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ec6124711d268561a113ee4a009afe0c55838125c796462eae7ac0c84778485e",
+          "camera": {
+            "eye": [
+              117.79354329152355,
+              55.2,
+              -86.80023708969905
+            ],
+            "look": [
+              59.5286894198318,
+              67.7,
+              -33.395585575899176
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:e6416a9e021c72b81bc407ef8b192c4381b476cd5755a7bf35fe1c7a13474c21",
+          "camera": {
+            "eye": [
+              -98.95180566222368,
+              51.6,
+              -80.87539895534069
+            ],
+            "look": [
+              -45.12334031088754,
+              74,
+              -26.107741365116805
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:210b1c4be1eff857844fbc784c3bd050c3cd50ca143710ee3b1898aaea2c3595",
+          "camera": {
+            "eye": [
+              117.37875609032967,
+              54.3,
+              -128.70403108949967
+            ],
+            "look": [
+              66.95926640549396,
+              62.8,
+              -67.24579274897492
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b4837c968ac78a51331cf2eb5909e760ef864c211cd7da28f1ef650ccab3819f",
+          "camera": {
+            "eye": [
+              14.353618941111694,
+              51.7,
+              -51.90350299636201
+            ],
+            "look": [
+              24.16280246048382,
+              59,
+              -23.83608561101502
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:c35d17c73d19eccd0e84e44b234966680f13521ed4cc13e44d41d2985c000cd4",
+          "camera": {
+            "eye": [
+              103.37138352676561,
+              53,
+              92.70575531088852
+            ],
+            "look": [
+              45.72667036062906,
+              69,
+              40.3121770403233
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:884a7a2c49765f77ebd292930fc6b3adff7666efda811948d11ea66b2e082982",
+          "camera": {
+            "eye": [
+              -118.67792661216131,
+              64,
+              99.19450456067844
+            ],
+            "look": [
+              -40.2032714238337,
+              64,
+              29.727041003462773
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:b99a0bfb53b4bff08f56c8e6765afc38c6519ae5bb9947a1c03666a51559cf4c",
+          "camera": {
+            "eye": [
+              151.0175153780239,
+              145,
+              -148.97553506884387
+            ],
+            "look": [
+              5.033917179267462,
+              64,
+              -4.965851168961462
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:4a46b89647796594c6da4ea6d8feb955d0566577f70f1f0ec8e7128d231783fb",
+          "camera": {
+            "eye": [
+              70.37954809531607,
+              52,
+              -55.522240677939976
+            ],
+            "look": [
+              48.18266629932504,
+              72,
+              -26.672657690749293
+            ]
+          }
+        },
+        {
+          "path": "8.png",
+          "hash": "sha256:524f3b14440d33b9e00034cd4a3ca52f77a9cc682c44c329d79c7f0e7163315c",
+          "camera": {
+            "eye": [
+              -93.60303961357708,
+              54,
+              -58.63847691660417
+            ],
+            "look": [
+              -79.834788361097,
+              61,
+              -24.543972118197424
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:b49833dcf055412bc281151700d0745ff666aa40053628a6ad8b79a029ac8611",
+    "features": [
+      "way/136998797 v10"
+    ],
+    "base": 50,
+    "baseR": 50,
+    "structure": 50,
+    "contacts": [
+      {
+        "maxGap": -1.4999672174453735,
+        "half": -1,
+        "probes": 230,
+        "below": 230,
+        "maxEmbed": 1.4999672174453735,
+        "minY": 48.5
+      },
+      {
+        "maxGap": -1.4999672174453735,
+        "half": 1,
+        "probes": 208,
+        "below": 208,
+        "maxEmbed": 1.4999672174453735,
+        "minY": 48.5
+      }
+    ],
+    "planetGaps": [
+      -1.4999672174453735,
+      -1.4999672174453735,
+      0.07003247737884521
+    ],
+    "regionalGaps": [
+      -1.4999672174453735,
+      -1.4999672174453735,
+      0.07003247737884521
+    ],
+    "grades": [
+      {
+        "name": "capital-museum-beijing-ground",
+        "hash": "sha256:285b2eab08e3d2f3b06b628a056ddfdbb0a8bfb11eb058163f6f881f749523bd"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-26972-12416",
+      "hash": "sha256:32fcdd4f996cc9e04d61152e00d18098e5baf666268fc2af93b1ae4358a6c52e"
+    },
+    {
+      "path": "hd-15-26973-12416",
+      "hash": "sha256:c0eb9ead29d61dd6bc349e22c2911073f72c6ce6970a34a4c3ebe206e819dd9a"
+    },
+    {
+      "path": "world-13-6743-3104",
+      "hash": "sha256:79de0fce22acad5d7b83b45b410020c04f50f54ad755b00d71a760db2ccca247"
+    },
+    {
+      "path": "terrarium-14-13486-6208",
+      "hash": "sha256:ecf32caa24e7fbd803eb9f1668c0f8aacdb3af73c3e7f79c59fcd81ed7c202b2"
+    }
+  ],
+  "notes": "The mapped roof sets the axis and center. The projecting drum faces the north lawn beside the tunnel. The wider bounds include the eastern extension and roof lip on all levels. All 438 low points reach both grids at the 50 m site."
 }

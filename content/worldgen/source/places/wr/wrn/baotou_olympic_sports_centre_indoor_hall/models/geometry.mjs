@@ -11,8 +11,10 @@ export const surfaces = {
   window: { slot: 'window', graph: 'window_grid', roughness: 0.63 },
   frame: { slot: 'trim', graph: 'metal_copper', roughness: 0.85 },
 };
-const metal = rgb('bbc4c7');
-const cool = rgb('b0bbc1');
+const metal = rgb('d6dddf');
+// The dark center is about three 10 m pixels across in the Sentinel scenes.
+const capColor = rgb('72818a');
+const cool = rgb('c6d0d3');
 const pale = rgb('d1d7d8');
 const side = rgb('c7ccca');
 const foundation = rgb('a0a2a3');
@@ -78,7 +80,10 @@ function band(out, slot, segments, r0, y0, r1, y1, color) {
 function roof(out, segments, tier, splits) {
   const count = [4, 7, 10, 13][tier];
   const profiles = Array.from({ length: count }, (_, i) => {
-    const a = (Math.PI * i) / (2 * count);
+    // Put a ring exactly at a quarter radius in every detail level.
+    const cut = Math.max(1,Math.round(count*.84));
+    const edge = Math.acos(.25);
+    const a = i<=cut ? edge*i/cut : lerp(edge,Math.PI/2,(i-cut)/(count-cut));
     return { r: Math.cos(a), y: eave + rise * Math.sin(a), pitch: a };
   });
   for (const edge of segments) {
@@ -108,7 +113,7 @@ function roof(out, segments, tier, splits) {
           [u1 * q.r, v1],
           [u0 * q.r, v1],
         ],
-        color,
+        p.r<.251 ? capColor : color,
       );
       if (tier >= 2 && index % splits === 0 && q.r > 0.21) {
         const tip = point(mix(a, b, 0.28 / splits), p.r, p.y + 0.043);
@@ -136,7 +141,7 @@ function roof(out, segments, tier, splits) {
         [1, 0],
         [0.5, 1],
       ],
-      color,
+      capColor,
     );
   }
 }

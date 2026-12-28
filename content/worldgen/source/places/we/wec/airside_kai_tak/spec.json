@@ -9,28 +9,28 @@
     "longitude": 114.19803,
     "latitude": 22.33086
   },
-  "visualBrief": "A 213 m folded blue-glass tower and lower joined volume that step through planted terraces into a broad multi-level station podium.",
+  "visualBrief": "Daylight shows blue-grey reflective glass articulated by thin vertical metal fins, a dark entrance and a high horizontal shadow band. Retain muted slate glazing under the bright edge.",
   "size": [
-    154.1954345703125,
-    213.1675567626953,
-    80
+    146.1647720336914,
+    213.625,
+    158.1580352783203
   ],
   "actualBounds": {
     "min": [
-      -87.1954345703125,
-      0,
-      -39
+      -73.07765197753906,
+      -0.625,
+      -80.08121490478516
     ],
     "max": [
-      67,
-      213.1675567626953,
-      41
+      73.08712005615234,
+      213,
+      78.07682037353516
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately north across the station and plaza front",
-    "front": "+Z approximately east toward Kai Tak MTR public arrival",
+    "longitudinal": "+X east",
+    "front": "+Z south toward the stepped lower wings",
     "origin": "Grade beneath the mapped AIRSIDE commercial building center"
   },
   "sourceFacts": {
@@ -63,75 +63,117 @@
     }
   ],
   "referencePages": [
-    "https://www.snohetta.com/projects/airside",
-    "https://www.hk-atlas.com/buildings/airside",
-    "https://www.airside.com.hk/en/campaigns/sustainability",
-    "https://mapcarta.com/W1212412229",
-    "https://mapcarta.com/W530819162",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/1212412229",
+    "https://www.openstreetmap.org/way/903684308",
+    "https://www.openstreetmap.org/way/903684309",
+    "https://www.openstreetmap.org/way/903684310",
+    "https://www.openstreetmap.org/way/903684311",
+    "https://www.openstreetmap.org/way/903684317",
+    "https://www.openstreetmap.org/way/903684318",
+    "https://www.openstreetmap.org/way/1049538849",
+    "https://www.openstreetmap.org/way/1049538850",
+    "https://www.openstreetmap.org/way/1049538851",
+    "https://www.openstreetmap.org/way/1049538852",
+    "https://www.openstreetmap.org/way/1049538853",
+    "https://www.openstreetmap.org/way/1502513265",
+    "https://www.openstreetmap.org/way/1502513266",
+    "https://www.openstreetmap.org/way/1502513270",
+    "https://www.openstreetmap.org/way/1502803421",
+    "https://commons.wikimedia.org/wiki/File:2023%E5%B9%B49%E6%9C%88-AIRSIDE_H.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023%E5%B9%B49%E6%9C%88-AIRSIDE_Q.jpg",
+    "https://www.snohetta.com/projects/airside"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       114.19803,
       22.33086
     ],
-    "heading": 1.62,
+    "heading": 0,
+    "source": "https://www.openstreetmap.org/way/1212412229",
+    "bounds": [
+      114.19725308,
+      22.33009643,
+      114.19880692,
+      22.33162357
+    ],
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1212412229",
-    "note": "Commercial building way 1212412229 supplies the development center, close to the overlapping retail plot point. The station lies approximately east, used for the +Z arrival-side draft orientation. Tower offsets, terraces and footprint remain approximate; terrain tile 15/26778/14297 is absent locally."
+    "note": "The tower occupies the northeast part of AIRSIDE. Use the footprint of office part 903684318, the 83 and 93 m wings and the retail levels at 10, 31 and 35 m. The model uses east and south as its horizontal axes. The two center samples are 4.76 and 4.94 m. Round to 5 m for the entrance level."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The published tallest tower height is modeled at 213 m. Auxiliary volume height, clearances, roof setbacks and exact folded façade geometry are inferred from export-scale elevations and photographs.",
-    "The immediate retail station podium and garden are modeled. MTR train infrastructure, nearby river edges and other buildings are outside the asset.",
-    "Native fit and entrance or station plaza thresholds remain pending."
+    "Use the heights on the building parts and round map vertices to the nearest meter. Join smaller pieces at the same level and bridge the minor recesses in the base. Space the office courses at about 4.25 m and vertical ribs at about 2 m.",
+    "Approximate exterior. Interior rooms, signs and adjoining street furniture are omitted."
   ],
   "qaCameras": [
     {
-      "name": "planted-podium-and-arrival",
+      "name": "south-terraces",
       "position": [
-        99,
-        28,
-        103
+        61,
+        100,
+        181
       ],
       "lookAt": [
-        -11,
-        24,
-        15
-      ],
-      "fov": 52
-    },
-    {
-      "name": "folded-tower",
-      "position": [
-        -120,
-        139,
-        152
-      ],
-      "lookAt": [
-        4,
-        110,
+        16,
+        45,
         0
       ],
-      "fov": 48
+      "fov": 55
     },
     {
-      "name": "stepped-crowns-and-terraces",
+      "name": "office-tower",
       "position": [
-        -128,
-        233,
-        -112
+        -225,
+        106,
+        -309
       ],
       "lookAt": [
-        0,
-        117,
-        2
+        25,
+        103,
+        -42
       ],
-      "fov": 55
+      "fov": 46
+    },
+    {
+      "name": "stepped-crowns",
+      "position": [
+        217,
+        336,
+        174
+      ],
+      "lookAt": [
+        19,
+        116,
+        -32
+      ],
+      "fov": 53
+    },
+    {
+      "name": "retail-entrance",
+      "position": [
+        68,
+        4,
+        67
+      ],
+      "lookAt": [
+        49,
+        4,
+        33
+      ],
+      "fov": 63
     }
   ],
+  "mediumFiContext": {
+    "scale": 3.75,
+    "focus": {
+      "center": [
+        10,
+        55,
+        -15
+      ]
+    }
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/we/wec/airside_kai_tak/models/geometry.mjs",
@@ -228,10 +270,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 14232,
-    "vertices": 28332,
+    "triangles": 13036,
+    "vertices": 26130,
     "materials": 6,
-    "bytes": 1194296,
-    "sha256": "sha256:5187f7f8ec035ba96eba31b1109762776d8fb17bbaa7c263e0cf1ab15787632f"
+    "bytes": 1100712,
+    "sha256": "sha256:4a829af8d0d42c26fa139a98357d355806c577f02b4c3480d92c765a96402827"
   }
 }

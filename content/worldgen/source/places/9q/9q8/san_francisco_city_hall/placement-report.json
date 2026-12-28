@@ -1,0 +1,264 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.san_francisco_city_hall",
+  "inputHash": "sha256:2f7319c5ebbb7008ae6cad20956c0ecd5aa1ab9f0dc79be303867621274b7566",
+  "sourceHash": "sha256:32f85b3db734a926c273055c1d4ea19ed669cae45f04be8679b9391778c2a345",
+  "runtimeHash": "sha256:8faad96288b8bbca0b88994fc8304b17dffc432bba5ed7d876eb1676c34efae6",
+  "placementHash": "sha256:725f845a69a2d7192bfa7a9c17dfb9c7e2292db0e5fe456f47be643b30ce855f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "san.francisco.city.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "san.francisco.city.hall",
+    "title": "San Francisco City Hall",
+    "asset": "molen.worldgen.structure.san_francisco_city_hall",
+    "anchor": [
+      -122.4192251,
+      37.7792732
+    ],
+    "heading": 1.733112,
+    "datum": "sea-level",
+    "elevation": 19.25,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q1093944",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -86,
+          -58.5
+        ],
+        [
+          86,
+          -58.5
+        ],
+        [
+          86,
+          57
+        ],
+        [
+          -86,
+          57
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -122.4200392,
+      37.7784244,
+      -122.4184278,
+      37.7801198
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/7445290",
+    "note": "The outline is the whole block inside its sidewalks: it takes the mapped building and all its parts out. The lawns and islands reach the sidewalks at both ends, so that the box round the model keeps invented street houses off the open ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/relation/7445290",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:ca56cb7909d9c98a3d49a1beb4b52a6e128c1ea28d66c81c6e7bb4106d83ad19",
+  "fixtureHash": "sha256:19f891ced1e8ffbeddaed0328b28e3dc419c06aa87ec0f7c5e917c24d9ed8480",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:13e617e5e7bdd0305cd93ec47bf1f390fc9b13dc51b9c0fdd1d9d2bfb1ef478f",
+      "camera": {
+        "eye": [
+          0,
+          1069.25,
+          0
+        ],
+        "look": [
+          0,
+          19.25,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:bf8fae755e63640db293befb753431322f74f0dc6b4bccd09c92eefff9c298db",
+      "camera": {
+        "eye": [
+          134.25947492512884,
+          112.2134814453125,
+          -146.00404972898704
+        ],
+        "look": [
+          -2.041677035372298,
+          58.89599868774414,
+          0.21757218880181742
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e271237665bfb26d04483dd0e81025bb6985a93d0752c3a0e6385304d59996c1",
+      "camera": {
+        "eye": [
+          -161.65747580730107,
+          123.63765289306642,
+          145.3010574066986
+        ],
+        "look": [
+          -2.041677035372298,
+          46.90999908447266,
+          0.21757218880181742
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:37ec47a34b4450aad868a2fb3e1c61b3713358e9dd0b4423bbd12fadb6dd50e5",
+      "camera": {
+        "eye": [
+          125.02469962308112,
+          21.75,
+          -28.580141429991954
+        ],
+        "look": [
+          0,
+          53.25,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:65f08c062264507940e29525de40c7c13894acc72362cf1224dfc7639bd70034",
+      "camera": {
+        "eye": [
+          84.15424550966809,
+          21.25,
+          6.485596556872082
+        ],
+        "look": [
+          39.47422831516128,
+          34.25,
+          -6.4641549271749055
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 277,
+    "resolution": 137,
+    "buildingPieces": 61,
+    "removedBuildingIds": [
+      35184866899615,
+      35184866899617,
+      35184866899619,
+      35184866899622,
+      35184866899623,
+      35184866899626,
+      35184866899652,
+      35184866899655,
+      35184866899658,
+      35184866899671,
+      35184866899673,
+      52776565395068,
+      52776565395069,
+      52776565395070,
+      52776565395071,
+      52776565395072,
+      52776565398407,
+      52776565398408,
+      52776565578538
+    ],
+    "identifiedFeatures": [
+      52776565578538,
+      52776565395068,
+      52776565398407,
+      52776565398408,
+      35184866899622,
+      35184866899619,
+      35184866899673,
+      35184866899617,
+      35184866899615,
+      35184866899671,
+      35184866899623,
+      35184866899626,
+      52776565395072
+    ],
+    "bottomRanges": [
+      [
+        -3.2427668174135533,
+        -2.4500120878219604,
+        -2.3459672290509843
+      ],
+      [
+        -2.4500120878219604,
+        -2.4500120878219604,
+        -2.4500120878219604
+      ]
+    ],
+    "baseVertices": 1446,
+    "modelMin": 16.75,
+    "modelMax": 111.44999694824219,
+    "grades": [
+      {
+        "name": "san-francisco-city-hall-ground",
+        "hash": "sha256:aec6cbd4363c54029dfb95503b0ffdb2c5f466eada93eb076e63c3e9a81549e3"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1310-3166",
+      "hash": "sha256:a65d84249a0fcf634239c09358361fe54249d987265303b4c84a9ab3d407b4e9"
+    },
+    {
+      "path": "hd-15-5240-12664",
+      "hash": "sha256:a60c8d9055759b9a6423dec79747c209fcb68c9c399e29404e41b7f5feeb6f8a"
+    },
+    {
+      "path": "hd-15-5240-12665",
+      "hash": "sha256:1ffffe0ebc05e985cbaf44c412d4d365d0d0f4044b8ba32a5bcd274377e74b66"
+    },
+    {
+      "path": "hd-15-5241-12664",
+      "hash": "sha256:a151c51785edf94f43360f20c66ecec002f8816342c4b07a17352fefe6218bd8"
+    },
+    {
+      "path": "hd-15-5241-12665",
+      "hash": "sha256:960d926d8760dd6170674120ea400b2548ec5e9effcf70cb6e7e2452a3a25bd7"
+    },
+    {
+      "path": "14-2620-6332.png",
+      "hash": "sha256:ce0b351ecc23ded7fd2cd68f6c016d52cf779d3466451c1fbd5a5e720fd81f2e"
+    }
+  ],
+  "notes": "The east and west projections align across the mapped civic block. The cutout clears the overlapping dome and wing parts as well as the main footprints. Lawns and steps follow the graded surface, with foundations below it."
+}

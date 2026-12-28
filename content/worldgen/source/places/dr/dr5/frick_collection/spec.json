@@ -1,0 +1,374 @@
+{
+  "id": "frick_collection",
+  "planId": "frick_collection",
+  "title": "Frick Collection",
+  "assetId": "molen.worldgen.structure.frick_collection",
+  "wikidataId": "Q682827",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.96722,
+    "latitude": 40.77111
+  },
+  "visualBrief": "Henry Clay Frick's limestone mansion of 1914 on Fifth Avenue at 70th Street (Carrère & Hastings), now a museum: a long garden front with three tall arches between Ionic pilasters, a balustrade and a set-back attic under green copper roofs; the low gallery wing with its columned loggia and curved carved gables reaching out to the avenue; the arched public entrance on 70th Street; the reception hall of 1977 beside Russell Page's garden with its pool and iron gate; the stepped tower of the art reference library of 1935; and the plain limestone storeys that Selldorf Architects added in 2025.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/frick_collection/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Henry_C_Frick_House_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Henry_C_Frick_House_009.JPG",
+    "https://commons.wikimedia.org/wiki/File:Neo-Classical_-_New_York,_NY_-_Henry_Clay_Frick_House_(5).jpg",
+    "https://commons.wikimedia.org/wiki/File:Neo-Classical_-_New_York,_NY_-_Henry_Clay_Frick_House_(6).jpg",
+    "https://commons.wikimedia.org/wiki/File:Neo-Classical_-_New_York,_NY_-_Henry_Clay_Frick_House_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Neo-Classical_-_New_York,_NY_-_Henry_Clay_Frick_House_(70th_Street_Garden)_(1).jpg",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/Henry_Clay_Frick_House"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mansion built 1912-1914 with three wings round a raised garden; the garden on 70th Street and the one-storey annex date from 1977; two linked limestone structures of four storeys and more were finished in 2025",
+      "source": "https://en.wikipedia.org/wiki/Henry_Clay_Frick_House"
+    },
+    {
+      "fact": "Mapped main building 68 x 57 m with a height of 16 m, library 15 x 30 m with a height of 40.9 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Eleven bays of 3.2 m on the garden front give the scale of the photographs: cornice 10 m, balustrade 10.9 m and attic cornice 13 m above the main floor, which lies 2 m above the avenue",
+      "source": "https://commons.wikimedia.org/wiki/File:Henry_C_Frick_House_001.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 24.9,
+    "anchor": [
+      -73.96722,
+      40.77111
+    ],
+    "heading": -0.507891,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.967794,
+      40.7707946,
+      -73.9665486,
+      40.7716557
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -46,
+          -43.8
+        ],
+        [
+          40.4,
+          -43.8
+        ],
+        [
+          40.4,
+          -11
+        ],
+        [
+          39.2,
+          -11
+        ],
+        [
+          39.2,
+          18.3
+        ],
+        [
+          -45.2,
+          18.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/40.77111/-73.96722",
+    "notes": "+X runs down 70th Street away from Fifth Avenue. The ground falls from 25.8 m at the south-west corner to 23.6 m on 71st Street: no grade, walls go 2.4 m below the origin and both gardens stand on their own raised beds. The outline takes in the mansion, its gardens and the library; the houses to the east touch it and stay."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/frick_collection/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.65,
+        "metallic": 0.05
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "turf": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "turf": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-front",
+      "position": [
+        -70,
+        7,
+        -13
+      ],
+      "lookAt": [
+        -22,
+        7,
+        -12
+      ],
+      "fov": 50
+    },
+    {
+      "name": "avenue",
+      "position": [
+        -68,
+        8,
+        34
+      ],
+      "lookAt": [
+        -15,
+        8,
+        -8
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance",
+      "position": [
+        14,
+        3,
+        38
+      ],
+      "lookAt": [
+        1,
+        6,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "garden-70th",
+      "position": [
+        30,
+        6,
+        48
+      ],
+      "lookAt": [
+        22,
+        14,
+        -8
+      ],
+      "fov": 60
+    },
+    {
+      "name": "above",
+      "position": [
+        -60,
+        70,
+        60
+      ],
+      "lookAt": [
+        0,
+        8,
+        -10
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs scaled by the bays of the garden front and may be off by about 0.5 m on the house and 1.5 m on the additions.",
+    "Carved gables, reliefs and the ironwork of the gate are plain stand-ins; the trees of both gardens are left out.",
+    "The front on 71st Street, the library's street front and the inner court are drawn from the written description, the map and aerial pictures.",
+    "Neighbouring houses are not part of the model; rooms are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.95000076293945,
+      -2.430000066757202,
+      -42.79999923706055
+    ],
+    "max": [
+      39,
+      41.400001525878906,
+      17.850000381469727
+    ]
+  },
+  "size": [
+    83.95000076293945,
+    43.83000159263611,
+    60.64999961853027
+  ],
+  "mesh": {
+    "triangles": 23185,
+    "vertices": 46329,
+    "materials": 6,
+    "bytes": 1949692,
+    "sha256": "sha256:bde5d719d856f78e36343695b516734b8b49fe8e21f0f634cf5fb10a73fc8910"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

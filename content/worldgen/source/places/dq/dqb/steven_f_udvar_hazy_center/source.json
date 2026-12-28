@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steven_f_udvar_hazy_center",
+  "kind": "static-structure",
+  "title": "Steven F. Udvar-Hazy Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steven_f_udvar_hazy_center",
+        "output": "assets/places/dq/dqb/steven_f_udvar_hazy_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec3e1d6ece8b44a1ba7eb383cf0930bf24366e1407876c12481ac4827dfb9540"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steven_f_udvar_hazy_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 # Quanzhou Strait Sports Center Stadium
 
-Quanzhou Strait Sports Center's open running track and red petal-like stadium roofs, with two smaller end canopies, blue seating and four floodlight masts.
+Open stadium with four pale canopy petals framing a red track. East stairs reach the raised concourse. Four floodlights mark the corners.
 
-Run `node content/worldgen/source/places/ws/wsk/quanzhou_strait_sports_center_stadium/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+See [the site review](review.md), [design data](design-and-placement.json) and [source credits](reference-rights/sources.json).

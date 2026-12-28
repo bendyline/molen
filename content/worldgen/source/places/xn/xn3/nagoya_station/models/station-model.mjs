@@ -1,5 +1,6 @@
 /** Original Nagoya Station twin-tower passenger building and mapped open platform canopies. */
 
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -328,7 +329,7 @@ const openRing = (r) =>
   r.length > 1 && Math.hypot(r[0][0] - r.at(-1)[0], r[0][1] - r.at(-1)[1]) < 0.00001
     ? r.slice(0, -1)
     : r;
-function wall(o, c, p, L, lo, hi, holes = [], surface = 'stone') {
+function wall(o, c, p, L, lo, hi, holes = [], surface = 'stone', color = C[surface]) {
   const outer = rect(L / 2, lo, L, hi - lo),
     active = c.recess ? holes : [],
     flat = [...outer, ...active.flatMap((h) => h.ring)],
@@ -343,7 +344,7 @@ function wall(o, c, p, L, lo, hi, holes = [], surface = 'stone') {
       c,
       ids.slice(i, i + 3).map((j) => p([...flat[j], 0])),
       surface,
-      C[surface],
+      color,
       N,
     );
   for (const h of holes) {
@@ -505,9 +506,13 @@ function tower(o, c, raw, curveStart, top) {
   for (let i = 0; i < plan.length; i++) {
     const { p, L } = edge(plan, i);
     // Closed blue-gray curtain backing; strips below supply the pale facade grid.
-    wall(o, c, p, L, lo, top, [], c.detail ? 'glass' : 'stone');
+    // Fold the missing pale grid into the curtain backing at reduced detail.
+    const surface = c.detail ? 'glass' : 'stone';
+    const missing = c.fins || !c.detail ? 0 : c.rows ? 0.08 : 0.3;
+    const backing = C[surface].map((v, i) => v + missing * (C.stone[i] - v));
+    wall(o, c, p, L, lo, top, [], surface, backing);
     if (!c.detail) continue;
-    const step = c.master ? 3.5 : c.fins ? 3.5 : c.rows ? 7 : 21;
+    const step = c.fins ? 3.5 : c.rows ? 7 : 21;
     for (let y = lo; y < top; y += step) {
       if (c.fins) {
         // Actual projecting horizontal pale spandrel; glazing remains visible between strips.
@@ -533,7 +538,7 @@ function tower(o, c, raw, curveStart, top) {
     const finPlan = smoothProfile(raw, curveStart, { ...c, master: false });
     for (let i = 0; i < finPlan.length; i++) {
       const { p, L } = edge(finPlan, i),
-        n = c.rows ? Math.max(1, Math.round(L / (c.fins ? 3.1 : 6.2))) : 1;
+        n = c.rows ? Math.max(1, Math.round(L / 3.1)) : 1;
       for (let j = 0; j < n; j++) {
         const u = (j * L) / n;
         if (c.rows)
@@ -748,7 +753,7 @@ export function buildStationLevel(o, level = 'master', onStage) {
   platforms(o, c);
   onStage?.('canopies');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = layered((o) => buildStationLevel(o, 'skyline'));
+export const buildStationDistrict = layered((o) => buildStationLevel(o, 'district'));
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'));
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'));

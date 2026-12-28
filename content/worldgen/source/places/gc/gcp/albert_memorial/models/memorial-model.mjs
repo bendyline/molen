@@ -1,4 +1,5 @@
 /** Original complete principal Albert Memorial;source andfour shared-material browser tiers. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   beam,
   beamPath,
@@ -34,7 +35,7 @@ export const memorialSurfaces = {
   tile: { slot: 'roof', graph: 'tile_glazed', roughness: 0.65 },
 };
 const cfg = {
-  skyline: { arch: 2, round: 4, figure: 3, steps: 3 },
+  skyline: { arch: 2, round: 4, figure: 3, steps: 2 },
   district: { arch: 4, round: 6, figure: 3, steps: 6, detail: true },
   street: { arch: 10, round: 8, figure: 6, steps: 12, detail: true, fine: true },
   closeup: { arch: 24, round: 16, figure: 16, steps: 12, detail: true, fine: true, near: true },
@@ -503,6 +504,13 @@ function seatedAlbert(o, c) {
   }
 }
 function podium(o, c) {
+ // At skyline the occupied stair closes at grade. Carry just its exterior
+ // down the six-metre terrain cut, without filling the space below the slab.
+ if(c===cfg.skyline)for(const s of [-1,1]){
+   const v=15*s;
+   Q(o,c,[[v,-6,-15],[v,-6,15],[v,0,15],[v,0,-15]],'granite',C.paving,[s,0,0]);
+   Q(o,c,[[-15,-6,v],[15,-6,v],[15,0,v],[-15,0,v]],'granite',C.paving,[0,0,s]);
+ }
   for (let i = 0; i < c.steps; i++) {
     const half = 15 - (i * 6) / c.steps,
       top = 0.2 + ((i + 1) * 2.8) / c.steps;
@@ -938,7 +946,7 @@ export function buildMemorialLevel(o, level = 'master') {
   innerGroups(local, c);
   for (let i = 0; i < 4; i++) outerGroup(o, c, i);
 }
-export const buildMemorialSkyline = (o) => buildMemorialLevel(o, 'skyline');
-export const buildMemorialDistrict = (o) => buildMemorialLevel(o, 'district');
-export const buildMemorialStreet = (o) => buildMemorialLevel(o, 'street');
-export const buildMemorialCloseup = (o) => buildMemorialLevel(o, 'closeup');
+export const buildMemorialSkyline = layered((o) => buildMemorialLevel(o, 'skyline'), { over: ["gold","marble"] });
+export const buildMemorialDistrict = layered((o) => buildMemorialLevel(o, 'district'), { over: ["gold","marble"] });
+export const buildMemorialStreet = layered((o) => buildMemorialLevel(o, 'street'), { over: ["gold","marble"] });
+export const buildMemorialCloseup = layered((o) => buildMemorialLevel(o, 'closeup'), { over: ["gold","marble"] });

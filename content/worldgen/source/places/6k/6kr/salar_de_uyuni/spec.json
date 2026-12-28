@@ -1,0 +1,225 @@
+{
+  "id": "salar_de_uyuni",
+  "title": "Salar de Uyuni",
+  "assetId": "molen.worldgen.structure.salar_de_uyuni",
+  "quallaRank": 15,
+  "category": "salt flat",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -67.7,
+    "latitude": -20.33333
+  },
+  "visualBrief": "Local crust of the Uyuni salt flat, with irregular polygon rims grading into low blue pools and scattered crystalline efflorescence.",
+  "referencePages": [
+    "https://qualla.com/a/salar-de-uyuni-wk",
+    "https://qualla.com/salar-de-uyuni/",
+    "https://en.wikivoyage.org/?curid=154344",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5110/9137.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "salt": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "brine": {
+        "slot": "wall",
+        "graph": "glass_frit_triangular",
+        "roughness": 0.11,
+        "metallic": 0.12
+      },
+      "ridge": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.76,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6k/6kr/salar_de_uyuni/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "salt": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brine": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.11,
+            "metallic": 0.12
+          },
+          "ridge": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.76,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "salt": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brine": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.11,
+            "metallic": 0.12
+          },
+          "ridge": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.76,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "salt": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brine": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.11,
+            "metallic": 0.12
+          },
+          "ridge": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.76,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative patch at the story coordinate within the salar. The model covers about 55 m across, not the whole basin. Surrounding salt is left to regional terrain.",
+    "Low end of verified surface elevation range. Ridge relief exaggerated to 13 cm for legibility. Assume cells around 1.9 m across in near view. Coarser meshes aggregate cells into larger polygons.",
+    "A thin partial flood occupies a sinuous strip. Cell boundaries and water distribution are procedural. Gloss suggests a wet surface without a rendered sky reflection."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.371850967407227,
+      -1,
+      -27.823070526123047
+    ],
+    "max": [
+      28.196746826171875,
+      0.21899999678134918,
+      27.814159393310547
+    ]
+  },
+  "size": [
+    57.5685977935791,
+    1.2189999967813492,
+    55.637229919433594
+  ],
+  "mesh": {
+    "triangles": 13860,
+    "vertices": 30636,
+    "materials": 3,
+    "bytes": 1271692,
+    "sha256": "sha256:9ebec700f5935069bbb346555d87352f7254fb4d54a2d5a9e956463b42997c6c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        37.119031449120875,
+        42.21026236563921,
+        55.11110474255756
+      ],
+      "lookAt": [
+        -0.5875520706176758,
+        -0.3905000016093254,
+        -0.00445556640625
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        20.13536950432924,
+        11.698905535042286,
+        64.68846416868105
+      ],
+      "lookAt": [
+        -0.5875520706176758,
+        -0.3905000016093254,
+        -0.00445556640625
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        17.452999444004536,
+        81.356908865273,
+        15.215466092913353
+      ],
+      "lookAt": [
+        -0.5875520706176758,
+        -0.3905000016093254,
+        -0.00445556640625
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.5875520706176758,
+        -0.3905000016093254,
+        -0.00445556640625
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

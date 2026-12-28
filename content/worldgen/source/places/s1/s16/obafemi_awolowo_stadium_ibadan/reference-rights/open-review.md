@@ -19,3 +19,14 @@ Everything the model and its placement rest on. All pages were read on 24 Decemb
 - **Rows, gangways, inner wall and posts** are plain repeats.
 
 An older record also names a university handbook, a hotel site and a national archive. Their pictures are not openly licensed, and this review does not rest on them. A second photograph on Wikimedia Commons with the name of a stadium in Ibadan shows another place and is not used.
+
+## Daylight check, 2026-12-26
+
+November and December daylight scenes show the oval narrowing at the ends, a cool green roof on the west and a dry infield. The model assumes a maintained turf pitch, an earth-coloured track and grey concrete rows. Cloud obscures two November scenes. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2A_31NEJ_20261222_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/12/S2A_31NEJ_20261222_0_L2A/TCI.tif)
+- [S2C_31NEJ_20261220_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/12/S2C_31NEJ_20261220_0_L2A/TCI.tif)
+- [S2B_31NEJ_20261215_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/12/S2B_31NEJ_20261215_0_L2A/TCI.tif)
+- [S2A_31NEJ_20261122_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/11/S2A_31NEJ_20261122_0_L2A/TCI.tif)
+- [S2B_31NEJ_20261115_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/11/S2B_31NEJ_20261115_0_L2A/TCI.tif)
+- [S2C_31NEJ_20261120_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/N/EJ/2026/11/S2C_31NEJ_20261120_0_L2A/TCI.tif)

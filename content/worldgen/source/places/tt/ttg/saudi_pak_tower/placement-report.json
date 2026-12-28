@@ -5,73 +5,198 @@
   "sourceHash": "sha256:68e632338b33a6aa6c93be8f88eebb71e0490a86b6c4347f2926c28366b443ee",
   "runtimeHash": "sha256:d38da09f401687a7c4b2f18253b8a4111c04d67f8d03c5da7406614224bd0d88",
   "placementHash": "sha256:fea5474c4156c4466ecb9b4bf779e9b6486a0f6a35741a6b57e12efbf4c179a0",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "saudi.pak.tower",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "saudi.pak.tower",
+    "title": "Saudi Pak Tower",
+    "asset": "molen.worldgen.structure.saudi_pak_tower",
+    "anchor": [
+      73.0634557,
+      33.7148517
+    ],
+    "heading": 0.561593,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/23520214",
+      "names": [
+        "Saudi Pak Tower",
+        "Saudi-Pak Tower",
+        "Pak Saudi Tower",
+        "سعودی پاک ٹاور"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/23520214",
+    "note": "The anchor is the middle of the mapped outline (way 23520214, version 4) and the heading turns the entrance block to Jinnah Avenue; an aerial photograph of 2008 shows it on that side. The open elevation data has a hump of up to 9 m under the tower. The photograph shows the building, its car parks and the roads around it on one level, and bare-earth data (GEDTM30) puts the site between 557.3 and 558.4 m, so the entrance level is set at 557.6 m. The height must be read again when a site grade is made.",
+    "elevation": 557.6,
+    "bounds": [
+      73.0630947,
+      33.7144412,
+      73.0638192,
+      33.7152142
+    ]
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "saudi.pak.tower",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 32.2,
-    "baseElevation": 557.6,
-    "groundAtAnchor": 564.7,
-    "siteGrades": [],
-    "planM2": 2237,
-    "footprint": {
-      "mappedIdentity": "way/23520214",
-      "overlapIoU": 0.907,
-      "modelOutsideMapped": 0.05,
-      "centroidOffsetM": 2.2,
-      "buildings": [
-        {
-          "osm": "way/23520214",
-          "id": 35184395609046,
-          "areaM2": 2232,
-          "covered": 0.95
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": 32.17691,
+    "siteGrades": [
       {
-        "id": 35184395780490,
-        "osm": "way/23691658",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
+        "name": "Saudi Pak Tower — level ground beneath the building",
+        "elevation": 557.6,
+        "gradeHash": "sha256:7594f13b1f91f2fa65d68c9f2e0367ca743bdb541e4e25cdf0d25d47af67afc7",
+        "basis": "Use 557.6 m, the placement datum between the roads at 554–558 m and within the 557.3–558.4 m GEDTM30 estimates. The hump at the anchor includes the tower. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -8.6,
-      "gapP95": -5.63,
-      "gapMax": 0.27,
-      "zeroMin": -7.2,
-      "zeroP50": -4.6,
-      "zeroMax": -0.65,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/23520214"
+    ],
+    "siteWidthMeters": 188,
+    "ungraded": {
+      "base": 557.6,
+      "baseR": 557.6,
+      "structure": 557.6,
+      "modelMin": 553.59997559,
+      "modelMax": 630.79998779,
+      "planetGaps": [
+        -11.05327592,
+        -7.91728969,
+        -2.68760221
+      ],
+      "regionalGaps": [
+        -11.29308171,
+        -8.69685226,
+        -0.227512
+      ],
+      "baseVertices": 561,
+      "footings": [
+        -11.05327592,
+        -8.61713296,
+        -4.83355231
+      ],
+      "mappedParts": 2,
+      "nearby": 3
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 557.6,
-      "groundAtAnchor": 564.04,
-      "gapP50": -8.97,
-      "gapMax": -1.65,
-      "zeroMin": -7.36,
-      "zeroP50": -4.98,
-      "zeroMax": 0.57,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 557.6,
+      "baseR": 557.6,
+      "structure": 557.6,
+      "modelMin": 553.59997559,
+      "modelMax": 630.79998779,
+      "planetGaps": [
+        -4.00007558,
+        -4.00007558,
+        -0.00007558
+      ],
+      "regionalGaps": [
+        -4.00007558,
+        -4.00007558,
+        -0.00007558
+      ],
+      "baseVertices": 561,
+      "footings": [
+        -4.00007558,
+        -4.00007558,
+        -4.00007558
+      ],
+      "mappedParts": 2,
+      "nearby": 3
     }
   },
-  "notes": "Position and direction are settled: the model covers way 23520214 with the entrance block toward Jinnah Avenue. The open terrain carries a hump over the site, up to 564.7 m at the anchor, while the roads around lie at 554 to 558 m, so the ground floor would be buried by several meters. The site needs a grade at 557.6 m before this can pass."
+  "fixtureHash": "sha256:5b9067c784e3de65342a32747252299e67cbb08f65c4d86c9e37f2593ad0a16a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23034-13120",
+      "hash": "sha256:dcfe236ae90a58a6388f3add2ddb0dc8a9578045182f70542e67380e74e9b59d"
+    },
+    {
+      "path": "hd-15-23034-13121",
+      "hash": "sha256:c2efc0ee5285de469c262cf1337c712d30a1952915638c507191eb74e45d6a2d"
+    },
+    {
+      "path": "world-13-5758-3280",
+      "hash": "sha256:bf5c8dd75a5500f0ee497bc4a70029056be2e6f808aeabd589836773883ebdf4"
+    },
+    {
+      "path": "terrarium-14-11517-6560",
+      "hash": "sha256:2aa5de74cd0fa6e024b62845ce82b35b5028315da31c79f9c5ec728be15174fc"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:b4186ecd591ffefd9c4cd65e0eda5677c3889f300a82ab677b82df2b093204ec",
+      "camera": {
+        "eye": [
+          -67.68,
+          594.26,
+          142.88
+        ],
+        "look": [
+          0,
+          564.932,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:52cf9af88e2a148116175102889589c4312433bbea56efe87312bfa62bab69b2",
+      "camera": {
+        "eye": [
+          0,
+          1607.6,
+          0
+        ],
+        "look": [
+          0,
+          557.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:bcfad098bbd1fb32bb4ef45e8e69e2f17ddda8e72de502c7fb8782b1c05f60c4",
+      "camera": {
+        "eye": [
+          -67.68,
+          594.26,
+          142.88
+        ],
+        "look": [
+          0,
+          564.932,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:aa64ec81e117bd2f9e61d8009d28bf97b13754a6a4cc80bdf328556e1fd90a5c",
+      "camera": {
+        "eye": [
+          67.68,
+          594.26,
+          -142.88
+        ],
+        "look": [
+          0,
+          564.932,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The two tile pieces of OSM way 23520214 align with the long block and tower. The south view shows the entrance side toward Jinnah Avenue and the neighboring office block intact. The isolated reverse view confirms the opposite base. The 557.6 m grade exposes the ground-floor arches. The HD service line at local Z 43.8 m passes beneath the projecting canopy."
 }

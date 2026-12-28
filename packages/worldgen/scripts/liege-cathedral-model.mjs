@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
@@ -1019,10 +1020,17 @@ function build(out, d) {
     }
   }
 }
+const LAYERS = { grade: 0, over: ['roof', 'trim', 'door', 'glass', 'accent'] };
 export const buildLiegeCathedralSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
   buildLiegeCathedralDistrict = outward((o) => build(o, 1)),
-  buildLiegeCathedralStreet = outward((o) => build(o, 2)),
-  buildLiegeCathedralCloseup = outward((o) => build(o, 3));
+  buildLiegeCathedralStreet = layered(
+    outward((o) => build(o, 2)),
+    LAYERS,
+  ),
+  buildLiegeCathedralCloseup = layered(
+    outward((o) => build(o, 3)),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const liegeCathedralStudy = {
   id: 'liege_cathedral',

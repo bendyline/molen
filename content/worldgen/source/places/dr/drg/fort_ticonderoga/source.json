@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_ticonderoga",
+  "kind": "static-structure",
+  "title": "Fort Ticonderoga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_ticonderoga",
+        "output": "assets/places/dr/drg/fort_ticonderoga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a91e6083c48aa454369a2092771084cd4e7aafe3fe55f6d93507d24bea464af1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_ticonderoga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

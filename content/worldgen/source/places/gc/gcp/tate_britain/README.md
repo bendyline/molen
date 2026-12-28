@@ -27,3 +27,9 @@ Tate Britain on Millbank: Sidney R. J. Smith's gallery of 1897 in Portland stone
 - Statues, the bronze groups on the terraces, the lion, the unicorn and Britannia are simple shapes; the statue of Millais, banners, trees and the garden walls are left out.
 - The gallery stands on one level; the ground is about half a meter lower along the middle of Atterbury Street and half a meter higher at John Islip Street.
 - Heights come from photographs and may be out by 7 %; colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage on the original terrain grid. The grid follows the model axes and measures metres relative to 3.9 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.

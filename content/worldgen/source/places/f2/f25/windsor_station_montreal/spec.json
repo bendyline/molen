@@ -1,0 +1,408 @@
+{
+  "id": "windsor_station_montreal",
+  "planId": "windsor_station_montreal",
+  "title": "Windsor Station (Gare Windsor)",
+  "assetId": "molen.worldgen.structure.windsor_station_montreal",
+  "wikidataId": "Q1328711",
+  "category": "station",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.568246,
+    "latitude": 45.496915
+  },
+  "visualBrief": "The old terminus and head office of the Canadian Pacific Railway in Montreal, begun by Bruce Price in 1887 and finished down Rue Peel by 1916: Romanesque Revival walls of rough gray limestone with rows of round arches, gabled dormers and copper caps, an arcade of great arches on Avenue des Canadiens, a square belvedere and a tower of fifteen storeys on Rue Peel, a round corner over the lower entrance on Rue Saint-Antoine, and a low concourse under a long vault of glass.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f2/f25/windsor_station_montreal/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/copyright",
+    "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600023_52_CMM_2023-1m-dsm.tif",
+    "https://commons.wikimedia.org/wiki/File:Estación_de_Windsor,_Montreal,_Canadá,_2017-08-11,_DD_35.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_view_of_Windsor_Station_Montreal.JPG",
+    "https://commons.wikimedia.org/wiki/File:Gare_Windsor_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_Windsor_08.JPG",
+    "https://commons.wikimedia.org/wiki/File:Gare_Windsor_09.JPG",
+    "https://commons.wikimedia.org/wiki/File:Gare_Windsor_14.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_Windsor_Station.jpg",
+    "https://www.openstreetmap.org/#map=19/45.49692/-73.56825",
+    "https://en.wikipedia.org/wiki/Windsor_Station_(Montreal)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the floor of the arcade: long range on Rue Peel eaves 21.3 m, ridge 27.6 m; first building eaves 19.2 m, ridges 23.2 and 24.2 m; square belvedere 35.1 m; great tower walls 47.6 m, copper roofs 54 m, flagpole 61 m; corner on Rue Saint-Antoine 28.6 m; arcade 5.4 m, gables 8.8 m; concourse 6.6 m, glass vault 11.2 m",
+      "source": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600023_52_CMM_2023-1m-dsm.tif"
+    },
+    {
+      "fact": "About 159 m along Rue Peel and 100 m along Avenue des Canadiens; outline of every part",
+      "source": "https://www.openstreetmap.org/#map=19/45.49692/-73.56825"
+    },
+    {
+      "fact": "Built 1887 to 1889 by Bruce Price for the Canadian Pacific Railway, extended in 1900 to 1903, 1910 to 1913 and 1916, the last with the tower of fifteen storeys by Edward and William Maxwell; cut off from the railway in 1993 when the arena was built across its tracks",
+      "source": "https://en.wikipedia.org/wiki/Windsor_Station_(Montreal)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 31,
+    "anchor": [
+      -73.568246,
+      45.496915
+    ],
+    "heading": 2.546435,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 31.0 m, the World's level of the sidewalk under the arcade on Avenue des Canadiens (30.5 to 31.5 m). The World's Rue Peel falls from 32 m at the avenue to 22.1 m at Rue Saint-Antoine; the walls go down to -12 m, below it everywhere.",
+    "bounds": [
+      -73.5694366,
+      45.4965123,
+      -73.5671085,
+      45.4976371
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -79.35,
+          41.12
+        ],
+        [
+          -72.59,
+          -4.9
+        ],
+        [
+          -51.97,
+          -3.4
+        ],
+        [
+          -43.09,
+          -3.4
+        ],
+        [
+          -41.99,
+          -3.6
+        ],
+        [
+          -27.08,
+          -4.12
+        ],
+        [
+          52.81,
+          -3.4
+        ],
+        [
+          52.57,
+          -51.48
+        ],
+        [
+          79.41,
+          -48.42
+        ],
+        [
+          77.77,
+          -34.42
+        ],
+        [
+          76.32,
+          -26.11
+        ],
+        [
+          77.18,
+          -19.61
+        ],
+        [
+          73.75,
+          20.12
+        ],
+        [
+          71.01,
+          26.52
+        ],
+        [
+          71.2,
+          48.7
+        ],
+        [
+          35.4,
+          49
+        ],
+        [
+          -74.07,
+          48.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/45.49692/-73.56825",
+    "notes": "Origin in the middle of the mapped station, +Z the front to Rue Peel (north-east), +X north-west to Avenue des Canadiens-de-Montreal (heading 145.9 degrees, along the mapped front)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f2/f25/windsor_station_montreal/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "peel-corner",
+      "position": [
+        128,
+        20,
+        104
+      ],
+      "lookAt": [
+        20,
+        14,
+        10
+      ],
+      "fov": 56
+    },
+    {
+      "name": "saint-antoine",
+      "position": [
+        -138,
+        16,
+        98
+      ],
+      "lookAt": [
+        -40,
+        16,
+        24
+      ],
+      "fov": 56
+    },
+    {
+      "name": "arcade",
+      "position": [
+        128,
+        10,
+        2
+      ],
+      "lookAt": [
+        70,
+        8,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "yard",
+      "position": [
+        -10,
+        46,
+        -110
+      ],
+      "lookAt": [
+        0,
+        12,
+        10
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The World's Rue Peel falls about 8 m from the arcade to Rue Saint-Antoine, the real one 12 m, so the lowest storey at that end is left out and the great door of the corner stands about 3 m higher over its hall than it does.",
+    "Windows toward the yard and of the end of the wing on Rue Saint-Antoine are regular rows set from partial views.",
+    "Carved capitals, the inscriptions and the company's arms are plain blocks; the masonry is a texture.",
+    "Red awnings, the canopy to the arena and the plants of the yard are left out; the tower of offices behind is a building of its own."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -80.09668731689453,
+      -12,
+      -52.07613754272461
+    ],
+    "max": [
+      80.48471069335938,
+      61,
+      49.99723815917969
+    ]
+  },
+  "size": [
+    160.5813980102539,
+    73,
+    102.0733757019043
+  ],
+  "mesh": {
+    "triangles": 44574,
+    "vertices": 86444,
+    "materials": 6,
+    "bytes": 3650580,
+    "sha256": "sha256:9885d362db68f95e8b1b8f22a8b741231e8fd773b95ae9044c2dd6ddb5b8b4ee"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

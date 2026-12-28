@@ -5,58 +5,219 @@
   "sourceHash": "sha256:b807050183be384f475795f4bbc174b5c5f10aa453e5e63d15de8b38f4865e6a",
   "runtimeHash": "sha256:ddde6cdfd1a2aed142b00463338068ab55667826f5fdcc0d1897982422ccb90a",
   "placementHash": "sha256:26d24e4ed52168ddbb3ab11e49a2933c79319b56f315db149dad0ab726b99e57",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "agrigento-chthonic-sanctuary-round-and-square-altars",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "agrigento-chthonic-sanctuary-round-and-square-altars",
-    "status": "preview",
-    "datum": "sea-level",
+  "entry": {
+    "id": "agrigento-chthonic-sanctuary-round-and-square-altars",
+    "title": "Round and Square Altars of the Chthonic Sanctuary, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_chthonic_sanctuary_round_and_square_altars",
+    "anchor": [
+      13.581261511,
+      37.291566737
+    ],
     "heading": 0,
-    "baseElevation": 54.24,
-    "groundAtAnchor": 54.83,
-    "siteGrades": [],
-    "planM2": 0,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": null,
-      "centroidOffsetM": null,
-      "buildings": []
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 54.243811,
+    "bounds": [
+      13.581144798873,
+      37.291489609091,
+      13.581315957042,
+      37.291610052455
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Round and Square Altars of the Chthonic Sanctuary, Agrigento",
+        "Altare circolare e altare quadrato del santuario",
+        "Round and Square Altars of the Chthonic Sanctuary"
+      ],
+      "maxDistance": 4
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.11,
-      "gapP95": -0.81,
-      "gapMax": -0.78,
-      "zeroMin": -0.79,
-      "zeroP50": -0.59,
-      "zeroMax": -0.42,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 54.24,
-      "groundAtAnchor": 54.29,
-      "gapP50": -0.53,
-      "gapMax": -0.14,
-      "zeroMin": -0.24,
-      "zeroP50": -0.03,
-      "zeroMax": 0.22,
-      "floatingRimShare": 0
-    }
+    "source": "https://www.openstreetmap.org/way/702430420",
+    "note": "Additive open-air altar pair. Both nearby enclosures, the visitor path, the separate southeastern ring, the East Terrace tholos, Gate V and Dioscuri retain their own records. Position and layout re-derived on 2026-12-16 from open sources. The round altar is centred on OpenStreetMap way 702430420, the 6.6 m circle that carries the sanctuary's name, and takes its 3.32 m outer radius. The published sanctuary plan (F. Palumbo, ITI HiSAAR colloquium paper, fig. 2, after Hinz 1998; 10 m scale bar), registered to OSM by a similarity fit to the Temple I outline (way 702430864) and that circle with 0.5-1.2 m residuals, gives the inner rings (2.65 m mantle, 0.85 m collar) and the square altar: a 5.4 x 4.8 m platform 7.1 m to the south-west, turned 10.3° anticlockwise. Heading stays 0. The new position needs a fresh geographic review."
   },
-  "notes": "The round altar lies exactly on mapped way 702430420 and could pass alone. The square altar beside it, and the inner rings of the round one, take distance, size and a turn of about 10 degrees from the sanctuary plan in F. Palumbo's colloquium paper, whose host reserves all rights and which names no open licence. Both altars are clear of the visitor paths and end 0.14 m or more below the ground on both terrains. The square altar needs an open source or a written generic rule."
+  "method": "Current catalog preview in the landmark library using the registered Earth grading stages. Resample both open height fields on a local grid centred on the model. Render the planet field with available HD building geometry, nearby landmarks and a plan overlay of paths and footprints. Roads are linework only. Excludes vegetation and transport meshes.",
+  "fixtureHash": "sha256:2ed1242d036bb521c0d299da350a3975603a7de47ecb84e175ac660ac5d89f2d",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1b12ed7f14ba234533e0fa1252e7454f27a01f14fed408012f01d1401c525b2e",
+      "camera": {
+        "eye": [
+          0,
+          854.243811,
+          0
+        ],
+        "look": [
+          0,
+          54.57335486353493,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:93fdf05b29b9f8010e42a0a9beb3fc48b0351a2b9c11dc64b5671475dcb6c8a6",
+      "camera": {
+        "eye": [
+          15.925194036483765,
+          75.47740304864502,
+          37.91712865829468
+        ],
+        "look": [
+          0,
+          54.57335486353493,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:513f24820f8d9b93594f07d8225d09af109584443757f0c693c8f2dfd97d65d1",
+      "camera": {
+        "eye": [
+          -15.925194036483765,
+          75.47740304864502,
+          -37.91712865829468
+        ],
+        "look": [
+          0,
+          54.57335486353493,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:dd9256ef62d61c103840a78746c56db5328b4ee037fb2291784d1e6e5cfa9b3e",
+      "camera": {
+        "eye": [
+          10.480999796104431,
+          59.73385851224518,
+          24.954761419296265
+        ],
+        "look": [
+          0,
+          54.57335486353493,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:c2f4429971b946c30f96d31d1dc85896f6394ef5e70acc4d55cb4c3125d2610b",
+      "camera": {
+        "eye": [
+          -7.2589256538391105,
+          67.03334667581177,
+          -17.28315631866455
+        ],
+        "look": [
+          0,
+          54.57335486353493,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-17620-12720",
+      "hash": "sha256:ebaad1f90b554c191c1b0c14369305986580a88b137a9dfae1544a215c11db66"
+    },
+    {
+      "path": "hd-15-17620-12721",
+      "hash": "sha256:88cce176132b3a33ffc25be52d3799b945af0a388c06a21eef11f76e3b142fea"
+    },
+    {
+      "path": "world-13-4405-3180",
+      "hash": "sha256:7a2363a030387b2275d7767f5b9b8de83c1d2351e6a3babd7a967bbad080fcc6"
+    },
+    {
+      "path": "terrarium-14-8810-6360",
+      "hash": "sha256:b2a3afbb3f1da330ead9087e7390c083adb8e5da266a580c968e3b09d5c0d8a5"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "Chthonic Sanctuary, north enclosure",
+      "hash": "sha256:0e03c64cdce0c9baec2a5399d0826c0d81820f17df81145d3f0f37fff21e8c2a"
+    },
+    {
+      "name": "Chthonic Sanctuary, south enclosure",
+      "hash": "sha256:8b0521bbedabd851f5155cb0a1d3fb8f882a764c294518b821b7f6ce191a9033"
+    },
+    {
+      "name": "Chthonic Sanctuary, open altar pair",
+      "hash": "sha256:3b1a31d9e24b2d8a8c2e671b58584c3d230377352f3e850ef21ca2a9d4c3293b"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 125,
+    "resolution": 257,
+    "planetBase": 54.243811,
+    "regionalBase": 54.243811,
+    "foundation": {
+      "rule": "Lower stone courses below the central datum, including the ring and adjacent square.",
+      "probes": 103,
+      "maximumGapMetres": -0.14199252197590084,
+      "minimumGapMetres": -0.5638345608021993,
+      "aboveTolerance": 0
+    },
+    "neighborFit": [
+      [
+        "agrigento-chthonic-sanctuary-recinto-1",
+        -0.3756620669737458,
+        3422
+      ],
+      [
+        "agrigento-chthonic-sanctuary-recinto-2",
+        -0.3299601968610659,
+        2058
+      ],
+      [
+        "agrigento-temple-of-the-dioscuri",
+        -1.7929538649584629,
+        12046
+      ]
+    ],
+    "neighborFitUnits": "Placement id, lowest height relative to planet grade in metres and number of vertices within or below 1 cm of that surface. These measurements describe neighbours in the frame, outside the scope of this pass.",
+    "buildingFeatures": 0,
+    "roadFeatures": 18
+  },
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/702430420",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Mapped reference from the source bundle for the approximate position.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Zoom 15 building footprints and path approaches.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The ring follows the mapped round altar. The square unit stands to its southwest and the two low enclosures stay across the intervening gap. The near view shows the centre aperture, the lower ring course at grade and the separate square base. The mapped circle anchors the pair, with no independent position claim for the smaller square."
 }

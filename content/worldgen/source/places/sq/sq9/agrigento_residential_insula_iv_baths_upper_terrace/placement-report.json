@@ -5,58 +5,219 @@
   "sourceHash": "sha256:52a4dfe504d6ece3936689f80cb678a46f4f68a464e230e726a15d72431d94ff",
   "runtimeHash": "sha256:8b4af47f03da11711e8b3bb2fe625ff96e4152430590a148af299e08abd41f5b",
   "placementHash": "sha256:099e66a7123b8408b2b3129c0fcd61db9ee74ef426417df824c40a78c94b3a05",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "agrigento-residential-insula-iv-baths-upper-terrace",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "agrigento-residential-insula-iv-baths-upper-terrace",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "agrigento-residential-insula-iv-baths-upper-terrace",
+    "title": "Upper Terrace Baths, Agrigento Insula IV",
+    "asset": "molen.worldgen.structure.agrigento_residential_insula_iv_baths_upper_terrace",
+    "anchor": [
+      13.592762113191,
+      37.297713058646
+    ],
     "heading": 0,
-    "baseElevation": 144.89,
-    "groundAtAnchor": 144.79,
-    "siteGrades": [],
-    "planM2": 4,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "orientation": "fixed",
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        13.592762113191,
+        37.297713058646
+      ],
+      "modelHeight": -0.1,
+      "basis": "The open terrain at the anchor sets the height, so the feet of the walls reach into the ground of both terrain sources. The model's zero level lies 0.1 m above that point."
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "bounds": [
+      13.592623293507,
+      37.297668285707,
+      13.592849851537,
+      37.29779085334
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Upper Terrace Baths, Agrigento Insula IV",
+        "Terme dell’Insula IV, terrazza superiore",
+        "Upper Terrace Baths of Insula IV",
+        "Settore B"
+      ],
+      "maxDistance": 4
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.61,
-      "gapP95": -0.24,
-      "gapMax": -0.05,
-      "zeroMin": -1.08,
-      "zeroP50": -0.06,
-      "zeroMax": 1.38,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 145.22,
-      "groundAtAnchor": 145.12,
-      "gapP50": -0.62,
-      "gapMax": -0.15,
-      "zeroMin": -1.05,
-      "zeroP50": -0.07,
-      "zeroMax": 1.28,
-      "floatingRimShare": 0
-    }
+    "source": "https://www.openstreetmap.org/way/1246058639",
+    "note": "Additive exposed upper bath fabric. The mapped Terme point, lower bath roof, grade and approaches retain their independent rows. Anchor re-derived on 2026-12-15 from OpenStreetMap node 11584287223 (\"Terme\"), which marks the wider Insula IV bath complex rather than this feature: the 2 placements that share it moved together by 10.1 m so their combined outline centre sits on the mapped point, keeping their relative layout. Heading, outline and relative layout are retained from the trace of the Regione Siciliana SITR 2019 orthophoto (© AGEA; licence of this layer not confirmed) and Polizzi Fig. 18; the earlier absolute position, checked on commercial imagery, is no longer used. On 2026-12-24 both were moved together once more, by 6.8 m to the north-east: the former position put open-air walls under the protective roof mapped as OpenStreetMap way 1246058639. Generic rule: the lower east walls lie wholly beyond the line of that roof's east edge and the upper terrace wholly beyond the line of its north edge, each 0.5 m clear, by the shortest common shift; their relative layout is unchanged. The position is approximate; no wall of the baths is mapped. The height comes from the open terrain at the anchor."
   },
-  "notes": "Pending for the sources, not for the fit. The heading, the outline and the layout towards the lower rooms come from the Sicily SITR 2019 orthophoto, whose licence is not confirmed, and from Polizzi Fig. 18; OpenStreetMap maps neither walls nor terrace edge. The southern walls crossed the mapped shelter roof (way 1246058639). They now stand 0.5 m clear north of it by a written rule, so the position is approximate. The height comes from the ground at the anchor: every foot is in the ground, at least 0.05 m on the planet terrain and 0.15 m on the regional one, and a few low stones are covered by up to 0.32 m."
+  "method": "Current catalog preview in the landmark library using the registered Earth grading stages. Resample both open height fields on a local grid centred on the model. Render the planet field with available HD building geometry, nearby landmarks and a plan overlay of paths and footprints. Roads are linework only. Excludes vegetation and transport meshes.",
+  "fixtureHash": "sha256:2ed1242d036bb521c0d299da350a3975603a7de47ecb84e175ac660ac5d89f2d",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:0e4144308e4fc367900e18a44558de56c34338201166d4139a4b0f38ef5b1dbf",
+      "camera": {
+        "eye": [
+          0,
+          944.8898298501969,
+          0
+        ],
+        "look": [
+          0,
+          145.3900142276287,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:c5ce67fcf4293eed8906d3262a3205e76f914c169d0ae77d5179b01fc765f9fd",
+      "camera": {
+        "eye": [
+          18.522972478866578,
+          169.5871264886856,
+          44.1023154258728
+        ],
+        "look": [
+          0,
+          145.3900142276287,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:103bb414ed83690a37d39b70fc7c4be69824316314e364948acdd52b10ac02b2",
+      "camera": {
+        "eye": [
+          -18.522972478866578,
+          169.5871264886856,
+          -44.1023154258728
+        ],
+        "look": [
+          0,
+          145.3900142276287,
+          0
+        ]
+      }
+    },
+    {
+      "path": "front.png",
+      "hash": "sha256:57f9c4cd87da2bc6752e8b405e1bed3870a7db58730cb3aaf244ea5810bff98c",
+      "camera": {
+        "eye": [
+          12.190700491905211,
+          151.27543486976623,
+          29.025477361679076
+        ],
+        "look": [
+          0,
+          145.3900142276287,
+          0
+        ]
+      }
+    },
+    {
+      "path": "near.png",
+      "hash": "sha256:2cb98238e000d9264590fb8400bd927eec19169bc01c2c84b26202c68e0bbd12",
+      "camera": {
+        "eye": [
+          -8.443029315948486,
+          159.76564340686798,
+          -20.1024507522583
+        ],
+        "look": [
+          0,
+          145.3900142276287,
+          0
+        ]
+      }
+    }
+  ],
+  "sourceTiles": [
+    {
+      "path": "hd-15-17621-12720",
+      "hash": "sha256:3dfa6c28adf6915add075f059b3f5b98aeefa7a4069e0ff940f19a5e03ee8b6b"
+    },
+    {
+      "path": "world-13-4405-3180",
+      "hash": "sha256:7a2363a030387b2275d7767f5b9b8de83c1d2351e6a3babd7a967bbad080fcc6"
+    },
+    {
+      "path": "terrarium-14-8810-6360",
+      "hash": "sha256:b2a3afbb3f1da330ead9087e7390c083adb8e5da266a580c968e3b09d5c0d8a5"
+    }
+  ],
+  "gradedSettings": [
+    {
+      "name": "Insula IV baths, east terrace",
+      "hash": "sha256:cb702fb3bcbaa9efcdf7346b23dcf12a07a3ad28bfaa1c6c2a065bfe2be0b394"
+    },
+    {
+      "name": "Insula IV baths, upper terrace",
+      "hash": "sha256:f93d34258001a32182063026e747292aa1f8108b157a0896c5a3cbe526c85d80"
+    }
+  ],
+  "checks": {
+    "siteWidthMetres": 125,
+    "resolution": 257,
+    "planetBase": 144.88982985019683,
+    "regionalBase": 144.88982985019683,
+    "foundation": {
+      "rule": "Nearest distinct rendered base vertices to the bottom of every sampled wall run, weighting height residuals by four to distinguish the foundation from the next course.",
+      "probes": 104,
+      "maximumGapMetres": -0.1759629313851292,
+      "minimumGapMetres": -0.2685649448183085,
+      "aboveTolerance": 0
+    },
+    "neighborFit": [
+      [
+        "agrigento-insula-iv-lower-bath-shelter",
+        -0.3899176294289646,
+        274
+      ],
+      [
+        "agrigento-residential-house-iiig",
+        0.16073606641043625,
+        0
+      ],
+      [
+        "agrigento-residential-insula-iv-baths-lower-east",
+        -0.3109653211181467,
+        1974
+      ]
+    ],
+    "neighborFitUnits": "Placement id, lowest height relative to planet grade in metres and number of vertices within or below 1 cm of that surface. These measurements describe neighbours in the frame, outside the scope of this pass.",
+    "buildingFeatures": 4,
+    "roadFeatures": 2
+  },
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1246058639",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Mapped reference from the source bundle for the approximate position.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "used": "Zoom 15 building footprints and path approaches.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The upper walls follow the north end of the lower bath shelter. The long return and two separate corners are legible beyond its roof edge and above the eastern remains. The near view shows continuous stone contact on the upper shelf. The reference is the shelter edge plus half a metre, with metre-scale uncertainty. House III G lies outside the grade boundary."
 }

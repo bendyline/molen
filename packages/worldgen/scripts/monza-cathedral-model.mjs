@@ -1,4 +1,5 @@
 /** Monza Cathedral: striped stepped front, six pinnacles, brick campanile and green crossing. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1075,9 +1076,9 @@ function build(target, d) {
   protyrus(out, face, d);
 }
 export const buildMonzaCathedralSkyline = (o) => build(o, 0),
-  buildMonzaCathedralDistrict = (o) => build(o, 1),
-  buildMonzaCathedralStreet = (o) => build(o, 2),
-  buildMonzaCathedralCloseup = (o) => build(o, 3);
+  buildMonzaCathedralDistrict = layered((o) => build(o, 1)),
+  buildMonzaCathedralStreet = layered((o) => build(o, 2)),
+  buildMonzaCathedralCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const monzaCathedralStudy = {
   id: 'monza_cathedral',

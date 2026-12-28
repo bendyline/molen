@@ -1,0 +1,403 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hunan_provincial_museum",
+  "inputHash": "sha256:ef96105590ca13e63c959bf6d9964c39280db2f2c9816100efa270e9379dbbc2",
+  "sourceHash": "sha256:5275fe05f34c0a8f4ea2c938c08829c7414fd5e3a03249f60211736ba5977c25",
+  "runtimeHash": "sha256:886b918367efda7de6ba2002e9a2bee74a40f5cc85225214b475456d2fbaade9",
+  "placementHash": "sha256:7c146f3e72be5f06d2024b81c36f06c8480c37a73d849f1031d42d417576a0c7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hunan.provincial.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "hunan.provincial.museum",
+    "title": "Hunan Museum",
+    "asset": "molen.worldgen.structure.hunan_provincial_museum",
+    "anchor": [
+      112.9882414,
+      28.2153133
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/269856520",
+      "names": [
+        "Hunan Museum",
+        "Hunan Provincial Museum",
+        "湖南博物院",
+        "湖南省博物馆"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/269856520",
+    "note": "Align the museum with the main outline, preserving the offset east wing and the stepped southern approach.",
+    "elevation": 60,
+    "buildingCutout": {
+      "outline": [
+        [
+          -140,
+          -23
+        ],
+        [
+          -91,
+          -56
+        ],
+        [
+          47,
+          -66
+        ],
+        [
+          91,
+          -44
+        ],
+        [
+          93,
+          74
+        ],
+        [
+          44,
+          79
+        ],
+        [
+          -87,
+          79
+        ],
+        [
+          -140,
+          49
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Include the earlier westward projection in archived way 269856520 and the central roof, leaving the other exhibition buildings intact."
+    },
+    "bounds": [
+      112.986793782,
+      28.214585665,
+      112.989689018,
+      28.216040935
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/269856520",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Align the museum with the main outline, preserving the offset east wing and the stepped southern approach."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:42be718a12e6cceab80154ec4e568abedb2f97b15062fea0ad93c10863d54c1f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:055b9719162a0a9d32e0faf9f50a756e8292b6c6c8470e0926b388d59a29221d",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d1720d81e27175dfd8ac0d71bcdf7a015422494a404279d2d361bf81f93da9ec",
+          "camera": {
+            "eye": [
+              132,
+              121.38633419990539,
+              177.47
+            ],
+            "look": [
+              0,
+              80.3463341999054,
+              6.75
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:f7d6276fd475dba59a462b8b9d6b03a4aa7c508db24248a329bea0ed078d3640",
+          "camera": {
+            "eye": [
+              0,
+              1110,
+              0
+            ],
+            "look": [
+              0,
+              60,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c60a1a0dde2871f59548380578d93d20ef4d5f4c6d880cddc3871a085400b422",
+          "camera": {
+            "eye": [
+              132,
+              116.52,
+              177.47
+            ],
+            "look": [
+              0,
+              75.48,
+              6.75
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:73679b5e3c3de54ce1223073939addcc95da4178c7292f918dca82aa39c0b126",
+          "camera": {
+            "eye": [
+              -126.72,
+              114.24000000000001,
+              -188.61
+            ],
+            "look": [
+              0,
+              70.8,
+              6.75
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:623a95d74fa0be754ec597424d39cb50eb4f5fe66c60bd36da249612d55d6e1a",
+          "camera": {
+            "eye": [
+              21.779999999999998,
+              67,
+              145.2
+            ],
+            "look": [
+              0,
+              75,
+              31
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:87b4da01c3ee9daf49c5994ea726eecd03d2e3169a175c62f627f98f7b25c2e6",
+          "camera": {
+            "eye": [
+              -145.2,
+              67,
+              -87.11999999999999
+            ],
+            "look": [
+              -39.6,
+              75,
+              -15.5
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:1e9fda60bbf9475bc37037d9f2f05df1d01af464cb3eee39e1f411f642366d82",
+          "camera": {
+            "eye": [
+              36.3,
+              302,
+              -72.6
+            ],
+            "look": [
+              0,
+              65,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:170d6fe29676c5b96ae1f12e12dacc18b89852f2ff1aefd8ca7a910882829721",
+          "camera": {
+            "eye": [
+              145.2,
+              67,
+              58.08
+            ],
+            "look": [
+              44,
+              75,
+              15.5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35184641945352,
+      35185763032001
+    ],
+    "bottomRanges": [
+      [
+        -5.013958437080646,
+        -4.999987483024597,
+        -4.9924045425429995
+      ],
+      [
+        -5.001047485489835,
+        -4.999987483024597,
+        -4.9988397947354315
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        57.2,
+        0,
+        0,
+        0
+      ],
+      [
+        -57.2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40.300000000000004,
+        0,
+        0
+      ],
+      [
+        0,
+        -40.300000000000004,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.476
+      ],
+      [
+        57.2,
+        0,
+        -2.866,
+        -2.421
+      ],
+      [
+        -57.2,
+        0,
+        -2.92,
+        -2.866
+      ],
+      [
+        0,
+        40.300000000000004,
+        -3.329,
+        -2.696
+      ],
+      [
+        0,
+        -40.300000000000004,
+        0.976,
+        0.699
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 60,
+    "baseR": 60,
+    "structure": 60,
+    "baseVertices": 576,
+    "planetGaps": [
+      -5.013958437080646,
+      -2.9118912503267893,
+      -1.884937905828565
+    ],
+    "regionalGaps": [
+      -5.001047485489835,
+      -2.948354333736688,
+      -1.8114099395502308
+    ],
+    "waterSamples": [
+      40.02750189724952,
+      44.17654276527401,
+      45.37261403501361
+    ],
+    "grades": [
+      {
+        "name": "Hunan Museum entrance grade",
+        "hash": "sha256:dbdca56280d6fc529aefd0f3779d461bd9a058214925d86e4a14f04e1de4f4eb"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6667-3426",
+      "hash": "sha256:8340729fa3ed2cc3ef7ec03c234f828e5b9067b73feb3e6cb474372fef03a0da"
+    },
+    {
+      "path": "hd-15-26668-13705",
+      "hash": "sha256:2540b5c1ccd2fbfe3440499d2c1e630add17ed99793fc08e7532feadc3be9a76"
+    },
+    {
+      "path": "14-13334-6852.png",
+      "hash": "sha256:1ff359b8fd8608a0b28c9e0bb24306ae84cda32ccf65caa55c9ef651ab7ef4ca"
+    },
+    {
+      "path": "prior-hunan_provincial_museum-terrain.json",
+      "hash": "sha256:24d6af18750807b526ec3a031cfab0d65f1f835123d37fefb20a04889cb7fce9"
+    },
+    {
+      "path": "vis-hunan_provincial_museum-terrain.json",
+      "hash": "sha256:138533b03876eabe89a9264216fec1d537ccb7a7e14413f47a91b3e8b267e67a"
+    },
+    {
+      "path": "vis-hunan_provincial_museum.json",
+      "hash": "sha256:e715c2013d8bda0086a2da60efc3ad224bd3a93da7878736d7103e7eabb5d1bc"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Matched the current outline and removed only the archived older westward shell and its roof part. The 60 m local surface replaces up to 14 m of relief. All five controls meet both grids. The maximum local slope eases from 89% to 86% near the edge, the nearby path shifts by less than 1 cm and water samples are unchanged. No neighboring authored base is affected."
+}

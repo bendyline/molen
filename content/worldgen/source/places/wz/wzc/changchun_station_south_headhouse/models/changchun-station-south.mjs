@@ -20,105 +20,135 @@ const warm = ['c2b292', 'baab90', 'bbad94', 'c1b8a2'].map(rgb);
 const concrete = rgb('a4a398'),
   limestone = rgb('bdb9ab'),
   trim = rgb('858c8a');
-function glazingFacade(out, x0, x1, z, y0, y1, detail, back = false) {
-  const n = detail === 'master' ? 34 : detail === 'district' ? 19 : 9;
-  const levels = detail === 'master' ? [y0, y0 + 5.16, y0 + 10.2, y1] : [y0, y0 + 7.4, y1];
-  for (let i = 0; i < n; i++) {
-    const x = x0 + (i * (x1 - x0)) / n,
-      X = x0 + ((i + 1) * (x1 - x0)) / n;
-    for (let j = 0; j + 1 < levels.length; j++) {
-      const a = [x, levels[j], z],
-        b = [X, levels[j], z],
-        c = [X, levels[j + 1], z],
-        d = [x, levels[j + 1], z];
-      if (back) quad4(out, 'glass', b, a, d, c, glazing[(i + j) % 5]);
-      else quad4(out, 'glass', a, b, c, d, glazing[(i + j) % 5]);
+
+// Paired chainages in the mapped headhouse outline. The adjacent hall remains separate.
+const profile = [
+  [-72, -16.35, -3],
+  [-58, -15.45, -3],
+  [-43, -11.2, 3.8],
+  [-36, -7.1, 9.7],
+  [-26, 0.1, 17],
+  [-21, 3.1, 17],
+  [15, 3.8, 17],
+  [19, 1, 17],
+  [27, -5, 10],
+  [39, -10.3, 3],
+  [55, -15.3, -2],
+  [73, -16, -3.6],
+];
+function make(out, detail) {
+  for (let i = 1; i < profile.length; i++) {
+    const [x, z, a] = profile[i - 1],
+      [X, Z, A] = profile[i];
+    const h = (u) => 21.7 + 2.9 * (u / 73) ** 2;
+    const n =
+      detail === 'master'
+        ? Math.ceil((X - x) / 3.4)
+        : detail === 'district'
+          ? Math.ceil((X - x) / 6.7)
+          : 1;
+    function band(slot, c, y, Y, front, rear, curve = false) {
+      let row = (u, v, w, t) => {
+        const step =
+          slot === 'fascia'
+            ? y < 10
+              ? 0.22
+              : 0.16
+            : slot === 'stone'
+              ? 0.35
+              : slot === 'roof'
+                ? 0.44
+                : slot === 'wall'
+                  ? 0.1
+                  : 0;
+        if (u === -72) u -= step;
+        if (u === 73) u += step;
+        return [
+          [u, t + (curve ? h(u) : 0), v + rear],
+          [u, t + (curve ? h(u) : 0), w + front],
+        ];
+      };
+      let [b, f] = row(x, z, a, y),
+        [B, F] = row(X, Z, A, y),
+        [t, g] = row(x, z, a, Y),
+        [T, G] = row(X, Z, A, Y);
+      quad4(out, slot, f, F, G, g, c);
+      quad4(out, slot, B, b, t, T, c);
+      quad4(out, slot, g, G, T, t, c);
+      quad4(out, slot, b, B, F, f, c);
+      if (i === 1) quad4(out, slot, b, f, g, t, c);
+      if (i === profile.length - 1) quad4(out, slot, F, B, T, G, c);
     }
-    if (detail === 'skyline') continue;
-    const Z = z + (back ? -0.08 : 0.08);
-    beam(out, 'trim', [x, y0, Z], [x, y1, Z], 0.14, 0.18, trim);
-    if (detail === 'master') {
-      const m = (x + X) * 0.5;
-      for (const y of levels.slice(1, -1))
-        beam(out, 'trim', [x, y, Z], [X, y, Z], 0.12, 0.13, trim);
-      beam(out, 'trim', [m, y0, Z], [m, y0 + 5.16, Z], 0.12, 0.13, trim);
+    band('stone', concrete, -1.5, 1.03, 3.65, 0);
+    band('glass', glazing[i % 5], 1.02, 20.81, 0, 0.28);
+    band('fascia', warm[0], 6.04, 6.62, 0.29, 0.1);
+    if (detail !== 'skyline') band('fascia', zinc[1], 14.96, 15.35, 0.23, 0.16);
+    band('wall', limestone, 20.8, 21.58, 0.44, 0.17);
+    // Carry the spandrel up to the rising soffit on both end wings.
+    for (const [u, v, w] of [
+      [a, A, 1],
+      [z + 0.28, Z + 0.28, -1],
+    ]) {
+      const l = [x, 20.79, u + w * 0.08],
+        r = [X, 20.79, v + w * 0.08],
+        t = [x, h(x) - 0.64, u + w * 0.08],
+        T = [X, h(X) - 0.64, v + w * 0.08];
+      if (w === 1) quad4(out, 'wall', l, r, T, t, limestone);
+      else quad4(out, 'wall', r, l, t, T, limestone);
+    }
+    for (const [u, v, w] of [
+      [-72, -16.07, -3],
+      [73, -15.72, -3.6],
+    ])
+      if ((i === 1 && u < 0) || (i === profile.length - 1 && u > 0)) {
+        const a0 = [u, 21.56, v],
+          a1 = [u, 21.56, w],
+          a2 = [u, h(u) - 1, w],
+          a3 = [u, h(u) - 1, v];
+        if (u < 0) quad4(out, 'wall', a0, a1, a2, a3, limestone);
+        else quad4(out, 'wall', a1, a0, a3, a2, limestone);
+      }
+    band('roof', zinc[i % 4], -1.47, 0.08, 4.42, -0.12, true);
+    for (let j = 0; j < n; j++) {
+      const u = x + ((X - x) * j) / n,
+        w = a + ((A - a) * j) / n;
+      if (detail !== 'skyline') {
+        abox(out, 'trim', [u - 0.09, 1, w - 0.13], [u + 0.09, 20.98, w + 0.22], trim);
+        if (detail === 'master')
+          for (const y of [3.3, 10.73, 18.14])
+            beam(
+              out,
+              'trim',
+              [u, y, w + 0.1],
+              [u + (X - x) / n, y, w + (A - a) / n + 0.1],
+              0.12,
+              0.12,
+              trim,
+            );
+      }
+      if (j === 0 || (X - x > 24 && j % 3 === 0))
+        beam(out, 'fascia', [u, 1, w + 2.1], [u, h(u) - 1.25, w + 3.18], 0.74, 0.76, zinc[2]);
     }
   }
-}
-function top(x, z) {
-  const edge = Math.abs(x) / 82.5,
-    t = (z + 32) / 75;
-  return [x, 22.55 + 2.9 * Math.pow(edge, 2) + 2.5 * Math.sin(Math.PI * t * 0.66) + 0.65 * t, z];
-}
-function floatingCanopy(out, detail) {
-  const n = detail === 'master' ? 26 : detail === 'district' ? 14 : 7;
-  const segments = detail === 'master' ? 8 : detail === 'district' ? 5 : 3;
-  const section = (x, z, d) => top(x, z).map((v, i) => (i === 1 ? v - d : v));
-  for (let i = 0; i < n; i++)
-    for (let j = 0; j < segments; j++) {
-      const x = -82.5 + (i * 165) / n,
-        X = -82.5 + ((i + 1) * 165) / n;
-      const z = -32 + (j * 75) / segments,
-        Z = -32 + ((j + 1) * 75) / segments;
-      const a = section(x, z, 0),
-        b = section(x, Z, 0),
-        c = section(X, Z, 0),
-        d = section(X, z, 0);
-      const A = section(x, z, 1.9),
-        B = section(x, Z, 1.9),
-        C = section(X, Z, 1.9),
-        D = section(X, z, 1.9);
-      tri(out, 'roof', a, b, c, zinc[i % 4]);
-      tri(out, 'roof', a, c, d, zinc[i % 4]);
-      tri(out, 'fascia', A, C, B, warm[2]);
-      tri(out, 'fascia', A, D, C, warm[2]);
-      if (j === 0) quad4(out, 'fascia', a, d, D, A, warm[2]);
-      if (j === segments - 1) quad4(out, 'fascia', c, b, B, C, warm[i % 4]);
-      if (i === 0) quad4(out, 'fascia', b, a, A, B, warm[1]);
-      if (i === n - 1) quad4(out, 'fascia', d, c, C, D, warm[0]);
-    }
-}
-function platform(out, detail) {
-  abox(out, 'stone', [-82.5, 0, -37], [82.5, 1.1, 41], concrete);
-  for (let i = 0; i < 6; i++)
+  abox(out, 'fascia', [-20, 19.85, 17.25], [14, 21.16, 21.66], warm[1]);
+  // The low entrance projects onto the plaza.
+  abox(out, 'stone', [-26, -1.5, 19], [19, 1.05, 29.4], concrete);
+  abox(out, 'glass', [-25.68, 1, 16.92], [18.72, 8.68, 28.89], glazing[3]);
+  abox(out, 'fascia', [-26.1, 8.65, 16.89], [19.1, 9.54, 30.1], zinc[2]);
+  const count = detail === 'master' ? 18 : detail === 'district' ? 11 : 6;
+  for (let j = 0; j <= count; j++) {
+    const x = -25.57 + (44.12 * j) / count;
+    abox(out, 'trim', [x - 0.1, 1, 28.75], [x + 0.1, 8.72, 29.08], trim);
+  }
+  abox(out, 'fascia', [-25.81, 5.22, 28.7], [18.85, 5.85, 29.5], warm[3]);
+  for (let j = 0; j < 6; j++)
     abox(
       out,
       'stone',
-      [-53, 0, 39.5 + i * 0.56],
-      [53, 1.05 - i * 0.16, 40.22 + i * 0.56],
+      [-19, -0.4, 29.2 + j * 0.41],
+      [13, 1 - j * 0.16, 29.66 + j * 0.41],
       concrete,
     );
-  for (const side of [-1, 1]) {
-    const cx = side * 72;
-    abox(out, 'wall', [cx - 9.8, 1.1, -31.1], [cx + 9.8, 21.87, 23.1], limestone);
-    abox(out, 'wall', [cx - 8.5, 1.1, 22.6], [cx + 8.5, 12.1, 28.3], limestone);
-    if (detail !== 'skyline') {
-      const slope = side * 0.48;
-      beam(out, 'stone', [cx - 8.6, 0.6, 31], [cx - 8.6 + slope, 2.06, 44], 0.64, 0.82, concrete);
-      beam(out, 'stone', [cx + 8.6, 0.6, 31], [cx + 8.6 + slope, 2.06, 44], 0.64, 0.82, concrete);
-    }
-  }
-}
-function make(out, detail) {
-  platform(out, detail);
-  abox(out, 'wall', [-66, 1.1, -30.55], [66, 21.52, 20.8], limestone);
-  glazingFacade(out, -64.5, 64.5, 21.07, 1.11, 21.5, detail, false);
-  glazingFacade(out, -64.5, 64.5, -30.63, 1.11, 21.5, detail, true);
-  floatingCanopy(out, detail);
-  const posts = detail === 'master' ? 12 : detail === 'district' ? 10 : 6;
-  for (let i = 0; i < posts; i++) {
-    const x = -71 + (i * 142) / (posts - 1),
-      a = [x, 1.1, 33.5],
-      b = [x + 0.8, top(x, 38)[1] - 1.92, 38];
-    beam(out, 'fascia', a, b, 0.98, 1.08, zinc[2]);
-    if (detail === 'master')
-      beam(out, 'trim', [x, 17.7, 38.16], [x, 20.91, 41.63], 0.24, 0.38, trim);
-  }
-  abox(out, 'fascia', [-45, 20.8, 37.2], [45, 22.03, 38.7], warm[0]);
-  if (detail !== 'skyline') {
-    abox(out, 'fascia', [-66, 6.29, 20.95], [66, 7.19, 22.1], warm[3]);
-    abox(out, 'fascia', [-66, 15.25, 20.95], [66, 15.85, 21.78], zinc[1]);
-  }
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

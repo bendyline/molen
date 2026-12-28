@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mons_klint",
+  "kind": "static-structure",
+  "title": "Møns Klint",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mons_klint",
+        "output": "assets/places/u3/u3b/mons_klint/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3fd70679178499509f0357f810a978a27f4933ec0132f07f67df0106ba63fb90"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mons_klint",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

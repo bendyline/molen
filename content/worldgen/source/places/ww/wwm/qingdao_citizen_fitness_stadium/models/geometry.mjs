@@ -57,7 +57,10 @@ function face(out, s, p, c) {
   quad(out, s, p, normalFor(...p.slice(0, 3)), c);
 }
 const point = (a, rx, rz, y) => [rx * Math.cos(a), y, rz * Math.sin(a)];
-const ridge = (a) => 36.9 + 11.8 * Math.cos(2 * a) + 1.7 * Math.sin(a);
+// OSM 19986461 gives an outer ellipse of 280 × 298 m and a roof aperture
+// about 154 × 221 m. Estimate the high sides at one sixth the outer width
+// in the open side view by Sprt98, with the saddle falling to 27 m at the ends.
+const ridge = (a) => 37 + 10 * Math.cos(2 * a);
 function arcStrip(out, slot, n, a, b, col) {
   for (let i = 0; i < n; i++) {
     const l = (-2 * Math.PI * i) / n,
@@ -73,9 +76,9 @@ function shell(out, tier, n) {
         ? [0, 0.23, 0.48, 0.74, 1]
         : [0, 0.14, 0.28, 0.43, 0.58, 0.72, 0.86, 1];
   const skin = (a, t) => {
-    const b = a + 0.46 * (1 - t);
-    const scale = 0.877 + 0.123 * t + 0.044 * Math.sin(t * Math.PI);
-    return point(b, 134 * scale, 145 * scale, 5.8 + (ridge(b) - 5.8) * t);
+    const b = a + (Math.PI / 10) * (1 - t);
+    const scale = 0.88 + 0.12 * t + 0.04 * Math.sin(t * Math.PI);
+    return point(b, 140 * scale, 149 * scale, 6 + (ridge(b) - 6) * t);
   };
   for (let row = 1; row < rows.length; row++) {
     const u = rows[row - 1],
@@ -98,21 +101,21 @@ function shell(out, tier, n) {
           out,
           'trim',
           [
-            at(a + 0.003, rows[j - 1]),
-            at(a - 0.003, rows[j - 1]),
-            at(a - 0.003, rows[j]),
-            at(a + 0.003, rows[j]),
+            at(a + 0.009, rows[j - 1]),
+            at(a - 0.009, rows[j - 1]),
+            at(a - 0.009, rows[j]),
+            at(a + 0.009, rows[j]),
           ],
-          [0.56, 0.6, 0.58],
+          [0.12, 0.17, 0.2],
         );
       }
     }
-  const outer = (a) => point(a, 134, 145, ridge(a));
-  const mid = (a) => point(a, 118, 131, ridge(a) + 1.55);
-  const inner = (a) => point(a, 99, 114, ridge(a) - 2.65);
+  const outer = (a) => point(a, 140, 149, ridge(a));
+  const mid = (a) => point(a, 109, 130, ridge(a) + 1);
+  const inner = (a) => point(a, 77, 110.5, ridge(a) - 2);
   arcStrip(out, 'roof', n, outer, mid, (i) => pale[i % 3]);
   arcStrip(out, 'roof', n, mid, inner, (i) => pale[(1 + i) % 3]);
-  arcStrip(out, 'trim', n, inner, (a) => point(a, 99.2, 114.2, ridge(a) - 3.84), dark);
+  arcStrip(out, 'trim', n, inner, (a) => point(a, 77.2, 110.7, ridge(a) - 3), dark);
 }
 function interior(out, tier, n) {
   loft(out, 'turf', [radialRing(1.0, 65.1, 106.1, n), radialRing(1.02, 65.1, 106.1, n)], track);
@@ -122,8 +125,8 @@ function interior(out, tier, n) {
     [radialRing(1.02, 48.8, 88.2, n), radialRing(1.035, 48.8, 88.2, n)],
     [0.31, 0.43, 0.27],
   );
-  const rr = tier === 2 ? 12 : tier === 1 ? 7 : 3;
-  const section = (a, u) => point(a, 66.3 + 41 * u, 106.6 + 27.7 * u, 1.1 + u * (ridge(a) - 9.0));
+  const rr = tier === 2 ? 14 : tier === 1 ? 7 : 3;
+  const section = (a, u) => point(a, 66 + 48 * u, 107 + 21 * u, 1.1 + u * (ridge(a) - 10));
   for (let row = 1; row <= rr; row++) {
     const u = (row - 1) / rr,
       v = row / rr;
@@ -179,19 +182,19 @@ function interior(out, tier, n) {
 }
 function stadium(out, tier) {
   const n = tier === 2 ? 96 : tier === 1 ? 48 : 24;
-  loft(out, 'base', [radialRing(0, 144.2, 154.4, n), radialRing(0.95, 144.2, 154.4, n)], concrete);
+  loft(out, 'base', [radialRing(0, 145, 154, n), radialRing(0.95, 145, 154, n)], concrete);
   arcStrip(
     out,
     'glass',
     n,
-    (a) => point(a, 113.31, 122.3, 0.92),
-    (a) => point(a, 117.55, 127.3, 7.9),
+    (a) => point(a, 120, 128, 0.92),
+    (a) => point(a, 124, 132, 7),
     dark,
   );
   shell(out, tier, n);
   interior(out, tier, n);
   if (tier !== 0)
-    for (const x of [-77, -55, 55, 77]) {
+    for (const x of [-76, -54, 54, 76]) {
       for (let j = 0; j < 5; j++)
         box(
           out,

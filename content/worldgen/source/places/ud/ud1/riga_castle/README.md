@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-7,019 triangles; 19,433 vertices; 6 material groups; 787,444 bytes. Native bounds: -59.373, -2.155, -45.150 to 59.550, 57.756, 44.905. Source hash: `sha256:2fdb02d01f856543f3bcc29381d9fa05dd0b619083a9336e3bbb5ca0f6f3013a`.
+7,067 triangles; 19,577 vertices; 6 material groups; 793,204 bytes. Native bounds: -59.126, -2.155, -45.150 to 59.550, 57.756, 44.905. Source hash: `sha256:c1dfb8119049808207bf856def4b0666444b5653146611ef8ad79ffe3638b88a`.
 
 {"up":"+Y","longitudinal":"+X southeast152.457143 degrees","front":"+Z southwest242.457143 degrees toward Daugava","origin":"Mapped compound; Y0 retained LAS fitting datum4.3147m LAS2000.5."}
 

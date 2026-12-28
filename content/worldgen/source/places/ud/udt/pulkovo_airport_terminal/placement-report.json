@@ -1,0 +1,248 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pulkovo_airport_terminal",
+  "inputHash": "sha256:cf75d3501917c1ca0f52e092f806d1e2768044aa769816696a03d99a4fa99818",
+  "sourceHash": "sha256:5b33d9b2108b8c219b6dc76636382488eab8aa21f20799a6fbddd5a964171c5b",
+  "runtimeHash": "sha256:7e5f959b9b134cd3a439ca2a0a3456f896566c85f925ae87f8bbadaf2ae74609",
+  "placementHash": "sha256:feb5d834cbde74217345bad66046be186d9d28af70299d2a33bcac072afcad77",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "pulkovo.airport.terminal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "pulkovo.airport.terminal",
+    "title": "Pulkovo Airport main terminal",
+    "asset": "molen.worldgen.structure.pulkovo_airport_terminal",
+    "anchor": [
+      30.2710405047,
+      59.8000561554
+    ],
+    "heading": -0.288,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/relation/4005210",
+    "note": "Fit the published roof rectangle to OSM relation 4005210. Align the long side east-southeast and centre it over the two mapped main hall sections of relation 4005206. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+    "elevation": -0.06,
+    "minLevel": 14,
+    "bounds": [
+      30.2679152719,
+      59.7984841036,
+      30.2741657374,
+      59.8016282072
+    ],
+    "terrainReference": {
+      "anchor": [
+        30.2710405047,
+        59.8000561554
+      ],
+      "modelHeight": 0,
+      "basis": "Centre of the mapped roof at apron level."
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -137,
+          -84
+        ],
+        [
+          137,
+          -84
+        ],
+        [
+          137,
+          84
+        ],
+        [
+          -137,
+          84
+        ]
+      ],
+      "basis": "Replace the contemporary roof and its internal building parts. Clip the larger terminal polygon where it crosses this hall while leaving the connected galleries beyond the roof."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e56e41f954fedaa292093f0faa9bc0120a8e6c29736866d5d93141273f52b18e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:8fccd629107db502e776507ce7308aba35a2259e6cd4a18853088b84891e4fb6",
+          "camera": {
+            "eye": [
+              63.78807414394521,
+              315.0067162931442,
+              579.5265146472993
+            ],
+            "look": [
+              0,
+              83.44291629314422,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:5867a9a8c36101634eaa72c241c25e26220d74e9f33e5e3f42c1e713d481d2ef",
+          "camera": {
+            "eye": [
+              0,
+              835.9400282526017,
+              0
+            ],
+            "look": [
+              0,
+              57.02002825260162,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:4c1ee36605964ecc871339d1924cd502bdf93142014e7938e6b82630ac01ff84",
+          "camera": {
+            "eye": [
+              63.78807414394521,
+              288.5838282526016,
+              579.5265146472993
+            ],
+            "look": [
+              0,
+              57.02002825260162,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:450147824f66ea56c21e92cd411eb603d3c907aa0321e53d3e242ed37f5d7abb",
+          "camera": {
+            "eye": [
+              -63.78807414394521,
+              288.5838282526016,
+              -579.5265146472993
+            ],
+            "look": [
+              0,
+              57.02002825260162,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:1f6b9032b58f5d75daa7b513b0dfa7633533bd6d4dbd79e0d821b314a6155ccf",
+    "base": 35.94002825260162,
+    "baseR": 35.94002825260162,
+    "structure": 35.94002825260162,
+    "contacts": [
+      {
+        "maxGap": -0.3799988031387329,
+        "half": -1,
+        "probes": 50,
+        "below": 50,
+        "maxEmbed": 0.41000139713287354,
+        "minY": 35.59002685546875
+      },
+      {
+        "maxGap": -0.3799988031387329,
+        "half": 1,
+        "probes": 50,
+        "below": 50,
+        "maxEmbed": 0.41000139713287354,
+        "minY": 35.59002685546875
+      }
+    ],
+    "planetGaps": [
+      -0.41000139713287354,
+      -0.3799988031387329,
+      -0.3799988031387329
+    ],
+    "regionalGaps": [
+      -0.41000139713287354,
+      -0.3799988031387329,
+      -0.3799988031387329
+    ],
+    "grades": [
+      {
+        "name": "Pulkovo Airport main terminal",
+        "hash": "sha256:9fc45abaefdfb3b4705eeccd64174545c4667ca31f54299804cc76af20687d06"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19138-9551",
+      "hash": "sha256:c75283f19fde70dbc7b7307448285ef659ea280ae239b284f2bbe3db7ab49e91"
+    },
+    {
+      "path": "hd-15-19138-9552",
+      "hash": "sha256:a86c59327df8fe377e57eadcf4ca9acfafd5371371d209ae4c98ddce2bc42dd3"
+    },
+    {
+      "path": "hd-15-19139-9551",
+      "hash": "sha256:b09aa6b27c110d4b29e1d9cf355e23b7f9416eaec0fa2555c3d8e6991b3d6619"
+    },
+    {
+      "path": "hd-15-19139-9552",
+      "hash": "sha256:643f7e3566b5575d40d37157cb07100954da5cd562787efb72662d01da12c4fc"
+    },
+    {
+      "path": "world-13-4784-2387",
+      "hash": "sha256:43b30555757a6861fda6d71719b2c1c3d6f203d0d7c95daf2d7081abccb771f1"
+    },
+    {
+      "path": "world-13-4784-2388",
+      "hash": "sha256:bb0ddd5d880747789e3f86e34ab81584bc0f7d3c2f92659ea42d58ca1acec979"
+    },
+    {
+      "path": "terrarium-14-9569-4775",
+      "hash": "sha256:3d6a779b79c829a852e5ef536eb19bd625737a57911bff997797f0415dc1f0c9"
+    },
+    {
+      "path": "terrarium-14-9569-4776",
+      "hash": "sha256:f0feefc1241e2046355259e094790cd8c6b4ae068816b2d3d3a25af6833a6ed1"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Pulkovo Airport main terminal. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The main roof follows the long axis of OSM relation 4005210. The graded apron supports both edges of the hall. Clipping preserves the connected galleries outside the main roof and the independent terminal wings."
+}

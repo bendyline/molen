@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-  "inputHash": "sha256:0fd93dbfccf0ff17619b758a5d62b2d77a62b3b9e17cc7ab5474566810a311a9",
+  "inputHash": "sha256:d2125a0bce0a27a2a9acb4352a78615ce6b9d5a9906e30118bd615e4dd069dac",
   "sourceHash": "sha256:ac40a1c4fe16e4923441b8ef3eb258d44b431ce56a7de2ae78c78296dafee047",
   "runtimeHash": "sha256:163e330784470816593520c396d74019d96725517acc7000ab79b12ad473eb3e",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:a76ee198f8b132c51499a59c74d4be8c9e2cc4ba4bb29eea543f5d3216ca230c",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:81354644742c67a4b8424e5135cf454bcb9c16c5d09c65d1f06c1d662f45260b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -22,19 +23,19 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:af9ceacf573693bd05c672e5b1bec1d9302fb1068384b82969222c9c34ded92b",
+      "hash": "sha256:b6077e1333e70ef0ccaa55fef8029b3473cc79f0969ca726e5fd5996efd6efac",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -42,31 +43,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -74,19 +97,19 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:3fd1b05aff4e00d12e3e236b3ad4bdcfb4556a8b75602c6f37081267aa16eca2",
+      "hash": "sha256:9a4399520c4e41207b8142c567a1e0380abb0db7cb2eacef6344c74413a7479b",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -94,31 +117,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -126,19 +171,19 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:ef8d9c85855e4e202788c5c8364991b826054d7c1f60e2e38ed460bd8db90ae9",
+      "hash": "sha256:06709a4a1f3327d9d9e28fc7917df2c28ffbd4dab94cf35246d20c790646fb69",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -146,31 +191,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -178,19 +245,19 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:11f05630e6ccd0dd459ecb8a7f3e6d4e862a182dc3cf0655b9ff1eef9b66fb30",
+      "hash": "sha256:3cf7ebedbae7d2fb67b92bbcccc350502df3d5a02f7537f8996ceda54e708171",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -198,31 +265,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -230,7 +319,7 @@
     },
     {
       "path": "shots/shared/along-the-pitch-to-the-north-building.png",
-      "hash": "sha256:e9ab42f8c890ba213265f9a9f3c1e9d59a7b395733bff2cb23525468c848e97e",
+      "hash": "sha256:4c38e076ea06adcd18910a11f71504a1c0e430dbb2ccaed20ce3461907636745",
       "camera": {
         "name": "along-the-pitch-to-the-north-building",
         "position": [
@@ -247,12 +336,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -260,31 +349,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -292,7 +403,7 @@
     },
     {
       "path": "shots/shared/north-building-and-scoreboard.png",
-      "hash": "sha256:6327195425f00d500d78a31c16349e6435c83c4c5a0b644a14d4c1958d2d0b17",
+      "hash": "sha256:d2e82c63579251f97a4bfabdd2dad73b93a1331f41a3fd37ab84fdcde0b29111",
       "camera": {
         "name": "north-building-and-scoreboard",
         "position": [
@@ -309,12 +420,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -322,31 +433,53 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614
@@ -354,7 +487,7 @@
     },
     {
       "path": "shots/shared/whole-ground-from-the-east-southeast.png",
-      "hash": "sha256:89bc8b1cc458324c5dd9f669ed0a5794901ea3a6e4621f963fce331983f58b26",
+      "hash": "sha256:5bd0f839d7eeab2998f1da542bd921c4b0636a690c9b3ebfda6808e61ce0a774",
       "camera": {
         "name": "whole-ground-from-the-east-southeast",
         "position": [
@@ -371,12 +504,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -122.17846946744248
         ],
         "heading": 0,
         "meshes": 5,
@@ -384,31 +517,127 @@
         "bounds": {
           "min": [
             -92.05999755859375,
-            -1,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
             -91.5999984741211
           ],
           "max": [
             92.05999755859375,
-            51.400001525878906,
+            235.9000015258789,
             103.19999694824219
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ba34c58e-c1e5-4e9b-baf6-3eaa1d6be3f1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6dcc0d42-fc50-4a95-b1c2-4c9a6ab39486"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
         },
         "loads": [
           "molen.worldgen.structure.iqbal_stadium_faisalabad"
         ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 12614
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:0ab300126053152247539d195735e7c3db2c5138d565fa5f3af60762d9f7c98a",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
+        "mode": "geographic-flat-terrain",
+        "placementId": "iqbal.stadium.faisalabad",
+        "position": [
+          -128,
+          0,
+          -122.17846946744248
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 12612,
+        "bounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
+            -91.59999923733994
+          ],
+          "max": [
+            92.05999755859375,
+            235.89999389648438,
+            103.1999942776747
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.05999755859375,
+            183.5,
+            -91.5999984741211
+          ],
+          "max": [
+            92.05999755859375,
+            235.9000015258789,
+            103.19999694824219
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05"
+        },
+        "loads": [
+          "molen.worldgen.structure.iqbal_stadium_faisalabad"
+        ],
+        "selectionBounds": [
+          73.08447888452116,
+          31.43262285302969,
+          73.0871741154788,
+          31.43492254143987
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "iqbal.stadium.faisalabad"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1
         },
         "draws": 6,
         "renderedTriangles": 12614

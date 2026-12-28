@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jacques_cartier_bridge",
+  "kind": "static-structure",
+  "title": "Jacques Cartier Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jacques_cartier_bridge",
+        "output": "assets/places/f2/f25/jacques_cartier_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d37833fb471fb17395237364465b1c468f8d11adfa6ce320994f3167c39c5345"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jacques_cartier_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.verona_scaliger_bridge",
-  "inputHash": "sha256:89044f055698f2feedc608554b8f260b9c31a1d52d6b2211fbcff0b3c6d94c63",
-  "sourceHash": "sha256:fff48af92fe4d382c1cde1cda46c32a733b4748bbd2cf44ffe484ac4aa866675",
-  "runtimeHash": "sha256:d6110e6af7978b9d4644a2626d8cec87f809b3b59f2daf15127b139a138d7588",
+  "inputHash": "sha256:904533af9fd5900309dc50ec896e238d06cb5e84d1d22f1fcf3ef04a7c1f5130",
+  "sourceHash": "sha256:f6ca12200bff0000f1867b07a0d3f90279d9997205f189b8402a017b41eb2573",
+  "runtimeHash": "sha256:f4c66212290ff8d7d39161f32c898437fee9720dfc6114ec81ec0d7b6249cdc9",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:68e145e540a58d84125cf212bf7197f957375c24733b0081514047530014edb8",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:1b8c29f36712966ee9670d2d2d97295615d37c4c112a60c599e0b3d83e6b9d41",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:40a9e7c8b9050088a9b2dff883af89a8ad6b5899c6fbabf637275a36b1cdd113",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
       "path": "materials/brick.matgraph.json",
@@ -35,51 +37,71 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:20006f94e5f67b2cb6267410a654235847a865d0ca3d145eba07278c3012ae0b",
+      "hash": "sha256:a11f46db8eec6a380437610d4603e89f97ecbfd675c1bfe691081499a0171985",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -88,56 +110,76 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:6f9600591b2c7f87b5d9d69e33c0e03779a9e500f52b5d6e9172e1d5bce61818",
+      "hash": "sha256:fc12589a426190654664dad230fb6748864609b415e203012a7dbbcf14c89f1e",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -146,56 +188,76 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:2669202e1e81e6c535942642067ea2c23cd3f43c451e0894165ae9dd38673321",
+      "hash": "sha256:436e707ecd953453cb5464803d8e7409d82899d18a0747478329e7d4e4303804",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -204,56 +266,76 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6295447902c6962b5fe075cf17d841ffa3ab885e1f6c5f6dde0294ddcf7813c1",
+      "hash": "sha256:686c58e0e5519d512164345b56275a5a4daec5bfe03599fd355f28964a65d22f",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -262,12 +344,12 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/three-arches-from-the-east-bank.png",
-      "hash": "sha256:c4ba8d9a00675b4a5ac0213ed638be991113dacbbb364c661f375b864a85892e",
+      "hash": "sha256:d055dbf8ce5a3743aa5262a832ff7c3027f50740315bac96c768b7ae74e8a0b0",
       "camera": {
         "name": "three-arches-from-the-east-bank",
         "position": [
@@ -284,44 +366,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -330,12 +432,12 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/pointed-piers-from-upstream.png",
-      "hash": "sha256:4e0a4eab8377b58ace4a724caa31aff45b27f29704680c559680e4ac35b8fd67",
+      "hash": "sha256:ee060223dfcb1a4297af1e1e173134314ab0fbe6603354231608f151b68c6378",
       "camera": {
         "name": "pointed-piers-from-upstream",
         "position": [
@@ -352,44 +454,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -398,12 +520,12 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/merlons-and-ring-from-the-north-bank.png",
-      "hash": "sha256:c08d91f0a28ac3e476fe0987db9248ce1a585fec9b680692c99c717cdfff2af6",
+      "hash": "sha256:b3f993e14b085fbda6179c75d610fc248aeab1def2d28a70fdf292b2adca614a",
       "camera": {
         "name": "merlons-and-ring-from-the-north-bank",
         "position": [
@@ -420,44 +542,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -466,12 +608,12 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/walkway-between-the-battlements.png",
-      "hash": "sha256:c74ea3cd8746332467844beab34d4a899826f04f5b6d6b7fa86a9e085849171c",
+      "hash": "sha256:579643b9248fb51de9cebeae23ad51b1e6dfc0bf375b4f0045d293c9b15143c2",
       "camera": {
         "name": "walkway-between-the-battlements",
         "position": [
@@ -488,44 +630,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -534,12 +696,12 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
       }
     },
     {
       "path": "shots/shared/deck-and-landings-from-above.png",
-      "hash": "sha256:24492fdf45aa65eb5c549e2e74b26d7d4b4856d0a5a993abed80c3bfd02050d9",
+      "hash": "sha256:3c7bb4d3ed80fea74733bc9efff2a3413e36d5cf75c558aa85b4b097049922fc",
       "camera": {
         "name": "deck-and-landings-from-above",
         "position": [
@@ -556,44 +718,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.verona_scaliger_bridge",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
         "position": [
           0,
-          0,
+          64.5,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 11079,
+        "triangles": 11751,
         "bounds": {
           "min": [
             -13.624162673950195,
-            -13.029999732971191,
+            51.47000026702881,
             -62.37825012207031
           ],
           "max": [
             10.128984451293945,
-            5.760738372802734,
-            61.98451232910156
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "91e861da-257a-4338-9945-6da34be9af0f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e770845c-010d-46bd-8c26-b5edb4ceb3aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96f1ef7e-2994-44e0-a9b3-0e15c5a54b29",
-          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "1b898b9e-3fcf-4f5a-a529-a8395bb893bf",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "abf908c4-d783-4601-8912-0a6432db5b2e"
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
         },
         "loads": [
           "molen.worldgen.structure.verona_scaliger_bridge"
         ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -602,7 +784,85 @@
           "molen.worldgen.material.stone_limestone_weathered": 1
         },
         "draws": 6,
-        "renderedTriangles": 11081
+        "renderedTriangles": 11753
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:07bc748a78a570bf3b5b41502a21cfea9e9c0d4ab50ac3ffb28d02435521690b",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.verona_scaliger_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "verona-scaliger-bridge",
+        "position": [
+          0,
+          64.5,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 11751,
+        "bounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -13.624162673950195,
+            51.47000026702881,
+            -62.37825012207031
+          ],
+          "max": [
+            10.128984451293945,
+            70.26073837280273,
+            70.91218566894531
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick": "8d4bf0b9-1d9d-4e02-9e2d-9d0f0f27319e",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a8895113-b15b-4726-b8b1-685f1b708d1f",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d8f23d30-de59-4084-adb2-70e004187a6d",
+          "worldgen:matgraph:molen.worldgen.material.stone_checker_fine": "7a30165e-b020-4042-8bb6-a91e15e60245",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "24d5dabb-6bd4-4d7c-8182-c326e658d65f"
+        },
+        "loads": [
+          "molen.worldgen.structure.verona_scaliger_bridge"
+        ],
+        "selectionBounds": [
+          10.985599047676336,
+          45.43926894631301,
+          10.988876589183617,
+          45.44156863523167
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "verona-scaliger-bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_checker_fine": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 11753
       }
     }
   ],
@@ -612,7 +872,10 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": false,
+    "visibleCapped": true,
     "unchanged": true
   },
   "errors": [],

@@ -1,4 +1,5 @@
 /** 'old_hermitage': Old (Great) Hermitage river facade, low green roof and covered canal arch. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -67,10 +68,10 @@ function build(out, detail) {
   };
   buildOldHermitage(emit, detail, r);
 }
-export const buildOldHermitageSkyline = (o) => build(o, 0),
-  buildOldHermitageDistrict = (o) => build(o, 1),
-  buildOldHermitageStreet = (o) => build(o, 2),
-  buildOldHermitageCloseup = (o) => build(o, 3);
+export const buildOldHermitageSkyline = layered((o) => build(o, 0)),
+  buildOldHermitageDistrict = layered((o) => build(o, 1)),
+  buildOldHermitageStreet = layered((o) => build(o, 2)),
+  buildOldHermitageCloseup = layered((o) => build(o, 3));
 export const oldHermitageStudy = {
   id: 'old_hermitage',
   key: 'old_hermitage',
@@ -80,7 +81,7 @@ export const oldHermitageStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildOldHermitageCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -2,11 +2,11 @@
   "id": "airside_kai_tak",
   "title": "AIRSIDE",
   "category": "skyscraper",
-  "visualBrief": "A 213 m folded blue-glass tower and lower joined volume that step through planted terraces into a broad multi-level station podium.",
+  "visualBrief": "Daylight shows blue-grey reflective glass articulated by thin vertical metal fins, a dark entrance and a high horizontal shadow band. Retain muted slate glazing under the bright edge.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately north across the station and plaza front",
-    "front": "+Z approximately east toward Kai Tak MTR public arrival",
+    "longitudinal": "+X east",
+    "front": "+Z south toward the stepped lower wings",
     "origin": "Grade beneath the mapped AIRSIDE commercial building center"
   },
   "facts": {
@@ -17,20 +17,25 @@
     "interconnectedVolumes": 5
   },
   "geographic": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       114.19803,
       22.33086
     ],
-    "heading": 1.62,
+    "heading": 0,
+    "source": "https://www.openstreetmap.org/way/1212412229",
+    "bounds": [
+      114.19725308,
+      22.33009643,
+      114.19880692,
+      22.33162357
+    ],
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1212412229",
-    "note": "Commercial building way 1212412229 supplies the development center, close to the overlapping retail plot point. The station lies approximately east, used for the +Z arrival-side draft orientation. Tower offsets, terraces and footprint remain approximate; terrain tile 15/26778/14297 is absent locally."
+    "note": "The tower occupies the northeast part of AIRSIDE. Use the footprint of office part 903684318, the 83 and 93 m wings and the retail levels at 10, 31 and 35 m. The model uses east and south as its horizontal axes. The two center samples are 4.76 and 4.94 m. Round to 5 m for the entrance level."
   },
   "limitations": [
-    "The published tallest tower height is modeled at 213 m. Auxiliary volume height, clearances, roof setbacks and exact folded façade geometry are inferred from export-scale elevations and photographs.",
-    "The immediate retail station podium and garden are modeled. MTR train infrastructure, nearby river edges and other buildings are outside the asset.",
-    "Native fit and entrance or station plaza thresholds remain pending."
+    "Use the heights on the building parts and round map vertices to the nearest meter. Join smaller pieces at the same level and bridge the minor recesses in the base. Space the office courses at about 4.25 m and vertical ribs at about 2 m.",
+    "Approximate exterior. Interior rooms, signs and adjoining street furniture are omitted."
   ],
   "documents": [
     "geometry-review.md",
@@ -51,46 +56,60 @@
   },
   "cameras": [
     {
-      "name": "planted-podium-and-arrival",
+      "name": "south-terraces",
       "position": [
-        99,
-        28,
-        103
+        61,
+        100,
+        181
       ],
       "lookAt": [
-        -11,
-        24,
-        15
-      ],
-      "fov": 52
-    },
-    {
-      "name": "folded-tower",
-      "position": [
-        -120,
-        139,
-        152
-      ],
-      "lookAt": [
-        4,
-        110,
+        16,
+        45,
         0
       ],
-      "fov": 48
+      "fov": 55
     },
     {
-      "name": "stepped-crowns-and-terraces",
+      "name": "office-tower",
       "position": [
-        -128,
-        233,
-        -112
+        -225,
+        106,
+        -309
       ],
       "lookAt": [
-        0,
-        117,
-        2
+        25,
+        103,
+        -42
       ],
-      "fov": 55
+      "fov": 46
+    },
+    {
+      "name": "stepped-crowns",
+      "position": [
+        217,
+        336,
+        174
+      ],
+      "lookAt": [
+        19,
+        116,
+        -32
+      ],
+      "fov": 53
+    },
+    {
+      "name": "retail-entrance",
+      "position": [
+        68,
+        4,
+        67
+      ],
+      "lookAt": [
+        49,
+        4,
+        33
+      ],
+      "fov": 63
     }
   ]
 }

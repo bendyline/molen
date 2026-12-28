@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The present city grade and historic street registration establish the exterior site. Exact elevations, roof ornament, upper rooms and structural detail of the train shed are approximate. The standalone garages, gardens and rolling stock are outside the modelled complex.
 
-Build: `node content/worldgen/source/places/9q/9q9/key_route_inn/models/generate-key-route-inn.mjs`. Add `--check` to verify exact regeneration. 16409 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q9/key_route_inn/models/generate-key-route-inn.mjs`. Add `--check` to verify exact regeneration. 17850 triangles; 7 materials; no embedded photographs.

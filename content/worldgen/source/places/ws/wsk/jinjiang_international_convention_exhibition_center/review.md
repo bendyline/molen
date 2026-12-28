@@ -1,14 +1,7 @@
-# Jinjiang International Convention and Exhibition Center geometry review
+# Jinjiang International Convention and Exhibition Center site review
 
-Reviewed offline on 2026-12-01. The oblique and overhead views show four staggered hall blocks in two wings, angular light-metal roof fields and the central connector. Street views show dark glazed frontage, the broad north registration hall and attached gold-edged folded canopy. The hall plinths contact local Y=0.
+Follow the three main exhibition hall footprints on OSM ways 1597268489 through 1597268491. Center the public concourse between the two wings south of the avenue.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 822 | Four halls, folded roofs and central linking spine |
-| District | 3,210 | Further horizontal glazing divisions and lower bands |
-| Street | 6,246 | Finer frontage and repeated roof seams |
-| Closeup | 8,166 | Narrower façade panel rhythm across all hall blocks |
+Use OSM A, B and C hall footprints. Divide B near its midline to express the four published exhibition zones. Estimate the folded roofs at 14.5 to 17.5 m above grade from the published 12 m interior clearance and roughly 18 m overall height. Use dark gray for the broad roof fields, pale metal for the brighter strips and a generic blue gray for the recessed glazing. The 10 m views cannot resolve individual seams, lobby screens or doors.
 
-The master regenerates byte-for-byte. The master and four tiers passed import and hash verification. The isolated scene validates and runs for 30 ticks. Concrete and painted metal use shared surface graphs. Browser material evaluation remains open.
-
-The draft coordinate is a low-confidence parcel search reference. The venue address and municipal records place the venue in Xiyuan south of Bolan Avenue and the adjacent school on the north side. The named building center, exact bearing, venue boundaries and terrain contact require confirmation before the model can be placed.
+Use 22 m for the hall floors near the typical central reading of 21.5 m. Follow the mapped hall extents, then ease over about 90 m to a neighborhood mean of the surrounding open terrain to soften the existing steep banks. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

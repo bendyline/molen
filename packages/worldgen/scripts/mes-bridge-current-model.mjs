@@ -8,13 +8,9 @@ import { structureSourcePath } from './structure-source-paths.mjs';
 
 const frame = JSON.parse(readFileSync(structureSourcePath('mes_bridge', 'map-frame.json')));
 const relief = JSON.parse(readFileSync(structureSourcePath('mes_bridge', 'terrain-grid.json')));
-const surfaceMeans = JSON.parse(
-  readFileSync(structureSourcePath('mes_bridge', 'surface-means.json')),
-);
 const { arches, deckProfile, baseProfile } = mesStudy.reconstruction;
 const grey = [0.57, 0.568, 0.517],
   pale = [0.69, 0.679, 0.605];
-const means = surfaceMeans;
 export const mesCurrentSurfaces = {
   roughstone: { graph: 'stone_drywall', slot: 'foundation', roughness: 0.98, metallic: 0 },
   stone: { graph: 'stone_granite', slot: 'wall', roughness: 0.9, metallic: 0 },
@@ -51,7 +47,7 @@ export function mesGround(x, z) {
     (h(ix, iz + 1) * (1 - tx) + h(ix + 1, iz + 1) * tx) * tz
   );
 }
-function quad(out, component, points, color, flat) {
+function quad(out, component, points, color, _flat) {
   const p = points.toReversed();
   for (const indices of [
     [0, 1, 2],
@@ -59,12 +55,12 @@ function quad(out, component, points, color, flat) {
   ]) {
     const triangle = indices.map((i) => p[i]);
     out.addTriangle(
-      flat ? 'flat' : component,
+      component,
       'palette:#ffffff',
       triangle,
       normalFor(...triangle),
       triangle.map((p) => [p[0], p[2]]),
-      flat ? color.map((v, i) => v * means[component][i]) : color,
+      color,
     );
   }
 }

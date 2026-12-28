@@ -1,0 +1,429 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.crypto_com_arena",
+  "inputHash": "sha256:cf666fe167de6e479d56a3912ad6137974408ada2d672eb998b27d75691924dd",
+  "sourceHash": "sha256:b6268e2a0920b0321322c97a3161557e629a9b381dfe2ed7daa8c92fed3721e4",
+  "runtimeHash": "sha256:49952478057224110dc67f8de002feaacc00bf0233c918c506d69ea940ecdfd3",
+  "placementHash": "sha256:272cc6b7d8a6eace687a38e7035e7d4a3b3096fa7dac566409585a812f4989ac",
+  "entry": {
+    "id": "crypto.com.arena",
+    "title": "Crypto.com Arena",
+    "asset": "molen.worldgen.structure.crypto_com_arena",
+    "anchor": [
+      -118.2671,
+      34.04306
+    ],
+    "heading": 0.918043,
+    "datum": "sea-level",
+    "elevation": 73.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q186080",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -91,
+          5
+        ],
+        [
+          -90.3,
+          -17.3
+        ],
+        [
+          -85,
+          -30
+        ],
+        [
+          -76.5,
+          -41
+        ],
+        [
+          -75.5,
+          -55
+        ],
+        [
+          -60,
+          -71
+        ],
+        [
+          -46.5,
+          -80
+        ],
+        [
+          -29,
+          -87.6
+        ],
+        [
+          -6,
+          -91.9
+        ],
+        [
+          11.5,
+          -91.9
+        ],
+        [
+          24,
+          -87
+        ],
+        [
+          38,
+          -79.2
+        ],
+        [
+          47,
+          -69.5
+        ],
+        [
+          54,
+          -65
+        ],
+        [
+          63.3,
+          -50.6
+        ],
+        [
+          70,
+          -38.8
+        ],
+        [
+          74.4,
+          -27.3
+        ],
+        [
+          82.5,
+          -12
+        ],
+        [
+          86.5,
+          5
+        ],
+        [
+          88.5,
+          24
+        ],
+        [
+          90.5,
+          31
+        ],
+        [
+          94.5,
+          45.5
+        ],
+        [
+          108,
+          48
+        ],
+        [
+          119.8,
+          54.2
+        ],
+        [
+          130,
+          60
+        ],
+        [
+          139,
+          69
+        ],
+        [
+          139,
+          79.5
+        ],
+        [
+          24,
+          79.5
+        ],
+        [
+          -36,
+          76.5
+        ],
+        [
+          -47,
+          73.5
+        ],
+        [
+          -60,
+          64.5
+        ],
+        [
+          -68.5,
+          57
+        ],
+        [
+          -76,
+          47
+        ],
+        [
+          -81,
+          43
+        ],
+        [
+          -87,
+          27.7
+        ],
+        [
+          -90,
+          14
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -118.2681066,
+      34.042246,
+      -118.2655001,
+      34.0438013
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/",
+    "note": "Origin near the middle of the bowl, +Z south-east over Figueroa Street, +X to Star Plaza (heading 52.6 degrees). Walls stand where the lidar survey has them; the outline also takes the mapped building, drawn a few metres off. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0.918043,
+    "anchor": [
+      -118.2671,
+      34.04306
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -59.95,
+          -56.37,
+          -1.6,
+          -0.82,
+          -0.8
+        ],
+        [
+          -71.6,
+          -29,
+          -1.6,
+          -0.82,
+          -0.84
+        ],
+        [
+          -76.4,
+          -22.8,
+          -1.6,
+          -0.83,
+          -0.84
+        ],
+        [
+          -54.11,
+          -62.21,
+          -1.6,
+          -0.84,
+          -0.81
+        ],
+        [
+          -67.6,
+          -47.8,
+          -1.6,
+          -0.84,
+          -0.81
+        ],
+        [
+          -70.4,
+          -33.7,
+          -1.6,
+          -0.84,
+          -0.83
+        ],
+        [
+          -67.05,
+          -47.37,
+          -1.6,
+          -0.85,
+          -0.82
+        ],
+        [
+          -77.8,
+          -17.5,
+          -1.6,
+          -0.86,
+          -0.84
+        ],
+        [
+          -66.2,
+          -46.5,
+          -1.6,
+          -0.86,
+          -0.83
+        ],
+        [
+          -68.4,
+          -39,
+          -1.6,
+          -0.86,
+          -0.85
+        ],
+        [
+          -82.8,
+          -9.98,
+          -1.6,
+          -0.89,
+          -0.81
+        ],
+        [
+          -83.5,
+          -10,
+          -1.6,
+          -0.89,
+          -0.81
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -0.79839449999713,
+          "half": -1,
+          "probes": 128,
+          "below": 128,
+          "maxEmbed": 1.5942215504862816,
+          "minY": 71.9000015258789
+        },
+        {
+          "maxGap": -1.069458030294527,
+          "half": 1,
+          "probes": 181,
+          "below": 181,
+          "maxEmbed": 2.5742969748612268,
+          "minY": 71.9000015258789
+        }
+      ],
+      "base": 73.5,
+      "baseR": 73.5,
+      "structure": 73.5,
+      "modelMin": 71.9000015258789,
+      "modelMax": 116.69999694824219,
+      "planetGaps": [
+        -2.5879702077245383,
+        -1.3813949103230243,
+        -0.8200691057318181
+      ],
+      "regionalGaps": [
+        -2.5742969748612268,
+        -1.3508058941570198,
+        -0.7983841616323843
+      ],
+      "baseVertices": 969,
+      "mappedParts": 8,
+      "nearby": 47
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5618,
+          "z": 13084
+        },
+        {
+          "level": 15,
+          "x": 5618,
+          "z": 13085
+        },
+        {
+          "level": 15,
+          "x": 5619,
+          "z": 13084
+        },
+        {
+          "level": 15,
+          "x": 5619,
+          "z": 13085
+        }
+      ],
+      "gridHash": "sha256:dafc694c4af6780cbbf961d68b76b8342eea510c01628b4b5e795c7d42c56acf",
+      "withinFiveCentimetresOrBelow": 161,
+      "count": 161,
+      "largestSignedDeltaMetres": -0.82
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5618-13084",
+      "hash": "sha256:f5e7ef46a15e3df403862d81c355e38b78019fdb5e90a8e3f4762fae91c0317b"
+    },
+    {
+      "path": "hd-15-5618-13085",
+      "hash": "sha256:1f0ffa05b668713b8a643bd229b29aab2691017892b3392ec0d3238d7cdb0a82"
+    },
+    {
+      "path": "hd-15-5619-13084",
+      "hash": "sha256:ea84763abd9ed3a49bdfeca83140ef7d92c52ba1b641e84f2d6920710a52d76a"
+    },
+    {
+      "path": "hd-15-5619-13085",
+      "hash": "sha256:59187ccfb4870d968349cdf8edf0b1a8e606c63dec0843aef520a4c1b52c869e"
+    },
+    {
+      "path": "world-13-1404-3271",
+      "hash": "sha256:00da221958fa7b583e7eaebd1935e892866f7a6bf83e952f2ed60b7ecb3c0a98"
+    },
+    {
+      "path": "terrarium-14-2809-6542",
+      "hash": "sha256:8013080fd127916432f04f9363bde473b676f6be326bd1604417614b36e47ff5"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:979a772b4e84a62fa49dfd52a2efe6f669d7f3fa6e60902ed218dc86adb55bf9",
+      "camera": {
+        "eye": [
+          0,
+          873.5,
+          0
+        ],
+        "look": [
+          0,
+          90.78,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3ec0b98a3ebccfd32ac6f820760dbca6267bf1a81d07de9b752b09ee8617a207",
+      "camera": {
+        "eye": [
+          462.4571536991134,
+          280.6008,
+          120.61281576165355
+        ],
+        "look": [
+          0,
+          90.78,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b6d450a80852e83702d7fe04cc023b8f1fb54fd3ca81338c602c5bc7ba30c2ab",
+      "camera": {
+        "eye": [
+          -462.4571536991134,
+          280.6008,
+          -120.61281576165355
+        ],
+        "look": [
+          0,
+          90.78,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The entrance looks across Figueroa and the extension points toward Star Plaza. Towers mask one approach, so I used the opposite view and plan to check the footprint. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

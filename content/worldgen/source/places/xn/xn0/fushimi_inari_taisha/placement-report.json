@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fushimi_inari_taisha",
-  "inputHash": "sha256:a999e1bc2b312b6755fb9b7aacd78050fd9f553d4849e4c7ce6dd7287164088f",
+  "inputHash": "sha256:ba12c166e6c5be41d2d96765b8a27a85f24512b66354bfd53e5343eccce0c338",
+  "sourceHash": "sha256:278cc2e6ca53a44c620b1061961af76145dc886ae42407c786bff1c00f8bb6e1",
+  "runtimeHash": "sha256:30e11f5d29ca053d04f1b7d5e304c38611ad0d4b83eee3d06d5ed3bba5d3830a",
   "placementHash": "sha256:2e2a2165b5e555c779b863ab4ac992c786eea12be3c6bba4ed59a2acf3760d1e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fushimi.inari.taisha",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "fushimi.inari.taisha",
     "title": "Fushimi Inari-taisha",
@@ -306,5 +314,213 @@
     "source": "https://www.openstreetmap.org/#map=18/34.96720/135.77290",
     "note": "The main court from the second torii to the back of the main hall, and a strip along the two rows of the Senbon torii, which stand on the World's own ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:6ee29624ff45c02d064e953d3812317fd22d7bdf11dec3e016e475cacb5df83c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:d15dfd8255136c95cb6af8a5318642bbc568bb578384d2179b068d48577aceef",
+          "camera": {
+            "eye": [
+              0,
+              3545.9,
+              0
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c396de5a6fb96d8514f69f4e02b812ac21d3743aca0f2e0fe0a3e980a493d72d",
+          "camera": {
+            "eye": [
+              -681.1717406188371,
+              375.2478,
+              337.1356616837555
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e9d00ab3ee89491dc7f3ede37c565150fde69de5bfd60eacd1db3c1e58c9c126",
+          "camera": {
+            "eye": [
+              681.1717406188371,
+              375.2478,
+              -337.1356616837555
+            ],
+            "look": [
+              0,
+              73.38,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:fe39b0757a377b5ea8ebb4f8429d53aa578980a329159f8c53b8460ef4983a46",
+          "camera": {
+            "eye": [
+              -96.98489700721915,
+              79.9,
+              -29.050469058159663
+            ],
+            "look": [
+              0.4953575295434162,
+              48.9,
+              7.9846490791971965
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:10990b9bf2d7e0a9c5601697ca62d6dc15680c328a64fe93e002a702391d2dce",
+          "camera": {
+            "eye": [
+              -62.25254851093583,
+              47.9,
+              -2.1494659554364213
+            ],
+            "look": [
+              -19.590104550835427,
+              50.9,
+              7.226880633256438
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1b82cfef1bfe4fc42a4171e8499270978c1aea8ac8f268c89bde71088ffbeb02",
+          "camera": {
+            "eye": [
+              -16.246441226417367,
+              71.9,
+              61.12326191783751
+            ],
+            "look": [
+              28.193950541961897,
+              49.9,
+              2.2585731861966414
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:ed078f23aa9e60fe940f76a471e530f65b075258ac74be0e935dfcc64fc094ba",
+          "camera": {
+            "eye": [
+              142.208146533668,
+              87.9,
+              31.254488628976198
+            ],
+            "look": [
+              193.47443648489488,
+              66.9,
+              50.11628903712214
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:967db16a5837980cc0ce0f00b19aca8d402f68dfe821f499c790e83f11784efd",
+    "features": [
+      "way 105449733",
+      "way 105449674",
+      "way 105449716",
+      "way 899425893",
+      "way 105449708",
+      "way 305214371",
+      "way 952815193",
+      "way 105449723",
+      "way 1287564336",
+      "way 305214596"
+    ],
+    "base": 45.9,
+    "baseR": 45.9,
+    "structure": 45.9,
+    "contacts": [
+      {
+        "maxGap": 0.5619891267335788,
+        "half": -1,
+        "probes": 72,
+        "below": 51,
+        "maxEmbed": 4.609984905804595,
+        "minY": 41
+      },
+      {
+        "maxGap": 0.7397296413050753,
+        "half": 1,
+        "probes": 218,
+        "below": 90,
+        "maxEmbed": 4.6099962103842245,
+        "minY": 40.900001525878906
+      }
+    ],
+    "planetGaps": [
+      -4.6099962103842245,
+      0.411012333113149,
+      1.1417058233087118
+    ],
+    "regionalGaps": [
+      -4.6099962103842245,
+      0.411012333113149,
+      1.1417058233087118
+    ],
+    "grades": [
+      {
+        "name": "fushimi-inari-taisha-courts",
+        "hash": "sha256:e08ef315b54c1d0be44d347051f1a44f5137466f51993b80101682af50ccfb2b"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28742-12982",
+      "hash": "sha256:485f43d02049ec550901258915c81450b87e2e43bfaf2690dd9c37ab3936853e"
+    },
+    {
+      "path": "hd-15-28742-12983",
+      "hash": "sha256:7a4ee6eb01735abe1c84fe6dc38f5a4a1fafee5f7c41d2dd69e23760f7daaf5c"
+    },
+    {
+      "path": "world-13-7185-3245",
+      "hash": "sha256:c062c3817f41ad1840c3b0e8e4698645324011f7285bbc5fac9bf0e0a23bb846"
+    },
+    {
+      "path": "terrarium-14-14371-6491",
+      "hash": "sha256:4c7db4e02f268a491f02ddb91e47a3a0a79a0ffbee461234cfbd26766e29eb1c"
+    }
+  ],
+  "notes": "The second torii, stepped court and raised inner terrace run east, with the twin rows beyond. The wall and stair samples above terrain are supported by the lower plinths."
 }

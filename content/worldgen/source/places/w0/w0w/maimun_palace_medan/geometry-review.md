@@ -1,11 +1,19 @@
-# Maimun Palace exterior review
+# Maimun Palace review
 
-The long yellow facade, dark roofs and three raised entrance crowns hold across the four levels. Individual arch openings and shaded green-gray fittings remain legible at street distance. The ministry survey’s 75.5 m width and 14.4 m overall height set the model bounds.
+Reviewed 2026-12-26.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The 75.5 m main front and 14.4 m top are published dimensions. Paired arcades follow the staggered side galleries. Three dark caps and a raised central stair mark the arrival. The rear walls are schematic. The small spires and gallery carvings seen in the open photographs are reduced to plain trim and finials.
 
-Source hash sha256:0ee1f8700aa474c92b37749d1eda67eca0ff393b0ca26bc0587676732293c6f5
+The daylight forecourt views show buttery yellow upper walls, cream rails, green trim and dark cap roofs. In direct sun the warm plaster and pale railings stand out from the green-black recesses. The side roofs use a muted brown-gray to keep the front caps distinct.
 
-Staged runtime hash sha256:0d846f618d6475592886881f4b5379076d107beb4cab35793e0a46524ee53031
+The skyline retains the staggered ends, caps and central steps. District adds the second row of arcade openings. Street and closeup use the same finer balcony rails and arch moldings.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+OSM way 289494045 is tagged as a castle and museum and has no matching extruded building on this tile. The magenta plan traces its raw OSM nodes. Aligning the long wings gives 1.7758 radians, with the central stair projecting into the east forecourt. The northern rear return steps in about 2 m to preserve the small outbuilding where the two map features overlap. No HD buildings were removed. The 27.8 m grade meets the steps and gallery foundations on both grids within 1.9 mm. No other catalog anchor falls within 200 m. No mapped water was present in the sampled square.
+
+## Limits
+
+The smaller northern gallery steps around a mapped rear outbuilding. The arcades and shaded windows group repeated openings. The 75.5 m width and 14.4 m height are published dimensions.
+
+The base level is a local terrain estimate. The mapped ground and steps simplify actual access levels.
+
+See the image credits and observations in [qa.json](qa.json).

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chateau_d_azay_le_rideau",
   "inputHash": "sha256:2390c0f27635bf5e0714f8a439fbd3eb36e9c80b7cd34fbd368c3cc066f59e32",
+  "sourceHash": "sha256:1e03297647aab693cab90038fd252d60d284a537e0b9415e6d654d7dcbce536d",
+  "runtimeHash": "sha256:b74a362896423bdfe0278b15de202039d8b071130f3d7b6d4dd40cbc7c0c0b15",
   "placementHash": "sha256:cfbed04c31b0c084d377f179d3376644a227e0d32de9d928ce4afacd2b8872c8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chateau.d.azay.le.rideau",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "chateau.d.azay.le.rideau",
     "title": "Château d'Azay-le-Rideau",
@@ -244,5 +252,186 @@
     "source": "https://www.openstreetmap.org/way/70020621",
     "note": "Y = 0 is the river (42.0 m NGF), set on the level the World draws the river at beside the château (about 44.0 m plus the drawn water's 0.65 m); walls run 3 m below it. The river bed round the island and the banks are graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e5e47cb0501fea89f0822542821dd203be9ed10452554a08cc2fdf50831c8c7b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3ff49208960de69f2abdddb124d416869d3fb412989fb00ed5f1f6046033e5c5",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:459cbff86b70568a4651470d2172704ca1fdafe0fad0a3ddf56f73f263b46f15",
+          "camera": {
+            "eye": [
+              -17.38145750506545,
+              164.0206,
+              274.92281749894755
+            ],
+            "look": [
+              0,
+              54.61,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2c41f5a54c5265d8f7f2acde58d4cfd0ce6dd2d71d0ed0da2c228b199daee2dc",
+          "camera": {
+            "eye": [
+              0,
+              844.65,
+              0
+            ],
+            "look": [
+              0,
+              54.61,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2ca048e9d5c80e9a897961dc3555e01e47929e9be750bec7910cc394f7165224",
+          "camera": {
+            "eye": [
+              -17.38145750506545,
+              164.0206,
+              274.92281749894755
+            ],
+            "look": [
+              0,
+              54.61,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ce0d42bf2aa6c70b6b245c281300fac7108e8101f4ed6b9abd321b26b9e6527b",
+          "camera": {
+            "eye": [
+              17.38145750506545,
+              164.0206,
+              -274.92281749894755
+            ],
+            "look": [
+              0,
+              54.61,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:baf37d676ffaeee361d2b42f3b3798bf3d3a6c8a62fcc6b0970a85c0e2c2b2a6",
+    "waterHash": "sha256:037a8de5d51bf279ef7c425aacaac6d67a02485046afdf5a0480cb4a70fafeb2",
+    "waterLevels": [
+      [
+        127672453,
+        44.65
+      ]
+    ],
+    "automaticLevels": [
+      [
+        127672453,
+        48.410769724846794
+      ]
+    ],
+    "base": 44.65,
+    "baseR": 44.65,
+    "structure": 44.65,
+    "contacts": [
+      {
+        "maxGap": -2.1499650478363037,
+        "half": -1,
+        "probes": 28,
+        "below": 28,
+        "maxEmbed": 4.114453128250034,
+        "minY": 41.650001525878906
+      },
+      {
+        "maxGap": -2.1499650478363037,
+        "half": 1,
+        "probes": 66,
+        "below": 66,
+        "maxEmbed": 4.84998095035553,
+        "minY": 41.650001525878906
+      }
+    ],
+    "planetGaps": [
+      -4.84998095035553,
+      -2.1499650478363037,
+      0.9100325107574463
+    ],
+    "regionalGaps": [
+      -4.84998095035553,
+      -2.1499650478363037,
+      0.9100325107574463
+    ],
+    "grades": [
+      {
+        "name": "azay-le-rideau-west-arm",
+        "hash": "sha256:19ab5f8959e5e6d7f7788b76e52c347e499cdb1b2ad1420743c6e6baff53077c"
+      },
+      {
+        "name": "azay-le-rideau-river-bed",
+        "hash": "sha256:8714a14a5425dee4620719f107fafac8dbe5497b833f17732142c5af4fab1306"
+      },
+      {
+        "name": "azay-le-rideau-banks",
+        "hash": "sha256:b42c94afa5d8ec929a6060cb64de0be91dc6256379a8e9d757b69fe466cd4795"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16426-11490",
+      "hash": "sha256:db932ab9d457f03597250e32ebb5426d423f6acc7e7fb3629b118668c369dcca"
+    },
+    {
+      "path": "world-13-4106-2872",
+      "hash": "sha256:ce1207d872a675172eee5414d1984af8bb0768f4841ef8e8f92df94010648a36"
+    },
+    {
+      "path": "terrarium-14-8213-5745",
+      "hash": "sha256:f7da1199a56d201de9dd0ad5f275abb5bc55df6394b145060a08d5bcf3fb9664"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Château d'Azay-le-Rideau. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The two wings follow way 70020621 and the bridge crosses the western arm to the approach. All 94 contacts reach the graded terrain on both grids. The automatic z15 surface on OSM feature 127672453 stood at 48.41 m beside the 46.85 m court. The Earth water setting brings it to 44.65 m, beneath the model’s own water at 44.71 m. The local comparison draws only that arm, without the main river."
 }

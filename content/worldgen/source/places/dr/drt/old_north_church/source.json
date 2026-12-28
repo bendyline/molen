@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_north_church",
+  "kind": "static-structure",
+  "title": "Old North Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_north_church",
+        "output": "assets/places/dr/drt/old_north_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b110c0f89b6010ddc95c96bbe4fc39f8fb5ddc6b82124fbba6b2dd4b6017084"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_north_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

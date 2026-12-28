@@ -1,4 +1,5 @@
 /** Grand Mosque of Paris: six minarets,turquoise dome,petal collar and pointed gables. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1135,10 +1136,11 @@ function build(target, d) {
   gardens(face, d);
   portal(face, d);
 }
+const surfaceOrder = { over: ['trim', 'roof', 'accent'] };
 export const buildParisSkyline = (o) => build(o, 0),
-  buildParisDistrict = (o) => build(o, 1),
-  buildParisStreet = (o) => build(o, 2),
-  buildParisCloseup = (o) => build(o, 3);
+  buildParisDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildParisStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildParisCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 46 });
 export const parisMosqueStudy = {
   id: 'grand_mosque_of_paris',

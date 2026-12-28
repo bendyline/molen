@@ -1,4 +1,5 @@
 /** Holy Sepulchre: mapped church ranges, unequal domes, bell tower and entrance facade. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -18,6 +19,7 @@ const source = new URL(
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
   scope = read('review-scope.json'),
+  // The skyline keeps 60% of the master tint and 40% of the textured surface mean.
   means = read('surface-means.json'),
   floor = frame.reconstruction.churchFloorY;
 const palette = {
@@ -87,7 +89,8 @@ function writer(out, d) {
     let p = polygon.map((v) => v.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((n, v, k) => n + v * direction[k], 0) < 0)
       p = p.toReversed();
-    const color = d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot];
+    const color =
+      d === 0 ? colors[slot].map((v, k) => v * (0.6 + 0.4 * means[slot][k])) : colors[slot];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -416,7 +419,7 @@ function partMass(out, d, b, holes = []) {
         (q) => Math.min(floor - 0.4, holySepulchreGround(...q) - 0.35),
         () => top,
         [h],
-        d === 0 ? colors.stone.map((v, k) => v * means.stone[k]) : colors.stone,
+        d === 0 ? colors.stone.map((v, k) => v * (0.6 + 0.4 * means.stone[k])) : colors.stone,
       );
 }
 function domes(face, d) {
@@ -553,7 +556,7 @@ function belfry(out, d) {
       (q) => Math.min(floor - 0.4, holySepulchreGround(...q) - 0.35),
       () => floor + 28,
       [h],
-      d === 0 ? colors.stone.map((v, k) => v * means.stone[k]) : colors.stone,
+      d === 0 ? colors.stone.map((v, k) => v * (0.6 + 0.4 * means.stone[k])) : colors.stone,
     );
   const plain = writer(out, d);
   hip(
@@ -873,7 +876,8 @@ function build(out, d) {
   );
 }
 export const buildHolySepulchreSkyline = (out) => build(out, 0);
-export const buildHolySepulchreDistrict = (out) => build(out, 1);
+const surfaceOrder = { over: ['roof', 'trim'] };
+export const buildHolySepulchreDistrict = layered((out) => build(out, 1), surfaceOrder);
 export const buildHolySepulchreStreet = (out) => build(out, 2);
 export const buildHolySepulchreCloseup = (out) => build(out, 3);
 export const holySepulchreStudy = {

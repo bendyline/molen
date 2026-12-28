@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tancredo_neves_pantheon",
+  "kind": "static-structure",
+  "title": "Tancredo Neves Pantheon of the Fatherland and Freedom",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tancredo_neves_pantheon",
+        "output": "assets/places/6v/6vj/tancredo_neves_pantheon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c32d6c38b148ef8fab9adffbc4dd9b3a41fedb5de15d32fdcb0a98d55309d5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tancredo_neves_pantheon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.windsor_station_montreal",
+  "kind": "static-structure",
+  "title": "Windsor Station (Gare Windsor)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.windsor_station_montreal",
+        "output": "assets/places/f2/f25/windsor_station_montreal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9885d362db68f95e8b1b8f22a8b741231e8fd773b95ae9044c2dd6ddb5b8b4ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "windsor_station_montreal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

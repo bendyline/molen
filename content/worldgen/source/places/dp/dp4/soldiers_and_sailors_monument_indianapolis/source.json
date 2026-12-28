@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soldiers_and_sailors_monument_indianapolis",
+  "kind": "static-structure",
+  "title": "Soldiers' and Sailors' Monument, Indianapolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soldiers_and_sailors_monument_indianapolis",
+        "output": "assets/places/dp/dp4/soldiers_and_sailors_monument_indianapolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07d092fd3d4534402cb9eb30b3147561bf6caefff7b7788b1c7ca5d7b9b20851"
+      }
+    ],
+    "generators": [
+      {
+        "id": "soldiers_and_sailors_monument_indianapolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

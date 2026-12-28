@@ -414,7 +414,9 @@ const sheets = details.map((_, level) => sheetOf(level));
 function tent(out, level) {
   const { us, vs, grid, at } = sheets[level];
   // Panes, the net in their shadow and, from afar, the seals as one tone.
-  const tone = between(pane, net, [0.62, 0.56, 0.5, 0.45][level]);
+  // The modeled seals already darken the clear panes. Only blend in the
+  // unresolved net, retaining the much lighter acrylic of the master.
+  const tone = between(pane, net, [0.24, 0.16, 0.11, 0.07][level]);
   for (let i = 1; i < us.length; i++)
     for (let j = 1; j < vs.length; j++) {
       const points = [grid[i - 1][j - 1], grid[i][j - 1], grid[i][j], grid[i - 1][j]];

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.safdarjung_tomb_delhi",
   "inputHash": "sha256:f29d2514020c1ea97cc22aff76db4f05ad329de821bddf59b970eacf5720b1b5",
+  "sourceHash": "sha256:195cbd733d7e0a6486baacb626a2dc86c7a96ddcabcf6aef0a6acacb092aea64",
+  "runtimeHash": "sha256:92bb8c3a5bedacf1196b3d4103783fc2a16c4ba837fcf4697df1a850747229ac",
   "placementHash": "sha256:04ce45feb3099f09e9d776002cf1be3272b5967618c29bf545db94f895a8b042",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "safdarjung.tomb.delhi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "safdarjung.tomb.delhi",
     "title": "Tomb of Safdar Jang",
@@ -53,5 +61,213 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped tomb; the podium was not mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "safdarjung.tomb.delhi",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 3.00001,
+    "siteGrades": [
+      {
+        "name": "safdarjung-tomb-delhi-podium",
+        "elevation": 214.4,
+        "gradeHash": "sha256:821536101487f38048f1afeb6ab763ca560d2aba09c879c710edb49f2ab79fc0",
+        "basis": "The World's elevation falls from 219 m north-west of the tomb to 210.5 m south-east of it, a slope the radar took from the trees: the photographs show the arcaded podium standing on a level garden with its four channels in line. The podium and the paving round it are set at 214.4 m, the mean of the World's ground along its edges, and run back to that ground over 7 m, ending before the four mapped channels, which begin 38 m from the middle."
+      }
+    ],
+    "footprintWays": [
+      "way/103602249"
+    ],
+    "siteWidthMeters": 172,
+    "graded": {
+      "base": 214.4,
+      "baseR": 214.4,
+      "structure": 214.4,
+      "modelMin": 213.1999969482422,
+      "modelMax": 253,
+      "planetGaps": [
+        -1.4580579746714193,
+        -0.000014424324035644531,
+        0.04409019577633444
+      ],
+      "regionalGaps": [
+        -1.4580579746714193,
+        -0.000014424324035644531,
+        0.04409019577633444
+      ],
+      "baseVertices": 1356,
+      "footings": [
+        -1.4580579746714193,
+        -1.125126259946228,
+        -1.1153325643058452
+      ],
+      "highestPoint": [
+        -26.848308563232422,
+        26.530227661132812
+      ],
+      "mappedParts": 1,
+      "nearby": 2
+    }
+  },
+  "fixtureHash": "sha256:e9609ae54bf56b0d9b15df05086047483c13604b54a52c7b9bc388af9a712135",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23411-13666",
+      "hash": "sha256:fe44e92986c5958f4117286002519fef84f68e3c6a56066bd7e4ec8042677c9c"
+    },
+    {
+      "path": "world-13-5852-3416",
+      "hash": "sha256:0b166721c10c1548de3960a9ea97dec3fc6858eb37ed0ac056bab044059329d4"
+    },
+    {
+      "path": "terrarium-14-11705-6833",
+      "hash": "sha256:16f44b9750323f809f77b6275634bd6eccd7cca94d01b1a40496535ab1f0e83b"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:af25444acc75062f4d103d09373f2ae663ab37b98d7c7a2f985e5ba8df7a9fcb",
+      "camera": {
+        "eye": [
+          0,
+          1264.4,
+          0
+        ],
+        "look": [
+          0,
+          214.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:60cd095f3c15034d6e5bdf4c8ca4ee1bab43cc509b83a2c61ff92e0e1802af7b",
+      "camera": {
+        "eye": [
+          -68,
+          252.4,
+          95
+        ],
+        "look": [
+          0,
+          230.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:807534ec0594fae08c4fbb17da96ac96bf5437942ab28028a079770d4f16228a",
+      "camera": {
+        "eye": [
+          68,
+          252.4,
+          -95
+        ],
+        "look": [
+          0,
+          230.4,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:6712e301480451f83105ac6c25631d2fd3f2d5288c021f11eedcb6c256edf260",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:c89f3c0100af7c58af2a322967d19fa58df588d62404e0afcc272e04063e6994",
+          "camera": {
+            "eye": [
+              -68,
+              252.4,
+              95
+            ],
+            "look": [
+              0,
+              230.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:63b1891080671fea20da19b888f01b3e9f2f1040502557ac174c5340173ff0e5",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:395b89e445ddabb2d5dcfd729b689d0b0083e4d75fb4928e4c9000490fee619a",
+          "camera": {
+            "eye": [
+              -68,
+              252.4,
+              95
+            ],
+            "look": [
+              0,
+              230.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:6612fb82d23f8c04c64b66456467b4bc62c0a580d2ec72162eee13f5535d81f1",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:eadb7448adbf7447b84b24e54bf48f99a890f17cfc5adf6cbea76334efd2b16a",
+          "camera": {
+            "eye": [
+              -68,
+              252.4,
+              95
+            ],
+            "look": [
+              0,
+              230.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:b8dfe3ac32c916568951e58573a3aec52fd89dcfc52da8231c58d3bc7862f718",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:60cd095f3c15034d6e5bdf4c8ca4ee1bab43cc509b83a2c61ff92e0e1802af7b",
+          "camera": {
+            "eye": [
+              -68,
+              252.4,
+              95
+            ],
+            "look": [
+              0,
+              230.4,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan aligns the tomb with way 103602249 at the three-degree heading and centers its platform on the four garden channels. The podium stays clear of the water. Both terrain grids meet the 214.4 m terrace with the foundation at least 1.11 m below grade. The context layer shows a separate generic roof over part of the northern channel beyond the podium, outside the model. Its footprint and the channel are unchanged."
 }

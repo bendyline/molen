@@ -5,153 +5,407 @@
   "sourceHash": "sha256:7e6f25725b50a948a35984939ebf085fffc6bb69bd98a318017d09642f920ef3",
   "runtimeHash": "sha256:14c08ff8b6bb5dc89b540296a8c8651c1b8fdd413dafbb8049cc159e34f42c93",
   "placementHash": "sha256:d605267b2fb78f98505460b67c420653fc0d80c2cd1c8336ad8916a4e9988938",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "chateau-de-chambord",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "chateau-de-chambord",
-    "status": "preview",
+  "entry": {
+    "id": "chateau-de-chambord",
+    "title": "Château de Chambord",
+    "asset": "molen.worldgen.structure.chateau_de_chambord",
+    "anchor": [
+      1.517028,
+      47.616242
+    ],
+    "heading": 0.7207060929181248,
     "datum": "terrain",
-    "heading": 41.3,
-    "baseElevation": 83.78,
-    "groundAtAnchor": 84.62,
-    "siteGrades": [],
-    "planM2": 8603,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.916,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 0.8,
-      "buildings": [
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        1.517678769094817,
+        47.61574254656249
+      ],
+      "modelHeight": 0,
+      "basis": "Dry paved approach immediately outside the main low enclosure entrance; avoid raised roofs, moat and vegetation."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261012.pmtiles",
+    "note": "Connected native keep/four drums, chapel/royal wings/two tall outer towers, open courtyard and low enclosure/two flat front towers, six restored roof lanterns and central stone lantern. Eight inspected local originals, current2025 aerial and owner plan/restoration controls. Fine details and intermediate heights estimated. Unchanged official IGN RGE ALTI field:25921 provider samples on2m review grid,77.73m dry entrance datum. Effective native resolution and surveyed accuracy unspecified. Original Terrarium baseline retained and rejected because of substantial building/site returns. Bounded preview requires compatible host terrain; default coarse ground compatibility is not certified."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The whole mapped château goes, 144 pieces: the outline (way 240990589, 8,152 m2), the low enclosure (way 963301092), the keep (way 446330002) and every roof, chimney and stair turret mapped as a part. The model has all of them on the same lines, overlap 0.92, centers 0.8 m apart; nothing outside the château is touched. The entrance side to the south-east stands within 0.8 m of the ground, and along the west the ground rises 1.3 to 3 m above the model's zero, so the foot of the west wing is a little buried. At the moat the north tower is wrong: its wall ends 4 m below zero, the ground falls to 5.5 m below, and 34 m of its rim hang, mostly 1.1 m and up to 1.46 m (regional 49 m and up to 1.9 m). That tower needs a foundation about 2 m deeper.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.916,
+        "modelOutsideMapped": 0.07,
+        "centroidOffsetM": 0.8,
+        "buildings": [
+          {
+            "osm": "way/240990589",
+            "id": 35184613079421,
+            "areaM2": 8152,
+            "covered": 0.98
+          },
+          {
+            "osm": "way/963301092",
+            "id": 35185335389924,
+            "areaM2": 3375,
+            "covered": 1
+          },
+          {
+            "osm": "way/446330002",
+            "id": 35184818418834,
+            "areaM2": 2958,
+            "covered": 1
+          },
+          {
+            "osm": "way/446329991",
+            "id": 35184818418823,
+            "areaM2": 915,
+            "covered": 0.95
+          },
+          {
+            "osm": "way/446330007",
+            "id": 35184818418839,
+            "areaM2": 871,
+            "covered": 0.92
+          },
+          {
+            "osm": "way/963301091",
+            "id": 35185335389923,
+            "areaM2": 392,
+            "covered": 1
+          },
+          {
+            "osm": "way/963301090",
+            "id": 35185335389922,
+            "areaM2": 353,
+            "covered": 1
+          },
+          {
+            "osm": "way/1447092929",
+            "id": 35185819181761,
+            "areaM2": 327,
+            "covered": 1
+          },
+          {
+            "osm": "way/963301094",
+            "id": 35185335389926,
+            "areaM2": 310,
+            "covered": 1
+          },
+          {
+            "osm": "way/1056869414",
+            "id": 35185428958246,
+            "areaM2": 310,
+            "covered": 1
+          },
+          {
+            "osm": "way/963301093",
+            "id": 35185335389925,
+            "areaM2": 306,
+            "covered": 1
+          },
+          {
+            "osm": "way/963301165",
+            "id": 35185335389997,
+            "areaM2": 198,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/240990589",
-          "id": 35184613079421,
-          "areaM2": 8152,
-          "covered": 0.98
+          "id": 35184405038311,
+          "osm": "way/32949479",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 16
         },
         {
-          "osm": "way/963301092",
-          "id": 35185335389924,
-          "areaM2": 3375,
-          "covered": 1
+          "id": 35184532612804,
+          "osm": "way/160523972",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 1090
         },
         {
-          "osm": "way/446330002",
-          "id": 35184818418834,
-          "areaM2": 2958,
-          "covered": 1
-        },
-        {
-          "osm": "way/446329991",
-          "id": 35184818418823,
-          "areaM2": 915,
-          "covered": 0.95
-        },
-        {
-          "osm": "way/446330007",
-          "id": 35184818418839,
-          "areaM2": 871,
-          "covered": 0.92
-        },
-        {
-          "osm": "way/963301091",
-          "id": 35185335389923,
-          "areaM2": 392,
-          "covered": 1
-        },
-        {
-          "osm": "way/963301090",
-          "id": 35185335389922,
-          "areaM2": 353,
-          "covered": 1
-        },
-        {
-          "osm": "way/1447092929",
-          "id": 35185819181761,
-          "areaM2": 327,
-          "covered": 1
-        },
-        {
-          "osm": "way/963301094",
-          "id": 35185335389926,
-          "areaM2": 310,
-          "covered": 1
-        },
-        {
-          "osm": "way/1056869414",
-          "id": 35185428958246,
-          "areaM2": 310,
-          "covered": 1
-        },
-        {
-          "osm": "way/963301093",
-          "id": 35185335389925,
-          "areaM2": 306,
-          "covered": 1
-        },
-        {
-          "osm": "way/963301165",
-          "id": 35185335389997,
-          "areaM2": 198,
-          "covered": 1
+          "id": 35184396685397,
+          "osm": "way/24596565",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 7
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184405038311,
-        "osm": "way/32949479",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 16
-      },
-      {
-        "id": 35184532612804,
-        "osm": "way/160523972",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 1090
-      },
-      {
-        "id": 35184396685397,
-        "osm": "way/24596565",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 7
+        "name": "Château de Chambord — terrain beneath the castle",
+        "anchor": [
+          1.517028,
+          47.616242
+        ],
+        "heading": 0.7207060929181248,
+        "bounds": [
+          -104,
+          -66,
+          102,
+          96
+        ],
+        "blend": 32,
+        "elevation": 77.73,
+        "surfaceSpacing": 2,
+        "reference": "© IGN — RGE ALTI; Licence Ouverte / Open Licence 2.0 https://geoservices.ign.fr/rgealti content/worldgen/source/places/u0/u03/chateau_de_chambord/terrain-grid.json, checked 2026-12-26.",
+        "basis": "The coarse grid placed the forecourt around 84 m and left a gap under the north tower by the moat. Restore the paved approach at 77.73 m and the lower canal. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          104,
+          82
+        ],
+        "gridHash": "sha256:335c889751d276338c1cf400d5992233585d39952816152d53aa5886a19a8a0b"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.51,
-      "gapP95": 0.8,
-      "gapMax": 1.46,
-      "zeroMin": -2.95,
-      "zeroP50": -0.51,
-      "zeroMax": 5.46,
-      "floatingRimShare": 0.07
+    "support": {
+      "runtimeHash": "sha256:14c08ff8b6bb5dc89b540296a8c8651c1b8fdd413dafbb8049cc159e34f42c93",
+      "datum": 77.72999999999999,
+      "spacing": 0.5,
+      "edgeCells": 1139,
+      "edgeStats": [
+        -4.36,
+        -3.67,
+        1.84,
+        2.68,
+        15.87,
+        22.9
+      ],
+      "withinOneMeter": [
+        -4.36,
+        -3.95,
+        -1.98,
+        -1.88,
+        -1.77,
+        0.75
+      ],
+      "above12cm": 3
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 84.04,
-      "groundAtAnchor": 84.77,
-      "gapP50": -4.31,
-      "gapMax": 1.92,
-      "zeroMin": -2.68,
-      "zeroP50": -0.31,
-      "zeroMax": 5.92,
-      "floatingRimShare": 0.1
-    }
+    "impact": {
+      "radius": 186.76188047886,
+      "landmarks": [],
+      "water": {
+        "sampled": 4,
+        "affected": 4,
+        "changeRange": [
+          -11.03,
+          0
+        ],
+        "features": [
+          {
+            "id": 35184409085008,
+            "kind": "canal",
+            "low": -10.68,
+            "high": -0.14,
+            "elevation": [
+              75.74,
+              79.99
+            ]
+          },
+          {
+            "id": 1605239702,
+            "kind": "water",
+            "low": -11.03,
+            "high": -0.02,
+            "elevation": [
+              75.69,
+              80
+            ]
+          },
+          {
+            "id": 35184409085008,
+            "kind": "canal",
+            "low": -10.68,
+            "high": -1.76,
+            "elevation": [
+              75.43,
+              76.57
+            ]
+          },
+          {
+            "id": 1602901752,
+            "kind": "water",
+            "low": -11.01,
+            "high": -0.06,
+            "elevation": [
+              75.5,
+              77.33
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 13,
+        "affected": 12,
+        "changeRange": [
+          -10.6,
+          0.9
+        ]
+      },
+      "buildings": {
+        "sampled": 166,
+        "affected": 154,
+        "changeRange": [
+          -10.97,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 286,
+    "original": {
+      "foundationPlanet": [
+        -6.94350638509809,
+        -0.2901116889581772,
+        2.963648607212235
+      ],
+      "foundationRegional": [
+        -6.690988905201721,
+        -0.022085231814116923,
+        3.3764879220873354
+      ],
+      "base": 83.77531971488634,
+      "baseR": 84.03819217828959,
+      "structure": 83.77531971488634,
+      "modelMin": 79.77531971488634,
+      "modelMax": 139.77531971488634,
+      "planetGaps": [
+        -6.94350638509809,
+        -0.79060279722421,
+        3.115851919903662
+      ],
+      "regionalGaps": [
+        -6.690988905201721,
+        -0.5881052570291558,
+        3.5202481008516315
+      ],
+      "baseVertices": 49128,
+      "mappedParts": 17,
+      "nearby": 166
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.353861331551343,
+        0.06897831790456621,
+        0.24055804121007895
+      ],
+      "foundationRegional": [
+        -4.353861331551343,
+        0.06897831790456621,
+        0.24055804121007895
+      ],
+      "base": 77.73207167991336,
+      "baseR": 77.73207167991336,
+      "structure": 77.73207167991336,
+      "modelMin": 73.73207167991336,
+      "modelMax": 133.73207167991336,
+      "planetGaps": [
+        -4.353861331551343,
+        0.07115937571893483,
+        0.2695681290565517
+      ],
+      "regionalGaps": [
+        -4.353861331551343,
+        0.07115937571893483,
+        0.2695681290565517
+      ],
+      "baseVertices": 49128,
+      "mappedParts": 17,
+      "nearby": 166
+    },
+    "fixtureHash": "sha256:2c254975619eb93b66eb7bc263942657f5f085a0b9ac2d0ecb96ad436dfac04d",
+    "isolatedFixtureHash": "sha256:012d2993a09a8d813acd84e0f11f10c9b8ee03b0c0d2b8fca985cfc8cc5898ed",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:55c336949ffecaf930da0e279ba3db7172f8b890da15f6778b56ebb5ec9b8d9a"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:e587a1f1a9497d6aecec282b03b307cc4f371db6e62a404090e1d1dc2cd073c6"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:4e836a94bff305041a4d86c86b478d5951654eae68f646137797ffc62026e703"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:58565c95e011a4fa3112b70be4e3e1fbf3a85f27d6c47a5360c6103c2183212b"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:7a69df36a9ccc472080d5082a365235ae749b70082ca945bb2beae5473e48e30"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:08177df421ee8869a1e3389aaeba797a28eac09a7cdc2ce54f0bcefbfbeff7e5"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16521-11442",
+        "hash": "sha256:862f847dd40da53511ee3b9efeac0f63623612d98f2017086907c4974ec8550d"
+      },
+      {
+        "path": "hd-15-16522-11442",
+        "hash": "sha256:c8f0a7a40ddbde8504e2cfb63371a83008ed11e5ae9d13528ff5b4a9db0f1dcd"
+      },
+      {
+        "path": "world-13-4130-2860",
+        "hash": "sha256:c93a6af697df0d68d1129171c3b6c4a0839c2a58ce6ea3a67f076d358c076222"
+      },
+      {
+        "path": "terrarium-14-8260-5721",
+        "hash": "sha256:dddcfa1660c1c0d682983bec4865034f6b531f2bb8fcb7bdbeff4fa3c679bfa4"
+      },
+      {
+        "path": "terrarium-14-8261-5721",
+        "hash": "sha256:2e8182825e76db97b2c3cba745020397795e0300655a6a803650b4d7eb5c687b"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://geoservices.ign.fr/rgealti",
+        "attribution": "© IGN — RGE ALTI; Licence Ouverte / Open Licence 2.0",
+        "license": "© IGN — RGE ALTI; Licence Ouverte / Open Licence 2.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u0/u03/chateau_de_chambord/terrain-grid.json",
+        "hash": "sha256:c0a10a80b4b6fd347d313fda69f70b5852ad337772887754712644722bf9e698"
+      }
+    ]
   },
-  "notes": "The whole mapped château goes, 144 pieces: the outline (way 240990589, 8,152 m2), the low enclosure (way 963301092), the keep (way 446330002) and every roof, chimney and stair turret mapped as a part. The model has all of them on the same lines, overlap 0.92, centers 0.8 m apart; nothing outside the château is touched. The entrance side to the south-east stands within 0.8 m of the ground, and along the west the ground rises 1.3 to 3 m above the model's zero, so the foot of the west wing is a little buried. At the moat the north tower is wrong: its wall ends 4 m below zero, the ground falls to 5.5 m below, and 34 m of its rim hang, mostly 1.1 m and up to 1.46 m (regional 49 m and up to 1.9 m). That tower needs a foundation about 2 m deeper."
+  "notes": "The keep, four towers and outer enclosure follow ways 240990589 and 963301092. The southeast gate opens onto the approach at 77.73 m. The north tower now reaches the low bank above the canal. The gray foundation band is visible above the slope in both side views. The terrain grid follows IGN ground and water levels. It does not describe the canal bed."
 }

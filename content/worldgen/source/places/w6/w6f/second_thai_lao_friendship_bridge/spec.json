@@ -1,0 +1,290 @@
+{
+  "id": "second_thai_lao_friendship_bridge",
+  "title": "Second Thai–Lao Friendship Bridge",
+  "assetId": "molen.worldgen.structure.second_thai_lao_friendship_bridge",
+  "quallaRank": 113,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.74253563,
+    "latitude": 16.60029365
+  },
+  "visualBrief": "Long pale prestressed box girders over the Mekong with two pairs of 110 m spans, solid sail stays, flood piers, raised pavements and a long string of lights.",
+  "referencePages": [
+    "https://qualla.com/a/second-thai-lao-friendship-bridge-wp",
+    "https://qualla.com/a/second-thai-lao-friendship-bridge-wp",
+    "https://en.wikipedia.org/?curid=8574358",
+    "https://www.openstreetmap.org/way/40535606",
+    "https://openjicareport.jica.go.jp/pdf/11584166.pdf#page=10",
+    "https://openjicareport.jica.go.jp/pdf/11584166.pdf#page=30",
+    "https://openjicareport.jica.go.jp/pdf/11584166.pdf#page=34",
+    "https://openjicareport.jica.go.jp/pdf/12384244_02.pdf#page=92",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12958/7425.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12959/7425.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "girder": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "piers": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.28
+      },
+      "curb": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w6/w6f/second_thai_lao_friendship_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "curb": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "curb": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "piers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "curb": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Follow the mapped AH16 line without a further rotation. Move the origin from the Thai bank approximately 715 m east and 91 m south to the center of the river bridge. Fit the 2050 m structural stationing to the roughly 2062 m mapped length including tie-ins.",
+    "Use JICA design spans and approximate pier widths, haunch depths, central sail profiles, rail forms and pole spacing. The two sail towers are between the paired navigation spans. The lane crossover lies off the model.",
+    "Fit the approaches at +13 m relative to a nominal river datum, with an estimated crown 11 m higher. Pier foundations extend below the nominal water plane. River stages and abutment grades are schematic.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1058.550048828125,
+      -11,
+      -98.58499908447266
+    ],
+    "max": [
+      1010.5499877929688,
+      42.641178131103516,
+      79.58499908447266
+    ]
+  },
+  "size": [
+    2069.1000366210938,
+    53.641178131103516,
+    178.1699981689453
+  ],
+  "mesh": {
+    "triangles": 24224,
+    "vertices": 48448,
+    "materials": 5,
+    "bytes": 2038188,
+    "sha256": "sha256:feb19c9d536870da5f41004edde747e6a2f15cc9d0fe1eac36225f6a6997719a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        858.5922598552248,
+        408.9495960235596,
+        2200.2250362020827
+      ],
+      "lookAt": [
+        -24.000030517578125,
+        15.820589065551758,
+        -9.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -203.45127802204416,
+        533.0955982208252,
+        2549.900685832782
+      ],
+      "lookAt": [
+        -24.000030517578125,
+        15.820589065551758,
+        -9.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        329.5098071501297,
+        2953.9426410675046,
+        475.34802664146207
+      ],
+      "lookAt": [
+        -24.000030517578125,
+        15.820589065551758,
+        -9.5
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11,
+    "scale": 10,
+    "focus": {
+      "center": [
+        -24.000030517578125,
+        15.820589065551758,
+        -9.5
+      ]
+    },
+    "cameraYaw": -0.07
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "id": "new_york_public_library_main_branch",
+  "planId": "new_york_public_library_main_branch",
+  "title": "New York Public Library Main Branch",
+  "assetId": "molen.worldgen.structure.new_york_public_library_main_branch",
+  "wikidataId": "Q7013887",
+  "category": "library",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.9823313,
+    "latitude": 40.7533654
+  },
+  "visualBrief": "The Schwarzman Building of the New York Public Library (Carrere & Hastings, opened 1911), a Beaux-Arts palace of white Vermont marble between 40th and 42nd Streets. On Fifth Avenue a triple-arched portico with coupled Corinthian columns, statues on its attic and niches either side stands between wings of engaged columns that end in pedimented pavilions, behind a terrace with fountains, urns, flagpoles and the lions Patience and Fortitude. On the Bryant Park side the high reading-room block has nine great arched windows over the tall slits that light seven floors of book stacks. Two courts, low roofs round the edge, and the long roofs of the reading and catalogue rooms.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/new_york_public_library_main_branch/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_1908c.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Front_Elevation.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Panorama_21112004_cropped.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_Main_Branch,_NYC_(May_2014)_-_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:New-York-City,-Bryant-Park,-NYPL,-Bryant-Park-Grill-(1996).jpg",
+    "https://commons.wikimedia.org/wiki/File:2011-NYC-Bryant-Park-Library.JPG",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/New_York_Public_Library_Main_Branch"
+  ],
+  "dimensions": [
+    {
+      "fact": "Published size 390 x 270 ft (119 x 82 m); Vermont marble three feet thick; main reading room 78 x 297 ft with a 52 ft ceiling; six attic figures 11 ft high; side fronts eleven bays wide; terrace 90 ft deep; stacks of seven tiers under the reading room",
+      "source": "https://en.wikipedia.org/wiki/New_York_Public_Library_Main_Branch"
+    },
+    {
+      "fact": "Mapped parts of the building in OpenStreetMap: ring 22 m, reading-room block 97 x 30 m and catalogue room 51 x 30 m at 35 m, courts 25 m square",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights read from the photograph of 1908 with its camera solved against the plan (scaled by 0.97): water table 4.5 m, cornice 17.9 m, parapet 20.8 m, attic 23.4 m, reading-room cornice 31 m, ridge 36.4 m",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_1908c.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 22,
+    "anchor": [
+      -73.9823313,
+      40.7533654
+    ],
+    "heading": -0.509636,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.9830838,
+      40.7524451,
+      -73.9812326,
+      40.7538634
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -27.2,
+          -48.2
+        ],
+        [
+          79.2,
+          -48.2
+        ],
+        [
+          79.2,
+          -5.6
+        ],
+        [
+          82.8,
+          -5.6
+        ],
+        [
+          82.8,
+          31.6
+        ],
+        [
+          79.2,
+          31.6
+        ],
+        [
+          79.2,
+          72.9
+        ],
+        [
+          55.8,
+          72.9
+        ],
+        [
+          55.8,
+          81.4
+        ],
+        [
+          -27.2,
+          81.4
+        ],
+        [
+          -27.2,
+          62
+        ],
+        [
+          -26.4,
+          62
+        ],
+        [
+          -26.4,
+          22.6
+        ],
+        [
+          -27.2,
+          22.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/40.75306/-73.98194",
+    "notes": "The origin lies between the two courts; +X runs to Fifth Avenue. The ground falls about 0.8 m from the Avenue to the park and is left as it is; walls go 1.6 m into it and the terrace stands on its own block. The two low service areas mapped as buildings along 40th Street are drawn as low walled slabs, so the outline takes them in."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/new_york_public_library_main_branch/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "bronze": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "fifth-avenue",
+      "position": [
+        112,
+        8,
+        13
+      ],
+      "lookAt": [
+        56,
+        14,
+        13
+      ],
+      "fov": 55
+    },
+    {
+      "name": "north-east-corner",
+      "position": [
+        120,
+        22,
+        -100
+      ],
+      "lookAt": [
+        30,
+        14,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "bryant-park",
+      "position": [
+        -110,
+        14,
+        30
+      ],
+      "lookAt": [
+        -25,
+        16,
+        13
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance-steps",
+      "position": [
+        88,
+        5,
+        -6
+      ],
+      "lookAt": [
+        60,
+        9,
+        12
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-above",
+      "position": [
+        110,
+        90,
+        -80
+      ],
+      "lookAt": [
+        10,
+        10,
+        13
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The mapped outline ends 4.6 m short of the south front; orthophotos of 2020, 2022 and 2024 and the published length agree on the longer building, which is what is drawn.",
+    "Heights come from one oblique photograph and may be off by 0.5-1 m; the roof behind the parapets is drawn as a slope up to one flat level.",
+    "Statues are plain faceted figures, the lions are simplified, and capitals are stepped bells. Carved inscriptions are only hinted at.",
+    "The four-storey South Court building is a plain block under coolers; trees, kiosks, tables and planting on the terrace, the garden along 42nd Street and the Bryant Park restaurant are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.350000381469727,
+      -1.600000023841858,
+      -47.79999923706055
+    ],
+    "max": [
+      82.80000305175781,
+      37,
+      80.02999877929688
+    ]
+  },
+  "size": [
+    110.15000343322754,
+    38.60000002384186,
+    127.82999801635742
+  ],
+  "mesh": {
+    "triangles": 45716,
+    "vertices": 90478,
+    "materials": 5,
+    "bytes": 3808992,
+    "sha256": "sha256:43a72d8ef0c57cdbb7357e9bc3c068073c979edd1c30d4041d884f83cf23631d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -12,17 +12,12 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.93 },
   shade: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.95 },
 };
-const white = rgb('dcd8c9'),
-  pale = rgb('eae5d3'),
-  cream = rgb('ccc8bb');
-const mint = rgb('88a693'),
-  green = rgb('649478'),
-  dark = rgb('594f45'),
+const white = rgb('dbd6cd'),
+  pale = rgb('e7e3dc'),
+  cream = rgb('cbb2a8');
+const mint = rgb('94a9a1'),
+  dark = rgb('4a4749'),
   grey = rgb('aaa59a');
-const half = 21.2;
-const rear = -18.3;
-const doorLevel = 5.06;
-
 function opening(out, x, y, z, halfBay, rise, spring, height, segments, tier, trim) {
   const r = halfBay - 0.48;
   const near = z - 0.42,
@@ -50,7 +45,7 @@ function opening(out, x, y, z, halfBay, rise, spring, height, segments, tier, tr
 }
 function pane(out, plane, y, z, tier) {
   const lower = y + 0.69,
-    h = 1.52;
+    h = 2.91;
   const side = Math.sign(plane),
     x = plane + 0.02 * side;
   const face = (slot, a, b, c, d, color) =>
@@ -83,99 +78,90 @@ function pane(out, plane, y, z, tier) {
     );
   }
 }
-function screen(out, x, y, z, tier) {
-  const w = 0.65,
-    h = 0.72;
-  const n = tier === 2 ? 8 : 4;
-  for (let i = 0; i < n; i++) {
-    const a = (2 * Math.PI * i) / n,
-      b = (2 * Math.PI * (i + 1)) / n;
-    const p = [x + w * Math.cos(a), y + h * Math.sin(a), z],
-      q = [x + w * Math.cos(b), y + h * Math.sin(b), z];
-    tri(out, 'shade', [x, y, z], p, q, dark);
-  }
-  if (tier === 2)
-    for (const k of [-0.38, 0, 0.38]) {
-      box(
-        out,
-        'green',
-        [x + k - 0.03, y - 0.5, z + 0.012],
-        [x + k + 0.03, y + 0.5, z + 0.07],
-        mint,
-      );
-    }
-}
-
+// The five foreground arches span the central 50 m bay of the east facade.
+// A second arcade stands between the high outer columns and the hall.
 function build(out, tier) {
-  box(out, 'base', [-22.7, 0, -19.73], [22.7, 0.52, 19.6], grey);
-  box(out, 'wall', [-half, 0.52, rear], [half, 18.26, 14.25], white);
-  box(out, 'roof', [-21.73, 18.25, -18.83], [21.73, 18.93, 17.2], grey);
-  for (const z of [-18.82, 17.1])
-    box(out, 'wall', [-21.68, 18.9, z - 0.13], [21.68, 20.02, z + 0.19], white);
-  for (const x of [-21.65, 21.65])
-    box(out, 'wall', [x - 0.2, 18.9, -18.83], [x + 0.2, 20.02, 17.2], white);
-  const courses = [0.52, 5.06, 9.33, 13.69];
-  const count = tier ? 9 : 4;
-  const spacing = 42.4 / count;
-  const segments = tier === 2 ? 14 : tier === 1 ? 7 : 3;
-  for (const [i, y] of courses.entries()) {
-    const cap = i === 3 ? 18.26 : courses[i + 1];
-    for (let j = 0; j < count; j++) {
-      const x = (j - (count - 1) / 2) * spacing;
-      opening(
-        out,
-        x,
-        y,
-        17.0,
-        spacing / 2,
-        1.02,
-        i === 0 ? 2.15 : 2.12,
-        cap - y,
-        segments,
-        tier,
-        i % 2 ? green : mint,
-      );
-      if (tier === 2 && i > 0) {
-        box(out, 'wall', [x - 0.37, y + 0.15, 15.98], [x + 0.37, y + 1.02, 16.23], cream);
-      }
-    }
-    box(out, 'roof', [-21.6, y - 0.11, 14.2], [21.6, y + 0.08, 17.1], grey);
-    if (tier) box(out, 'green', [-21.49, cap - 0.46, 17.42], [21.49, cap - 0.32, 17.58], mint);
+  // Local zero is the east stair foot. The terrain rises roughly 5 m to the west.
+  const levels = [5.6, 11, 16.4, 21.8];
+  const top = 27.2;
+  box(out, 'base', [-23.15, -2, -36.35], [23.15, 5.6, 38.31], grey);
+  box(out, 'base', [-25.02, -1.9, 4.82], [25.02, 5.59, 38.28], cream);
+  box(out, 'wall', [-22.92, 5.56, -36.2], [22.92, top, 25.16], white);
+  box(out, 'wall', [-25.18, 5.54, 4.92], [25.18, top - 0.1, 25.12], white);
+  box(out, 'roof', [-23.13, 27.16, -36.42], [23.13, 27.65, 5.16], grey);
+  box(out, 'roof', [-25.16, 27.07, 5.05], [25.16, 27.69, 38.22], grey);
+  box(out, 'wall', [-25.25, 27.55, 37.98], [25.25, 27.94, 38.29], white);
+  const n = tier === 2 ? 14 : tier ? 5 : 3;
+  for (let j = -2; j <= 2; j++) {
+    opening(out, j * 10, 5.58, 36.52, 5, 2.26, 10.67, 16.18, n, tier, pale);
+    opening(out, j * 10, 21.74, 36.49, 5, 1.16, 2.84, 5.44, n, tier, pale);
     if (tier)
-      for (const x of [-half, half]) {
-        for (let j = 0; j < 8; j++) pane(out, x, y, (j - 3.5) * 3.78 - 0.75, tier);
+      for (const y of [5.61, 11, 16.4]) {
+        opening(out, j * 10, y, 29.88, 5, 1.38, 2.92, 5.4, n, tier, mint);
+        if (tier === 2)
+          for (const dx of [-2, 2])
+            box(
+              out,
+              'shade',
+              [j * 10 + dx - 1.44, y, 25.11],
+              [j * 10 + dx + 1.44, y + 3.74, 25.27],
+              dark,
+            );
       }
   }
-  const risers = tier === 2 ? 24 : tier === 1 ? 13 : 7;
-  for (let i = 0; i < risers; i++) {
-    const z = 17.05 + 11.59 * (1 - i / risers);
-    box(out, 'base', [-8.93, 0, 16.45], [8.93, (doorLevel * (i + 1)) / risers, z], grey);
+  for (let j = 1; j <= 3; j++) {
+    const y = levels[j],
+      l = j === 3 ? 37.32 : 30.63;
+    box(out, 'roof', [-25.14, y - 0.35, 25.09], [25.14, y + 0.06, l], grey);
+    box(
+      out,
+      'wall',
+      [-25.11, y - 0.27, l - 0.23],
+      [25.11, y + 0.85, l + 0.06],
+      j === 2 ? cream : pale,
+    );
+    if (tier === 2)
+      for (let k = -25; k <= 25; k++)
+        box(out, 'green', [k - 0.047, y + 0.83, l - 0.125], [k + 0.047, y + 1.37, l - 0.028], mint);
+    if (tier) box(out, 'green', [-25, y + 1.31, l - 0.16], [25, y + 1.41, l - 0.01], mint);
   }
-  if (tier) {
-    for (const side of [-1, 1]) {
-      const x = 9.11 * side;
-      quad4(
-        out,
-        'base',
-        [x - 0.24, 0.57, 28.73],
-        [x + 0.24, 0.57, 28.73],
-        [x + 0.24, 5.64, 17.04],
-        [x - 0.24, 5.64, 17.04],
-        pale,
-      );
-      const low = [x, 0, 28.73],
-        high = [x, 0, 17.04],
-        top = [x, 5.64, 17.04],
-        head = [x, 0.57, 28.73];
-      quad4(out, 'base', ...[low, high, top, head].map(([x, y, z]) => [x + 0.24, y, z]), cream);
-      quad4(out, 'base', ...[head, top, high, low].map(([x, y, z]) => [x - 0.24, y, z]), cream);
+  for (const sign of [-1, 1]) {
+    function wing(slot, x1, x2, y1, y2, z1, z2, tint) {
+      box(out, slot, [sign > 0 ? x1 : -x2, y1, z1], [sign > 0 ? x2 : -x1, y2, z2], tint);
     }
-    for (const x of [-16.5, -12.36, 12.36, 16.5]) {
-      screen(out, x, 7.3, 14.29, tier);
-      screen(out, x, 11.57, 14.29, tier);
+    wing('wall', 24.98, 35.53, -1.8, 28.6, 5.12, 38.48, cream);
+    wing('roof', 24.96, 35.64, 28.53, 29.11, 4.97, 38.56, grey);
+    wing('wall', 24.88, 27.62, -0.33, 27.5, -2.27, 5.32, cream);
+    wing('wall', 18.76, 28.05, -0.35, 27.8, -39.57, -30.58, cream);
+    wing('roof', 18.72, 28.12, 27.78, 28.23, -39.68, -30.45, grey);
+    wing('shade', 29.07, 31.54, 5.83, 27.88, 38.42, 38.58, dark);
+    if (tier)
+      for (const y of levels) wing('green', 29.05, 31.55, y + 0.45, y + 0.6, 38.57, 38.7, mint);
+    if (tier) {
+      // Repeated panels stand in for the much finer pierced lattice.
+      for (let i = 0; i < 12; i++) {
+        const z = -29.45 + 2.32 * i;
+        for (const h of levels) {
+          pane(out, 22.92 * sign, h, z, tier);
+        }
+      }
+      if (tier === 2)
+        for (let i = 0; i < 14; i++) {
+          const x = (i - 6.5) * 2.53;
+          for (const h of levels)
+            box(out, 'shade', [x - 0.7, h + 1.13, -36.26], [x + 0.7, h + 3.6, -36.15], dark);
+        }
     }
   }
-  box(out, 'roof', [-6.92, 18.91, -8.24], [6.92, 20.61, 3.22], grey);
+  const stair = tier === 2 ? 32 : tier ? 14 : 6;
+  for (let i = 0; i < stair; i++)
+    box(
+      out,
+      'base',
+      [-8.9, -0.14, 38.27 + (i * 9.54) / stair],
+      [8.9, ((stair - i) * 5.58) / stair, 38.27 + ((i + 1) * 9.54) / stair + 0.018],
+      grey,
+    );
 }
 export const buildMaster = (out) => build(out, 2);
 export const buildDistrict = (out) => build(out, 1);

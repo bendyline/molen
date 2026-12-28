@@ -5,6 +5,12 @@
   "sourceHash": "sha256:6b10a947e57d9f56eb7cdf8eda20bcd1ad02daf1a86378e16b4a810f846c1094",
   "runtimeHash": "sha256:fa0d61ee8a295a7794af8d289f74974ce7cd3c74460d11d5a979fc497e712c11",
   "placementHash": "sha256:de9dc131c9075fa1ea8f0bc5226725ae241e60a1e812ba41fb6809f46ce46e00",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lusail.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "lusail.stadium",
     "title": "Lusail Stadium",
@@ -552,87 +558,168 @@
     "source": "https://www.openstreetmap.org/way/1006062424",
     "note": "The inspected exterior picture supports the gold saddle vessel, pierced triangular skin, white diamond membrane and elongated roof opening. Retained mapped stadium/pitch controls set approximate anchor and heading; source roof and vessel dimensions are preserved rather than shrunk to the smaller ground trace. Standard viewer PMTiles working datum 5.335036814334491m controls surrounding ground and browser podium toes. A reversible bounded172m-radius opening exposes the reconstructed recessed bowl. Surrounding raw terrain is retained. Pitch/plaza levels, perimeter steps and orientation are approximate visualization, not survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "lusail.stadium",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "lusail.stadium",
     "status": "preview",
     "datum": "terrain",
-    "heading": -168.6,
-    "baseElevation": 4.96,
-    "groundAtAnchor": 4.96,
-    "siteGrades": [],
-    "planM2": 75922,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.634,
-      "modelOutsideMapped": 0.35,
-      "centroidOffsetM": 3.2,
-      "buildings": [
-        {
-          "osm": "relation/9489554",
-          "id": 52776567622802,
-          "areaM2": 51202,
-          "covered": 0.96
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": -168.58609,
+    "siteGrades": [
       {
-        "id": 35185148408228,
-        "osm": "way/776319396",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 1246
-      },
-      {
-        "id": 35185185006883,
-        "osm": "way/812918051",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 273
-      },
-      {
-        "id": 35185806573026,
-        "osm": "way/1434484194",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 25
+        "name": "Lusail Stadium — level ground beneath the building",
+        "elevation": 7.3,
+        "gradeHash": "sha256:e916edce7d7d1343f213f89a43c3c03b14c81396e4c24d60a090b764aaacd697",
+        "basis": "Set the plaza by the mean along the outer step at 7.3 m. The former pitch sample was roughly 2.3 m lower. The level is an estimate."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.94,
-      "gapP95": -1.45,
-      "gapMax": -1.04,
-      "zeroMin": -5.03,
-      "zeroP50": -2.93,
-      "zeroMax": -1.03,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "relation/9489554"
+    ],
+    "siteWidthMeters": 540,
+    "ungraded": {
+      "base": 4.96083498,
+      "baseR": 5.69590926,
+      "structure": 4.96083498,
+      "modelMin": 3.16083503,
+      "modelMax": 79.47816896,
+      "planetGaps": [
+        -6.32757247,
+        -2.8114961,
+        0.08163913
+      ],
+      "regionalGaps": [
+        -6.22100281,
+        -1.90613933,
+        0.77588423
+      ],
+      "baseVertices": 142152,
+      "footings": [
+        -5.95190696,
+        -3.74311214,
+        -2.89698391
+      ],
+      "highestPoint": [
+        47.55766771,
+        16.86308981
+      ],
+      "mappedParts": 1,
+      "nearby": 46
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5.7,
-      "groundAtAnchor": 5.7,
-      "gapP50": -1.95,
-      "gapMax": -0.28,
-      "zeroMin": -4.3,
-      "zeroP50": -1.94,
-      "zeroMax": -0.27,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 7.30001926,
+      "baseR": 7.30001926,
+      "structure": 7.30001926,
+      "modelMin": 5.50001931,
+      "modelMax": 81.81735325,
+      "planetGaps": [
+        -1.79999995,
+        -0.66000003,
+        0.08
+      ],
+      "regionalGaps": [
+        -1.79999995,
+        -0.66000003,
+        0.08
+      ],
+      "baseVertices": 142152,
+      "footings": [
+        -1.79999995,
+        -1.79999995,
+        -1.79999995
+      ],
+      "highestPoint": [
+        -13.08088526,
+        -64.79274835
+      ],
+      "mappedParts": 1,
+      "nearby": 46
     }
   },
-  "notes": "The mapped stadium goes (relation/9489554, 51 202 m²). The model is larger than the mapped ring on purpose: the bowl widens to the published roof of 307 m above a stepped plinth, over the ring path, and the overlap is 63 %. No other building is near. The height is wrong. The zero level of the model is the plaza at its lowest outer step, but it was taken from the terrain in the middle of the pitch (5.0 m on the planet terrain), which is lower than the plaza. At the outer step the ground lies at 5.9 to 10 m, on average near 7.3 m, so the plinth stands in a round pit, 1 to 5 m deep, on every side, with the steps and the entrance level (2.2 m up) below the plaza in the north and west. The model should stand about 2.3 m higher, near 7.3 m, with a level grade for the ring."
+  "fixtureHash": "sha256:ec1dcb7129f79e5c49aa29c808c8afed268dd26e4ebd81b6bb2d2e2ee21ab283",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21070-13990",
+      "hash": "sha256:fe28316fc65eac72af6369ccf144818088dace4ffbce9ac38f8b9c019372f4c1"
+    },
+    {
+      "path": "hd-15-21071-13990",
+      "hash": "sha256:fe4697c9048fe5c32b6260834a1e26740d8a34d99a910178ffcf796217d496b5"
+    },
+    {
+      "path": "world-13-5267-3497",
+      "hash": "sha256:25fdc041a9a3def0276541c973db4aa2ba315ce79de375696bc5473cbead4fb2"
+    },
+    {
+      "path": "terrarium-14-10535-6995",
+      "hash": "sha256:1834c4d257ddc515c2a0335439d86148e4ab2c30804ba52fee12b6138572c397"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:9b8db0e593189dc1be6f0a479729430124b2246ea77818dca6190bb54f70ea9d",
+      "camera": {
+        "eye": [
+          -194.4,
+          110.26083498,
+          410.4
+        ],
+        "look": [
+          0,
+          26.02083498,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:46a5f0e569d5298a29b7697f4874665dd83fc18b9e262736b041aa36bae81117",
+      "camera": {
+        "eye": [
+          0,
+          1057.30001926,
+          0
+        ],
+        "look": [
+          0,
+          7.30001926,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4e0155edda094ac44f95deacf56ce7ca95bcf57d065099cd186db94d0b811569",
+      "camera": {
+        "eye": [
+          -194.4,
+          112.60001926,
+          410.4
+        ],
+        "look": [
+          0,
+          28.36001926,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:597b32ccd3bf97bf5502b64422ff3b2b21be4e55ea639e0bce78cc3508252e59",
+      "camera": {
+        "eye": [
+          194.4,
+          112.60001926,
+          -410.4
+        ],
+        "look": [
+          0,
+          28.36001926,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan centers the opening on OSM relation 9489554. The upper bowl, roof and outer steps extend beyond that ring by design. Raising the pitch reference to the estimated 7.3 m outer plaza level exposes the full circumference of steps and entrance columns in the opposing views. The surrounding buildings remain outside the ring. This verifies the bowl and plaza fit, excluding the mapped circulation paths."
 }

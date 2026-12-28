@@ -85,19 +85,19 @@
     "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The reviewed mesh binds shared material graphs and releases its geometry on unload. Deliberately failed loads preserve the original map."
   },
   "geographicReview": {
-    "inputHash": "sha256:a6162de160f26de4570bd2a4b10d99267f660bdebbe8630d8987cbc28fe6b865",
-    "sourceHash": "sha256:a60c4a3003086b9e2ffb30f8cee8aa95b1e4e5e3c8c79d5977127a22b56021a6",
-    "runtimeHash": "sha256:b8327724480162dd1f6c1feec392bd1438a782eb5185a0797016e89ee1a67d15",
-    "placementHash": "sha256:ca72a8f8050a80d4cc09a7e4f2001d00e4ff3fd0ffeedc817e7c86d8084fbc5e",
-    "reviewedOn": "2026-12-25",
-    "reviewedBy": "Claude",
-    "status": "pending",
+    "inputHash": "sha256:38f519423c62ad0947122ac1cc2e1bb8dfaaca9d4df99c3a955f772bebf522d3",
+    "sourceHash": "sha256:f897e764e76774d6e823774c8fbed75cecae000d70d3c39cfde07cc042d7557b",
+    "runtimeHash": "sha256:9473aae86c1eca33baee7c1c6f91f1e611a1276511f9a4aebea4d859d4b1db7a",
+    "placementHash": "sha256:fb09b79ad99a7a140d9c988013a5adf54ec61dd0f72a695d19fcc264556514a6",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "status": "passed",
     "placementId": "summer.palace.harmonious.pleasures",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:c7cc25c7b384689eea6c5f8de05c4d809c8f13d1d300aa99a00541d0e4c17fc8",
-    "notes": "The garden stands at the northeast corner of the park, its covered walks and pavilions round the mapped pond; the eight mapped buildings (59 to 368 m2) are replaced without remainder, and the stone footbridge lies on the mapped bridge way 341357975 (17.0 m), which is left out. Pending because the heights do not fit together. The base of 56 m puts the model's pond at 54.23 m; the pond is drawn at 53.68 m on the planet terrain and at 51.54 m on the regional one. Beside the water the viewer lowers the ground, so the covered walk and the pond hall in the north hang up to 1.9 m, the hall in the northwest 1.2 m, and the west end of the footbridge stands 2.4 m over the ground without a path that joins it. On the regional terrain nearly the whole garden hangs, by up to 4.1 m. No single base height helps: at 54.6 m nothing would hang more than 0.5 m, but the pond would stand 0.85 m too high at the quays. The site needs ground of its own. The bare-ground model GEDTM30 has 51 m at the pond and 52 to 54 m around it; the base would then be about 52.8 m."
+    "reportHash": "sha256:2bcad78b4e62c157253ef9f0fdf617ba23f9664f5c7d1e75e888b2abff257cc7",
+    "notes": "The pond follows the mapped shoreline. Use the eight mapped halls and the 17 m crossing. Divide the central 12 m into seven low openings with a short landing at either end. Treat carving, bay counts and exact paving widths as estimates. All eight hall centers fall on the plinths. The 51.05 m pond sits below the 52.8 m datum. Ground at the two ends of the Bridge of Knowing Fish is 17 and 16 cm below its walking surface, a single step. The open span accounts for high points over water. The crossing replaces one mapped bridge with a 52.4 m footway join."
   },
   "fidelityReview": {
     "status": "passed",
@@ -277,5 +277,190 @@
         "drawCalls": 6
       }
     ]
+  },
+  "validationSupplement": {
+    "format": "molen/structure-qa@1",
+    "assetId": "molen.worldgen.structure.summer_palace_harmonious_pleasures",
+    "status": "completed",
+    "reviewedOn": "2026-12-26",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:38f519423c62ad0947122ac1cc2e1bb8dfaaca9d4df99c3a955f772bebf522d3",
+    "sourceHash": "sha256:f897e764e76774d6e823774c8fbed75cecae000d70d3c39cfde07cc042d7557b",
+    "runtimeHash": "sha256:9473aae86c1eca33baee7c1c6f91f1e611a1276511f9a4aebea4d859d4b1db7a",
+    "captureReportHash": "sha256:8a529656a2e488047b437cddbf8955d35ce0d49e2b851d40a3a3948e12090527",
+    "visualReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:8a529656a2e488047b437cddbf8955d35ce0d49e2b851d40a3a3948e12090527",
+      "inspectedFrames": [
+        "preview.png",
+        "shots/turntable/angle_0.png",
+        "shots/turntable/angle_1.png",
+        "shots/turntable/angle_2.png",
+        "shots/turntable/angle_3.png",
+        "shots/site.png",
+        "shots/detail.png",
+        "shots/reverse.png",
+        "shots/elevated.png"
+      ],
+      "notes": "The long covered walk turns with the pond. At the small bridge the white piers and lintels separate even in shade. Simplified pavilions keep the roofline at district distance. Compared with File:Garden of Harmonious Pleasures in the Summer Palace.JPG."
+    },
+    "sharedSurfaceReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:e282615030e1c8645de8e9e20f9faf030ee94f4d61a510fff642bb417e4645e3",
+      "inspectedFrames": [
+        "shots/shared/angle-0.png",
+        "shots/shared/angle-1.png",
+        "shots/shared/angle-2.png",
+        "shots/shared/angle-3.png",
+        "shots/shared/site.png",
+        "shots/shared/detail.png",
+        "shots/shared/reverse.png",
+        "shots/shared/elevated.png",
+        "shots/shared/placement.png"
+      ],
+      "notes": "Checked the bounded placement and all shared views with reflections. The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast. The flat stage isolates the materials. See the graded views in the placement report for contact."
+    },
+    "mediumFiReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:d36d0250b95d92bfe5f6d7dcfa339f794e82e79ae8c1c66ce146ad10f1a733c9",
+      "inspectedFrames": [
+        "medium-fi/street-noon-economy.png",
+        "medium-fi/street-noon-high.png",
+        "medium-fi/street-late-economy.png",
+        "medium-fi/street-late-high.png",
+        "medium-fi/block-noon-economy.png",
+        "medium-fi/block-noon-high.png",
+        "medium-fi/block-late-economy.png",
+        "medium-fi/block-late-high.png",
+        "medium-fi/skyline-noon-economy.png",
+        "medium-fi/skyline-noon-high.png",
+        "medium-fi/skyline-late-economy.png",
+        "medium-fi/skyline-late-high.png",
+        "medium-fi/silhouette.png",
+        "medium-fi/site.png",
+        "medium-fi/detail.png",
+        "medium-fi/reverse.png",
+        "medium-fi/elevated.png",
+        "medium-fi/transition-skyline.png",
+        "medium-fi/transition-district.png",
+        "medium-fi/transition-street.png",
+        "medium-fi/transition-closeup.png"
+      ],
+      "notes": "Checked noon and late light, economy and high modes, the silhouette and the four level transitions. The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast."
+    },
+    "imageryReview": {
+      "status": "passed",
+      "scope": "Compared the available open imagery with the portable and shared captures. The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast.",
+      "references": [
+        {
+          "title": "File:Garden of Harmonious Pleasures in the Summer Palace.JPG",
+          "credit": "Tojan76",
+          "url": "https://commons.wikimedia.org/wiki/File:Garden_of_Harmonious_Pleasures_in_the_Summer_Palace.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "date": "2013-07-03 15:38:11",
+          "readOn": "2026-12-26",
+          "referenceImageHash": "sha256:4b4eb4195096ac6d105c15751fe0835db4c44582c05466a2578cb07e38bcd6d5",
+          "observation": "The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast."
+        },
+        {
+          "title": "File:颐和园谐趣园 - panoramio.jpg",
+          "credit": "caoyadong",
+          "url": "https://commons.wikimedia.org/wiki/File:%E9%A2%90%E5%92%8C%E5%9B%AD%E8%B0%90%E8%B6%A3%E5%9B%AD_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "date": "17 June 2012 (original upload date)",
+          "readOn": "2026-12-26",
+          "referenceImageHash": "sha256:c45950bfd7cdbee7aaeec69e9b4c98f0ff63b9e91a85171700ca776cd4748dd9",
+          "observation": "The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast."
+        },
+        {
+          "title": "File:Xiequ yuan – Panorama (Greg Zaal via Poly Haven).jpg",
+          "credit": "Greg Zaal",
+          "url": "https://commons.wikimedia.org/wiki/File:Xiequ_yuan_%E2%80%93_Panorama_(Greg_Zaal_via_Poly_Haven).jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "date": "2018",
+          "readOn": "2026-12-26",
+          "referenceImageHash": "sha256:ab391d11485e31d84d47739aba52044095b5c5b0954e68356120648dea2012f5",
+          "observation": "The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast."
+        }
+      ]
+    },
+    "fidelityReview": {
+      "status": "passed",
+      "target": "medium-fi",
+      "notes": "The long covered walk turns with the pond. At the small bridge the white piers and lintels separate even in shade. Simplified pavilions keep the roofline at district distance."
+    },
+    "runtimeLodReview": {
+      "status": "passed",
+      "recipeHash": "sha256:a14a98194e775ce4a7320326c08f26aa91bbfe254beb8ebf46f8f89d06a88665",
+      "levels": [
+        {
+          "name": "skyline",
+          "file": "model.skyline.glb",
+          "hash": "sha256:7489d05241204dd7b2a4657624f8bd71eece1a19decac1ad6fbee673c8fe9ca4",
+          "bytes": 83064,
+          "gzipBytes": 22437,
+          "triangles": 1000,
+          "cpuBytes": 76848,
+          "gpuBytes": 76848,
+          "errorMeters": 3.2,
+          "drawCalls": 5
+        },
+        {
+          "name": "district",
+          "file": "model.district.glb",
+          "hash": "sha256:9299de9baa80e47ed9a9ffef1de9475dae5879bbf3de56588357b4468881d544",
+          "bytes": 306572,
+          "gzipBytes": 73164,
+          "triangles": 4000,
+          "cpuBytes": 300300,
+          "gpuBytes": 300300,
+          "errorMeters": 1.3,
+          "drawCalls": 5
+        },
+        {
+          "name": "street",
+          "file": "model.street.glb",
+          "hash": "sha256:abec0cfb2ffa91cbef051f74325afd7323e1dc5c63b45e9a90a0d7c998278b9a",
+          "bytes": 1107228,
+          "gzipBytes": 292171,
+          "triangles": 14606,
+          "cpuBytes": 1099740,
+          "gpuBytes": 1099740,
+          "errorMeters": 0.48,
+          "drawCalls": 6
+        },
+        {
+          "name": "closeup",
+          "file": "model.closeup.glb",
+          "hash": "sha256:4991992207945bf6c77bc84ce80e8250ceaa9e37450c0e8e6c32351d564eece0",
+          "bytes": 2724992,
+          "gzipBytes": 730535,
+          "triangles": 35406,
+          "cpuBytes": 2717460,
+          "gpuBytes": 2717460,
+          "errorMeters": 0.15,
+          "drawCalls": 6
+        }
+      ],
+      "notes": "All levels meet the triangle budgets. Skyline to closeup triangle counts are 1000, 4000, 14606, 35406. The park views show deep grey tiled roofs above rows of red posts and a low pale stone border at the water. The garden uses restrained red and grey to preserve that contrast."
+    },
+    "geographicReview": {
+      "inputHash": "sha256:38f519423c62ad0947122ac1cc2e1bb8dfaaca9d4df99c3a955f772bebf522d3",
+      "sourceHash": "sha256:f897e764e76774d6e823774c8fbed75cecae000d70d3c39cfde07cc042d7557b",
+      "runtimeHash": "sha256:9473aae86c1eca33baee7c1c6f91f1e611a1276511f9a4aebea4d859d4b1db7a",
+      "placementHash": "sha256:fb09b79ad99a7a140d9c988013a5adf54ec61dd0f72a695d19fcc264556514a6",
+      "reviewedOn": "2026-12-26",
+      "reviewedBy": "Codex",
+      "status": "passed",
+      "placementId": "summer.palace.harmonious.pleasures",
+      "groundContactVerified": true,
+      "approximateGeographicPreview": true,
+      "report": "placement-report.json",
+      "reportHash": "sha256:2bcad78b4e62c157253ef9f0fdf617ba23f9664f5c7d1e75e888b2abff257cc7",
+      "notes": "The pond follows the mapped shoreline. Use the eight mapped halls and the 17 m crossing. Divide the central 12 m into seven low openings with a short landing at either end. Treat carving, bay counts and exact paving widths as estimates. All eight hall centers fall on the plinths. The 51.05 m pond sits below the 52.8 m datum. Ground at the two ends of the Bridge of Knowing Fish is 17 and 16 cm below its walking surface, a single step. The open span accounts for high points over water. The crossing replaces one mapped bridge with a 52.4 m footway join."
+    }
   }
 }

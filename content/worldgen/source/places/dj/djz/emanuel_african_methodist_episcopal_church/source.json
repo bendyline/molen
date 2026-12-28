@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emanuel_african_methodist_episcopal_church",
+  "kind": "static-structure",
+  "title": "Emanuel African Methodist Episcopal Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emanuel_african_methodist_episcopal_church",
+        "output": "assets/places/dj/djz/emanuel_african_methodist_episcopal_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ff92edb9590a82c5c1eef3240bcddc8b5a19d12f91fa42ab46267316eb11f66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "emanuel_african_methodist_episcopal_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_silla_observatory",
+  "kind": "static-structure",
+  "title": "La Silla Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_silla_observatory",
+        "output": "assets/places/66/66v/la_silla_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e800051a4242b8b41a30927b0deb767eca93b764fedeca4a82f28122216e728"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_silla_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

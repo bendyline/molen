@@ -1,0 +1,353 @@
+{
+  "id": "forte_dos_reis_magos",
+  "planId": "forte_dos_reis_magos",
+  "title": "Forte dos Reis Magos",
+  "assetId": "molen.worldgen.structure.forte_dos_reis_magos",
+  "wikidataId": "Q3304114",
+  "category": "fort",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -35.1948803,
+    "latitude": -5.7562978
+  },
+  "visualBrief": "The Forte dos Reis Magos in Natal (begun 1598): a whitewashed star fort on a reef at the mouth of the Potengi. A stone ledge carries battered white walls with a cordon and parapets cut by embrasures; two bastions with rounded inner corners stand forward of the curtain with its gate, a domed sentry box on the south-east point and one behind; within, a broad stone walk with old guns, tiled barracks of rubble masonry on three sides of the court, two taller houses at its corner and the white tower of chapel and powder store with a curved pyramid roof and pinnacles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/7n/7ny/forte_dos_reis_magos/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Ney_Douglas_Forte_dos_Reis_Magos_Natal_RN_(40970470971).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ney_Douglas_Forte_dos_Reis_Magos_Natal_RN_(40970472641).jpg",
+    "https://commons.wikimedia.org/wiki/File:Frankie_Marcones_Forte_dos_Reis_Magos_Natal_RN_(40970476991).jpg",
+    "https://commons.wikimedia.org/wiki/File:Natal_-_Forte_dos_Reis_Magos.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fortaleza_dos_Reis_Magos_(5298041584).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dentro_do_Forte_dos_Reis_Magos_Natal_RN.JPG",
+    "https://commons.wikimedia.org/wiki/File:FortalezaReisMagos.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_majestade_do_Forte.jpg",
+    "https://commons.wikimedia.org/wiki/File:Estrutura_externa_do_Forte_dos_Reis_Magos.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/relation/7479873"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the walls 56 m by 68 m, court about 17-21 m by 25 m",
+      "source": "https://www.openstreetmap.org/relation/7479873"
+    },
+    {
+      "fact": "Walls about 6.5 m over the ledge, ledge about 1.7 m high: scaled from an aerial photograph against the mapped width of the front",
+      "source": "https://commons.wikimedia.org/wiki/File:Ney_Douglas_Forte_dos_Reis_Magos_Natal_RN_(40970470971).jpg"
+    },
+    {
+      "fact": "Court wall about 5.3 m to the eaves, against the people standing by it",
+      "source": "https://commons.wikimedia.org/wiki/File:Dentro_do_Forte_dos_Reis_Magos_Natal_RN.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2.6,
+    "anchor": [
+      -35.1948803,
+      -5.7562978
+    ],
+    "heading": -0.445059,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -35.1953048,
+      -5.7567929,
+      -35.1946335,
+      -5.7559161
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          36.4,
+          43.6
+        ],
+        [
+          21.9,
+          -8.5
+        ],
+        [
+          14.5,
+          -33.1
+        ],
+        [
+          0,
+          -33
+        ],
+        [
+          -10.8,
+          -41.2
+        ],
+        [
+          -21.6,
+          -31.7
+        ],
+        [
+          -34.8,
+          -30.4
+        ],
+        [
+          -27.4,
+          -1.2
+        ],
+        [
+          -33.2,
+          39.6
+        ],
+        [
+          -8,
+          35.6
+        ],
+        [
+          6,
+          36.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/7479873",
+    "notes": "Y = 0 is the reef, graded level at 2.6 m, about a metre above the drawn water."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/7n/7ny/forte_dos_reis_magos/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        30,
+        96
+      ],
+      "lookAt": [
+        0,
+        3,
+        6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-east-point",
+      "position": [
+        62,
+        8,
+        70
+      ],
+      "lookAt": [
+        8,
+        4,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "back",
+      "position": [
+        -60,
+        26,
+        -70
+      ],
+      "lookAt": [
+        -2,
+        3,
+        -2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        36,
+        82,
+        64
+      ],
+      "lookAt": [
+        -1,
+        0,
+        3
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs; openings of the court are a regular pattern, not a survey.",
+    "The causeway is left to the World's footpath; the ruined slipway on the beach is left out.",
+    "The elevation data has holes several hundred metres deep at the breakwater north-west of the fort; they are filled by a grade."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.599998474121094,
+      -3,
+      -38.599998474121094
+    ],
+    "max": [
+      34,
+      12.25,
+      39.400001525878906
+    ]
+  },
+  "size": [
+    66.5999984741211,
+    15.25,
+    78
+  ],
+  "mesh": {
+    "triangles": 3913,
+    "vertices": 7455,
+    "materials": 5,
+    "bytes": 318464,
+    "sha256": "sha256:4a71f884a79fb566a37a14ff5e26cbdb121ec78112ec2f1d50609f2311cd3e22"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

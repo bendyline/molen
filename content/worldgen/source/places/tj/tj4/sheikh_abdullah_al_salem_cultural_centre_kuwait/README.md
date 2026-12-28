@@ -1,5 +1,7 @@
 # Sheikh Abdullah Al Salem Cultural Centre
 
-Low pale-stone museum pavilions grouped along an oversized patterned canopy and public promenade. Distinct screened facades, projecting roof planes and selective dark glass distinguish the halls.
+Six principal museum ranges and two smaller pavilions around a shaded walk with glazed overhead links. The approach is at the south end.
 
-The mapped attraction anchors the south arrival area. Local +Z faces toward that public approach. The named museum point farther north provides an independent campus axis control. Building order and canopy extent require native confirmation. Pending native viewer footprint, terrain contact and overlap review.
+The museum precinct is mapped as one oversize OSM building on way 923824637 including the car park. The attraction node sits at the south arrival loop, outside the main halls. +Z points toward that loop. Use the long east side and footpaths to orient the six main halls, two smaller blocks and covered walk within the bright roof bands seen on Sentinel-2. Hall use, detailed shapes and roof heights are estimates. Leave the car park, lane, paths, fountain and neighboring buildings intact.
+
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

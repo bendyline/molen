@@ -1,0 +1,308 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shengjing_grand_theatre",
+  "inputHash": "sha256:34a8ce4699f2bb0d9164af51e602b264fdfdb0e2ee1193930348e406b36afc1e",
+  "sourceHash": "sha256:55ce40b3b7b29cb11711dcc1ea7a605e0bdec80d82f2d7ef0e817a0b057d35ae",
+  "runtimeHash": "sha256:9946eb40aeb3efe353cc9aed80002e6812194447b30b4b99001111e6612ccf7c",
+  "placementHash": "sha256:5ebc81862dafcb0f5b59628ccc992da4ea86d6530033ab3a2138acf764805764",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shengjing.grand.theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "shengjing.grand.theatre",
+    "title": "Shengjing Grand Theatre",
+    "asset": "molen.worldgen.structure.shengjing_grand_theatre",
+    "anchor": [
+      123.43832,
+      41.75169
+    ],
+    "heading": 1.349,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/555942327",
+    "note": "Rotate the long dimension to follow the theatre from south southwest to north northeast. Match the 170 by 94 m mapped volume. The stair is at the north end. Extend the eastern apron with a separate open lattice canopy over the approach following the shelter footprint. Approximate it with 15 m high trusses on branching columns. Estimate the peak at one quarter of the long dimension. Simplify the diamond skin to large triangular faces. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "minLevel": 14,
+    "elevation": 43.05,
+    "mapIdentity": {
+      "osmFeature": "way/555942327",
+      "featureIds": [
+        "way/555942327",
+        "way/1550074629"
+      ],
+      "names": [
+        "Shengjing Grand Theatre",
+        "盛京大剧院"
+      ],
+      "maxDistance": 105
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -84.81,
+          -26.66
+        ],
+        [
+          -26.78,
+          -48.01
+        ],
+        [
+          30.04,
+          -48
+        ],
+        [
+          68.55,
+          -31.11
+        ],
+        [
+          85.39,
+          7.11
+        ],
+        [
+          81,
+          52
+        ],
+        [
+          84,
+          110
+        ],
+        [
+          32,
+          109
+        ],
+        [
+          11,
+          76
+        ],
+        [
+          -23,
+          64
+        ],
+        [
+          -58,
+          72
+        ],
+        [
+          -70,
+          64
+        ],
+        [
+          -75,
+          16
+        ],
+        [
+          -85,
+          -4
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Rotate the long dimension to follow the theatre from south southwest to north northeast. Match the 170 by 94 m mapped volume. The stair is at the north end. Extend the eastern apron with a separate open lattice canopy over the approach following the shelter footprint. Approximate it with 15 m high trusses on branching columns. Estimate the peak at one quarter of the long dimension. Simplify the diamond skin to large triangular faces."
+    },
+    "bounds": [
+      123.43675279,
+      41.75063618,
+      123.43988721,
+      41.75274382
+    ]
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7779423a8b286ebf1d9e73fa41103bb8e40c7c136aa483163bc80f786c77a1ac",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:642b8c2ca67b86c478c77008bdec8720d7e436450bc1ba9ff419e98a25c37a2f",
+          "camera": {
+            "eye": [
+              0,
+              3543.05,
+              0
+            ],
+            "look": [
+              0,
+              58.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f98ffafc39810cb96bdb75cdd2d24c958e627815b0e06b05f6cc65ce953f432f",
+          "camera": {
+            "eye": [
+              408.47038433886536,
+              222.825,
+              -72.57146559123366
+            ],
+            "look": [
+              0,
+              58.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5f42db5ad62690e57ee1baea395c8f67def3552460df8ea0df12dc67a4ce7451",
+          "camera": {
+            "eye": [
+              -408.47038433886536,
+              222.825,
+              72.57146559123366
+            ],
+            "look": [
+              0,
+              58.05,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7bd254d7a30b0b15ca5b5d62f3d232222df5de9c005307279f203d738a9d6ae0",
+          "camera": {
+            "eye": [
+              190.34019109188435,
+              156.05,
+              -98.5424358086654
+            ],
+            "look": [
+              0,
+              60.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:de72196309f544898c625934d2a2c5326b8cde37a1d4f9a47ea7bf584b1999e0",
+          "camera": {
+            "eye": [
+              -162.64378427838125,
+              221.05,
+              121.18993124681347
+            ],
+            "look": [
+              0,
+              62.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:11216cbc2089151c24454fd4503671266d18e6d19f730d54f5e5ca92751941f7",
+          "camera": {
+            "eye": [
+              76.36855542401038,
+              54.05,
+              -106.81687012101531
+            ],
+            "look": [
+              15.494335715118707,
+              53.05,
+              -64.1632726779674
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:3954df6fa93db2323a5754eda7fcd098c3ba2b300c1038b977bb3725e36461fa",
+          "camera": {
+            "eye": [
+              122.30213011726534,
+              90.05,
+              -19.5752131221987
+            ],
+            "look": [
+              52.00818599775573,
+              65.05,
+              -16.974940035913086
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/555942327 v7",
+      "way/1550074629 v1"
+    ],
+    "base": 43.05,
+    "baseR": 43.05,
+    "structure": 43.05,
+    "contacts": [
+      {
+        "maxGap": -1.5599807500839233,
+        "half": -1,
+        "probes": 14,
+        "below": 14,
+        "maxEmbed": 1.5599807500839233,
+        "minY": 41.45000076293945
+      },
+      {
+        "maxGap": -1.5599807500839233,
+        "half": 1,
+        "probes": 22,
+        "below": 22,
+        "maxEmbed": 1.5599807500839233,
+        "minY": 41.45000076293945
+      }
+    ],
+    "planetGaps": [
+      -1.5599807500839233,
+      0.10001909732818604,
+      0.10001909732818604
+    ],
+    "regionalGaps": [
+      -1.5599807500839233,
+      0.10001909732818604,
+      0.10001909732818604
+    ],
+    "grades": [
+      {
+        "name": "Shengjing Grand Theatre entrance and foundation",
+        "hash": "sha256:b61e87f94638e67296d1f1977c79658d600e18340c2d3067bf29dc84b5c1bfce"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27619-12194",
+      "hash": "sha256:71d8751e9bad6177c1c4f38924e23d3627e70a59cfd96a329812c54d3470ce33"
+    },
+    {
+      "path": "world-13-6904-3048",
+      "hash": "sha256:acb2b3104ce91f847aa0ca074f61f8cef0101e4e52797a61892c170367f83330"
+    },
+    {
+      "path": "terrarium-14-13809-6097",
+      "hash": "sha256:7765e0ac4e1fb11a780e18dd466980f899c1b057723abdb14e28669cb9867b8c"
+    }
+  ],
+  "notes": "Rotate the long dimension to follow the theatre from south southwest to north northeast. Match the 170 by 94 m mapped volume. The stair is at the north end. Extend the eastern apron with a separate open lattice canopy over the approach following the shelter footprint. Approximate it with 15 m high trusses on branching columns. Estimate the peak at one quarter of the long dimension. Simplify the diamond skin to large triangular faces. The mapped eastern shelter had rendered as a solid block. Its open replacement stands clear of the stair. All 36 base probes are covered."
+}

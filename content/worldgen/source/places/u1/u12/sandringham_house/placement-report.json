@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sandringham_house",
   "inputHash": "sha256:6dc2015c74767cfda3348a19617a5a8690a93b4b871a2a85e27156c6f21b5588",
+  "sourceHash": "sha256:5d0ad4a1870ae5d590302dbb658cd8a4c9f6cb9d865a91dff241ae67fac0bae2",
+  "runtimeHash": "sha256:740f98b95fb470db5ad1b79d9e86e7ea76660768eadd39ce65cbeece96fdb119",
   "placementHash": "sha256:fe9456763535f64437927be309b90896108f48d039123353f2fae76d97500708",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sandringham.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sandringham.house",
     "title": "Sandringham House",
@@ -201,5 +209,207 @@
     "source": "https://www.openstreetmap.org/way/38773505",
     "note": "+X runs to the north end of the house, -Z to the garden. The site is level within a metre and is not graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:8f248871a36e79ba8da70beb32baa0b750c9c66acd3849b5d91e13f582ff8bd8",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2e824c2115ea193fad85b52ea6c4da1adf00d11ff040fe4c703aea7098119bab",
+          "camera": {
+            "eye": [
+              0,
+              3535.8,
+              0
+            ],
+            "look": [
+              0,
+              48.599999999999994,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c0f7667fa618634eb2bbda26844fb2282aca72242b770ae4788cead3bf089d35",
+          "camera": {
+            "eye": [
+              276.73218172139065,
+              189.20799999999997,
+              -220.79261614401693
+            ],
+            "look": [
+              0,
+              48.599999999999994,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:7c6b6ea5c9cfea620f8acf570c09ebe2472fc0835f7e374803bb346603da8596",
+          "camera": {
+            "eye": [
+              -276.73218172139065,
+              189.20799999999997,
+              220.79261614401693
+            ],
+            "look": [
+              0,
+              48.599999999999994,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:cbfeeb518c6644d0db32054a776c22df8317eca2fd49307488b24ba477907fbd",
+          "camera": {
+            "eye": [
+              -74.16247873481072,
+              49.8,
+              -4.992669417130248
+            ],
+            "look": [
+              -4.901783161100582,
+              43.8,
+              -17.319714831415407
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:0ae51b0c684484ecd4b4ffed7c8a48b81ebf30a0cc9ea27e7226d49c0db5bd39",
+          "camera": {
+            "eye": [
+              -65.44826505579303,
+              90.8,
+              80.87969214324855
+            ],
+            "look": [
+              0.5446425734556202,
+              40.8,
+              1.9244127590461562
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:75a578458290123b0e6c835a18d5283c8453fd4f0997ea4fe32a66576f513e63",
+          "camera": {
+            "eye": [
+              59.983608073013116,
+              43.8,
+              -37.76197508795265
+            ],
+            "look": [
+              -1.7246789838520513,
+              43.8,
+              -24.454559542192925
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:164c3fd45bb5a86c90e01574aaa75d3649f05346d343368fdb043c820f6f7449",
+          "camera": {
+            "eye": [
+              35.12964847670421,
+              47.8,
+              -41.1206492884438
+            ],
+            "look": [
+              12.926246739867473,
+              42.8,
+              -5.736910773235497
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:8b6e5035e56afa8dc340f9644024edd8269276d584c64d8b655d7749e8e377e3",
+    "features": [
+      "way/38773505 v11"
+    ],
+    "base": 35.8,
+    "baseR": 35.8,
+    "structure": 35.8,
+    "contacts": [
+      {
+        "maxGap": -1.0246338844299316,
+        "half": -1,
+        "probes": 85,
+        "below": 85,
+        "maxEmbed": 1.7510547805397891,
+        "minY": 34.27000045776367
+      },
+      {
+        "maxGap": -1.1362495353241684,
+        "half": 1,
+        "probes": 138,
+        "below": 138,
+        "maxEmbed": 1.8570462545806095,
+        "minY": 34.29999923706055
+      }
+    ],
+    "planetGaps": [
+      -1.9095966691966169,
+      -1.3229400179905042,
+      0.47536611557006836
+    ],
+    "regionalGaps": [
+      -2.0515623963249254,
+      -1.2918197579660955,
+      0.44256557294511367
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16430-10699",
+      "hash": "sha256:9366de630a2355a672dc2ba04599f2365485f85626b70678e89851e29d4ca74d"
+    },
+    {
+      "path": "hd-15-16430-10700",
+      "hash": "sha256:b75a0254d7041c6fe14e43fb71797532c02171565ad2ee3c0c843bd766410bce"
+    },
+    {
+      "path": "world-13-4107-2674",
+      "hash": "sha256:d60840c86bae89b7d23d62083932ccc76c67b27c560ac4771bb4707ca50f0dd6"
+    },
+    {
+      "path": "world-13-4107-2675",
+      "hash": "sha256:6288e04f33914d10495e4db374e0e2a595fb66a155a3f4b9d785bd2b97b1108c"
+    },
+    {
+      "path": "terrarium-14-8215-5349",
+      "hash": "sha256:a8c6ad9f9853f02840e31c0d994ce7864051d979323376ddbd0530cb3fb4c109"
+    },
+    {
+      "path": "terrarium-14-8215-5350",
+      "hash": "sha256:02b0c468b93179251612244f9a7623429fa594bc5d15a92a547d669dcc3cebdc"
+    }
+  ],
+  "notes": "The long axis runs north along the garden facade, with the entrance wing returning toward the forecourt. All 223 foundation samples reach terrain and the buildings beyond the service court remain separate."
 }

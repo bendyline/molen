@@ -9,8 +9,8 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -98.724,
-    "latitude": 19.708
+    "longitude": -98.72399949075411,
+    "latitude": 19.708256569605535
   },
   "visualBrief": "A low stone arch spans the ravine at San Marcos. The narrow covered channel rises above retaining walls on the mapped approaches.",
   "sourceGeometry": {
@@ -19,28 +19,29 @@
   },
   "referencePages": [
     "https://whc.unesco.org/en/list/1463/",
-    "https://whc.unesco.org/en/list/1463/"
+    "https://www.academia.edu/20292345/Plan_de_gesti%C3%B3n_Acueducto_del_Padre_Tembleque_Patrimonio_Mundial_UNESCO_2015",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_20_000/1_20/702825719296_geo.pdf"
   ],
   "geographicProposal": {
     "id": "padre-tembleque-san-marcos-arcade",
     "title": "Padre Tembleque Aqueduct — San Marcos",
     "asset": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
     "anchor": [
-      -98.724,
-      19.708
+      -98.72399949075411,
+      19.708256569605535
     ],
-    "heading": 0,
+    "heading": -0.590306746935372,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 2390.961,
+    "elevation": 2391.3,
     "bounds": [
-      -98.72400954209571,
-      19.70792813477727,
-      -98.72399045790429,
-      19.708071865222728
+      -98.72408088354912,
+      19.708166399391,
+      -98.72391809795909,
+      19.70834673976923
     ],
     "minLevel": 14,
-    "status": "draft",
+    "status": "preview",
     "replaceFootprint": false,
     "mapIdentity": {
       "wikidata": "Q2840764",
@@ -50,10 +51,9 @@
       ],
       "maxDistance": 55
     },
-    "source": "https://whc.unesco.org/en/list/1463/",
-    "note": "Withdrawn on 2026-12-15: OpenStreetMap does not map this arcade, and its earlier position and axis came from commercial imagery. The anchor is an approximate locality (rounded to 0.001°) at the documented site, the arcade is drawn on a generic north-south axis, and the placement is a draft until it is re-sourced from open data. Terrarium sets the local placement datum, and the neighboring ground and water layers remain the viewer’s map context.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:5e749a07e56b54575ae3d24c7536afcc6bcd1b31eb456ea258c06c777b789ac3"
+    "source": "https://www.academia.edu/20292345/Plan_de_gesti%C3%B3n_Acueducto_del_Padre_Tembleque_Patrimonio_Mundial_UNESCO_2015",
+    "note": "Published UTM zone 14Q reference point 528924 E, 2179221 N converted assuming WGS84. The San Marcos crossing lies near the 529 km easting and 2179 km northing. The stream turns southeast. The estimated perpendicular points 0.67 m west per metre south. The management plan describes a depressed arch. Its rise is estimated at about one third of the opening. Approximate position and heading from the reference point and INEGI sheet E14B21c. Allow tens of metres for point and map uncertainty. A single 4 m opening with a 1.35 m rise and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road.",
+    "orientationPolicy": "approximate-visualization"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -145,65 +145,68 @@
   },
   "mediumFiContext": {
     "groundY": 0,
-    "scale": 1,
+    "scale": 0.27,
     "focus": {
       "center": [
-        -12.450423,
-        2.292837,
-        11.335099
+        0,
+        1.638,
+        0
       ]
     },
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
       "heightmap": "terrain-review.height.png"
-    }
+    },
+    "cameraYaw": -1.3
   },
   "qaCameras": [
     {
-      "name": "the-arcade-in-context",
+      "name": "arcade-in-context",
       "position": [
-        -30,
-        12,
-        -17
+        -23.5,
+        7.249999999999999,
+        7.249999999999999
       ],
       "lookAt": [
         0,
-        1.5,
+        1.638,
         0
       ],
-      "fov": 46
+      "fov": 53
     },
     {
       "name": "masonry-channel-and-abutments",
       "position": [
-        -12,
-        8.5,
-        -12
+        10,
+        10.868,
+        8
       ],
       "lookAt": [
         0,
-        2.4,
+        2.868,
         0
       ],
-      "fov": 51
+      "fov": 53
     },
     {
-      "name": "low-arch-and-stone-approach",
+      "name": "arch-and-stone-approach",
       "position": [
         -13,
-        3.4,
-        5
+        1.6652,
+        3
       ],
       "lookAt": [
         0,
-        1.8,
+        1.9165999999999999,
         0
       ],
-      "fov": 58
+      "fov": 61
     }
   ],
   "limitations": [
-    "The single round stone arch is modeled on a generic north-south axis at the approximate documented locality. Its 4 m opening, 6 m abutments and covered channel follow a generic rule, not measurement."
+    "The San Marcos crossing lies near the 529 km easting and 2179 km northing. The stream turns southeast. The estimated perpendicular points 0.67 m west per metre south. The management plan describes a depressed arch. Its rise is estimated at about one third of the opening.",
+    "A single 4 m opening with a 1.35 m rise and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed.",
+    "Take the higher of the two relief grids across the strip every metre. Allow for the fall, arch rise, 0.9 m of masonry over the crown and at least 0.85 m below the spring. Round the minimum required start height up to a decimetre. Extend each pier 0.65 m below the lower sampled relief under its widened foot. No changes to the terrain in Earth."
   ],
   "importOptions": {
     "optimize": false
@@ -211,26 +214,26 @@
   "actualBounds": {
     "min": [
       -1.3899999856948853,
-      -0.48367801308631897,
+      -0.8756999969482422,
       -8
     ],
     "max": [
       1.3899999856948853,
-      4.048007965087891,
+      3.9000000953674316,
       8
     ]
   },
   "size": [
     2.7799999713897705,
-    4.53168597817421,
+    4.775700092315674,
     16
   ],
   "mesh": {
-    "triangles": 234,
-    "vertices": 468,
+    "triangles": 244,
+    "vertices": 488,
     "materials": 2,
-    "bytes": 21636,
-    "sha256": "sha256:c3b0e8414b69b1c575ab0c22701d321547e14da2f1e9b73b276a2b0c2a292da2"
+    "bytes": 22476,
+    "sha256": "sha256:319080f7a569bff0f8eb106769c6e4c6023ff2884b3aec6e88b65a7a33eee339"
   },
   "sharedSurfaces": [
     {

@@ -1,7 +1,5 @@
 # Guangxi Sports Center Stadium
 
-A large athletics bowl with a continuous sweeping light roof and layered exterior ring around the running track.
+Two long opposing white roof wings curl beyond the end zones. Small circular covers bridge the side canopies over the end stands.
 
-Design team portfolio shows the venue as the main open oval. The roof, tier geometry and field framing follow built exterior images. Trace exact shape in native review.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry](geometry-review.md), [site reference](site-reference.json) and [open sources](reference-rights/sources.json).

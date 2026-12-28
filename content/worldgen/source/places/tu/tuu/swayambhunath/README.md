@@ -29,7 +29,7 @@ Swayambhunath, the hilltop stupa west of Kathmandu, is among the oldest shrines 
 ## Limitations
 
 - The World's mapped ground is 30 m radar and carries the hilltop as a slope that falls 14 m from the western buildings to the head of the stairs. The hilltop is levelled at 1405 m.
-- Only the last flight of the stairs, about 14 m of the climb, is drawn. The rest is the World's mapped path.
+- Only the last flight of the stairs, about 14 m of the climb, is drawn. The rest is the World's mapped path. The upper flight follows the mapped centre line. Its width is estimated at 3.5 m including the kerbs to leave room for OSM way 1179993484 in the November 2026 map tiles, whose nearest corner is about 1.93 m from the line.
 - The dark votive chaityas are placed by eye from the pictures: about eighteen stand for the many in the court. Pillar statues, iron cages, lamps and stalls are left out.
 - The cloth on the cube changes from year to year; it is drawn red as in 2018, 2019 and November 2026.
 - The two shikharas are drawn alike. The low red pavilion is drawn closed; its far sides are not shown in any open picture found.

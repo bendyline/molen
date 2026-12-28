@@ -31,6 +31,10 @@ const palette = {
   door: '#6c513b',
   glass: '#4d6178',
 };
+// Keep the pale limestone tint visible at skyline distance. Mix its weathering
+// halfway toward the flat wall pigment to keep the edge of the nave legible.
+const skyTint = (slot, tint) =>
+  tint.map((v, k) => v * (slot === 'wall' ? (1 + means.wall[k]) / 2 : means[slot][k]));
 const colors = Object.fromEntries(
   Object.entries(palette).map(([k, h]) => [
     k,
@@ -101,7 +105,7 @@ function writer(out, d) {
       }
     }
     const tint = colorOverride ?? colors[slot];
-    const color = d === 0 ? tint.map((v, k) => v * means[slot][k]) : tint;
+    const color = d === 0 ? skyTint(slot, tint) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (
@@ -280,7 +284,7 @@ function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
       (p) => (typeof b === 'function' ? b(p) : floor + b),
       () => floor + t,
       [h],
-      d === 0 ? colors[slot].map((v, k) => v * means[slot][k]) : colors[slot],
+      d === 0 ? skyTint(slot, colors[slot]) : colors[slot],
     );
   }
 }

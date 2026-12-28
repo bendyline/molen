@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.white_house_moscow",
-  "inputHash": "sha256:0dc2aa5b754fb643c1050855d4f0d905c9d790ce73d66c3dc274ae520d6668fb",
+  "inputHash": "sha256:8553b54f0d77f56a4f654e6e43db0d4b555b8ba754e0853cc8a072124da7fa13",
+  "sourceHash": "sha256:2cc2b2f83f97f053bfe702934b988a7e0a465246e75fdba246624fe232b66786",
+  "runtimeHash": "sha256:511bcbc0f395b240251fc20129f48f1d9343794f149f292634da537bc7ea21b9",
   "placementHash": "sha256:f0828aef695ac6d607e775674a5ca7c06079d404a18122f8c7f216af1c183d32",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "white.house.moscow",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "white.house.moscow",
     "title": "White House (Moscow)",
@@ -69,5 +77,202 @@
     "source": "https://www.openstreetmap.org/#map=18/55.754885/37.573192",
     "note": "The slab's centre stands at the anchor; +X runs along it to the east, +Z faces the river. The terrace is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:0b62391e47806ff8feafea54e604481140567f095ec33448b20012afe55aca63",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:3714831d5c0009d5d7a639e703fc9a289d5f24e4752ae4a9d799404584077907",
+          "camera": {
+            "eye": [
+              -29.789181615190824,
+              320.775,
+              413.79617827947277
+            ],
+            "look": [
+              0,
+              156,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:68c95a5e43707a55c57adffb3ee189faba456f0501e2500c642b6e60ac43c9c1",
+          "camera": {
+            "eye": [
+              0,
+              941,
+              0
+            ],
+            "look": [
+              0,
+              156,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c01b974fb879facb47827f095a42ae0a89efa2234a1d9519c57b165bb4cb779e",
+          "camera": {
+            "eye": [
+              -29.789181615190824,
+              320.775,
+              413.79617827947277
+            ],
+            "look": [
+              0,
+              156,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f38fe5545e1d2eb628f9e29a8cd39feba8b95c41dc29f36373a7d206d47ad508",
+          "camera": {
+            "eye": [
+              29.789181615190824,
+              320.775,
+              -413.79617827947277
+            ],
+            "look": [
+              0,
+              156,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:6e622b1d77393bf1f6f92dc7c7ae3eaf2c9cbc9d9dda69e5061f697676224ab0",
+    "supportBasis": "The rear facade detailing near y −0.5 m lies above steeply falling ground on the granite plinth. The structural base extends to −13 m and all 74 samples there reach the ground on both grids.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -13
+      ],
+      "readingHash": "sha256:4450a9f17b8132a001a1b8dba7f8c665362296868a82d50356a0efc0334975d9",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 37,
+          "below": 37,
+          "maxGap": -2.0029748507465683,
+          "maxEmbed": 12.34404391834596
+        },
+        {
+          "half": 1,
+          "probes": 37,
+          "below": 37,
+          "maxGap": -6.3001767775665485,
+          "maxEmbed": 12.979947821032283
+        }
+      ],
+      "reportHash": "sha256:c8a94f5d25538fe5893aceb022869010d32118820b902897258598d486283178"
+    },
+    "base": 141,
+    "baseR": 141,
+    "structure": 141,
+    "contacts": [
+      {
+        "maxGap": 8.207870102209426,
+        "half": -1,
+        "probes": 539,
+        "below": 85,
+        "maxEmbed": 12.34404391834596,
+        "minY": 128
+      },
+      {
+        "maxGap": 8.145994376618319,
+        "half": 1,
+        "probes": 505,
+        "below": 195,
+        "maxEmbed": 12.979947821032283,
+        "minY": 128
+      }
+    ],
+    "planetGaps": [
+      -12.979947821032283,
+      0.8634510725717064,
+      10.877396798692644
+    ],
+    "regionalGaps": [
+      -13.004680694602484,
+      0.9561693073114839,
+      10.998182556591928
+    ],
+    "grades": [
+      {
+        "name": "white-house-moscow-terrace",
+        "hash": "sha256:f3471161e9c7306e9e21f73f772db49ea147b2381eab71ec006c9477866cb188"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19803-10243",
+      "hash": "sha256:2cf3dd895539d8085a11342006fa3778005b5af0c52d62567a87322631d5cc59"
+    },
+    {
+      "path": "hd-15-19804-10243",
+      "hash": "sha256:5f05817b8e40f06e1d9b283be911c047057235ac7cfbc18d3b2cd16a80e15a5f"
+    },
+    {
+      "path": "world-13-4950-2560",
+      "hash": "sha256:fc1ba61803d885b6100bc81b5e8c3a0351eab574693671e59acd6dfb95db9050"
+    },
+    {
+      "path": "world-13-4951-2560",
+      "hash": "sha256:2a1d745ec715e9c6b1a46ac6f9a3df859c406e8b3ef1919f0b6cf2ba32b060eb"
+    },
+    {
+      "path": "terrarium-14-9901-5121",
+      "hash": "sha256:807ad31f01be21b748cdf24c89f8c7da37b4136e6c46d0f2864933e01ee56f80"
+    },
+    {
+      "path": "terrarium-14-9902-5121",
+      "hash": "sha256:9fb1d8ecbdb7d005b57c7b4bebfb47419724d60292f98dcc053682dfa7eda0f6"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of White House (Moscow). See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The slab follows the mapped river frontage and the two rear courts remain open. The portico sits on the graded terrace. On the far side a dark granite base reaches down to the falling ground."
 }

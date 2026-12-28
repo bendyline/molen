@@ -1,4 +1,5 @@
 /** 'meridian_building_royal_observatory_greenwich': Meridian House, corner turrets, time ball and shared surfaces. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -98,10 +99,10 @@ function build(out, detail) {
   };
   buildMeridian(emit, detail, r);
 }
-export const buildMeridianSkyline = (o) => build(o, 0),
-  buildMeridianDistrict = (o) => build(o, 1),
-  buildMeridianStreet = (o) => build(o, 2),
-  buildMeridianCloseup = (o) => build(o, 3);
+export const buildMeridianSkyline = layered((o) => build(o, 0)),
+  buildMeridianDistrict = layered((o) => build(o, 1)),
+  buildMeridianStreet = layered((o) => build(o, 2)),
+  buildMeridianCloseup = layered((o) => build(o, 3));
 export const meridianStudy = {
   id: 'meridian_building_royal_observatory_greenwich',
   key: 'meridian',
@@ -111,7 +112,7 @@ export const meridianStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildMeridianCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

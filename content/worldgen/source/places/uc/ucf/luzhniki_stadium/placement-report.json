@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.luzhniki_stadium",
-  "inputHash": "sha256:4a05096627ff75852f297cbaa646c985e1ab6d22382fb6b1dd6c637ae657d36c",
+  "inputHash": "sha256:027fad5e7f2c116ba5b4e2a0b69e7d37af646e325d5c631ef7544d6420d949c0",
+  "sourceHash": "sha256:fb6ff27fd06460b351ebaad63d686ef8950681df9eb21d70a01a4d658f8d2986",
+  "runtimeHash": "sha256:89a5ec55f753b7bdceb64f519ef077b009013268621572699a77cfbc61883058",
   "placementHash": "sha256:8abacae2d0fac22320a2d8271e885e76fc81cc4b236a7ce9beca5dc0e34497b8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "luzhniki.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "luzhniki.stadium",
     "title": "Luzhniki Stadium",
@@ -265,5 +273,197 @@
     "source": "https://www.openstreetmap.org/#map=17/55.715729/37.553783",
     "note": "The middle of the mapped oval stands at the anchor; +X is the long axis to the south-east, +Z faces the river. The site is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e00da2ed1cd5c6bb7ef8ebface23a3af882fc96182d3002f63df8a57188e9781",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:1b77aabb20dd6aa627559132d7155293f26a22546f3350e98f1a74b7db5499b5",
+          "camera": {
+            "eye": [
+              -273.9115150755009,
+              420.7692,
+              626.43388271268
+            ],
+            "look": [
+              0,
+              149.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:bed6b839575bb5f28ac62949d3b39fdc47a1284d0a2a53e51798ca2985561075",
+          "camera": {
+            "eye": [
+              0,
+              924.5,
+              0
+            ],
+            "look": [
+              0,
+              149.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:db906b1787aed54340fa741a89bee4dc3ed054a432cc178dc1be4a4d67bc0871",
+          "camera": {
+            "eye": [
+              -273.9115150755009,
+              420.7692,
+              626.43388271268
+            ],
+            "look": [
+              0,
+              149.22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:2dcdb9827a660e65a9c60bd49e03b467c659361e45d0d1314a1555ee5f6f0ea6",
+          "camera": {
+            "eye": [
+              273.9115150755009,
+              420.7692,
+              -626.43388271268
+            ],
+            "look": [
+              0,
+              149.22,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:a553e8ecf9b784800b4aba12e981c8ee03bbb309bdf51e5bcfcf84f434154379",
+    "base": 124.5,
+    "baseR": 124.5,
+    "structure": 124.5,
+    "contacts": [
+      {
+        "maxGap": -0.0000362396240234375,
+        "half": -1,
+        "probes": 561,
+        "below": 561,
+        "maxEmbed": 2.0000362396240234,
+        "minY": 122.5
+      },
+      {
+        "maxGap": -0.0000362396240234375,
+        "half": 1,
+        "probes": 561,
+        "below": 561,
+        "maxEmbed": 2.0000362396240234,
+        "minY": 122.5
+      }
+    ],
+    "planetGaps": [
+      -2.0000362396240234,
+      -1.5000362396240234,
+      -0.0000362396240234375
+    ],
+    "regionalGaps": [
+      -2.0000362396240234,
+      -1.5000362396240234,
+      -0.0000362396240234375
+    ],
+    "grades": [
+      {
+        "name": "Irina Viner Gymnastics Palace foundation",
+        "hash": "sha256:6bdf80df84cd3155bcb220bc840e802620f28a037a49b30ed06b399132be21ab"
+      },
+      {
+        "name": "Irina Viner Gymnastics Palace public thresholds",
+        "hash": "sha256:83879a1d5b26b08256858efbe634681bd7609e65b87710ec60e3e8806235d698"
+      },
+      {
+        "name": "luzhniki-stadium",
+        "hash": "sha256:00e06007766c963753c40da86451032a2b969a714c2556bbae2051f3c72cb7ad"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19801-10249",
+      "hash": "sha256:6b4db073a36631d1ab9d26cbe2214260152d46e8f3cdbfd244a0b0041ff013df"
+    },
+    {
+      "path": "hd-15-19801-10250",
+      "hash": "sha256:6423374af7b770b6f68aa8aaa4cd4627e53e62979103055851ae9bad11c3da6e"
+    },
+    {
+      "path": "hd-15-19802-10249",
+      "hash": "sha256:c8ae94348eb68bdef0bded672d9e5f9651028c7ef98e22eaee3bd364c5a152a6"
+    },
+    {
+      "path": "hd-15-19802-10250",
+      "hash": "sha256:25b025bb9a3fd7f300da83df3e34abd610f84d71e4d4c58af668c9aafda3494a"
+    },
+    {
+      "path": "world-13-4950-2562",
+      "hash": "sha256:349323d19c0b4f6520b270ed95d9a5a8b5204a4a5bbd844a6cc4121378e90e52"
+    },
+    {
+      "path": "terrarium-14-9900-5124",
+      "hash": "sha256:00fca8b3bd9ecad817121a5229ecf1918ef6fb0fee5be94e33f8190743af061c"
+    },
+    {
+      "path": "terrarium-14-9901-5124",
+      "hash": "sha256:4d2699d7b6b1f3dc0908198f0e4a30556bf156a5af988d255f631715f07b8664"
+    },
+    {
+      "path": "terrarium-14-9900-5125",
+      "hash": "sha256:1b39d6097a858721a53580e047c470fb8efc47aabfb6082c3f66a5cdcf92ddf6"
+    },
+    {
+      "path": "terrarium-14-9901-5125",
+      "hash": "sha256:13cedf7d9c301660ae422605c6f0e3008f92c0f7b2f45195ad92ded81fc91108"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Luzhniki Stadium. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long axis follows the mapped oval towards the southeast. The existing stadium grade clears the pitch and apron, matching the perimeter stair to the southwest path. Nearby low buildings lie outside the colonnade."
 }

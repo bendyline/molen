@@ -1,43 +1,259 @@
 {
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.woodshed_yasnaya_polyana",
-  "inputHash": "sha256:d510830f8374696c394501989e3117366d1a9a04fb4ee4da5ce4a35a55d7ae0d",
-  "placementHash": "sha256:44d08a08a22bfd54c4ef06e02af768412de579b27c9dec8ca2fe287f86c1268d",
+  "inputHash": "sha256:f274795b4788f38e52734ecafe42c61c7fa9f2def0f2fd3e1a3fa4b1b4b79e34",
+  "sourceHash": "sha256:e4741229395e8385586f365c369c86b6743b1a273d17591134f13578b3444a72",
+  "runtimeHash": "sha256:865d4b46069f2342b651f37da61bc506718b4c9331e021e0391469845d0803f9",
+  "placementHash": "sha256:bca6b6090ae4effdaf994aee8c35adc5a651f7d1ff57372a06ee991509cece79",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "woodshed.yasnaya.polyana",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "woodshed.yasnaya.polyana",
     "title": "Woodshed — Yasnaya Polyana",
     "asset": "molen.worldgen.structure.woodshed_yasnaya_polyana",
     "anchor": [
-      37.526,
-      54.076
+      37.52606883645,
+      54.07636652827
     ],
-    "heading": 0.677718,
+    "heading": -0.8930783,
     "datum": "terrain",
     "elevation": 0,
     "orientation": "fixed",
     "mapIdentity": {
-      "wikidata": "Q749556",
-      "maxDistance": 2.5
+      "wikidata": "Q120641119",
+      "maxDistance": 3
     },
     "replaceFootprint": false,
     "terrainReference": {
       "anchor": [
-        37.526,
-        54.076
+        37.52606883645,
+        54.07636652827
       ],
       "modelHeight": -0.17,
-      "basis": "The stone sill is raised 0.17 m from the terrain-relative center sample. The foundation reaches below the archived standard terrain at all four corners. The model leaves the native terrain, path and nearby buildings intact."
+      "basis": "Reference the centre of the mapped point. The sill sits 17 cm above local ground."
     },
     "bounds": [
-      37.52592413154401,
-      54.07595004561885,
-      37.52607634430378,
-      54.07605017237415
+      37.52599383645,
+      54.07631752827,
+      37.52614383645,
+      54.07641552827
     ],
     "minLevel": 13,
-    "status": "draft",
-    "source": "https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray",
-    "note": "The museum lists the woodshed with the White Kitchen and icehouse as one service group and says it held the firewood for the house. No open source maps or shows the shed, so its position is withdrawn to an approximate locality (rounded to 0.001°), as for the White Kitchen and icehouse; its long axis follows the estate grid of the mapped OSM Tolstoy House (way 99697450, 51°/231°), with the door side toward 141° by convention. The native PMTiles lacks the shed outline and supplies independent path and building context. The stone sill is raised 0.17 m from the terrain-relative center sample. The foundation reaches below the archived standard terrain at all four corners. The model leaves the native terrain, path and nearby buildings intact. Location is an approximate locality and orientation follows the OSM house grid; neither is measured, and the door side is a convention. No open photograph or plan of the shed is known, so its form, footprint and heights are a generic estate woodshed (6 × 4 m board shed, 12° lean-to roof from a 2.2 m back eave, plank double door, slatted end vents), not the real building. Commercial imagery references were removed on 2026-12-15; the position was withdrawn to a locality, the heading set from the OSM house grid, and the shed first modeled from museum-tour Street View panoramas replaced by a generic estate woodshed. Draft is discoverable but never rendered; resolve the recorded placement uncertainty before activation."
+    "status": "preview",
+    "source": "https://www.wikidata.org/wiki/Q120641119",
+    "note": "No verified photograph locates individual doors. Use a generic 6 by 4 m timber shed with a lean-to roof and the door facing southwest by convention. Start from the individual heritage point on Wikidata (CC0, P625, revision 2556736071), cross-checked against Russian Wikivoyage monument 7130299013 in the Shchyokinsky District register. Checked 2026-12-26. Keep the axes of Tolstoy House (OpenStreetMap way 99697450, Qualla HD 2026-11-27, © OpenStreetMap contributors, ODbL 1.0). Centre the shed on the small mapped roof 2.6 m from the heritage point. The long axis follows the short side of the main house. The footprint, bearing and exact ground contact are estimates.",
+    "buildingCutout": {
+      "outline": [
+        [
+          2.002,
+          -1.649
+        ],
+        [
+          2.102,
+          1.579
+        ],
+        [
+          -2.002,
+          1.649
+        ],
+        [
+          -2.102,
+          -1.579
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Replace only Qualla HD 2026-11-27 z15 feature 6593103671274031. Its small rectangular roof is the only mapped outbuilding at the heritage point. This identification is inferred."
+    }
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Sampled Qualla World z13 and Terrarium z14 on separate 193 by 193 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Checked mapped paths in three additional rendered views of the courtyard. Compared the point for this individual building with its local reconstruction. The point does not establish wall positions.",
+  "checks": {
+    "point": [
+      37.526031,
+      54.076374
+    ],
+    "residualMetres": 2.61,
+    "neighbors": [
+      "icehouse.yasnaya.polyana",
+      "leo.tolstoy.house.yasnaya.polyana",
+      "white.kitchen.yasnaya.polyana"
+    ],
+    "siteGrades": [],
+    "support": {
+      "runtimeHash": "sha256:865d4b46069f2342b651f37da61bc506718b4c9331e021e0391469845d0803f9",
+      "datum": 225.1642932128906,
+      "spacing": 0.03299999952316284,
+      "edgeCells": 680,
+      "edgeStats": [
+        2.31,
+        2.8,
+        3.31,
+        3.34,
+        3.38,
+        3.39
+      ],
+      "withinOneMeter": [
+        -0.33,
+        -0.33,
+        -0.32,
+        -0.31,
+        -0.29,
+        -0.29
+      ],
+      "above12cm": 0
+    },
+    "impact": {
+      "radius": 0,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 3,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "sampled": 2,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 122,
+    "corrected": {
+      "foundationPlanet": [
+        -0.3299955129623413,
+        -0.3299955129623413,
+        -0.24814944769491376
+      ],
+      "foundationRegional": [
+        -0.5835416928139239,
+        -0.029127869132935302,
+        0.10012832860775234
+      ],
+      "base": 225.16428689479827,
+      "baseR": 224.8246149253845,
+      "structure": 225.16428689479827,
+      "modelMin": 224.66429138183594,
+      "modelMax": 228.41244506835938,
+      "planetGaps": [
+        -0.3299955129623413,
+        -0.3299955129623413,
+        -0.24814944769491376
+      ],
+      "regionalGaps": [
+        -0.5835416928139239,
+        -0.029127869132935302,
+        0.10012832860775234
+      ],
+      "baseVertices": 18,
+      "mappedParts": 0,
+      "nearby": 2
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:ea3fb9d0b2e10b69ed28a157468c362aafff7bcc52d3fd13069cd2de9e7b853f",
+    "transportFixtureHash": "sha256:c847ec20db23d3b3f0342d3342b8a268964ad4505f93131a09e32643ce3c3f4f",
+    "inspected": [
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:021ff0267a0c6962ed0d6a8d5725b40699a3064d3f096d749b4506753fbeebad"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:bf038be9f7f3b5edb26d183f1efd30f609aaeaa67bcaf19f19d301b46e04b71e"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:bd25f33204957b70b3dd4f8a98a6dc24bec71443c4fb652426b9b39af6c2454c"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:17b570c1e6c3a69fb2a1c8fc9bcdbd08e59e0d25405ee9d2b56ef3c595e737f9"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:fffbb6bc26eabaa76a07034ae20f54f619bb382802e79124b52bc547940a65eb"
+      },
+      {
+        "view": "transport/plan.png",
+        "hash": "sha256:4fe599a80b9baa53a37c87200f5c2f1e1506ca58a3bcd31a66dae11a8d9801fa"
+      },
+      {
+        "view": "transport/south.png",
+        "hash": "sha256:895d253ffa0607e613fb6aab4e614847992a0a0474a3ea7d0aa9cc3e05383211"
+      },
+      {
+        "view": "transport/north.png",
+        "hash": "sha256:59dc032e7fd69f1d3f8e3f3c8ede8ffa1235c5b95eb9f3029488e0c57a69af67"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-19799-10509",
+        "hash": "sha256:e06b81d7dcdc7841e20f2495c541fd8c75bb684c408ece1aca2c243c25a27ac4"
+      },
+      {
+        "path": "world-13-4949-2627",
+        "hash": "sha256:ecb9341aabf3f42f96e33ce5539880cc7c144f3a7af1888e25b729688de11ba0"
+      },
+      {
+        "path": "terrarium-14-9899-5254",
+        "hash": "sha256:a1580591e99b1827bbdf1c649f61bda89dde56f06f30ced0717da0217ba0b8da"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.wikidata.org/wiki/Q120641119",
+        "license": "CC0",
+        "used": "P625 from revision 2556736071 for the individual heritage building",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://ru.wikivoyage.org/wiki/Культурное_наследие_России/Тульская_область/Щёкинский_район",
+        "license": "CC BY-SA 4.0",
+        "used": "Russian Wikivoyage individual monument list. Checked name, number and point.",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://ypmuseum.ru/object/2",
+        "used": "Museum text. Verified the names of the three outbuildings behind the house.",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "The small mapped roof 2.6 m southeast of the woodshed heritage point is a plausible match. The new mask covers this roof alone. The shed is clear of the other outbuildings and of the path behind Tolstoy House. The pale boards rise above a stone course that reaches into the slope on each side. The lean-to form and southwest door are generic estimates. No photograph was used to place the door."
 }

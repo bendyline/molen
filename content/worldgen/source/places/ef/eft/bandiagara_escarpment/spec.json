@@ -1,0 +1,227 @@
+{
+  "id": "bandiagara_escarpment",
+  "title": "Bandiagara Escarpment",
+  "assetId": "molen.worldgen.structure.bandiagara_escarpment",
+  "quallaRank": 68,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.334,
+    "latitude": 14.4166667
+  },
+  "visualBrief": "A section of the Dogon sandstone plateau above the sandy plain. The sharp east-facing break winds northeast in a chain of buttresses and recesses.",
+  "referencePages": [
+    "https://qualla.com/a/bandiagara-escarpment-wp",
+    "https://qualla.com/bandiagara-escarpment/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4019/3763.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4020/3763.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4019/3764.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4020/3764.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8040/7528.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "soil": {
+        "slot": "roof",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "scrub": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ef/eft/bandiagara_escarpment/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A 4.8 km section near the story pin is centred on the main cliff rather than the plain. Relief here is about 200 m. The 500 m maximum for the wider escarpment is not applied locally.",
+    "Weathering ledges, footslope debris and dry vegetation are interpreted from slope and height. No individual settlements or rock shelters are reconstructed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2400,
+      -226,
+      -2050
+    ],
+    "max": [
+      2400,
+      27.07549285888672,
+      2050
+    ]
+  },
+  "size": [
+    4800,
+    253.07549285888672,
+    4100
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186420,
+    "sha256": "sha256:60ff07691810f6c728522841ab83173b491a9a47949e093ba67bed34e9a03312"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2885.2335036972386,
+        2588.537746429444,
+        4705.935361768471
+      ],
+      "lookAt": [
+        0,
+        -99.46225357055664,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        594.2084958819213,
+        1100.5377464294434,
+        5922.2647917348095
+      ],
+      "lookAt": [
+        0,
+        -99.46225357055664,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        998.5596785321356,
+        6716.537746429443,
+        969.8157394112541
+      ],
+      "lookAt": [
+        0,
+        -99.46225357055664,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -226,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -99.46225357055664,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

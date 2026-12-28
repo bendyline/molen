@@ -1,27 +1,100 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.government_house_brisbane",
-  "inputHash": "sha256:7d065d1b628c910bb98a133ff7556e5ebea0458146358f35254d8074467fc141",
-  "sourceHash": "sha256:40ee65cd9f043b6dff112e7291714ec952822bd0a9970fc7e8053f5e2e76ecd4",
-  "runtimeHash": "sha256:7a6b48623eccc04024cc2f578e70d49a10172f3dbabde16c9f6c5f687d1c098a",
-  "placementHash": "sha256:f8cc5436b5e9fe068f9da6ad122dad063302cc942e1b6845e0bf0851e07d470e",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:ae124f652aa9dbe09e83bd658a411fddf6821c97960d60c2e6caf7085574a08a",
+  "sourceHash": "sha256:de287b0e17285be2028fd80d1f16e55a1a8f4bba7e299285ce9673b9da87c539",
+  "runtimeHash": "sha256:e8640230bbe1fc2bc87fb4b5a723bc28279ebccd28a7f41110c2791b988f7a11",
+  "placementHash": "sha256:d49e99d341b0beadc6277f9a753802670d6241d0535e28900b38b935fc9103f6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "government-house-brisbane",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover or distant terrain transitions. Water surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D",
+      "license": "State of Queensland, CC BY 4.0",
+      "use": "Government House Brisbane, foot of the walls"
+    }
+  ],
   "checks": {
     "placement": "government-house-brisbane",
     "status": "preview",
-    "datum": "terrain",
-    "heading": -11.6,
-    "baseElevation": 64.01,
-    "groundAtAnchor": 64.01,
-    "siteGrades": [],
-    "planM2": 889,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": -0.2027294230977838,
+    "siteGrades": [
+      "Government House Brisbane, foot of the walls",
+      "Government House Brisbane, terrace round the house"
+    ],
+    "siteGradeHash": "sha256:cad381243115eb01676568a1c22e145e4f64c48af848c6df49c5e714965665b0",
+    "sizeMeters": 135,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 63.98,
+      "regionalBaseMeters": 63.98,
+      "vertices": 2352,
+      "planetGapMeters": [
+        -2.832,
+        -0.354,
+        1.889
+      ],
+      "regionalGapMeters": [
+        -2.81,
+        -0.427,
+        0.62
+      ]
+    },
+    "after": {
+      "baseMeters": 63.98,
+      "regionalBaseMeters": 63.98,
+      "vertices": 2352,
+      "planetGapMeters": [
+        -2.82,
+        -0.325,
+        0.19
+      ],
+      "regionalGapMeters": [
+        -2.82,
+        -0.325,
+        0.19
+      ]
+    },
+    "perimeterMethod": "At intervals of at most a metre on selected outlines in map-frame.json, compared the lowest mesh edge within 1.5 m to the bilinear grade grid. Points counts matches. High counts matches over 25 cm. Max gives the greatest offset and its local x and z in metres.",
+    "perimeterSamples": [
+      {
+        "id": "way/541465821",
+        "points": 184,
+        "missing": 0,
+        "high": 13,
+        "max": [
+          3.98,
+          -10.24,
+          8.9
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.879,
       "modelOutsideMapped": 0.07,
@@ -34,36 +107,42 @@
           "covered": 0.94
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.18,
-      "gapP95": 1.6,
-      "gapMax": 3.82,
-      "zeroMin": 0,
-      "zeroP50": 1.9,
-      "zeroMax": 4.79,
-      "floatingRimShare": 0.37
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 63.8,
-      "groundAtAnchor": 63.97,
-      "gapP50": -1.52,
-      "gapMax": 3.95,
-      "zeroMin": -0.19,
-      "zeroP50": 0.63,
-      "zeroMax": 2.13,
-      "floatingRimShare": 0.02
     }
   },
-  "notes": "The mapped mansion (way 541465821, 884 m2) goes and the model has the same outline with tower, east wing and southern wing (IoU 0.88); the covered porch in the west goes 3 m beyond it and touches the mapped passage to the administration building (way 541465818), which stays. The ground falls to the south-east. On the regional terrain the basement wall reaches 0.7 to 1.8 m into it on that side. On the planet terrain, which falls to 59 m there, it ends 0.4 to 2.0 m above it over about 56 m along the east and south sides. The 3.8 m gap in the west is the underside of the porch roof. The foundation should go about 2.5 m deeper."
+  "capture": {
+    "fixtureHash": "sha256:42390bb975671529b9cd8860c3206eba28e8682e04b69f75a11b565f0477d728",
+    "sourceTiles": [
+      {
+        "path": "world-13-7577-4746",
+        "hash": "sha256:7e154e0a60149c9bfff0c8a13d25277219848a7a557f70d72ee7bb498c485ca4"
+      },
+      {
+        "path": "hd-15-30309-18985",
+        "hash": "sha256:13e1825d5c1cffdee6053a36caa02e0d449154ee828873e3c2d8b478fc0e5deb"
+      },
+      {
+        "path": "14-15154-9492.png",
+        "hash": "sha256:ca1794f26ec74580e7950d299b47989fb3d556f414c2b496f62106bae495c471"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:39470f06fbe1b7635e893567fb91a7b6139828f36c8644e35d2fa18be66f4ff6"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:f8d5993b0001dc51c43ec9e36e67ee8464b6bdc6328235f1c9424b2c4ac40d7f"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:5dbedac3d2520cb998d1b3b3483bcbf28a86db0239599371f1d8a172a19ba032"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:981a7daaa4d36513926184627b21f55b8cff17801136b11d3b7cce381ebf37cc"
+      }
+    ]
+  },
+  "notes": "The basement meets the terraced hillside at the south and east walls. The tower and projecting wings align with way 541465821. Thirteen of 184 outline samples land on the overhanging western porch. The portico posts meet the terrace in the placed views and the highest low vertex is 19 cm above ground."
 }

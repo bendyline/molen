@@ -18,10 +18,10 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.22 },
 };
 const white = ['c6c9c0', 'd5d5c8', 'babfbb', 'c6c8c2'].map(rgb);
-const cars = ['b88256', '948a77', 'b69461', '9d7c66', 'c69563', 'ae9265'].map(rgb);
+const cars = ['964e56', '5a6770', '8e514f', '4a646d', '994e50', '59676b'].map(rgb);
 const gray = rgb('a6a59a'),
   steel = rgb('949b98'),
-  window = rgb('627477');
+  window = rgb('414e57');
 const centerY = 83.5;
 const wheel = (a, r, z) => [r * Math.cos(a), centerY + r * Math.sin(a), z];
 function wheelRing(out, n, z, w, h, colors) {

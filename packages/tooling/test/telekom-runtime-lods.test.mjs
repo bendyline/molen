@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { runtimeLodFixture } from './fixtures/runtime-lod-fixture.mjs';
+import { nearest, radialProbes } from './fixtures/tower-rays.mjs';
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { MeshBufferBuilder } from '../../worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../worldgen/scripts/architectural-surface-authoring.mjs';
@@ -53,27 +54,6 @@ function decode(b) {
     }),
   );
   return { g, values, triangles, windowTriangles, mainTriangles };
-}
-const sub = (a, b) => a.map((v, i) => v - b[i]),
-  dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
-  cross = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
-function nearest(ts, o, d) {
-  return ts.reduce((best, p) => {
-    const a = sub(p[1], p[0]),
-      b = sub(p[2], p[0]),
-      h = cross(d, b),
-      det = dot(a, h);
-    if (Math.abs(det) < 1e-8) return best;
-    const q = sub(o, p[0]),
-      u = dot(q, h) / det,
-      v = dot(d, cross(q, a)) / det,
-      t = dot(b, cross(q, a)) / det;
-    return u < -1e-7 || v < -1e-7 || u + v > 1 + 1e-7 || t <= 1e-5 ? best : Math.min(best, t);
-  }, Infinity);
 }
 
 const surfaces = {
@@ -130,31 +110,34 @@ it('retains two closed curved wings, open gardens and helipad bowl with unfilled
     master = decodedMaster.triangles,
     main = decodedMaster.mainTriangles,
     asset = await read(`${runtime}/asset.json`);
+  const envelope = radialProbes(main, [8.2, 54.3, 111.8, 173.4, 211.3], {
+    x: -8,
+    radius: 100,
+    count: 24,
+    offset: 0.17,
+  });
+  const bowl = radialProbes(master, [230.5], {
+    x: -1.5,
+    z: 18,
+    radius: 60,
+    count: 12,
+    offset: 0.25,
+  });
   for (const l of asset.runtimeLods.levels) {
     const d = decode(await readFile(`${runtime}/${l.file}`)),
       ts = d.triangles,
       allowance = { skyline: 3, district: 2, street: 1, closeup: 0.15 }[l.name];
-    for (const y of [8.2, 54.3, 111.8, 173.4, 211.3])
-      for (let k = 0; k < 24; k++) {
-        const t = ((k + 0.17) * Math.PI * 2) / 24,
-          o = [-8 + 100 * Math.cos(t), y, 100 * Math.sin(t)],
-          v = [-Math.cos(t), 0, -Math.sin(t)],
-          target = nearest(main, o, v);
-        expect(Number.isFinite(target), `${l.name} source ${y}/${k}`).toBe(true);
-        expect(
-          Math.abs(nearest(l.name === 'skyline' ? ts : d.mainTriangles, o, v) - target),
-          `${l.name} envelope ${y}/${k}`,
-        ).toBeLessThan(allowance);
-      }
-    for (let k = 0; k < 12; k++) {
-      const t = ((k + 0.25) * Math.PI * 2) / 12,
-        o = [-1.5 + 60 * Math.cos(t), 230.5, 18 + 60 * Math.sin(t)],
-        v = [-Math.cos(t), 0, -Math.sin(t)];
+    for (const { y, k, o, d: direction, target } of envelope) {
+      expect(Number.isFinite(target), `${l.name} source ${y}/${k}`).toBe(true);
       expect(
-        Math.abs(nearest(ts, o, v) - nearest(master, o, v)),
-        `${l.name} bowl ${k}`,
+        Math.abs(nearest(l.name === 'skyline' ? ts : d.mainTriangles, o, direction) - target),
+        `${l.name} envelope ${y}/${k}`,
       ).toBeLessThan(allowance);
     }
+    for (const { k, o, d: direction, target } of bowl)
+      expect(Math.abs(nearest(ts, o, direction) - target), `${l.name} bowl ${k}`).toBeLessThan(
+        allowance,
+      );
     expect(nearest(ts, [-1.5, 250, 18], [0, -1, 0]), `${l.name}236m landing disk`).toBeCloseTo(
       14,
       1,

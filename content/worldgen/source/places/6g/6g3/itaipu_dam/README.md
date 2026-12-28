@@ -34,3 +34,9 @@ The Itaipu Dam on the Paraná between Brazil and Paraguay (1975-1984), from the 
 - The transmission towers and lines on the powerhouse and the crest are left out; transformers, lifts and gantries on the deck are placed by rhythm.
 - The chutes are shown dry, with the water that stands at their ends.
 - The World draws the reservoir about 3 m under its real level of 220 m.
+
+## Review terrain
+
+The 1025 by 1025 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying itaipu-dam-right-wing-foot and itaipu-dam-main-dam-foot and itaipu-dam-left-buttress-foot and itaipu-dam-spillway-chutes and itaipu-dam-right-earth-dam. The grid follows the model axes and measures metres relative to 100 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the reservoir and tailrace.

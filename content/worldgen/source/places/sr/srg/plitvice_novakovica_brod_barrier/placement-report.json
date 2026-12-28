@@ -1,73 +1,706 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.plitvice_novakovica_brod_barrier",
-  "inputHash": "sha256:d4426f4e3d5650db94ba07155188d476f581f42e0ec9a1f8270efb91ea76a5d9",
-  "sourceHash": "sha256:a9ec7bd0843ded5592788c409dbc98603da33e3285cc70d90a297a733cf19257",
-  "runtimeHash": "sha256:7f128eb27703cd46e48647cc2c489cd8d7e5f6c4e30411b02c1be8664bd331f8",
+  "inputHash": "sha256:5f8002404d53d78052c29581e2e97f910b44a9ac659fc5b8a61bfcab117c58d6",
+  "sourceHash": "sha256:e37a38c92cd15bac98c65ae7b20783c47588e13f3abef42b1182d44c8b2998fd",
+  "runtimeHash": "sha256:f05ab5042b207f8d2f0b3a11290c5cb8aebb55f01b839bdebd33585245d63590",
   "placementHash": "sha256:a78b373fa8125414223a86b308a1f0ecacd274820d03fd9543c1ebe2fffbb922",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "plitvice-novakovica-brod-barrier",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "plitvice-novakovica-brod-barrier",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 515,
-    "groundAtAnchor": 514.74,
-    "siteGrades": [
-      "Novakovića Brod tufa barrier and its landings"
+  "entry": {
+    "id": "plitvice-novakovica-brod-barrier",
+    "title": "Novakovića Brod tufa barrier and crossing",
+    "asset": "molen.worldgen.structure.plitvice_novakovica_brod_barrier",
+    "anchor": [
+      15.61023,
+      44.90219
     ],
-    "planM2": 724,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 515,
+    "bounds": [
+      15.609545146903361,
+      44.90180372778726,
+      15.610952900490895,
+      44.90235169534486
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Novakovića Brod tufa barrier and crossing",
+        "Novakovića Brod barrier",
+        "Novakovića Brod and Kaluđerovac"
+      ],
+      "maxDistance": 49
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "groundCutout": {
+      "outline": [
+        [
+          -38,
+          32
+        ],
+        [
+          -49,
+          24
+        ],
+        [
+          -52,
+          17
+        ],
+        [
+          -39,
+          8
+        ],
+        [
+          -28,
+          -1
+        ],
+        [
+          -17,
+          -10
+        ],
+        [
+          -5,
+          -16
+        ],
+        [
+          10,
+          -14
+        ],
+        [
+          25,
+          -13
+        ],
+        [
+          39,
+          -8
+        ],
+        [
+          49,
+          -6
+        ],
+        [
+          55,
+          -0.5
+        ],
+        [
+          54,
+          10
+        ],
+        [
+          44,
+          14
+        ],
+        [
+          28,
+          15
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          -1,
+          19
+        ],
+        [
+          -13,
+          29
+        ],
+        [
+          -28,
+          41
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Replace only the local tufa-shelf footprint and retain neighboring paths and native lake shapes."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "replaceRoads": {
+      "length": 91,
+      "width": 28,
+      "outline": [
+        [
+          -29.850263032004815,
+          23.530727485649862
+        ],
+        [
+          -18.16967872079716,
+          11.640818396590594
+        ],
+        [
+          -11.226037280175053,
+          6.860242609116794
+        ],
+        [
+          -3.2429032588630164,
+          2.9785004961137256
+        ],
+        [
+          5.349865680494259,
+          0.6117181027051661
+        ],
+        [
+          12.537086637310562,
+          -0.6843502007049023
+        ],
+        [
+          33.39622981946097,
+          -0.2570599451059039
+        ],
+        [
+          46.03728354865936,
+          2.5208975033942247
+        ],
+        [
+          48.5383162147158,
+          3.6399595765062553
+        ],
+        [
+          47.6610537852842,
+          5.569936423493745
+        ],
+        [
+          45.50931645134064,
+          4.574102496605775
+        ],
+        [
+          33.19460018053903,
+          1.853329945105904
+        ],
+        [
+          12.601789362689438,
+          1.4346622007049024
+        ],
+        [
+          5.830698319505742,
+          2.676469897294834
+        ],
+        [
+          -2.4956987411369838,
+          4.962457503886275
+        ],
+        [
+          -10.162792719824946,
+          8.694339390883206
+        ],
+        [
+          -16.75448327920284,
+          13.219305603409405
+        ],
+        [
+          -28.337752967995183,
+          25.01622851435014
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -29.094008,
+          24.273478
+        ],
+        [
+          48.099685,
+          4.604948
+        ]
+      ],
+      "deckHeights": [
+        0.24142,
+        0.13495
+      ],
+      "deckProfile": [
+        [
+          -29.094008,
+          0.24142,
+          24.273478
+        ],
+        [
+          -17.462081,
+          0.8220000000000001,
+          12.430062
+        ],
+        [
+          -10.694415,
+          0.822,
+          7.777291
+        ],
+        [
+          -2.869301,
+          0.822,
+          3.970479
+        ],
+        [
+          5.590282,
+          0.8220000000000001,
+          1.644094
+        ],
+        [
+          12.569438,
+          0.822,
+          0.375156
+        ],
+        [
+          33.295415,
+          1.57909,
+          0.798135
+        ],
+        [
+          45.7733,
+          0.5432222230666667,
+          3.5475
+        ],
+        [
+          48.099685,
+          0.13495,
+          4.604948
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184416621556,
+        35184410112501
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/44535435",
+    "note": "Align the crossing to archive bridge 35184416621550, with scope bounded to one fragment. The adjacent independently mapped lake boundaries locate the crests and mouths."
+  },
+  "method": "Inspected the runtime model with shared materials and the shelf grade. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. The two nearest landmark anchors are outside the existing grade. The land near Sastavci reaches the blend. No terrain grade changed. Roads and water were drawn as lines in plan, without road grading. Inspected before and after views of the steps and water in a local HD preview with the Earth shoreline and road profiles. Checked water staging separately against Qualla tiles at zooms 11, 12, 13 and 15 with a controlled flat terrain sample. Counted all pieces with the local fixed level. Other pieces retain normal staging, except a sliver smaller than 0.5 square metres in the south zoom 12 tile. This verifies the scope of the fixed stage, not actual water heights of neighboring lakes.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The ground fits; the level of the lower lake and one end of the crossing do not. Plan and roads are right: the timber deck lies on the mapped boardwalk (OSM way 44532724) between the two mapped lakes, and nothing generic stands inside. With the site grade the foot of the model lies 0.93 m or more under the drawn ground all round, on the published terrain and on Terrarium z14 alike.\nOpen 1, the lower lake: in the published map tiles, which end at zoom 13, the lower basin and the upper lake at the barrier are one water feature with the number 17305393. The lower lake therefore stands at 515.1 m, as high as the upper one, instead of 513.5 m. In the explorer pictures of 2026-12-25 it covers the lower 1.1 to 1.7 m of the outlets: the white foot of the Central shelf lies on the lake as a loose plate, cut off from its stream, and the other falls end at the lake after a short slope.\nTried and not kept: (a) an outlined stage for 17305393 sets the basin to 513.5 m, but the viewer then stops levelling the ground at every other water of that number; the pool below Veliki Slap rises by 18 m and the ground there by up to 33 m. (b) A split of 17305393 in two levels (513.5 m and 534.9 m) fails because the number covers at least seven lake levels between about 513 m and 634 m at zoom 11 to 13; 14 of 16 pieces at z11, 20 of 26 at z12, 41 of 50 at z13 and 11 of 21 at z15 would lie more than 5 m off their ground, the upper lakes up to 105 m under it. An outlined stage would have to apply to its part of the feature alone.\nOpen 2, the southwest end: the mapped stairs that lead to the boardwalk (map feature 35184520686874) are drawn as a grey bridge with parapets and a pillar. It reaches the end of the boardwalk at about 518.3 m, some 3 m above the timber deck, and ends there in the air.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0,
+        "modelOutsideMapped": 1,
+        "centroidOffsetM": null,
+        "buildings": []
+      },
+      "roadsThroughModel": [
+        {
+          "id": 35184410112510,
+          "osm": "way/38023678",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 9
+        }
+      ]
+    },
+    "siteGrades": [
       {
-        "id": 35184410112510,
-        "osm": "way/38023678",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 9
+        "name": "Novakovića Brod tufa barrier and its landings",
+        "anchor": [
+          15.61023,
+          44.90219
+        ],
+        "heading": 0,
+        "bounds": [
+          -76,
+          -35,
+          74,
+          57
+        ],
+        "blend": 12,
+        "elevation": 515,
+        "surfaceSpacing": 5,
+        "reference": "https://registry.opendata.aws/terrain-tiles/",
+        "basis": "The published elevation is too coarse for this narrow tufa shelf between two lakes: drawn on screen, it stood over the edge of the model at 119 of 193 points on land, by up to 1.44 m at the west landing. On the shelf and within 4 m of the model the grid holds the ground on which the model was built: the open Terrarium elevation tiles at zoom 15, read on a 2 m grid (kept in the model's barrier-plan.json), set 0.08 m lower so that the edge of the model lies on top. At the outlet in the north edge, 2 m east and 15 m north of the anchor, seven grid points are 0.3 to 0.9 m lower still, to follow the notch in the model. From 4 to 14 m away it returns to the mean of the two elevation sources of the viewer as they were on December 24, 2026. Under the lakes mapped in OpenStreetMap (ODbL) it keeps the bed that the viewer cuts, or lower, so that no bank rises through the water. The model needs its lower lake at 513.5 m; the bed in front of the outlets is therefore at 512.7 m. The heights are fitted to the model and the tiles, not surveyed.",
+        "gridSize": [
+          76,
+          47
+        ],
+        "gridHash": "sha256:16661a5e81e386bd73e4c136b97c3c3c7d32464350b2562453252f415b18ffdc"
       }
     ],
-    "roadsReplaced": 1,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.02,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.5,
-      "gapP95": -1.7,
-      "gapMax": -0.84,
-      "zeroMin": -2.93,
-      "zeroP50": 0.5,
-      "zeroMax": 3.16,
-      "floatingRimShare": 0
+    "support": {
+      "runtimeHash": "sha256:f05ab5042b207f8d2f0b3a11290c5cb8aebb55f01b839bdebd33585245d63590",
+      "datum": 515,
+      "spacing": 0.5,
+      "edgeCells": 459,
+      "edgeStats": [
+        -6.93,
+        -3.48,
+        -1.52,
+        0.42,
+        0.72,
+        0.73
+      ],
+      "withinOneMeter": [
+        -6.93,
+        -3.5,
+        -1.7,
+        -1.68,
+        -0.88,
+        0.44
+      ],
+      "above12cm": 1
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 515,
-      "groundAtAnchor": 514.74,
-      "gapP50": -3.5,
-      "gapMax": -0.84,
-      "zeroMin": -2.93,
-      "zeroP50": 0.5,
-      "zeroMax": 3.16,
-      "floatingRimShare": 0
-    }
+    "impact": {
+      "radius": 111.8257573191436,
+      "landmarks": [
+        {
+          "id": "plitvice-sastavci",
+          "anchor": null,
+          "extent": [
+            -78,
+            -40,
+            -8,
+            -111
+          ]
+        },
+        {
+          "id": "plitvice-veliki-slap",
+          "anchor": null,
+          "extent": [
+            -216,
+            -4,
+            -83,
+            -72
+          ]
+        }
+      ],
+      "water": {
+        "sampled": 12,
+        "affected": 7,
+        "changeRange": [
+          -3.05,
+          2.47
+        ],
+        "features": [
+          {
+            "id": 35185576919008,
+            "kind": "river",
+            "low": -0.14,
+            "high": 0.18,
+            "elevation": [
+              515.29,
+              515.73
+            ]
+          },
+          {
+            "id": 35185593536778,
+            "kind": "stream",
+            "low": 0.15,
+            "high": 0.64,
+            "elevation": [
+              516.45,
+              517.88
+            ]
+          },
+          {
+            "id": 445354352,
+            "kind": "water",
+            "low": -3.05,
+            "high": 2.24,
+            "elevation": [
+              512.7,
+              519.95
+            ]
+          },
+          {
+            "id": 35184874410536,
+            "kind": "river",
+            "low": -2.25,
+            "high": 0.18,
+            "elevation": [
+              512.7,
+              515.78
+            ]
+          },
+          {
+            "id": 35185003942072,
+            "kind": "stream",
+            "low": -1.87,
+            "high": 1.4,
+            "elevation": [
+              515.05,
+              518.85
+            ]
+          },
+          {
+            "id": 445354352,
+            "kind": "water",
+            "low": -3.05,
+            "high": 2.47,
+            "elevation": [
+              511.81,
+              519.83
+            ]
+          },
+          {
+            "id": 1367145802,
+            "kind": "water",
+            "low": -0.17,
+            "high": 0,
+            "elevation": [
+              514.02,
+              514.12
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 20,
+        "affected": 8,
+        "changeRange": [
+          -3.62,
+          1.12
+        ]
+      },
+      "buildings": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 368,
+    "corrected": {
+      "foundationPlanet": [
+        -6.881506963876291,
+        0.06309344187138777,
+        1.7239585257862018
+      ],
+      "foundationRegional": [
+        -6.881506963876291,
+        0.06309344187138777,
+        1.7239585257862018
+      ],
+      "base": 515,
+      "baseR": 515,
+      "structure": 515,
+      "modelMin": 511,
+      "modelMax": 519.4100489616394,
+      "planetGaps": [
+        -6.881506963876291,
+        0.07812390244066592,
+        1.7561567956790896
+      ],
+      "regionalGaps": [
+        -6.881506963876291,
+        0.07812390244066592,
+        1.7561567956790896
+      ],
+      "baseVertices": 111072,
+      "mappedParts": 0,
+      "nearby": 0
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "waterAndSteps": {
+      "lakeRulesHash": "sha256:577f7a671bd1359a5ef3ff6a7220deb8e6d4303cda15deb5131c148ee72eb231",
+      "stepProfilesHash": "sha256:6651375972f9dc70a6a9172fce9a6175d615bec89456ebbf6e9cacbe278518e1",
+      "lower": [
+        {
+          "tile": "hd-15-17804-11799",
+          "id": 445354352,
+          "bounds": [
+            -70,
+            18,
+            -37,
+            -16
+          ],
+          "area": 1111,
+          "elevation": 513.5,
+          "excluded": false
+        },
+        {
+          "tile": "hd-15-17804-11800",
+          "id": 445354352,
+          "bounds": [
+            -70,
+            18,
+            -37,
+            32
+          ],
+          "area": 2939,
+          "elevation": 513.5,
+          "excluded": false
+        },
+        {
+          "tile": "osm-13-4451-2949",
+          "id": 445354352,
+          "bounds": [
+            -70,
+            18,
+            -37,
+            32
+          ],
+          "area": 2987,
+          "elevation": 513.5,
+          "excluded": false
+        },
+        {
+          "tile": "osm-13-4451-2950",
+          "id": 17305393,
+          "bounds": [
+            -70,
+            18,
+            -37,
+            32
+          ],
+          "area": 2987,
+          "elevation": 513.5,
+          "excluded": false
+        },
+        {
+          "tile": "osm-12-2225-1474",
+          "id": 445354352,
+          "bounds": [
+            -70,
+            18,
+            -38,
+            33
+          ],
+          "area": 2967,
+          "elevation": 513.5,
+          "excluded": false
+        },
+        {
+          "tile": "osm-12-2225-1475",
+          "id": 17305393,
+          "bounds": [
+            -70,
+            18,
+            -38,
+            33
+          ],
+          "area": 2967,
+          "elevation": 513.5,
+          "excluded": false
+        }
+      ],
+      "othersUnstaged": 13
+    },
+    "transportFixtureHash": "sha256:b77bd84692be99c8ef337751039f153c3804e4721e3df329b686a107d57e9337",
+    "inspected": [
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:f59c1cef6dac338f5a9e3b66a05ad8192b7cda365c23cd91688dc6cc85e9e4ed"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:c3f71a379a5001520ee87f8f8a07aa9342a46ea8b53fb82b1d20daba4157c8b6"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:52236214d89e7e4836c9d209a9cb2bbf00581c57e7cb46c1f7531363c54e79b9"
+      },
+      {
+        "view": "transport/before-south.png",
+        "hash": "sha256:89839b95ed29a5ca6f9986ea8f93b0692e633bfaa4148a1a7ceb6a9729eca9d9"
+      },
+      {
+        "view": "transport/before-north.png",
+        "hash": "sha256:0787c96a88288f1407596ada25ff67054a70eac3d5d304b935f84eeebd223fee"
+      },
+      {
+        "view": "transport/plan.png",
+        "hash": "sha256:cfac068095c8e82eefa6e3c156b3d9214e452e7ee2fd02d538745de7c54bdb65"
+      },
+      {
+        "view": "transport/south.png",
+        "hash": "sha256:e1ca9c51359d66982f4d39b30964524584bc5325c1444183d5a414e07f122b21"
+      },
+      {
+        "view": "transport/north.png",
+        "hash": "sha256:e736235c03257b04aa735d2061a5752800dc01db2e85f0ee4e304c7e8659f8b0"
+      },
+      {
+        "view": "transport/east.png",
+        "hash": "sha256:21f4bc484d6f1e0d59e808675e628316f9828610a86ca2e770e93b22b5be53c0"
+      },
+      {
+        "view": "transport/west.png",
+        "hash": "sha256:5cf4ba80d50fd364c6e6ca09366b489569b2ad57ea79eeea60d1522ed7f209ff"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17804-11799",
+        "hash": "sha256:28cc48b1919bc26ccceede40ab977497364d0cb09af5c5b504cdfc5857b606de"
+      },
+      {
+        "path": "hd-15-17804-11800",
+        "hash": "sha256:3de660c5053e999cedf8e7e10ad4dc88cbf81289434a1fa194ddb7312cc4e2ad"
+      },
+      {
+        "path": "hd-15-17805-11799",
+        "hash": "sha256:aed97f6066e5d7b5a2f44ce33270903ab04ac7284414229e5a88285c033b93ce"
+      },
+      {
+        "path": "hd-15-17805-11800",
+        "hash": "sha256:ba377e1e66f1164204314c9536ca7ddfcfc2a63281a14fff21cf8f6c25e0e9a8"
+      },
+      {
+        "path": "world-13-4451-2949",
+        "hash": "sha256:6cee31b8b20f67013c46f864a0cb7e35511af929f44418e2f6a682efe789efc6"
+      },
+      {
+        "path": "world-13-4451-2950",
+        "hash": "sha256:bcf416aadfe04ab8def193aa739d24bad4df9425e54ab3bd81661136fa49b695"
+      },
+      {
+        "path": "terrarium-14-8902-5899",
+        "hash": "sha256:e5fdf4ecf83d36d65b349b301b5a5b6865846a3a4dc7af7512b955cac16d1299"
+      },
+      {
+        "path": "terrarium-14-8902-5900",
+        "hash": "sha256:5e7cd0bb6b81d41b844455098957078238b71c30b89da10fa3479a1306cc6d42"
+      },
+      {
+        "path": "osm-13-4451-2949",
+        "hash": "sha256:1bd50442aa5456d982bdc4a2f963c76d68c07acd0bbbc8bf3fcc7c17395b8624"
+      },
+      {
+        "path": "osm-13-4451-2950",
+        "hash": "sha256:25ad13b21f2b3b1ddf4b885ea0d065fcdf3b832c8a8c31ac0c55033add5377e0"
+      },
+      {
+        "path": "osm-12-2225-1474",
+        "hash": "sha256:035a0849845cc1e7da02407420e2602247c6dbbd14f1986130812f473de49f6a"
+      },
+      {
+        "path": "osm-12-2225-1475",
+        "hash": "sha256:e81bca805af46a5cf5da0f52dab9414f8f5da21f78f39f40971ec8fc4c0fb7b3"
+      },
+      {
+        "path": "osm-11-1112-737",
+        "hash": "sha256:a4d029b4eeba13c22fb9b560a1b7caf246c69cb88b589abf5a54fce27bcfc3f5"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Base water and path features",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The ground fits; the level of the lower lake and one end of the crossing do not. Plan and roads are right: the timber deck lies on the mapped boardwalk (OSM way 44532724) between the two mapped lakes, and nothing generic stands inside. With the site grade the foot of the model lies 0.93 m or more under the drawn ground all round, on the published terrain and on Terrarium z14 alike.\nOpen 1, the lower lake: in the published map tiles, which end at zoom 13, the lower basin and the upper lake at the barrier are one water feature with the number 17305393. The lower lake therefore stands at 515.1 m, as high as the upper one, instead of 513.5 m. In the explorer pictures of 2026-12-25 it covers the lower 1.1 to 1.7 m of the outlets: the white foot of the Central shelf lies on the lake as a loose plate, cut off from its stream, and the other falls end at the lake after a short slope.\nTried and not kept: (a) an outlined stage for 17305393 sets the basin to 513.5 m, but the viewer then stops levelling the ground at every other water of that number; the pool below Veliki Slap rises by 18 m and the ground there by up to 33 m. (b) A split of 17305393 in two levels (513.5 m and 534.9 m) fails because the number covers at least seven lake levels between about 513 m and 634 m at zoom 11 to 13; 14 of 16 pieces at z11, 20 of 26 at z12, 41 of 50 at z13 and 11 of 21 at z15 would lie more than 5 m off their ground, the upper lakes up to 105 m under it. An outlined stage would have to apply to its part of the feature alone.\nOpen 2, the southwest end: the mapped stairs that lead to the boardwalk (map feature 35184520686874) are drawn as a grey bridge with parapets and a pillar. It reaches the end of the boardwalk at about 518.3 m, some 3 m above the timber deck, and ends there in the air."
+  "notes": "The timber deck follows OSM way 44532724. The new profiles bring the southwest steps down to the 515.24 m entry and the planting leaves their approach open. The generic parapets retain an angular junction beyond the model. The six intersecting lower lake pieces from the two current map IDs stage at 513.5 m. The white falls run down the exposed tufa into the lake. The local mask leaves the other basins on ordinary staging. The existing site grade beds the shelf on both terrain sources. One high edge sample remains on the irregular margin over water. The steps and water stage are fitted estimates. The views exclude the two other Plitvice landmark models and show generic paths on the surrounding cliffs."
 }

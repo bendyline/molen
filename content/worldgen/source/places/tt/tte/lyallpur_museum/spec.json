@@ -6,40 +6,39 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.0837,
-    "latitude": 31.42186
+    "longitude": 73.083578575,
+    "latitude": 31.4217415
   },
-  "visualBrief": "Low symmetrical brick museum front, deep central arched doorway, recessed flanking bays and small pale roof cupolas.",
+  "visualBrief": "Compact brick gallery block with one street-facing entrance, rhythmic shaded side windows and pale cornice bands.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately north toward the District Council across University Road."
+    "origin": "Ground under the centre of the OSM rectangle",
+    "note": "Local +Z faces northeast toward Zila Council Road, along the long side of OSM way 1385727422."
   },
   "sourceFacts": {
-    "documentedEntranceCount": 1
+    "galleryCount": 10
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Model an estimated two storeys to accommodate the documented ten galleries in the small footprint, five per floor with about 50 gross square metres per gallery. Use a 4 m public floor interval and a narrow raised parapet. Give the street front three bays and a single round-headed entrance as a generic regional brick civic motif. Side windows repeat once per gallery. Use muted fired clay with buff concrete bands and dark recessed glazing. No licensed exterior photograph was located. The portico, openings, roof, height, colour and interior arrangement are estimates.",
   "referencePages": [
+    "https://www.openstreetmap.org/node/5254067628",
+    "https://www.openstreetmap.org/way/1385727422",
+    "https://tribune.com.pk/story/2534676/lyallpur-museum-battles-funding-shortfall",
+    "https://www.cda.gov.pk/public/Assets/pdf/1700736985_7eabd8af_eb07_4aac_be0a_b6c25bb31421_.pdf#page=116",
     "https://doam.gov.pk/public/heritage-sites/790",
-    "https://stdc.gos.pk/wp-content/uploads/2025/03/ICAHN_005.pdf#page=17",
-    "https://urbanunit.gov.pk/Download/publications/Files/17/2023/Faisalabad%20Regional%20Development%20Plan%20-%20Archaeology%20%26%20Cultural%20Heritage%20Sector_compressed.pdf#page=22",
-    "https://www.thenews.com.pk/print/1223882-two-day-international-lyallpur-history-conference-kicks-off-today",
-    "https://mapcarta.com/N5254067419",
-    "https://mapcarta.com/N5254067628",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://jang.com.pk/thenews/jul2013-weekly/nos-28-07-2013/foo.htm"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.0837,
-      31.42186
+      73.083578575,
+      31.4217415
     ],
-    "heading": -3.042,
+    "heading": 2.40787036,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/5254067628",
+    "source": "https://www.openstreetmap.org/way/1385727422",
     "sourceDocument": "site-reference.json",
-    "note": "The separately named museum and district council points identify the opposite facades described by national heritage documentation. The council point lies roughly 115 m north and 11 m west of the museum and gives a draft approach direction. The nearby Allama Iqbal Library is a separate building."
+    "note": "Approximate museum on the 265 square metre outline nearest OSM node 5254067628. The director reported ten marlas of land in March 2025, about 253 square metres at 272.25 square feet per marla. Other nearby outlines occupy at least 572 square metres. The short front faces northeast onto Zila Council Road. This is a size and position match. The way itself is unnamed."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,43 +50,43 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "paving": {
+          "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.9
+            "roughness": 0.91
           },
-          "wall": {
-            "graph": "stone_limestone",
+          "brick": {
+            "graph": "brick",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.9
           },
           "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.88
           },
           "trim": {
-            "graph": "metal_painted",
+            "graph": "stone_limestone",
             "slot": "trim",
-            "metallic": 0.32,
-            "roughness": 0.58
+            "metallic": 0,
+            "roughness": 0.85
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "set-back gallery windows and transoms",
             "slot": "window",
-            "metallic": 0.082,
-            "roughness": 0.47
+            "name": "shaded gallery lights",
+            "metallic": 0.12,
+            "roughness": 0.45
           },
           "door": {
             "localRef": "palette:#ffffff",
-            "name": "recessed dark timber entrance",
             "slot": "door",
+            "name": "timber door and rails",
             "metallic": 0,
-            "roughness": 0.76
+            "roughness": 0.8
           }
         }
       }
@@ -96,76 +95,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The museum is identified by proximity and reported parcel area. No open source names this individual way.",
+    "Model an estimated two storeys to accommodate the documented ten galleries in the small footprint, five per floor with about 50 gross square metres per gallery. Use a 4 m public floor interval and a narrow raised parapet. Give the street front three bays and a single round-headed entrance as a generic regional brick civic motif. Side windows repeat once per gallery. Use muted fired clay with buff concrete bands and dark recessed glazing. No licensed exterior photograph was located. The portico, openings, roof, height, colour and interior arrangement are estimates."
   ],
   "qaCameras": [
     {
-      "name": "symmetrical-lyallpur-front",
+      "name": "museum-approach",
       "position": [
-        39,
-        17,
-        57
+        14,
+        9,
+        26
       ],
       "lookAt": [
         0,
-        7,
+        4,
+        2
+      ],
+      "fov": 49
+    },
+    {
+      "name": "brick-portal",
+      "position": [
+        -2.8,
+        2.1,
+        20
+      ],
+      "lookAt": [
+        0,
+        3.7,
+        9.65
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-gallery-block",
+      "position": [
+        -20,
+        19,
+        -24
+      ],
+      "lookAt": [
+        0,
+        4,
         0
       ],
-      "fov": 46
-    },
-    {
-      "name": "central-arch-and-cupolas",
-      "position": [
-        6,
-        4,
-        32
-      ],
-      "lookAt": [
-        0,
-        9,
-        10
-      ],
-      "fov": 51
-    },
-    {
-      "name": "low-museum-wings",
-      "position": [
-        -50,
-        45,
-        -58
-      ],
-      "lookAt": [
-        0,
-        7,
-        3
-      ],
-      "fov": 47
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    51.599998474121094,
-    13.649999618530273,
-    34.85999870300293
+    12.579999923706055,
+    9.3100004196167,
+    20.859999656677246
   ],
   "actualBounds": {
     "min": [
-      -25.799999237060547,
+      -6.289999961853027,
       0,
-      -16.899999618530273
+      -10.420000076293945
     ],
     "max": [
-      25.799999237060547,
-      13.649999618530273,
-      17.959999084472656
+      6.289999961853027,
+      9.3100004196167,
+      10.4399995803833
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -175,7 +174,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -186,10 +185,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3440,
-    "vertices": 7028,
+    "triangles": 1926,
+    "vertices": 3870,
     "materials": 6,
-    "bytes": 297920,
-    "sha256": "sha256:3ba87aef9174e7f047f8cf14d15c009d9705c5e4fe1914f7bb20c8c4cb1371ef"
+    "bytes": 166008,
+    "sha256": "sha256:cdacd7da30166e0f61e6017d0fb744f31c12066e63cba3cf5a6ce9d8292fb9bc"
   }
 }

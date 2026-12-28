@@ -1,20 +1,16 @@
-# Lyallpur Museum · Open review
+# Lyallpur Museum evidence
 
-2026-12-25 · Not passed: the model cannot be compared with an open photograph, and no open source tells which mapped building is the museum. Model and placement stay as they were.
+2026-12-26
 
-## Position
+Approximate museum on the 265 square metre outline nearest OSM node 5254067628. The director reported ten marlas of land in March 2025, about 253 square metres at 272.25 square feet per marla. Other nearby outlines occupy at least 572 square metres. The short front faces northeast onto Zila Council Road. This is a size and position match. The way itself is unnamed.
 
-[OpenStreetMap](https://www.openstreetmap.org/node/5254067628), © OpenStreetMap contributors, Open Database License (ODbL) 1.0, read 2026-12-25: a point named "Lyallpur Museum Faisalabad" (node 5254067628, version 2) in front of a row of unnamed buildings on the southwest side of Zila Council Road. Two of them are candidates: [way 1385727422](https://www.openstreetmap.org/way/1385727422), 12.5 m by 21 m, 9 m from the point, and [way 1385727421](https://www.openstreetmap.org/way/1385727421), 50 m by 21 m, 11 m from the point. The fronts of both look northeast to the road, about 42 degrees from north.
+Model an estimated two storeys to accommodate the documented ten galleries in the small footprint, five per floor with about 50 gross square metres per gallery. Use a 4 m public floor interval and a narrow raised parapet. Give the street front three bays and a single round-headed entrance as a generic regional brick civic motif. Side windows repeat once per gallery. Use muted fired clay with buff concrete bands and dark recessed glazing. No licensed exterior photograph was located. The portico, openings, roof, height, colour and interior arrangement are estimates.
 
-## Published facts
+The museum point and all located Wikimedia Commons items within 1,100 m were checked. None provided a licensed identifiable exterior. This model replaces the earlier unsupported draft.
 
-- [Salman Rashid in The News on Sunday, 28 July 2013](https://jang.com.pk/thenews/jul2013-weekly/nos-28-07-2013/foo.htm), text only: a brick building on University Road, ready in 2010, right beside the old Coronation Library (now Allama Iqbal Library) and the District Council Hall.
-- [Wikipedia, "Lyallpur Museum"](https://en.wikipedia.org/wiki/Lyallpur_Museum), text under CC BY-SA 4.0: opened in 2011, ten galleries, opposite the District Council.
-
-## Appearance
-
-Wikimedia Commons (search and all located files within 500 m of the museum) was searched on 2026-12-25 without a result. The draft follows pictures that are not openly licensed, so its shape is not confirmed.
-
-## Needed
-
-An open photograph of the front, and one open statement or photograph that ties the museum to one of the two outlines.
+- [Museum point on approach, version 2.](https://www.openstreetmap.org/node/5254067628) OpenStreetMap contributors, ODbL 1.0.
+- [Unnamed footprint, version 1, area 265 square metres. Adjacent ways 1385727420, 1385727421, 1385727423 and 1385727424 occupy 865, 1038, 572 and 903 square metres respectively. Zila Council Road is parallel to the short side.](https://www.openstreetmap.org/way/1385727422) OpenStreetMap contributors, ODbL 1.0.
+- [Director reports ten marlas of state land on 17 March 2025.](https://tribune.com.pk/story/2534676/lyallpur-museum-battles-funding-shortfall) Published text fact only.
+- [Gazette of Pakistan, section 11, 272.25 square feet per marla. Use this conversion as an estimate. Local measures vary.](https://www.cda.gov.pk/public/Assets/pdf/1700736985_7eabd8af_eb07_4aac_be0a_b6c25bb31421_.pdf#page=116) Published text fact only.
+- [Ten galleries opposite the District Council on University Road.](https://doam.gov.pk/public/heritage-sites/790) Published text facts only.
+- [Brick building beside the former Coronation Library, completed in 2010.](https://jang.com.pk/thenews/jul2013-weekly/nos-28-07-2013/foo.htm) Published text facts only.

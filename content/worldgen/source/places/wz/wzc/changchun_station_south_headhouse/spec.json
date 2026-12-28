@@ -9,7 +9,7 @@
     "longitude": 125.31773,
     "latitude": 43.90744
   },
-  "visualBrief": "The current south public hall with flat pale projecting roofs, broad glazed elevation, elevated sign band and oversized station entrances.",
+  "visualBrief": "Shallow swept station hall with metal roof, glazed bays and a raised public entrance facing the south plaza.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,24 +19,37 @@
   "sourceFacts": {
     "stationPart": "south passenger hall"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Fit the shallow south headhouse to its angular frontage. Follow the northern edge facing the adjoining station hall and keep the central entry toward the plaza. Estimate a 22 m roof from three tall public levels and the projecting canopy. Include the attached low vestibule on the south edge as a glazed projection about 9 m high.",
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File:South_facade_of_Changchun_Railway_Station_(20230726143219).jpg",
-    "https://en.wikipedia.org/wiki/Changchun_railway_station",
-    "https://mapcarta.com/W234793960",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/234793960",
+    "https://www.openstreetmap.org/way/234793962",
+    "https://www.openstreetmap.org/way/234793964",
+    "https://commons.wikimedia.org/wiki/File:Changchun_Railway_Station,_Aug_13_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:North_facade_of_Changchun_Railway_Station_(20220827143541).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E6%98%A5%E7%AB%99%E5%8C%97%E7%AB%99%E6%88%BF.JPG",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2B_51TXJ_20260904_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260911_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/T/XJ/2026/9/S2A_51TXJ_20260918_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       125.31773,
       43.90744
     ],
-    "heading": 0,
+    "heading": 0.024,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/234793960",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named south headhouse way is separate from the north terminal and the big waiting-room and tracks way."
+    "note": "Fit the shallow south headhouse to its angular frontage. Follow the northern edge facing the adjoining station hall and keep the central entry toward the plaza. Estimate a 22 m roof from three tall public levels and the projecting canopy. Include the attached low vestibule on the south edge as a glazed projection about 9 m high. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 221.25,
+    "datum": "sea-level",
+    "bounds": [
+      125.31677189,
+      43.90710032,
+      125.31868811,
+      43.90777968
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -85,8 +98,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Fit the shallow south headhouse to its angular frontage. Follow the northern edge facing the adjoining station hall and keep the central entry toward the plaza. Estimate a 22 m roof from three tall public levels and the projecting canopy. Include the attached low vestibule on the south edge as a glazed projection about 9 m high.",
+    "Station views show cool grey glass and pale metallic edges. The north facade provides a palette reference only. Estimate the south mullions and awning profile. The satellite crops show the brighter main roof immediately north.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -136,20 +150,20 @@
     "optimize": false
   },
   "size": [
-    165,
-    28.445016860961914,
-    81.05750274658203
+    145.8800048828125,
+    26.215065002441406,
+    48.17999839782715
   ],
   "actualBounds": {
     "min": [
-      -82.5,
-      0,
-      -37
+      -72.44000244140625,
+      -1.5,
+      -16.469999313354492
     ],
     "max": [
-      82.5,
-      28.445016860961914,
-      44.05750274658203
+      73.44000244140625,
+      24.715065002441406,
+      31.709999084472656
     ]
   },
   "sharedSurfaces": [
@@ -175,10 +189,20 @@
     }
   ],
   "mesh": {
-    "triangles": 5156,
-    "vertices": 11144,
+    "triangles": 3480,
+    "vertices": 6960,
     "materials": 5,
-    "bytes": 466300,
-    "sha256": "sha256:5771a00e4efe24194939b7ce31afd75fd73ed3632667240bf737140dc282b85d"
+    "bytes": 295604,
+    "sha256": "sha256:59c90ed883df8db9887e31b7a3d315927829a0dc89c0ffdc22823657095a797c"
+  },
+  "mediumFiContext": {
+    "scale": 1.95,
+    "focus": {
+      "center": [
+        0,
+        10,
+        1
+      ]
+    }
   }
 }

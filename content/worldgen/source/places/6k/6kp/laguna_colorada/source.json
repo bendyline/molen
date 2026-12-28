@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.laguna_colorada",
+  "kind": "static-structure",
+  "title": "Laguna Colorada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.laguna_colorada",
+        "output": "assets/places/6k/6kp/laguna_colorada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0fcd327222ed30bb244a80c87d96983af5fd9bf98760815dd26a531d73016c81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "laguna_colorada",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

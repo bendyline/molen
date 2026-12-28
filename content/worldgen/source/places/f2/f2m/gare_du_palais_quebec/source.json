@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gare_du_palais_quebec",
+  "kind": "static-structure",
+  "title": "Gare du Palais",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gare_du_palais_quebec",
+        "output": "assets/places/f2/f2m/gare_du_palais_quebec/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2d3a11051ece1967f0f0b0b428bb8235c2bec29aeb864f721b7265d19b64023"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gare_du_palais_quebec",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

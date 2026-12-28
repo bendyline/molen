@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.walkway_over_the_hudson",
+  "kind": "static-structure",
+  "title": "Walkway Over the Hudson",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.walkway_over_the_hudson",
+        "output": "assets/places/dr/dr7/walkway_over_the_hudson/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d95c0922a6684fac2a1fbe80348dc19a72ebeb4e4b297ad3e65ea20b34f7a418"
+      }
+    ],
+    "generators": [
+      {
+        "id": "walkway_over_the_hudson",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

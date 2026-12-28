@@ -3,14 +3,81 @@
   "title": "Amanora Gateway Towers",
   "asset": "molen.worldgen.structure.amanora_gateway_towers",
   "anchor": [
-    73.94101718286436,
-    18.51682459599253
+    73.94054350302522,
+    18.517660029206763
   ],
-  "heading": 0,
+  "heading": -1.419,
   "datum": "terrain",
   "orientation": "fixed",
-  "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000321",
-  "note": "Draft. The anchor is the registered point of the project (Towers 98 and 99, P52100000321), not a surveyed center, and the heading is a guess. OpenStreetMap does not name the towers. Its unnamed outlines just north of the point (way 675214085 with steps from 1 to 35 floors, and way 359942617) may be them, but no open source confirms it."
+  "replaceFootprint": true,
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/way/675214085",
+  "note": "The published registration point of Tower 100 (P52100000380) falls within the stepped wing mapped as OSM way 675214085. Use its long axis and approximate centre. Represent this wing only. The separate registration for 98 and 99 is south of here. The southern end recedes as the building rises, with heights estimated from the published 45 storeys and the OSM level sequence.",
+  "minLevel": 14,
+  "mapIdentity": {
+    "featureIds": [
+      "way/675214085"
+    ],
+    "names": [
+      "Amanora Gateway Towers",
+      "Amanora Gateway Tower 100"
+    ],
+    "maxDistance": 90
+  },
+  "bounds": [
+    73.94017350302522,
+    18.516770029206764,
+    73.94091350302523,
+    18.51855002920676
+  ],
+  "buildingCutout": {
+    "outline": [
+      [
+        55.3226,
+        17.2432
+      ],
+      [
+        -51.397,
+        22.1129
+      ],
+      [
+        -65.6204,
+        2.7521
+      ],
+      [
+        -83.0968,
+        -19.6842
+      ],
+      [
+        -53.0288,
+        -23.3907
+      ],
+      [
+        -17.7224,
+        -18.2762
+      ],
+      [
+        69.9955,
+        -16.8873
+      ],
+      [
+        73.0312,
+        -16.1365
+      ],
+      [
+        84.1364,
+        6.7572
+      ]
+    ],
+    "minimumCoverage": 0.98,
+    "basis": "Match only way 675214085 and its 26 nested OSM parts 1250299971 to 1250299996 in the published z15 tile. Retain the other apartment buildings and both access drives."
+  },
+  "terrainReference": {
+    "anchor": [
+      73.94054350302522,
+      18.517660029206763
+    ],
+    "modelHeight": 0,
+    "basis": "Use the central terrain sample as the local podium datum. Both open grids are near 553 m there, with the podium extending 2 m below and 2.5 m above this level."
+  }
 }

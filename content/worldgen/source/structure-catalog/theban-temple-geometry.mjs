@@ -174,7 +174,7 @@ function pylonTower(out, F, gate, side, level) {
       ...openings.flatMap(({ left, right }) => [left, right]),
     ]),
   ].sort((a, b) => a - b);
-  const min = -0.62;
+  const min = -0.62 - F.gateExtension;
   const at = (t) => {
     const i = profile.findIndex(([u]) => u >= t);
     if (i < 1) return profile[0][1];
@@ -289,7 +289,18 @@ function gateway(out, F, gate, level) {
     [left - 1.28, left + 0.003],
     [right - 0.003, right + 1.28],
   ])
-    fbox(out, 'dressed', F, u0 + 0.08, u1 - 0.25, -0.37, gate.lid + 0.12, a, b, dressed);
+    fbox(
+      out,
+      'dressed',
+      F,
+      u0 + 0.08,
+      u1 - 0.25,
+      -0.37 - F.gateExtension,
+      gate.lid + 0.12,
+      a,
+      b,
+      dressed,
+    );
   fbox(
     out,
     'dressed',
@@ -343,8 +354,8 @@ function wallRun(out, F, wall, level) {
     const p = (i - 1) / segments,
       q = i / segments;
     for (const sign of [-1, 1]) {
-      const a0 = sample(p, sign * width, base(p) - 0.59),
-        b0 = sample(q, sign * width, base(q) - 0.59);
+      const a0 = sample(p, sign * width, base(p) - F.wallDepth),
+        b0 = sample(q, sign * width, base(q) - F.wallDepth);
       const a1 = sample(p, sign * width * 0.78, crown(p)),
         b1 = sample(q, sign * width * 0.78, crown(q));
       if (sign > 0) quad4(out, wall.kind, a0, b0, b1, a1, tint);
@@ -362,8 +373,8 @@ function wallRun(out, F, wall, level) {
   }
   for (const t of [0, 1]) {
     const cap = [
-      sample(t, width, base(t) - 0.59),
-      sample(t, -width, base(t) - 0.59),
+      sample(t, width, base(t) - F.wallDepth),
+      sample(t, -width, base(t) - F.wallDepth),
       sample(t, -width * 0.78, crown(t)),
       sample(t, width * 0.78, crown(t)),
     ];
@@ -469,7 +480,7 @@ function wallRuns(out, F, walls, level, { tolerance, minRun = 0, ridge = false }
       const cos = (1 + before[0] * after[0] + before[1] * after[1]) / 2;
       const scale = Math.min(2.5, 1 / Math.sqrt(Math.max(cos, 1e-9)));
       const miter = size < 1e-9 ? before : sum.map((v) => (v / size) * scale);
-      const low = F.floor + base - 0.59,
+      const low = F.floor + base - F.wallDepth,
         crown = F.floor + base + height * (0.91 + 0.088 * Math.sin(along * 0.35 + height));
       return { p, miter, low, crown };
     });
@@ -726,7 +737,7 @@ function column(out, F, item, level, mode, economy = {}) {
 }
 
 // Every `stride`th cross wall is drawn (every third on the skyline unless an economy says).
-function magazine(out, F, s, level, stride = level === 0 ? 3 : 1) {
+function magazine(out, F, s, level, stride = level === 0 ? 3 : 1, ridge = false) {
   let index = 0;
   for (let u = s.from; u < s.to; u += s.step, index++) {
     if (index % stride !== 0) continue;
@@ -736,13 +747,28 @@ function magazine(out, F, s, level, stride = level === 0 ? 3 : 1) {
       const v = s.left + i * width;
       const gap = (i + index + s.seed) % 5 === 0 ? 2.45 : 0.12;
       const y = s.height * (0.69 + 0.18 * Math.sin(index * 2.17 + i * 0.83 + s.seed));
+      if (ridge) {
+        const wall = {
+          a: [u, v],
+          b: [u, v + width - gap],
+          width: 1.16,
+          height: y,
+          bases: [s.base, s.base],
+          kind: 'earth',
+        };
+        wallRuns(out, { ...F, wallDepth: F.magazineDepth }, [wall], level, {
+          tolerance: 0,
+          ridge: true,
+        });
+        continue;
+      }
       fbox(
         out,
         'earth',
         F,
         u - 0.58,
         u + 0.58,
-        s.base - 0.61,
+        s.base - F.magazineDepth,
         s.base + y,
         v,
         v + width - gap,
@@ -818,6 +844,10 @@ export function buildTemple(out, site, level, economy = {}) {
   const F = {
     ...f,
     floor: site.floor,
+    // Extend only the buried ends. Keep the mapped slopes, floor and crowns at every level.
+    wallDepth: 0.59 + (site.footingExtension?.wall ?? 0),
+    gateExtension: site.footingExtension?.gate ?? 0,
+    magazineDepth: 0.61 + (site.footingExtension?.magazine ?? 0),
     P: (u, y, v) => f.P(u * meters, y + site.floor, v * meters),
   };
   const atGrade = ({ grade }) =>
@@ -835,14 +865,15 @@ export function buildTemple(out, site, level, economy = {}) {
   }
   for (const { u, v, y, h } of site.lintels)
     fbox(out, 'dressed', F, u[0], u[1], y, y + h, v[0], v[1], dressed);
-  if (level > 0) {
+  if (level > 0 || economy.slabs) {
     for (const { u, v, y, h } of site.slabs) {
       const y0 = y - site.floor;
       fbox(out, 'pavers', F, u[0], u[1], y0, y0 + h, v[0], v[1], ashlar);
     }
   }
   if (economy.magazines !== 0)
-    for (const item of site.magazines) magazine(out, F, item, level, economy.magazines);
+    for (const item of site.magazines)
+      magazine(out, F, item, level, economy.magazines, economy.magazineRidges);
   for (const item of site.fragments) {
     if (level > 0 || item.h >= 2) debris(out, F, item, level);
   }

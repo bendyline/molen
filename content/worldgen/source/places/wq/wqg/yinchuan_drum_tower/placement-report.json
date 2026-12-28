@@ -1,0 +1,399 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.yinchuan_drum_tower",
+  "inputHash": "sha256:f893a73b27b1e0178c6a4b6274c47b044e9ec24c7a28e5d64975c03798388072",
+  "sourceHash": "sha256:b1cddbc2fb2b265503ec0d95c27abb61e20787a90ab27a7f9907b3fc4cbf49f3",
+  "runtimeHash": "sha256:5637ff644bff67ef2f671a73c867c0d2b5d82b687394f84869ba74384d201020",
+  "placementHash": "sha256:7d8f109ad197a82ee158dce0348492455c3d2407b94c6fb9db4bc662d185890e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "yinchuan.drum.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "yinchuan.drum.tower",
+    "title": "Yinchuan Drum Tower",
+    "asset": "molen.worldgen.structure.yinchuan_drum_tower",
+    "anchor": [
+      106.27675473690033,
+      38.46470984289735
+    ],
+    "heading": 1.2698760924827188,
+    "orientation": "fixed",
+    "bounds": [
+      106.27656651,
+      38.46456212,
+      106.27694297,
+      38.46485756
+    ],
+    "datum": "sea-level",
+    "elevation": 1117.18,
+    "status": "preview",
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/905045288",
+    "mapIdentity": {
+      "featureIds": [
+        "905045288"
+      ],
+      "names": [
+        "鼓楼",
+        "银川钟鼓楼",
+        "Yinchuan Drum Tower"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.648234782368627,
+          -10.648234784009555
+        ],
+        [
+          10.648234781785872,
+          -10.648234781678518
+        ],
+        [
+          10.648234780482332,
+          10.648234782644675
+        ],
+        [
+          -10.648234784899028,
+          10.648234782644671
+        ]
+      ],
+      "minimumCoverage": 0.99,
+      "basis": "The mapped square of way 905045288, which draws this tower and nothing else. The roundabout, the footways and the park around it keep their mapped forms."
+    },
+    "note": "The model stands on the center of the mapped square and turns with it, the face with the two small side doors to the east. It is 24.4 m wide at the foot, as published, and so reaches 1.5 m past the mapped 21.3 m on each side. The street island is wider than that, and no mapped road touches the model."
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/905045288",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The model stands on the center of the mapped square and turns with it, the face with the two small side doors to the east. It is 24.4 m wide at the foot, as published, and so reaches 1.5 m past the mapped 21.3 m on each side. The street island is wider than that, and no mapped road touches the model."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ec16a371d7a84b76483dc5240c4c26df4025f5bb546819aacf5e42854dfa3a55",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:8a7e8e6768897799742b0303d08b3427d07bc51a37b645bc64717943b9fec2c2",
+          "camera": {
+            "eye": [
+              47.384354483422754,
+              1143.5800000000002,
+              -17.687623149799798
+            ],
+            "look": [
+              0,
+              1129.005,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:e7f758f294a8e34be6eec8e100da0cab7bce47f3308af923fd02f5bd6efc70e5",
+          "camera": {
+            "eye": [
+              0,
+              2167.1800000000003,
+              0
+            ],
+            "look": [
+              0,
+              1117.18,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:f526d984e306045dacfae51af2b12f46f8ca2af503abb9cc69f9660e219fc110",
+          "camera": {
+            "eye": [
+              47.384354483422754,
+              1143.5800000000002,
+              -17.687623149799798
+            ],
+            "look": [
+              0,
+              1129.005,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:29294fa1e48059bfc623b5b98ea51f7e54e3b08d1c489a75e2bb4a3999f5a500",
+          "camera": {
+            "eye": [
+              -52.5330558452426,
+              1147.43,
+              14.794025814855885
+            ],
+            "look": [
+              0,
+              1125.43,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:3ffc6ea93c1c54efe71d84703539ddbb45fdbf15b458306f42e9bbf0ec8515b6",
+          "camera": {
+            "eye": [
+              27.69685996794059,
+              1119.38,
+              8.595577229964835
+            ],
+            "look": [
+              11.46076964190645,
+              1121.18,
+              3.556790577916483
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:a33adc7142584f4bc3498ec735da5cd87972be6c7cedd869a67ec4ee85f5b2d9",
+          "camera": {
+            "eye": [
+              -27.202861276074966,
+              1119.68,
+              -0.06586649088141261
+            ],
+            "look": [
+              -10.505705505080913,
+              1120.18,
+              -3.26039136309011
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:d8cfef39262066150b9c7e475d19f761591488c556fb1442a854ce7bce4a75a4",
+          "camera": {
+            "eye": [
+              9.37362517029413,
+              1170.6675,
+              -0.9781174095313472
+            ],
+            "look": [
+              0,
+              1125.43,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:6e41176a2982fbef5bbdaa1d58f949eab54a5529e103cd7def37c4fc354c46ca",
+          "camera": {
+            "eye": [
+              8.595577229964835,
+              1120.18,
+              -27.69685996794059
+            ],
+            "look": [
+              2.6675929334373625,
+              1122.18,
+              -8.595577231429838
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35185277134120
+    ],
+    "bottomRanges": [
+      [
+        -2.6742953889461205,
+        -2.5940978374128463,
+        -2.5142088508546294
+      ],
+      [
+        -2.600119705453835,
+        -2.5999741554260254,
+        -2.5999741554260254
+      ]
+    ],
+    "controls": [
+      [
+        12.2,
+        0,
+        0.006,
+        0
+      ],
+      [
+        -12.2,
+        0,
+        -0.006,
+        0
+      ],
+      [
+        0,
+        12.2,
+        -0.012,
+        0
+      ],
+      [
+        0,
+        -12.2,
+        0.019,
+        0
+      ],
+      [
+        -7.25,
+        12.2,
+        -0.027,
+        0
+      ],
+      [
+        7.25,
+        12.2,
+        -0.004,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        12.2,
+        0,
+        0.228,
+        0.901
+      ],
+      [
+        -12.2,
+        0,
+        -0.005,
+        0.575
+      ],
+      [
+        0,
+        12.2,
+        -0.592,
+        -0.13
+      ],
+      [
+        0,
+        -12.2,
+        0.601,
+        0.997
+      ],
+      [
+        -7.25,
+        12.2,
+        -1.244,
+        -0.197
+      ],
+      [
+        7.25,
+        12.2,
+        -0.233,
+        0.123
+      ]
+    ],
+    "headingRadians": 1.2698760924827188,
+    "base": 1117.18,
+    "baseR": 1117.18,
+    "structure": 1117.17995595932,
+    "baseVertices": 180,
+    "planetGaps": [
+      -2.6742953889461205,
+      -0.7395609843138118,
+      0.009455609236283635
+    ],
+    "regionalGaps": [
+      -2.600119705453835,
+      -0.7498764991760254,
+      0.00012350082397460938
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Yinchuan Drum Tower island",
+        "hash": "sha256:4624fc3768defca075a762614dcc11ff6796b2e68af575f504af7a4ab2e6b949"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6514-3146",
+      "hash": "sha256:92d258e4a084e820daeda1ea9b5ec8fb8d37fb31703504cda6a7e21a457964ca"
+    },
+    {
+      "path": "hd-15-26057-12585",
+      "hash": "sha256:e92ebd7dc674b651f87fc58a1428ef9208a5e0120fab96b891596805cf7aef14"
+    },
+    {
+      "path": "14-13028-6292.png",
+      "hash": "sha256:ef3005cdd646a2177b5c9f3a2b90c1c34060717d76cd586a9381d457164bb687"
+    },
+    {
+      "path": "prior-yinchuan_drum_tower-terrain.json",
+      "hash": "sha256:ff72b266fb90a148073d1a850148716656f89bc8fa402a468643da55a9c8dd05"
+    },
+    {
+      "path": "vis-yinchuan_drum_tower-terrain.json",
+      "hash": "sha256:ff0c68b59b1c765bf87f3430535e80a92240a2677e0a323bc032b200e971f7fa"
+    },
+    {
+      "path": "vis-yinchuan_drum_tower.json",
+      "hash": "sha256:c7bd6c9ae89b57f04f28a761c41a85b50d3d63d80e9190a627828371ef8d0837"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Way 905045288 centers the tower and signs the axis of its paired side doors. The 24.4 m published base extends roughly 1.5 m beyond the mapped edge on each side within the island. The initial slope hid part of a side gate. With a local 1117.18 m grade, all six threshold probes on the two terrain grids lie within 0.03 m of the paving. The largest sampled change along the roundabout centerline is 0.10 m or less. No neighboring anchor or water feature moves."
+}

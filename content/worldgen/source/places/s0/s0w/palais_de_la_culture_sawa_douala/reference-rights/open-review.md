@@ -23,3 +23,9 @@ Wikimedia Commons was searched for the name of the building on 2026-12-25 and sh
 - Eaves 11.2 m above y 0 in the middle and 16 m at both ends: four levels of 3.1 m in the wings, and a boat-like curve.
 - Window rows, columns and the ramp of 15 m are assumed. The ramp stands at the mapped entrance block in the west.
 - Foundations go 3.2 m below y 0, a round figure for the sloping terrain.
+
+## Daylight check, 2026-12-26
+
+A pale central strip with warmer ends is visible between trees. The image cannot resolve window detail. A muted gold façade follows the cited written description and four repeated floor heights set the rise of the wings. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_32NNK_20260420_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/N/NK/2026/4/S2B_32NNK_20260420_0_L2A/TCI.tif)

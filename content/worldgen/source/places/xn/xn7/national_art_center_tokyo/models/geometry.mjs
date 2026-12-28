@@ -19,7 +19,7 @@ export const surfaces = {
     roughness: 0.22,
     metallic: 0.1,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.81],
+    baseColorFactor: [1, 1, 1, 0.56],
     doubleSided: true,
   },
   coneGlass: {
@@ -54,10 +54,10 @@ export const surfaces = {
 const wall = [0.59, 0.61, 0.57];
 const roof = [0.46, 0.49, 0.46];
 const floor = [0.57, 0.57, 0.53];
-const steel = [0.37, 0.44, 0.43];
-const trim = [0.56, 0.66, 0.62];
-const glass = [0.25, 0.46, 0.50];
-const glassColor = [0.42, 0.61, 0.64];
+const steel = [0.171, 0.238, 0.22];
+const trim = [0.255, 0.329, 0.314];
+const glass = [0.134, 0.302, 0.27];
+const glassColor = [0.19, 0.33, 0.323];
 const darkGlass = [0.22, 0.32, 0.32];
 const cone = [0.68, 0.66, 0.59];
 const uv3 = [
@@ -222,12 +222,12 @@ function lobby(out, detail) {
       const sill = [
         wallPoint(a, from, 0.035),
         wallPoint(b, from, 0.035),
-        [q[0], q[1] + 0.13, q[2] + 0.035],
-        [p[0], p[1] + 0.13, p[2] + 0.035],
+        [q[0], q[1] + 0.17, q[2] + 0.035],
+        [p[0], p[1] + 0.17, p[2] + 0.035],
       ];
       quad(out, 'metal', sill, normalFor(...sill.slice(0, 3)), trim);
       if (detail === 'skyline') continue;
-      const frameWidth = detail === 'master' ? 0.1 : 0.14;
+      const frameWidth = detail === 'master' ? 0.17 : 0.22;
       const left = [
         [p[0], p[1], p[2] + 0.067],
         [p[0] + frameWidth, p[1], p[2] + 0.067],
@@ -264,7 +264,7 @@ function lantern(out, detail) {
     [0.12, 4.25],
     [3.1, 4.25],
     [4.8, 4.3],
-    [7.5, 3.35],
+    [7.5, 3.65],
     [11.2, 2.02],
     [16.5, 0.12],
   ];
@@ -316,8 +316,8 @@ function lantern(out, detail) {
 function visibleInterior(out, detail) {
   const facets = detail === 'master' ? 24 : detail === 'district' ? 15 : 9;
   for (const [x, z, y, diameter] of [
-    [17.5, 20.3, 16.8, 16],
-    [-32, 19.1, 10.4, 12.4],
+    [0, 16.5, 16.8, 16],
+    [-44, 14.4, 10.4, 12.4],
   ]) {
     const ring = (h, r) => radialRing(h, r, r, facets, [x, z]);
     loft(out, 'concrete', [ring(floorLevel, 2.45), ring(y, diameter / 2)], cone);

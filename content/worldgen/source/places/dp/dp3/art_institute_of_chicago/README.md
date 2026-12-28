@@ -32,3 +32,7 @@ The Art Institute of Chicago in Grant Park: the limestone museum of 1893 on Mich
 - Banners, the art and lettering on the walls, flags and the sculptures in copyright beside the building are left out; the lions of 1893 are drawn, simply.
 - Bays of the side and rear walls are regular; the school's courtyard and terraces are simplified, and its windows follow one distant photograph.
 - The louvred canopy is drawn as a thin slab with wide bands instead of its thousands of blades.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying art-institute-of-chicago-front and art-institute-of-chicago-modern-wing and art-institute-of-chicago-court. The grid follows the model axes and measures metres relative to 181.5 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

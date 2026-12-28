@@ -5,23 +5,76 @@
   "sourceHash": "sha256:ee800d94c84bbeadbab4a58e9a15bb958b0a57227840f5832504eecd91825369",
   "runtimeHash": "sha256:5fc64a48a2bffbc90836a07d01a274ab7d59cf5c8f4c169f192e335d6162cf85",
   "placementHash": "sha256:50f38e9ad0686443094597f2e70dbfe0f914294ca7fb3814939f623aec2ce683",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "pasay.mall.of.asia.arena",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "pasay.mall.of.asia.arena",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -177.8,
-    "baseElevation": 1.45,
-    "groundAtAnchor": 2.11,
-    "siteGrades": [],
-    "planM2": 18552,
-    "footprint": {
+    "headingRadians": -3.102846344195519,
+    "siteGrades": [
+      "SM Mall of Asia Arena — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:5ab3d049ad8c27233570d8258fb678135d330e7c699e821860f239bd96c1aaa0",
+    "sizeMeters": 280,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 1.45,
+      "regionalBaseMeters": 1.45,
+      "vertices": 894,
+      "planetGapMeters": [
+        -7.309,
+        -4.894,
+        -2.89
+      ],
+      "regionalGapMeters": [
+        -8.151,
+        -4.885,
+        -1.911
+      ]
+    },
+    "after": {
+      "baseMeters": 1.45,
+      "regionalBaseMeters": 1.45,
+      "vertices": 894,
+      "planetGapMeters": [
+        -5.2,
+        -2.4,
+        -2.4
+      ],
+      "regionalGapMeters": [
+        -5.2,
+        -2.4,
+        -2.4
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.945,
       "modelOutsideMapped": 0.05,
@@ -70,86 +123,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184537581119,
-        "osm": "way/165492287",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 14
-      },
-      {
-        "id": 35184551396199,
-        "osm": "way/179307367",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 154
-      },
-      {
-        "id": 35184603492995,
-        "osm": "way/231404163",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 98
-      },
-      {
-        "id": 35184697037766,
-        "osm": "way/324948934",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35185082780747,
-        "osm": "way/710691915",
-        "kind": "path",
-        "level": "bridge",
-        "insideM": 14
-      },
-      {
-        "id": 35184411898685,
-        "osm": "way/39809853",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 3
-      },
-      {
-        "id": 35184537000050,
-        "osm": "way/164911218",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 86
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.84,
-      "gapP95": 7.71,
-      "gapMax": 8.36,
-      "zeroMin": -3.76,
-      "zeroP50": -0.27,
-      "zeroMax": 4.94,
-      "floatingRimShare": 0.53
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1.45,
-      "groundAtAnchor": 2.95,
-      "gapP50": -0.1,
-      "gapMax": 4.92,
-      "zeroMin": -4.41,
-      "zeroP50": 0.19,
-      "zeroMax": 1.45,
-      "floatingRimShare": 0.47
     }
   },
-  "notes": "The model covers way 372728662 with an overlap of 0.945 and faces Marina Way. Pacific Drive passes through the open passage under the overhang and no other building stands inside. The rim points marked as floating are the overhang. The terrain is wrong: it runs from 3 m below to 5.5 m above sea level under the building while photographs show level streets, so the site needs a grade of about 1.5 m before the stairs and the passage meet the ground."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-6849-3761",
+        "hash": "sha256:1f851bb45f201dc70e54c767c8f2f196baf9b7b2f37db509e10db108572ceac3"
+      },
+      {
+        "path": "hd-15-27396-15046",
+        "hash": "sha256:1aefeea0ecd6674e4e7f1c94fc5b4dd1235898cd2bc64c21dd295d9d999fc65d"
+      },
+      {
+        "path": "14-13698-7523.png",
+        "hash": "sha256:0a2f8018d9fee0d2407312ea72cf3bef25716da2bfcb93a77d3bbc5f87168107"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:bb70ed4a7d39cfa5aa9cf16174fed85b9802fe18f51aa80fbf913bb4ed520859"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:42cc92fa7f5397602a91f8f75cc35de3ed083c92f2398be26330372cd4365d8b"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:7aa89d6c6e7a4b6638ce8e163d0ea27c2340ebbc1a56146b7f527c650bd28abf"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:40ba8451dd1e75fd2ad012a136953da76ea04294b77edd13018c5eca1f92808b"
+      }
+    ]
+  },
+  "notes": "The rim of the eye-shaped roof follows way 372728662. The dark outdoor screen faces north toward Marina Way. The new 1.45 m grade exposes the lower columns and meets the steps at both ends. The broad side projection remains above the passage."
 }

@@ -1,3 +1,4 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   loft,
   normalFor,
@@ -22,14 +23,14 @@ export const surfaces = {
     metallic: 0.08,
   },
 };
-const wall = [0.62, 0.453, 0.365],
-  darkBrick = [0.56, 0.405, 0.32],
-  tan = [0.63, 0.511, 0.416];
-const terra = [0.65, 0.455, 0.33],
+const wall = [0.31, 0.194, 0.119],
+  darkBrick = [0.18, 0.107, 0.062],
+  tan = [0.385, 0.262, 0.158];
+const terra = [0.204, 0.109, 0.065],
   stone = [0.56, 0.495, 0.4],
   foundation = [0.54, 0.48, 0.426];
-const glazing = [0.27, 0.33, 0.3],
-  frames = [0.44, 0.43, 0.35],
+const glazing = [0.099, 0.139, 0.155],
+  frames = [0.14, 0.12, 0.098],
   roof = [0.35, 0.4, 0.37];
 const mainRoof = 11,
   front = 35.76,
@@ -276,6 +277,10 @@ function portalArch(out, z, detail) {
       wall,
     );
     if (detail > 0) {
+      if (z > 39) {
+        quad(out, 'tile', [[x0, a, z], [x1, b, z], [x1, b, z - 0.61], [x0, a, z - 0.61]],
+          normalFor([x0, a, z], [x0, a, z - 0.61], [x1, b, z]), darkBrick);
+      }
       quad(
         out,
         'stone',
@@ -292,7 +297,7 @@ function portalArch(out, z, detail) {
   }
 }
 function entry(out, detail) {
-  const capZ = 39.78;
+  const capZ = 39.93;
   for (const x of [-3.68, 3.68]) {
     const segments = detail === 0 ? 6 : detail === 1 ? 9 : 13;
     loft(
@@ -324,6 +329,23 @@ function entry(out, detail) {
     );
   }
   portalArch(out, capZ, detail);
+  // Deep masonry jambs return behind the projecting Gothic arch.
+  for (const x of [-1, 1]) {
+    const lo = x < 0 ? -4.21 : 3.05;
+    box(out, 'tile', [lo, -1.9, 35.49], [lo + 1.16, 5.29, 39.76], wall);
+    if (detail > 0) {
+      const a = x * 4.02;
+      box(out, 'molding', [a - 0.17, 0.55, 35.19], [a + 0.17, 13.86, 35.91], terra);
+      box(out, 'stone', [a - 0.23, 13.68, 35.17], [a + 0.23, 13.99, 35.98], tan);
+    }
+  }
+  if (detail > 0) {
+    const a = [3.78, 35.68], b = [-3.76, 35.68];
+    for (const t of [0.25, 0.5, 0.75])
+      archLight(out, a, b, t, 1.13, 10.97, 12.73, 0.57, 0.052, detail);
+    for (const x of [-2.93, -0.94, 0.94, 2.93])
+      box(out, 'tile', [x - 0.19, 5.68, 35.46], [x + 0.19, 13.5, 35.94], tan);
+  }
   // The projecting canopy covers the campus approach.
   box(out, 'tile', [-4.22, 4.95, 35.61], [4.22, 5.62, 39.98], wall);
   box(out, 'roof', [-4.31, 5.58, 35.59], [4.31, 5.78, 40.0], roof);
@@ -378,7 +400,9 @@ function museum(out, detail) {
   facade(out, detail);
   entry(out, detail);
 }
-export const buildSkyline = (out) => museum(out, 0);
-export const buildDistrict = (out) => museum(out, 1);
-export const buildStreet = (out) => museum(out, 2);
-export const buildCloseup = (out) => museum(out, 3);
+export const { buildSkyline, buildDistrict, buildStreet, buildCloseup } = outwardLevels({
+  buildSkyline: (out) => museum(out, 0),
+  buildDistrict: (out) => museum(out, 1),
+  buildStreet: (out) => museum(out, 2),
+  buildCloseup: (out) => museum(out, 3),
+});

@@ -1,0 +1,307 @@
+{
+  "id": "hirshhorn_museum_and_sculpture_garden",
+  "planId": "hirshhorn_museum_and_sculpture_garden",
+  "title": "Hirshhorn Museum and Sculpture Garden",
+  "assetId": "molen.worldgen.structure.hirshhorn_museum_and_sculpture_garden",
+  "wikidataId": "Q1620553",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.022948,
+    "latitude": 38.888179
+  },
+  "visualBrief": "Gordon Bunshaft's museum of 1974 on the National Mall: a hollow drum of pinkish concrete 71 m across and 25 m high, blind outside but for one long window with a balcony toward the Mall, standing on four sculpted piers over an open plaza; the round court in its middle, a little off centre, has three rings of deep windows and a round black fountain, and a glazed lobby stands under the drum on the south side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/hirshhorn_museum_and_sculpture_garden/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Hirshhorn_Museum_and_Sculpture_Garden",
+    "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_and_Sculpture_Garden_-_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_(33515896074).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_(33515897644).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hirshhornfountain.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_(53830787787).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Drum 71 m across; court 34.4 m across, its centre 1.2 m north of the drum's; fountain 17.6 m across",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Over the plaza at 7.7 m: rim 24.9 m, roof 24.2 m, balcony rail 13.7 m, hedges and walls 2.4 to 2.9 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Underside of the drum 4.3 m, foot of the upper wall 5.9 m, joints at 7.25, 11.5, 12.7, 17.1, 18.3 and 22.7 m, scaled on the height of the rim",
+      "source": "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_(53830787787).jpg"
+    },
+    {
+      "fact": "24 windows in each ring of the court, scaled on the height of the storeys",
+      "source": "https://commons.wikimedia.org/wiki/File:Hirshhornfountain.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 7.7,
+    "anchor": [
+      -77.022948,
+      38.888179
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0236058,
+      38.8877201,
+      -77.0222902,
+      38.8886559
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -57,
+          -53
+        ],
+        [
+          57,
+          -53
+        ],
+        [
+          57,
+          51
+        ],
+        [
+          -57,
+          51
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the balcony looks north to the Mall. Y = 0 is the plaza at 7.7 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/hirshhorn_museum_and_sculpture_garden/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "paving": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mall-side",
+      "position": [
+        -12,
+        2,
+        -70
+      ],
+      "lookAt": [
+        0,
+        11,
+        -30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "north-east",
+      "position": [
+        62,
+        3,
+        -46
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "under-the-drum",
+      "position": [
+        22,
+        1.8,
+        -34
+      ],
+      "lookAt": [
+        -6,
+        5,
+        4
+      ],
+      "fov": 75
+    },
+    {
+      "name": "court",
+      "position": [
+        -9,
+        1.7,
+        13
+      ],
+      "lookAt": [
+        4,
+        11,
+        -18
+      ],
+      "fov": 80
+    }
+  ],
+  "limitations": [
+    "The sunken Sculpture Garden north of Jefferson Drive, under reconstruction since 2023, is not modelled, and no sculpture is: most of it may be in copyright.",
+    "The ceiling is a net of 48 crossing ribs that follows the look of the coffers, not their exact plan.",
+    "The raised beds and walls on the west side mirror those on the east, which trees hide less.",
+    "The lobby is a dark glass box without its escalators."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -55,
+      -2.5,
+      -51.400001525878906
+    ],
+    "max": [
+      55,
+      25.600000381469727,
+      49
+    ]
+  },
+  "size": [
+    110,
+    28.100000381469727,
+    100.4000015258789
+  ],
+  "mesh": {
+    "triangles": 10388,
+    "vertices": 21110,
+    "materials": 4,
+    "bytes": 887372,
+    "sha256": "sha256:88d87c3822e9e598cf9f8d83e244955b60932cfaa91c5cd076d43e81fd2ac4c6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

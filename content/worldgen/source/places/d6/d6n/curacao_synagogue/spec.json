@@ -1,0 +1,298 @@
+{
+  "id": "curacao_synagogue",
+  "planId": "curacao_synagogue",
+  "title": "Mikvé Israel-Emanuel Synagogue, Willemstad",
+  "assetId": "molen.worldgen.structure.curacao_synagogue",
+  "wikidataId": "Q5194634",
+  "category": "synagogue",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -68.9327159,
+    "latitude": 12.1050954
+  },
+  "visualBrief": "The Snoa of Willemstad, consecrated in 1732 and the oldest synagogue in continuous use in the Americas: a tall block of yellow plaster with white pilasters under three parallel tiled roofs, each end closed by one wall with three curling gables and rows of round-headed windows with white hoods; a low yellow wall with white coping and arched gates along the two streets, the stair to the gallery in the passage behind it, and the court with the portal at the back.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d6/d6n/curacao_synagogue/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Hanchi_di_Snoa_29.png",
+    "https://commons.wikimedia.org/wiki/File:Hanchi_di_Snoa_29,_three_inward_and_outward_curved_gables.png",
+    "https://commons.wikimedia.org/wiki/File:West-Indië._De_oude_Joodse_synagoge_te_Willemstad,_de_hoofdstad_van_Curaçao,_Bestanddeelnr_935-1527.jpg",
+    "https://commons.wikimedia.org/wiki/File:Punda,_synagoge,_voorgevel_-_20652433_-_RCE.jpg",
+    "https://commons.wikimedia.org/wiki/File:CURA-willemst-synagoge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Curaçao_synagogue1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Curaçao_synagogue5.JPG",
+    "https://commons.wikimedia.org/wiki/File:Curaçao_synagogue6.JPG",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/312133712"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped outline of the walled block, 28.4 by 18.3 m; the building, about 15 by 21 m, stands inside it",
+      "source": "https://www.openstreetmap.org/way/312133712"
+    },
+    {
+      "fact": "Sizes inside the block (gable 15 m wide, side 20.8 m, cornice 10.2 m, centre gable 14 m, street wall 3.2 m) solved from the photographs 'Hanchi di Snoa 29.png' and 'Bestanddeelnr 935-1527' with the mapped outline as scale; estimated to about 5 %",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanchi_di_Snoa_29.png"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 10.2,
+    "anchor": [
+      -68.9327159,
+      12.1050954
+    ],
+    "heading": 0.804597,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -68.932875,
+      12.1049408,
+      -68.9325568,
+      12.10525
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.7,
+          -14.7
+        ],
+        [
+          9.7,
+          -14.7
+        ],
+        [
+          9.7,
+          14.7
+        ],
+        [
+          -9.7,
+          14.7
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/312133712",
+    "notes": "Y = 0 is the street, graded level at 10.2 m (terrain/site-grades.json): the raw surface of Punda is the level of its roofs and tilts by 1.8 m across the block."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/d6/d6n/curacao_synagogue/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "paint": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "corner",
+      "position": [
+        -26,
+        9,
+        34
+      ],
+      "lookAt": [
+        -1,
+        5,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-gable",
+      "position": [
+        8,
+        4,
+        38
+      ],
+      "lookAt": [
+        1,
+        6.5,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "court",
+      "position": [
+        2,
+        16,
+        -36
+      ],
+      "lookAt": [
+        1,
+        5,
+        -8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "side",
+      "position": [
+        -36,
+        15,
+        0
+      ],
+      "lookAt": [
+        -3,
+        5,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The size of the building inside its walls is solved from photographs, not measured; the side towards the neighbour is drawn like the side along Hanchi di Snoa.",
+    "The arched wall that closes the back court at the east is simplified, and the museum buildings on the court stay the World's own."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.329999923706055,
+      -0.4000000059604645,
+      -14.34000015258789
+    ],
+    "max": [
+      9.369999885559082,
+      14.020000457763672,
+      14.380000114440918
+    ]
+  },
+  "size": [
+    18.699999809265137,
+    14.420000463724136,
+    28.72000026702881
+  ],
+  "mesh": {
+    "triangles": 13371,
+    "vertices": 25243,
+    "materials": 4,
+    "bytes": 1072020,
+    "sha256": "sha256:91cf4ddc374c1ddd9c5f9258e32e9c34384b98c1918729c648f9ba8492c9e8b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

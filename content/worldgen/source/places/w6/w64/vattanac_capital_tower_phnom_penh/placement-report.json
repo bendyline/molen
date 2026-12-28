@@ -5,23 +5,76 @@
   "sourceHash": "sha256:f07572a0113a55c1b10644f437c15a3c948c758042fe9a1430b8ce08a4517ebe",
   "runtimeHash": "sha256:a644a143bc0ca46b54066877fa3b99e363a51624e0f783410fe003f14f18a5aa",
   "placementHash": "sha256:3daa71dbf396c783cc171018696628835532e80ca50f3b497be843133e03bf7c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "vattanac.capital.tower.phnom.penh",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "vattanac.capital.tower.phnom.penh",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 8.7,
-    "baseElevation": 16.69,
-    "groundAtAnchor": 16.7,
-    "siteGrades": [],
-    "planM2": 4567,
-    "footprint": {
+    "headingRadians": 0.15236085299200286,
+    "siteGrades": [
+      "Vattanac Capital Tower — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:f044d8330d0c7653a7fdb14bc19119c0ad6ac6a49585576650cf4178b9c9cf1e",
+    "sizeMeters": 240,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 16.69,
+      "regionalBaseMeters": 16.69,
+      "vertices": 102,
+      "planetGapMeters": [
+        -6.45,
+        -4.332,
+        -3.37
+      ],
+      "regionalGapMeters": [
+        -7.142,
+        -4.936,
+        -3.746
+      ]
+    },
+    "after": {
+      "baseMeters": 16.69,
+      "regionalBaseMeters": 16.69,
+      "vertices": 102,
+      "planetGapMeters": [
+        -5,
+        -5,
+        -5
+      ],
+      "regionalGapMeters": [
+        -5,
+        -5,
+        -5
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0,
       "modelOutsideMapped": 1,
@@ -34,65 +87,50 @@
           "covered": 0.48
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184700053770,
-        "osm": "way/327964938",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 187
-      },
-      {
-        "id": 35184649838511,
-        "osm": "way/277749679",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 54
-      },
-      {
-        "id": 35184667287936,
-        "osm": "way/295199104",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 37
-      },
-      {
-        "id": 35184885412077,
-        "osm": "way/513323245",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 29
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 6.37,
-      "gapP95": 8.34,
-      "gapMax": 8.53,
-      "zeroMin": -2.3,
-      "zeroP50": 0.66,
-      "zeroMax": 1.66,
-      "floatingRimShare": 0.88
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16.69,
-      "groundAtAnchor": 16.72,
-      "gapP50": 6.13,
-      "gapMax": 8.46,
-      "zeroMin": -2.3,
-      "zeroP50": 0.03,
-      "zeroMax": 1.65,
-      "floatingRimShare": 0.88
     }
   },
-  "notes": "Position and heading follow way 222340979 and the cutout keeps the west wing of the block. The terrain falls across the tower from 18.8 m in the north to 15.1 m in the south, against a base of 16.69 m: 38% of the ground lies more than 0.3 m over the base, up to 2.0 m, and in the south it lies up to 1.7 m under it. It needs a site grade of about 16.3 to 16.7 m under the tower."
+  "capture": {
+    "fixtureHash": "sha256:865e5b2ee81da819e2a4d0aded22b9c63bd2eef7db29464379f4d8f8cd883f95",
+    "sourceTiles": [
+      {
+        "path": "world-13-6483-3830",
+        "hash": "sha256:4962cd2793334636ae83c3b6ca04e7fae285250786e51b3fa3a8b85c4fca1cf9"
+      },
+      {
+        "path": "hd-15-25933-15323",
+        "hash": "sha256:2ba3c98a5c9213c361278b8ec9e98f7883385bd17fa43469808a1cac4b4ff184"
+      },
+      {
+        "path": "hd-15-25934-15323",
+        "hash": "sha256:3e0509466135f9e7066dd35b8706765a487a522bc4ccc868dd2094ca275c8af9"
+      },
+      {
+        "path": "14-12966-7661.png",
+        "hash": "sha256:a39f28b824ab2ae15c72eb9e0469ea1eb286191c1921ffa247a5dd316f8e0c4c"
+      },
+      {
+        "path": "14-12967-7661.png",
+        "hash": "sha256:077b1b62e4e2768f90849c4740267bb657a65dd2e697e419eb5b2e275fce8e40"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:0b6319be985a999b69f088cffec4b208544034062966bf4bb437e5617eedd602"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:0b8acccfb82c185ecd7c79779851bcd93fecb333a9fdb76766e9844daaea5dda"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:16f4fb57f2e1591f2c38d6669c84e1cbe983d30f714ec3fb765d17d39ef5a4b7"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:fadc147a05de1e0ad4fa882bee40b6862171327a80dfa7716e7fe99e397919f7"
+      }
+    ]
+  },
+  "notes": "The tower occupies the eastern portion of way 222340979. Its angled corners sit inside the outline and the west block remains visible. The raised podium stands on a recessed core and columns. The 5 m deep footing stays buried evenly on both height fields and the ground is level at the base datum. The earlier overlap metric omitted this raised footprint."
 }

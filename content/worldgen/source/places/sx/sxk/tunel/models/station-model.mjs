@@ -1103,11 +1103,18 @@ function tunnelSection(halfWidth, shoulder, rise, bed, segments) {
 }
 
 function tunnel(o, c) {
-  if (!c.detail) return;
-  const n = c.master ? 24 : c.near ? 12 : c.fine ? 6 : 4;
+  const n = !c.detail ? 3 : c.master ? 24 : c.near ? 12 : c.fine ? 6 : 4;
   const outer = tunnelSection(3.25, 1.55, 2.9, -0.25, n);
   const inner = tunnelSection(3.07, 1.55, 2.72, -0.07, n);
-  for (const nodes of controls.route.sections) {
+  for (const path of controls.route.sections) {
+    // Keep the two faces of the buried lining distinct. A single sheet is turned
+    // toward the exterior by outward(), leaving only the rails visible inside.
+    // Recover the triangle budget along straight runs without moving bends or grades.
+    const nodes = c.near ? path : path.filter((p, i) => {
+      if (i === 0 || i === path.length - 1) return true;
+      if (!c.detail) return i % 10 === 0;
+      return p.some((v, axis) => Math.abs(2 * v - path[i-1][axis] - path[i+1][axis]) > 1e-6);
+    });
     // A shared tangent at each knot keeps the lining and rails continuous around bends.
     const sectionFrames = nodes.map((p, index) => {
       const a = nodes[Math.max(0, index - 1)];
@@ -1139,7 +1146,7 @@ function tunnel(o, c) {
           at(k + 1, ...section[j + 1]),
           at(k, ...section[j + 1]),
         ];
-        if (c.near) Q(o, c, quad(outer), 'brick', C.brick, normal);
+        if (c.detail) Q(o, c, quad(outer), 'brick', C.brick, normal);
         Q(
           o,
           c,
@@ -1181,7 +1188,7 @@ function tunnel(o, c) {
         }
       }
     }
-    if (c.near) {
+    if (c.detail) {
       for (const index of [0, nodes.length - 1]) {
         const neighbor = index === 0 ? 1 : index - 1;
         const normal = sub(nodes[index], nodes[neighbor]);

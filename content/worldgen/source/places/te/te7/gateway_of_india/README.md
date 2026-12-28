@@ -12,7 +12,7 @@ Current exterior uses three inspected exact creator-released CC0 originals:Darsh
 
 Official48ft central-dome diameter used for the central roof control; the prose83ft apex datum is not reconciled with the shallow exterior cap seen in aerial context. Exterior cap height remains an estimate. Fine inscriptions, motifs and jali patterns are simplified native geometry.
 
-Own monument,physical immediate waterfront quay and sea stair only. Quay/stair horizontal plan follows original OSM coastline206817494. Fixed paving0,submerged masonry base-3.4,and20sea-stair risers descending to-2.65are bounded exterior estimates,not civil or tidal survey. Wider city plaza,ferry buildings/jetty,boats,people,barriers,temporary scaffolding and roof flagpole excluded. No photo pixels redistributed.
+The quay and sea stairs follow OSM coastline 206817494. The paving defines zero. Twenty risers descend to -2.65 m on a base at -3.4 m. An 8 m extension below this level under the quay covers the terrain depression at its western corner. These are estimates for the exterior. There is no tidal or civil survey. The wider plaza, ferry buildings, jetty, boats, people, barriers, scaffolding and flagpole are excluded. No photo pixels are redistributed.
 
 Independent Terrarium terrain is unmodified and mixes coastal land/bathymetry. Physical deck/stair surfaces replace only their own modeled volumes;buried/submerged foundations are estimates and are not fitted to terrain cells. Host ocean at mean sea level is scene-owned;portable/native-ground fixtures without ocean expose submerged geometry as a diagnostic. Footprint replacement disabled. No survey,tidal-stage,exact seabed-contact or physical-device performance claim.
 

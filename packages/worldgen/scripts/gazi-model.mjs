@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -709,10 +710,23 @@ function build(target, d) {
       );
     }
 }
-export const buildGaziSkyline = outward((o) => build(o, 0)),
-  buildGaziDistrict = outward((o) => build(o, 1)),
-  buildGaziStreet = outward((o) => build(o, 2)),
-  buildGaziCloseup = outward((o) => build(o, 3));
+const LAYERS = { grade: 0, over: ['paving', 'roof', 'trim', 'glass', 'wood', 'gold'] };
+export const buildGaziSkyline = layered(
+    outward((o) => build(o, 0)),
+    LAYERS,
+  ),
+  buildGaziDistrict = layered(
+    outward((o) => build(o, 1)),
+    LAYERS,
+  ),
+  buildGaziStreet = layered(
+    outward((o) => build(o, 2)),
+    LAYERS,
+  ),
+  buildGaziCloseup = layered(
+    outward((o) => build(o, 3)),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const gaziStudy = {
   id: 'gazi_husrev_beg_mosque',

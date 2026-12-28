@@ -1,5 +1,7 @@
 # Direction Générale de la MIBA
 
-Preserve the horizontally layered, low cream and brick entrance building with a stepped roof profile, central dark glazed doors and a pale cantilevered roof with the narrow sign band above. Use actual photos from the office and published reports. Exterior width and depth are proportional estimates.
+Low office block with a long transverse roof, a narrow return wing and a small extension at the rear. A covered entry faces the service drive.
 
-Model +Z is the photographed entry facing Place de la Coopération. The mapped office node lies by the building. Its exact outline and signed approach bearing need native registration. Pending native viewer footprint, terrain contact and overlap review.
+The OSM office node 4688848853 falls within the transverse range of the HD T-shaped building. The long wall fixes its axis. Local +Z faces north-northwest toward the paved service approach 404314823, the inferred public side. The rear wing follows the narrow return on the west side of the site. Neighboring roofs behind and to the east remain native. Frontage details, heights and grade are estimates.
+
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

@@ -2,26 +2,84 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.birdsville_courthouse",
   "inputHash": "sha256:88d23fb8a2e07417eaa05280214931971fcd771172bd4ab7a5439fbf98ed9bda",
-  "sourceHash": "sha256:818d3f0b1ed981906239b385ab2d5404d05ce53ac91e1e41a4528ebb89e45b8e",
-  "runtimeHash": "sha256:8ba52579099bc888da24a6d4fb4302fe8eeafb4ece0b24bd5cdab594bf34e497",
-  "placementHash": "sha256:cc57a571cb61f60a9cf7584ddb7c047d2667644a2f868d90d1c83d2cdc4ccb85",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:77e588b847e1d9607b31f3e5bd46b00a7e7deb64fe9bdb1ecf7673c371e24e92",
+  "runtimeHash": "sha256:2f219e246e42683e186379a101db53403dcff5eb3af0edf07ff4fa253100c08d",
+  "placementHash": "sha256:8272202f61d9c51db6896d3293a235469ac90683b0c61daf2fa7b4d4bdfa302c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "birdsville-courthouse",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.15645631",
+      "license": "GEDTM30, CC BY 4.0",
+      "use": "Birdsville Courthouse, plot"
+    }
+  ],
   "checks": {
     "placement": "birdsville-courthouse",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 30.7,
-    "baseElevation": 47.24,
-    "groundAtAnchor": 46.54,
-    "siteGrades": [],
-    "planM2": 318,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0.5361166414603887,
+    "siteGrades": [
+      "Birdsville Courthouse, plot"
+    ],
+    "siteGradeHash": "sha256:b58e2ac55c9911439337c2a26c6341a3c23efdfc424261c8bcdbb535c1202206",
+    "sizeMeters": 116,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 46.4,
+      "regionalBaseMeters": 46.4,
+      "vertices": 108,
+      "planetGapMeters": [
+        -1.072,
+        -0.586,
+        -0.01
+      ],
+      "regionalGapMeters": [
+        -0.123,
+        0.082,
+        0.238
+      ]
+    },
+    "after": {
+      "baseMeters": 46.4,
+      "regionalBaseMeters": 46.4,
+      "vertices": 108,
+      "planetGapMeters": [
+        -0.576,
+        -0.222,
+        0.035
+      ],
+      "regionalGapMeters": [
+        -0.576,
+        -0.222,
+        0.035
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.95,
       "modelOutsideMapped": 0.05,
@@ -34,36 +92,46 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.28,
-      "gapP95": 0.64,
-      "gapMax": 0.71,
-      "zeroMin": 0.07,
-      "zeroP50": 0.71,
-      "zeroMax": 1.24,
-      "floatingRimShare": 0.27
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 46.3,
-      "groundAtAnchor": 46.03,
-      "gapP50": -0.2,
-      "gapMax": 0,
-      "zeroMin": 0.03,
-      "zeroP50": 0.29,
-      "zeroMax": 0.46,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped courthouse (way 1026090385, 302 m2) goes and the model covers the same outline, 0.1 m off centre, IoU 0.95. The height is taken from the regional reference well, but on the planet terrain the reference point reads 47.2 m while the ground under the building lies at 46.0 to 47.1 m: the rear wall in the north-west is 0.4 to 0.7 m free over about 21 m and most of the other walls 0.1 to 0.4 m. On the regional terrain (base 46.3 m) the whole rim is at or in the ground. The base should be about 46.6 m, or the foundation 0.8 m deeper."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-7266-4706",
+        "hash": "sha256:82b4288608de87c38abdecc62374dc717fbe50090ad91bd0c25f1bba1e23ee49"
+      },
+      {
+        "path": "world-13-7267-4706",
+        "hash": "sha256:8daa1945b8e0f1a80ef6249b7b596e8609643839156894304509c1ab31ce556b"
+      },
+      {
+        "path": "hd-15-29067-18826",
+        "hash": "sha256:b0952a7c5d22512e0c92a59b920cf098c67ad55014f84f105836d8e278c8c073"
+      },
+      {
+        "path": "14-14533-9413.png",
+        "hash": "sha256:ab23c3915b899e2d639cb0d05923149d0eee809e375d883c7807e12d95f61c62"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:c4dcdc463814fceaec820ce466fb074521a81a73e9d5d9ef07286ca34f8abaab"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:53c0def3da2e4093c5fc6fde3527e356419e484cd1416bf96a691ef126d2b98c"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:d7acc1ca4bc494afa0fd15d53cfd04d84a8abf819b3cbbb2add8777c5213fa36"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:964881f2ba68655d4ec3d3be0cb9c1267dbd9544b7c5378972b5b65c761c66a4"
+      }
+    ]
+  },
+  "notes": "The hipped courtroom veranda and long residence follow the diagonal of way 1026090385. At the fixed 46.4 m datum the veranda floor stays slightly above the yard. The rear wall meets the existing GEDTM30 plot grade at the northwest corner and along the return."
 }

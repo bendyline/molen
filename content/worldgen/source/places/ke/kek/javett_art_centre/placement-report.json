@@ -1,86 +1,460 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.javett_art_centre",
-  "inputHash": "sha256:0c789440b36d1556f66bef6e8b43500f80ace93ed829e67efaf9de906b871945",
-  "sourceHash": "sha256:f28bec192d268f92b8aad7a766e12c86550bf8d9e31b6b5da45de80f79e5f080",
-  "runtimeHash": "sha256:361782f1145f33ef801d026a5fd55ccfe77d92c010f16f7ea28ee7ecf52729fd",
-  "placementHash": "sha256:395b9e8ed53916e1fe386a2e7aee4ce49f9ea6be54257efd54ea9ff79f939cce",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:f9d43380a27c712d4ffc65ecfebd1c20843cc45ee32b5843e0d035e2d21d2731",
+  "sourceHash": "sha256:a76fcdc1b4a771e6b9df011cff9dec252542e392a125927c624890fafbe9eee8",
+  "runtimeHash": "sha256:6ef9a52b01765797cfd0c4c5535c76cbf32419a70adcbe0ba7fd2f89478d70de",
+  "placementHash": "sha256:b1b56977a93b32e1d81dfdf89ba829ae8fc1c87117e3b50a5c522d46662dc897",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "javett.art.centre",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "javett.art.centre",
+    "title": "Javett Art Centre",
+    "asset": "molen.worldgen.structure.javett_art_centre",
+    "anchor": [
+      28.22844504360407,
+      -25.756488444291115
+    ],
+    "heading": 3.3685403278767265,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Javett Art Centre",
+        "Javett-UP"
+      ],
+      "featureIds": [
+        "way/776974434"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/776974434",
+    "note": "The two straight sides of the mapped bridge above Lynnwood Road define its axis and approximate centre. The museum sits to the south, with an open public square on the east beside the vault. The screen gallery extends northwest to the raised Art Square. The eastern portion of the building way includes public open space. Its outer edge, deck and wing dimensions are approximate.",
+    "elevation": 1366.124,
+    "bounds": [
+      28.22801029703393,
+      -25.757147879197653,
+      28.229017349541234,
+      -25.755846497156362
+    ],
+    "minLevel": 14,
+    "buildingCutout": {
+      "outline": [
+        [
+          22.6491,
+          -33.41194
+        ],
+        [
+          9.90411,
+          8.63202
+        ],
+        [
+          9.17802,
+          11.77628
+        ],
+        [
+          8.28986,
+          20.40303
+        ],
+        [
+          9.98086,
+          34.59329
+        ],
+        [
+          10.0403,
+          41.50691
+        ],
+        [
+          -9.51409,
+          60.45095
+        ],
+        [
+          -9.70649,
+          -0.86449
+        ],
+        [
+          -77.30658,
+          -27.2389
+        ],
+        [
+          -58.25096,
+          -81.07322
+        ],
+        [
+          -24.22914,
+          -68.24881
+        ],
+        [
+          -18.28101,
+          -82.05487
+        ],
+        [
+          36.58102,
+          -60.27802
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Replace the exact named mapped Javett envelope containing the South Campus galleries and the Bridge Gallery. Preserve Lynnwood Road, adjoining university buildings and independent site features."
+    }
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The sea at Louvre Abu Dhabi uses 0 m, the mapped GERD reservoir uses the bundled 541.3 m stage and other water follows the terrain. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "javett.art.centre",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 193,
-    "baseElevation": 1366.12,
-    "groundAtAnchor": 1367.39,
+    "headingDegrees": 193.00314,
     "siteGrades": [
-      "Javett Mapungubwe vault public foundation"
+      {
+        "name": "Javett Museum Square, gallery doors",
+        "elevation": 1366.22,
+        "gradeHash": "sha256:d6393dc5f13b444facb29ee9e8c6da1efb282aae5836b94449b5e6af7273fac2",
+        "basis": "Continue the vault forecourt over the eastern gallery entrances and pergola. The open photograph shows the pavement below the glazing. Coarse relief rises through the glass at the southern end. Leave the donor wing on the higher bank. The platform and its blend stop short of the surrounding roads."
+      },
+      {
+        "name": "Javett Art Square, north stair",
+        "elevation": 1367.93,
+        "gradeHash": "sha256:e9e44013ae233805fb502d3fad92d7427878eaa950713084ac35131de20c8e5a",
+        "basis": "Use the approximate elevation at the north end of the stair on both open terrain grids. Keep the lower tread about 15 cm above the raised square. This patch stays north of the bridge and clear of Lynnwood Road and the flanking footways."
+      },
+      {
+        "name": "Javett Mapungubwe vault public foundation",
+        "elevation": 1366.204,
+        "gradeHash": "sha256:9e037060065c00706a11b3622873860bd3fa4543f04a010f1884d9ccfd97983a",
+        "basis": "Moved with the Javett Art Centre placement on 2026-12-15, whose anchor and heading now come from OpenStreetMap; elevations shift -0.226 m with its terrain difference."
+      }
     ],
-    "planM2": 3925,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.525,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 20.2,
-      "buildings": [
+    "footprintWays": [
+      "way/776974434"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/776974434"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 362,
+    "ungraded": {
+      "supports": {
+        "minimumAndMaximumClearanceMeters": {
+          "order": [
+            "planet",
+            "regional"
+          ],
+          "roadToLowerGirder": [
+            [
+              6.036,
+              8.15
+            ],
+            [
+              5.112,
+              7.565
+            ]
+          ],
+          "entranceSill": [
+            [
+              -5.19,
+              0.013
+            ],
+            [
+              -3.036,
+              0.013
+            ]
+          ],
+          "lowestStair": [
+            [
+              0.02,
+              0.268
+            ],
+            [
+              -0.262,
+              -0.069
+            ]
+          ]
+        }
+      },
+      "base": 1366.124,
+      "baseR": 1366.124,
+      "structure": 1366.124,
+      "modelMin": 1366.1240234375,
+      "modelMax": 1383.1240234375,
+      "planetGaps": [
+        -5.6786106756972,
+        -0.25858546718154685,
+        -0.11173616145470078
+      ],
+      "regionalGaps": [
+        -5.265930027469949,
+        -0.2702930572627338,
+        -0.11173616145470078
+      ],
+      "baseVertices": 276,
+      "footings": [
+        -5.6786106756972,
+        -0.25858546718154685,
+        -0.11173616145470078
+      ],
+      "highestPoint": [
+        31.904190063476562,
+        22.110595703125
+      ],
+      "mappedParts": 1,
+      "nearby": 29
+    },
+    "graded": {
+      "supports": {
+        "minimumAndMaximumClearanceMeters": {
+          "order": [
+            "planet",
+            "regional"
+          ],
+          "roadToLowerGirder": [
+            [
+              6.036,
+              8.15
+            ],
+            [
+              5.112,
+              7.565
+            ]
+          ],
+          "entranceSill": [
+            [
+              0.013,
+              0.054
+            ],
+            [
+              0.013,
+              0.054
+            ]
+          ],
+          "lowestStair": [
+            [
+              0.144,
+              0.144
+            ],
+            [
+              0.144,
+              0.144
+            ]
+          ]
+        }
+      },
+      "base": 1366.124,
+      "baseR": 1366.124,
+      "structure": 1366.124,
+      "modelMin": 1366.1240234375,
+      "modelMax": 1383.1240234375,
+      "planetGaps": [
+        -5.6072558382534226,
+        -0.15151457958654646,
+        -0.09603357315063477
+      ],
+      "regionalGaps": [
+        -5.265930027469949,
+        -0.15089415148122498,
+        -0.09603357315063477
+      ],
+      "baseVertices": 276,
+      "footings": [
+        -5.6072558382534226,
+        -0.15151457958654646,
+        -0.09603357315063477
+      ],
+      "highestPoint": [
+        38.68092346191406,
+        34.172882080078125
+      ],
+      "mappedParts": 1,
+      "nearby": 29
+    }
+  },
+  "fixtureHash": "sha256:e18d9fb02fef0bdb9c010a20c98d751203892bd26d9f5f419d24008c0e0fccae",
+  "sourceTiles": [
+    {
+      "path": "hd-15-18953-18811",
+      "hash": "sha256:9149886fdd4bf977b7bd0eb0f2d7cefb7e613a678dfc5a57d03af2be009e2c6a"
+    },
+    {
+      "path": "world-13-4738-4702",
+      "hash": "sha256:8b9f33950e85572b5e2222258b891eb30a9d9bac4aed3584a2ca731b911874fc"
+    },
+    {
+      "path": "terrarium-14-9476-9405",
+      "hash": "sha256:149cdafd823b011b6043cd6407c65af33482cf2df83519149ce1f9bd774dd946"
+    },
+    {
+      "path": "osm-776974434.json",
+      "hash": "sha256:2ac232b8b0c496ca4cc42398f1ba448f736774a92924b665a1d73dd3d9ba1c83"
+    },
+    {
+      "path": "javett_art_centre-bbox.json",
+      "hash": "sha256:c2df0209fa4c2263a714b3643876b1d9772e60d40301a0f3381bee64a2dfbc63"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:a244356250768da08db330cd02dd3a2442fd92b865725f4e18eeda4b4831d814",
+      "camera": {
+        "eye": [
+          71,
+          1384.124,
+          57
+        ],
+        "look": [
+          26,
+          1372.124,
+          28
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:01e96c1f630d1f59170a93e96c2fe19c85f57e85a367414455cd3c4c2abde65f",
+      "camera": {
+        "eye": [
+          0,
+          2416.124,
+          0
+        ],
+        "look": [
+          0,
+          1366.124,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e55c4173fafdbfe01dffd6039be3ae61348915b1a4fddf93d35f2b9bbb89de48",
+      "camera": {
+        "eye": [
+          71,
+          1384.124,
+          57
+        ],
+        "look": [
+          26,
+          1372.124,
+          28
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a38f63ee0d4f550ab0f5d4bc290d4c15468c29ca32e0e04bc57e103bc7168f16",
+      "camera": {
+        "eye": [
+          51,
+          1380.124,
+          -41
+        ],
+        "look": [
+          6,
+          1374.124,
+          -22
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:dd330e79b51212c964af75ec14e0171c4ce1b71f5ac72afb5a97f2d44c3383c7",
+      "fixtureHash": "sha256:283b95f170f228404a55b952014e1f4dfabb3c74149edb14a140f001deda89e4",
+      "frames": [
         {
-          "osm": "way/776974434",
-          "id": 35185149063266,
-          "areaM2": 7147,
-          "covered": 0.53
+          "path": "skyline.png",
+          "hash": "sha256:6ec74dcdf9305a53670af30ddcb06a32bd05f456ec42e2b5ffada1a08064d714",
+          "camera": {
+            "eye": [
+              71,
+              1384.124,
+              57
+            ],
+            "look": [
+              26,
+              1372.124,
+              28
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
+    {
+      "level": "district",
+      "variantHash": "sha256:8c1e37d06c145c74694dff4ac8ab6791baca5f1a75b02a34fa24230df21b0c23",
+      "fixtureHash": "sha256:283b95f170f228404a55b952014e1f4dfabb3c74149edb14a140f001deda89e4",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:86a23cd1c3c407ec6bf5572b5e487a2ecfb26b4d388c71e4702d756a52328b21",
+          "camera": {
+            "eye": [
+              71,
+              1384.124,
+              57
+            ],
+            "look": [
+              26,
+              1372.124,
+              28
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184614757281,
-        "osm": "way/242668449",
-        "kind": "primary",
-        "level": "ground",
-        "insideM": 20
-      },
-      {
-        "id": 35184391487336,
-        "osm": "way/19398504",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 40
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.09,
-      "gapP95": 7.38,
-      "gapMax": 7.66,
-      "zeroMin": -5.77,
-      "zeroP50": -2.44,
-      "zeroMax": -0.13,
-      "floatingRimShare": 0.18
+    {
+      "level": "street",
+      "variantHash": "sha256:d01e75978372081dd71399582aaae931297712454ea192e140a6712b17fe8bf6",
+      "fixtureHash": "sha256:283b95f170f228404a55b952014e1f4dfabb3c74149edb14a140f001deda89e4",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:7b2c8bfb4ac7ff9f71fefdad130483b21e8e0c722d4cb5ccb471375cf4171511",
+          "camera": {
+            "eye": [
+              71,
+              1384.124,
+              57
+            ],
+            "look": [
+              26,
+              1372.124,
+              28
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1366.12,
-      "groundAtAnchor": 1367.92,
-      "gapP50": -1.43,
-      "gapMax": 7.11,
-      "zeroMin": -5.33,
-      "zeroP50": -2.31,
-      "zeroMax": -0.13,
-      "floatingRimShare": 0.18
+    {
+      "level": "closeup",
+      "variantHash": "sha256:d01e75978372081dd71399582aaae931297712454ea192e140a6712b17fe8bf6",
+      "fixtureHash": "sha256:283b95f170f228404a55b952014e1f4dfabb3c74149edb14a140f001deda89e4",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:7b2c8bfb4ac7ff9f71fefdad130483b21e8e0c722d4cb5ccb471375cf4171511",
+          "camera": {
+            "eye": [
+              71,
+              1384.124,
+              57
+            ],
+            "look": [
+              26,
+              1372.124,
+              28
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The bridge lies on the mapped lobe over Lynnwood Road and clears the road, and no other building is left inside the model. But the mapped outline, which the cutout removes whole, reaches about 45 m further east than the galleries, so the overlap is 0.53 and the centres lie 20 m apart. Whether a building or a paved square stands there is not known from open sources. The rim that hangs free, 18 percent, is the bridge itself and the open edge of the pergola."
+  ],
+  "notes": "The 18 m crossing fits the long OSM bridge lobe. Leave Museum Square open east of the gallery. The gallery doors now meet the plaza on both terrain grids and the Hatfield landing clears the lower step. Probe 37 positions along the road centre and 4 m each side beneath a nominal 8.38 m girder underside. Minimum clear space is 6.04 m on the planetary grid and 5.11 m on the regional grid before road grading. Sills and stair use 37 equally spaced samples across each frontage. Higher ground remains against the south retaining walls."
 }

@@ -1,11 +1,5 @@
-# Gouvernorat du Kasaï-Oriental exterior review
+# Governorate exterior
 
-The front porch reads distinctly against the shallow wings, repeated small openings and horizontal roof. Near review checks the recessed entry, facade contrast and stair contact. The current construction context remains unresolved.
+Use one floor as tagged in OSM. Allow about 4 m between sill base and eaves and a low hip of about one eighth the depth of each range. Use pale plaster, light gray metal roofing and repeated dark glazed openings as a generic civic finish. Center four supports on the narrow southern arm facing the mapped service approach. These details are estimates. No commercial image, photograph or plan informed this reconstruction.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:657c83085998ee9d19beeecd56205c7b49a7c29540cd4d7300e48318fca193c8
-
-Staged runtime hash sha256:5929fd69b08a49273d06b3bf6aaf86eb29cea796a153ff763c9b6999ffb8ceda
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 95 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The one-storey building on OSM way 396638244 v3 has a stepped plan inside the service loop. Its narrow front arm aligns with the southern approach, way 398624629. Local +Z faces southwest at about 207 degrees. The structure is an interpretation of the mapped governorate. Its present use and any recent replacement remain unverified. The portico and shallow roof are generic estimates. Use approximately the mean of the two center heights, 635.7 and 637 m. The graded front terraces and entrance end inside the service loop. The rear foundation extends into untreated ground beside the small detached building. The foundation reaches 2.2 m below the main terrace to support the rear wing on the slope. The nearby detached structure remains outside both the mask and the grade.

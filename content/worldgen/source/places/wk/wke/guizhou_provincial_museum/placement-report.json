@@ -1,0 +1,386 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guizhou_provincial_museum",
+  "inputHash": "sha256:742612273acb40350ad017e6b923b9ff03f8a67a2a6c0d58c673c4cf69e07993",
+  "sourceHash": "sha256:6b03f2d338b9e323ee2eaa115317ff0fc71685ce5cc6742b29a3436253b5f0c6",
+  "runtimeHash": "sha256:a7e06724a2a0557ffe269d3cf175dcd8fbfbbde8edf32d2d4d30e4aa79eb04cf",
+  "placementHash": "sha256:0bd3c54bbb4653249b62cc9868a4802f80b4b655f3c0c4f9d054847678f362ac",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "guizhou.provincial.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "guizhou.provincial.museum",
+    "title": "Guizhou Provincial Museum",
+    "asset": "molen.worldgen.structure.guizhou_provincial_museum",
+    "anchor": [
+      106.639,
+      26.6513
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/671094641",
+      "names": [
+        "Guizhou Provincial Museum",
+        "Guizhou Province Museum",
+        "贵州省博物馆",
+        "贵州省博物馆新馆"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/671094641",
+    "note": "OSM way 671094641 gives a folded three-storey outline, about 111 by 112 m. Put the entrance and broad steps in its southern recess facing the mapped footpath approaches. Keep the service loop at the west clear.",
+    "elevation": 1306,
+    "buildingCutout": {
+      "outline": [
+        [
+          -56.5,
+          -57
+        ],
+        [
+          56.5,
+          -57
+        ],
+        [
+          56.5,
+          57
+        ],
+        [
+          -56.5,
+          57
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/671094641 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      106.638412014,
+      26.650769994,
+      106.639587986,
+      26.651830006
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/671094641",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. OSM way 671094641 gives a folded three-storey outline, about 111 by 112 m. Put the entrance and broad steps in its southern recess facing the mapped footpath approaches. Keep the service loop at the west clear."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:22fac4738367d128e61d549614f93b42f85e6f5d7c7bcbf2dbd7150ade5d3b5c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:5b2385c6daaacf7d5f07dee47fafa0c6c002d014c03762625d657cd7e77f9a40",
+          "camera": {
+            "eye": [
+              84.10499286651611,
+              1346.869702987671,
+              108.73558322906494
+            ],
+            "look": [
+              0.06456375122070312,
+              1318.9,
+              0.04329490661621094
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:3d529f8fcd66a93787aec1ac2315c3897b2062c25f932bd6a4417ee646eeb827",
+          "camera": {
+            "eye": [
+              0,
+              2356,
+              0
+            ],
+            "look": [
+              0,
+              1306,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7643af50b882cb452188a197dabf9b3f87224e37ae2e5fa3929ccc84108e8a4e",
+          "camera": {
+            "eye": [
+              84.10499286651611,
+              1346.869702987671,
+              108.73558322906494
+            ],
+            "look": [
+              0.06456375122070312,
+              1318.9,
+              0.04329490661621094
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bd0a5922213cbb332d6e469e2320fd975bdf3f4b1b3f37fe92be4e4ce12b48df",
+          "camera": {
+            "eye": [
+              -80.61424819946289,
+              1347.0464686584473,
+              -124.336540184021
+            ],
+            "look": [
+              0.06456375122070312,
+              1315,
+              0.04329490661621094
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:6f08874130bccdf158ea13b2548cda72148c7cc20afab10832e7eeac87d7b641",
+          "camera": {
+            "eye": [
+              -8,
+              1309,
+              74
+            ],
+            "look": [
+              0,
+              1317,
+              35
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:d8f61cfe99919a8e9839a32ccd672c848a76af57f86d840c460bc115897930d2",
+          "camera": {
+            "eye": [
+              82,
+              1310,
+              16
+            ],
+            "look": [
+              42,
+              1321,
+              28
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:52ac80845df436a85689cc61c0d9a4cbe860921383bd7bbbee5481036b852da9",
+          "camera": {
+            "eye": [
+              48,
+              1408,
+              -107
+            ],
+            "look": [
+              0,
+              1322,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:071a32dedb9221876ac743fed13334c3dcc2e37a637fdb87462eb65e63272228",
+          "camera": {
+            "eye": [
+              -83,
+              1314,
+              70
+            ],
+            "look": [
+              -13,
+              1321,
+              31
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185043183473
+    ],
+    "bottomRanges": [
+      [
+        -10.211487810295694,
+        -9.733953913926598,
+        -2.6880081056556264
+      ],
+      [
+        -10.000011205673218,
+        -9.73396710867246,
+        -2.600040778181665
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        44,
+        -0.052,
+        0
+      ],
+      [
+        -49,
+        50,
+        -5.9,
+        -5.9
+      ],
+      [
+        36,
+        46,
+        0.904,
+        0.904
+      ],
+      [
+        51,
+        -48,
+        1.041,
+        1
+      ],
+      [
+        -32,
+        -43,
+        -1.31,
+        -1.31
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        44,
+        -1.727,
+        -2.395
+      ],
+      [
+        -49,
+        50,
+        -6.368,
+        -7.166
+      ],
+      [
+        36,
+        46,
+        0.281,
+        -0.201
+      ],
+      [
+        51,
+        -48,
+        6.139,
+        5.233
+      ],
+      [
+        -32,
+        -43,
+        1.854,
+        0.338
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 1306,
+    "baseR": 1306,
+    "structure": 1306,
+    "baseVertices": 390,
+    "planetGaps": [
+      -10.211487810295694,
+      -3.296527764790426,
+      -1.2952024697660818
+    ],
+    "regionalGaps": [
+      -10.000011205673218,
+      -3.296372746887755,
+      -1.3000556173778932
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Guizhou Provincial Museum entrance grade",
+        "hash": "sha256:57a87bdafb2dd32fe0deb2cc275d489eeaaa04b6b7bf3040ce2db37c852aa348"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6522-3466",
+      "hash": "sha256:bb23683d2c69980221175071693581267ed1831ba7c17880f021d4b8770fb3d3"
+    },
+    {
+      "path": "hd-15-26090-13865",
+      "hash": "sha256:36035513cc3b64609a70ea99e457d93db9094ca75235f6fb8a31b4fd0ef153b7"
+    },
+    {
+      "path": "14-13045-6932.png",
+      "hash": "sha256:98423a453b140af8dd0fc15ae563e3c9753783e814973d4bb2736d67c76e7919"
+    },
+    {
+      "path": "prior-guizhou_provincial_museum-terrain.json",
+      "hash": "sha256:2a9b876c9d891d5146407a77465793cbcf123008aa3a30abfc55776b2a61f47f"
+    },
+    {
+      "path": "vis-guizhou_provincial_museum-terrain.json",
+      "hash": "sha256:488212f8d8f035682212ecbcc99be100a632b8089e0c4d558d447774f00e27af"
+    },
+    {
+      "path": "vis-guizhou_provincial_museum.json",
+      "hash": "sha256:5b1b813273f528775072d2e3a290c5dd6e2b77e03b58aa8a155ab515c233b0fc"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Replaced only OSM way 671094641. The 7 by 7 grade grid follows the lower west service drive and higher eastern approach. The entry control is within 6 cm of the nominal forecourt, and the lowest foundation samples sit at least 2.6 m below both grids. The western base remains exposed on the slope. Peak road gradients decrease on the residential street and service loop. No water or adjacent landmark change."
+}

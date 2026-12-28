@@ -1,4 +1,5 @@
 /** Original Han River swing bridge: A-mast/stays, perforated pivot drum and haunched approaches. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -624,7 +625,7 @@ export function buildHanLevel(target, level = 'master') {
   drum(o, cfg);
   mast(o, cfg);
 }
-export const buildHanSkyline = (o) => buildHanLevel(o, 'skyline');
+export const buildHanSkyline = outward((o) => buildHanLevel(o, 'skyline'), { maxTriangles: 1000 });
 export const buildHanDistrict = (o) => buildHanLevel(o, 'district');
 export const buildHanStreet = (o) => buildHanLevel(o, 'street');
 export const buildHanCloseup = (o) => buildHanLevel(o, 'closeup');

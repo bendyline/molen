@@ -8,6 +8,7 @@ import {
   radialRing,
   torus as sourceTorus,
 } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward as outwardFaces } from './outward-faces.mjs';
 import { box, quad, tube as sourceTube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
@@ -869,20 +870,24 @@ function near(out, mode) {
   ground(out);
   crown(out);
 }
-export const buildMontevideoStreet = outwardFaces(
-  function buildMontevideoStreet(o) {
-    near(o, 'street');
-  },
-  { open: ['clear_glass'], maxTriangles: 16000 },
+export const buildMontevideoStreet = layered(
+  outwardFaces(
+    function buildMontevideoStreet(o) {
+      near(o, 'street');
+    },
+    { open: ['clear_glass'], maxTriangles: 16000 },
+  ),
 );
-export const buildMontevideoCloseup = outwardFaces(
-  function buildMontevideoCloseup(o) {
-    near(o, 'closeup');
-  },
-  { open: ['clear_glass'], maxTriangles: 64000 },
+export const buildMontevideoCloseup = layered(
+  outwardFaces(
+    function buildMontevideoCloseup(o) {
+      near(o, 'closeup');
+    },
+    { open: ['clear_glass'], maxTriangles: 64000 },
+  ),
 );
 function farModel(out, skyline) {
-  const brick = [0.43, 0.12, 0.055],
+  const brick = skyline ? [0.43, 0.12, 0.055] : [0.43, 0.172, 0.112],
     pale = [0.79, 0.81, 0.78],
     glass = [0.22, 0.36, 0.405],
     metal = [0.39, 0.44, 0.45],
@@ -918,11 +923,18 @@ function farModel(out, skyline) {
         const pitch = len / nc,
           lo = y0 + ((y1 - y0) * r) / nr,
           hi = y0 + ((y1 - y0) * (r + 1)) / nr;
-        rect(c * pitch + 0.24, (c + 1) * pitch - 0.24, lo + 0.6, hi - 0.4, 'glass', glass);
+        rect(
+          c * pitch + 0.24,
+          (c + 1) * pitch - 0.24,
+          lo + 0.6,
+          hi - 0.4,
+          'glass',
+          skyline ? glass : _s === 'concrete' ? [0.52, 0.58, 0.615] : [0.278, 0.327, 0.355],
+        );
       }
   };
   const mass = (x0, x1, z0, z1, y0, y1, slot, c, rows, cols = 5, open = -1) => {
-    if (open < 0) box(out, slot, [x0, y0, z0], [x1, y1, z1], c);
+    if (open < 0 && skyline) box(out, slot, [x0, y0, z0], [x1, y1, z1], c);
     else {
       for (const [i, p] of [
         [
@@ -962,7 +974,10 @@ function farModel(out, skyline) {
           [x0, y0, z1],
         ],
       ].entries())
-        if (i !== open) face(out, slot, p, c);
+        if (i !== open) {
+          if (!skyline && i === 4) face(out, 'concrete', p, _roof);
+          else face(out, slot, p, c);
+        }
     }
     if (rows)
       for (const [i, [a, b]] of [
@@ -1175,21 +1190,23 @@ export const buildMontevideoDistrict = outwardFaces(
   },
   { open: ['clear_glass'], maxTriangles: 4000 },
 );
-export const buildMontevideoSkyline = outwardFaces(
-  function buildMontevideoSkyline(out) {
-    const color = (s, c) => c.map((v, i) => v * (means[s]?.[i] ?? 1));
-    const sink = {
-      addQuad(s, _r, p, n, u, c) {
-        out.addQuad('far', 'palette:#ffffff', p, n, u, color(s, c));
-      },
-      addTriangle(s, _r, p, n, u, c) {
-        out.addTriangle('far', 'palette:#ffffff', p, n, u, color(s, c));
-      },
-      addConvexPolygon(s, _r, p, n, u, c) {
-        out.addConvexPolygon('far', 'palette:#ffffff', p, n, u, color(s, c));
-      },
-    };
-    farModel(sink, true);
-  },
-  { maxTriangles: 1000 },
+export const buildMontevideoSkyline = layered(
+  outwardFaces(
+    function buildMontevideoSkyline(out) {
+      const color = (s, c) => c.map((v, i) => v * (means[s]?.[i] ?? 1));
+      const sink = {
+        addQuad(s, _r, p, n, u, c) {
+          out.addQuad('far', 'palette:#ffffff', p, n, u, color(s, c));
+        },
+        addTriangle(s, _r, p, n, u, c) {
+          out.addTriangle('far', 'palette:#ffffff', p, n, u, color(s, c));
+        },
+        addConvexPolygon(s, _r, p, n, u, c) {
+          out.addConvexPolygon('far', 'palette:#ffffff', p, n, u, color(s, c));
+        },
+      };
+      farModel(sink, true);
+    },
+    { maxTriangles: 1000 },
+  ),
 );

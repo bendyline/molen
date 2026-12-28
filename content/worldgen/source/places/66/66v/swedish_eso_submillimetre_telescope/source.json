@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swedish_eso_submillimetre_telescope",
+  "kind": "static-structure",
+  "title": "Swedish-ESO Submillimetre Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swedish_eso_submillimetre_telescope",
+        "output": "assets/places/66/66v/swedish_eso_submillimetre_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11556a0db3ee3e67e81be23caced80b1dc4588f984a4bf484447488d7ce12547"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swedish_eso_submillimetre_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

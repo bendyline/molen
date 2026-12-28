@@ -9,28 +9,30 @@
     "longitude": 135.49150366490517,
     "latitude": 34.69119663328354
   },
-  "visualBrief": "Broad curved white exhibition drums, strong layered horizontal bands, glass entrance below the curved wings and gently terraced steps.",
+  "visualBrief": "A silver oval gallery above a recessed dark band, a lower round volume on the plaza, tall atrium glazing on the two long sides and a stepped observatory at the service end.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the museum approach on the side toward the National Museum of Art, roughly northeast."
+    "front": "+X",
+    "origin": "The recorded point inside the mapped building at the entrance walking level.",
+    "note": "The 50.9 m straight side of OSM way 231449111 v11 fixes the long axis at about 31 degrees north of east. Local +X points toward the rounded plaza end and the neighbouring art museum. The northern atrium faces local -Z. The eastern entrance uses a 3.55 m datum from GSI DEM5A near the raised walk. The retained OSM identity leaves the art museums and small south building in place."
   },
   "sourceFacts": {
     "opened": 1989,
     "exhibitionFloors": 4,
     "planetariumDiameterMeters": 26.5,
-    "publishedBuildingAreaSquareMeters": 3165.78
+    "publishedBuildingAreaSquareMeters": 3165.78,
+    "buildingHeightMeters": 31,
+    "architecturalHeightMeters": 40.5
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "The long axis follows the mapped straight wall. The upper ellipse extends to the curved OSM perimeter at the eastern tip. The rectangular west core follows the straight end of that outline. The projecting gallery starts near the fourth floor. The recessed band and horizontal courses are estimated from the open views. The lower drum and screen widths are approximate. Roof tower tiers use round plans close to the published floor areas. The underground planetarium is omitted. The steel sculpture in front belongs to the neighbouring art museum.",
   "referencePages": [
-    "https://www.sci-museum.jp/wp-content/uploads/2021/12/osm2.pdf#page=1",
-    "https://osaka-info.jp/experience/en/osaka/spot/391",
-    "https://www.japan-guide.com/e/e4015.html",
-    "https://mapcarta.com/W231449189",
-    "https://mapcarta.com/W231449111",
-    "https://whc.unesco.org/en/statesparties/jp/",
-    "https://www.sci-museum.jp/about/facility/"
+    "https://www.sci-museum.jp/about/facility/",
+    "https://www.openstreetmap.org/way/231449111",
+    "https://cyberjapandata.gsi.go.jp/xyz/dem5a/15/28716/13013.txt",
+    "https://commons.wikimedia.org/wiki/File:Osaka_science_museum01s3200.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_science_museum02s3872.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Science_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Science_Museum_in_201407.JPG"
   ],
   "geographicProposal": {
     "status": "preview-proposal",
@@ -38,11 +40,14 @@
       135.49150366490517,
       34.69119663328354
     ],
-    "heading": 2.269,
+    "heading": 0.5437933066329571,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/231449111",
-    "sourceDocument": "native-placement-review.json",
-    "note": "Reviewed in World Explorer against the retained Kyoto terrain package. The approach faces northeast toward the plaza. The resized oval and exact map identity clear the overlapping ordinary roof. The stair starts near the mapped forecourt grade. Neighboring art-museum geometry remains separate."
+    "sourceDocument": "site-reference.json",
+    "note": "The 50.9 m straight side of OSM way 231449111 v11 fixes the long axis at about 31 degrees north of east. Local +X points toward the rounded plaza end and the neighbouring art museum. The northern atrium faces local -Z. The eastern entrance uses a 3.55 m datum from GSI DEM5A near the raised walk. The retained OSM identity leaves the art museums and small south building in place.",
+    "orientationPolicy": "approximate-visualization",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.55
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -98,71 +103,98 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview with approximate panel spacing, door openings, curved wall radii and rooftop plan. No interior."
   ],
   "qaCameras": [
     {
-      "name": "white-curve-and-entry",
+      "name": "plaza",
       "position": [
-        70,
-        34,
-        96
+        69,
+        5.5,
+        3
       ],
       "lookAt": [
-        0,
+        35,
+        15,
+        0
+      ],
+      "fov": 73
+    },
+    {
+      "name": "entry",
+      "position": [
+        60,
+        3,
+        -3
+      ],
+      "lookAt": [
+        42,
+        3,
+        -2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "north-atrium",
+      "position": [
         10,
-        4
-      ],
-      "fov": 45
-    },
-    {
-      "name": "glazed-entrance",
-      "position": [
-        22,
-        6,
-        65
-      ],
-      "lookAt": [
-        1,
-        12,
-        11
-      ],
-      "fov": 57
-    },
-    {
-      "name": "horizontal-bands",
-      "position": [
-        -65,
-        59,
+        14,
         -80
       ],
       "lookAt": [
-        0,
-        8,
+        4,
+        14,
+        -3
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof",
+      "position": [
+        -54,
+        79,
+        70
+      ],
+      "lookAt": [
+        1,
+        18,
         0
       ],
-      "fov": 49
+      "fov": 51
+    },
+    {
+      "name": "gallery",
+      "position": [
+        63,
+        19,
+        -38
+      ],
+      "lookAt": [
+        32,
+        21,
+        -7
+      ],
+      "fov": 51
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    55.23119926452637,
-    28.94999933242798,
-    80.31982803344727
+    86.79999923706055,
+    44.920000076293945,
+    47.34000015258789
   ],
   "actualBounds": {
     "min": [
-      -26.895599365234375,
-      -6.150000095367432,
-      -36.144229888916016
+      -35.70000076293945,
+      -4.420000076293945,
+      -25.799999237060547
     ],
     "max": [
-      28.335599899291992,
-      22.799999237060547,
-      44.17559814453125
+      51.099998474121094,
+      40.5,
+      21.540000915527344
     ]
   },
   "sharedSurfaces": [
@@ -193,10 +225,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4980,
-    "vertices": 10068,
+    "triangles": 11372,
+    "vertices": 23384,
     "materials": 6,
-    "bytes": 425940,
-    "sha256": "sha256:4ef7e17b7bbaae17a47531b9df060e3c930b63e469eabb73465a0275908b3620"
+    "bytes": 982012,
+    "sha256": "sha256:bc426ebcd2cd2fc013260de81215c60383eee0e636c91a67715f94d0c7b0d95d"
   }
 }

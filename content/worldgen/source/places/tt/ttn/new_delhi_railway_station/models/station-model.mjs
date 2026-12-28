@@ -5,6 +5,7 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const lin = (h) =>
@@ -927,7 +928,7 @@ export function buildStationLevel(o, level = 'master', onStage) {
   canopies(o, c);
   onStage?.('canopies');
 }
-export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -2 });
-export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -2, maxTriangles: 4000 });
-export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -2 });
-export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -2 });
+export const buildStationSkyline = layered(outward((o) => buildStationLevel(o, 'skyline'), { grade: -2 }));
+export const buildStationDistrict = layered(outward((o) => buildStationLevel(o, 'district'), { grade: -2, maxTriangles: 4000 }));
+export const buildStationStreet = layered(outward((o) => buildStationLevel(o, 'street'), { grade: -2 }));
+export const buildStationCloseup = layered(outward((o) => buildStationLevel(o, 'closeup'), { grade: -2 }));

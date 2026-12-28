@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.musee_du_quai_branly",
   "inputHash": "sha256:466a84f29d2986f55fee131d9fd378f67525ea68913ec4b6cb383ae4912e21a8",
+  "sourceHash": "sha256:ba36871bfa56236e2b40322f60e91768c5e1fc898604a2e38c8f8084da987b19",
+  "runtimeHash": "sha256:b90d9086c2890152e69f6e2575526011d47a0fc728595b19c9f6a3ea4f09f786",
   "placementHash": "sha256:ab056b6e698b85dcb782050e9509ab06ff3c823615d9e9ff8af40488a8b49c3d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "musee.du.quai.branly",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "musee.du.quai.branly",
     "title": "Musée du Quai Branly – Jacques Chirac",
@@ -240,5 +248,169 @@
     "source": "https://www.openstreetmap.org/way/69045431",
     "note": "The origin lies in the gallery; +X runs along it to the east, -Z to the Seine. The elevation data climbs from the quay over the roofs to the southwest; the garden and the Rue de l'Université are graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:3329e90d634207ba20ba5b6fab783e45ec84082cd2b7b3b5f9cfbec400dfe51f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:c9496509476a1638e3d1fa6140e1cfb21267bdf14badcbfaf286d2f3978b5ae4",
+          "camera": {
+            "eye": [
+              426.0773000833021,
+              278.9528,
+              373.2333566260709
+            ],
+            "look": [
+              0,
+              53.980000000000004,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:4e6f3c1f291a84eefc224dfb1d86d77e20fdd19854821d8f10f495bbe3ab6bef",
+          "camera": {
+            "eye": [
+              0,
+              833.5,
+              0
+            ],
+            "look": [
+              0,
+              53.980000000000004,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:04e583c7dde0e53e48b6b3240887e7cbeccad5eebb7f2118247792a5de620afe",
+          "camera": {
+            "eye": [
+              426.0773000833021,
+              278.9528,
+              373.2333566260709
+            ],
+            "look": [
+              0,
+              53.980000000000004,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:460e227458527c3edc46686db95b14021e6f01785f625e15cfd4069b9f73a0b5",
+          "camera": {
+            "eye": [
+              -426.0773000833021,
+              278.9528,
+              -373.2333566260709
+            ],
+            "look": [
+              0,
+              53.980000000000004,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:c4f967f664e45555eb4f2ff31e76d8f5e7e91483f118b99e11162a227552d782",
+    "base": 33.5,
+    "baseR": 33.5,
+    "structure": 33.5,
+    "contacts": [
+      {
+        "maxGap": 0.000014066696166992188,
+        "half": -1,
+        "probes": 188,
+        "below": 147,
+        "maxEmbed": 1.623889972262532,
+        "minY": 32.29999923706055
+      },
+      {
+        "maxGap": -0.25619262253803754,
+        "half": 1,
+        "probes": 439,
+        "below": 439,
+        "maxEmbed": 1.1999866962432861,
+        "minY": 32.29999923706055
+      }
+    ],
+    "planetGaps": [
+      -1.689349439339594,
+      -1.1999866962432861,
+      0.000014066696166992188
+    ],
+    "regionalGaps": [
+      -1.623889972262532,
+      -1.1999866962432861,
+      0.000014066696166992188
+    ],
+    "grades": [
+      {
+        "name": "Musée du quai Branly garden and Rue de l’Université, Paris",
+        "hash": "sha256:f80a20b9f1b6ef78ff785b1f87c5f890a58a88b6f91e7ab4cae61633c1377970"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16592-11272",
+      "hash": "sha256:5d43539f719e21b1cd4781bf68bba589f0648fed1e2b3ea67cc850b02a2007bc"
+    },
+    {
+      "path": "hd-15-16593-11272",
+      "hash": "sha256:845d58d55cad3e723c188fb7bc79efaf44231692a1056d0ea37c63f46b106c31"
+    },
+    {
+      "path": "world-13-4148-2818",
+      "hash": "sha256:35f626dee126ed5fe172b2a94cb6494477badf5b59d298378d7ca9e460aa3047"
+    },
+    {
+      "path": "terrarium-14-8296-5636",
+      "hash": "sha256:a129f5dc4a71d7039b65563c3c6cca6cc6c647d4d1dcc414b5f3b130ba45e83f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Musée du Quai Branly – Jacques Chirac. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long side extends east along the quay with the box windows facing the river. The map overlay shows an open garden and clear street front. The 627 low points meet the 33.5 m terrace to within a centimetre."
 }

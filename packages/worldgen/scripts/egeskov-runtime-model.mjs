@@ -3,6 +3,8 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { egeskovParts, egeskovPlanPoint } from './egeskov-castle-model.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -81,11 +83,21 @@ function reviewed(o, level) {
     detail = { skyline: 0, district: 1, street: 2, closeup: 3 }[level];
   for (const [name, build] of Object.entries(egeskovParts)) {
     approach = name === 'approaches';
-    build(target, detail);
+    // Way 238475830 is a track on the island. Extend its paving to the
+    // sampled ground, keeping the separate eastern footbridge open below.
+    if (approach) build(target, detail, true);
+    else build(target, detail);
   }
 }
-export const buildEgeskovReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildEgeskovReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildEgeskovReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildEgeskovReviewedStreet = (o) => reviewed(o, 'street');
-export const buildEgeskovReviewedCloseup = (o) => reviewed(o, 'closeup');
+function castle(level, maxTriangles) {
+  const options = { grade: -0.3, maxTriangles };
+  return layered(
+    outward((o) => reviewed(o, level), options),
+    { ...options, over: ['brick', 'stone', 'plaster', 'glass'] },
+  );
+}
+export const buildEgeskovReviewedMaster = castle('closeup', 64000);
+export const buildEgeskovReviewedSkyline = castle('skyline', 1000);
+export const buildEgeskovReviewedDistrict = castle('district', 4000);
+export const buildEgeskovReviewedStreet = castle('street', 16000);
+export const buildEgeskovReviewedCloseup = buildEgeskovReviewedMaster;

@@ -1,6 +1,7 @@
 /** Tokyo Big Sight's Conference Tower, reconstructed from exterior photographs and venue data. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
+  beam,
   loft,
   normalFor,
   radialRing,
@@ -23,13 +24,13 @@ export const towerSurfaces = {
   },
 };
 
-const titanium = [0.63, 0.54, 0.43];
-const titaniumSeam = [0.43, 0.37, 0.3];
+const titanium = [0.53, 0.48, 0.414];
+const titaniumSeam = [0.30, 0.273, 0.253];
 const rim = [0.58, 0.53, 0.46];
 const concrete = [0.55, 0.53, 0.48];
 const paving = [0.65, 0.62, 0.55];
 const roof = [0.38, 0.4, 0.37];
-const glass = [0.16, 0.25, 0.28];
+const glass = [0.2, 0.282, 0.348];
 const frame = [0.31, 0.35, 0.34];
 const brightFrame = [0.53, 0.56, 0.53];
 const padPaint = [0.8, 0.82, 0.76];
@@ -77,7 +78,7 @@ function skin(out, x, z, sides, detailed) {
       for (let col = 0; col < sides; col++) {
         const u0 = (col + 0.015) / sides;
         const u1 = (col + 0.985) / sides;
-        const shade = 0.94 + ((col * 13 + row * 17 + side * 7) % 11) * 0.011;
+        const shade = 0.94 + ((col * 13 + row * 17 + side * 7) % 11) * 0.007;
         quad(
           out,
           'shell',
@@ -206,6 +207,16 @@ function podium(out, detail) {
   for (const x of [-13.45, 13.45])
     box(out, 'frame', [x - 0.21, 6.05, 33.65], [x + 0.21, 11.7, 34.08], frame);
 
+  if (detail !== 'skyline') {
+    // The projecting metal rim and its V-braces frame the entrance from the public deck.
+    box(out, 'frame', [-16.4, 12.34, 32.2], [16.4, 12.78, 36.4], brightFrame);
+    for (const side of [-1,1]) {
+      for (const direction of [-1,1]) {
+        beam(out, 'frame', [side*13.45, 9.3, 33.88],
+          [side*13.45+direction*2.8, 12.48, 35.7], 0.23, 0.28, brightFrame);
+      }
+    }
+  }
   pedestrianDeck(out, detail);
 }
 

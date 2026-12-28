@@ -1,0 +1,386 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tokyo_international_forum",
+  "inputHash": "sha256:3eb94b4ff908eacdd829916c4a647bbc1dc199986216f36d6081a6fdb8b6cf4f",
+  "sourceHash": "sha256:0febc6192548dd51df7a653abe7b7cfeeeef71381a60afbb0687aaf41f2b23f8",
+  "runtimeHash": "sha256:635eab291c4313a43d4ba02a7e1c44b08766206265fa72819de53a1691b2e13c",
+  "placementHash": "sha256:ce3dcd8b28d3d407675442037491c31ea610d5657c2ea55fecdfda3bb5176023",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tokyo.international.forum.glass.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "tokyo.international.forum.glass.hall",
+    "title": "Tokyo International Forum Glass Hall",
+    "asset": "molen.worldgen.structure.tokyo_international_forum",
+    "anchor": [
+      139.7643191,
+      35.67661175
+    ],
+    "heading": -2.146479506390957,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/144508541",
+    "note": "The named Glass Building and glazed atrium contours fix the signed axis between the plaza and railway. The 2.6 m base sits against the official GSI ground correction around the plaza and mapped doors.",
+    "elevation": 2.6,
+    "bounds": [
+      139.76336751,
+      35.67560522,
+      139.76525214,
+      35.67762806
+    ],
+    "minLevel": 14,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "featureIds": [
+        "way/144508541",
+        "way/287732855"
+      ],
+      "names": [
+        "Glass Building",
+        "ガラス棟"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -112.66038,
+          9.88151
+        ],
+        [
+          -115.68954,
+          0
+        ],
+        [
+          -109.2457,
+          -3.75095
+        ],
+        [
+          -97.96674,
+          -8.53782
+        ],
+        [
+          -74.48669,
+          -14.05297
+        ],
+        [
+          -46.96357,
+          -19.22757
+        ],
+        [
+          -28.85074,
+          -19.98725
+        ],
+        [
+          -3.35818,
+          -20.45899
+        ],
+        [
+          29.97395,
+          -19.25953
+        ],
+        [
+          51.49389,
+          -16.73255
+        ],
+        [
+          80.24103,
+          -9.59279
+        ],
+        [
+          103.3826,
+          -3.89242
+        ],
+        [
+          115.68954,
+          0
+        ],
+        [
+          108.30309,
+          7.55367
+        ],
+        [
+          86.48492,
+          12.97123
+        ],
+        [
+          59.11451,
+          19.77156
+        ],
+        [
+          13.31999,
+          22.84419
+        ],
+        [
+          -17.07174,
+          22.26972
+        ],
+        [
+          -51.06258,
+          18.11278
+        ],
+        [
+          -79.72454,
+          11.7586
+        ],
+        [
+          -94.42402,
+          7.34916
+        ],
+        [
+          -101.97903,
+          5.4825
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "The occupied Glass Building outline includes its 60 m glazed part and follows the exterior conference wing. The separate Forum auditorium blocks sit beyond the plaza."
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json for this building. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c9748349028d050141aa9d4fbef18b701dd7584c8f881b2c10a6c107d7eb2810",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2d3a98c07e5c01b1c4b0ee70a28d927946a6afab63d15ad887939ebdb3764011",
+          "camera": {
+            "eye": [
+              0,
+              3502.6,
+              0
+            ],
+            "look": [
+              0,
+              15.959999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a539fab8157618a26986cf9580e6e154bc1992005316040ff727fdbc355f2a06",
+          "camera": {
+            "eye": [
+              -363.66633457307245,
+              162.71959999999999,
+              -65.44576705598386
+            ],
+            "look": [
+              0,
+              15.959999999999999,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4c261950b9605ef00f52dfc3bb8d9345d44c1837c841db1af21ca6428654761b",
+          "camera": {
+            "eye": [
+              363.66633457307245,
+              162.71959999999999,
+              65.44576705598386
+            ],
+            "look": [
+              0,
+              15.959999999999999,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:0b9016b17f5332a218663b6333da0b5f8163c4783285d9099bc13009f64d2512",
+          "camera": {
+            "eye": [
+              -41.5514858941502,
+              9.6,
+              -130.68463574570745
+            ],
+            "look": [
+              0,
+              33.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:1f2e72b5ee73758175daec48c5aac04bd812513a146626b1fe72f69da20cc616",
+          "camera": {
+            "eye": [
+              110.60127576307536,
+              74.6,
+              196.95775638339344
+            ],
+            "look": [
+              0,
+              24.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:5e19c9cb4956bfe9d224aa1f3665ed85e691a3d06cc2be4aa695dc8d1d367bde",
+          "camera": {
+            "eye": [
+              -122.15688284902879,
+              180.6,
+              -54.24662176217666
+            ],
+            "look": [
+              -2.1776319311361707,
+              40.6,
+              3.3552822791079966
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:4497e73a06c5cd4cba9dbd6c3c6bf1ef867fb44e0bc338cdfae9fde40d3b93b0",
+          "camera": {
+            "eye": [
+              31.442411427868862,
+              21.6,
+              -59.4674260717632
+            ],
+            "look": [
+              -7.754963332582209,
+              51.6,
+              0.92765495218074
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:9452183599483498a142a7595aa154089d154a0ed5cb3f8a807bc76385308413",
+          "camera": {
+            "eye": [
+              -6.710564558215993,
+              16.6,
+              -4.355263862272341
+            ],
+            "look": [
+              -16.215495661335805,
+              51.6,
+              12.126734946274684
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:9b4e6d872181d4a0490af4c0d29d67a6c787f3bf61aa1fbaad131eb075d5ff26",
+          "camera": {
+            "eye": [
+              68.61072401996499,
+              14.6,
+              98.1762117289937
+            ],
+            "look": [
+              -0.5444079827840427,
+              29.6,
+              0.8388205697769991
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/144508541 v9",
+      "way/287732855 v3"
+    ],
+    "base": 2.6,
+    "baseR": 2.6,
+    "structure": 2.6,
+    "contacts": [
+      {
+        "maxGap": -0.6174666366920292,
+        "half": -1,
+        "probes": 70,
+        "below": 70,
+        "maxEmbed": 0.8825228213738683,
+        "minY": 1.899999976158142
+      },
+      {
+        "maxGap": -0.6277319220054096,
+        "half": 1,
+        "probes": 72,
+        "below": 72,
+        "maxEmbed": 0.8809442921356094,
+        "minY": 1.899999976158142
+      }
+    ],
+    "planetGaps": [
+      -0.8825228213738683,
+      -0.800215661244124,
+      -0.6174666366920292
+    ],
+    "regionalGaps": [
+      -0.8825228213738683,
+      -0.800215661244124,
+      -0.6174666366920292
+    ],
+    "grades": [
+      {
+        "name": "Tokyo International Forum Glass Building and frontage",
+        "hash": "sha256:ac87cc38c398a359b942342045ad6c1895731a73d0dda4e6859a62d3f1bb9d50"
+      },
+      {
+        "name": "Tokyo Station — level ground beneath the building",
+        "hash": "sha256:72f40a0054f863d0e2234854af880f314bfd149fc7c25f13c4aa94ead2a64d92"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-29105-12903",
+      "hash": "sha256:1b8f6d069fb3893d034b573bc50b0796845176c0e2f448e97ea3fdc246031576"
+    },
+    {
+      "path": "hd-15-29105-12904",
+      "hash": "sha256:a9b0e9f4898e40c377682c7123948ada940017458ac804e0c142bd38e20e38b4"
+    },
+    {
+      "path": "world-13-7276-3225",
+      "hash": "sha256:81c41a0c17653b37ac394d975da45db2bb2ca9c52298b33358a2807273f5b555"
+    },
+    {
+      "path": "world-13-7276-3226",
+      "hash": "sha256:1ecb6667ed280da40142fecf408760f243e1bac1f9ece3326df478ba33f23cad"
+    },
+    {
+      "path": "terrarium-14-14552-6451",
+      "hash": "sha256:db1bfa186072199074373a4c2ffd1928d53a31e58f04f43460adee81e9396148"
+    },
+    {
+      "path": "terrarium-14-14552-6452",
+      "hash": "sha256:6f40a30667679443901e24ed1c119820f23733c57cff61abf37462b8cbc6915a"
+    }
+  ],
+  "notes": "The lens formed by the two mapped contours faces the hall plaza on one side and the railway on the other. Only the Glass Building and atrium are in the mask. The parallel auditorium buildings remain separate. Two low approach views are partly blocked by neighboring buildings. I checked the separate outlines from above and verified the interior and rail side in the graded and shared views. All 142 low points reach both grids."
+}

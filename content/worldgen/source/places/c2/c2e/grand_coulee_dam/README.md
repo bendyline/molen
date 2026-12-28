@@ -30,3 +30,9 @@ The concrete gravity dam on the Columbia River in Washington, built from 1933 to
 - The upstream side under the lake is a plain wall; the trash racks are drawn as half cylinders.
 - Transmission lines, lamps, railings, vehicles, signs and lettering are left out, as is the pump plant on the west bank.
 - The ground between the penstocks, the yards and the west abutment are laid from the laser survey on a grid of 6 to 18 m.
+
+## Review terrain
+
+The 513 by 513 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying grand-coulee-dam-third-plant and grand-coulee-dam-river and grand-coulee-dam-left-bank and grand-coulee-dam-upstream and grand-coulee-dam-forebay. The grid follows the model axes and measures metres relative to 290 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the two sides of the dam.

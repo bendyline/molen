@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 6.73315,
-    "latitude": 51.26163
+    "longitude": 6.7331519858,
+    "latitude": 51.2616286881
   },
   "visualBrief": "A square-cornered aluminium stadium screen surrounds the rounded football bowl, with twin white trusses and the central retractable opening above.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the south arrival and tram side. Local +X is east, toward the attached hotel approach.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z points southeast along the long axis toward the transit stop. Local +X is northeast.",
+    "origin": "Centre of the mapped stadium envelope at local grade."
   },
   "sourceFacts": {
     "architects": "JSK Architekten, including sop architekten",
@@ -31,28 +31,26 @@
     "publishedInteriorHeightMeters": 40,
     "publishedFootballCapacity": 52000
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "The roof spans, its opening and the long carriers use the club dimensions. A regular grid of ribs approximates the bright metal screen in the Weihs photograph. The two seating tiers group the coloured seating of the Kaiser panorama. The compact hotel bay fills the end beside the transit entrance as a generic estimate.",
   "referencePages": [
-    "https://sop-architekten.de/en/projects/esprit-arena-merkur-spielarena",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://commons.wikimedia.org/wiki/File:LTU_arena_panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Merkur-Spiel-Arena.jpg",
     "https://www.f95.de/merkur-spiel-arena",
-    "https://www.merkur-spiel-arena.de/en/about/impressions",
     "https://www.merkur-spiel-arena.de/raum/innenraum-2",
-    "https://editorial.uefa.com/resources/028d-1af1f0e979dd-321b617ff269-1000/e24_venue_map_evcm_dus.pdf",
-    "https://mapcarta.com/W24547706",
-    "https://mapcarta.com/N6284519699",
-    "https://whc.unesco.org/en/list/975/maps/"
+    "https://sop-architekten.de/en/projects/esprit-arena-merkur-spielarena"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      6.73315,
-      51.26163
+      6.7331519858,
+      51.2616286881
     ],
-    "heading": 0,
+    "heading": 0.684,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W24547706",
+    "source": "https://www.openstreetmap.org/relation/15913422",
     "sourceDocument": "site-reference.json",
-    "note": "The stadium outline W24547706 supplies the anchor. UEFA’s north-arrow map identifies the north/south venue arrangement, with the mapped hotel node on the southeast part of the envelope. The south-facing draft uses a nominal 0 radian heading. A native outline should resolve the precise roof bearing and southeast hotel setback."
+    "note": "The anchor bisects the rectangular limits of OSM relation 15913422. Its long axis points southeast toward the transit connection. Ways 1176968491 and 1176968492 align beside the pitch. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -110,6 +108,9 @@
     "The model shows the roof open and includes the exposed bowl, the surrounding screen, south entry steps and a simplified attached hotel.",
     "The rectangular roof and central opening use published span dimensions. The roof mechanism, seat pattern, hotel extrusion and precise screen members are visual interpretations."
   ],
+  "mediumFiContext": {
+    "scale": 2.5
+  },
   "qaCameras": [
     {
       "name": "messe-approach",
@@ -211,10 +212,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5288,
-    "vertices": 10576,
+    "triangles": 5336,
+    "vertices": 10672,
     "materials": 6,
-    "bytes": 447780,
-    "sha256": "sha256:6ac49935faf54cdf704731b782f16bb6a3202ab9df09c25b6cbd0ba420ee8382"
+    "bytes": 451812,
+    "sha256": "sha256:b27a3dda13c80a2e997eb0e9b915a8d8cf04303dc49dcec5c66277527e602e92"
   }
 }

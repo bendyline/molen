@@ -24,6 +24,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs ein
 
 - The source follows the 2023 ochre roof/dome appearance, replacing the outdated white-wall/green-dome color combination. Small handmade plaster variations are reconstructed geometrically from photographs.
 - The observing shutter is represented in its closed weather state. The photographed earth bank and its sloping daylight windows are included because they define the exterior silhouette; underground telescope/laboratory apparatus is outside this asset.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

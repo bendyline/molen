@@ -1,0 +1,165 @@
+{
+  "id": "longmen_fengxian_temple",
+  "title": "Longmen Grottoes",
+  "assetId": "molen.worldgen.structure.longmen_fengxian_temple",
+  "quallaRank": 84,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.47018033,
+    "latitude": 34.55273486
+  },
+  "visualBrief": "Fengxian Temple on the west bank of the Yi, with the enthroned Vairocana, a carved halo, eight flanking figures, niche bands, terrace and approach steps.",
+  "referencePages": [
+    "https://qualla.com/a/longmen-grottoes-wp",
+    "https://qualla.com/a/longmen-grottoes-wp",
+    "https://www.openstreetmap.org/node/4223817597",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13310/6514.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wq/wqp/longmen_fengxian_temple/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Model the monumental group only. Set a 55 m cliff front around a central figure of the stated height. The guardian poses, smaller niches, stepped court and weathered limestone tints are interpretive."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.704740524291992,
+      -4,
+      -16.630996704101562
+    ],
+    "max": [
+      32.69041442871094,
+      24,
+      17
+    ]
+  },
+  "size": [
+    64.39515495300293,
+    28,
+    33.63099670410156
+  ],
+  "mesh": {
+    "triangles": 50312,
+    "vertices": 149748,
+    "materials": 1,
+    "bytes": 5996176,
+    "sha256": "sha256:361ac145fc1732dbeb0d5d11fed5d98b0ede3c94de10d764f2b7e284b7a79bdd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        16.653706904881677,
+        28.030643386840822,
+        72.45402923601658
+      ],
+      "lookAt": [
+        0.49283695220947266,
+        10,
+        0.18450164794921875
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -17.711166510564937,
+        26.098788738250732,
+        77.93175563778878
+      ],
+      "lookAt": [
+        0.49283695220947266,
+        10,
+        0.18450164794921875
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        8.950304883901223,
+        101.44112003326416,
+        16.834178288110536
+      ],
+      "lookAt": [
+        0.49283695220947266,
+        10,
+        0.18450164794921875
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.49283695220947266,
+        10,
+        0.18450164794921875
+      ]
+    },
+    "cameraYaw": -0.23
+  }
+}

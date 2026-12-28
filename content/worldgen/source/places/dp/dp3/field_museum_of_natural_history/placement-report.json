@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.field_museum_of_natural_history",
-  "inputHash": "sha256:772e9458265b74fdd4ae83dc5283d9a6f9c41fd7d4e8f7a15e369c514ed26844",
+  "inputHash": "sha256:49e0f75e2987ce3ff139ce36a9d8ce89a777a2d7eb1dba94e0538d10267348d0",
+  "sourceHash": "sha256:803b5d92ed90364c705b337faca97c0037eb90f1e864b877e170b81bc1dcbce4",
+  "runtimeHash": "sha256:bf8681c9ef0f116e1b5b54c998788f33b77308b7ff147dd670dd7c5e6f62dd41",
   "placementHash": "sha256:d7c4803329c4a53505433f921b04a57f270f7fa5c888898eb3dc35aed7bd1cac",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "field.museum.of.natural.history",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "field.museum.of.natural.history",
     "title": "Field Museum of Natural History",
@@ -141,5 +149,135 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The nave runs along Z at x = 2.8; -Z looks up Grant Park, +Z to Soldier Field. Y = 0 is the lawn outside the terrace (the World stands about 1.3 m lower here than the real ground). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:791e133b85c2e8f735d29f6ac86a3d930f9b7a0243ce02fc732a883aadd3dc75",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:643d286893786336cdb2bd8be351ea6926f34dea78554ee90a12b0cf46b20c41",
+          "camera": {
+            "eye": [
+              0,
+              984.6,
+              0
+            ],
+            "look": [
+              0,
+              201.56,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5cc2a8ad89a71fb908a26af396449b6d669a4316a68231c68d9a38f8a9a6374d",
+          "camera": {
+            "eye": [
+              190.4343590619057,
+              387.8656,
+              428.6809724483245
+            ],
+            "look": [
+              0,
+              201.56,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:488a15446318d1db3773517b84c9e66397d81fe70c7c487a8d0a710001b1951f",
+          "camera": {
+            "eye": [
+              -190.4343590619057,
+              387.8656,
+              -428.6809724483245
+            ],
+            "look": [
+              0,
+              201.56,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:181157d530754d0e40cf19da124509cecce75f43c1b1832ed1f097725d53a277",
+    "features": [
+      "way 24825537"
+    ],
+    "base": 184.6,
+    "baseR": 184.6,
+    "structure": 184.6,
+    "contacts": [
+      {
+        "maxGap": -1.1149294812273638,
+        "half": -1,
+        "probes": 77,
+        "below": 77,
+        "maxEmbed": 2.2738916388500456,
+        "minY": 183
+      },
+      {
+        "maxGap": -1.1926441017762954,
+        "half": 1,
+        "probes": 78,
+        "below": 78,
+        "maxEmbed": 2.1678619555682417,
+        "minY": 183
+      }
+    ],
+    "planetGaps": [
+      -2.2752990042865804,
+      -1.557899832725525,
+      -0.07853637047355733
+    ],
+    "regionalGaps": [
+      -2.3608345462148463,
+      -1.5832413553312108,
+      -0.08450706376197559
+    ],
+    "grades": [
+      {
+        "name": "soldier-field-hill",
+        "hash": "sha256:66fa6af79f3b2b0f6a62381bb915df965b7bbec0b505c6d687768ad9882673b5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8408-12180",
+      "hash": "sha256:46d54517965f5da08285d6cc0e8de4d7bee9c81e6996e4b246f08ce968cfc81b"
+    },
+    {
+      "path": "hd-15-8409-12180",
+      "hash": "sha256:d786703b2cc9c6d22a1a42b36b515b8787e6aa3e57509f32367d6272d2d786cb"
+    },
+    {
+      "path": "world-13-2102-3045",
+      "hash": "sha256:c657392861fe27a6f5cc5b8658bc7036410727d1687637e074fc1e5a0d93ba31"
+    },
+    {
+      "path": "terrarium-14-4204-6090",
+      "hash": "sha256:f18ffbb41617efb1cd49f40bd253c7aa3dc6d732c06509dd618209a405711a88"
+    }
+  ],
+  "notes": "The broad wings follow the almost east-west plan, with the projecting north stairs and side terraces clear of nearby buildings. Both halves show at least a metre of sampled foundation overlap on the two grids."
 }

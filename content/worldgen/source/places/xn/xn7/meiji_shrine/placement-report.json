@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.meiji_shrine",
   "inputHash": "sha256:6e076b5ecb40a22e1ad9cc8cf8d8536bc2c9035c6f19d6200345391cac404233",
+  "sourceHash": "sha256:1b8b6dd78eaa828e1cdeb3c83f8a22335b2233cb0b952d461f287212be119654",
+  "runtimeHash": "sha256:4553d2b6276ae2d16cd86636ca560b997977d2bb070ba37607785cdb1a813304",
   "placementHash": "sha256:4b2551341a62f9daeaa4ad24b3cc0b8076d1b21d9dca30530bd7b6263a5f376a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "meiji.shrine",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "meiji.shrine",
     "title": "Meiji Shrine",
@@ -173,5 +181,218 @@
     "source": "https://www.openstreetmap.org/relation/3603909",
     "note": "The sanctuary with its courts, the kagura hall, the long hall outside the east gate and the ways in from the three torii. Trees keep off the courts. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:786659df763c198ae01330a578a5f0b2fcc1dd9f4137bbe3c31535ba19d5742f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a8bd61473248d8ef059d441c2b560b29623d6092a28a093923adfebee71aa5c9",
+          "camera": {
+            "eye": [
+              0,
+              3546,
+              0
+            ],
+            "look": [
+              0,
+              63.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7fc05fb8d8496005f708b14ea2fc6164a96cc85c090de5b3d255b94c53927798",
+          "camera": {
+            "eye": [
+              224.97956077828042,
+              253.1008,
+              421.6613185548943
+            ],
+            "look": [
+              0,
+              63.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0a897866fb7ba5db07e3c742560b64acc9cfc3901dac8ee90f3c22deeab8df2f",
+          "camera": {
+            "eye": [
+              -224.97956077828042,
+              253.1008,
+              -421.6613185548943
+            ],
+            "look": [
+              0,
+              63.28,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:6671b7132a3032d234205f438f566d23adb9fd935573b4a30f14ebf591a38824",
+          "camera": {
+            "eye": [
+              84.47995402748862,
+              108,
+              152.85004863431814
+            ],
+            "look": [
+              11.660603478923186,
+              49,
+              39.09002847923399
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b12e48e39a0d146b84048158da195145d08cb87811a3fcf89965f5f014ce0c33",
+          "camera": {
+            "eye": [
+              14.553788385779466,
+              49,
+              135.23382433260534
+            ],
+            "look": [
+              13.846157044481401,
+              52,
+              95.12772432419247
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1d43f26dc2eae494557bd761449c8a106478c1fa8c1e77b4cdab9c8b080b29a6",
+          "camera": {
+            "eye": [
+              1.9694835166936882,
+              50,
+              86.1865484555303
+            ],
+            "look": [
+              8.026838286457066,
+              53,
+              32.397065717794064
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:e2034be961a1a75147d6acb32d2bb04ffcc40c8d509f7efd0f674e6291d0c4f2",
+          "camera": {
+            "eye": [
+              -56.02671286352122,
+              84,
+              -41.000090801223195
+            ],
+            "look": [
+              4.352379515201444,
+              50,
+              3.6134184030713694
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:cc1d270d29860cb32f9a30fb3f94beab54cd2cd21a3d799094c1218ee05527cb",
+    "features": [
+      "relation 3603909",
+      "way 439181099",
+      "way 138670869",
+      "way 138670899",
+      "way 268954678",
+      "way 1133773305",
+      "way 138670860"
+    ],
+    "base": 46,
+    "baseR": 46,
+    "structure": 46,
+    "contacts": [
+      {
+        "maxGap": -0.699974775314331,
+        "half": -1,
+        "probes": 113,
+        "below": 113,
+        "maxEmbed": 1.699974775314331,
+        "minY": 44.29999923706055
+      },
+      {
+        "maxGap": -0.699974775314331,
+        "half": 1,
+        "probes": 165,
+        "below": 165,
+        "maxEmbed": 1.8999755382537842,
+        "minY": 44.099998474121094
+      }
+    ],
+    "planetGaps": [
+      -1.8999755382537842,
+      -1.3999755382537842,
+      0.000025987625122070312
+    ],
+    "regionalGaps": [
+      -1.8999755382537842,
+      -1.3999755382537842,
+      0.000025987625122070312
+    ],
+    "grades": [
+      {
+        "name": "meiji-shrine-precinct",
+        "hash": "sha256:49ac1161a1a22c1c2e04a708c1624f96f5b06d00f9fe62a3a4429212c4441fbd"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-29099-12903",
+      "hash": "sha256:331c9801c956be399b2002e7176626446c093e69113b050ede01ca8b74ac3363"
+    },
+    {
+      "path": "hd-15-29099-12904",
+      "hash": "sha256:af7df0efbf8d23850ceda1f8e30a44dd2f6ff87b179c2294cfc4f46afeb5a1f0"
+    },
+    {
+      "path": "world-13-7274-3225",
+      "hash": "sha256:63e65a9b375589ff9cd1699c41f3e19d03610eff798747dd0e28d154ce789f7f"
+    },
+    {
+      "path": "world-13-7274-3226",
+      "hash": "sha256:0fba0f81f0ad288441927a139f0a10cc66a741ab72cc5325db15f3b2986d3781"
+    },
+    {
+      "path": "terrarium-14-14549-6451",
+      "hash": "sha256:2b9c33b1a95e4dd7899695dcea99aa6f7b783a373b85b5a73192ced231ed4883"
+    },
+    {
+      "path": "terrarium-14-14549-6452",
+      "hash": "sha256:7ddde496c9046bed3b7fa626a6a596ae35695305d6bfab7e11ea6725ee1a226d"
+    }
+  ],
+  "notes": "The gates and outer court follow the mapped axis, with the ancillary hall on its own footprint. The eastern approach stays clear. All 278 low probes reach both graded grids."
 }

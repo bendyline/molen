@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.menai_suspension_bridge",
-  "inputHash": "sha256:328cd6a12a9c45d510e23f998b3b142c3415b3593e2e3586cf10617f3a79a45e",
+  "inputHash": "sha256:e3ac407b057e97e961bcc61c9a3d03929ccfd8a93ae78c4f1ec28e70ac501f8c",
+  "sourceHash": "sha256:4e41da5401482564e8d2cecd10cbe8973e9303bb243e912ee9e33299186c56e6",
+  "runtimeHash": "sha256:90b6647b9cdc4b81affb90fbb6b25163f19d679ea05917b91b1411e695232307",
   "placementHash": "sha256:b24603ce172f0178ca0c320d3b36e71f2571d9edb3c4c0af466f3a422496b120",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "menai.suspension.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "menai.suspension.bridge",
     "title": "Menai Suspension Bridge",
@@ -370,5 +378,625 @@
     "source": "https://www.openstreetmap.org/way/47196286",
     "note": "Origin half way between the towers, +X north-west to Anglesey. replaceRoads takes the A5 and both footways off between the two abutments and hands the road's heights, 32.1 m at Bangor and 28.3 m on Anglesey, to the mapped road beyond. Beach Road passes under the fourth arch and stays the map's own. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2e4ed6ff1ac988e193957a39242682ec298f991a789abcbf63958e924a7d0a7a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1d2d6098de6914ffa6ffa0a05055d59ada0161dbe97ef2242ef090660ea4e22f",
+          "camera": {
+            "eye": [
+              0,
+              3500,
+              0
+            ],
+            "look": [
+              0,
+              25.400000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:73204250020345b2af960b8f13929797c66d224bab18a2b8155c377f6ba7aec6",
+          "camera": {
+            "eye": [
+              660.5514086637943,
+              160.8768,
+              -388.00825108788246
+            ],
+            "look": [
+              0,
+              25.400000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:280b0e4f945624d3384edc8a350bfcf97cd5e1807194cc8e716bb7dad50f8854",
+          "camera": {
+            "eye": [
+              -660.5514086637943,
+              160.8768,
+              388.00825108788246
+            ],
+            "look": [
+              0,
+              25.400000000000002,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:675969116846377a9eb49d8d28a01e8537cbe0e03f84ae6a7fbff495577f8108",
+          "camera": {
+            "eye": [
+              133.43811688185042,
+              8,
+              -147.96712122301236
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:533330f97f3c698ef56d1337e297d80d60ddfd874415aadf8eda0ad957167035",
+          "camera": {
+            "eye": [
+              -24.23787743232392,
+              45,
+              -159.72640763998808
+            ],
+            "look": [
+              -44.570705534322336,
+              32,
+              -75.87787693506408
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:61f8129d27e300033f24b483373d71254b40954121f0a6bb405d9079511a5e69",
+          "camera": {
+            "eye": [
+              -13.470061501812975,
+              35.2,
+              -26.88042862637008
+            ],
+            "look": [
+              -44.570705534322336,
+              42,
+              -75.87787693506408
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b16f651a8f37e6378444c7e92af466b84e15fa79ea922f4e1e59b88cafba200d",
+          "camera": {
+            "eye": [
+              140.36984187057107,
+              14,
+              120.50438785882812
+            ],
+            "look": [
+              55.713381917902915,
+              20,
+              94.8473461688301
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:5fa077dc5a769ac21cb6d5620defd07e2da1639fd35deedee1bc63ff430aeeee",
+          "camera": {
+            "eye": [
+              159.62117732978825,
+              46.1,
+              145.38060306606343
+            ],
+            "look": [
+              79.11300232342214,
+              32.1,
+              134.68323155973874
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:2eb5e67d0470f33dbaa9a1e11b9ec2bf7cf07e435d1224b6cbc1ac74e2273af6",
+          "camera": {
+            "eye": [
+              -75.79318553785973,
+              42.3,
+              -255.3925469273205
+            ],
+            "look": [
+              -105.65283152795044,
+              28.3,
+              -179.86505828016325
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:022fae0adc9d33c684418e41f911d5346c9e8127ecdf1fb06b7630cc1ad7895d",
+    "deckEnds": [
+      [
+        32.1,
+        31.27,
+        30.77
+      ],
+      [
+        28.3,
+        27.99,
+        27.99
+      ]
+    ],
+    "roadTest": {
+      "before": [
+        [
+          35184419285118,
+          69.31,
+          109.32,
+          -2.05
+        ],
+        [
+          35184419285118,
+          109.32,
+          119.92,
+          -1.18
+        ],
+        [
+          35184419285118,
+          108.65,
+          119.92,
+          0.8
+        ],
+        [
+          35184419285118,
+          75.63,
+          108.65,
+          1.79
+        ],
+        [
+          35184500095598,
+          119.92,
+          207.83,
+          0.38
+        ],
+        [
+          35185524454833,
+          94.67,
+          208.01,
+          5.67
+        ],
+        [
+          35185524454833,
+          91.32,
+          94.67,
+          5.81
+        ],
+        [
+          35185524454833,
+          84.57,
+          91.32,
+          6.99
+        ],
+        [
+          35185524454833,
+          66.08,
+          81.22,
+          -3.79
+        ],
+        [
+          35185524454833,
+          81.22,
+          84.48,
+          -4.81
+        ],
+        [
+          35185524454833,
+          84.48,
+          92.36,
+          -6
+        ],
+        [
+          35185524454833,
+          92.36,
+          96.43,
+          -4.87
+        ],
+        [
+          35185524454833,
+          96.43,
+          207.91,
+          -3.69
+        ],
+        [
+          35184419285118,
+          108.65,
+          117.9,
+          0.93
+        ],
+        [
+          35184419285118,
+          91.33,
+          108.65,
+          1.84
+        ],
+        [
+          35184419285118,
+          67.63,
+          91.33,
+          1.81
+        ],
+        [
+          35184419285118,
+          55.23,
+          67.63,
+          0.95
+        ],
+        [
+          35184419285118,
+          55.23,
+          67.63,
+          -0.81
+        ],
+        [
+          35184419285118,
+          67.63,
+          109.32,
+          -2.03
+        ],
+        [
+          35184419285118,
+          109.32,
+          116.2,
+          -1.55
+        ],
+        [
+          35184419285118,
+          -121.46,
+          -66.09,
+          -2.2
+        ],
+        [
+          35184419285118,
+          -66.09,
+          -55.25,
+          -1.2
+        ],
+        [
+          35184419285118,
+          -66.51,
+          -55.25,
+          0.75
+        ],
+        [
+          35184419285118,
+          -91.53,
+          -66.51,
+          1.8
+        ],
+        [
+          35184419285118,
+          -123.64,
+          -91.53,
+          1.72
+        ],
+        [
+          35184419285121,
+          -55.25,
+          55.23,
+          0.01
+        ],
+        [
+          35185524454833,
+          94.67,
+          126.53,
+          4.96
+        ],
+        [
+          35185524454833,
+          91.32,
+          94.67,
+          5.81
+        ],
+        [
+          35185524454833,
+          83.93,
+          91.32,
+          7.01
+        ],
+        [
+          35185524454833,
+          80.32,
+          83.93,
+          5.96
+        ],
+        [
+          35185524454833,
+          -81.54,
+          80.32,
+          4.74
+        ],
+        [
+          35185524454833,
+          -84.89,
+          -81.54,
+          5.77
+        ],
+        [
+          35185524454833,
+          -92.25,
+          -84.89,
+          6.77
+        ],
+        [
+          35185524454833,
+          -96.49,
+          -92.25,
+          6.06
+        ],
+        [
+          35185524454833,
+          -125.99,
+          -96.49,
+          5.48
+        ],
+        [
+          35185524454833,
+          -120.56,
+          -95.97,
+          -3.66
+        ],
+        [
+          35185524454833,
+          -95.97,
+          -91.72,
+          -4.73
+        ],
+        [
+          35185524454833,
+          -91.72,
+          -82.99,
+          -5.89
+        ],
+        [
+          35185524454833,
+          -82.99,
+          -80.24,
+          -4.9
+        ],
+        [
+          35185524454833,
+          -80.24,
+          81.22,
+          -3.84
+        ],
+        [
+          35185524454833,
+          81.22,
+          84.48,
+          -4.81
+        ],
+        [
+          35185524454833,
+          84.48,
+          92.36,
+          -6
+        ],
+        [
+          35185524454833,
+          92.36,
+          96.43,
+          -4.87
+        ],
+        [
+          35185524454833,
+          96.43,
+          111.42,
+          -3.63
+        ],
+        [
+          35185524454790,
+          -146.54,
+          -97.29,
+          1.59
+        ],
+        [
+          35185524454790,
+          -155.2,
+          -146.54,
+          0.76
+        ],
+        [
+          35185524454790,
+          -155.2,
+          -145.99,
+          -0.95
+        ],
+        [
+          35185524454790,
+          -145.99,
+          -94.94,
+          -2.12
+        ],
+        [
+          35185524454833,
+          -155.26,
+          -95.97,
+          -3.59
+        ],
+        [
+          35185524454833,
+          -95.97,
+          -93.22,
+          -4.34
+        ],
+        [
+          35185524454833,
+          -155.09,
+          -99.38,
+          5.52
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184530025736,
+          28.3
+        ],
+        [
+          35185524454828,
+          28.300000000009803
+        ],
+        [
+          35185524454828,
+          28.30000000002662
+        ],
+        [
+          35184419294413,
+          32.100000000004165
+        ],
+        [
+          35185524454792,
+          32.100000000000215
+        ],
+        [
+          35185524454792,
+          32.1
+        ]
+      ]
+    },
+    "features": [
+      "way 143741969"
+    ],
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "contacts": [
+      {
+        "maxGap": -7.399978995323181,
+        "half": -1,
+        "probes": 52,
+        "below": 52,
+        "maxEmbed": 36.035920865790786,
+        "minY": -6
+      },
+      {
+        "maxGap": -9.600003361701965,
+        "half": 1,
+        "probes": 86,
+        "below": 86,
+        "maxEmbed": 32.999067356447085,
+        "minY": -6
+      }
+    ],
+    "planetGaps": [
+      -36.38248143500209,
+      -15.339501949093119,
+      -9.600003361701965
+    ],
+    "regionalGaps": [
+      -36.035920865790786,
+      -15.281707881092416,
+      -7.399978995323181
+    ],
+    "grades": [
+      {
+        "name": "Menai Suspension Bridge, Bangor road",
+        "hash": "sha256:682d88a9b90889e7e4cd7eabb1a404098c041be6e42eb721a802a8d801e79cb4"
+      },
+      {
+        "name": "Menai Suspension Bridge, Bangor bank",
+        "hash": "sha256:556ed1e6b84ce6dc4e31d79cbcc830598dc184ee6f8538defb8899f99b0a132e"
+      },
+      {
+        "name": "Menai Suspension Bridge, Beach Road",
+        "hash": "sha256:60919d450a9d033f4fc66c32474d7003245467934827e710a1f07e4453b5158b"
+      },
+      {
+        "name": "Menai Suspension Bridge, Anglesey approach",
+        "hash": "sha256:f7bd44d0ed6b2d7a65fcd696d546409ea2f72feda696a0d5e62fa59282a408f7"
+      },
+      {
+        "name": "Menai Suspension Bridge, road to Menai Bridge town",
+        "hash": "sha256:4099e4bc1aa94eb1fb142ec936a2451c842c9c97a719ec6b62010ba51b34b65e"
+      },
+      {
+        "name": "Menai Suspension Bridge, Bangor shoreline void",
+        "hash": "sha256:60c832ae55a6d81e8be72953c265a6fc1557389d46e6b9e1305a5eebf4e8c222"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16004-10640",
+      "hash": "sha256:f1b8f8a3bbddcf572abf5067b3203942f31803a771396ec06dab145abb1de659"
+    },
+    {
+      "path": "hd-15-16004-10641",
+      "hash": "sha256:bdf945750ff009640649535e049c4c882099d307a4d7e7fd789932399f5b8c0c"
+    },
+    {
+      "path": "hd-15-16005-10640",
+      "hash": "sha256:2211a3664d0b75dccb9144d2e62d0e103d44e9ae80708610e485231f6ba6f129"
+    },
+    {
+      "path": "hd-15-16005-10641",
+      "hash": "sha256:cd03e6ea2b447b11b4dbf61f8521240030ba18a84a8ae50e1f14077dc97d1614"
+    },
+    {
+      "path": "world-13-4001-2660",
+      "hash": "sha256:7bd5bca5ce3e258902a5c71e8116b4951e3baa06faa621112e3e1388772833d1"
+    },
+    {
+      "path": "terrarium-14-8002-5320",
+      "hash": "sha256:3718c54223f1f575ffdbd4dc691fd17a992ff2f0902852ab2343fdcc33c0ca53"
+    },
+    {
+      "path": "menai_suspension_bridge-sea.json",
+      "hash": "sha256:cecefdf4e33c2c5cd44f809ba79586ef90d8471b4bf87c22f9dfd66ddb5f9d99"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The A5 runs through both towers. The replacement clears 51 overlapping segments and retains six approach connections at 32.1 m on the Bangor side and 28.3 m on Anglesey. The Bangor correction fills a spurious deep void beneath one tower. All 138 low samples now reach both grids. The standalone relief under the mapped strait uses the shoreline estimate to keep the water visible. One portable detail sees below the terrain plane. The shared and water views show all arch feet. The approach views omit road surfaces."
 }

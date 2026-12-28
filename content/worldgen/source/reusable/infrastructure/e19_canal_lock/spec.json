@@ -1,13 +1,114 @@
 {
   "planId": "E19",
-  "id": "molen.worldgen.structure.e19_canal_lock",
+  "id": "E19",
   "title": "Canal lock",
   "visualBrief": "Waterway polygon, gates and basin",
   "size": [
-    60,
-    14,
-    45
+    267,
+    9.8775,
+    48.99
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "scaleBasis": "Ballard Locks. USACE chamber sizes and OpenStreetMap gate axes. Wall thickness, coping heights and gate details estimated. Origin at facility point on upper water level.",
+  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture.",
+  "assetId": "molen.worldgen.structure.e19_canal_lock",
+  "actualBounds": {
+    "min": [
+      -163,
+      -7.4,
+      -10.71
+    ],
+    "max": [
+      104,
+      2.4775,
+      37.88
+    ]
+  },
+  "fidelityTarget": "medium-fi",
+  "qaCameras": [
+    {
+      "name": "chambers",
+      "position": [
+        -81,
+        142,
+        125
+      ],
+      "lookAt": [
+        -30,
+        0,
+        11
+      ],
+      "fov": 60
+    },
+    {
+      "name": "lower-gates",
+      "position": [
+        -186,
+        10,
+        28
+      ],
+      "lookAt": [
+        -141,
+        0,
+        8
+      ],
+      "fov": 60
+    },
+    {
+      "name": "small-lock",
+      "position": [
+        -83,
+        4,
+        43
+      ],
+      "lookAt": [
+        -95,
+        0.9,
+        30
+      ],
+      "fov": 62
+    },
+    {
+      "name": "footway",
+      "position": [
+        -45,
+        3.1,
+        -9
+      ],
+      "lookAt": [
+        -39,
+        1.4,
+        5
+      ],
+      "fov": 64
+    }
+  ],
+  "geographicProposal": {
+    "reviewSurface": "water"
+  },
+  "mediumFiContext": {
+    "scale": 2.9,
+    "focus": {
+      "center": [
+        -29,
+        -18,
+        11
+      ]
+    },
+    "water": {
+      "path": "review-water.json"
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/reusable/infrastructure/e19_canal_lock/models/canal-lock.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "errorMeters": 0.6
+  },
+  "mesh": {
+    "triangles": 3648,
+    "vertices": 7296,
+    "materials": 4,
+    "bytes": 308860,
+    "sha256": "sha256:b0b37f04dbe2fbde34444ff5f9380fe39377c3b937ad13458caa69166f45d325"
+  }
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.krestovsky_stadium",
-  "inputHash": "sha256:1cb30ef770ffd6b0e5f0616c2f9389012783af12db04abfc785af8718b21e4a7",
+  "inputHash": "sha256:2612f16809f32e0205bbd39ec2682b327bad82824c29c3c6c8f4d48db5ff3fde",
+  "sourceHash": "sha256:4688ecf674bff384d648c603852a9f16b239361c6ea4ecc6bba58a839d9a75ea",
+  "runtimeHash": "sha256:502be71b772a2ea8e561a6cde5cbbf024cef1c4cd89f5c4e763513ded1c0352b",
   "placementHash": "sha256:fb16918c50026e092a06cb750d3aa8f0a36a73591fbcb397330122cd68b72957",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "krestovsky.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "krestovsky.stadium",
     "title": "Krestovsky Stadium",
@@ -285,5 +293,238 @@
     "source": "https://www.openstreetmap.org/relation/8841754",
     "note": "Outline round the mapped stadium with its podium parts, apron and the two pavilions with 1.5 m margin. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:30795dc7f892661bd4ea29721d72c8ea12b665640ef085b12150427c12fed9f2",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:bd4c5bc7d0e6e58360b6df7324b9ce9f979cdab11147943e47700351843817c3",
+          "camera": {
+            "eye": [
+              339.8941763922269,
+              517.376,
+              1099.2137718163149
+            ],
+            "look": [
+              0,
+              60.400000000000006,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2244b856dd7d3c2b8c51f58f94f781d86d61672bf0d2a86c55c89c1a3d874d52",
+          "camera": {
+            "eye": [
+              0,
+              818.8,
+              0
+            ],
+            "look": [
+              0,
+              60.400000000000006,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:abb562bb2b64e83c93348561affe56dbff86cc0770438425e54a1d8e7e2ab4b9",
+          "camera": {
+            "eye": [
+              339.8941763922269,
+              517.376,
+              1099.2137718163149
+            ],
+            "look": [
+              0,
+              60.400000000000006,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:62bed4bb4fc60eb2f0298eddff8eae88686683ce55ca7d082697bef40a6dae1d",
+          "camera": {
+            "eye": [
+              -339.8941763922269,
+              517.376,
+              -1099.2137718163149
+            ],
+            "look": [
+              0,
+              60.400000000000006,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:212cba360e4b07da9a7f680cffc3e4c586698272a4c890c1b636c48bd2a4aded",
+    "supportBasis": "The high points at model zero lie on the deck. The pitch and recessed surfaces occur above podium height. The primary apron, podium and wall bases at −13 m engage both grids at all 346 probes.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -13
+      ],
+      "readingHash": "sha256:37979adfcf3a2d9bfab1c7bd56282d64d2d318aca8f4d9ff8e866244770f62c2",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 83,
+          "below": 83,
+          "maxGap": -1.600005865097046,
+          "maxEmbed": 12.700029850006104
+        },
+        {
+          "half": 1,
+          "probes": 263,
+          "below": 263,
+          "maxGap": -1.600005865097046,
+          "maxEmbed": 12.700029850006104
+        }
+      ],
+      "reportHash": "sha256:df10c5a8688e8c350916a018a2f557acc971e277f8fa2fb31215361aec351d63"
+    },
+    "base": 18.8,
+    "baseR": 18.8,
+    "structure": 18.8,
+    "contacts": [
+      {
+        "maxGap": 11.900001645088196,
+        "half": -1,
+        "probes": 1554,
+        "below": 125,
+        "maxEmbed": 12.7000298500061,
+        "minY": 5.770000457763672
+      },
+      {
+        "maxGap": 11.900001645088196,
+        "half": 1,
+        "probes": 2898,
+        "below": 336,
+        "maxEmbed": 12.7000298500061,
+        "minY": 5.770000457763672
+      }
+    ],
+    "planetGaps": [
+      -12.700029850006104,
+      5.981820225715637,
+      11.900001645088196
+    ],
+    "regionalGaps": [
+      -12.700029850006104,
+      5.981820225715637,
+      11.900001645088196
+    ],
+    "grades": [
+      {
+        "name": "krestovsky-stadium",
+        "hash": "sha256:4728616a82593f960bdad521f7da029dd688f504975e390d17145225f8b5c32c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19133-9519",
+      "hash": "sha256:75460795db44d0654f27544449ddf9c4367de8ec3d36eaae4f3e6a9d49f1df9c"
+    },
+    {
+      "path": "hd-15-19133-9520",
+      "hash": "sha256:9ee9490be3a7a5ab7c57202008d8325a87d622407c6caad7ea0ef8055d3e4486"
+    },
+    {
+      "path": "hd-15-19133-9521",
+      "hash": "sha256:af315f0950f9cca539a87fdd3c4fee4fa4293d66e46a3794e5ed441b953d2086"
+    },
+    {
+      "path": "hd-15-19134-9519",
+      "hash": "sha256:bc2a64297fa2e2cbffd6aba33c66361f4bad0d7a1d98263b8b167b6f9931f9a2"
+    },
+    {
+      "path": "hd-15-19134-9520",
+      "hash": "sha256:ea228b0f890a45809ebe9e5df62e26a534dc38bf05a60a3d7f22d9aa2f551fce"
+    },
+    {
+      "path": "hd-15-19134-9521",
+      "hash": "sha256:69633dbdf9fb81f1388df44364ebe4847c84c3ae1e0559a9579c83479dd222bb"
+    },
+    {
+      "path": "hd-15-19135-9519",
+      "hash": "sha256:574ee0da396e3aadeeac51e16e99da4b79ab9d44f6c52df6f2cc1ff34c105e61"
+    },
+    {
+      "path": "hd-15-19135-9520",
+      "hash": "sha256:ba30c717e6948070c145ae8f19436ca33c9515956e24f0a3233e9c109d278e8f"
+    },
+    {
+      "path": "hd-15-19135-9521",
+      "hash": "sha256:e2c60de59afd2729be059ef9ec8a768e477cdbc829cebe4bea86ddc49449ba2b"
+    },
+    {
+      "path": "world-13-4783-2379",
+      "hash": "sha256:058139e68cb9b17a47ccaca58b367c912c788edce319ee1d6d7568a64a0240e5"
+    },
+    {
+      "path": "world-13-4783-2380",
+      "hash": "sha256:744fdd3965432f8ebba436c2b497a85e60b0d64b2ead94a7acd285a40dfcdc10"
+    },
+    {
+      "path": "terrarium-14-9566-4759",
+      "hash": "sha256:2656376b493d52e69bffbcb9fb0705d687dc8318fdd5a49e44178212572ac4f8"
+    },
+    {
+      "path": "terrarium-14-9567-4759",
+      "hash": "sha256:d3d6131f23e1083062c7565e20c8e523a02b7f5e76e4b4323f085f1a7032f275"
+    },
+    {
+      "path": "terrarium-14-9566-4760",
+      "hash": "sha256:2e9d448b60e73a112c5f2c5aee699bac369964f730a6207b59904215b2095e0f"
+    },
+    {
+      "path": "terrarium-14-9567-4760",
+      "hash": "sha256:037939d7c76a310c6596dfb097e144826e631f181ba2b982be4accbdc109a679"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Krestovsky Stadium. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The axis follows the mapped bowl and southern stairs. The two pavilions flank the apron within the ring of surrounding buildings. The standing podium supports the upper terrace above the park."
 }

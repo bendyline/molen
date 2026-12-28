@@ -25,7 +25,7 @@ export const surfaces = {
 };
 
 const ref = 'palette:#ffffff';
-const glass = ['4e646e', '506875', '465e68', '425964', '536b75', '48606b'].map(rgb);
+const glass = ['394c58', '3f505d', '344653', '303e4d', '415362', '334858'].map(rgb);
 const silver = rgb('cbd2d1');
 const louvers = rgb('778185');
 const siding = rgb('646e72');
@@ -33,35 +33,37 @@ const fascia = rgb('a9ada7');
 const sill = rgb('92958d');
 const cap = rgb('6c7471');
 
-// The surveyed chamfers at either end of the centerline remain visible in plan.
+// The 274 m OSM shaft (way 370519334) in the north-facing frame.
 const outer = [
-  [-3.88, 34.56],
-  [3.88, 34.71],
-  [8.28, 31.84],
-  [24.82, -0.19],
-  [8.43, -31.25],
-  [3.75, -34.72],
-  [-3.75, -34.54],
-  [-8.14, -31.36],
-  [-25.38, -1.8],
-  [-9.14, 31.02],
+  [-3.56, 34.42],
+  [4.21, 34.58],
+  [8.68, 31.72],
+  [25.57, -0.49],
+  [8.83, -31.77],
+  [4.07, -35.22],
+  [-3.43, -35.05],
+  [-7.93, -31.89],
+  [-25.49, -2.14],
+  [-8.92, 30.91],
 ];
+// Pull both unmeasured lobby faces back to half the tip radius for the covered drop-offs.
 const foot = [
-  [-10.7, 17.82],
-  [10.7, 17.82],
-  [14.8, 14.2],
-  [24.82, -0.19],
-  [14.8, -12.8],
-  [11.8, -18.36],
-  [-11.8, -18.36],
-  [-15.4, -14.5],
-  [-23.9, -1.8],
-  [-15.1, 12.9],
+  [-10, 17.2],
+  [10, 17.2],
+  [14, 14],
+  outer[3],
+  [14, -14],
+  [10, -17.5],
+  [-10, -17.5],
+  [-14, -14],
+  outer[8],
+  [-14, 14],
 ];
-const spine = [24.82, -25.38];
 const wideFaces = [2, 3, 7, 8];
-const nodes = [0, 39, 79, 120, 160, 199, 240, 274];
-const terrace = [161, 173, 186];
+// Seven approximately equal brace bays, rounded to whole metres. The mid-level
+// notch aligns with the top of the mapped 182 m tower parts.
+const nodes = [0, 39, 78, 117, 156, 196, 235, 274];
+const terrace = [156, 174, 182];
 
 const mix = (a, b, t) => a + (b - a) * t;
 const between = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -90,13 +92,13 @@ function panelPoint(i, y) {
   }
   let x = a[0];
   if (y >= terrace[0] && y <= terrace[2] && (i === 3 || i === 8)) {
-    const edge = Math.min(1, (y - terrace[0]) / 12, (terrace[2] - y) / 3);
-    x *= 1 - 0.37 * edge;
+    const edge = Math.min(1, (y - terrace[0]) / 18, (terrace[2] - y) / 8);
+    x *= 1 - 0.33 * edge;
   }
   return [x, y, a[1]];
 }
 function shell(out, detail) {
-  const shape = [8, 39, 79, 120, ...terrace, 199, 240, 269.5, 274];
+  const shape = [8, 39, 78, 117, ...terrace, 196, 235, 269.5, 274];
   for (let interval = 0; interval < shape.length - 1; interval++) {
     const lo = shape[interval];
     const hi = shape[interval + 1];
@@ -145,13 +147,13 @@ function shell(out, detail) {
       cap,
     );
   }
-  box(out, 'frame', [-3.2, 270.8, -31.8], [3.2, 274, 31.8], fascia);
 }
 
 function structuralPoint(i, y) {
   const p = outer[i];
-  const raise = y === 0 && p[1] < -11 ? 3.08 : 0;
-  return [p[0], Math.min(y + raise, 273.2), p[1]];
+  const raise = y === 0 ? 0.85 : 0;
+  const z = y === 0 && Math.abs(p[1]) > 20 ? Math.sign(p[1]) * 29 : p[1];
+  return [p[0], Math.min(y + raise, 273.2), z];
 }
 function braces(out, detail) {
   const pairs = [
@@ -200,8 +202,8 @@ function braces(out, detail) {
       }
     }
     for (const [bottom, top] of [
-      [40, 160],
-      [187, 269],
+      [40, 156],
+      [183, 269],
     ]) {
       for (let i = 0; i < count; i++) {
         const a = mix(bottom - 18, top + 18, (i + 0.5) / count);
@@ -221,14 +223,13 @@ function braces(out, detail) {
       }
     }
   }
-  for (let i = 0; i < spine.length; i++) {
-    const x = spine[i];
-    const z = i === 0 ? -0.19 : -1.8;
-    beam(out, 'frame', [x, 0.9, z], [x, 273.3, z], 2.5, 2.0, silver);
+  for (const index of [3, 8]) {
+    const [x, z] = outer[index];
+    beam(out, 'frame', [x, 0, z], [x, 273.9, z], 2.3, 1.8, silver);
   }
-  for (const z of [-34.7, 34.7]) {
-    beam(out, 'frame', [-3.7, 24, z], [3.7, 24, z], 1.2, 0.9, silver);
-    beam(out, 'frame', [-3.7, 272.8, z], [3.7, 272.8, z], 1.4, 0.9, silver);
+  for (const index of [0, 5]) {
+    const [x, z] = outer[index], [u, v] = outer[index + 1];
+    beam(out, 'frame', [x, 273.2, z], [u, 273.2, v], 1.4, 0.9, silver);
   }
 }
 
@@ -237,7 +238,7 @@ function lobby(out, detail, side, y, halfWidth, doorZ, nose) {
   const b = side * nose;
   const face = side > 0 ? a + 0.04 : a - 0.04;
   const span = side > 0 ? [a - 2, a] : [a, a + 2];
-  box(out, 'concrete', [-halfWidth, y - 0.54, span[0]], [halfWidth, y + 0.12, span[1]], sill);
+  box(out, 'concrete', [-halfWidth, y, span[0]], [halfWidth, y + 0.12, span[1]], sill);
   box(
     out,
     'glazing',
@@ -255,8 +256,8 @@ function lobby(out, detail, side, y, halfWidth, doorZ, nose) {
   box(
     out,
     'frame',
-    [-halfWidth - 0.8, y + 5.69, b - 0.12],
-    [halfWidth + 0.8, y + 6.2, b + 0.12],
+    [-halfWidth - 0.9, y + 5.69, b - 0.12],
+    [halfWidth + 0.9, y + 6.2, b + 0.12],
     silver,
   );
   if (detail) {
@@ -286,8 +287,7 @@ function lobby(out, detail, side, y, halfWidth, doorZ, nose) {
 }
 
 function base(out, detail) {
-  const z = (i) => foot[i][1];
-  const point = (i, top) => [foot[i][0], top ? 8 : z(i) < -11 ? 3.04 : -0.43, z(i)];
+  const point = (i, top) => [foot[i][0], top ? 8 : 0, foot[i][1]];
   for (let i = 0; i < foot.length; i++) {
     const j = (i + 1) % foot.length;
     if (i === 0 || i === 5) continue;
@@ -320,32 +320,38 @@ function base(out, detail) {
       }
     }
   }
-  lobby(out, detail, 1, 0, 10.7, 17.82, 30.4);
-  lobby(out, detail, -1, 3.08, 11.8, 18.36, 30.0);
-  // Recessed eastern event and service podium. The corner farthest from Jalan Binjai is low and open.
-  const East = [
-    [-13, 28],
-    [-36, 28],
-    [-40, 17],
-    [-40, -27],
-    [-33, -33],
-    [-16, -30],
-    [-18, -8],
-    [-17, 13],
-  ];
-  const high = 18.2;
-  for (let i = 0; i < East.length; i++) {
-    const [x0, z0] = East[i],
-      [x1, z1] = East[(i + 1) % East.length];
-    const from = z0 > 15 ? 0.38 : 2.3;
-    const to = z1 > 15 ? 0.38 : 2.3;
-    quad(out, 'concrete', [x0, from, z0], [x1, to, z1], [x1, high, z1], [x0, high, z0], fascia);
+  lobby(out, detail, 1, 0, 10, 17.2, 30);
+  lobby(out, detail, -1, 0, 10, 17.5, 30);
+  for (const i of [2, 4, 7, 9]) {
+    const [x, , z] = structuralPoint(i, 0);
+    box(out, 'concrete', [x - 1.4, 0, z - 1.3], [x + 1.4, 1, z + 1.3], sill);
   }
-  box(out, 'roof', [-37.2, 17.85, -26.7], [-17.9, 18.2, 26.7], cap);
-  box(out, 'glazing', [-40.02, 2.9, -24], [-39.86, 9.15, 15], glass[1]);
-  box(out, 'frame', [-40.5, 9.06, -24], [-37.6, 9.4, 15], siding);
-  box(out, 'concrete', [27.6, 1.22, 8], [30.6, 1.65, 21.7], sill);
-  box(out, 'glazing', [27.79, 1.644, 8.14], [30.41, 1.652, 21.55], rgb('667a78'));
+  gallery(out, detail);
+}
+
+// Way 1416026934 shares the shaft's east edge. The map gives no podium
+// height, so use five 3.6 m levels and leave the outer face mostly solid.
+function gallery(out, detail) {
+  const plan = [outer[9], outer[0], [-41.39, 32.26], [-40.27, -35.02],
+    outer[6], outer[7], outer[8]];
+  for (let i = 0; i < plan.length; i++) {
+    const [x, z] = plan[i], [u, v] = plan[(i + 1) % plan.length];
+    quad(out, 'concrete', [u, 0, v], [x, 0, z], [x, 18, z], [u, 18, v], fascia);
+  }
+  for (const indices of [[0, 1, 2], [0, 2, 6], [2, 3, 6], [3, 5, 6], [3, 4, 5]]) {
+    const points = indices.map(i => [plan[i][0], 18, plan[i][1]]);
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle('roof', ref, points, [0, 1, 0], [[0, 0], [1, 0], [1, 1]], cap);
+  }
+  if (!detail) return;
+  // Dark glazing and a projecting metal sunshade along the long eastern edge.
+  const [x, z] = plan[2], [u, v] = plan[3];
+  const face = (f, y, inset) => [mix(x, u, f) - inset, y, mix(z, v, f)];
+  for (const y of [1, 6, 10, 14]) {
+    quad(out, 'glazing', face(0.07, y, 0.1), face(0.93, y, 0.1),
+      face(0.93, y + 2.4, 0.1), face(0.07, y + 2.4, 0.1), glass[1]);
+    beam(out, 'frame', face(0.06, y + 2.5, 0.22), face(0.94, y + 2.5, 0.22), 0.28, 0.56, siding);
+  }
 }
 
 function tower(out, detail) {
@@ -353,7 +359,7 @@ function tower(out, detail) {
   braces(out, detail);
   base(out, detail);
 }
-export const buildSkyline = layered(outward((out) => tower(out, 0)), { over: LAYERS });
-export const buildDistrict = layered(outward((out) => tower(out, 1)), { over: LAYERS });
-export const buildStreet = layered(outward((out) => tower(out, 2)), { over: LAYERS });
-export const buildCloseup = layered(outward((out) => tower(out, 3)), { over: LAYERS });
+export const buildSkyline = outward(layered((out) => tower(out, 0), { over: LAYERS }));
+export const buildDistrict = outward(layered((out) => tower(out, 1), { over: LAYERS }));
+export const buildStreet = outward(layered((out) => tower(out, 2), { over: LAYERS }));
+export const buildCloseup = outward(layered((out) => tower(out, 3), { over: LAYERS }));

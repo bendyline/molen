@@ -12,8 +12,7 @@ const source = new URL(
   frame = read('map-frame.json'),
   r = frame.reconstruction,
   scope = read('review-scope.json'),
-  fit = read('pmtiles-fit.json'),
-  means = read('surface-means.json');
+  fit = read('pmtiles-fit.json');
 const linear = (hex) =>
     hex.match(/../g).map((s) => {
       const v = parseInt(s, 16) / 255;
@@ -56,8 +55,7 @@ function build(out, detail) {
       .find((normal) => Math.hypot(...normal) > 0.5);
     if (!initial) return;
     if (initial.reduce((n, v, i) => n + v * target[i], 0) < 0) ps = ps.toReversed();
-    const tint = palette[role],
-      color = detail === 0 ? tint.map((v, i) => v * (means[role]?.[i] ?? 1)) : tint;
+    const color = palette[role];
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       if (

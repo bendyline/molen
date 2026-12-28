@@ -5,6 +5,12 @@
   "sourceHash": "sha256:1dd774694cd6fb2d46bacc216fe507f5fa0a62f576614ce25d43f5501632ec77",
   "runtimeHash": "sha256:a91ca86cf3ef0b2c8d55308002a17ca6d910856cc1d40bb295870a35cc915e8d",
   "placementHash": "sha256:a9ea14a0a0d04ee473e4b55796b537223686aeaf242e2a7fbec940e182ef9683",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kuala.lumpur.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kuala.lumpur.tower",
     "title": "Kuala Lumpur Tower",
@@ -27,23 +33,70 @@
     "source": "https://www.openstreetmap.org/way/589740576",
     "note": "Fresh public OSM API2026-10-10 confirms exactQ745016 star-shaped base589740576 and eleven mapped upper controls unchanged. Separate cylindrical core546282150 fixes shaft axis. Retain anchor[101.703755211,3.15285584] and heading-.234247621882rad; native+X east/southeast, +Z south/southwest. Two distinct glass boxes face ENE64degrees toward Petronas and SSW196degrees toward Merdeka, corroborated by first-hand2026 photographs; axes remain photo reconstruction with6degree uncertainty, not surveyed centerlines. Main-entry node13021669495 is off tower footprint near the separate parking complex: use only as southwest arrival-sector context, not an exact tower doorway. Published construction dimensions replace coarse inconsistent mapped height tags. Accept plan2m/1degree; Y0 contact, real hillside grade unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "kuala.lumpur.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "kuala.lumpur.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": -13.4,
-    "baseElevation": 93.01,
-    "groundAtAnchor": 93.01,
-    "siteGrades": [],
-    "planM2": 2493,
-    "footprint": {
+    "headingRadians": -0.234247621882,
+    "siteGrades": [
+      "Kuala Lumpur Tower — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:8d3195938294cddff82626a3d19b2b1669dce26cc368b48e70e0ab1a0469f787",
+    "sizeMeters": 187,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 93.014,
+      "regionalBaseMeters": 93.008,
+      "vertices": 684,
+      "planetGapMeters": [
+        -1.329,
+        0.208,
+        3.343
+      ],
+      "regionalGapMeters": [
+        -1.679,
+        1.153,
+        6.393
+      ]
+    },
+    "after": {
+      "baseMeters": 93,
+      "regionalBaseMeters": 93,
+      "vertices": 684,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.964,
       "modelOutsideMapped": 0.04,
@@ -122,44 +175,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185835934716,
-        "osm": "way/1463845884",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 123
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.01,
-      "gapP95": 2.96,
-      "gapMax": 3.45,
-      "zeroMin": -1.43,
-      "zeroP50": 0.01,
-      "zeroMax": 3.45,
-      "floatingRimShare": 0.46
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 93.01,
-      "groundAtAnchor": 93.01,
-      "gapP50": 0.7,
-      "gapMax": 6.55,
-      "zeroMin": -1.71,
-      "zeroP50": 0.7,
-      "zeroMax": 6.55,
-      "floatingRimShare": 0.54
     }
   },
-  "notes": "The mapped base (way 589740576, 2403 m²) goes with its eleven upper parts; the points of the star lie on the map, overlap 0.964, centres in the same place. The parking building that touches it in the southwest is not modelled and stays. The ground is wrong. The model has a flat underside at 93.0 m on a hill that falls to the north: the southern points lie up to 1.4 m deep, the northern ones hang up to 3.45 m free (regional terrain 6.55 m), 46 % of the rim. It needs a foundation about 4 m deep, 7 m for the regional terrain, or level ground at 93.0 m."
+  "capture": {
+    "fixtureHash": "sha256:865e5b2ee81da819e2a4d0aded22b9c63bd2eef7db29464379f4d8f8cd883f95",
+    "sourceTiles": [
+      {
+        "path": "world-13-6410-4024",
+        "hash": "sha256:d48cd2e7732cb2c78cf4c2c0f3ef1dd0befb7a292ac9937a9f6574d4f9da6e2b"
+      },
+      {
+        "path": "hd-15-25641-16096",
+        "hash": "sha256:1c62a04bfe447daa126b706bc4d5b5898192ce1d68f2e5146d8d2d5f70cbbe1e"
+      },
+      {
+        "path": "14-12820-8048.png",
+        "hash": "sha256:7896fc7e293498baba61c15bbcd2d171a91db80501a85ca8477d59bf43007b3e"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:4ab7c791df0a17027380d646d43ff10367e8ba01786a8acae7225c5bdf8ab426"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:57e38f668290032b964aad4ac5c6e823d54a898cc9de929bbbc6676812c85877"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:e23e0d297b0886c8a75c47770c395d86c1b9daeac3d180b9dd23cf89c141eb0f"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:02d6e5d98d6dba155a9ceb799985d30a423e626e15d9413cd9151c9232edc8bf"
+      }
+    ]
+  },
+  "notes": "The star points and concentric shaft line up with way 589740576 and its upper parts. The southwest parking link remains in place. Both sides of the glazed base now meet the hilltop terrace, including the north face where the slope previously dropped away."
 }

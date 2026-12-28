@@ -2,90 +2,50 @@
   "title": "Amanora Gateway Towers",
   "module": "amanora.mjs",
   "category": "landmark",
-  "anchor": [
-    73.94101718286436,
-    18.51682459599253
-  ],
-  "heading": 0,
-  "mapSource": "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000321",
-  "headingBasis": "The original pair plan places Tower 99 west of Tower 98 and shows the open pool side along the pair. The model faces the provisional south courtyard, approximately ±30 degrees.",
+  "anchor": [73.94054350302522, 18.517660029206763],
+  "heading": -1.419,
+  "mapSource": "https://www.openstreetmap.org/way/675214085",
+  "headingBasis": "The published registration point of Tower 100 (P52100000380) falls within the stepped wing mapped as OSM way 675214085. Use its long axis and approximate centre. Represent this wing only. The separate registration for 98 and 99 is south of here. The southern end recedes as the building rises, with heights estimated from the published 45 storeys and the OSM level sequence.",
   "brief": [
-    "Pair of residential high-rises with 43 and 45 floors and light projecting balcony bands",
-    "Slim bridge between the towers on floor 23",
-    "Shared podium below the pair"
+    "A tall northern crest above the cascading southern terraces of the Gateway Tower 100 wing in Pune.",
+    "Bevelled light concrete balcony bands frame recessed cool glass and a low screened crown."
   ],
   "facts": {
     "heightMeters": 148,
-    "secondTowerHeightMeters": 145,
-    "floors": [
-      43,
-      45
-    ],
-    "bridgeFloor": 23,
-    "towers": 2,
-    "registration": "P52100000321"
+    "registration": "P52100000380",
+    "developerStoreys": 45,
+    "osmLevelRange": [1, 35],
+    "towerNumber": 100
   },
   "limits": [
-    "Heights, floors and the bridge floor are published. The outline, the balcony bands and the stepped tops are estimates without an open picture.",
-    "The developer writes that the towers have different shapes and form an arch; the model shows two similar slabs.",
-    "No open map names the towers, so the position is the registered point of the project and the record stays a draft."
+    "The model covers the registered Tower 100 wing of Amanora Gateway Towers. The lower buildings, including 98 and 99, retain their ordinary map geometry. No open control locates the far end of the developer’s advertised sky bridge.",
+    "The 26 mapped parts end at 35 levels, the developer describes 45 storeys, and the filing lists 46 floors. Normalize the stepped profile to 45 above-ground floors including a broad base. Treat 148 m as an approximate height from the published complex range of 145 to 150 m.",
+    "Muted concrete, blue-grey glazing, painted rails and regular bays are generic estimates. The tower is bright compared to the shaded strip in Sentinel-2 data. No open close-up resolves the balcony pattern, colours, upper setbacks or roof equipment."
   ],
   "cameras": [
     {
-      "name": "south-pair",
-      "position": [
-        185,
-        72,
-        215
-      ],
-      "lookAt": [
-        0,
-        70,
-        0
-      ],
-      "fov": 46
+      "name": "terrace-profile",
+      "position": [145, 95, 227],
+      "lookAt": [-8, 61, 0],
+      "fov": 47
     },
     {
-      "name": "north-crowns",
-      "position": [
-        -150,
-        185,
-        -185
-      ],
-      "lookAt": [
-        0,
-        78,
-        0
-      ],
+      "name": "north-crown",
+      "position": [-114, 162, -119],
+      "lookAt": [-43, 107, 0],
       "fov": 48
     },
     {
-      "name": "balcony-and-link",
-      "position": [
-        42,
-        80,
-        72
-      ],
-      "lookAt": [
-        0,
-        74,
-        0
-      ],
-      "fov": 53
+      "name": "terrace-bays",
+      "position": [28, 72, 47],
+      "lookAt": [-8, 60, 10],
+      "fov": 47
     },
     {
       "name": "podium",
-      "position": [
-        34,
-        14,
-        66
-      ],
-      "lookAt": [
-        4,
-        16,
-        0
-      ],
-      "fov": 56
+      "position": [80, 8, 68],
+      "lookAt": [39, 17, 0],
+      "fov": 54
     }
   ]
 }

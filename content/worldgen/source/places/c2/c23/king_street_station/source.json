@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.king_street_station",
+  "kind": "static-structure",
+  "title": "King Street Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.king_street_station",
+        "output": "assets/places/c2/c23/king_street_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a14ffd7f2fb8561f2d6e8204849013f0071ea0cce724e68d576d1a4efd9ca91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "king_street_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

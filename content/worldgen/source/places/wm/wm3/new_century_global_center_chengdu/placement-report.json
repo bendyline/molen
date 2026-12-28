@@ -1,0 +1,551 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.new_century_global_center_chengdu",
+  "inputHash": "sha256:b43eb464fd43a43d2aab3b53952c0f668ffe2eb41dd339dbb7d999c622d960c5",
+  "sourceHash": "sha256:cb51bd853a06092866fc39f0f017f3979927634038b352fd065171292dcbed01",
+  "runtimeHash": "sha256:8e7d72332172174eeec056e3dfc37375158ef06e17aadaeea558181980a83783",
+  "placementHash": "sha256:f6fcd23acef1358ccf4a18c28c684518823c2a34dda0c08a71c0839166c8ad13",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "new.century.global.center.chengdu",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "new.century.global.center.chengdu",
+    "title": "New Century Global Center",
+    "asset": "molen.worldgen.structure.new_century_global_center_chengdu",
+    "anchor": [
+      104.060372,
+      30.571397
+    ],
+    "heading": 1.603,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/9109042",
+    "note": "Center the complex on OSM relation 9109042 with local +Z pointing toward the Tianfu Avenue forecourt. Follow the north to south extent of the mapped commercial envelope and its central glass-roofed atrium.",
+    "elevation": 485.5,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "New Century Global Center"
+      ],
+      "osmFeature": "relation/9109042"
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -281,
+          -228.9
+        ],
+        [
+          -278.4,
+          -173.8
+        ],
+        [
+          -275.8,
+          -121.5
+        ],
+        [
+          -269.7,
+          -67.9
+        ],
+        [
+          -263.2,
+          -7.6
+        ],
+        [
+          -263.9,
+          24.2
+        ],
+        [
+          -264.2,
+          40.9
+        ],
+        [
+          -268.5,
+          83.3
+        ],
+        [
+          -271.2,
+          106.3
+        ],
+        [
+          -277.3,
+          158.7
+        ],
+        [
+          -281.9,
+          228
+        ],
+        [
+          -217.9,
+          224
+        ],
+        [
+          -183.1,
+          221
+        ],
+        [
+          -182.7,
+          211
+        ],
+        [
+          -174.9,
+          210
+        ],
+        [
+          -174.5,
+          220
+        ],
+        [
+          -133.9,
+          216.4
+        ],
+        [
+          -68.6,
+          213.5
+        ],
+        [
+          -1.9,
+          212.7
+        ],
+        [
+          70.1,
+          214.9
+        ],
+        [
+          129.1,
+          218.9
+        ],
+        [
+          194.4,
+          224.1
+        ],
+        [
+          216.1,
+          224.6
+        ],
+        [
+          234.6,
+          226.1
+        ],
+        [
+          284,
+          230.1
+        ],
+        [
+          269.7,
+          160
+        ],
+        [
+          267.7,
+          150.3
+        ],
+        [
+          265.1,
+          105.5
+        ],
+        [
+          263.4,
+          -20.4
+        ],
+        [
+          267.7,
+          -118.5
+        ],
+        [
+          271.8,
+          -155
+        ],
+        [
+          284.3,
+          -229.7
+        ],
+        [
+          236.1,
+          -217.5
+        ],
+        [
+          170.4,
+          -210.6
+        ],
+        [
+          119.9,
+          -210.4
+        ],
+        [
+          -12.6,
+          -210
+        ],
+        [
+          -122.5,
+          -211.2
+        ],
+        [
+          -209.9,
+          -217.2
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Trace the outer ways of OSM relation 9109042 with a 0.9% allowance for quantization. Include enclosed parts and small spurious outlines in the atrium and wings. Retain the linked passage on the east edge."
+    },
+    "bounds": [
+      104.057860307,
+      30.568762587,
+      104.062883693,
+      30.574031413
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/relation/9109042",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Center the complex on OSM relation 9109042 with local +Z pointing toward the Tianfu Avenue forecourt. Follow the north to south extent of the mapped commercial envelope and its central glass-roofed atrium."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:690e5fc6989934cba6e608ba0c1e519eb16f5910144166f43d02b7ec4fea86ab",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d73df1997a0d36d5355de1b3011656c6d6658f1ceb9bf41b5976fa6aa571d207",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:80417c753ee3db4cfc5565d3474acbe5b4eb7c753f9cd1660aea40a8a8534a9e",
+          "camera": {
+            "eye": [
+              487.0681288942879,
+              647.0442644882203,
+              -402.31077723428683
+            ],
+            "look": [
+              0,
+              528.7314617538452,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:a8a2bcc80a58da872600dcd71571632a058049c0e4bac08833ef4be332625841",
+          "camera": {
+            "eye": [
+              0,
+              1535.5,
+              0
+            ],
+            "look": [
+              0,
+              485.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:cb94a4e958be777323052d87fdbce46ec0d65de1eda6bf52e2821e506f0be3a1",
+          "camera": {
+            "eye": [
+              487.0681288942879,
+              646.1051556396485,
+              -402.31077723428683
+            ],
+            "look": [
+              0,
+              527.7923529052734,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c007ee4b48b6f178e834b261dca99495bf5eefa91ca6e5f911ac6428f19048fb",
+          "camera": {
+            "eye": [
+              -559.6600500269478,
+              637.8130859375,
+              389.1845134162215
+            ],
+            "look": [
+              0,
+              515.0062927246094,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:a5aad9a3662fba4faef13307dd7c1ba6441c29706514af8e12e54e494e5d27bd",
+          "camera": {
+            "eye": [
+              355.46123714466415,
+              492.5,
+              -22.45682274020102
+            ],
+            "look": [
+              186.87084361355113,
+              527.5,
+              -7.020527555655035
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:88334be9a6bbc6f7414502ac41fa53ab09c5e2a5a7ec749632b0920ab375cdb4",
+          "camera": {
+            "eye": [
+              -155.99962714552322,
+              502.5,
+              -370.16903750915975
+            ],
+            "look": [
+              -101.26425249998543,
+              530.5,
+              -130.8073054749588
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:b1abbe3259d1ea53a1c3d69919021d7552b3256bf8f3e8457d35080377cb9b3c",
+          "camera": {
+            "eye": [
+              -264.24949501000896,
+              1124.5,
+              -3.4934777736882
+            ],
+            "look": [
+              0,
+              507.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:5f75614176cf1432fd471ebc7d6336304275da5796f49fc4553734487cb72ad9",
+          "camera": {
+            "eye": [
+              265.7198864788708,
+              490.5,
+              297.59862555068355
+            ],
+            "look": [
+              95.39749607255092,
+              527.5,
+              103.98229533477144
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185167565319,
+      35185669784284,
+      35185669784286,
+      35185669784287,
+      52776567242290,
+      52776577398697,
+      52776577398698,
+      52776577398699,
+      4529067383990904,
+      35185167565317,
+      35185167565319,
+      35185669784284,
+      35185669784285,
+      35185669784286,
+      35185669784287,
+      52776567242290,
+      52776577398697,
+      52776577398698,
+      52776577398699,
+      4622634639570648,
+      6295233294891535,
+      5427378198799394,
+      7813928249716461,
+      52776567242290,
+      52776567242290
+    ],
+    "bottomRanges": [
+      [
+        -3.0051723703963944,
+        -2.9925338889740942,
+        -2.989529693682698
+      ],
+      [
+        -3.0016726380376895,
+        -2.99826206243074,
+        -2.9981787946328495
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -245,
+        -186,
+        0,
+        0
+      ],
+      [
+        245,
+        186,
+        0,
+        0
+      ],
+      [
+        0,
+        205,
+        -0.001,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.791
+      ],
+      [
+        -245,
+        -186,
+        -0.66,
+        0.364
+      ],
+      [
+        245,
+        186,
+        -4.041,
+        -4.062
+      ],
+      [
+        0,
+        205,
+        -0.591,
+        -0.27
+      ]
+    ],
+    "headingRadians": 1.603,
+    "base": 485.5,
+    "baseR": 485.5,
+    "structure": 485.5,
+    "baseVertices": 18,
+    "planetGaps": [
+      -3.0051723703963944,
+      -2.9925338889740942,
+      -2.989529693682698
+    ],
+    "regionalGaps": [
+      -3.0016726380376895,
+      -2.99826206243074,
+      -2.9981787946328495
+    ],
+    "waterSamples": [
+      481.04071617126465,
+      483.6423952466507,
+      486.500864538988
+    ],
+    "grades": [
+      {
+        "name": "New Century Global Center entrance grade",
+        "hash": "sha256:165f4a996e94a633060a1e0707073ae4bc77c47e55b508ed1b6e0009ce1e9319"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6463-3364",
+      "hash": "sha256:09188b118f60e3681ce12942d5ca53c5c6b4fab58178b17bd69d6baa64cb5c8e"
+    },
+    {
+      "path": "hd-15-25855-13458",
+      "hash": "sha256:8f5a73ff871b4fefb991391b8f83eed7ac514553f12c8ae9ed19ae7498e221c0"
+    },
+    {
+      "path": "hd-15-25855-13459",
+      "hash": "sha256:146b675511bc25bb94b1e29447928d89ec24c4f65012322bbfaf2e12c3c1a3e9"
+    },
+    {
+      "path": "hd-15-25856-13458",
+      "hash": "sha256:d50c03b11b0d25e43f037f4f7f161601d335325ae0b3b1515a8785b701608903"
+    },
+    {
+      "path": "hd-15-25856-13459",
+      "hash": "sha256:c1de1cfc9bbfe70fd7beb32c3351edfdb0f66561f79246cbe07a75abb0a1c47c"
+    },
+    {
+      "path": "world-13-6464-3364",
+      "hash": "sha256:8f28a8a14bc7e60c9cda53a9c1ad830e0e19d1c902af37e60834238a9f40e216"
+    },
+    {
+      "path": "14-12927-6729.png",
+      "hash": "sha256:79bc6cee34d032b3761cd83a894447e6c7a02001b86c19c6224bdbc75edebfd7"
+    },
+    {
+      "path": "14-12928-6729.png",
+      "hash": "sha256:290f45c3e5db346c68bfdd31a4a60d05f5412d9aa726dd00beb68f868b9bc4ed"
+    },
+    {
+      "path": "prior-new_century_global_center_chengdu-terrain.json",
+      "hash": "sha256:02c698cf02249d3f661b79d0121ab162383f96f2a91ae5e5ca5813d768e78191"
+    },
+    {
+      "path": "vis-new_century_global_center_chengdu-terrain.json",
+      "hash": "sha256:c2917abbf1239085d60e9b40fd50fd614874d58dc7e3f985b2690e6e9db09135"
+    },
+    {
+      "path": "vis-new_century_global_center_chengdu.json",
+      "hash": "sha256:347a03e024b26d13b9929e78f95017eaafa674d678c0a2894ba896ab80d9a9a0"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The long axis now follows the mapped enclosure. Fifteen outlines in the complex, including enclosed atrium fragments, are replaced. The east passage and projecting entrance remain mapped. Four controls agree within 1 mm on both grids, with the footing at least 2.98 m below them. Service road elevations change at most 1.15 m in sampled sections and maximum local slope reaches 11.1 percent. No neighboring landmark or water samples changed."
+}

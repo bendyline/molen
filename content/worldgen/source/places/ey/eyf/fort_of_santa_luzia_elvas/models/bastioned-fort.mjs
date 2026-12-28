@@ -99,19 +99,21 @@ const sections = {
   ],
 };
 // Both toes of a bank run this far on below ground, because the open terrain falls away under the southern works.
-const footing = 2.6;
+const footing = 6.6;
 const majorColor = { masonry: stone, coping: stoneBand, grass: turf, earth: fadedTurf };
 const outerColor = { masonry: dryStone, coping: stoneBand, grass: turf, earth: fadedTurf };
 // The gate standing in a wall and half its width. The wall runs up to both sides of the gate.
-const gateIn = { bastions: [site.junctions.inner, 3.96], outerCurtain: [site.junctions.outer, 3.65] };
+const gateIn = {
+  bastions: [site.junctions.inner, 3.96],
+  outerCurtain: [site.junctions.outer, 3.65],
+};
 /** The stretches of one wall side to draw, each as the start and end share of every profile line. */
 function stretches(name, from, to) {
   const all = (value) => from.map(() => value);
   const [gate, halfSpan] = gateIn[name] ?? [];
   if (!gate) return [[all(0), all(1)]];
   const { along, normal } = facade(gate.center, [gate.axis[1], -gate.axis[0]]);
-  const offset = ([x, , z], [ax, az]) =>
-    (x - gate.center[0]) * ax + (z - gate.center[1]) * az;
+  const offset = ([x, , z], [ax, az]) => (x - gate.center[0]) * ax + (z - gate.center[1]) * az;
   const cuts = from.map((p, m) => {
     const [a, b] = [offset(p, along), offset(to[m], along)];
     const shares = [-1, 1].map((s) => (s * (halfSpan - 0.06) - a) / (b - a));
@@ -157,16 +159,34 @@ function wall(out, name, detail) {
     const len = Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]);
     for (const [from, to] of stretches(name, faces[i], faces[j])) {
       const run = (to[1] - from[1]) * len;
-      const pieces = detail >= 2 ? Math.ceil(run / (detail === 3 ? 5.6 : 10.2)) : 1;
-      for (let k = 0; k < pieces; k++) {
-        const a = step(from, to, k / pieces),
-          b = step(from, to, (k + 1) / pieces);
+      const slotted = detail >= 2 && name === 'bastions' && [11, 13, 16, 18].includes(i);
+      const pieces = slotted
+        ? Math.max(1, Math.round(run / 9))
+        : detail >= 2
+          ? Math.ceil(run / (detail === 3 ? 5.6 : 10.2))
+          : 1;
+      const divisions = slotted ? pieces * 3 : pieces;
+      for (let k = 0; k < divisions; k++) {
+        const station = (n) =>
+          slotted ? (Math.floor(n / 3) + [0, 0.36, 0.64][n % 3]) / pieces : n / pieces;
+        const a = step(from, to, station(k)),
+          b = step(from, to, station(k + 1));
         for (let m = 0; m < profile.length - 1; m++) {
           const slot = profile[m][2],
             c0 = step(faces[i][m], faces[j][m], a[m]),
             c1 = step(faces[i][m], faces[j][m], b[m]),
             c2 = step(faces[i][m + 1], faces[j][m + 1], b[m + 1]),
             c3 = step(faces[i][m + 1], faces[j][m + 1], a[m + 1]);
+          // Splay the southern gun openings from a low sill to the coping.
+          if (slotted) {
+            const lower = (v, index, n) => {
+              if (n % 3 && index >= 3 && index <= 5) v[1] -= index === 3 ? 0.49 : 1.08;
+            };
+            lower(c0, m, k);
+            lower(c1, m, k + 1);
+            lower(c2, m + 1, k + 1);
+            lower(c3, m + 1, k);
+          }
           const spread = slot === 'grass' || slot === 'earth' ? 0.085 : 0.045;
           const color = tint(colors[slot], 0.96 + spread * Math.sin(i * 8.73 + k * 16.39 + m));
           if (side > 0) quad(out, slot, c1, c0, c3, c2, color);
@@ -272,50 +292,68 @@ function gate(out, settings, detail, ceremonial) {
       approach + amp,
       ashlar,
     );
-    const tymp = Math.max(1.9, halfWidth + 0.7);
-    const y = crest + 0.92,
-      f = approach + 0.075;
-    tri(out, 'lime', p(-tymp, crest, f), p(tymp, crest, f), p(0, y, f), buffRender);
-    tri(
-      out,
-      'lime',
-      p(tymp, crest, f - 1.5),
-      p(-tymp, crest, f - 1.5),
-      p(0, y, f - 1.5),
-      buffRender,
-    );
-    quad(
-      out,
-      'coping',
-      p(0, y, f),
-      p(tymp, crest, f),
-      p(tymp, crest, f - 1.5),
-      p(0, y, f - 1.5),
-      ashlar,
-    );
-    quad(
-      out,
-      'coping',
-      p(-tymp, crest, f),
-      p(0, y, f),
-      p(0, y, f - 1.5),
-      p(-tymp, crest, f - 1.5),
-      ashlar,
-    );
-    for (const u of [-1, 1]) {
-      const pi = u * (halfWidth + 0.46);
-      fbox(
-        out,
-        'coping',
-        frame,
-        pi - 0.18,
-        pi + 0.18,
-        base,
-        spring + 0.62,
-        approach,
-        approach + 0.13,
-        ashlar,
+    // White stone surrounds and a shallow cap over the inner gateway.
+    const light = rgb('e7ddc5');
+    const ledge = approach + 0.27;
+    const radius = 3.1;
+    const sides = detail ? 12 : 6;
+    const bands = detail ? 5 : 2;
+    function crown(i, j) {
+      const u = (2 * Math.PI * i) / sides;
+      const v = (j / bands) * Math.PI * 0.5;
+      return p(
+        radius * Math.cos(u) * Math.cos(v),
+        crest + 2.3 * Math.sin(v),
+        radius * Math.sin(u) * Math.cos(v),
       );
+    }
+    for (let i = 0; i < sides; i++)
+      for (let j = 0; j < bands; j++) {
+        const a = crown(i, j),
+          b = crown(i + 1, j),
+          c = crown(i + 1, j + 1),
+          d = crown(i, j + 1);
+        tri(out, 'lime', a, c, b, light);
+        if (j + 1 < bands) tri(out, 'lime', a, d, c, light);
+      }
+    if (detail) {
+      for (const sign of [-1, 1]) {
+        const u = sign * (halfWidth + 0.27);
+        fbox(out, 'coping', frame, u - 0.25, u + 0.25, base, spring, approach - 0.06, ledge, light);
+        fbox(
+          out,
+          'coping',
+          frame,
+          u - 0.34,
+          u + 0.34,
+          spring - 0.18,
+          spring + 0.04,
+          ledge - 0.16,
+          ledge + 0.09,
+          light,
+        );
+      }
+      for (let i = 0; i + 1 < arch.length; i++) {
+        function voussoir(j, r, offset) {
+          const [x, y] = arch[j];
+          return p(x * r, spring + y * r, offset);
+        }
+        const a = voussoir(i, 1, ledge),
+          b = voussoir(i + 1, 1, ledge),
+          c = voussoir(i + 1, 1.24, ledge),
+          d = voussoir(i, 1.24, ledge);
+        quad(out, 'coping', a, b, c, d, light);
+        quad(out, 'coping', b, a, voussoir(i, 1, approach), voussoir(i + 1, 1, approach), ashlar);
+        quad(
+          out,
+          'coping',
+          d,
+          c,
+          voussoir(i + 1, 1.24, approach),
+          voussoir(i, 1.24, approach),
+          light,
+        );
+      }
     }
   }
 }
@@ -325,23 +363,29 @@ function sentry(out, point, detail, i) {
     grade,
   } = point;
   const feet = grade + 4.4,
-    n = detail >= 2 ? 8 : 5;
+    n = detail >= 2 ? 8 : detail ? 5 : 4;
   const radius = detail === 3 ? 0.94 : 0.98;
   const ring = (r, y) =>
     Array.from({ length: n }, (_, j) => {
       const angle = -(j / n) * 2 * Math.PI + i * 0.68;
       return [x + r * Math.cos(angle), y, z + r * Math.sin(angle)];
     });
-  const frames = [
-    [0.22, feet],
-    [0.72, feet + 0.67],
-    [radius, feet + 0.91],
-    [radius, feet + 2.47],
-    [radius + 0.16, feet + 2.57],
-    [radius + 0.16, feet + 2.73],
-    [0.55, feet + 3.17],
-    [0.11, feet + 3.48],
-  ];
+  const frames =
+    detail === 0
+      ? [
+          [radius, feet],
+          [radius, feet + 2.7],
+        ]
+      : [
+          [0.22, feet],
+          [0.72, feet + 0.67],
+          [radius, feet + 0.91],
+          [radius, feet + 2.47],
+          [radius + 0.16, feet + 2.57],
+          [radius + 0.16, feet + 2.73],
+          [0.55, feet + 3.17],
+          [0.11, feet + 3.48],
+        ];
   const rings = frames.map(([r, y]) => ring(r, y));
   for (let k = 0; k < rings.length - 1; k++)
     for (let j = 0; j < n; j++) {
@@ -425,7 +469,90 @@ function entranceBridge(out, detail) {
       beam(t - 0.008, t + 0.008, mid - 0.12, mid + 0.12, -0.18, 0.62, hewn, true);
   }
 }
+// The central work surrounds the separately mapped Casa do Governador. Keep
+// the mapped house on its raised terrace. OSM ways 1157657250-52 give its edges.
+// The measured plan controls the footprint. Heights use the main curtain as datum.
+function redoubt(out, detail) {
+  const corners = [
+    [-36.4, -6.6],
+    [-31, 20.4],
+    [-28, 22.3],
+    [6.7, 14.8],
+    [8.9, 12.1],
+    [3.3, -14.4],
+  ];
+  const summit = 10.84;
+  const base = 1.2;
+  const cx = -13.8,
+    cz = 3;
+  const pos = ([x, z], y, scale) => [cx + (x - cx) * scale, y, cz + (z - cz) * scale];
+  for (let j = 0; j < corners.length; j++) {
+    const a = corners[j],
+      b = corners[(j + 1) % corners.length];
+    const band = (lo, hi, r, s, slot, color) =>
+      quad(out, slot, pos(a, lo, r), pos(b, lo, r), pos(b, hi, s), pos(a, hi, s), color);
+    band(base, summit, 1, 0.92, 'masonry', weathered);
+    tri(out, 'grass', pos(a, summit, 0.92), pos(b, summit, 0.92), [cx, summit, cz], fadedTurf);
+    if (detail) {
+      band(summit - 0.16, summit + 0.58, 0.931, 0.931, 'coping', dryStone);
+      band(summit + 0.58, summit, 0.88, 0.88, 'masonry', stone);
+      band(summit + 0.58, summit + 0.58, 0.931, 0.88, 'coping', ashlar);
+    }
+  }
+  // Approximate the small plan of OSM 1151367908 on the terrace. It falls
+  // below the procedural building cutoff in the local tile. Leave the map
+  // surface below the platform and the three courtyard ranges undisturbed.
+  const house = facade([-15.54, 1.71], [0.98, -0.19]);
+  const pale = rgb('e3d5b4');
+  fbox(out, 'lime', house, -3.91, 3.91, summit - 0.2, summit + 4.4, -3.97, 3.97, pale);
+  fbox(out, 'coping', house, -4.06, 4.06, summit + 4.36, summit + 4.67, -4.12, 4.12, stoneBand);
+  const hip = [
+    [-4, -4],
+    [4, -4],
+    [4, 4],
+    [-4, 4],
+  ].map(([x, z]) => house.P(x, summit + 4.67, z));
+  for (let i = 0; i < 4; i++)
+    tri(out, 'masonry', hip[(i + 1) % 4], hip[i], house.P(0, summit + 5.86, 0), rgb('a98666'));
+  if (detail) {
+    for (const sign of [-1, 1]) {
+      const center = sign * 4;
+      for (const x of [-2.25, 0, 2.25]) {
+        fbox(
+          out,
+          'timber',
+          house,
+          x - 0.41,
+          x + 0.41,
+          summit + (x === 0 ? 0.01 : 1.46),
+          summit + 3.05,
+          center - 0.075,
+          center + 0.075,
+          shadowStone,
+        );
+        fbox(
+          out,
+          'coping',
+          house,
+          x - 0.55,
+          x + 0.55,
+          summit + 3.05,
+          summit + 3.24,
+          center - 0.13,
+          center + 0.13,
+          ashlar,
+        );
+      }
+    }
+  }
+  for (const i of [0, 1, 4, 5]) {
+    const [x, , z] = pos(corners[i], summit, 0.918);
+    sentry(out, { center: [x, z], grade: summit - 5.18 }, detail, i);
+  }
+}
+
 function build(out, detail) {
+  redoubt(out, detail);
   for (const key of Object.keys(sections)) wall(out, key, detail);
   gate(out, site.junctions.inner, detail, true);
   gate(out, site.junctions.outer, detail, false);

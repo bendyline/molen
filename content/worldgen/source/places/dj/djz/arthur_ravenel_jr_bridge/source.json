@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arthur_ravenel_jr_bridge",
+  "kind": "static-structure",
+  "title": "Arthur Ravenel Jr. Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arthur_ravenel_jr_bridge",
+        "output": "assets/places/dj/djz/arthur_ravenel_jr_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de8d2bcc0f80511647166feca7649d9e28a72cb6d4f3985b78a6a04d66ca7605"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arthur_ravenel_jr_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

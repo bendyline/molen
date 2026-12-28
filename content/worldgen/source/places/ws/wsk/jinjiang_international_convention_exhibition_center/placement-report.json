@@ -1,0 +1,373 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jinjiang_international_convention_exhibition_center",
+  "inputHash": "sha256:58a18c0af70b37eb50a4599ca33e2674ead0e2306301103f828c9b2075b2ae1d",
+  "sourceHash": "sha256:9642b6cd1440049c7ba44fde00c340772c1ad8fc98c55b37fc27ea19d3151997",
+  "runtimeHash": "sha256:876bf1ad2493b4857194365a3f724838c3f498fcb985da2d5fcf3a704269aaee",
+  "placementHash": "sha256:52cea91e5da6c5bd38eed94db3064f068f40e65e9caf60296fa83a01535d5369",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "jinjiang.international.convention.exhibition.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "jinjiang.international.convention.exhibition.center",
+    "title": "Jinjiang International Convention and Exhibition Center",
+    "asset": "molen.worldgen.structure.jinjiang_international_convention_exhibition_center",
+    "anchor": [
+      118.530385,
+      24.80564
+    ],
+    "heading": 3.223,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": false,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/node/14518383371",
+    "note": "Follow the three main exhibition hall footprints on OSM ways 1597268489 through 1597268491. Center the public concourse between the two wings south of the avenue.",
+    "elevation": 22,
+    "mapIdentity": {
+      "names": [
+        "Jinjiang International Convention and Exhibition Center"
+      ],
+      "osmFeature": "node/14518383371"
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/node/14518383371",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Follow the three main exhibition hall footprints on OSM ways 1597268489 through 1597268491. Center the public concourse between the two wings south of the avenue."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9be35a0763b50dc4297d7ed8eef2f9b71d641a8fad57b5b117407f8694fc66ea",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:6a0adfca1bbd6ae4cbfb64559cd934009d3289791cc6213c82d53595d473eadf",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:39307f2d61afcba6a598db10175dee475b0081a1663a7fcb34165da06aef9acd",
+          "camera": {
+            "eye": [
+              -278.4404035170062,
+              94.63321842193604,
+              -310.6206642747214
+            ],
+            "look": [
+              4.692480337457857,
+              28.26220718383789,
+              -0.28251007939271017
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:383c210c1905fd2a2d4404cfbb440078b80bdf8b60d65d8c7ffbcede26bd88e4",
+          "camera": {
+            "eye": [
+              0,
+              1072,
+              0
+            ],
+            "look": [
+              0,
+              22,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d511256b0c00a5c29f3bc9ed8c67b18b9f5aefe8821f1059ac58b79ac0453734",
+          "camera": {
+            "eye": [
+              -278.4404035170062,
+              96.14537347793579,
+              -310.6206642747214
+            ],
+            "look": [
+              4.692480337457857,
+              29.774362239837647,
+              -0.28251007939271017
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:64f33ac15360fd08882c7521237f7167d37660f4e87b95bdc19e51dfa0c94e51",
+          "camera": {
+            "eye": [
+              281.4814831643293,
+              79.74700859069824,
+              358.6983423966426
+            ],
+            "look": [
+              4.692480337457857,
+              27.423973655700685,
+              -0.28251007939271017
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:bc23c8f27699988b0495583374833d2f216eb6006d393e4f9434fe560dd90b1c",
+          "camera": {
+            "eye": [
+              -30.391410622952783,
+              27,
+              -212.63283415396378
+            ],
+            "look": [
+              -4.358615838241069,
+              35,
+              -53.422490282414145
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:71f9acb4cb7e92da3623769a33e9784f55d410672acacbef0ebe1938ccf89fdd",
+          "camera": {
+            "eye": [
+              307.3183287200092,
+              30,
+              95.92734142433186
+            ],
+            "look": [
+              122.27353911226753,
+              32,
+              30.35756302737061
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:c16fa2293890ad369885d8fe3ab526d42a23756252b70d29df5669a5846514ef",
+          "camera": {
+            "eye": [
+              -88.27394143238627,
+              449.84999999999997,
+              141.6473129430687
+            ],
+            "look": [
+              0,
+              30,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:83ea6e91d8e9508c459ede0c75b0f9e990eabc07967493f3d540a9ce1fb1e28a",
+          "camera": {
+            "eye": [
+              -255.77171107880628,
+              31,
+              -75.93276441576214
+            ],
+            "look": [
+              -121.7287121324874,
+              35,
+              -23.679751742068852
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [],
+    "bottomRanges": [
+      [
+        -2.2300566752908253,
+        -2.0000147819519043,
+        -1.944943541861221
+      ],
+      [
+        -2.230104884900811,
+        -2.0000147819519043,
+        -1.9478651421381983
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        139.29999999999998,
+        0,
+        0,
+        0
+      ],
+      [
+        -139.29999999999998,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        93.8,
+        0,
+        0
+      ],
+      [
+        0,
+        -93.8,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        0,
+        0,
+        0,
+        0.363
+      ],
+      [
+        139.29999999999998,
+        0,
+        -2.016,
+        -2.349
+      ],
+      [
+        -139.29999999999998,
+        0,
+        0.686,
+        0.733
+      ],
+      [
+        0,
+        93.8,
+        1.625,
+        1.548
+      ],
+      [
+        0,
+        -93.8,
+        2.028,
+        2.056
+      ]
+    ],
+    "headingRadians": 3.223,
+    "base": 22,
+    "baseR": 22,
+    "structure": 22,
+    "baseVertices": 420,
+    "planetGaps": [
+      -2.2300566752908253,
+      -2.0000147819519043,
+      -1.944943541861221
+    ],
+    "regionalGaps": [
+      -2.230104884900811,
+      -2.0000147819519043,
+      -1.9478651421381983
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Jinjiang International Convention and Exhibition Center entrance grade",
+        "hash": "sha256:6049fe425b5128695aae5e9f79b5b9684e71ced52ff25b04c023b0f26cb67dbf"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6793-3513",
+      "hash": "sha256:9dc430a8828804cee3094671ae45a5f6277e731d7c9c93301451b1fe76fbd2ef"
+    },
+    {
+      "path": "world-13-6793-3512",
+      "hash": "sha256:9c0be5d99a136723937713bc83a897fd6a9e7a973ecbb2d859dc50c47039500f"
+    },
+    {
+      "path": "hd-15-27172-14051",
+      "hash": "sha256:0748abac7dd5116ffa9aa4bb0c5940a4e36f022a1a34c34fe4d543ba3917b13a"
+    },
+    {
+      "path": "hd-15-27172-14052",
+      "hash": "sha256:625f829db0234e9733dbc4f87293ade98b5e243e80990f18748f2ede92dbc214"
+    },
+    {
+      "path": "hd-15-27173-14051",
+      "hash": "sha256:a35676761a62f5e4ef259050ce0109856d717edc303ddaf81d4800148a14ec3a"
+    },
+    {
+      "path": "hd-15-27173-14052",
+      "hash": "sha256:306392b936e6c6107838c3d6e605c35d514b569843854b395c902ff90baab647"
+    },
+    {
+      "path": "14-13586-7025.png",
+      "hash": "sha256:a73d055c2d17ff6336e0c5160929ee6429096a853b6d5082b084abfe4858eda8"
+    },
+    {
+      "path": "14-13586-7026.png",
+      "hash": "sha256:d768640073bc9e976e01737020835a7fe32a398ddf6edb1b7922bf0c6a1776cb"
+    },
+    {
+      "path": "prior-jinjiang_international_convention_exhibition_center-terrain.json",
+      "hash": "sha256:9183532224acbf9cc7f4b1704afbaaf3851d74f28de61416c8389a1877d34d99"
+    },
+    {
+      "path": "vis-jinjiang_international_convention_exhibition_center-terrain.json",
+      "hash": "sha256:c6fceea8807be53fe077f3c2cae5c3bb95aabf0141fd4f5137eda9b7906ec12c"
+    },
+    {
+      "path": "vis-jinjiang_international_convention_exhibition_center.json",
+      "hash": "sha256:5cd1e0b0b9a3da43763fd34256789818cdd86bb80846f2f3f98082b84d27c77f"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Moved the center from the earlier site to mapped halls A, B and C. The archive lacks these new footprints. Both elevation grids support the platform and all five contacts. The grade blends into an existing steep cut and eases the approach slopes without changing water or adjacent landmarks."
+}

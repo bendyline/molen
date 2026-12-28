@@ -1,7 +1,9 @@
 /** Edinburgh Castle: individual mapped buildings, Crown Square, gates and stepped batteries. */
+
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, normalize, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
@@ -1253,13 +1255,20 @@ function grounded(out, detail, shift, baseY = 0) {
 export const buildEdinburghReviewedMaster = outward((o) => buildEdinburghRuntime(o, 'closeup'), {
   grade: -23,
 });
-export const buildEdinburghReviewedCloseup = outward((o) => buildEdinburghRuntime(o, 'closeup'), {
-  grade: -23,
-});
-export const buildEdinburghReviewedStreet = outward((o) => buildEdinburghRuntime(o, 'street'), {
-  grade: -23,
-  maxTriangles: 16000,
-});
+const surfaceOrder = { over: ['carved', 'glass', 'wood', 'metal'] };
+export const buildEdinburghReviewedCloseup = layered(
+  outward((o) => buildEdinburghRuntime(o, 'closeup'), {
+    grade: -23,
+  }),
+  surfaceOrder,
+);
+export const buildEdinburghReviewedStreet = layered(
+  outward((o) => buildEdinburghRuntime(o, 'street'), {
+    grade: -23,
+    maxTriangles: 16000,
+  }),
+  surfaceOrder,
+);
 export const buildEdinburghReviewedDistrict = outward((o) => buildEdinburghRuntime(o, 'district'), {
   grade: -23,
   maxTriangles: 4000,

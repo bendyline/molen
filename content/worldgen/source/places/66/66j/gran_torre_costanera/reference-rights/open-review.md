@@ -12,3 +12,17 @@ This note covers the ground around the tower only. The shape of the tower rests 
 - The canal northeast of the tower comes down with its banks to 626.6 m. The Mapocho keeps its level.
 - The rod-supported canopy on the northwest front hangs 5 m over the pavement, as in the model's own design.
 - No height was surveyed. The streets can be off by one or two meters.
+
+## Rebuilt tower and lower sill, 2026-12-26
+
+- [Guillermo Melgarejo, Gran Torre Santiago, 2015-05-02](https://commons.wikimedia.org/wiki/File:Gran_Torre_Santiago.jpg),
+  read 2026-12-26. Commons records “Creative Commons Attribution-Share Alike 2.0 Generic”
+  ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)). The daylight view
+  shows a tapering glass shaft with one face reflecting a nearly white sky, a deep blue
+  face, a bright vertical corner and a thin open grid at the crown. The model keeps the
+  contrast with a muted blue-green tint so the glazing can respond to the viewer's lighting.
+- The sill is a rendering estimate. The ground slab projects 0.6% past the nominal
+  curtain-wall plan, and the upper slabs sit 0.6% inside it to prevent coincident faces.
+  This changes each horizontal coordinate by at most 0.155 m from the previous master.
+  The base elevation, entrance canopy and placement stay fixed. The current model views
+  use a level test surface. The separate placement review covers the local terrain.

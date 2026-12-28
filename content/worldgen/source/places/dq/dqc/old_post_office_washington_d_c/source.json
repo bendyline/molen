@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_post_office_washington_d_c",
+  "kind": "static-structure",
+  "title": "Old Post Office (Washington, D.C.)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_post_office_washington_d_c",
+        "output": "assets/places/dq/dqc/old_post_office_washington_d_c/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4684b53e74d951b2ad9b438a4f9e40efb9c82dae860c6f2e4e925a4655c82df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_post_office_washington_d_c",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

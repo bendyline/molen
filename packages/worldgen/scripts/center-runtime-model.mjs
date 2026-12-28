@@ -1,8 +1,10 @@
 /** The Center: the eight-corner steel tower, suspended wings and silver pyramid crown. */
+
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ShapeUtils, Vector2 } from 'three';
 import { beam, loft, radialRing, torus } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -834,7 +836,7 @@ function build(out, detail, m) {
   buildCenter(target, m);
 }
 export const buildCenterReviewedMaster = (out, m) => build(out, 'closeup', m);
-export const buildCenterSkyline = (out) => build(out, 'skyline');
-export const buildCenterDistrict = (out) => build(out, 'district');
-export const buildCenterStreet = (out) => build(out, 'street');
-export const buildCenterCloseup = (out) => build(out, 'closeup');
+export const buildCenterSkyline = layered((out) => build(out, 'skyline'));
+export const buildCenterDistrict = layered((out) => build(out, 'district'));
+export const buildCenterStreet = layered((out) => build(out, 'street'));
+export const buildCenterCloseup = layered((out) => build(out, 'closeup'));

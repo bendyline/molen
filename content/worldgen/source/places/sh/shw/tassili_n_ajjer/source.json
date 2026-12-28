@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tassili_n_ajjer",
+  "kind": "static-structure",
+  "title": "Tassili n'Ajjer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tassili_n_ajjer",
+        "output": "assets/places/sh/shw/tassili_n_ajjer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54cd83f682d934a638e148bbe42868bea0f9b405ec54635f4bf67a27378efc74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tassili_n_ajjer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.illinois_state_capitol",
+  "kind": "static-structure",
+  "title": "Illinois State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.illinois_state_capitol",
+        "output": "assets/places/dp/dp0/illinois_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:057e6d643ad87ab6a5b92fbeb385b96ac9b718a19ff60df9d7bcca054091ecb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "illinois_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

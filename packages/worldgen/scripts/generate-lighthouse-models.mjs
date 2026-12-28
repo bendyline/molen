@@ -99,6 +99,7 @@ const surfaces = {
     doubleSided: true,
   },
   limestone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.9, metallic: 0 },
+  rock: { graph: 'stone_limestone_weathered', slot: 'foundation', roughness: 0.96, metallic: 0 },
   rubble: { graph: 'stone', slot: 'wall', roughness: 0.94, metallic: 0 },
   tiles: { graph: 'tile_ceramic', slot: 'roof', roughness: 0.85, metallic: 0 },
   lap: { graph: 'wood_painted_lap', slot: 'wall', roughness: 0.86, metallic: 0 },

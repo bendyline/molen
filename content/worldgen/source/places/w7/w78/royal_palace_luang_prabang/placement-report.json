@@ -4,24 +4,77 @@
   "inputHash": "sha256:367d44185e6f818da5ec078577293d4feab516cf6156e945e5f9ae32c35c878a",
   "sourceHash": "sha256:ead723f91b7b6755850496fe65500dff4ba76fc45244364f197cab380251a7b3",
   "runtimeHash": "sha256:e4375323d90e64e609c9f17477134ffec53b76173d93f847408608c335b29565",
-  "placementHash": "sha256:cd2cc3fe936b8b42d36403776f537ff53931b0a7f2abd25e25aa535e13814a0c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:47031533a38b7f0555794a09da224f3bc438fd7a9ff910ce29d903a5d64cbd65",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "royal-palace-luang-prabang",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "royal-palace-luang-prabang",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 37.7,
-    "baseElevation": 304.04,
-    "groundAtAnchor": 304.04,
-    "siteGrades": [],
-    "planM2": 2172,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0.6587628184086706,
+    "siteGrades": [
+      "Royal Palace, Luang Prabang — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:685c0d02d3de32ca19601ba1ff9ab602afd10f06d7771f5ece10f3a79a4418da",
+    "sizeMeters": 168,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 304.036,
+      "regionalBaseMeters": 303.914,
+      "vertices": 192,
+      "planetGapMeters": [
+        -0.728,
+        0.736,
+        1.472
+      ],
+      "regionalGapMeters": [
+        -0.356,
+        -0.233,
+        0.407
+      ]
+    },
+    "after": {
+      "baseMeters": 304,
+      "regionalBaseMeters": 304,
+      "vertices": 192,
+      "planetGapMeters": [
+        -1.507,
+        -0.332,
+        0.027
+      ],
+      "regionalGapMeters": [
+        -1.507,
+        -0.332,
+        0.027
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.907,
       "modelOutsideMapped": 0.09,
@@ -34,36 +87,46 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.23,
-      "gapP95": 0.89,
-      "gapMax": 1.06,
-      "zeroMin": 0,
-      "zeroP50": 0.49,
-      "zeroMax": 1.97,
-      "floatingRimShare": 0.19
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 303.91,
-      "groundAtAnchor": 303.91,
-      "gapP50": -0.34,
-      "gapMax": 0,
-      "zeroMin": -0.09,
-      "zeroP50": 0.16,
-      "zeroMax": 1.27,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The setting takes away way 203194601 (1,970 m2), the mapped palace, which the model covers completely with an overlap of 0.907 and a centre offset of 0.3 m; porch and front stair reach a little past the line. The neighbouring museum buildings stay, and no road runs through. The front looks southeast to the garden, as mapped. Pending because on the planet terrain the ground falls away under the eastern end: it lies 1.3 to 1.9 m below the base there, and the wall foot and the front stair hang 0.6 to 1.1 m in the air along a fifth of the rim. On the regional terrain everything touches the ground. A level forecourt at the base of 304.0 m would close the gap."
+  "capture": {
+    "fixtureHash": "sha256:42390bb975671529b9cd8860c3206eba28e8682e04b69f75a11b565f0477d728",
+    "sourceTiles": [
+      {
+        "path": "world-13-6420-3633",
+        "hash": "sha256:dd2fff437b5e7cafebc5e66e1575f1630383f035fed9f6537e3520c8a9ecc10e"
+      },
+      {
+        "path": "world-13-6420-3634",
+        "hash": "sha256:d9df97c8c2b1df487921090ac8330b74d9e4b4e224bf3cdaa16cb6bbad4dac69"
+      },
+      {
+        "path": "hd-15-25680-14535",
+        "hash": "sha256:8a8d853b5a18095309c28d03d8bdd85be9e59f774015ceddd0e468f7fd530cce"
+      },
+      {
+        "path": "14-12840-7267.png",
+        "hash": "sha256:2bbce5bf88b14ce9e5fc2999ddb7daaa44011a395e88f7be17768553759c0e2f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:12e6cb27c88dd8addb25d09aca1a410ac5e2309fbf0d703cea1606e955e199c1"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:320bd19998c807ad65118c5bab26e241500fa29fad022a61207ef994d8eeaaae"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:e0c412294d3a53ada132c5a85140532ea1c6668d42e1a3e7184e58b9bdb4766d"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:462e7d129555b352ae6ae67a4ec3f317930817d3f94651fd9e0761e1655b3a99"
+      }
+    ]
+  },
+  "notes": "The gold spire stands over the mapped central hall of way 203194601. The stair projects toward the southeast and the end wings sit on the same 304 m level. The transition ends before the pond to the south. The pond edge samples did not move."
 }

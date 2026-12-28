@@ -9,39 +9,136 @@
     "longitude": 72.79565,
     "latitude": 21.16976
   },
-  "visualBrief": "Low flat-roofed museum complex with pale structural frames, a wide blue-green glazed frontage, orange stair and plaza, and a planetarium within the complex.",
+  "visualBrief": "A long science centre next to City Light Road with a higher central gallery, two lower returns and an open court.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces nearly north, slightly west, toward the district's published directions point on City Light Road."
+    "front": "+Z west-northwest toward City Light Road",
+    "origin": "Foundation datum 2.34 m below the approach"
   },
   "sourceFacts": {
     "projectionDomeDiameterMeters": 16.3,
-    "planetariumSeats": 140
+    "galleryFloors": 3
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Qualla HD west and north roof outlines inside the named science centre site, with a third volume estimated from the bright southern return on Sentinel-2. No architectural photographs are used.",
   "referencePages": [
-    "https://hcp.co.in/architecture/61",
-    "https://surat.nic.in/tourist-place/science-centre/",
-    "https://gil.gujarat.gov.in/tendercms/TenderDocs/202534154057848.pdf#page=10",
+    "https://www.openstreetmap.org/way/563382159/history/1",
+    "https://www.openstreetmap.org/way/34136619",
+    "https://www.openstreetmap.org/way/827665267",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://www.suratmunicipal.gov.in/services/sciencecentrehome",
     "https://www.suratmunicipal.gov.in/Services/PlanetariumHome",
-    "https://fddb.org/venues/science-centre",
-    "https://www.safarcabby.com/surat/taxi-services-near-science-centre-surat-surat-gujarat",
-    "https://in.geoview.info/surat_science_center%2C20563382159w",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://www.yumpu.com/en/document/view/38846213/hcpdpm-hcp-design-and-project-management-pvt-ltd"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "id": "surat.science.centre",
+    "title": "Surat Science Centre",
+    "asset": "molen.worldgen.structure.surat_science_centre",
     "anchor": [
       72.79565,
       21.16976
     ],
-    "heading": -3.035,
-    "groundModelY": 0,
+    "heading": -1.3707963267948966,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/563382159",
+      "names": [
+        "Surat Science Centre",
+        "Science Centre Surat",
+        "Surat Science Center",
+        "સયન સનર સરત"
+      ]
+    },
     "source": "https://www.openstreetmap.org/way/563382159",
-    "sourceDocument": "site-reference.json",
-    "note": "Named OSM way center agrees within about 9 m with the Gujarat department coordinate for the City Light science center. The district visitor directions are about 49 m north and 5 m west of the mapped center, giving draft approach direction. Building edges, plaza limits and native grade remain open."
+    "note": "The named City Light Road science centre occupies OSM area 563382159. Align the long range with the west boundary and +Z toward the road. The west and north ranges follow the two corresponding Qualla HD roofs. A shorter south gallery follows the bright Sentinel-2 return. Leave the courtyard open. Approach, gallery uses, heights and finishes are approximate.",
+    "elevation": 5.74,
+    "buildingCutout": {
+      "outline": [
+        [
+          -74.73,
+          40.39
+        ],
+        [
+          -74.58,
+          21.36
+        ],
+        [
+          65.37,
+          23.04
+        ],
+        [
+          65.37,
+          20.42
+        ],
+        [
+          70.52,
+          20.42
+        ],
+        [
+          70.5,
+          41.97
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -74.73,
+            40.39
+          ],
+          [
+            -74.58,
+            21.36
+          ],
+          [
+            65.37,
+            23.04
+          ],
+          [
+            65.37,
+            20.42
+          ],
+          [
+            70.52,
+            20.42
+          ],
+          [
+            70.5,
+            41.97
+          ]
+        ],
+        [
+          [
+            -75.75,
+            11.6
+          ],
+          [
+            -74.91,
+            -35.04
+          ],
+          [
+            -52.91,
+            -34.64
+          ],
+          [
+            -53.75,
+            12.03
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.83,
+      "basis": "Cover only the west and north museum roofs inside the campus, following both parts where HD tile edges clip a building. Keep the small detached east building, the exterior buildings and all road space."
+    },
+    "bounds": [
+      72.79508425,
+      21.16906351,
+      72.7961097,
+      21.17048295
+    ],
+    "groundModelY": 2.34,
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -91,71 +188,71 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The internal use of each range, entrance details, covered stairs, windows and finishes are estimates. The southern roof envelope is approximate to one 10 m pixel.",
+    "The exterior represents the three main volumes. The small detached eastern building is left to the map. No exposed planetarium dome is assumed."
   ],
   "qaCameras": [
     {
-      "name": "city-light-glazed-front",
+      "name": "city-light-front",
       "position": [
-        92,
-        38,
-        108
-      ],
-      "lookAt": [
-        0,
-        10,
-        7
-      ],
-      "fov": 48
-    },
-    {
-      "name": "forecourt-and-orange-stair",
-      "position": [
-        8,
-        6,
-        62
+        89,
+        42,
+        134
       ],
       "lookAt": [
         0,
         11,
-        16
+        12
       ],
-      "fov": 57
+      "fov": 48
     },
     {
-      "name": "low-museum-wings",
+      "name": "approach",
       "position": [
-        -106,
-        84,
-        -103
+        6,
+        7,
+        72
+      ],
+      "lookAt": [
+        -1,
+        10,
+        37
+      ],
+      "fov": 48
+    },
+    {
+      "name": "gallery-court",
+      "position": [
+        -103,
+        62,
+        -135
       ],
       "lookAt": [
         0,
-        8,
-        0
+        9,
+        5
       ],
-      "fov": 47
+      "fov": 49
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    125.20000076293945,
-    22.540000915527344,
-    83
+    141.57999420166016,
+    21.3799991607666,
+    79.70999908447266
   ],
   "actualBounds": {
     "min": [
-      -63.5,
+      -72.12999725341797,
       0,
-      -42
+      -34.5099983215332
     ],
     "max": [
-      61.70000076293945,
-      22.540000915527344,
-      41
+      69.44999694824219,
+      21.3799991607666,
+      45.20000076293945
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +278,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2742,
-    "vertices": 5484,
+    "triangles": 7344,
+    "vertices": 14688,
     "materials": 5,
-    "bytes": 233552,
-    "sha256": "sha256:5f668485098cc23c896ed3a5b3e391fd0f6c1111348e92a8b23f2761807300dc"
+    "bytes": 620168,
+    "sha256": "sha256:db01e07f325489f59fdbac53d981f2a5fb5c35274db7802711644c962158629e"
   }
 }

@@ -1,0 +1,407 @@
+{
+  "id": "sloss_furnaces",
+  "planId": "sloss_furnaces",
+  "title": "Sloss Furnaces",
+  "assetId": "molen.worldgen.structure.sloss_furnaces",
+  "wikidataId": "Q7541393",
+  "category": "industrial_site",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.7916,
+    "latitude": 33.52045
+  },
+  "visualBrief": "The ironworks of 1882 to 1971 beside the railway in Birmingham, a National Historic Landmark: two blast furnaces of 1927 and 1928 with ringed iron shafts, flared charging floors, sheave wheels, inclined skip hoists, downcomers and dust catchers; two groups of six domed hot blast stoves; ten iron stacks, black over olive brown; the brick blowing engine house of 1902 with its monitor roof, the power house of 1929 and two smaller houses; rows of boilers, gas washers and rust-red mains; two long open cast sheds on concrete walls; the stock trestle; and the silver water tank on four legs with SLOSS painted round it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dj/djf/sloss_furnaces/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.loc.gov/pictures/item/al0249/",
+    "https://commons.wikimedia.org/wiki/File:Blast_Furnace,_Sloss_Furnaces,_Birmingham_AL,_West_view_20160714_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2584_Sloss_Furnaces_National_Historic_Landmark.jpg",
+    "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2580_Sloss_Furnaces_National_Historic_Landmark.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sloss_Furnace_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sloss_Blast_Furnace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cowper_Stoves_(5375678118).jpg",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Sloss_Furnaces"
+  ],
+  "dimensions": [
+    {
+      "fact": "Places and heights over the yard at 189.08 m: stove domes 25.4 to 26.8 m, boiler stacks 33.4 to 35.4 m, tall boiler stack 44.7 m, hoist heads 38.2 m, frames over them 42 m, charging floors 28.5 m, water tank 33 m, cast shed ridges 16.2 m, engine house ridge 19.2 m and monitor 20.3 m, trestle deck 4.2 m",
+      "source": "USGS 3DEP airborne laser survey AL_11County_2_B23 (https://registry.opendata.aws/usgs-lidar/), gridded at 0.33 m"
+    },
+    {
+      "fact": "Furnace stacks 51.8 m high and 3.2 m across, stoves 5.7 to 6 m across, dust catchers 6 m, skip hoists 4.7 m wide, walkways, skirt roofs, off-takes, downcomers, lattice girders and shed bays of 4.57 m as drawn",
+      "source": "https://www.loc.gov/pictures/item/al0249/"
+    },
+    {
+      "fact": "First blown in 1882, furnaces rebuilt 1927 to 1928, closed 1971",
+      "source": "https://en.wikipedia.org/wiki/Sloss_Furnaces"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 189.08,
+    "anchor": [
+      -86.7916,
+      33.52045
+    ],
+    "heading": 0.471239,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -86.793473,
+      33.5194554,
+      -86.7899383,
+      33.5211584
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -195.6,
+          1
+        ],
+        [
+          -78,
+          -4.6
+        ],
+        [
+          -50,
+          -4.6
+        ],
+        [
+          -50,
+          -31
+        ],
+        [
+          -38,
+          -31
+        ],
+        [
+          -38,
+          -52.6
+        ],
+        [
+          -17.6,
+          -52.6
+        ],
+        [
+          -17.6,
+          -47
+        ],
+        [
+          22.6,
+          -47
+        ],
+        [
+          22.6,
+          -31
+        ],
+        [
+          48,
+          -31
+        ],
+        [
+          48,
+          -38
+        ],
+        [
+          64,
+          -38
+        ],
+        [
+          64,
+          -5
+        ],
+        [
+          163.6,
+          -5
+        ],
+        [
+          163.6,
+          18.6
+        ],
+        [
+          105,
+          18.6
+        ],
+        [
+          105,
+          46.6
+        ],
+        [
+          -121,
+          46.6
+        ],
+        [
+          -121,
+          23
+        ],
+        [
+          -194.4,
+          25
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The anchor lies in the yard before the blowing engine house; +X runs north-east along the works to furnace No. 1, +Z to the railway. The yard is graded level at 189.08 m; the far half of shed No. 2 and the trestle stand on the World's own slope."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dj/djf/sloss_furnaces/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82,
+        "metallic": 0.05
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "sheet": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.8,
+        "metallic": 0.05
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.05
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.05
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.05
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "railway-side",
+      "position": [
+        20,
+        14,
+        130
+      ],
+      "lookAt": [
+        -2,
+        17,
+        5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-south-west",
+      "position": [
+        -128,
+        15,
+        78
+      ],
+      "lookAt": [
+        -30,
+        17,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "yard-and-tank",
+      "position": [
+        51,
+        5,
+        -60
+      ],
+      "lookAt": [
+        20,
+        17,
+        -6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-east-air",
+      "position": [
+        120,
+        58,
+        95
+      ],
+      "lookAt": [
+        10,
+        12,
+        2
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "Small pipes, valves, burners and most ladders are left out, and the machines inside the engine house and the boilers are not modeled.",
+    "The second tall boiler stack and both furnace stacks return no laser points: their places come from photographs, the orthophoto and the drawings, their heights from the first stack and the drawings.",
+    "The yard is one level; the cinder mounds beside shed No. 1 and the pits under the trestle are not shown.",
+    "Modern sculptures on the grounds, the visitor center, the parking and the First Avenue viaduct are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -193.50657653808594,
+      -1.8913685083389282,
+      -50.81999969482422
+    ],
+    "max": [
+      161.60000610351562,
+      51.20000076293945,
+      44.79999923706055
+    ]
+  },
+  "size": [
+    355.10658264160156,
+    53.09136927127838,
+    95.61999893188477
+  ],
+  "mesh": {
+    "triangles": 61378,
+    "vertices": 121512,
+    "materials": 5,
+    "bytes": 5114252,
+    "sha256": "sha256:73096421f9977292410c8c482a1b0d9664510a4513dda72d0ab4ef7b0ca00362"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

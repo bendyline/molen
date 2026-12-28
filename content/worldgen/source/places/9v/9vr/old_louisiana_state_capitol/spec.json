@@ -1,0 +1,340 @@
+{
+  "id": "old_louisiana_state_capitol",
+  "planId": "old_louisiana_state_capitol",
+  "title": "Old Louisiana State Capitol",
+  "assetId": "molen.worldgen.structure.old_louisiana_state_capitol",
+  "wikidataId": "Q7084390",
+  "category": "capitol",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -91.1890681,
+    "latitude": 30.4465941
+  },
+  "visualBrief": "The white castellated Gothic statehouse of 1852 on its bluff over the Mississippi at Baton Rouge, designed by James Dakin and raised by William Freret in 1882. Two octagonal towers hold the river front and two square towers the town front, each pair with a deep arched doorway and a great traceried window between them. A taller cross block projects north and south with square corners, and the arcaded storey over the rotunda, with its interlaced pointed arches, stands above everything. Battlements, bands of quatrefoils, label mouldings and copper roofs run all round, and a long brick stair goes down the bluff.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vr/old_louisiana_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Louisiana_Old_State_Capitol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Louisiana_state_capitol,_west_side.jpg",
+    "https://commons.wikimedia.org/wiki/File:2010-06-07_-_100L2929.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baton_Rouge_Old_Capitol_1986.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Old_Louisiana_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped building: 59 m long (east to west), 41.4 m across the cross block, octagonal towers 7.1 m across the flats, square east towers 7.4 by 7.9 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1847 to 1852 to designs by James H. Dakin; gutted by fire in 1862; rebuilt 1880 to 1882 by William A. Freret, who added a storey and the stained glass dome",
+      "source": "https://en.wikipedia.org/wiki/Old_Louisiana_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 17.5,
+    "anchor": [
+      -91.1890681,
+      30.4465941
+    ],
+    "heading": 0.02083,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -91.1894095,
+      30.4463866,
+      -91.1887421,
+      30.4468016
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -32.5,
+          -13
+        ],
+        [
+          -24.5,
+          -13
+        ],
+        [
+          -24.5,
+          -16.5
+        ],
+        [
+          -12.5,
+          -16.5
+        ],
+        [
+          -12.5,
+          -22.8
+        ],
+        [
+          12.5,
+          -22.8
+        ],
+        [
+          12.5,
+          -14
+        ],
+        [
+          31,
+          -14
+        ],
+        [
+          31,
+          14
+        ],
+        [
+          12.5,
+          14
+        ],
+        [
+          12.5,
+          22.8
+        ],
+        [
+          -12.5,
+          22.8
+        ],
+        [
+          -12.5,
+          16.5
+        ],
+        [
+          -24.5,
+          16.5
+        ],
+        [
+          -24.5,
+          13
+        ],
+        [
+          -32.5,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184887721777 in the zoom-15 tiles)",
+    "notes": "The middle of the cross block stands at the anchor; the river front faces -X. The site is graded level under the building; the stair follows the slope of the bluff west of it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9v/9vr/old_louisiana_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest",
+      "position": [
+        -52,
+        8,
+        48
+      ],
+      "lookAt": [
+        -2,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "river-front",
+      "position": [
+        -72,
+        5,
+        -6
+      ],
+      "lookAt": [
+        -10,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "town-front",
+      "position": [
+        72,
+        14,
+        34
+      ],
+      "lookAt": [
+        4,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rotunda",
+      "position": [
+        -34,
+        52,
+        50
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs against the mapped widths, to about 0.5 m.",
+    "The two long sides are drawn alike; the drainpipes, the lamps and the iron fence of the grounds are left out.",
+    "Tracery is simplified to mullions, arches and one roundel per window, and the quatrefoils of the friezes to four-armed panels.",
+    "The town front is read from one photograph of 1986."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -62,
+      -5.5,
+      -21.030000686645508
+    ],
+    "max": [
+      29.329999923706055,
+      33.599998474121094,
+      21.030000686645508
+    ]
+  },
+  "size": [
+    91.32999992370605,
+    39.099998474121094,
+    42.060001373291016
+  ],
+  "mesh": {
+    "triangles": 36471,
+    "vertices": 72785,
+    "materials": 4,
+    "bytes": 3060616,
+    "sha256": "sha256:f2565fe7da093cfb97cee619825f2ad8f81955f93ba71787b05f53c3c69d75b9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

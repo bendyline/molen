@@ -92,62 +92,66 @@ function fenestration(out, x, y, z, w, h, detail, faceSign) {
   }
 }
 
+// The official one-storey way is a stepped cross inside the service loop.
+// Use a shallow hip over each range and a small canopy on the approach axis.
 function office(out, detail) {
-  box(out, 'concrete', [-25.55, 0, -16.4], [25.55, 0.18, 17.8], gray);
-  box(out, 'walls', [-24.1, 0.17, -14.7], [24.1, 6.02, 10.3], ivory);
-  box(out, 'walls', [-23.1, 5.91, -13.8], [23.1, 6.54, 9.48], paint);
-  box(out, 'limestone', [-24.31, 5.51, -14.9], [24.31, 5.87, 10.62], lip);
-  box(out, 'walls', [-23.89, 6.35, -14.43], [23.89, 6.84, 10.06], ivory);
-  hippedRoof(out, -23.73, 23.73, -14.23, 9.92, 6.65, 7.73);
-
-  box(out, 'walls', [-19.65, 0.202, 9.94], [-7.23, 5.02, 11.36], paint);
-  box(out, 'walls', [7.23, 0.202, 9.94], [19.65, 5.02, 11.36], paint);
-  box(out, 'limestone', [-8.37, 5.37, 9.84], [8.37, 6.92, 15.73], tan);
-  box(out, 'limestone', [-8.69, 6.61, 9.75], [8.69, 7.12, 16.09], lip);
-  box(out, 'walls', [-6.85, 6.45, 10.23], [6.85, 7.64, 14.68], ivory);
-  box(out, 'concrete', [-8.12, 0.18, 9.82], [8.12, 0.79, 15.62], gray);
-  for (const x of [-7.17, 7.17]) {
-    box(out, 'limestone', [x - 0.49, 0.73, 14.03], [x + 0.49, 5.6, 14.98], tan);
-    if (detail) {
-      box(out, 'limestone', [x - 0.64, 0.75, 13.88], [x + 0.64, 1.03, 15.13], lip);
-      box(out, 'limestone', [x - 0.66, 5.14, 13.86], [x + 0.66, 5.54, 15.13], lip);
-    }
-  }
-
-  for (const x of [-5.05, -2.55, 0, 2.55, 5.05]) {
-    fenestration(out, x, 0.82, 10.312, 2.18, 3.77, detail, 1);
-  }
-  for (const side of [-1, 1]) {
-    for (const x of [8.98, 12.12, 15.24, 18.36])
-      fenestration(out, side * x, 1.85, 11.371, 1.76, 2.34, detail, 1);
-    fenestration(out, side * 21.72, 1.9, 10.32, 2.17, 2.56, detail, 1);
-  }
-  for (const x of detail
-    ? [-20, -15.55, -11.15, -6.8, -2.25, 2.25, 6.8, 11.15, 15.55, 20]
-    : [-18.6, -11.15, -3.7, 3.7, 11.15, 18.6]) {
-    fenestration(out, x, 1.86, 14.711, 2.12, 2.3, detail, -1);
-  }
-  const stairs = detail ? 6 : 3;
-  for (let i = 0; i < stairs; i++) {
-    box(out, 'concrete', [-6.4, 0.171, 15.57], [6.4, 0.28 + 0.086 * i, 17.68 - i * 0.31], gray);
-  }
-  if (detail) {
-    const faceZ = 16.12;
-    face(
+  function range(a, b, c, d, y) {
+    box(out, 'concrete', [a, 0, b], [c, 2.95, d], gray);
+    box(out, 'walls', [a + 0.04, 2.92, b + 0.04], [c - 0.04, y, d - 0.04], ivory);
+    box(out, 'limestone', [a - 0.12, y - 0.25, b - 0.12], [c + 0.12, y + 0.01, d + 0.12], lip);
+    box(out, 'roof', [a - 0.25, y, b - 0.25], [c + 0.25, y + 0.11, d + 0.25], tin);
+    hippedRoof(
       out,
-      'limestone',
-      [
-        [-5.8, 5.89, faceZ],
-        [5.8, 5.89, faceZ],
-        [5.8, 6.31, faceZ],
-        [-5.8, 6.31, faceZ],
-      ],
+      a - 0.24,
+      c + 0.24,
+      b - 0.24,
+      d + 0.24,
+      y + 0.09,
+      y + 0.09 + Math.min(1.58, (d - b) * 0.132),
+    );
+  }
+  range(-18.6, -3.82, 20.38, 7.5, 6.83);
+  range(-7.48, -11.14, 6.85, -3.73, 6.61);
+  range(6.81, -8.1, 17.23, -3.78, 6.49);
+  range(-11, -17.37, 6.83, -11.03, 6.37);
+  range(-12.25, 7.48, 11.19, 13.36, 6.55);
+  range(-6.9, 13.26, 4.64, 18.48, 6.72);
+  box(out, 'concrete', [-6.85, 2.11, 18.42], [4.58, 2.93, 20.13], gray);
+  box(out, 'walls', [-7, 6.03, 18.41], [4.7, 6.68, 21.4], paint);
+  for (const x of [-6.22, -3.38, 1.09, 3.96]) {
+    box(out, 'limestone', [x - 0.26, 2.91, 19.46], [x + 0.26, 6.11, 20], lip);
+    if (detail) box(out, 'concrete', [x - 0.36, 2.92, 19.34], [x + 0.36, 3.31, 20.08], tan);
+  }
+  for (let j = 0; j < 4; j++)
+    box(
+      out,
+      'concrete',
+      [-5.89 - 0.13 * j, 2.09, 20.1 + j * 0.34],
+      [3.58 + 0.13 * j, 2.84 - 0.17 * j, 20.5 + j * 0.34],
       gray,
     );
-    box(out, 'limestone', [-0.66, 6.76, 15.87], [0.66, 7.2, 16.125], tan);
+  fenestration(out, -1.12, 3.05, 18.46, 2.9, 2.81, detail, 1);
+  if (!detail) return;
+  for (const [z, centers] of [
+    [18.46, [-4.7, 2.54]],
+    [13.34, [-9.57, 7.93]],
+    [7.48, [-15.37, 13.76, 17.63]],
+    [-17.35, [-8.08, -4.25, -0.36, 3.64]],
+    [-8.08, [9.27, 13.85]],
+    [-3.8, [-15.81, -11.32]],
+  ]) {
+    const sign = Math.sign(z);
+    for (const x of centers)
+      fenestration(out, sign * x, 3.87, Math.abs(z), 1.78, 1.75, detail, sign);
+  }
+  for (const x of [-18.58, 20.36]) {
+    for (const z of [-1.12, 2.06, 5.36]) {
+      box(out, 'glazing', [x - 0.05, 3.9, z - 0.92], [x + 0.05, 5.67, z + 0.92], dark);
+      if (detail === 2)
+        box(out, 'limestone', [x - 0.09, 3.77, z - 1], [x + 0.09, 3.91, z + 1], lip);
+    }
   }
 }
-
 export const buildSkyline = (out) => office(out, 0);
 export const buildDistrict = (out) => office(out, 1);
 export const buildMaster = (out) => office(out, 2);

@@ -1,0 +1,274 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.old_louisiana_state_capitol",
+  "inputHash": "sha256:8adf5780d44a0a1c0026741235b65420edba892c21739878e1b777de183d2389",
+  "sourceHash": "sha256:f2565fe7da093cfb97cee619825f2ad8f81955f93ba71787b05f53c3c69d75b9",
+  "runtimeHash": "sha256:16856a270f31e9c25eb131d2c630fa4dca993d4cac19f7a5483c110b5a95306a",
+  "placementHash": "sha256:118d6c47210cec87ec7a51a93fa6b3ff1e0b50cfbe8cf02d393db8e0c33ca38c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "old.louisiana.state.capitol",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "old.louisiana.state.capitol",
+    "title": "Old Louisiana State Capitol",
+    "asset": "molen.worldgen.structure.old_louisiana_state_capitol",
+    "anchor": [
+      -91.1890681,
+      30.4465941
+    ],
+    "heading": 0.02083,
+    "datum": "sea-level",
+    "elevation": 17.5,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q7084390",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -32.5,
+          -13
+        ],
+        [
+          -24.5,
+          -13
+        ],
+        [
+          -24.5,
+          -16.5
+        ],
+        [
+          -12.5,
+          -16.5
+        ],
+        [
+          -12.5,
+          -22.8
+        ],
+        [
+          12.5,
+          -22.8
+        ],
+        [
+          12.5,
+          -14
+        ],
+        [
+          31,
+          -14
+        ],
+        [
+          31,
+          14
+        ],
+        [
+          12.5,
+          14
+        ],
+        [
+          12.5,
+          22.8
+        ],
+        [
+          -12.5,
+          22.8
+        ],
+        [
+          -12.5,
+          16.5
+        ],
+        [
+          -24.5,
+          16.5
+        ],
+        [
+          -24.5,
+          13
+        ],
+        [
+          -32.5,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -91.1894095,
+      30.4463866,
+      -91.1887421,
+      30.4468016
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/ (building 35184887721777 in the zoom-15 tiles)",
+    "note": "The middle of the cross block stands at the anchor; the river front faces -X. The site is graded level under the building; the stair follows the slope of the bluff west of it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (building 35184887721777 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:58261bd240900a7149bf7716546a455ac1e8f9ece4412687c0befaa16512d45e",
+  "fixtureHash": "sha256:deb9f22d7531cf3c8befa739ce52a220819cb376d1035c7fe0cbcf2acd8324a7",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:24fe5226eb52b6939580c66e96256ed87f52b717d7c04817cbf5242b539571e1",
+      "camera": {
+        "eye": [
+          0,
+          1067.5,
+          0
+        ],
+        "look": [
+          0,
+          17.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:ac8b01793998d46720c28034a067740f4b8cd0b39a67aca448b94ecd46cd4fe7",
+      "camera": {
+        "eye": [
+          53.99638228846863,
+          57.12339893341064,
+          87.4844151889701
+        ],
+        "look": [
+          -16.33145637868027,
+          31.94799934387207,
+          0.34023344562984037
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:22155e29d2ba1ad80605b2d3837e39183214f5a79b45f4f465ea078a2cf7005d",
+      "camera": {
+        "eye": [
+          -84.18630671884104,
+          59.37159858703613,
+          -99.64444248208258
+        ],
+        "look": [
+          -16.33145637868027,
+          27.57999954223633,
+          0.34023344562984037
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:2e58ea0ce3f34af637d9187048dd3149174e6e686ae3ffb61e9f3aec0cb3c983",
+      "camera": {
+        "eye": [
+          -50.98895159816759,
+          25.5,
+          49.07266871609617
+        ],
+        "look": [
+          -1.9995661267880713,
+          31.5,
+          0.041656987430094446
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:c40e61e5f38c34df35055d9c2672b399c6619af2feb71715a8ae1f355bb2cf7f",
+      "camera": {
+        "eye": [
+          -72.10935152666084,
+          22.5,
+          -4.499046832880814
+        ],
+        "look": [
+          -9.997830633940357,
+          30.5,
+          0.20828493715047222
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 186,
+    "resolution": 137,
+    "buildingPieces": 8,
+    "removedBuildingIds": [
+      35184887721777
+    ],
+    "identifiedFeatures": [
+      35184887721777
+    ],
+    "bottomRanges": [
+      [
+        -0.854156573724822,
+        -0.7133410008076453,
+        -0.6929276380235478
+      ],
+      [
+        0.5046258786624094,
+        0.5535038091235265,
+        0.5630443592347092
+      ]
+    ],
+    "baseVertices": 939,
+    "modelMin": 12,
+    "modelMax": 51.099998474121094,
+    "grades": [
+      {
+        "name": "louisiana-state-capitol-site",
+        "hash": "sha256:c09a4f4529d4e0deb134dd39f0ec153fcae703575a2c065de3670128fc8f100e"
+      },
+      {
+        "name": "old-louisiana-state-capitol-site",
+        "hash": "sha256:290e41d4b83ab236dbb71e7ad78083ad701e8ce36bf7ddaf962217fc177d81de"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2020-3368",
+      "hash": "sha256:2baa0868a8368d2af346bc7a39d6afdd4578cc2325dd2849db5d929cedcc670e"
+    },
+    {
+      "path": "hd-15-8083-13472",
+      "hash": "sha256:4264fe3d16a7b1ad6d5075f209d0e707d536ec81e8b8fd5744eec7fa385e73f7"
+    },
+    {
+      "path": "14-4041-6736.png",
+      "hash": "sha256:c15cab692a1807d0962b36c3c428d06bee2628510fd59c521b10799e8d80682c"
+    }
+  ],
+  "notes": "The plan clears one cross-shaped footprint. The long stair descends west toward the river. Its lower end enters the graded viewer slope by about 70 cm. The separate regional grid runs about 56 cm lower than the deepest stair base there, so the stair fit is specific to the viewer terrain."
+}

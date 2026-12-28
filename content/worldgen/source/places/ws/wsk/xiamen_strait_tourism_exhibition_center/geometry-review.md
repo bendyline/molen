@@ -1,16 +1,7 @@
-# Xiamen Strait Tourism and Exhibition Center geometry review
+# Xiamen Strait Tourism and Exhibition Center site review
 
-Reviewed December 1, 2026. Inspected seven offline views. The low rounded 2019 hall, staggered white horizontal facade ribbons, street glazing and dark rooflights read in oblique and street views. Rooflight boundary geometry and frontage seam positions are approximate. The venue is georeferenced independently of the neighboring pier, hotel and mall. Native footprint, terrain step fit and browser views remain pending.
+Orient the exhibition hall along the broad roof above the seafront on OSM way 905682726. Keep the hotel to the northeast separate.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 584 |
-| District | 2,198 |
-| Street | 3,562 |
-| Closeup | 5,288 |
+Follow the vertices of OSM way 905682726. Use three bands, about five meters to a layer, rising to a barrel crown at 23.9 m. The 10 m open scenes show a white tapering roof. Approximate the curtain wall with gray green glass and leave out individual glazing patterns that cannot be resolved.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Use the 89,529 m² Fliport venue building mapped at Island Ring East Road 2480. The official award source and architect depict the same white stepped 2019 venue. Nominal west-facing draft. Exact grounding and signed façade orientation require native data. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:2b783f701873f028a4cbe33fa7e9e8ffde4e43bc4b44865c3aa8c96c762d3e65`.
+The low terrain grid places the hall center below tide level. Estimate a 1.5 m dry forecourt between the shoreline and the higher ground to the north. See the [open sources and observations](reference-rights/sources.json) for the 26 December 2026 revision.

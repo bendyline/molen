@@ -1,4 +1,5 @@
 /** tottenham_hotspur_stadium: Tottenham Hotspur Stadium with silver shell, supported roof and distinctive south bank/tree atrium. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -69,9 +70,9 @@ function build(out, detail) {
   buildTottenhamStadium(emit, detail, r);
 }
 export const buildTottenhamSkyline = (o) => build(o, 0),
-  buildTottenhamDistrict = (o) => build(o, 1),
-  buildTottenhamStreet = (o) => build(o, 2),
-  buildTottenhamCloseup = (o) => build(o, 3);
+  buildTottenhamDistrict = layered((o) => build(o, 1)),
+  buildTottenhamStreet = layered((o) => build(o, 2)),
+  buildTottenhamCloseup = layered((o) => build(o, 3));
 export const tottenhamStudy = {
   id: 'tottenham_hotspur_stadium',
   key: 'tottenham_hotspur_stadium',
@@ -81,7 +82,7 @@ export const tottenhamStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: buildTottenhamCloseup,
+  build: (o) => build(o, 3),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

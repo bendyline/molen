@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
   nativePointSourcePath,
+  reviewedOrientationFrame,
   reviewedSourceMapFrame,
 } from '../scripts/reviewed-source-map-frame.mjs';
 
@@ -38,6 +39,61 @@ const fixture = (evidence = frame) => {
   };
 };
 describe('reviewed source-local geographic frame', () => {
+  it('binds a corrected axis to the original frame, placement report and mounted views', () => {
+    const digest = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+    const f = fixture({ ...frame, heading: 0.23 });
+    const originalFrame = f.frameBytes;
+    const frameBytes = Buffer.from(JSON.stringify({ ...frame, candidateId: 'tower' }));
+    f.spec.id = 'tower';
+    Object.assign(f.placement, { id: 'tower.placed', asset: 'tower.asset' });
+    f.sourceManifest.files.documents.push('map-frame-supplement.json', 'placement-report.json');
+    const placementHash = digest(JSON.stringify(f.placement));
+    const placementReport = Buffer.from(
+      JSON.stringify({
+        assetId: f.placement.asset,
+        placementId: f.placement.id,
+        placementHash,
+        status: 'passed',
+        groundContactVerified: true,
+      }),
+    );
+    const review = {
+      status: 'passed',
+      reviewedBy: 'Reviewer',
+      reviewedOn: '2026-12-26',
+      notes: 'Axis checked against the current outline.',
+      placementHash,
+      placementReportHash: digest(placementReport),
+      originalMapGeometryHash: digest(originalFrame),
+      mapGeometryHash: digest(frameBytes),
+      mapGeometrySource: 'map-frame-supplement.json',
+    };
+    const capture = {
+      placementHash,
+      footprintEvidenceHash: digest(frameBytes),
+      frames: [{ state: { placementId: f.placement.id, mode: 'geographic-flat-terrain' } }],
+    };
+    const evidence = {
+      ...f,
+      originalFrame,
+      frameBytes,
+      review,
+      placementHash,
+      placementReport,
+      capture,
+    };
+    expect(reviewedOrientationFrame(evidence)?.heading).toBe(frame.heading);
+    for (const change of [
+      { placementHash: 'changed' },
+      { originalFrame: frameBytes },
+      { frameBytes: originalFrame },
+      { placementReport: Buffer.from('{}') },
+      { geographicReviewed: false },
+      { capture: { ...capture, frames: [] } },
+      { capture: { ...capture, footprintEvidenceHash: digest(originalFrame) } },
+    ])
+      expect(reviewedOrientationFrame({ ...evidence, ...change })).toBeUndefined();
+  });
   it('binds a named monitoring structure without a Wikidata item to its exact native record', () => {
     const node = {
         type: 'node',

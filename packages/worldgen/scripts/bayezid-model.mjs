@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -864,10 +865,20 @@ function build(target, d) {
       );
     }
 }
+const LAYERS = { grade: 0, over: ['paving', 'roof', 'trim', 'glass', 'red', 'gold'] };
 export const buildBayezidSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
-  buildBayezidDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
-  buildBayezidStreet = outward((o) => build(o, 2)),
-  buildBayezidCloseup = outward((o) => build(o, 3));
+  buildBayezidDistrict = layered(
+    outward((o) => build(o, 1), { maxTriangles: 4000 }),
+    LAYERS,
+  ),
+  buildBayezidStreet = layered(
+    outward((o) => build(o, 2)),
+    LAYERS,
+  ),
+  buildBayezidCloseup = layered(
+    outward((o) => build(o, 3)),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const bayezidStudy = {
   id: 'bayezid_ii_mosque',

@@ -2,7 +2,15 @@
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.amsterdam_central_station",
   "inputHash": "sha256:03e7c2c6f77e58a5e558a058e97113cf8ee97194882b932363a614bffa49ae37",
-  "placementHash": "sha256:be18c944364bd150b673b4aafe4b8a3a87838ee055478e4fc94d81482140a82e",
+  "sourceHash": "sha256:8675f2d5822e28095ccd98e1847e435b53fed2ca00be37b1e797f25261f21623",
+  "runtimeHash": "sha256:7185caae8d759231ff97ce0714bec0a7828c0be3c827cb8855f4782349f06445",
+  "placementHash": "sha256:261befba96815932f09e9538724cec5416ffe5a540463a86eb8ba4617d90d023",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "amsterdam.central.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "amsterdam.central.station",
     "title": "Amsterdam Centraal",
@@ -13,7 +21,7 @@
     ],
     "heading": -0.527745172942,
     "datum": "sea-level",
-    "elevation": 6,
+    "elevation": 3.6,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q50719",
@@ -1297,5 +1305,178 @@
     "source": "https://www.openstreetmap.org/way/57856845",
     "note": "The clock and wind-indicator frontage faces Stationsplein. The four mapped arched roofs and bus canopy extend toward the IJ. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Applied the Amsterdam town-level rule to the sampled grids before rendering, with terrain clamped to 2.6–3.6 m and the canal mesh set to 2.15 m. Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Sampled Qualla World z13 and Terrarium z14 on separate 385 by 385 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. The comparison clips polygons to the preview grid. They omit multi-tile water staging.",
+  "checks": {
+    "previousPlan": {},
+    "siteGrades": [],
+    "support": {
+      "runtimeHash": "sha256:7185caae8d759231ff97ce0714bec0a7828c0be3c827cb8855f4782349f06445",
+      "datum": 3.6,
+      "spacing": 0.5,
+      "edgeCells": 4068,
+      "edgeStats": [
+        -4.2,
+        5.1,
+        8.25,
+        8.25,
+        18.74,
+        22.27
+      ],
+      "withinOneMeter": [
+        -4.2,
+        4.09,
+        8.25,
+        8.25,
+        8.25,
+        11.98
+      ],
+      "above12cm": 2818
+    },
+    "impact": {
+      "radius": 0,
+      "landmarks": [],
+      "water": {
+        "sampled": 16,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 274,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "sampled": 250,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 627,
+    "corrected": {
+      "foundationPlanet": [
+        -4.197695255279541,
+        -3.3799865543842316,
+        -0.03343760967254639
+      ],
+      "foundationRegional": [
+        -4.197695255279541,
+        -3.3799865543842316,
+        -0.03343760967254639
+      ],
+      "base": 3.6,
+      "baseR": 3.6,
+      "structure": 3.6,
+      "modelMin": -1.597725749015808,
+      "modelMax": 38.519996643066406,
+      "planetGaps": [
+        -4.197695255279541,
+        -3.3799865543842316,
+        -0.03343760967254639
+      ],
+      "regionalGaps": [
+        -4.197695255279541,
+        -3.3799865543842316,
+        -0.03343760967254639
+      ],
+      "baseVertices": 3785,
+      "mappedParts": 86,
+      "nearby": 250
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:aa0a7cbe49d1aaf8bc4d88701d283dc754db7936994db42dc4b8078ed12861cc",
+    "waterFixtureHash": "sha256:0607528882fc2f6f7d5d622975c1627a269887f538691b6767078d279ef7af4f",
+    "inspected": [
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:52bb546689b68417b964d3a19128026eebfb4caa67ca691dbe2e201536f6aa6c"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:77972e358d033419a360149d5179560995201337464239cf6bc73e24680548df"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:3a3973eea8ebe5fde626724698ccc746d573e29b2738e6fb093371c75ad37c3c"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:cc777dae85637180ea4c69df414905886eb89c48dda998a02977e092763a012b"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:504bf58bfcd8cc89c7dafd5a86125c9991f7434edaddf082a51d5605b419e797"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:452f77ae679e09f10be4260f3714d281b87bb2e7a20bff2481b0d2c5f9360c08"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:5014cac655f2e69d4141292aead719d1490c7c537575965cd223c1014a3f4a9d"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16829-10767",
+        "hash": "sha256:2bb61c6367a71ea461af44c366ecd7e7fc0dcdc0aac8e8848a984ebc1b4289ae"
+      },
+      {
+        "path": "hd-15-16830-10767",
+        "hash": "sha256:abd2349f364d81a3def01997bd2e64de449265449b2b4d3e678638d099560a04"
+      },
+      {
+        "path": "world-13-4207-2691",
+        "hash": "sha256:d04a8333c92b9a4f2d81bd3617f0ce22cc2948fa157a347322e07417b3bfdb71"
+      },
+      {
+        "path": "terrarium-14-8414-5383",
+        "hash": "sha256:72c4f68c2f48f3fc5123d2eb124f8dc032dd9aa1adee696fd02d4d2465542de7"
+      },
+      {
+        "path": "terrarium-14-8415-5383",
+        "hash": "sha256:55f82b61e3e21a4bd41623ddbf8c70eebe6c6d6b1838eed9948d5ef8f7d99b80"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "path": "content/earth/terrain/level-ground.json",
+        "hash": "sha256:0e2cc6d710366f8e13cc2ac030cb5af8f6c3c590e832c2bc22defba77c579116",
+        "url": "https://service.pdok.nl/rws/ahn/wcs/v1_0",
+        "attribution": "PDOK AHN and the retained Amsterdam level-ground calibration",
+        "license": "Dutch open elevation data",
+        "used": "Terrarium holds the middle of the city at 7 to 13 m, a hill of roofs and elms that falls to 3.4 m by 3 km out. The national lidar model (AHN, half-metre bare earth) has its streets at 0.8 m, half of them between 0.5 and 1.3 m, and the canals stand at NAP -0.4 m: 1.2 to 1.7 m below their quays. The canals meet the IJ, so they are drawn at the sea's surface, 2.15 m, and the streets are held 1.45 m above that.",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "The clocks and red brick frontage face Stationsplein. The mapped tracks pass beneath the series of vaulted roofs and the glass bus canopy follows the IJ. The Amsterdam street datum of 3.6 m seats the entrance arcade and the fine posts beneath the bus canopy. All 1,030 distinct low points sampled across the foundation reach the levelled ground on both terrain sources. High edge samples belong to the projecting canopies, raised platforms and open arches. The canal and ferry side stay clear without a separate site grade."
 }

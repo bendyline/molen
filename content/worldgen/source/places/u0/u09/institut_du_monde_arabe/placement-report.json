@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.institut_du_monde_arabe",
   "inputHash": "sha256:f330a5e987a64218f773552d1cc64dc9a961c828d99a2d885f0326be180072c5",
+  "sourceHash": "sha256:f29f14b71cc27c1ad40cac686d527f4b35318e6476f8bb933d7912382acfad14",
+  "runtimeHash": "sha256:410b1d619e48ba012ab446bfe40f59ef8b7156034820866c314d7effa78baad0",
   "placementHash": "sha256:d6a65956a75d0077bd3c3409abd1dc3546dc16199a07f99729069286c09f272e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "institut.du.monde.arabe",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "institut.du.monde.arabe",
     "title": "Institut du monde arabe",
@@ -69,5 +77,165 @@
     "source": "https://www.openstreetmap.org/way/22870791",
     "note": "The origin lies in the cleft between the two wings; +Z faces the paved square. The site is graded level with that square. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:af38fe6d5c236c058a8367f3cfbfb0cf9539feb281f31053f3d93c1e9e38d6a6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:6cb3fb37f9f0424f15c7c400de782e967d3f3689f4ddcb4870b67cc93e28a395",
+          "camera": {
+            "eye": [
+              -68.64358638168281,
+              114.9362,
+              178.65876990201306
+            ],
+            "look": [
+              0,
+              38.92,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:a3284ed4d4ca6f0361fadce21ac1ef889739ae51529a45198da8f2539fe46a51",
+          "camera": {
+            "eye": [
+              0,
+              832,
+              0
+            ],
+            "look": [
+              0,
+              38.92,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ff20a1aae6263cd2fa93367be2d9fc7a316377291e29faecfc3f8d497e5cbeb3",
+          "camera": {
+            "eye": [
+              -68.64358638168281,
+              114.9362,
+              178.65876990201306
+            ],
+            "look": [
+              0,
+              38.92,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:086afc73cdb5568fe64aaf30cf0f4488376eb6691cb1efa7178fb23e1457190e",
+          "camera": {
+            "eye": [
+              68.64358638168281,
+              114.9362,
+              -178.65876990201306
+            ],
+            "look": [
+              0,
+              38.92,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:11a307aae59d522f0cb5c5f02b553798717b6285340b7e580e7fbd818b714831",
+    "base": 32,
+    "baseR": 32,
+    "structure": 32,
+    "contacts": [
+      {
+        "maxGap": -0.00003504753112792969,
+        "half": -1,
+        "probes": 83,
+        "below": 83,
+        "maxEmbed": 1.200035810470581,
+        "minY": 30.799999237060547
+      },
+      {
+        "maxGap": -0.00003504753112792969,
+        "half": 1,
+        "probes": 85,
+        "below": 85,
+        "maxEmbed": 1.200035810470581,
+        "minY": 30.799999237060547
+      }
+    ],
+    "planetGaps": [
+      -1.200035810470581,
+      -1.200035810470581,
+      -0.00003504753112792969
+    ],
+    "regionalGaps": [
+      -1.200035810470581,
+      -1.200035810470581,
+      -0.00003504753112792969
+    ],
+    "grades": [
+      {
+        "name": "Institut du monde arabe, Paris",
+        "hash": "sha256:fdabfa2b74f0a3306ccfd41ff9c2a9cb9e87d1e656aefc7fa27abcd097aa347a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16598-11274",
+      "hash": "sha256:2c844eeea0f88420d6209622e164576c796006bcf64c58f9b1e66bd891f4761c"
+    },
+    {
+      "path": "world-13-4149-2818",
+      "hash": "sha256:1ba7ac4e21d82778c0946b99beb68f4d5595004c7c6f887a44abe8d573779a3d"
+    },
+    {
+      "path": "terrarium-14-8299-5637",
+      "hash": "sha256:f66a5939701f8da1b6acbec8196d060753752afcc34c7a8ca418d20d3aad3214"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Institut du monde arabe. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The straight front follows the open square. The bow of the north wall follows the curving street and the narrow gap between ranges is visible in plan. All 168 low points meet the 32 m grade."
 }

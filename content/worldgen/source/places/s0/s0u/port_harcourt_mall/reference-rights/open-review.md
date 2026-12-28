@@ -28,3 +28,11 @@ Wikimedia Commons was searched for the name of the mall on 2026-12-24 and showed
 - The published terrain and the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (source-specific open-data terms), read 2026-12-25: 14.3 m at the front to 17 m at the north corner, 3 to 5 m above the laser heights.
 
 The site grade "Port Harcourt Mall" levels the ground at 15.1 m, the height of the drawn front street. The mall stands about 3 m above its real height, as the drawn streets around it do.
+
+## Daylight check, 2026-12-26
+
+The scenes are hazy and carry no reliable façade detail. The grey roof, unbroken pale service walls and teal glass are generic estimates. The entrance uses the parking side of the mapped mall. Contains modified Copernicus Sentinel data 2026. The 10 m true-colour samples were read on 2026-12-26 from [Sentinel-2 L2A COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) under the [Copernicus open use terms](https://dataspace.copernicus.eu/terms-and-conditions).
+
+- [S2B_32NKL_20261222_0_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/N/KL/2026/12/S2B_32NKL_20261222_0_L2A/TCI.tif)
+- [S2A_32NKL_20261219_1_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/N/KL/2026/12/S2A_32NKL_20261219_1_L2A/TCI.tif)
+- [S2A_32NKL_20261209_1_L2A](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/N/KL/2026/12/S2A_32NKL_20261209_1_L2A/TCI.tif)

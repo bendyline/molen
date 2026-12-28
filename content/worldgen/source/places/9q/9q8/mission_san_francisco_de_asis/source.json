@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mission_san_francisco_de_asis",
+  "kind": "static-structure",
+  "title": "Mission San Francisco de Asís",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mission_san_francisco_de_asis",
+        "output": "assets/places/9q/9q8/mission_san_francisco_de_asis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b24eaf067ed5c145104382de4d4b0f0aed4d82634b589df51894cebcd57be840"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mission_san_francisco_de_asis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { layered } from './layered-faces.mjs';
 /** Marina 101: developer plans, fabricator crown, and completed exterior photographs. */
 
 import { readFileSync } from 'node:fs';
@@ -709,13 +710,17 @@ export const buildMarina101ReviewedMaster = outward((out) => build(out, 'closeup
 export const buildMarina101Skyline = outward((out) => build(out, 'skyline'), {
   open: ['clear_glass'],
 });
-export const buildMarina101District = outward((out) => build(out, 'district'), {
-  open: ['clear_glass'],
-  maxTriangles: 4000,
-});
-export const buildMarina101Street = outward((out) => build(out, 'street'), {
-  open: ['clear_glass'],
-});
+export const buildMarina101District = layered(
+  outward((out) => build(out, 'district'), {
+    open: ['clear_glass'],
+    maxTriangles: 4000,
+  }),
+);
+export const buildMarina101Street = layered(
+  outward((out) => build(out, 'street'), {
+    open: ['clear_glass'],
+  }),
+);
 export const buildMarina101Closeup = outward((out) => build(out, 'closeup'), {
   open: ['clear_glass'],
   maxTriangles: 64000,

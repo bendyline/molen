@@ -80,7 +80,6 @@ function gorge(out, level) {
       }
     }
   }
-  if (level === 'skyline') return;
   // Close the cut slope below its overlap with the native ground. It can be
   // seen from below at the road grade where the original heightfield was high.
   for (const side of [0, vertices[0].length - 1]) {

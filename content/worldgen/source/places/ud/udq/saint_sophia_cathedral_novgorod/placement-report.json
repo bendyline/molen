@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.saint_sophia_cathedral_novgorod",
   "inputHash": "sha256:6fce915d53970312218f8bf2a9afdb1a1d3da56adc0b995e322edc304fc80fee",
+  "sourceHash": "sha256:dcc2f36392d1e95c9c60570e8909b34ebc95900891e9f19cdb0af5d3add0bcef",
+  "runtimeHash": "sha256:7e2360e8e4c453f646b5b1fceddc7009355cf5470635481683c00268dc6d7dce",
   "placementHash": "sha256:28fb12b1956b53206dd9fc61c2935dae9641a7c887c76930efb2b425da782b3e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "saint.sophia.cathedral.novgorod",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "saint.sophia.cathedral.novgorod",
     "title": "Cathedral of Saint Sophia, Novgorod",
@@ -69,5 +77,169 @@
     "source": "https://www.openstreetmap.org/way/27275126",
     "note": "The middle of the mapped plan stands at the anchor; +X runs to the apses. The site is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:72bdcfd6c4a48ad46ba7c043e3dca1bcbedfd3aaa6a36141f84996c07fc1306e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:2f51958bce22905a8e32a66c3613cd3f82f5872a88668890916398b2c9ca19fe",
+          "camera": {
+            "eye": [
+              -32.08947245316765,
+              97.925,
+              134.51437937141662
+            ],
+            "look": [
+              0,
+              43,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:4e61a19293da0ccdd2826606dd77b70b611ac68f5cd8ec8acccb39d0dcfb7efc",
+          "camera": {
+            "eye": [
+              0,
+              838,
+              0
+            ],
+            "look": [
+              0,
+              43,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c8fea91e57953cf9d6d707bb14794a915e2190f2c41826cd5b1f86175f86e001",
+          "camera": {
+            "eye": [
+              -32.08947245316765,
+              97.925,
+              134.51437937141662
+            ],
+            "look": [
+              0,
+              43,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0bdde3da4d0fc67accd006955fa0f119a0b9b4e5dddd78fa94daf2ad4ce7c0c8",
+          "camera": {
+            "eye": [
+              32.08947245316765,
+              97.925,
+              -134.51437937141662
+            ],
+            "look": [
+              0,
+              43,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:bd896587f4365cb7c6fb92cdd88049036e1c76cd8db53e43737b13e1f31b3f58",
+    "base": 38,
+    "baseR": 38,
+    "structure": 38,
+    "contacts": [
+      {
+        "maxGap": -1.5999860763549805,
+        "half": -1,
+        "probes": 124,
+        "below": 124,
+        "maxEmbed": 1.629988670349121,
+        "minY": 36.369998931884766
+      },
+      {
+        "maxGap": -1.5999860763549805,
+        "half": 1,
+        "probes": 423,
+        "below": 423,
+        "maxEmbed": 1.629988670349121,
+        "minY": 36.369998931884766
+      }
+    ],
+    "planetGaps": [
+      -1.629988670349121,
+      -1.5999860763549805,
+      -1.5999860763549805
+    ],
+    "regionalGaps": [
+      -1.629988670349121,
+      -1.5999860763549805,
+      -1.5999860763549805
+    ],
+    "grades": [
+      {
+        "name": "novgorod-saint-sophia",
+        "hash": "sha256:1e2ff62c1791ad0b25c4a4a48ecdc56485351759b7f21a8744b0d97c39bee84b"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-19230-9778",
+      "hash": "sha256:438e8b088236e4dfb3c4375c251ad7a4f00d56eda7c0a977dfdfb188601aa4af"
+    },
+    {
+      "path": "hd-15-19230-9779",
+      "hash": "sha256:4cfc461c54b53c53564b7934a355a6d0369a1e172812985c8383eab7960555c2"
+    },
+    {
+      "path": "world-13-4807-2444",
+      "hash": "sha256:afb78ca72960e392489325d4c44ed2ab9e9bfb473e922647d6468f8cf7373354"
+    },
+    {
+      "path": "terrarium-14-9615-4889",
+      "hash": "sha256:2583feb1b67c4716b7e2f688beb0b2a60908823a5dc2709214539d485451fa7c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Cathedral of Saint Sophia, Novgorod. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The approach and apses follow the angled OSM outline, with the chapels projecting east and the low adjoining building kept at the west corner. The existing court grade supports the whole church."
 }

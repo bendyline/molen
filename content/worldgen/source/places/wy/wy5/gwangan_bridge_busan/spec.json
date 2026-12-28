@@ -9,7 +9,7 @@
     "longitude": 129.12838,
     "latitude": 35.14568
   },
-  "visualBrief": "Double-deck main suspension crossing with cream portal pylons, paired main cables and immediate Warren truss approaches.",
+  "visualBrief": "Two narrow off-white portals, light grey cables, a darker blue-grey open truss and substantial rectangular concrete footings. Across the bay the deck reads as two slim parallel lines.",
   "size": [
     1628.4000244140625,
     121.5,
@@ -30,11 +30,11 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+X toward the Haeundae side; +Z toward the open bay",
-    "origin": "Approximate main-span midpoint at provisional sea level"
+    "origin": "Center of the suspension crossing at sea level"
   },
   "sourceFacts": [
-    "Busan Infrastructure Corporation documents the 900 m suspension section as 200 + 500 + 200 m, the 24 m wide double-deck, the 116.5 m pylon steel columns and the adjoining 360 m Warren truss on each side.",
-    "The operator's brochure describes the two main cables, hangers, two tower piers and two anchor blocks. A technical structural study shows the longitudinal elevation and both geographic sides."
+    "The 900 m crossing has a 500 m main span between two 200 m side spans. The trusses extend 360 m each way. Pylons rise 116.5 m and the road is 24 m wide.",
+    "Use the midpoint of opposite extremes of the bridge outline rounded to five decimals. The long northwest edge fixes the axis toward Haeundae. Each carriageway has its own tagged layer on the main span and the two approaches. Match the upper carriageway to the upper road surface and the lower one to the lower surface."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,10 +55,24 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/382760140",
+    "https://www.openstreetmap.org/way/580959059",
+    "https://www.openstreetmap.org/way/580959066",
+    "https://www.openstreetmap.org/way/580959067",
+    "https://www.openstreetmap.org/way/580959068",
+    "https://www.openstreetmap.org/way/382760156",
+    "https://www.openstreetmap.org/way/164606888",
     "https://www.bisco.or.kr/gwanganbridge/image/brochure/gwanganbridge_brochure.pdf#page=5",
-    "https://ishmii.org/wp-content/uploads/2010/07/SHMII3-SARS2.pdf#page=2",
-    "https://mapcarta.com/W382760140",
-    "https://www.yna.co.kr/view/AKR20190725090800051"
+    "https://commons.wikimedia.org/wiki/File:Gwang-an_Bridge_in_Busan,_Korea.JPG",
+    "https://commons.wikimedia.org/wiki/File:Gwangan_Bridge_from_Igidae_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_pier_of_Gwangan_bridge_DSK_1870.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gwangali_Panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Busan_White_Bridge_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gwangan_bridge_20180402_175314.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gwangan_Bridge_20200522_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gwangalli_Beach_and_Gwangan_Bridge_Busan.jpg",
+    "https://www.openstreetmap.org/way/1238722288",
+    "https://www.openstreetmap.org/way/1238722289"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -66,17 +80,17 @@
       129.12838,
       35.14568
     ],
-    "heading": 1.04,
+    "heading": 0.90478871,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W382760140",
+    "source": "https://www.openstreetmap.org/way/382760140",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named bridge way locates the principal crossing, while the route drawing and waterfront imagery establish its direction. The draft approximates the main-span midpoint. Surveyed pylon positions, exact main span azimuth, grade, water datum and approach joins remain pending."
+    "note": "Use the midpoint of opposite extremes of the bridge outline rounded to five decimals. The long northwest edge fixes the axis toward Haeundae. Each carriageway has its own tagged layer on the main span and the two approaches. Match the upper carriageway to the upper road surface and the lower one to the lower surface. Model zero follows sea level. The visible sea reaches 2.15 m in the staged terrain."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior reconstruction covers the 1,620 m suspension and immediate truss section. The 5,800 m road approach network requires independently mapped curved alignments and remains outside the authored model.",
-    "Water datum, navigation clearance, pylon footing, pier dimensions and full site alignment are provisional."
+    "Place pylons at half the stated main span either side of center. Take a quarter of the tower height as the approximate space below the first crosspiece and about a third of deck width as the vertical separation. Sweep a parabola between the saddles with a low point about one deck separation above the traffic. Restrict the model to the crossing and adjacent straight trusses.",
+    "Exterior approximation. The curving approaches remain stock roads. The waterline and deck levels are visual estimates."
   ],
   "qaCameras": [
     {
@@ -120,6 +134,48 @@
         0
       ],
       "fov": 60
+    },
+    {
+      "name": "lower-deck",
+      "position": [
+        -803,
+        44,
+        0
+      ],
+      "lookAt": [
+        -580,
+        43.2,
+        0
+      ],
+      "fov": 67
+    },
+    {
+      "name": "upper-deck",
+      "position": [
+        316,
+        51.95,
+        1
+      ],
+      "lookAt": [
+        231,
+        60,
+        0
+      ],
+      "fov": 69
+    },
+    {
+      "name": "waterline",
+      "position": [
+        -295,
+        5,
+        100
+      ],
+      "lookAt": [
+        -250,
+        27,
+        0
+      ],
+      "fov": 55
     }
   ],
   "runtimeLodOverlay": {
@@ -211,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 16368,
-    "vertices": 34144,
+    "triangles": 17184,
+    "vertices": 35776,
     "materials": 4,
-    "bytes": 1428384,
-    "sha256": "sha256:58341f3e96f15c6e09ab183afd98562b1c9a2500ea5d433dd96286ad4fa165fa"
+    "bytes": 1496928,
+    "sha256": "sha256:d618bf03562627a8780bad6f5a1a3eb5dde6e908cae590ced8d87cd930185b38"
   }
 }

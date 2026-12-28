@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.minar_e_pakistan",
   "inputHash": "sha256:2d345e904cee37ffdd5605c9cc61aaf08aa04ddf1710bf870a23d926e9a8d15f",
+  "sourceHash": "sha256:3c89df863ac746502abf2257064d2a403a44d766a915b05e1e9f690a7dd5e94d",
+  "runtimeHash": "sha256:2ab4afdd54999a69160c59e34586c1d6690ec235150c9a9a9986d3c4da7b36b1",
   "placementHash": "sha256:959970ee5fd8d41511848193bebf5b721430c84bbfb86697c74f3ca098a2e380",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "minar.e.pakistan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "minar.e.pakistan",
     "title": "Minar-e-Pakistan",
@@ -61,5 +69,213 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped tower; the platforms were not mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "minar.e.pakistan",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 3.00001,
+    "siteGrades": [
+      {
+        "name": "minar-e-pakistan-platform",
+        "elevation": 210.5,
+        "gradeHash": "sha256:fb9b91fa7f1171dc4372e47b9faf1230f946c5c4f4d7a265f56f918750a3ae05",
+        "basis": "The World's elevation runs from 200 to 221 m within 80 m of the tower, humps and hollows that the radar read from trees and the elevated road. The aerial photographs show the platform on a flat lawn at one level with the walks that lead to it. The ground under the platform and its paved walk is set at 210.5 m, the mean of the World's ground round its edge, and runs back to that ground over 36 m, ending at the shore of the pond to the south-east."
+      }
+    ],
+    "footprintWays": [
+      "way/842487188"
+    ],
+    "siteWidthMeters": 254,
+    "graded": {
+      "base": 210.5,
+      "baseR": 210.5,
+      "structure": 210.5,
+      "modelMin": 209.3000030517578,
+      "modelMax": 278.54998779296875,
+      "planetGaps": [
+        -1.2076218943993808,
+        -1.1999988555908203,
+        -0.1999988555908203
+      ],
+      "regionalGaps": [
+        -1.2076218943993808,
+        -1.1999988555908203,
+        -0.1999988555908203
+      ],
+      "baseVertices": 474,
+      "footings": [
+        -1.2076218943993808,
+        -1.1999988555908203,
+        -1.1904388265361376
+      ],
+      "highestPoint": [
+        -21.173179626464844,
+        -45.40602111816406
+      ],
+      "mappedParts": 0,
+      "nearby": 2
+    }
+  },
+  "fixtureHash": "sha256:10b7bab814f9898571a53b71a00edcf2f9639d10b1714724083e8ff4fc8f6c6e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23147-13350",
+      "hash": "sha256:77296692e523f14e26b58e5fc9a1f3d5799d44762b29b95a119592875f3a852e"
+    },
+    {
+      "path": "world-13-5786-3337",
+      "hash": "sha256:a160e9f51ce2f3f6c52c0fdf4a540c5c78843abe1ecae3eb01ca6b08158969f6"
+    },
+    {
+      "path": "terrarium-14-11573-6675",
+      "hash": "sha256:022edb8e34c1b134c2756c7a0fba2f110d32e8c18a5e499591cca7eb30f2ae40"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:91299cb70c5d45c7106f43b72b74318f619aaa1ef3078c0c76619727f48fdaa3",
+      "camera": {
+        "eye": [
+          0,
+          1260.5,
+          0
+        ],
+        "look": [
+          0,
+          210.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:5c9619fcb0f1984be9c72aa0a6558a336300e04c8b7ebbe8e454a7009c2e37b6",
+      "camera": {
+        "eye": [
+          -123,
+          302.5,
+          151
+        ],
+        "look": [
+          0,
+          239.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:aec62a0414cd61d02f7b7802f89cb944303ccd0124ff4a80e0734cdf401c284a",
+      "camera": {
+        "eye": [
+          123,
+          302.5,
+          -151
+        ],
+        "look": [
+          0,
+          239.5,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:64f9cbe56ed883f3657c3dcf2c763e6aa7fd5a3cae06e29c5e671dbdf90c0c44",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:32b5207675f38156238741b2576a8a73fbd2e1d0d7a4818255e9d65e8444a5ad",
+          "camera": {
+            "eye": [
+              -123,
+              302.5,
+              151
+            ],
+            "look": [
+              0,
+              239.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:5a93e0b88113da28f60a286f4b010530edd99298604b5b8c978302362cee4140",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:634aa851e60d7f6b9ecf0786f6b3da3ac384ab957a4f0ea57b44772623ab4a5d",
+          "camera": {
+            "eye": [
+              -123,
+              302.5,
+              151
+            ],
+            "look": [
+              0,
+              239.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:1e9bf162cfcaafeb940057fff9331b56da231e184e9433f53f3f7847bf7fa8cd",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:82f69f59464425c4a9eca661d2d98146bb9d3ccbf1557605df44f344f12e248a",
+          "camera": {
+            "eye": [
+              -123,
+              302.5,
+              151
+            ],
+            "look": [
+              0,
+              239.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:8b1b3dbfd802473559298475c800ff9362a5973c6bc7478e9d383d035492b629",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:5c9619fcb0f1984be9c72aa0a6558a336300e04c8b7ebbe8e454a7009c2e37b6",
+          "camera": {
+            "eye": [
+              -123,
+              302.5,
+              151
+            ],
+            "look": [
+              0,
+              239.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The tower centers on the blue mapped footprint of way 842487188. The three-degree turn keeps the straight platform edges meeting south of the axis and the pond southeast of the southern corner. The star and crescent pools follow the overhead photograph. The platform feet reach 1.19 m or more below the 210.5 m grade on both grids, with the outer steps visible."
 }

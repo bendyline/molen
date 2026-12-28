@@ -23,25 +23,35 @@
     "columnCount": 4,
     "reliefCount": 8
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Center the four shafts on the 33 m mapped monument, 2.6 m west and 2.5 m south of the draft origin. The stair faces south along the open plaza axis by convention. Treat the sections, eight relief panels and terrace proportions as schematic. The base is about a tenth of the full height.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/433998612",
+    "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%B1%B1%E6%8A%97%E9%9C%87%E7%BA%AA%E5%BF%B5%E7%A2%91%E6%B5%AE%E9%9B%95_7%E8%A5%BF%E5%8D%97.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/PJ/2026/9/S2B_50SPJ_20260910_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/NJ/2026/9/S2B_50SNJ_20260910_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/PJ/2026/8/S2B_50SPJ_20260831_0_L2A/TCI.tif",
     "https://s.visitbeijing.com.cn/attraction/119204",
-    "https://s.visitbeijing.com.cn/gallery/14247",
-    "https://cn.govopendata.com/renminribao/1986/07/04/1/",
-    "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E6%8A%97%E9%9C%87%E7%BA%AA%E5%BF%B5%E7%A2%91",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://cn.govopendata.com/renminribao/1986/07/04/1/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       118.17637,
       39.62308
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E6%8A%97%E9%9C%87%E7%BA%AA%E5%BF%B5%E7%A2%91",
+    "source": "https://www.openstreetmap.org/way/433998612",
     "sourceDocument": "site-reference.json",
-    "note": "Exact published WGS84 marks the original monument in the city center, independent from the memorial hall, the ruins museum park and subsequent exhibitions."
+    "note": "Center the four shafts on the 33 m mapped monument, 2.6 m west and 2.5 m south of the draft origin. The stair faces south along the open plaza axis by convention. Treat the sections, eight relief panels and terrace proportions as schematic. The base is about a tenth of the full height. Use the local center heights on Qualla and Terrarium, rounded to a tenth of a meter. Keep the approach 4 cm below model zero.",
+    "elevation": 30.2,
+    "datum": "sea-level",
+    "bounds": [
+      118.17616007,
+      39.62281949,
+      118.17657993,
+      39.62334051
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -80,8 +90,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Center the four shafts on the 33 m mapped monument, 2.6 m west and 2.5 m south of the draft origin. The stair faces south along the open plaza axis by convention. Treat the sections, eight relief panels and terrace proportions as schematic. The base is about a tenth of the full height.",
+    "The open closeup of relief 7 shows pale warm grey sculpted stone against slightly darker courses. Use that range throughout. The three Sentinel crops confirm a light plaza with a dark central shadow, too coarse to measure the columns.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -132,19 +143,19 @@
   },
   "size": [
     22.600000381469727,
-    33,
+    34.5,
     33.499999046325684
   ],
   "actualBounds": {
     "min": [
-      -11.300000190734863,
-      0,
-      -11.199999809265137
+      -13.930000305175781,
+      -1.5,
+      -8.699999809265137
     ],
     "max": [
-      11.300000190734863,
+      8.670000076293945,
       33,
-      22.299999237060547
+      24.799999237060547
     ]
   },
   "sharedSurfaces": [
@@ -173,7 +184,17 @@
     "triangles": 644,
     "vertices": 1376,
     "materials": 4,
-    "bytes": 60192,
-    "sha256": "sha256:ee4a0e8d74297f4e8dd92ed35e3a1486c0dfacdc5da40f9ef4e19bb2e4046269"
+    "bytes": 60196,
+    "sha256": "sha256:a11119dcef312dec6af38737f81d4e1b66865b0fe338a2d0ff04de4b9eb8f03e"
+  },
+  "mediumFiContext": {
+    "scale": 0.92,
+    "focus": {
+      "center": [
+        -2,
+        14,
+        2
+      ]
+    }
   }
 }

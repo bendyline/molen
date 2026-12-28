@@ -1,0 +1,338 @@
+{
+  "water": {
+    "fixtureHash": "sha256:6e7b90afb50ff92e64b84be9100a03a394131940b5223b69adae5ef41d42d6a6",
+    "levels": [
+      2.15
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kaohsiung_exhibition_center",
+  "inputHash": "sha256:cdfe53d2596ac4306071e2dde4e166ef3813978bbfe6ec8c821d89f45a805563",
+  "sourceHash": "sha256:d76ac5d77ff121eb888676816c5974b5c22cd3cc700d3ccb4afdc70e0dd0ae2d",
+  "runtimeHash": "sha256:341a0c0396377ab7b4da2d917402ee3a0a132fbe175f0dd3079815932993afdd",
+  "placementHash": "sha256:abdbed8309d8da5b7ae233d32bffb3d3cc91759d3157912b828ba1806998bf50",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kaohsiung.exhibition.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "kaohsiung.exhibition.center",
+    "title": "Kaohsiung Exhibition Center",
+    "asset": "molen.worldgen.structure.kaohsiung_exhibition_center",
+    "anchor": [
+      120.29846370220184,
+      22.607810854103974
+    ],
+    "heading": 0.338,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3.6,
+    "minLevel": 15,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/6464911",
+    "mapIdentity": {
+      "osmFeature": "relation/6464911",
+      "names": [
+        "Kaohsiung Exhibition Center",
+        "高雄展覽館",
+        "Kaohsiung Exhibition and Convention Center"
+      ]
+    },
+    "note": "The roof edge of both vaults follows the mapped outline of the hall, and the taller vault stands on the north side. The plaza is level at 3.6 m, the ground height of satellite laser points in front of the harbor end (ICESat-2). The terrain of the map holds harbor soundings here, 8 m below to 10 m above the sea, and needs a site grade.",
+    "bounds": [
+      120.29714155579484,
+      22.60695159618278,
+      120.29960945361512,
+      22.608702295882747
+    ],
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -114.07733,
+          46.09272
+        ],
+        [
+          -118.1568,
+          12.81252
+        ],
+        [
+          -117.544,
+          1.92553
+        ],
+        [
+          -116.53084,
+          -6.77556
+        ],
+        [
+          -112.24914,
+          -18.12598
+        ],
+        [
+          -105.19063,
+          -34.05159
+        ],
+        [
+          -99.24954,
+          -50.95428
+        ],
+        [
+          -92.66089,
+          -75.51791
+        ],
+        [
+          83.16978,
+          -75.36295
+        ],
+        [
+          87.44111,
+          -59.25322
+        ],
+        [
+          99.25875,
+          -24.71399
+        ],
+        [
+          104.11967,
+          -1.96934
+        ],
+        [
+          106.5913,
+          17.59816
+        ],
+        [
+          103.44627,
+          44.83301
+        ],
+        [
+          98.75004,
+          54.86907
+        ],
+        [
+          93.10505,
+          64.27947
+        ],
+        [
+          -102.52483,
+          64.76169
+        ],
+        [
+          -109.27817,
+          56.54461
+        ]
+      ],
+      "minimumCoverage": 0.995,
+      "basis": "Whole-feature replacement follows the named R6464911 building only. The public quay, approaching paths, service roads and light railway remain independent."
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f4f18eb4f540cddb2a54bf9103ccd5457c579c31e17cc952545d06519279a795",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:22e430691942029def61b2e4d84c99d71bb213c5cd3f2e2663f3655d6ea65ab6",
+          "camera": {
+            "eye": [
+              0,
+              3503.6,
+              0
+            ],
+            "look": [
+              0,
+              23.200000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:64d2957f4292e95e71f22afbde1cad682c63ebd58b089bd71cb1b178720a7d49",
+          "camera": {
+            "eye": [
+              363.77303939311446,
+              238.506,
+              401.9128548164335
+            ],
+            "look": [
+              0,
+              23.200000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5201b8eda794e7198d2503843f9775097824e8114e6d45e673c48eb6a3b0af41",
+          "camera": {
+            "eye": [
+              -363.77303939311446,
+              238.506,
+              -401.9128548164335
+            ],
+            "look": [
+              0,
+              23.200000000000003,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a050411b451b47dbc1d98e55bd50146876d4e5fe8313efdd88ed9af8bae238ff",
+          "camera": {
+            "eye": [
+              182.1266183394963,
+              6.6,
+              -100.05445963183973
+            ],
+            "look": [
+              53.95237788881414,
+              17.6,
+              -27.443413055642313
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:31a608b972829b42e15122fff987eb184b3754c3e9971adb03bd57e122c1e189",
+          "camera": {
+            "eye": [
+              147.02469246329008,
+              37.6,
+              192.11647458267333
+            ],
+            "look": [
+              -3.7736790150371036,
+              15.6,
+              1.326403668371207
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:45347679a64b2011b27a2ae73add19f62ff1b99a152d8a43c5aee19097c737af",
+          "camera": {
+            "eye": [
+              -224.70238178795427,
+              23.6,
+              -48.21659070092396
+            ],
+            "look": [
+              -39.72639565292785,
+              15.6,
+              7.6035181611564155
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:ce2dbe311994191fd1fe0895774f79a0e72900c5743ea055b3ed6809cdd1223f",
+          "camera": {
+            "eye": [
+              107.32521140422861,
+              98.6,
+              -207.31931650726045
+            ],
+            "look": [
+              0,
+              11.6,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "relation/6464911 v8"
+    ],
+    "base": 3.6,
+    "baseR": 3.6,
+    "structure": 3.6,
+    "contacts": [
+      {
+        "maxGap": -0.4599769115447998,
+        "half": -1,
+        "probes": 34,
+        "below": 34,
+        "maxEmbed": 9.4599769115448,
+        "minY": -5.900000095367432
+      },
+      {
+        "maxGap": -0.4599769115447998,
+        "half": 1,
+        "probes": 34,
+        "below": 34,
+        "maxEmbed": 9.4599769115448,
+        "minY": -5.900000095367432
+      }
+    ],
+    "planetGaps": [
+      -9.4599769115448,
+      0.040023088455200195,
+      0.06002306938171387
+    ],
+    "regionalGaps": [
+      -9.4599769115448,
+      0.040023088455200195,
+      0.06002306938171387
+    ],
+    "grades": [
+      {
+        "name": "85 Sky Tower (Tuntex) — level ground beneath the building",
+        "hash": "sha256:bf7f4f2e5d9b9663950d192ddf4f1918dbcbb288b36b29a4b632b30e030eebfb"
+      },
+      {
+        "name": "Kaohsiung Exhibition Center harbor apron",
+        "hash": "sha256:cbdd8f887a249b154e84369ec097e6b94a67b069bbb902915a7147b5911607f6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27333-14270",
+      "hash": "sha256:7af15a2803450e3a3b50ce2d8b1a8853246a81a5d2ec9b08667a8c76d2c9867d"
+    },
+    {
+      "path": "hd-15-27334-14270",
+      "hash": "sha256:17972814ad1aaa90be3f6222f0d7645094c3da16ced6ccce1340d001210a6995"
+    },
+    {
+      "path": "world-13-6833-3567",
+      "hash": "sha256:cf5370d29e423fb2143bbd209698a006f2c4debfee84bb226b50134722de8e09"
+    },
+    {
+      "path": "terrarium-14-13666-7135",
+      "hash": "sha256:60086c21d32d06cfa13784ff6214ae45c1136a3c957f894439d4469c466efcc5"
+    },
+    {
+      "path": "terrarium-14-13667-7135",
+      "hash": "sha256:67403c02049eabb3e887e8116e4e0add64a45c73602438755c63941ff1795662"
+    }
+  ],
+  "notes": "The two vaults and recessed glazed ends fit relation 6464911. The high vault is on the north side, and the west frontage looks over the harbor. The old base was exposed by as much as 7.27 m. The 3.56 m apron puts the entrance just above the ground and all 68 low probes into both grids. The harbor stays west at 2.15 m. The model datum uses the NASA ATL03 pass recorded in reference-rights/open-review.md."
+}

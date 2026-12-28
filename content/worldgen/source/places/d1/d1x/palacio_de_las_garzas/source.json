@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_de_las_garzas",
+  "kind": "static-structure",
+  "title": "Palacio de las Garzas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_de_las_garzas",
+        "output": "assets/places/d1/d1x/palacio_de_las_garzas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38d2d5b7c75efee59525e0968b469ee855aff84183f132d2664fea8981cf3fbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_de_las_garzas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

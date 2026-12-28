@@ -15,7 +15,7 @@ Six existing shared 256² stucco, marble, continuous limestone, standing-seam me
 
 ## Model and axes
 
-30,742 triangles; 92,226 vertices; 7 material groups; 3,693,292 bytes. Native bounds: -33.914, -0.594, -25.646 to 33.853, 80.279, 26.420. Source hash: `sha256:bd0b995d714023f5772098858e81887ac7687075872cf48d7735774288cc1665`.
+30,740 triangles; 92,220 vertices; 7 material groups; 3,693,052 bytes. Native bounds: -33.914, -0.594, -25.646 to 33.853, 80.279, 26.420. Source hash: `sha256:0b9c3ea1faafb9302b1c59bc856fa1222d938c4c5c403ecdb5f1ecf674738cdf`.
 
 {"x":"east smaller turrets","y":"up","z":"south gabled façade"}
 

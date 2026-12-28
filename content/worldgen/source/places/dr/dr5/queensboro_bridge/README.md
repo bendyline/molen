@@ -14,7 +14,7 @@ The Queensboro (59th Street) Bridge, a double-deck steel cantilever bridge of 19
 - https://registry.opendata.aws/usgs-lidar/: U.S. Geological Survey, 3D Elevation Program (NY_NewYorkCity), Public domain (US government work), 2014. Heights of both roads, the top chords, tower platforms, finials and pier tops, the stations of 120 panel points from the struts across the trusses, places and heights of the four pavilions.
 - https://en.wikipedia.org/wiki/Queensboro_Bridge: Wikipedia contributors, CC BY-SA 4.0, 2026. Spans, dimensions of trusses, towers, decks and piers, history, use of the outer roadways.
 - https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_from_the_south_01.jpg: Joe Mabel, CC BY-SA 4.0, Taken on 7 June 2026. The whole bridge from the river, June 2026.
-- https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_(Viewed_from_One_Vanderbilt).jpg: CTDaniel, CC BY-SA 4.0, 22 November 2022, 16:09:. The whole bridge from above, November 2022: proportions, colours of trusses and towers.
+- https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_(Viewed_from_One_Vanderbilt).jpg: CTDaniel, CC BY-SA 4.0, 22 November 2022. The whole bridge from above, November 2022: proportions, colours of trusses and towers.
 - https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_and_Roosevelt_Island_from_east_channel_of_East_River_headed_north_01.jpg: Joe Mabel, CC BY-SA 4.0, Taken on 7 June 2026. Queens span and pier from the east channel, June 2026: floor beams, brackets, edge girder, courses of the pier.
 - https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_and_Roosevelt_Island_from_east_channel_of_East_River_headed_north_03.jpg: Joe Mabel, CC BY-SA 4.0, Taken on 7 June 2026. A pier square on, June 2026: battered pylons, round arch, cornice, underside of the deck.
 - https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_td_(2022-05-16)_024_-_Upper_Level.jpg: Tdorante10, CC BY-SA 4.0, 16 May 2022, 17:26:17. The gate of the Manhattan end, May 2022: arched frame, plaque in the curved gable, pavilion beside it.
@@ -37,3 +37,11 @@ The Queensboro (59th Street) Bridge, a double-deck steel cantilever bridge of 19
 - The plaque of the end gates is a plain panel, and the crowns of the finials are simplified.
 - The approach viaducts with Guastavino's vaults and the ramps beyond the model's ends are the map's own.
 - The arches in the anchor piers are taken as smaller copies of those in the tower piers.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage on the original terrain grid. The grid follows the model axes and measures metres relative to 0 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the East River channels.
+
+The portable terrain omits isolated deep elevation defects beneath the river. In the review heightmap only, 403 samples below -12 m are assigned a generic submerged level of -2 m. The valley floor is hidden by mapped water in the geographic views. The placement report uses the original grids for contact tests.

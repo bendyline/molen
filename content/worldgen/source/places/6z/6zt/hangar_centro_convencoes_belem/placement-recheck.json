@@ -1,0 +1,386 @@
+{
+  "water": {
+    "fixtureHash": "sha256:ba85d2455de418584dab9890a3d0ee85fe949d4aed1bae38438967901d00bb27",
+    "levels": [
+      15.292457098307432,
+      13.162370944016198
+    ],
+    "source": "Qualla planet Protomaps water polygons with the Earth stage rules. Heights are absolute meters."
+  },
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hangar_centro_convencoes_belem",
+  "inputHash": "sha256:9f5aa4290494ae55348120bacb757565197a8bd978f2c5954f0ad1be60d3bc89",
+  "sourceHash": "sha256:7adef7ed6dcaa6a06c8f586a60216bde5bedd1f3bfb13628809e151be9af6aaf",
+  "runtimeHash": "sha256:b106c3e020fd31db778db7b2cd212247e79bb7d72118a4436911af9d109bf4b6",
+  "placementHash": "sha256:9f02f957241cff5befd067b76cceb4e35f590638891e7ec4d636ae8017ed3784",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hangar.centro.convencoes.belem",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "hangar.centro.convencoes.belem",
+    "title": "Hangar Centro de Convenções da Amazônia",
+    "asset": "molen.worldgen.structure.hangar_centro_convencoes_belem",
+    "anchor": [
+      -48.45675,
+      -1.42175
+    ],
+    "heading": 0.9789252705929506,
+    "datum": "sea-level",
+    "elevation": 14.7043,
+    "orientation": "fixed",
+    "bounds": [
+      -48.45741570018391,
+      -1.4224251058174198,
+      -48.455696404137655,
+      -1.4210790512554707
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          64.9423,
+          46.1904
+        ],
+        [
+          65.2234,
+          97.4344
+        ],
+        [
+          40.2227,
+          97.6967
+        ],
+        [
+          40.3247,
+          102.6636
+        ],
+        [
+          -21.4338,
+          102.8197
+        ],
+        [
+          -21.5899,
+          41.0612
+        ],
+        [
+          -16.6231,
+          40.9592
+        ],
+        [
+          -16.6938,
+          22.6635
+        ],
+        [
+          -28.5322,
+          22.7093
+        ],
+        [
+          -28.374,
+          20.8046
+        ],
+        [
+          -71.1749,
+          20.8046
+        ],
+        [
+          -71.1957,
+          15.4236
+        ],
+        [
+          -77.9007,
+          15.6151
+        ],
+        [
+          -77.9465,
+          3.7767
+        ],
+        [
+          -87.6407,
+          1.6618
+        ],
+        [
+          -87.647,
+          -21.353
+        ],
+        [
+          -78.0506,
+          -23.1287
+        ],
+        [
+          -77.934,
+          -35.7955
+        ],
+        [
+          -71.4767,
+          -35.8205
+        ],
+        [
+          -71.4975,
+          -41.2016
+        ],
+        [
+          -28.6966,
+          -41.2016
+        ],
+        [
+          -28.7091,
+          -44.4302
+        ],
+        [
+          15.4157,
+          -44.6009
+        ],
+        [
+          15.4282,
+          -41.3723
+        ],
+        [
+          59.1387,
+          -41.6241
+        ],
+        [
+          59.1595,
+          -36.2431
+        ],
+        [
+          64.9548,
+          -36.1827
+        ],
+        [
+          64.8383,
+          -23.5158
+        ],
+        [
+          75.1091,
+          -22.1482
+        ],
+        [
+          75.4838,
+          -10.8906
+        ],
+        [
+          75.3631,
+          0.7
+        ],
+        [
+          64.9382,
+          2.3133
+        ],
+        [
+          64.9881,
+          15.2279
+        ],
+        [
+          59.1928,
+          15.1675
+        ],
+        [
+          59.4614,
+          20.3821
+        ],
+        [
+          55.1565,
+          20.3987
+        ],
+        [
+          55.5041,
+          46.0613
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "The retained convention center building and same-ID venue POI, limited to the joined Hangar 1 and 2 exterior."
+    },
+    "source": "https://www.openstreetmap.org/relation/15986845",
+    "note": "Approximate exterior anchored to the retained main Hangar perimeter, with the western exhibition entrance on the mapped footway.",
+    "mapIdentity": {
+      "osmFeature": "relation/15986845",
+      "names": [
+        "Hangar Centro de Convenções da Amazônia",
+        "Hangar Centro de Convenções e Feiras da Amazônia"
+      ]
+    }
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9616d9c3435e19ddc991020dab01cdd24889c34853ce373f82784d6cf77adf22",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:9a05cee977994fbe055c804dbdcefa46f2a533c3daaab8f7e54159822989846c",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:558a364b3258f9950798099c323b44a2fba380c949c77383af43867ca59ef703",
+          "camera": {
+            "eye": [
+              0,
+              3514.7043,
+              0
+            ],
+            "look": [
+              0,
+              31.5043,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b266105c3d045aae965c75a4ffc3da662928a8ee7a7f22257f208e5fa523e163",
+          "camera": {
+            "eye": [
+              455.91289848048575,
+              216.0523,
+              89.68876285869031
+            ],
+            "look": [
+              0,
+              31.5043,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:0cf1f99e9032b194f1df499c68f024077b2d8a88f3fe552990d03854b100d223",
+          "camera": {
+            "eye": [
+              -455.91289848048575,
+              216.0523,
+              -89.68876285869031
+            ],
+            "look": [
+              0,
+              31.5043,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:39ab1b91cda4e92358dadced3b107e3cb9e8be2aa89cf5b4ec88d53aa6c7724d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:accc7eb143be9dff1bd33e2ca725721a71b2a750afb275f1ea442841833076d4",
+          "camera": {
+            "eye": [
+              -34.63256026914797,
+              52.7043,
+              205.66133756543508
+            ],
+            "look": [
+              -6.178906242173879,
+              20.7043,
+              19.945453558403347
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:122de87f2c66b20ba594ba93d2542d803feefed2232be586340f97820e532f2e",
+          "camera": {
+            "eye": [
+              131.07510476607112,
+              48.7043,
+              172.4654078665153
+            ],
+            "look": [
+              46.502197317304166,
+              22.7043,
+              24.032179357322327
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4e12df4359c89d356a6467e33e9a3b4466d9a1d48b124c4786f70cb3a42c689a",
+          "camera": {
+            "eye": [
+              185.67404039789636,
+              78.7043,
+              -104.12084672302827
+            ],
+            "look": [
+              27.756260546280792,
+              20.7043,
+              -5.43966915234523
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "relation/15986845 v4"
+    ],
+    "base": 14.7043,
+    "baseR": 14.7043,
+    "structure": 14.7043,
+    "contacts": [
+      {
+        "maxGap": -3.6223549869505405,
+        "half": -1,
+        "probes": 25,
+        "below": 25,
+        "maxEmbed": 4.328689095624668,
+        "minY": 10.354300498962402
+      },
+      {
+        "maxGap": -4.045675039291382,
+        "half": 1,
+        "probes": 32,
+        "below": 32,
+        "maxEmbed": 4.045675039291382,
+        "minY": 10.354300498962402
+      }
+    ],
+    "planetGaps": [
+      -4.328689095624668,
+      -4.045675039291382,
+      -3.6223549869505405
+    ],
+    "regionalGaps": [
+      -4.328689095624668,
+      -4.045675039291382,
+      -3.6223549869505405
+    ],
+    "grades": [
+      {
+        "name": "Hangar Convention Center, Belém, halls and basin",
+        "hash": "sha256:ed4beb0a1f6cfff0234660ca132d0e08ae7b4463583964d8769990dc1c7db042"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-11973-16513",
+      "hash": "sha256:a3d5873958a04ccf874031be35b66483ec41b5f85fe795ce095349dde0eb24c0"
+    },
+    {
+      "path": "world-13-2993-4128",
+      "hash": "sha256:d4368a0ae04bb755da89bc1b2031c4940017fe09edeb650229be7c4f5964d0e1"
+    },
+    {
+      "path": "terrarium-14-5986-8256",
+      "hash": "sha256:584d3045d09dbf48fd85fdee3520288c48dffcfef1bbd0e337db567a83887238"
+    }
+  ],
+  "notes": "The retained main perimeter and western entrance footway align with the two halls on the same datum. All 57 base probes reach both grids. The row of sheds on the east remains separate."
+}

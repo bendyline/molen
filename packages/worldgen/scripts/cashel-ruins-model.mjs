@@ -12,8 +12,7 @@ const source = new URL(
 const read = (name) => JSON.parse(readFileSync(new URL(name, source)));
 const frame = read('map-frame.json'),
   fit = read('pmtiles-fit.json'),
-  scope = read('review-scope.json'),
-  means = read('surface-means.json');
+  scope = read('review-scope.json');
 const parts = frame.reconstruction.parts;
 const palette = { stone: '#c5c2af', chapel: '#ccb692', roof: '#64615a', wood: '#74634e' };
 const linear = (hex) =>
@@ -62,12 +61,11 @@ function adapter(out, surface = 'stone') {
     },
   };
 }
-function writer(out, detail) {
-  return (s, poly, direction, tint = colors[s]) => {
+function writer(out) {
+  return (s, poly, direction, color = colors[s]) => {
     let p = poly.map((p) => p.map(Math.fround));
     if (direction && normalFor(...p.slice(0, 3)).reduce((v, n, i) => v + n * direction[i], 0) < 0)
       p = p.reverse();
-    const color = detail === 0 ? tint.map((v, i) => v * means[s][i]) : tint;
     for (let i = 1; i < p.length - 1; i++) {
       const tri = [p[0], p[i], p[i + 1]],
         n = normalFor(...tri);
@@ -196,7 +194,7 @@ function wall(out, detail, a, b, thickness, bottom, top, s = 'stone', holes = []
     aperture({ axis: u, depth: thickness + 1, shape: 'pointed', ...h }, detail),
   );
   const target = adapter(out, s),
-    face = writer(openingBuilder(target, prepared), detail);
+    face = writer(openingBuilder(target, prepared));
   solid(face, ring, bottom, top, s);
   openingReveals(
     target,
@@ -204,10 +202,10 @@ function wall(out, detail, a, b, thickness, bottom, top, s = 'stone', holes = []
     (p) => (typeof bottom === 'function' ? bottom(p) : bottom),
     (p) => (typeof top === 'function' ? top(p) : top),
     prepared,
-    detail === 0 ? colors[s].map((v, i) => v * means[s][i]) : colors[s],
+    colors[s],
   );
   if (detail >= 2) {
-    const trim = writer(target, detail);
+    const trim = writer(target);
     for (const h of prepared)
       for (let i = 0; i < h.ring.length; i++) {
         if (h.shape === 'circle' || i > 0) {
@@ -264,7 +262,7 @@ function pyramid(face, x, z, w, d, y, top, s = 'chapel') {
     face(s, [at(p[i], y), at(p[(i + 1) % 4], y), [x, top, z]], [p[i][0] - x, 1, p[i][1] - z]);
 }
 function mainChurch(out, detail) {
-  const face = writer(out, detail),
+  const face = writer(out),
     ring = parts.cathedral.outline;
   // Real footprint supplies the hollow cruciform envelope. Only the west tower-house is tall.
   for (let i = 0; i < ring.length; i++) {
@@ -435,7 +433,7 @@ function mainChurch(out, detail) {
   if (detail >= 1) cap(face, ring, (p) => cashelGround(...p) + 0.12);
 }
 function roundTower(out, detail) {
-  const face = writer(out, detail),
+  const face = writer(out),
     center = [17.86, -11.91],
     n = [6, 12, 16, 24, 24][detail],
     ring = (radius) =>
@@ -470,7 +468,7 @@ function roundTower(out, detail) {
         ),
       );
     }
-    const sf = writer(openingBuilder(out, h), detail);
+    const sf = writer(openingBuilder(out, h));
     sf(
       'stone',
       [at(a, base), at(b, base), at(c, y), at(d, y)],
@@ -489,7 +487,7 @@ function roundTower(out, detail) {
   }
 }
 function chapel(out, detail) {
-  const face = writer(out, detail),
+  const face = writer(out),
     raw = parts.chapel.outline;
   // Romanesque nave follows the rotated chapel envelope; two projecting belfries are separate.
   const nave = [raw[0], raw[5], raw[6], raw[11]];
@@ -582,7 +580,7 @@ function chapel(out, detail) {
   }
 }
 function lowerRanges(out, detail) {
-  const face = writer(out, detail);
+  const face = writer(out);
   for (const [name, eaves, ridge] of [
     ['vicarsWest', 7.9, 11.1],
     ['vicarsEast', 6.6, 9.2],
@@ -624,7 +622,7 @@ function lowerRanges(out, detail) {
   }
 }
 function enclosure(out, detail) {
-  const face = writer(out, detail),
+  const face = writer(out),
     raw = frame.geometry.outline;
   // Distant boundary uses selected corners; closer levels retain the full mapped enclosure.
   const r = detail === 0 ? raw.filter((_, i) => i % 6 === 0) : raw;

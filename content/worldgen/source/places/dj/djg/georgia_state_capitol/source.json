@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.georgia_state_capitol",
+  "kind": "static-structure",
+  "title": "Georgia State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.georgia_state_capitol",
+        "output": "assets/places/dj/djg/georgia_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f0935dd740602a945bc266deec01df9f8509e64e151027418615f8c222294f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "georgia_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -38,24 +38,16 @@
       50.4874864
     ],
     "bounds": [
-      4.175345694128194,
-      50.48717639575342,
-      4.176454240440862,
-      50.48795258356884
+      4.17533416,
+      50.48716992,
+      4.17649624,
+      50.48800501
     ],
     "heading": -0.3776537637473372,
     "orientation": "fixed",
     "minLevel": 15,
-    "datum": "terrain",
-    "terrainReference": {
-      "anchor": [
-        4.175651898913595,
-        50.48718952101012
-      ],
-      "modelHeight": 0,
-      "basis": "Downstream stock terrain sample used in the diagnostic preview only."
-    },
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 105.45,
     "status": "source-map-preview",
     "replaceFootprint": false,
     "mapIdentity": {
@@ -66,7 +58,88 @@
       "maxDistance": 20
     },
     "source": "https://www.openstreetmap.org/node/372902114",
-    "note": "Catalog preview draft. Stock terrain smooths the 15.397 m operational water-level step. Geographic placement remains pending.",
+    "note": "Registered to OpenStreetMap node 372902114 and Service public de Wallonie orthophotography (CC BY 4.0). Apply the same −0.303 m preview offset to both documented levels, 105.753 and 121.15 m. The static caissons retain the 15.397 m step. The upper canal meets the aqueduct above a retained cross street. Local bed profiles are estimates.",
+    "buildingCutout": {
+      "outline": [
+        [
+          -4,
+          -8
+        ],
+        [
+          4,
+          -8
+        ],
+        [
+          4,
+          26
+        ],
+        [
+          -4,
+          26
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -4,
+            -8
+          ],
+          [
+            4,
+            -8
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            -4,
+            26
+          ]
+        ],
+        [
+          [
+            10.4,
+            -26.4
+          ],
+          [
+            20.7,
+            -26.4
+          ],
+          [
+            20.7,
+            -6.4
+          ],
+          [
+            10.4,
+            -6.4
+          ]
+        ],
+        [
+          [
+            -1,
+            -49.9
+          ],
+          [
+            5.2,
+            -49.9
+          ],
+          [
+            5.2,
+            -43.4
+          ],
+          [
+            -1,
+            -43.4
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.92,
+      "basis": "The lift models the gantry control cabins, upper inlet shed, east machine hall and its accumulator tower. Suppress only those mapped footprints. Keep the detached works east of the hall."
+    },
+    "surfacePassageIds": [
+      35184405150186
+    ],
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:b2e492e658503289e14653277f4e0e6a7334c17607247f783db85f615f257696"
   },
@@ -274,8 +347,8 @@
   "limitations": [
     "A static September 2018 arrangement shows the west caisson raised and the east caisson lowered. Subsurface works and animation are outside the scope.",
     "Wallonia orthophotography registers the plan. Gantry heights and small fittings are photo estimates. The modeled 43 m by 5.8 m physical caissons and 15.397 m operational rise follow waterways documentation.",
-    "Stock z15 Terrarium shows only a 2.690 m head-to-tail rise, compared with the documented 15.397 m. A common vertical adjustment leaves at least 6.353 m of error at one end. The draft remains outside Earth streaming.",
-    "The map identity is an attraction point. Nearby independently mapped buildings, roads, towpaths, and both reaches remain outside replacement scope."
+    "The stock terrain resolves only part of the 15.397 m step. Estimated grade profiles keep the upper inlet and lower apron distinct. The two operating levels use a common preview offset of −0.303 m to meet the upper basin.",
+    "The attached east hall, accumulator and gantry cabins occupy the corresponding OpenStreetMap footprints. The upper intake extends to z −50.25 m to reach the mapped water. A simplified 2.35 m tall shed on a short metal platform represents way 1202087355. Its fittings, height and finish are estimates. The cross street, the towpaths and the detached machine works to the east are independent."
   ],
   "importOptions": {
     "optimize": false
@@ -284,7 +357,7 @@
     "min": [
       -27.06999969482422,
       -2.799999952316284,
-      -44.97600173950195
+      -50.32600021362305
     ],
     "max": [
       28.8700008392334,
@@ -295,14 +368,14 @@
   "size": [
     55.94000053405762,
     27.22539973258972,
-    70.12600135803223
+    75.47599983215332
   ],
   "mesh": {
-    "triangles": 18646,
-    "vertices": 37318,
+    "triangles": 25034,
+    "vertices": 49926,
     "materials": 5,
-    "bytes": 1570488,
-    "sha256": "sha256:f7866815b2f4ae92a9b68643f351a211ad9fdc563f4a86f0189ae0da985df355"
+    "bytes": 2101036,
+    "sha256": "sha256:9aa00643d18d3227f8ab8a4df9381038da0773882ec041fc183eeceb0ff7b9ed"
   },
   "sharedSurfaces": [
     {

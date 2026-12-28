@@ -1,0 +1,330 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.milan_generali_tower",
+  "inputHash": "sha256:e38c56ad855ebcc30f9f4ad96891524e5528cd69fee8f4302666da98e5248058",
+  "sourceHash": "sha256:28f31031cdf47f78539bf073ed5288468a0c07f17afd8a39a63a885bfd008f68",
+  "runtimeHash": "sha256:6611fef6e6aef9f3d8d9175b56d24015dfaf79ecc026bad4eeec1f48a856539d",
+  "placementHash": "sha256:c3062d2b4dac33d38f315ad0115e39956db9c2490dcac2c9559b61903e04266b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "milan.generali.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "milan.generali.tower",
+    "title": "Generali Tower",
+    "asset": "molen.worldgen.structure.milan_generali_tower",
+    "anchor": [
+      9.1551921,
+      45.4778654
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/18247480",
+    "note": "Relation 18247480 gives the plan. Its centre is the anchor; the model keeps map directions, with +X east and +Z south.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q3995195",
+      "names": [
+        "Torre Hadid",
+        "Torre Generali",
+        "Generali Tower"
+      ],
+      "maxDistance": 40
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          11.41,
+          19.56
+        ],
+        [
+          14.13,
+          23.1
+        ],
+        [
+          15.73,
+          23.45
+        ],
+        [
+          17.25,
+          22.69
+        ],
+        [
+          21.39,
+          7.06
+        ],
+        [
+          21.7,
+          2.61
+        ],
+        [
+          21.1,
+          -10.42
+        ],
+        [
+          19.79,
+          -16.84
+        ],
+        [
+          13.39,
+          -20.53
+        ],
+        [
+          5.23,
+          -22.88
+        ],
+        [
+          -5.29,
+          -24.73
+        ],
+        [
+          -7.6,
+          -23.9
+        ],
+        [
+          -7.6,
+          -20.94
+        ],
+        [
+          -6.73,
+          -18.34
+        ],
+        [
+          -9.7,
+          -16.98
+        ],
+        [
+          -10.96,
+          -19.11
+        ],
+        [
+          -13.8,
+          -20.97
+        ],
+        [
+          -16.06,
+          -20.48
+        ],
+        [
+          -22.32,
+          -8.9
+        ],
+        [
+          -25.99,
+          2.01
+        ],
+        [
+          -26.12,
+          4.71
+        ],
+        [
+          -17.05,
+          13.37
+        ],
+        [
+          -11.55,
+          17.44
+        ],
+        [
+          6.07,
+          27.72
+        ],
+        [
+          7.81,
+          27.57
+        ],
+        [
+          8.97,
+          26.57
+        ],
+        [
+          9.55,
+          24.7
+        ],
+        [
+          8.41,
+          21.02
+        ]
+      ],
+      "basis": "Plan of relation 18247480 grown by one metre, with its crown parts inside. The shopping arcade, way 353878518, stays with the map."
+    },
+    "bounds": [
+      9.154802188388997,
+      45.47761242328288,
+      9.155615704193298,
+      45.47815056928129
+    ],
+    "terrainReference": {
+      "anchor": [
+        9.1551921,
+        45.4778654
+      ],
+      "modelHeight": 0,
+      "basis": "Ground at the centre of the mapped plan, read from open terrain."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:705d0f20edc0627fffadc706163f5f67b5123c1b521d2addbc4bd2cfebe92311",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:cde9d8ce7f822fb5544a862595be01bda6ef8c1bb1789a9ac03e2f92fd0376ce",
+          "camera": {
+            "eye": [
+              53.55,
+              190.14149420261384,
+              127.5
+            ],
+            "look": [
+              0,
+              135.21649420261383,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:b65e6b1a2d1e48714d9f6beb908a7fbd2e3d040cebdec443d2ee1087d3e9e3c0",
+          "camera": {
+            "eye": [
+              0,
+              929.9999803304672,
+              0
+            ],
+            "look": [
+              0,
+              134.99998033046722,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7c9fd2d60096907f5ebb9c5598b6f47a39ea1a53e65608dc7bcef61edbf3f338",
+          "camera": {
+            "eye": [
+              53.55,
+              189.92498033046724,
+              127.5
+            ],
+            "look": [
+              0,
+              134.99998033046722,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:58c49dd6d023b7f95e1288d7540cce942247c7ea4c04f7191cde205ffb8264d7",
+          "camera": {
+            "eye": [
+              -53.55,
+              189.92498033046724,
+              -127.5
+            ],
+            "look": [
+              0,
+              134.99998033046722,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "base": 129.99998033046722,
+    "baseR": 129.99998033046722,
+    "structure": 129.99998033046722,
+    "contacts": [
+      {
+        "maxGap": 0.001667618751525879,
+        "half": -1,
+        "probes": 134,
+        "below": 76,
+        "maxEmbed": 3.000003218650818,
+        "minY": 126.9999771118164
+      },
+      {
+        "maxGap": 0.0009199380874633789,
+        "half": 1,
+        "probes": 143,
+        "below": 83,
+        "maxEmbed": 3.000003218650818,
+        "minY": 126.9999771118164
+      }
+    ],
+    "planetGaps": [
+      -3.000003218650818,
+      0.000004410743713378906,
+      0.02620375156402588
+    ],
+    "regionalGaps": [
+      -3.000003218650818,
+      0.000004410743713378906,
+      0.02620375156402588
+    ],
+    "grades": [
+      {
+        "name": "Generali Tower",
+        "hash": "sha256:ceb4c0e9c58c13752e9fa78015618fc778ed0b73d40c15326cf2eaad1895362a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-17217-11725",
+      "hash": "sha256:b581e0903e587ca0fff26c84c1de9555ad3192d6b4e49f9d5c668babf9465704"
+    },
+    {
+      "path": "world-13-4304-2931",
+      "hash": "sha256:2ee24778316d31ccbebf83235353c95fb05066a6fffca2d3db779bd7852e9640"
+    },
+    {
+      "path": "terrarium-14-8608-5862",
+      "hash": "sha256:15ec0554fa72b9006f80c391612e687facb9c7f84e4ed194b8179e9a0818798d"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Generali Tower. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The tower rises from relation 18247480. The adjacent shopping arcade, way 353878518, meets its rear and remains in place. The adjusted grade seats the base against both grids without lifting the arcade over the tower."
+}

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.las_lajas_sanctuary",
-  "inputHash": "sha256:2a08f94dca360299120b6e9a210ce97b16241a3e2c492d4f21c9cd2776d8044e",
+  "inputHash": "sha256:d903826d76bc9b2c84b15eb7cc941eac1279af59d5735e04b9900f5da0cd0e42",
+  "sourceHash": "sha256:55854e0add67fde55fce16e72205c6ef058a21f9600a6040aed5f36f5501a24f",
+  "runtimeHash": "sha256:3894d83eba7f732445c45c033c5feea09b85be7b42ba2effb538f7991bac9a20",
   "placementHash": "sha256:fd2229dbc2965592eaa41b45e28e9703ec17d1df3f46f9db579422a03e722443",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "las.lajas.sanctuary",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "las.lajas.sanctuary",
     "title": "Las Lajas Sanctuary",
@@ -155,5 +163,273 @@
     "source": "https://www.openstreetmap.org/way/531600820",
     "note": "+Z runs from the church over the bridge to the far bank (heading -40.4 degrees), +X down the river. Y = 0 is the bridge and the terrace, at 2611 m, where the path on the far bank meets the elevation data. The walls go 36 m down into the gorge. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:322e60511282836f1d628cd931fe0b705b37142eebe7edb2a1a1201cac82eceb",
+          "camera": {
+            "eye": [
+              16.19905709593284,
+              2620,
+              51.90944566456771
+            ],
+            "look": [
+              -10.37842053317856,
+              2603,
+              12.177371934719645
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f30e2e91adc72ea503f22b5556122e11f87ce23b530aaa9066d663f7c435e1cf",
+          "camera": {
+            "eye": [
+              -29.837959032888357,
+              2616,
+              35.00994431231898
+            ],
+            "look": [
+              0,
+              2617,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:52fc25ff31375d2f1e26e16465d9f1d9e298a246ec9bc15162a7f9724477c229",
+          "camera": {
+            "eye": [
+              -42.76780421994865,
+              2605,
+              -11.485422160466818
+            ],
+            "look": [
+              -12.32437438314954,
+              2598,
+              14.460629172479578
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:83eac366adfbeaa4d288b43855d81943be9863c48d23464d293339e044547f7c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a3a33dee4d22ed5994a3e860e82d8aa17ff4184e8fe1a12b783b64b0ea1e6125",
+          "camera": {
+            "eye": [
+              0,
+              6111,
+              0
+            ],
+            "look": [
+              0,
+              2619.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:641e2e2ee378c416e68255a31c9963889e4e45942f812e84727f2c35f1a28913",
+          "camera": {
+            "eye": [
+              -72.14866271917316,
+              2714.071,
+              226.65077918206015
+            ],
+            "look": [
+              0,
+              2619.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:69a8d0647a36137e4d2c40b9e49e0ea2f3ae587f67e76486117441f434642efb",
+          "camera": {
+            "eye": [
+              72.14866271917316,
+              2714.071,
+              -226.65077918206015
+            ],
+            "look": [
+              0,
+              2619.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:5b5b692cdc1f7f85a662e15cbf673809786ac08baa3e4b5b8a419a9fe6119b87",
+          "camera": {
+            "eye": [
+              46.35709452945149,
+              2613,
+              92.06530175254682
+            ],
+            "look": [
+              -6.261643908043964,
+              2609,
+              10.430331517687053
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f850d5c556f466f2d925505f1ac6e74c94a9c97cc5bfa6d5ae53712e76bb7fd0",
+          "camera": {
+            "eye": [
+              -17.643244099493792,
+              2631,
+              90.07616742316293
+            ],
+            "look": [
+              -6.486512833236599,
+              2617,
+              7.610857459199778
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:cda063281f020b814bba2f6b6789e5cb0afdd4ea72ba0b406b5507c4ee8d5f3c",
+          "camera": {
+            "eye": [
+              -28.852004361775744,
+              2614,
+              38.47806965412991
+            ],
+            "look": [
+              -11.02707181650222,
+              2625,
+              12.938457680639623
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:9f64d41644e0c0dc3cfae0ec0a30dfa01854bedd58ddfec803a8107f4ff03b0c",
+          "camera": {
+            "eye": [
+              -93.88159615276282,
+              2641,
+              -20.886500516112093
+            ],
+            "look": [
+              -9.729769249854899,
+              2611,
+              11.416286188799667
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:24166b1a6489423a1923efebaabf01f4177398316f0a8c9a357eba39bb5de94c",
+    "features": [
+      "way 531600820"
+    ],
+    "base": 2611,
+    "baseR": 2611,
+    "structure": 2611,
+    "contacts": [
+      {
+        "maxGap": 32.78594589837485,
+        "half": -1,
+        "probes": 445,
+        "below": 76,
+        "maxEmbed": 36.159995616174,
+        "minY": 2575
+      },
+      {
+        "maxGap": 32.79426174115633,
+        "half": 1,
+        "probes": 572,
+        "below": 96,
+        "maxEmbed": 36.99948911887668,
+        "minY": 2575
+      }
+    ],
+    "planetGaps": [
+      -36.99948911887668,
+      13.631708302290008,
+      33.500014305114746
+    ],
+    "regionalGaps": [
+      -36.99948911887668,
+      13.631708302290008,
+      33.500014305114746
+    ],
+    "grades": [
+      {
+        "name": "las-lajas-sanctuary-gorge",
+        "hash": "sha256:1332b0b0d7569f66b35b057bfe21e1d7c7180b661b575812b1a718cc1ec07c39"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9321-16310",
+      "hash": "sha256:afe98c86702fb04813d9d7193583cf0f969a165fc101e0e95e07988c4585417e"
+    },
+    {
+      "path": "hd-15-9322-16310",
+      "hash": "sha256:984a067212d29fe8f9686702256eff53084af48e2e501f3188b6cd0f2853c206"
+    },
+    {
+      "path": "world-13-2330-4077",
+      "hash": "sha256:3097ab694533a000caa5e6f56f0c1c98c68e6b2d57e57bb594084f5ad2bf8683"
+    },
+    {
+      "path": "terrarium-14-4660-8155",
+      "hash": "sha256:47aa522f50471dbb6065823fdfec4821439793678f6994129cba5836c05745f5"
+    },
+    {
+      "path": "terrarium-14-4661-8155",
+      "hash": "sha256:1ca849a086d7e2f7fcdec5cc4633f1193be688b606c4443c32071bd2f42cd495"
+    },
+    {
+      "path": "las_lajas_sanctuary-sea.json",
+      "hash": "sha256:bddabe8cf5e48bccefe657c82d6b9b9d7b90a6e5f3c31e6a3f2df049448a08aa"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The terrace sits above the gorge. The west and east views show the tall masonry disappearing into the slope and the far bridge end entering the bank. The low views confirm open arches and a seated intermediate pier. The 2611 m deck is a local approximation. No separate river polygon was present at this map resolution."
 }

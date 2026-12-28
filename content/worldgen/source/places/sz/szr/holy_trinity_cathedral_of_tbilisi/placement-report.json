@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.holy_trinity_cathedral_of_tbilisi",
-  "inputHash": "sha256:ef47135de48c151717fc9e0e51fd33f4a30fd8aa2644eb8c782f35f076d480e1",
+  "inputHash": "sha256:0676590050188026b42b5b952e0f993d52c3910aed02caed4dee0ae0b01ba96f",
+  "sourceHash": "sha256:6fb2d10223871e628daaa85f386f066f645cf4e7bdef7926f7e2055ec8591677",
+  "runtimeHash": "sha256:c521158b8b771fa9cfaac61fed889099f9045289a23f88a7c123c6cfe6a4c774",
   "placementHash": "sha256:bedd105767135ac4bac79e7ed9f06a237cdcfe52b66735ca22ceb6616c00fdb1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "holy.trinity.cathedral.of.tbilisi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "holy.trinity.cathedral.of.tbilisi",
     "title": "Holy Trinity Cathedral of Tbilisi",
@@ -93,5 +101,196 @@
     "source": "https://www.openstreetmap.org/way/585352693",
     "note": "The dome stands at the anchor; +Z is the west front and +X the south. Y = 0 is the paved court at 459 m, read from the mapped stairs and the streets round the terrace; the ground under it is graded to 458.6 m in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:fadf3d08a2bf30615993624223fc192bcb38d34432cf4966b343ac418d1a91b4",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d030cfa31373421fd498217d405e56aaaddf7957771ea1e6b22fe53a1d58371e",
+          "camera": {
+            "eye": [
+              -394.7399458203916,
+              644.5278,
+              165.7909289990086
+            ],
+            "look": [
+              0,
+              474.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:9d2cba5354004dc3c773e6a6d70f070d55595398a8257e4b3e361363cfcb5e43",
+          "camera": {
+            "eye": [
+              0,
+              1259,
+              0
+            ],
+            "look": [
+              0,
+              474.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:ada571651f42a49732449c544fc64113796eb4587684d37b81dc84b583f3b559",
+          "camera": {
+            "eye": [
+              -394.7399458203916,
+              644.5278,
+              165.7909289990086
+            ],
+            "look": [
+              0,
+              474.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c9fa3dc8a1b51b38723e16d2275e9132a205a65ebe1509c231778f465584cad4",
+          "camera": {
+            "eye": [
+              394.7399458203916,
+              644.5278,
+              -165.7909289990086
+            ],
+            "look": [
+              0,
+              474.48,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:d4344b6d8cf0ac9b94e117179985b4c5098eeb2abf9e6976a756dd47a5f15da2",
+    "supportBasis": "The balustrade sits on the court and the first tread projects over the slope at z 84.7. The temple foot at −1.2 m, perimeter and lowest stair at −7 m and cheek walls at −9 m provide 446 probes, all founded.",
+    "primaryCheck": {
+      "fixtureHash": "sha256:6aaec2cba91609dc8333c39e79cae643dbed8e121f718e3826f92d56c764f863",
+      "probeLevels": [
+        -1.2,
+        -7,
+        -9
+      ],
+      "readingHash": "sha256:23f180eeda6fd6cc08c66ed53b59db378480b0b60c3644d360051fdfbcb93fcf",
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 221,
+          "below": 221,
+          "maxGap": -0.8000266551971436,
+          "maxEmbed": 7.813865332291471
+        },
+        {
+          "half": 1,
+          "probes": 225,
+          "below": 225,
+          "maxGap": -0.5654297152073013,
+          "maxEmbed": 7.731987364579481
+        }
+      ],
+      "reportHash": "sha256:e764354c362e3f9588109b07939eb7fcbc7dfd542cdf3e437c4ce8f6b0a138a8"
+    },
+    "base": 459,
+    "baseR": 459,
+    "structure": 459,
+    "contacts": [
+      {
+        "maxGap": 1.0898095082748114,
+        "half": -1,
+        "probes": 271,
+        "below": 241,
+        "maxEmbed": 7.813865332291471,
+        "minY": 450
+      },
+      {
+        "maxGap": 1.1494410198195055,
+        "half": 1,
+        "probes": 279,
+        "below": 232,
+        "maxEmbed": 7.731987364579481,
+        "minY": 450
+      }
+    ],
+    "planetGaps": [
+      -7.813865332291471,
+      -0.8000266551971436,
+      1.2787700135390878
+    ],
+    "regionalGaps": [
+      -7.998268263766477,
+      -0.8000266551971436,
+      1.2255431865260107
+    ],
+    "grades": [
+      {
+        "name": "Holy Trinity Cathedral of Tbilisi court",
+        "hash": "sha256:7cf96617b8ca9568d8fb8e864334fc929cef84824bd84d3e0fcfc723d59bec5b"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-20463-12200",
+      "hash": "sha256:84aacc38b0fccebabad42810cce8fdb53948b2b72501fba9afe86e901405faa2"
+    },
+    {
+      "path": "hd-15-20463-12201",
+      "hash": "sha256:da70655b7405ecf8ad6c421d658c614a3363891b67558bb3ebc976d1e67acc00"
+    },
+    {
+      "path": "world-13-5115-3050",
+      "hash": "sha256:26be17cc5b6b36793c286442a4a8b061b58275a25adf2d50dd1debeabc6045aa"
+    },
+    {
+      "path": "terrarium-14-10231-6100",
+      "hash": "sha256:775f52268d513f1b819fcec84c979df58e3d8beb3ef4c5d60aae7e05d88afd3c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Holy Trinity Cathedral of Tbilisi. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The dome and paved approach align with the mapped western walk. The central stair descends between two retaining walls. The existing grade keeps the court proud of the hillside and the outer steps reach the lower ground."
 }

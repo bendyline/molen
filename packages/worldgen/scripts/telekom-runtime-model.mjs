@@ -537,7 +537,16 @@ function build(out, name) {
                 uv,
                 means[slot] ? c.map((v, i) => v * means[slot][i]) : c,
               )
-            : out[k](slot, r, p, n, uv, c),
+            : out[k](
+                slot,
+                r,
+                p,
+                n,
+                uv,
+                name === 'district' && slot === 'glass'
+                  ? c.map((v, i) => v + [0.11, 0.08, 0.07][i])
+                  : c,
+              ),
       ]),
     ),
   };

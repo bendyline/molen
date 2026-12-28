@@ -23,10 +23,10 @@ export const surfaces = {
     roughness: 0.26,
   },
 };
-const dark = [0.44, 0.43, 0.4],
-  silver = [0.53, 0.52, 0.48],
-  crest = [0.51, 0.5, 0.46],
-  bronze = [0.48, 0.44, 0.37];
+const dark = [0.178, 0.151, 0.132],
+  silver = [0.218, 0.19, 0.158],
+  crest = [0.232, 0.208, 0.181],
+  bronze = [0.256, 0.231, 0.17];
 const slate = [0.5, 0.53, 0.52],
   railing = [0.41, 0.44, 0.42],
   paving = [0.68, 0.67, 0.62];
@@ -117,17 +117,32 @@ function mass(out, block, index, tier) {
 }
 function gallery(out, tier) {
   const blocks = [
-    [-66, -16, -10, 34, 34.7, 25.1, 6.1, -5.8],
-    [16, 66, -9, 34, 35.8, 23.6, 5.0, -7.8],
-    [-63, -16, -46, -6, 26.9, 20.2, 2.8, 1.4],
-    [16, 62, -47, -6, 27.8, 20.3, 3.5, 1.1],
+    [-47, -16, -10, 34, 34.7, 25.1, 6.1, -5.8],
+    [16, 47, -9, 34, 35.8, 23.6, 5.0, -7.8],
+    [-45, -16, -46, -6, 26.9, 20.2, 2.8, 1.4],
+    [16, 45, -47, -6, 27.8, 20.3, 3.5, 1.1],
     [-18, 18, -48, -15, 36.9, 29.4, 1.5, 0.8],
   ];
-  box(out, 'paving', [-65.8, 0, -48.6], [66.4, 1.1, 47.6], paving);
+  box(out, 'paving', [-47.4, 0, -48.6], [47.4, 1.1, 36.1], paving);
   for (const [i, b] of blocks.entries()) mass(out, b, i, tier);
   box(out, 'roof', [-28.65, 24.0, -16.1], [27.8, 24.81, 27.2], slate);
   box(out, 'glass', [-17.0, 1.13, -15.85], [17.0, 24.1, 25.15], glass);
   box(out, 'metal', [-19.7, 23.77, 23.75], [19.85, 24.81, 28.2], bronze);
+
+  // OSM way 318703618 sets the width of the main museum. The east view
+  // shows continuous bronze courses framing a broad recessed glass opening.
+  box(out, 'stone', [-46, 25.16, 23], [46, 35.82, 34.38], dark);
+  box(out, 'glass', [-28, 1.11, 33.96], [25, 19.3, 34.48], glass);
+  box(out, 'metal', [-14, 4.36, 34.48], [14, 4.82, 36.27], [0.46, 0.114, 0.072]);
+  box(out, 'stone', [-16, 19.25, 25], [16, 25.2, 34.38], silver);
+  if (tier !== 0) {
+    for (let i = -27; i <= 24; i += tier === 2 ? 2 : 4)
+      box(out, 'metal', [i, 1.12, 34.5], [i + 0.17, 19.31, 34.7], railing);
+    for (let y = 6; y < 19; y += 4)
+      box(out, 'metal', [-28, y, 34.52], [25, y + 0.12, 34.69], railing);
+    for (let y = 20; y < 36; y += 5)
+      box(out, 'metal', [-46.7, y, 34.14], [46.7, y + 0.49, 34.75], [0.091, 0.079, 0.069]);
+  }
   const columns = [5, 11, 20][tier],
     rows = [3, 7, 12][tier],
     z = 25.21;
@@ -160,15 +175,15 @@ function gallery(out, tier) {
 }
 function court(out, tier) {
   for (const side of [-1, 1]) {
-    const [lo, hi] = side === -1 ? [-60, -7.2] : [7.2, 60];
-    box(out, 'paving', [lo, 0.12, 36.1], [hi, 0.51, 54.0], silver);
+    const [lo, hi] = side === -1 ? [-46, -7.2] : [7.2, 46];
+    box(out, 'paving', [lo, 0, 36.1], [hi, 0.51, 54.0], silver);
     box(out, 'pools', [lo + 1.07, 0.5, 37.22], [hi - 1.13, 0.534, 52.9], pool);
     if (tier > 0)
       for (const x of [lo, hi - 0.51]) {
         box(out, 'paving', [x, 0.5, 36.03], [x + 0.51, 0.69, 54.04], paving);
       }
   }
-  box(out, 'paving', [-6.42, 0.07, 24.8], [6.42, 1.12, 59.17], paving);
+  box(out, 'paving', [-6.42, 0, 36.1], [6.42, 1.12, 59.17], paving);
   if (tier > 0)
     for (const side of [-1, 1]) {
       const x = side * 6.21;

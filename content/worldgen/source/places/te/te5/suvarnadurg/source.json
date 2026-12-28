@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suvarnadurg",
+  "kind": "static-structure",
+  "title": "Suvarnadurg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suvarnadurg",
+        "output": "assets/places/te/te5/suvarnadurg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56c83d4eed767da0df300783d8ce52168a45e1f91fa99b314cdee0d37b5064a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suvarnadurg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "medium-fi-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

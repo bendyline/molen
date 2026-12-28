@@ -6,38 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 108.39777399999998,
-    "latitude": 22.777209
+    "longitude": 108.397584,
+    "latitude": 22.776891
   },
-  "visualBrief": "A wide bronze drum-shaped museum, patterned stone cap, curved glazing and an approachable sweep of stairs.",
+  "visualBrief": "Lower exhibition wings enclose two courts around the curved, glass-fronted bronze drum entrance.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z fronts the museum forecourt. The hill and entrance grading await native field checks."
+    "note": "X points east and +Z south. The drum occupies the southwest of the footprint."
   },
   "sourceFacts": {
     "opened": 2009
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped footprints, published dimensions and open reference photographs.",
   "referencePages": [
     "https://www.neac.gov.cn/seac/c103547/201311/1012239.shtml",
     "https://www.cnto.com.sg/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%AF%B4%EF%BD%9C%E5%B9%BF%E8%A5%BF%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86%EF%BC%9A%E4%BB%8E%E9%93%9C%E9%BC%93%E5%A3%B0%E9%87%8C%E7%9C%8B%E8%A7%81%E5%85%AB%E6%A1%82/",
-    "https://www.wikidata.org/wiki/Q48886574",
-    "https://mapcarta.com/W1006681820",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/relation/11532004",
+    "https://www.openstreetmap.org/way/839721669",
+    "https://www.openstreetmap.org/way/1006681820",
+    "https://commons.wikimedia.org/wiki/File:SZ_%E5%BB%A3%E8%A5%BF%E5%A3%AF%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8D%80_Guangxi_Zhuang_Autonomous_Region_%E5%BB%A3%E8%A5%BF%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A4%A8_Guangxi_Museum_of_Nationalities_Anthropology_September_2023_R12S_01.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/11/S2C_48QZL_20261110_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/11/S2C_49QBF_20261110_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/10/S2B_48QZL_20261026_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      108.39777399999998,
-      22.777209
+      108.397584,
+      22.776891
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1006681820",
+    "source": "https://www.openstreetmap.org/relation/11532004",
     "sourceDocument": "site-reference.json",
-    "note": "The named museum grounds and corroborated Wikidata coordinate identify the current Guangxi Museum of Nationalities. The outdoor ethnic architecture exhibit and nearby scenic park remain distinct."
+    "note": "Use the archived building envelope of OSM relation 11532004 inside the larger museum site. The drum forms the rounded southwest corner. Two courtyards interrupt the wings. Keep the pond and surrounding outbuildings clear."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,50 +86,49 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Approximate exterior. Use the two courts in the archived outline. Approximate the southwest drum as 52 m in diameter, allowing for a flared rim. Estimate 25 m in height, about twice the curved lobby glazing and its canopy. The number of gallery floors and the bronze accents are estimates. The lettering is omitted."
   ],
   "qaCameras": [
     {
       "name": "bronze-drum-entry",
       "position": [
-        86,
-        36,
-        107
+        -112,
+        63,
+        156
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -7,
+        11,
+        11
       ],
       "fov": 45
     },
     {
-      "name": "drum-band",
+      "name": "drum-band-and-entry",
       "position": [
-        31,
-        8,
-        57
+        -42,
+        7,
+        94
       ],
       "lookAt": [
-        0,
+        -36,
         13,
-        10
+        48
       ],
       "fov": 55
     },
     {
       "name": "drum-and-wing",
       "position": [
-        -71,
-        81,
-        -97
+        -64,
+        140,
+        -123
       ],
       "lookAt": [
         0,
-        12,
+        11,
         0
       ],
       "fov": 46
@@ -135,20 +138,20 @@
     "optimize": false
   },
   "size": [
-    109,
-    24.799999237060547,
-    95.70000076293945
+    140,
+    30.799999237060547,
+    144
   ],
   "actualBounds": {
     "min": [
-      -53,
-      0,
-      -41.70000076293945
+      -70,
+      -6,
+      -69
     ],
     "max": [
-      56,
+      70,
       24.799999237060547,
-      54
+      75
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +177,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3296,
-    "vertices": 7514,
+    "triangles": 3729,
+    "vertices": 8343,
     "materials": 5,
-    "bytes": 313284,
-    "sha256": "sha256:ffc75146150679a05a704ec6804509031d835a7d8d79b5aecaaf85b7e550a8c0"
+    "bytes": 348316,
+    "sha256": "sha256:bd9c55c7e6257c0f0f4ffd69c9619fa8be48dd65a2678c4e52166003b0c3f499"
   }
 }

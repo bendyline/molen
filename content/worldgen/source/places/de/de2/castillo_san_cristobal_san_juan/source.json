@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castillo_san_cristobal_san_juan",
+  "kind": "static-structure",
+  "title": "Castillo San Cristóbal, San Juan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castillo_san_cristobal_san_juan",
+        "output": "assets/places/de/de2/castillo_san_cristobal_san_juan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a117e4ebeb26d07d135fe0efab129def44bee5b439acaafe927ecaa58ded48d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castillo_san_cristobal_san_juan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

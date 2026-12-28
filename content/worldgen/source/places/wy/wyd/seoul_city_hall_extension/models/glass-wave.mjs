@@ -15,9 +15,9 @@ export const surfaces = {
   frame: { graph: 'metal_painted', slot: 'trim', metallic: 0.28, roughness: 0.55 },
   base: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.83 },
 };
-const facade = [0.071, 0.215, 0.198];
-const soft = [0.136, 0.30, 0.27];
-const trim = [0.21, 0.30, 0.28];
+const facade = [0.076, 0.151, 0.184];
+const soft = [0.134, 0.232, 0.263];
+const trim = [0.296, 0.368, 0.38];
 const dark = [0.23, 0.31, 0.31];
 const pale = [0.55, 0.58, 0.55];
 const stone = [0.48, 0.49, 0.46];
@@ -26,8 +26,8 @@ const tint = (color, f) => color.map((x) => x * f);
 const nudge = ([x, y, z], n) => [x, y, z + n];
 const crestY = (u) => 46.4 + 1.3 * u * u - 1.4 * u;
 const frontAtGrade = (u) => 10.8 + 7.3 * Math.exp(-((u - 0.26) ** 2) / 0.23) - 1.8 * u;
-const portalGlass = [0.12, 0.20, 0.19];
-const silver = [0.56, 0.58, 0.55];
+const portalGlass = [0.11, 0.16, 0.18];
+const silver = [0.68, 0.69, 0.68];
 
 function curtain(u, t) {
   const width = 48.8 + 3.4 * t;
@@ -53,7 +53,7 @@ function doors(out) {
   // Plaza arrival on the low south forecourt and the higher west sidewalk.
   box(out, 'base', [5.15, 0, 15.1], [12.63, 0.38, 25.05], stone);
   box(out, 'glass', [5.43, 0.38, 16.3], [12.35, 3.62, 19.05], portalGlass);
-  box(out, 'frame', [5.29, 3.60, 16.3], [12.49, 3.8, 19.18], silver);
+  box(out, 'frame', [5.29, 3.6, 16.3], [12.49, 3.8, 19.18], silver);
   for (const x of [5.43, 7.72, 10.04, 12.35])
     box(out, 'frame', [x - 0.045, 0.38, 19.08], [x + 0.045, 3.61, 19.15], silver);
   box(out, 'base', [-53.2, 0, -2.16], [-47.72, 7.32, 4.1], stone);
@@ -74,7 +74,13 @@ function roofPenthouses(out, edge) {
     const roof = edge ? height - 0.03 : height;
     box(out, 'zinc', [left, 44.8, -22.55], [right, roof, front], pale);
     if (!edge) continue;
-    box(out, 'frame', [left + 0.45, height - 0.60, front], [right - 0.45, height - 0.18, front + 0.12], dark);
+    box(
+      out,
+      'frame',
+      [left + 0.45, height - 0.6, front],
+      [right - 0.45, height - 0.18, front + 0.12],
+      dark,
+    );
     const x = left + (right - left) * 0.62;
     box(out, 'glass', [x - 2.5, roof - 0.006, -21.7], [x + 2.5, height, front - 1.6], facade);
   }

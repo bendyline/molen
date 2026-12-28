@@ -69,7 +69,9 @@ function plan(y) {
   ).flat();
 }
 function slab(o, y, thickness, color = pale, slot = 'concrete') {
-  const lower = plan(y),
+  // Project the sill at grade. The remaining slab edges sit just behind the curtain wall.
+  const scale = y === 0 ? 1.006 : 0.994,
+    lower = plan(y).map(([x, h, z]) => [x * scale, h, z * scale]),
     upper = lower.map(([x, yy, z]) => [x, yy + thickness, z]);
   loft(o, slot, [lower, upper], color, { cap: false });
   for (let k = 0; k < lower.length; k++) {

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.akbars_tomb_sikandra",
   "inputHash": "sha256:4ad2f010c38639fca55a6d6a1243536c055bd0f786916dcf49ab03abb9a6c71c",
+  "sourceHash": "sha256:7d06a374d57428a4144679b052153ffc5ffdc43c71815bafcf875ff4a27f2ed4",
+  "runtimeHash": "sha256:e980bcc892e1eb3cf871ced69deef345fa20f0b754445473a8afad8b382fc042",
   "placementHash": "sha256:ec49452838b53526e29ffda0b83be9a5aeac97451bb8763d18489dafde5442d2",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "akbars.tomb.sikandra",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "akbars.tomb.sikandra",
     "title": "Akbar's Tomb",
@@ -94,5 +102,237 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped tomb and South Gate. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 435 × 435 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "akbars.tomb.sikandra",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Tomb of Mariam-uz-Zamani, garden and grove, Agra",
+        "elevation": 174.3,
+        "gradeHash": "sha256:0733bbcfc9ceff79d6e7a7ffea3d21059bae047e2c9cf0896fd051eec4c15cdf",
+        "basis": "The elevation data hold the trees round the tomb as ground: a hill of up to 187 m northwest of it, which stands up to 6 m over the paved walk of the tomb, and a fall to 172 m in the south of the same garden. Open photographs show a level lawn with straight paved walks right up to the plinth (Tomb of Mariam-uz-Zamani by Nush1125, Wikimedia Commons, CC BY-SA 4.0). The bare-earth model GEDTM30 (CC BY 4.0) reads 170.4 to 173.1 m in the garden without any hill; within 600 m of it, it reads 2.6 to 2.8 m lower in the median than the terrain used here. Its shape is therefore taken 2.5 m higher, and the garden is set at 174.4 m in the north and 174.1 m in the south, at the foot of the tomb's walks and southern steps. An estimate, not surveyed ground. Read 2026-12-24."
+      },
+      {
+        "name": "akbars-tomb-sikandra-garden",
+        "elevation": 176,
+        "gradeHash": "sha256:6794cafa2ecb62e37538f8d458455ffdb1b4b8e4c474ec5e8c5509d2fc665ffc",
+        "basis": "The World's elevation shows the tomb and the trees round it as humps between 172 and 181 m that the radar measured. Smith's survey of 1909 and the photographs show the tomb on one level paved platform 151 m square in a flat garden. Platform and its edge are set at 176.0 m, the mean of the World's garden on its south and east sides, and run back to its own ground over 24 m, short of the four basins on the causeways."
+      },
+      {
+        "name": "akbars-tomb-sikandra-gate",
+        "elevation": 181.5,
+        "gradeHash": "sha256:79f21f49980f4b672297a4553ffe6b6a3cb8eb8641fcc7eac98e0fd185017e47",
+        "basis": "The South Gate stands on level paving in the photographs; the World's ground under it runs from 180 to 184 m with the building in it. Set at 181.5 m and run back over 18 m."
+      }
+    ],
+    "footprintWays": [
+      "way/175509938",
+      "way/175509939"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 1081,
+    "graded": {
+      "base": 176,
+      "baseR": 176,
+      "structure": 176,
+      "modelMin": 174.8000030517578,
+      "modelMax": 224.77999877929688,
+      "planetGaps": [
+        -1.200010895729065,
+        -0.000013947486877441406,
+        -0.000013947486877441406
+      ],
+      "regionalGaps": [
+        -1.200010895729065,
+        -0.000013947486877441406,
+        -0.000013947486877441406
+      ],
+      "baseVertices": 696,
+      "footings": [
+        -1.200010895729065,
+        -1.200010895729065,
+        -1.200010895729065
+      ],
+      "highestPoint": [
+        -49.600006103515625,
+        51.5999755859375
+      ],
+      "mappedParts": 2,
+      "nearby": 1329
+    }
+  },
+  "fixtureHash": "sha256:8869755fab13c11c1b95f8ac938498be1041350633cceb82f260046442592eae",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23478-13807",
+      "hash": "sha256:5a731f14893ed70e097f06683b5b5f60cae82ee916e99b6335fa883fadbec9fd"
+    },
+    {
+      "path": "hd-15-23479-13807",
+      "hash": "sha256:d64aebc177b7646b2297407ee909d464ebe67d7d8950ae27217679c0097f6012"
+    },
+    {
+      "path": "world-13-5869-3451",
+      "hash": "sha256:478104a9aa767c30a9b5b01538030e478222bdd19b5732003b5d3b73904f9281"
+    },
+    {
+      "path": "terrarium-14-11739-6903",
+      "hash": "sha256:5d468efb219479cb8a4d2951baa47ae8bcaf4898526f081dfe697a9d9e145740"
+    },
+    {
+      "path": "terrarium-14-11739-6904",
+      "hash": "sha256:30caebdd3592bde0c69e93b93d223bb2da637ee4fcc18443642afaf74a6749a8"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1bebe2aa298283272956cd218fea13d096abdfe76f1b2ccfd87341e4f74b3337",
+      "camera": {
+        "eye": [
+          0,
+          1226,
+          0
+        ],
+        "look": [
+          0,
+          176,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:477eafb8d777f98558a4cd221d0c82cafb8b149e9b4f18aa6e2214f8d5676a71",
+      "camera": {
+        "eye": [
+          64,
+          274,
+          245
+        ],
+        "look": [
+          0,
+          193,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:142f763ffebca7789645b057a19dfe78c38a3a0e797b0158387f06a016f20087",
+      "camera": {
+        "eye": [
+          -67,
+          232,
+          469
+        ],
+        "look": [
+          0,
+          197,
+          332
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:560ac87b8b9e045882ff9fd78d4a7da83274c2cb5755ebaa4a5209cea5674577",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:06e406a760ae35e5695774c5fe614cf3e2123f1c0da63fddded3b6babfc9888e",
+          "camera": {
+            "eye": [
+              64,
+              274,
+              245
+            ],
+            "look": [
+              0,
+              193,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:afca9bfa73e574b4553327099a143962c576acfaab0c547f41062e328a9df369",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:ab344bcac4b5d08cf2f278d4a6013b11846d28716faa8a8202f39879f99bbdac",
+          "camera": {
+            "eye": [
+              64,
+              274,
+              245
+            ],
+            "look": [
+              0,
+              193,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:7c46049b25fdc5bcc893c25225aa1bda010f383f9e92f56c715a0cf4e1f3da9e",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:b9ea462f26d301c2b47a528635a206eabcc9fb6a1bbc988f678268f577502f1a",
+          "camera": {
+            "eye": [
+              64,
+              274,
+              245
+            ],
+            "look": [
+              0,
+              193,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:0e5dde1ca857228fc459c5ef72995738db4e6b9f29c9be33984b3d2f52f2b493",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:34b76134af9260387730fee57d000684145826242b4327cac141ca0ae33f58d8",
+          "camera": {
+            "eye": [
+              64,
+              274,
+              245
+            ],
+            "look": [
+              0,
+              193,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The square tomb sits within the four mapped garden pools. The axial gate lies to the south in its own outline. Separate garden and gate grades keep both thresholds clear with the apron flush to terrain. No generic block intrudes on the actual apron or gate passage."
 }

@@ -1,0 +1,227 @@
+{
+  "id": "mons_klint",
+  "title": "Møns Klint",
+  "assetId": "molen.worldgen.structure.mons_klint",
+  "quallaRank": 75,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.552222,
+    "latitude": 54.964167
+  },
+  "visualBrief": "A central stretch of Møn’s east-facing white chalk cliffs. The wooded upland falls to a deeply fluted scarp, a narrow band of shingle and the Baltic.",
+  "referencePages": [
+    "https://qualla.com/a/m-ns-klint-wp",
+    "https://qualla.com/m-ns-klint/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4381/2592.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8763/5185.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "chalk": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "beech": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "flint": {
+        "slot": "trim",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u3/u3b/mons_klint/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "beech": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "beech": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "beech": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 2.6 km section is centred near the story position. The first seaward 22 m DEM crossing sets the cliff foot. Inland samples constrain a sharpened crest capped at 128 m.",
+    "The chalk fissures, dark internal seams, beach width and woodland boundary are estimated. Nearshore positive DEM artefacts are removed beyond the inferred beach."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -800,
+      -8,
+      -1300
+    ],
+    "max": [
+      800,
+      128,
+      1300
+    ]
+  },
+  "size": [
+    1600,
+    136,
+    2600
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186396,
+    "sha256": "sha256:3fd70679178499509f0357f810a978a27f4933ec0132f07f67df0106ba63fb90"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1562.834814502671,
+        1516.0000000000002,
+        2549.0483209579215
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        321.8629352693741,
+        710,
+        3207.893428856355
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        540.8864925382401,
+        3752,
+        525.3168588477627
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        60,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

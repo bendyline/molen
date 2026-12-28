@@ -5,101 +5,215 @@
   "sourceHash": "sha256:27c5444eb2ceaa8c821503d89e231a9fe7a4c2511600b70fd69ebecd3326802a",
   "runtimeHash": "sha256:b0e0b58f24e4b80bd3205f1177798b85d73b6f6715a028891ccc6e13928fc922",
   "placementHash": "sha256:48bffdf4e0929db7b4bdd3ad0db7785d6747cfd4f8cc43375837b04ed273de9c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "bent-pyramid",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "bent-pyramid",
+    "title": "Bent Pyramid",
+    "asset": "molen.worldgen.structure.bent_pyramid",
+    "anchor": [
+      31.209467947483063,
+      29.790236254626997
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        31.21112410657153,
+        29.790236254626997
+      ],
+      "modelHeight": 0,
+      "basis": "Dry desert160m east of center, beyond the smoothed pyramid return at110m. External reference selected before first rendering; source heights and masonry shape unchanged."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -89.13925311151829,
+          -90.04619318113356
+        ],
+        [
+          89.13925311151829,
+          -90.04619318113356
+        ],
+        [
+          89.13925311151829,
+          90.04619318113356
+        ],
+        [
+          -89.13925311151829,
+          90.04619318113356
+        ]
+      ],
+      "basis": "Native main-pyramid ring only, fully beneath the physical188m masonry shell; removes pyramid DEM returns without changing original source heights."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261019.pmtiles",
+    "note": "Surviving main pyramid exterior only, native cardinal plan. Public-domain Qualla panorama; approximately188m base/104.71m high. Native plan-only ground cutout removes pyramid returns. Coarse terrain around this massive structure remains approximate."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "bent-pyramid",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 52.07,
-    "groundAtAnchor": 99.14,
-    "siteGrades": [],
-    "planM2": 34737,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.969,
-      "modelOutsideMapped": 0,
-      "centroidOffsetM": 0.7,
-      "buildings": [
-        {
-          "osm": "way/39918834",
-          "id": 35184412007666,
-          "areaM2": 32134,
-          "covered": 1
-        },
-        {
-          "osm": "way/833921065",
-          "id": 35185206009897,
-          "areaM2": 15277,
-          "covered": 1
-        },
-        {
-          "osm": "way/833921066",
-          "id": 35185206009898,
-          "areaM2": 5005,
-          "covered": 0.98
-        },
-        {
-          "osm": "way/833921067",
-          "id": 35185206009899,
-          "areaM2": 5267,
-          "covered": 0.93
-        },
-        {
-          "osm": "way/833921069",
-          "id": 35185206009901,
-          "areaM2": 5215,
-          "covered": 0.93
-        },
-        {
-          "osm": "way/833921068",
-          "id": 35185206009900,
-          "areaM2": 5068,
-          "covered": 0.95
-        },
-        {
-          "osm": "way/73175513",
-          "id": 35184445264345,
-          "areaM2": 276,
-          "covered": 0.18
-        }
-      ]
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Bent Pyramid — level ground beneath the building",
+        "elevation": 55,
+        "gradeHash": "sha256:77674a0e6c266a7a1eeaf7e66b616fa3aa14cccf47214036adee4b8cb59e1ee4",
+        "basis": "Use the dry desert level near the reference 160 m east, about 55 m within the 50–61 m range beyond the pyramid. The radar hill follows the masonry. Extend the east bound to 170 m to include the reference. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 34 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/39918834",
+      "way/833921065",
+      "way/833921066",
+      "way/833921067",
+      "way/833921069",
+      "way/833921068",
+      "way/73175513"
+    ],
+    "siteWidthMeters": 450,
+    "ungraded": {
+      "base": 52.1548106,
+      "baseR": 54.32232874,
+      "structure": 52.1548106,
+      "modelMin": 51.1548106,
+      "modelMax": 156.86480969,
+      "planetGaps": [
+        -33.92219386,
+        -12.25881533,
+        -4.01291406
+      ],
+      "regionalGaps": [
+        -36.12287257,
+        -8.43607783,
+        -1.04576818
+      ],
+      "baseVertices": 6048,
+      "footings": [
+        -33.92219386,
+        -12.87618968,
+        -5.00041853
+      ],
+      "mappedParts": 7,
+      "nearby": 1
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -12.98,
-      "gapP95": -6.3,
-      "gapMax": -5.13,
-      "zeroMin": -32.95,
-      "zeroP50": -11.98,
-      "zeroMax": -4.13,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 54.32,
-      "groundAtAnchor": 98.47,
-      "gapP50": -9.21,
-      "gapMax": -1.96,
-      "zeroMin": -35.11,
-      "zeroP50": -8.21,
-      "zeroMax": -0.96,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 54.99997735,
+      "baseR": 54.99997735,
+      "structure": 54.99997735,
+      "modelMin": 53.99997735,
+      "modelMax": 159.70997643,
+      "planetGaps": [
+        -1,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        -1,
+        0,
+        0
+      ],
+      "baseVertices": 6048,
+      "footings": [
+        -1,
+        -1,
+        -1
+      ],
+      "mappedParts": 7,
+      "nearby": 1
     }
   },
-  "notes": "The mapped pyramid (way/39918834, 32 134 m²) and its five parts, the faces and the upper pyramid, go; the model covers 97 % of the outline and lies square on it. A small mapped building at the middle of the east side (276 m²) is touched by 18 % and stays. The base does not float. But around the ground opening the terrain still carries the pyramid as a hill: along the east face it stands 25 to 33 m above the base, along the south face 20 to 23 m, and 4 to 13 m on the north and west; the regional terrain is alike. So the steep lower part of the pyramid is buried on two sides. Beyond 170 m the desert lies between 50 and 61 m. The site needs a grade near 55 m around the base."
+  "fixtureHash": "sha256:f83065919c7b9346a40bd2a8e8651ea0b0615049efbd1939e55ebfd4c086c43d",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19224-13541",
+      "hash": "sha256:f922f8314d816282d5a5f207795cc91d120164100d82183472c3d78d02c06646"
+    },
+    {
+      "path": "world-13-4806-3385",
+      "hash": "sha256:e44afaa73fe7b0d70ccd491560d7e658402e88422df99267a9ea56f5c3b8d6c1"
+    },
+    {
+      "path": "terrarium-14-9612-6770",
+      "hash": "sha256:b1145aeaf1d255b6c7c88b32e8861d2cc083ee842f498de7c9e8e8d5733edb98"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:a8142982fe92ef399c44c7c94c4e57f699fb01186c73926c48920f15b5348334",
+      "camera": {
+        "eye": [
+          -162,
+          139.9048106,
+          342
+        ],
+        "look": [
+          0,
+          69.7048106,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:0e4de18cf1e3d48a590e051a4615b9342a732ca1392779b154d82ae864654977",
+      "camera": {
+        "eye": [
+          0,
+          1104.99997735,
+          0
+        ],
+        "look": [
+          0,
+          54.99997735,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:1651f0ca35825d85272b3a4eefde32cf2f201c1ee8e332504b342cc9b6abcef3",
+      "camera": {
+        "eye": [
+          -162,
+          142.74997735,
+          342
+        ],
+        "look": [
+          0,
+          72.54997735,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:2f015e71ae7ab71fa62d89f6661237dc753820f5ce356581cc98f09fb4a21eef",
+      "camera": {
+        "eye": [
+          162,
+          142.74997735,
+          -342
+        ],
+        "look": [
+          0,
+          72.54997735,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The square and its change of slope align with OSM way 39918834 and its mapped faces. The small building at the east edge on way 73175513 stays. The obliques show the lower courses reaching the desert on all four faces. Before grading, the terrain rose more than 30 m above the eastern footing. A 55 m estimate agrees with the outlying desert to within several meters. The local ground plane tests contact at the rim and omits the interior terrain opening."
 }

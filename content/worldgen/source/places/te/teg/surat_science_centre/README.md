@@ -1,7 +1,7 @@
 # Surat Science Centre
 
-Low flat-roofed museum complex with pale structural frames, a wide blue-green glazed frontage, orange stair and plaza, and a planetarium within the complex.
+A long science centre next to City Light Road with a higher central gallery, two lower returns and an open court.
 
-The municipal planetarium lists a 16.30 m projection sphere. Built exterior photos provide the scale of the flat-roofed galleries, recessed court, curtain wall and contrasting staircase. The sphere is represented as an interior upper volume with a compact roof enclosure, since exterior literature establishes no equivalent exposed spherical shell.
+The named City Light Road science centre occupies OSM area 563382159. Align the long range with the west boundary and +Z toward the road. The west and north ranges follow the two corresponding Qualla HD roofs. A shorter south gallery follows the bright Sentinel-2 return. Leave the courtyard open. Approach, gallery uses, heights and finishes are approximate.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [open controls](reference-rights/sources.json) and [geometry estimates](geometry-review.md).

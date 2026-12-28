@@ -4,85 +4,447 @@
   "inputHash": "sha256:a90442129951c3cc5c9b5fb270932814d22bfc9c0abff5b1aef1ffc9365032c5",
   "sourceHash": "sha256:d3cda1a5ad9bec7e2a92d1d61f02796d65665bf962df61cdab6e8b3c07621ca8",
   "runtimeHash": "sha256:2021d5b108c1bf6f9a5f0adee41de8d0b7a54f007729007f6a0e7c7ff7624043",
-  "placementHash": "sha256:98faa827f1b7a6dfc92fe06d59aa210d267edbbe9d08fa33518cdad5e088ba29",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:e463ed1ac7ee298996ebbe73ce92e06f6986054ef6404a547c3d7c23653edd5e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "scitech.al.khobar",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "scitech.al.khobar",
+    "title": "Sultan Bin Abdulaziz Science and Technology Center",
+    "asset": "molen.worldgen.structure.scitech_al_khobar",
+    "anchor": [
+      50.22793,
+      26.31924
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      50.22743789,
+      26.31861902,
+      50.22842813,
+      26.3198691
+    ],
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        50.22793,
+        26.31924
+      ],
+      "modelHeight": 0,
+      "basis": "Open terrain at the reference point, which agrees with the ground along the Corniche on the east side. In the west the data carry the roof of the building."
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.07,
+          69.41
+        ],
+        [
+          -6.67,
+          42.6
+        ],
+        [
+          -24.86,
+          46.8
+        ],
+        [
+          -41.28,
+          -29.78
+        ],
+        [
+          -35.82,
+          -35.99
+        ],
+        [
+          -47.11,
+          -43.3
+        ],
+        [
+          -49.42,
+          -59.17
+        ],
+        [
+          -36.62,
+          -51.61
+        ],
+        [
+          -35.23,
+          -53.3
+        ],
+        [
+          -26.04,
+          -47.88
+        ],
+        [
+          -14.74,
+          -55.51
+        ],
+        [
+          -3.36,
+          -59.05
+        ],
+        [
+          -3.17,
+          -62.11
+        ],
+        [
+          7.42,
+          -70.47
+        ],
+        [
+          27.78,
+          -47.33
+        ],
+        [
+          30.59,
+          -50.66
+        ],
+        [
+          37.19,
+          -49.82
+        ],
+        [
+          39.71,
+          -43.96
+        ],
+        [
+          36.22,
+          -37.29
+        ],
+        [
+          36.57,
+          -32.89
+        ],
+        [
+          47.57,
+          -19.55
+        ],
+        [
+          44.86,
+          -14.3
+        ],
+        [
+          50.66,
+          -15.91
+        ],
+        [
+          53.99,
+          -0.54
+        ],
+        [
+          43.8,
+          1.76
+        ],
+        [
+          50.3,
+          30.45
+        ],
+        [
+          22.2,
+          36.85
+        ],
+        [
+          28.2,
+          62.55
+        ]
+      ],
+      "minimumCoverage": 0.6,
+      "basis": "OpenStreetMap way 1544665782, grown by 1 m, with the place of way 1238669975 beside it. In July 2026 this one outline took the place of the four separate pieces (ways 1238669806, 1238669975, 1238670030 and 1238670096) that the planet release still carries."
+    },
+    "mapIdentity": {
+      "osmFeature": "way/1544665782",
+      "wikidata": "Q6856107",
+      "names": [
+        "Sultan Bin Abdulaziz Science and Technology Center",
+        "SciTech",
+        "Scitech Center",
+        "مركز سلطان بن عبدالعزيز للعلوم والتقنية"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1544665782",
+    "note": "The model stands on OpenStreetMap way 1544665782, with the dome on node 14049914060 and the observatory on node 14049914059; heading 0. The planet release still carries older pieces of the building, which the cutout removes: the map has since merged them into this one outline. The open terrain rises from 3 m in the east to 12 m in the west under one level building because the western readings appear to include the roof. Two adjoining grades set the floor to 3.7 m using both open grids at the building center."
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 257 × 257 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "scitech.al.khobar",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 3.72,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 3.72,
-    "siteGrades": [],
-    "planM2": 8069,
-    "footprint": {
-      "mappedIdentity": "way/1544665782",
-      "overlapIoU": 0.085,
-      "modelOutsideMapped": 0.91,
-      "centroidOffsetM": 22.5,
-      "buildings": [
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Scitech Al Khobar",
+        "elevation": 3.7,
+        "gradeHash": "sha256:acb0c45efae22fb53312b74cb5b41b5a880e2b6523ff8023a932c987c64823c7",
+        "basis": "The two grids put the museum anchor near 3.7 m. This agrees with the lower Corniche frontage. The western terrain includes high roof elevations. Estimate a common ground level for the contiguous building, including the east projection and observatory."
+      },
+      {
+        "name": "Scitech Al Khobar south wing",
+        "elevation": 3.7,
+        "gradeHash": "sha256:8370f9db35d6c3bf04e07ce6b6ee9d4fb5d8ae0f35877311970fe35ecd5e769a",
+        "basis": "The two grids put the museum anchor near 3.7 m. This agrees with the lower Corniche frontage. The western terrain includes high roof elevations. Estimate a common ground level for the contiguous building, including the east projection and observatory."
+      }
+    ],
+    "footprintWays": [
+      "way/1238669806",
+      "way/1238669975",
+      "way/1238670030",
+      "way/1238670096"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [
+      4627395562074356
+    ],
+    "siteWidthMeters": 384,
+    "ungraded": {
+      "base": 3.723815083503723,
+      "baseR": 3.695875406265259,
+      "structure": 3.723815083503723,
+      "modelMin": -0.27519896626472473,
+      "modelMax": 23.12282943725586,
+      "planetGaps": [
+        -13.187013704761512,
+        -3.220501728552108,
+        -2.819601949365051
+      ],
+      "regionalGaps": [
+        -12.84415085577291,
+        -3.4085715051576244,
+        -2.969796119709031
+      ],
+      "baseVertices": 168,
+      "footings": [
+        -13.187013704761512,
+        -3.220501728552108,
+        -2.819601949365051
+      ],
+      "highestPoint": [
+        46.39628601074219,
+        -19.400146484375
+      ],
+      "mappedParts": 5,
+      "nearby": 30
+    },
+    "graded": {
+      "base": 3.699973225593567,
+      "baseR": 3.699973225593567,
+      "structure": 3.699973225593567,
+      "modelMin": -0.299040824174881,
+      "modelMax": 23.098987579345703,
+      "planetGaps": [
+        -3.999014049768448,
+        -3.999014049768448,
+        -3.999014049768448
+      ],
+      "regionalGaps": [
+        -3.999014049768448,
+        -3.999014049768448,
+        -3.999014049768448
+      ],
+      "baseVertices": 168,
+      "footings": [
+        -3.999014049768448,
+        -3.999014049768448,
+        -3.999014049768448
+      ],
+      "highestPoint": [
+        -5.9014892578125,
+        41.39744567871094
+      ],
+      "mappedParts": 5,
+      "nearby": 30
+    }
+  },
+  "fixtureHash": "sha256:80f0a98d5712ca0bbfed94acd0272f1937d23bb26eddce63aa1895b8bc774873",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20955-13899",
+      "hash": "sha256:b059d2cb2711d65cea158194e1f01fa4a187b1114087acf5f9eeee781612fd00"
+    },
+    {
+      "path": "hd-15-20956-13899",
+      "hash": "sha256:2f137330c89253f4babfd176600d405ecea06f1660e8f0060a3ce9240cf2befb"
+    },
+    {
+      "path": "world-13-5238-3474",
+      "hash": "sha256:9a21c7f90c2ed2c625d3ac4289fa5f6c01e3195188051b5ff8cc412cb1b7a2aa"
+    },
+    {
+      "path": "world-13-5239-3474",
+      "hash": "sha256:dde2e8597b0c502c2ded1276970eb6802306b0b0b310033a3e46f5f8f3bace78"
+    },
+    {
+      "path": "terrarium-14-10477-6949",
+      "hash": "sha256:bb1dd4cebdea16471c9d06257cf19bba657180a0bf56028c14ff06bba784e264"
+    },
+    {
+      "path": "terrarium-14-10478-6949",
+      "hash": "sha256:b15e96c0b8990a32f7002cb2425050a78bbd2943d8965cde85a687845b2f81d0"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:0120d68d84894736b295c35ff667b6513b0ba2018636e75f8fb7baf559f5e25f",
+      "camera": {
+        "eye": [
+          -128,
+          80.72381508350372,
+          195
+        ],
+        "look": [
+          0,
+          10.723815083503723,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:43c547a6147cb0d5226baa224d456f4028caf9fd76486024e18260d0804c0c6e",
+      "camera": {
+        "eye": [
+          0,
+          1053.6999732255936,
+          0
+        ],
+        "look": [
+          0,
+          3.699973225593567,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e549d45155d4dd9b7b93bac5c94f953510d81bc1de1f3d958ac02c597f1f0d7f",
+      "camera": {
+        "eye": [
+          -128,
+          80.69997322559357,
+          195
+        ],
+        "look": [
+          0,
+          10.699973225593567,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c0553b0e12b936cb1403e2b38b1726eeacdd5fa829d1f2886f3b13c0fb8ca256",
+      "camera": {
+        "eye": [
+          128,
+          80.69997322559357,
+          -195
+        ],
+        "look": [
+          0,
+          10.699973225593567,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:11d27c1a6eb74c3900e551a8b17572129f3024edcb42b5679d3a5ef7d5932fab",
+      "fixtureHash": "sha256:cdd696a510d7bb8e1f4c96ee6a7211843bce19c1e71f3977e58ad10748b8177a",
+      "frames": [
         {
-          "osm": "way/1238669806",
-          "id": 35185610758638,
-          "areaM2": 466,
-          "covered": 1
-        },
-        {
-          "osm": "way/1238670030",
-          "id": 35185610758862,
-          "areaM2": 264,
-          "covered": 0.73
-        },
-        {
-          "osm": "way/1238670096",
-          "id": 35185610758928,
-          "areaM2": 44,
-          "covered": 0.79
-        },
-        {
-          "osm": "way/1238669975",
-          "id": 35185610758807,
-          "areaM2": 129,
-          "covered": 0.04
+          "path": "skyline.png",
+          "hash": "sha256:4a02d55296d6f540c427085d74e98a8fff58f7a0ac9acf9af8bfb5b61583b7cc",
+          "camera": {
+            "eye": [
+              -128,
+              80.69997322559357,
+              195
+            ],
+            "look": [
+              0,
+              10.699973225593567,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
+    {
+      "level": "district",
+      "variantHash": "sha256:be2f0a95b263b0436ed4bceba051466927ad6e411a504d7f91508274c941e7d4",
+      "fixtureHash": "sha256:cdd696a510d7bb8e1f4c96ee6a7211843bce19c1e71f3977e58ad10748b8177a",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:1d5b6f1b2234e358c7e5e785bc61cf8c88a669614404377da81d366225e246cd",
+          "camera": {
+            "eye": [
+              -128,
+              80.69997322559357,
+              195
+            ],
+            "look": [
+              0,
+              10.699973225593567,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.64,
-      "gapP95": -2.85,
-      "gapMax": -2.82,
-      "zeroMin": -9.17,
-      "zeroP50": -0.64,
-      "zeroMax": 1.18,
-      "floatingRimShare": 0
+    {
+      "level": "street",
+      "variantHash": "sha256:862f6e486d3cc508e698c783f5bbfcfccacda05ca58051a6ddd0e3e768881e6a",
+      "fixtureHash": "sha256:cdd696a510d7bb8e1f4c96ee6a7211843bce19c1e71f3977e58ad10748b8177a",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:89f4ef285352a2031a3c099396b323ebf46e5c79a2c288bcdcb061448be0eb16",
+          "camera": {
+            "eye": [
+              -128,
+              80.69997322559357,
+              195
+            ],
+            "look": [
+              0,
+              10.699973225593567,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 3.7,
-      "groundAtAnchor": 3.7,
-      "gapP50": -4.24,
-      "gapMax": -2.97,
-      "zeroMin": -8.94,
-      "zeroP50": -0.24,
-      "zeroMax": 1.03,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:80f07fc095e4e494567f10716177fead64f0bf415e9c6debe48b7eaa50d7daf7",
+      "fixtureHash": "sha256:cdd696a510d7bb8e1f4c96ee6a7211843bce19c1e71f3977e58ad10748b8177a",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:e549d45155d4dd9b7b93bac5c94f953510d81bc1de1f3d958ac02c597f1f0d7f",
+          "camera": {
+            "eye": [
+              -128,
+              80.69997322559357,
+              195
+            ],
+            "look": [
+              0,
+              10.699973225593567,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "Needs a site grade. Outline, dome and observatory lie on OpenStreetMap way 1544665782 and its nodes 14049914060 and 14049914059, heading 0. The planet terrain runs from 2.5 to 4.3 m in the east to 5 to 12 m in the west under one level building, so the ground covers part of the west walls; GEDTM30 gives 3 to 5 m around the building. A level ground of about 3.7 m fits the evidence. The cutout takes away the four older pieces that the planet release still draws (ways 1238669806, 1238669975, 1238670030 and 1238670096); the low overlap in the fit figure comes from those pieces. No street crosses the model."
+  ],
+  "notes": "The irregular main block and southern dome line up with the open building layer and the four recorded OSM parts that predate way 1544665782. The second, smaller dome is northeast. The previous surface swallowed much of the west wall. Two joined surfaces at 3.7 m now cover the foundations by 4 m and leave both domes and the west return clear in all four levels. Neither the nearby roofs nor the mapped shoreline intersects the grade. This resolves the terrain fit only. The exterior treatment is still unverified."
 }

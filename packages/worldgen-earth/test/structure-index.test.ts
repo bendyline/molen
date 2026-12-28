@@ -46,7 +46,7 @@ describe('geographic structures', () => {
     });
     expect(fixed.query([-180, -0.001, -179.9995, 0.001])).toEqual([]);
   });
-  it('indexes placed Seattle assets, keeping unsurveyed drafts hidden', () => {
+  it('indexes placed Seattle assets including the reviewed Ballard Locks', () => {
     const index = createStructureIndex(catalog);
     // The Needle is just west of the c22/c23 seam; nearby downtown is in c23.
     expect(encodeStructureGeohash(-122.3493, 47.62051)).toBe('c22');
@@ -64,10 +64,12 @@ describe('geographic structures', () => {
     expect(
       index.query([-123, 37, -122, 38]).filter((item) => item.id.startsWith('seattle.')),
     ).toEqual([]);
-    // 17 since 2026-12-02, when the Seattle Asian Art Museum passed review (draft to preview).
+    expect(index.query([-122.4, 47.66, -122.39, 47.67]).map((item) => item.id)).toContain(
+      'seattle.ballard-locks',
+    );
     expect(
       index.entries.filter((item) => item.status === 'preview' && item.id.startsWith('seattle.')),
-    ).toHaveLength(17);
+    ).toHaveLength(18);
     // The monorail's two stations pin its guideway, at absolute heights.
     for (const id of ['seattle.monorail-seattle-center', 'seattle.monorail-westlake']) {
       const station = index.entries.find((item) => item.id === id);

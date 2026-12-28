@@ -5,65 +5,188 @@
   "sourceHash": "sha256:6ec7a629488091fd158a5a0158053c70842082b600a0577657c0bab29a90e28c",
   "runtimeHash": "sha256:b0e140b1b89fee57175c400eb3290fb8709cd77908659555164e124b15d9586a",
   "placementHash": "sha256:4c7dc79bfce0d182a8f82934a5a947c37ca7efccae867f06372dc9cb0c0ecc45",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "quaid-e-azam-house",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "quaid-e-azam-house",
+    "title": "Quaid-e-Azam House",
+    "asset": "molen.worldgen.structure.quaid_e_azam_house",
+    "anchor": [
+      67.03284195,
+      24.85117435769231
+    ],
+    "heading": -1.0985963267948966,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        67.03270053082984,
+        24.85109973963328
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed front approach outside the native projecting porch before terrain acquisition/geometry; not a surveyed threshold."
+    },
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/535257326",
+    "note": "Whole named native main-house footprint; original medium-fi two-storey front arcades/balconies, green timber screens/gable and red-tiled hips/caps from exact creatorCC0original. Separate annexe/out-houses/fountain/garden excluded. Story coordinate is approximate and not used. Hidden section/census/13.9m height bounded; independent local terrain unchanged; actual host threshold contact unverified."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "quaid-e-azam-house",
     "status": "preview",
     "datum": "terrain",
-    "heading": -62.9,
-    "baseElevation": 21.4,
-    "groundAtAnchor": 21.33,
-    "siteGrades": [],
-    "planM2": 565,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.849,
-      "modelOutsideMapped": 0.15,
-      "centroidOffsetM": 0.3,
-      "buildings": [
-        {
-          "osm": "way/535257326",
-          "id": 35184907346158,
-          "areaM2": 480,
-          "covered": 1
-        }
-      ]
+    "headingDegrees": -62.94493,
+    "siteGrades": [
+      {
+        "name": "Quaid-e-Azam House — level ground beneath the building",
+        "elevation": 21.4,
+        "gradeHash": "sha256:7fd1d8ee10f4d5b410b81e85bc226fbdaca38af2e7117e5bc795d0d7a7d776f6",
+        "basis": "Use 21.4 m, the front approach in the existing placement review, to keep the garden level at the arcades. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 9 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/535257326"
+    ],
+    "siteWidthMeters": 105,
+    "ungraded": {
+      "base": 21.40488397,
+      "baseR": 22.57242948,
+      "structure": 21.40488397,
+      "modelMin": 21.40488397,
+      "modelMax": 35.30488358,
+      "planetGaps": [
+        -1.69753066,
+        0.09347305,
+        2.89336307
+      ],
+      "regionalGaps": [
+        -1.73448846,
+        -0.18742355,
+        1.67337263
+      ],
+      "baseVertices": 774,
+      "footings": [
+        -1.69753066,
+        0.09347305,
+        2.89336307
+      ],
+      "mappedParts": 1,
+      "nearby": 12
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.24,
-      "gapP95": 2.9,
-      "gapMax": 3.1,
-      "zeroMin": -1.71,
-      "zeroP50": 0.24,
-      "zeroMax": 3.1,
-      "floatingRimShare": 0.48
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 22.57,
-      "groundAtAnchor": 23.07,
-      "gapP50": -0.05,
-      "gapMax": 1.68,
-      "zeroMin": -1.77,
-      "zeroP50": -0.05,
-      "zeroMax": 1.68,
-      "floatingRimShare": 0.32
+    "graded": {
+      "base": 21.40001953,
+      "baseR": 21.40001953,
+      "structure": 21.40001953,
+      "modelMin": 21.40001953,
+      "modelMax": 35.30001915,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 774,
+      "footings": [
+        0,
+        0,
+        0
+      ],
+      "mappedParts": 1,
+      "nearby": 12
     }
   },
-  "notes": "The mapped house goes (way/535257326, 480 m²), and the model stands on the same outline (overlap 85 %; the model is a little wider all round). The two outbuildings close to it on the east and south stay and do not touch it. The model has no foundation, and the garden falls from 23.0 m in the north-west to 18.6 m in the south-east. The entrance side in the south-west fits to within about 1.5 m, the north side is 1.4 to 1.7 m in the ground, but the edge on the east, south-east and south hangs 1.5 to 3.1 m in the air (48 % of the rim); on the regional terrain it is up to 1.7 m. A foundation 3.5 m deep, or a level site grade near 21.4 m, is needed."
+  "fixtureHash": "sha256:5b9067c784e3de65342a32747252299e67cbb08f65c4d86c9e37f2593ad0a16a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22485-14047",
+      "hash": "sha256:db5a89b3fdd6c39bbc997c2b9a13580380ed226fa27960d2de3efa440b30ca45"
+    },
+    {
+      "path": "world-13-5621-3511",
+      "hash": "sha256:5f8928bceeae100af36933d956594b463ac2c799de810acda48f750652c10e02"
+    },
+    {
+      "path": "terrarium-14-11242-7023",
+      "hash": "sha256:572e8e4034a4f35fdd6c1115b77d007b5273dd48b1606f482ece2b817ea70fae"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:30790bddc045b2c6d88c101ecb78fb8cc432d0426f4a7abd12dd8036df48ec1a",
+      "camera": {
+        "eye": [
+          -37.8,
+          41.87988397,
+          79.8
+        ],
+        "look": [
+          0,
+          25.49988397,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:bec67227b91031a26d57133fa7f4ced79f4f563814e70ff1ab1ced3c7baa6341",
+      "camera": {
+        "eye": [
+          0,
+          1071.40001953,
+          0
+        ],
+        "look": [
+          0,
+          21.40001953,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7faa3ed5767609058bfbd2261e3e3c9bb1501d2210933a5479a46c6c3fdadc56",
+      "camera": {
+        "eye": [
+          -37.8,
+          41.87501953,
+          79.8
+        ],
+        "look": [
+          0,
+          25.49501953,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:4d5ac6b9aa9163121a916ebc18a7ae169d01bc36aa33ebf018433bfb0aa87456",
+      "camera": {
+        "eye": [
+          37.8,
+          41.87501953,
+          -79.8
+        ],
+        "look": [
+          0,
+          25.49501953,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The projecting front porch faces southwest on OSM way 535257326. The adjoining buildings south and east remain visible. The southwest and rear views show the lower wall seated, with the arcades clear. All 774 foot vertices meet both grids at 21.4 m, closing a gap of up to 2.89 m."
 }

@@ -1,7 +1,9 @@
 # Tongde Hall
 
-A tall glazed-tile central roof and two matching yellow tiled wing roofs above a pale modern palace facade with stone entrance columns.
+Two storeys beneath a long gold tile roof with a projecting gabled entrance at the west.
 
-Provincial records identify the 1930s finished hall. Exterior photographs support the central upper roof, pale walls and lower symmetrical wing forms.
+Follow the two mapped storeys and the stepped 89 m outline. Place the gabled entrance on the western projection facing the courtyard, with a long salon range to the east. Estimate two levels of about 5 m each and a roof rising another 5 m. The portal photographs show warm sandy walls, dark narrow openings, gold tile and a shadowed rectangular entry under projecting eaves. Keep the gold ochre to retain ridge highlights.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [sources](reference-rights/sources.json), [site reference](site-reference.json) and [review](qa.json).
+
+`node content/worldgen/source/places/wz/wzc/changchun_tongde_hall/models/generate.mjs`

@@ -1,0 +1,393 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_boniface_cathedral",
+  "inputHash": "sha256:207f21b98ccdbd64a1cb223e7818674d8495609e27a72414fd165de813095288",
+  "sourceHash": "sha256:3ce08535b006fda62afd84081ac8e58a978505ff03d186b07367c4a46766d790",
+  "runtimeHash": "sha256:c1d05175206d0fccf025b8d777bfd5e13f072450b4dc3ca8628c57285094a24b",
+  "placementHash": "sha256:e4ef3f30d0294109cb52723678e1d55ad8fd266ec1b46610732626437f5a3f8d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.boniface.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "st.boniface.cathedral",
+    "title": "St. Boniface Cathedral",
+    "asset": "molen.worldgen.structure.st_boniface_cathedral",
+    "anchor": [
+      -97.121677,
+      49.889342
+    ],
+    "heading": -1.49508,
+    "datum": "sea-level",
+    "elevation": 230.3,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2942774",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -15,
+          37.3
+        ],
+        [
+          -16.1,
+          37.2
+        ],
+        [
+          -16,
+          47.9
+        ],
+        [
+          16.7,
+          47.8
+        ],
+        [
+          16.6,
+          37.3
+        ],
+        [
+          15.3,
+          37.2
+        ],
+        [
+          15.3,
+          12.9
+        ],
+        [
+          29.2,
+          12.8
+        ],
+        [
+          17.9,
+          1.5
+        ],
+        [
+          17.9,
+          -8.3
+        ],
+        [
+          22.5,
+          -8.3
+        ],
+        [
+          22.5,
+          -22.6
+        ],
+        [
+          15.9,
+          -22.5
+        ],
+        [
+          15.9,
+          -24.9
+        ],
+        [
+          14.8,
+          -24.8
+        ],
+        [
+          14.7,
+          -28.5
+        ],
+        [
+          16.1,
+          -28.6
+        ],
+        [
+          16,
+          -41.2
+        ],
+        [
+          5.4,
+          -41.2
+        ],
+        [
+          5.4,
+          -46.3
+        ],
+        [
+          4.2,
+          -46.4
+        ],
+        [
+          4.3,
+          -47.9
+        ],
+        [
+          -4,
+          -47.8
+        ],
+        [
+          -3.9,
+          -46.4
+        ],
+        [
+          -5.6,
+          -46.3
+        ],
+        [
+          -5.4,
+          -40.8
+        ],
+        [
+          -16.6,
+          -40.9
+        ],
+        [
+          -16.4,
+          -28.9
+        ],
+        [
+          -14.5,
+          -29
+        ],
+        [
+          -14.5,
+          -24.4
+        ],
+        [
+          -16.1,
+          -24.3
+        ],
+        [
+          -16.1,
+          -22.3
+        ],
+        [
+          -23.9,
+          -22.3
+        ],
+        [
+          -24,
+          -8.1
+        ],
+        [
+          -18,
+          -8.1
+        ],
+        [
+          -18,
+          1.6
+        ],
+        [
+          -29.5,
+          13.1
+        ],
+        [
+          -15,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -97.1223598,
+      49.8890713,
+      -97.1210065,
+      49.8895978
+    ],
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1053700036",
+    "note": "Origin in the middle of the plan, +Z west to the Red River, +X south along it (heading -85.7 degrees, along the mapped walls). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1053700036",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:26afceed6b929fd519846df98eb4f886727430e2b703da5a0bf069706c24be2e",
+  "fixtureHash": "sha256:ae366272fd92575fd72c1ff08a9629bdfc05dd8c4b51d9a13dbb292737aeea37",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8c944b4280ae8bd38d4600a848096c370c9d0ca9d2e01d1f0868ae951e891360",
+      "camera": {
+        "eye": [
+          0,
+          1280.3,
+          0
+        ],
+        "look": [
+          0,
+          230.3,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:05132a6551188d0165cf17edfa96023d4de465aeeb2909402d23117b01b63b2c",
+      "camera": {
+        "eye": [
+          -88.1221554616427,
+          269.0720003890991,
+          78.74151509916874
+        ],
+        "look": [
+          -0.8974210189302904,
+          243.71600032806398,
+          0.06807957209587276
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:be005ba1dc5496ec4d06bb87e70d16bc5650aa1aefaec38ab46e78587a9f48a1",
+      "camera": {
+        "eye": [
+          99.9182872940361,
+          270.50000061035155,
+          -76.75412764344952
+        ],
+        "look": [
+          -0.8974210189302904,
+          239.66000022888184,
+          0.06807957209587276
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:2fc20107bfddac825a78524931a75c6dfe50fb8a3b6f9c9cbed5c4007e293154",
+      "camera": {
+        "eye": [
+          -96.17881326576523,
+          232.3,
+          1.2790147728082868
+        ],
+        "look": [
+          -39.80975152370086,
+          243.3,
+          4.0228949304198105
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:45359f9ccbf832837bbbdd4c23350672e09b7b996bd3dd075efece6a94eba689",
+      "camera": {
+        "eye": [
+          -57.13243499780916,
+          238.3,
+          66.5122911289418
+        ],
+        "look": [
+          -25.169067080517735,
+          239.3,
+          11.938092908685148
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 147,
+    "resolution": 137,
+    "buildingPieces": 35,
+    "removedBuildingIds": [
+      35184470354940,
+      35184470354981,
+      35184683667085,
+      35184683667086,
+      35184683667088,
+      35184683667090,
+      35184683667092,
+      35184683668834,
+      35184683684135,
+      35184683684136,
+      35184683684137,
+      35184683686628,
+      35184683686629,
+      35184683686630,
+      35184683686631,
+      35184683686633,
+      35184683686634,
+      35184683686635,
+      35184683687027,
+      35184683687028,
+      35184683697073,
+      35184683885478,
+      35184683885480
+    ],
+    "identifiedFeatures": [
+      35184470354940,
+      35184470354981,
+      35184683684135,
+      35184683686630,
+      35184683686629,
+      35184683686628,
+      35184683667085,
+      35184683885480,
+      35184683885478,
+      35184683667092,
+      35184683667086,
+      35184683667088,
+      35184683684136,
+      35184683684137,
+      35184683668834
+    ],
+    "bottomRanges": [
+      [
+        -2.2309617436878852,
+        -1.7057998322145522,
+        -1.519455009497051
+      ],
+      [
+        -2.4590741387917205,
+        -1.8264027991190233,
+        -1.5663567261608478
+      ]
+    ],
+    "baseVertices": 3585,
+    "modelMin": 227.89999389648438,
+    "modelMax": 261.5,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-1885-2782",
+      "hash": "sha256:8d1b25787e7eb13203bdf628310804a070a2142875913806dd07e1a03dfc4fbb"
+    },
+    {
+      "path": "world-13-1886-2782",
+      "hash": "sha256:a2e2b5bbf20dd3f9c81a4a51e2cd16c3bd3e857e5b17df1c4100f4b4be2d8f41"
+    },
+    {
+      "path": "hd-15-7543-11128",
+      "hash": "sha256:1914f3a2ba71f1575a6b1f8f1bfa240905e2ca41a5cb6bc4139d879a832c8224"
+    },
+    {
+      "path": "14-3771-5564.png",
+      "hash": "sha256:34b3ee32651e2a5e4ef7c6194efc6d3577685f389edeaf77e0b697208c1a3f4c"
+    }
+  ],
+  "notes": "The surviving front faces the Red River to the west. The footprint mesh clears the old wall, roof and ancillary parts. The court and rear walls follow the slight drop toward the east."
+}

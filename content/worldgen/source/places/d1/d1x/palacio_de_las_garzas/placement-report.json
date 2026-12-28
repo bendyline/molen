@@ -1,0 +1,246 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palacio_de_las_garzas",
+  "inputHash": "sha256:cedc9598f7405736349cc79f845bfaa4689e689ecffffc94c213f8c6dc6d1494",
+  "sourceHash": "sha256:38d2d5b7c75efee59525e0968b469ee855aff84183f132d2664fea8981cf3fbd",
+  "runtimeHash": "sha256:958134d23e1293bff1cca8825f76fe34a2b61c5db71bd265381cab1ec862e7d4",
+  "placementHash": "sha256:1e80d4dcdd0356056216d6ec1c9f023f8b4b344ddcebb1a8237949c18fcc9476",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "palacio.de.las.garzas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "palacio.de.las.garzas",
+    "title": "Palacio de las Garzas",
+    "asset": "molen.worldgen.structure.palacio_de_las_garzas",
+    "anchor": [
+      -79.534472,
+      8.9538195
+    ],
+    "heading": 3.061308,
+    "datum": "sea-level",
+    "elevation": 18.6,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q3064689",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -15,
+          -21.85
+        ],
+        [
+          15,
+          -21.85
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          14,
+          23.4
+        ],
+        [
+          3.4,
+          23.4
+        ],
+        [
+          3.4,
+          26.8
+        ],
+        [
+          -3.4,
+          26.8
+        ],
+        [
+          -3.4,
+          23.4
+        ],
+        [
+          -14,
+          23.4
+        ],
+        [
+          -15,
+          22
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Replace the whole palace footprint. Its mapped rear edge varies by about 0.1 m between the OSM way and the level 15 vector tile at the shared wall."
+    },
+    "bounds": [
+      -79.5346239,
+      8.9536127,
+      -79.53432,
+      8.9540623
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/301268776",
+    "note": "Y = 0 is the pavement of the Avenida Eloy Alfaro before the portico at 18.6 m, graded level (terrain/site-grades.json). The outline follows the mapped palace with its balconies and portico; the neighbours stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/301268776",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:9a4fe9c6e12b88ddb4d7f36078d92884af4d47f5879922451735a9322f1d6559",
+  "fixtureHash": "sha256:70bfae29f50eb01fd8e8ceb7b5b06c7c7d67b7c05a3eb71cadb421cbaae24774",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:fe20d5f239db827746aa51df2375dc37ffdace989e0f5453345561cd41549845",
+      "camera": {
+        "eye": [
+          0,
+          1068.6,
+          0
+        ],
+        "look": [
+          0,
+          18.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:01916fb17824051f8c0067e0a4dd8e1391395b4a84ab7d86cbbcf595469c23a7",
+      "camera": {
+        "eye": [
+          -32.47013193520731,
+          40.426199970245364,
+          -52.14511652903156
+        ],
+        "look": [
+          0.16881766667220194,
+          26.735600032806396,
+          -2.0982191659201153
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:3c7db88a3be176f435a2c7da4c76a67c67b74dd81eb841781af99062914f1410",
+      "camera": {
+        "eye": [
+          30.80344643144895,
+          41.85400001525879,
+          54.63166117767063
+        ],
+        "look": [
+          0.16881766667220194,
+          24.276000022888184,
+          -2.0982191659201153
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:75df767130232053e4a9b4d917345a1269693353cda886df25528c05a4862ee7",
+      "camera": {
+        "eye": [
+          13.943313163752869,
+          22.1,
+          -61.07850700547219
+        ],
+        "look": [
+          1.6039686782340288,
+          27.1,
+          -19.935578358283067
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:0f18661820bd775fd02dab419ed4cbdf38107f32bae38c1be223cd0d9a2a4022",
+      "camera": {
+        "eye": [
+          -37.37360225333916,
+          48.6,
+          -59.18795362748404
+        ],
+        "look": [
+          0.16039686782340287,
+          25.6,
+          -1.9935578358283066
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 95,
+    "resolution": 137,
+    "buildingPieces": 23,
+    "removedBuildingIds": [
+      35184673357608
+    ],
+    "identifiedFeatures": [
+      35184673357608
+    ],
+    "bottomRanges": [
+      [
+        -1.5530270477954673,
+        -1.5205267623092595,
+        -1.4194608837083251
+      ],
+      [
+        -1.500016450881958,
+        -1.500016450881958,
+        -1.500016450881958
+      ]
+    ],
+    "baseVertices": 252,
+    "modelMin": 17.100000381469727,
+    "modelMax": 37.52000045776367,
+    "grades": [
+      {
+        "name": "palacio-de-las-garzas-floor",
+        "hash": "sha256:2935c8f4a5c93e90a401b89d638a2fd8487b18ec0a59c8f39732a98c44ee9052"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2286-3891",
+      "hash": "sha256:5f3aafcb0981afbe7b914c7bd1e7320a31faf3e605337a79c38a6004d72ddb04"
+    },
+    {
+      "path": "hd-15-9144-15565",
+      "hash": "sha256:a359c90fcdc0446f9ea61d12f86667db7b2c2abc50a495b7fa0b65408c58353e"
+    },
+    {
+      "path": "14-4572-7782.png",
+      "hash": "sha256:90ec867afe14d026e5f9f31e8445a6dfbd8f9f2aeebb15831cecb04bb30aef11"
+    }
+  ],
+  "notes": "The entrance looks north across Avenida Eloy Alfaro. Tiny differences between the source way and the local vector tile left part of the rear edge after clipping. Rechecking with 80% whole-building coverage removes only way 301268776 and retains the neighboring rows. The entry columns and long side wall meet the level surface."
+}

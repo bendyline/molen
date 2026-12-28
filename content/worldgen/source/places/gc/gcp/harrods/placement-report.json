@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.harrods",
-  "inputHash": "sha256:73234c646d53e29a28ac98019f2f76a15c5e44e50428f64c8638a78264b5d40a",
+  "inputHash": "sha256:68fff1923b4df54a531d59fc433f967c20aecfd418343af6e08d9bea580860c5",
+  "sourceHash": "sha256:416cebf0ee1a0892fcbeba69799cfaed1babdd9228fb94bf19f218b73b8ad65e",
+  "runtimeHash": "sha256:ac4e41b74837040fcb34353fb01741c6b752bd545305faa0268585dd51e769cf",
   "placementHash": "sha256:66645f65af07bdaab9a25d94540995a78fc6302f590de69c781c1ecb6811aafa",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "harrods",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "harrods",
     "title": "Harrods, London",
@@ -141,5 +149,360 @@
     "source": "https://www.openstreetmap.org/way/25739565",
     "note": "+Z is the front on Brompton Road, looking north-west; +X runs to Hans Road. The model stands for the whole block, way 25739565. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b81387034badf325a046be43324f67734868f373efe043fdfa2b4686da112ccb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:008e03d034e403d197e0cc3ed72346b745d45619cca0c5bb0e6fb0eb1f4d478f",
+          "camera": {
+            "eye": [
+              0,
+              3508.9,
+              0
+            ],
+            "look": [
+              0,
+              27.020000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c7a0c7953128f7de616e410b71d3bb3f3e65e5e3af2de9ea79978aec268e3f67",
+          "camera": {
+            "eye": [
+              -455.6082208680668,
+              226.0682,
+              -208.7627709350373
+            ],
+            "look": [
+              0,
+              27.020000000000003,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:440cffe100f0dc5b861e2f9290ce06ac0140f90de7a4ef2293f37404ef1d8923",
+          "camera": {
+            "eye": [
+              455.6082208680668,
+              226.0682,
+              208.7627709350373
+            ],
+            "look": [
+              0,
+              27.020000000000003,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:f7fee1eda11911f9d0676a96312bdba95da27696c32229da98cbe7fb4a5b008e",
+          "camera": {
+            "eye": [
+              34.587741427269414,
+              16.9,
+              -116.03313381513209
+            ],
+            "look": [
+              14.72193643243412,
+              25.9,
+              -13.537525168189678
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:cf4771a214cd5284e2abd57cde7ac52086de13c27cd6de75364b025bac500069",
+          "camera": {
+            "eye": [
+              -22.18470490095134,
+              11.9,
+              -44.80891505557466
+            ],
+            "look": [
+              -1.472193643243412,
+              32.9,
+              1.3537525168189677
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:9d7836117ddca982f1cc3e984224460c638615f206a4d6125ebe8872faaab5ef",
+          "camera": {
+            "eye": [
+              -99.80474448742876,
+              20.9,
+              51.01973125957308
+            ],
+            "look": [
+              -30.74672525553712,
+              26.9,
+              58.16045809706553
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6e52b42295e3c5e2940a81e1f5b690e931e8c8bf71689dbe0427a08c19f91fd4",
+          "camera": {
+            "eye": [
+              48.31124872215791,
+              103.9,
+              -139.52069110675234
+            ],
+            "look": [
+              40.61257550456903,
+              16.9,
+              44.16580929730236
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:12d99fc6153c365f4a6e0b73f51e265268fd19fe4c36bfa0ec9fea65f9355836",
+    "features": [
+      "way 25739565",
+      "way 111255508",
+      "way 111255509",
+      "way 111255510",
+      "way 111255511",
+      "way 111255512",
+      "way 111255513",
+      "way 111255514",
+      "way 111255515",
+      "way 111255517",
+      "way 111255518",
+      "way 111255519",
+      "way 111255522",
+      "way 111255523",
+      "way 111255524",
+      "way 111255525",
+      "way 111255526",
+      "way 111255527",
+      "way 111255528",
+      "way 111255530",
+      "way 111255531",
+      "way 111255532",
+      "way 111255533",
+      "way 111255534",
+      "way 111255535",
+      "way 111255538",
+      "way 111255539",
+      "way 111255544",
+      "way 111255545",
+      "way 111255554",
+      "way 111255555",
+      "way 111255556",
+      "way 111255558",
+      "way 111255560",
+      "way 111255561",
+      "way 111255565",
+      "way 111255566",
+      "way 111255567",
+      "way 111255568",
+      "way 111255569",
+      "way 111255571",
+      "way 112168492",
+      "way 146130136",
+      "way 226149575",
+      "way 226149835",
+      "way 300351503",
+      "way 635131928",
+      "way 635382559",
+      "way 635385700",
+      "way 635411766",
+      "way 635483431",
+      "way 635483432",
+      "way 635483433",
+      "way 635485305",
+      "way 635485306",
+      "way 635485307",
+      "way 635485308",
+      "way 635485309",
+      "way 635485310",
+      "way 635485311",
+      "way 635485312",
+      "way 635485313",
+      "way 635485314",
+      "way 635485315",
+      "way 635485316",
+      "way 635485317",
+      "way 635485318",
+      "way 635485319",
+      "way 635860918",
+      "way 636187626",
+      "way 636187627",
+      "way 636187628",
+      "way 636187631",
+      "way 636187634",
+      "way 636187636",
+      "way 636187639",
+      "way 636187642",
+      "way 636187645",
+      "way 636187648",
+      "way 636187650",
+      "way 636187653",
+      "way 636187655",
+      "way 636187658",
+      "way 636187661",
+      "way 636194239",
+      "way 636194240",
+      "way 636194241",
+      "way 636194242",
+      "way 636194243",
+      "way 636194244",
+      "way 636194245",
+      "way 636194246",
+      "way 636194247",
+      "way 636194248",
+      "way 636194249",
+      "way 636194250",
+      "way 636194251",
+      "way 636245914",
+      "way 636245915",
+      "way 636245916",
+      "way 636245917",
+      "way 636245918",
+      "way 636245919",
+      "way 636245920",
+      "way 636252998",
+      "way 636259162",
+      "way 636467947",
+      "way 636467948",
+      "way 636467949",
+      "way 636467950",
+      "way 854800727",
+      "way 854800728",
+      "way 854800729",
+      "way 854800730",
+      "way 854800731",
+      "way 854800745",
+      "way 854800747",
+      "way 854800751",
+      "way 854800752",
+      "way 859134292",
+      "way 859134293",
+      "way 859177140",
+      "way 859177141",
+      "way 859177142",
+      "way 859177144",
+      "way 859177145",
+      "way 859177147",
+      "way 859744002",
+      "way 860291065",
+      "way 860291066",
+      "way 860291067",
+      "way 860291068",
+      "way 860291069",
+      "way 860291070",
+      "way 860291072",
+      "way 860291073",
+      "way 860291077",
+      "way 860291079",
+      "way 860291081",
+      "way 860291082",
+      "way 860291083",
+      "way 860291084",
+      "way 860291085",
+      "way 860291086",
+      "way 860291087",
+      "way 860291088",
+      "way 860291089",
+      "way 860291090",
+      "way 860291091",
+      "way 860291092",
+      "way 860296784",
+      "way 860296788",
+      "way 860296789",
+      "way 860296790",
+      "way 860296791",
+      "way 860296792",
+      "way 860296793",
+      "way 1370140203",
+      "relation 8823774",
+      "relation 11761342",
+      "relation 11761343",
+      "relation 11766842"
+    ],
+    "base": 8.9,
+    "baseR": 8.9,
+    "structure": 8.9,
+    "contacts": [
+      {
+        "maxGap": -2.293970677727657,
+        "half": -1,
+        "probes": 8,
+        "below": 8,
+        "maxEmbed": 3.0989211138037263,
+        "minY": 6.099999904632568
+      },
+      {
+        "maxGap": -1.7227115069534875,
+        "half": 1,
+        "probes": 11,
+        "below": 11,
+        "maxEmbed": 2.547057226836955,
+        "minY": 6.099999904632568
+      }
+    ],
+    "planetGaps": [
+      -3.0989211138037263,
+      -0.008080474798134674,
+      0.7778209044502091
+    ],
+    "regionalGaps": [
+      -3.1231060350020243,
+      -0.09415517187494515,
+      0.2835846893821099
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16368-10897",
+      "hash": "sha256:2d2cd8d765c79a284ac0e2d67b70c11b7769c93fef955701b669089bf6556720"
+    },
+    {
+      "path": "hd-15-16369-10897",
+      "hash": "sha256:e673e31946922ca8023814a0b8429f0ecf6da779d1765015e8b1fbbc38da2696"
+    },
+    {
+      "path": "world-13-4092-2724",
+      "hash": "sha256:22e93710e27c156bb264178bfee864395797e0aa835b75d5ad3925178cd6e216"
+    },
+    {
+      "path": "terrarium-14-8184-5448",
+      "hash": "sha256:033f796050d9a8f35583cc51ba2d8e79503b036c567ae4ae7e18b566e205d3f3"
+    }
+  ],
+  "notes": "The corner fronts face Brompton Road and Hans Road. The block follows the mapped perimeter and all 19 low points meet both grids. Two close cameras fall behind adjacent buildings. The obliques show the full roof and the low street check shows the continuous green canopies over the base."
 }

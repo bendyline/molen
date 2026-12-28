@@ -429,9 +429,15 @@ function awning(o, x0, x1, z, y, lod, depth = 1.65) {
     ],
     [0, 0, -1],
   );
-  if (lod >= 1)
+  if (lod >= 1) {
+    // Follow the entrance flight below the veranda. The extra 20 cm seats each
+    // post in the treads or the adjoining sloping ground at every detail level.
+    const run = A.entranceStairBackZ - A.entranceStairFrontZ;
+    const descent = (A.entranceStairBackZ - (z - depth)) / run;
+    const foot = descent > 0 ? A.entranceStairBottom * descent - 0.2 : 0;
     for (const x of [x0, x1])
-      box(o, 'metal', [x - 0.035, 0, z - depth], [x + 0.035, y - 0.6, z - depth + 0.07]);
+      box(o, 'metal', [x - 0.035, foot, z - depth], [x + 0.035, y - 0.6, z - depth + 0.07]);
+  }
 }
 export function buildDalat(o, _frame = null, lod = 3) {
   openingEvidence.length = 0;
@@ -537,10 +543,18 @@ export function buildDalat(o, _frame = null, lod = 3) {
       awning(o, x - 2.3, x + 2.3, -9, 3.2, lod, 3.8);
     }
 }
-export const dalatSkyline = outward((o) => buildDalat(o, null, 0), { grade: -3 }),
-  dalatDistrict = outward((o) => buildDalat(o, null, 1), { grade: -3 }),
-  dalatStreet = outward((o) => buildDalat(o, null, 2), { grade: -3 }),
-  dalatCloseup = outward((o) => buildDalat(o, null, 3), { grade: -3 });
+// Check the emitted triangles again. The first pass splits sheets at openings,
+// which exposes additional backs on the awning edges and the recessed walls.
+const orientedHotel = outward(buildDalat, { grade: -3 });
+const finishedHotel = outward(
+  (out, frame, lod) =>
+    orientedHotel({ addTriangle: (...args) => out.addTriangle(...args) }, frame, lod),
+  { grade: -3 },
+);
+export const dalatSkyline = (o) => finishedHotel(o, null, 0),
+  dalatDistrict = (o) => finishedHotel(o, null, 1),
+  dalatStreet = (o) => finishedHotel(o, null, 2),
+  dalatCloseup = (o) => finishedHotel(o, null, 3);
 export const dalatModel = {
   id: 'dalat_palace_hotel',
   key: 'dalat_palace_hotel',
@@ -553,7 +567,7 @@ export const dalatModel = {
   brief:
     'Whole original mapped main building with native16control plan/signed bearing: cream stepped Art Deco front/crown, dark green shuttered physical windowrecesses, lower hipped-roof endwings, original rear projections, long bracketed cornices/central balcony, real open baluster parapets, glazed ground veranda/curved dark canopies and immediate stone entrance flight. Detached modern hotel/conference blocks/property grounds and interiors excluded; hidden elevations/sections/census bounded.',
   surfaces,
-  build: outward(buildDalat, { grade: -3 }),
+  build: finishedHotel,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

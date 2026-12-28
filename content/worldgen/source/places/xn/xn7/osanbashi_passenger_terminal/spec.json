@@ -9,7 +9,7 @@
     "longitude": 139.64775975,
     "latitude": 35.45167862097353
   },
-  "visualBrief": "Long passenger terminal on a fixed pier, with a recessed landside traffic plaza, folded timber promenades, four grass banks and a stepped outdoor event plaza.",
+  "visualBrief": "Weathered grey-brown timber folds around shallow green strips and stepped seats. The hall has dark continuous glazing under a low metal lip. The quay is pale concrete.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -23,17 +23,25 @@
     "pierSectionWidthMeters": 100,
     "opened": 2002
   },
-  "geometrySource": "Original meter-scale model reconstructed from city and architect evidence.",
+  "geometrySource": "Use the mapped terminal and pier limits. The broad roof folds between level edge walks and central crests up to the published height. Alternate sloping panels with level roof strips. The folds, sunken seating and ramps are schematic. The quay wall extends one metre below nominal sea level for continuity.",
   "referencePages": [
+    "https://www.openstreetmap.org/relation/22416624",
+    "https://www.openstreetmap.org/way/84830302",
+    "https://www.openstreetmap.org/way/504126759",
+    "https://www.openstreetmap.org/way/1586804274",
+    "https://www.openstreetmap.org/way/1586804275",
+    "https://www.openstreetmap.org/way/1586804276",
     "https://www.city.yokohama.lg.jp/lang/overseas/port/about_us/outline/osanbashi.html",
-    "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.files/0010_20220104.pdf",
-    "https://www.city.yokohama.lg.jp/lang/overseas/port/about_us/outline/osanbashi.files/0006_20180927.pdf",
-    "https://www.farshidmoussavi.com/fmaprojects/yokohama-international-port-terminal-yokohama-japan/",
-    "https://www.moma.org/collection/works/95093",
-    "https://mapcarta.com/W84830302",
-    "https://mapcarta.com/W504126759",
-    "https://commons.wikimedia.org/wiki/File:Osanbashi_Pier_-_inside_and_out_-_2022_Dec_20_various_02_16_59_394000.jpeg",
-    "https://whc.unesco.org/en/statesparties/jp/"
+    "https://maps.gsi.go.jp/help/use.html#dem",
+    "https://www.mlit.go.jp/kankocho/cruise/jp/pfs/pfs/area/area-pdf/03/03_24_01_yokohama.pdf#page=3",
+    "https://commons.wikimedia.org/wiki/File:Osanbashi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yokohama_International_Passenger_Terminal.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yokohama_International_Passenger_Terminal_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yokohama_International_Passenger_Terminal_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yokohama_Osanbashi_Pier_seen_from_the_boat.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250103_Osanbashi_Pier_103019.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250103_Osanbashi_Pier_103327.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250103_Osanbashi_Pier_103233.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -169,6 +177,34 @@
         80
       ],
       "fov": 52
+    },
+    {
+      "name": "berth",
+      "position": [
+        -122,
+        9,
+        92
+      ],
+      "lookAt": [
+        0,
+        8,
+        71
+      ],
+      "fov": 49
+    },
+    {
+      "name": "approach",
+      "position": [
+        0,
+        6,
+        -267
+      ],
+      "lookAt": [
+        0,
+        3,
+        -237
+      ],
+      "fov": 55
     }
   ],
   "importOptions": {
@@ -176,13 +212,13 @@
   },
   "size": [
     100.29999923706055,
-    17.6200008392334,
+    18.6200008392334,
     489.47999572753906
   ],
   "actualBounds": {
     "min": [
       -50.15999984741211,
-      0,
+      -1,
       -247.1999969482422
     ],
     "max": [
@@ -217,7 +253,12 @@
     "triangles": 3506,
     "vertices": 9750,
     "materials": 7,
-    "bytes": 397060,
-    "sha256": "sha256:22beda39cc6692fdb814843abef44d64a39e931ca00cee61dba3824b70ed7134"
+    "bytes": 397064,
+    "sha256": "sha256:67bec3536aea57d928b29c2c3a9c34d85a4a56e26bf5046a77fce8c483f1fcc7"
+  },
+  "mediumFiContext": {
+    "water": {
+      "path": "harbor-review.water.json"
+    }
   }
 }

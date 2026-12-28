@@ -1,0 +1,295 @@
+{
+  "id": "pampulha_art_museum",
+  "planId": "pampulha_art_museum",
+  "title": "Pampulha Art Museum",
+  "assetId": "molen.worldgen.structure.pampulha_art_museum",
+  "wikidataId": "Q3890034",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.9737289,
+    "latitude": -19.8519205
+  },
+  "visualBrief": "The Pampulha Art Museum in Belo Horizonte (Oscar Niemeyer, 1942-1943, built as a casino) on its knoll in the lake: a flat-roofed travertine block, its left part a closed box on round columns over a set-back curved glass room with a band of windows on the side, its right part a two-storey glass hall behind columns, the free-form white canopy on thin struts before the door, and on the lake side the drum of the former nightclub with its curved glazing between travertine bands and the outside stair.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/7h/7h2/pampulha_art_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_de_arte_da_Pampulha_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_-_Belo_Horizonte_(20190616173102).jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_e_Lagoa_da_Pampulha.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_do_Museu_de_Arte_da_Pampulha.jpg",
+    "https://commons.wikimedia.org/wiki/File:AGS8734_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:AGS8900.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/217644870"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main block 44-45 m by 23-26 m; drum about 18 m by 24 m; the plan as mapped",
+      "source": "https://www.openstreetmap.org/way/217644870"
+    },
+    {
+      "fact": "Closed box about a third of the front, five columns along the side, underside about as high as the windows above it",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_(1).jpg"
+    },
+    {
+      "fact": "Drum: set-back ground floor, travertine band, glazing, travertine parapet in the proportion 3 : 1.35 : 3.4 : 2",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_-_Belo_Horizonte_(20190616173102).jpg"
+    },
+    {
+      "fact": "Level of the knoll about 5-6 m above the lake",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_da_Pampulha_e_Lagoa_da_Pampulha.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 804,
+    "anchor": [
+      -43.9737289,
+      -19.8519205
+    ],
+    "heading": 2.464405,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -43.9740499,
+      -19.8521681,
+      -43.9733902,
+      -19.8516007
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -25,
+          -6.6
+        ],
+        [
+          -6.6,
+          -6.6
+        ],
+        [
+          -6.6,
+          -30
+        ],
+        [
+          19,
+          -30
+        ],
+        [
+          19,
+          -6
+        ],
+        [
+          25,
+          -6
+        ],
+        [
+          25,
+          25.5
+        ],
+        [
+          -25,
+          25.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/217644870",
+    "notes": "Y = 0 is the top of the knoll, graded level at 804 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/7h/7h2/pampulha_art_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden",
+      "position": [
+        24,
+        7,
+        62
+      ],
+      "lookAt": [
+        -1,
+        3.5,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "corner",
+      "position": [
+        -44,
+        6,
+        44
+      ],
+      "lookAt": [
+        -4,
+        4,
+        6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "lake",
+      "position": [
+        -26,
+        9,
+        -58
+      ],
+      "lookAt": [
+        2,
+        4,
+        -4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        40,
+        38,
+        50
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are estimated from photographs: no survey was found.",
+    "The sculptures in the garden (Ceschiatti, Zamoyski, Pedrosa) are left out: they are in copyright.",
+    "A low service wing right of the garden front and a water tower nearby, seen in photographs but not mapped, are left out.",
+    "Burle Marx's planting is left to the World; the blue and white tiles are a simple pattern.",
+    "The knoll is graded level at 804 m, about 4.3 m above the drawn lake."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.5,
+      -3.200000047683716,
+      -27.543092727661133
+    ],
+    "max": [
+      22.549999237060547,
+      10.699999809265137,
+      34.5
+    ]
+  },
+  "size": [
+    45.04999923706055,
+    13.899999856948853,
+    62.04309272766113
+  ],
+  "mesh": {
+    "triangles": 5358,
+    "vertices": 10772,
+    "materials": 3,
+    "bytes": 454312,
+    "sha256": "sha256:3d1cfe2d513a1065c977e2230eff45bdae685fd94c996267109d5e47ccc6a495"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

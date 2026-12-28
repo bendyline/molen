@@ -189,7 +189,14 @@ function build(out, level) {
         hp = roof(p[0]),
         hq = roof(q[0]),
         at = (u, y) => [p[0] + (q[0] - p[0]) * u, y, p[1] + (q[1] - p[1]) * u];
-      face(out, 'glass', [at(0, 0.35), at(1, 0.35), at(1, hq), at(0, hp)], tint);
+      face(
+        out,
+        'glass',
+        [at(0, 0.35), at(1, 0.35), at(1, hq), at(0, hp)].map((p) =>
+          shift(p, n, level === 'street' || level === 'closeup' ? -0.065 : 0),
+        ),
+        tint,
+      );
       if (c.dy)
         for (let y = 0.35 + c.dy; y < Math.max(hp, hq); y += c.dy) {
           const poly = clip(

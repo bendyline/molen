@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.teatro_colon",
-  "inputHash": "sha256:46c0abaca4ba43a9ae1e673a211fcd8b131f4a5d93749e007604050e4e33f929",
+  "inputHash": "sha256:955dd9c64a5077245812f63f57b67080f07608dc910316da18b857b844855e33",
+  "sourceHash": "sha256:a8a9eeb41e72db716760ca4678cf3ad02c9fd8033fb086f57ad18cd79c643eb5",
+  "runtimeHash": "sha256:0379d2b812fb44cdd7d4312e74ba41f0d168d9caf0906ca9001eed5c5285bda3",
   "placementHash": "sha256:63424938cbb547a829bcc9fb0a9d525ee12f72b313f4b2591739bb772ff09ed5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "teatro.colon",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "teatro.colon",
     "title": "Teatro Colón",
@@ -53,5 +61,132 @@
     "source": "https://www.openstreetmap.org/way/23633911",
     "note": "+X runs along the house to the Avenida 9 de Julio (heading 2.2 degrees), +Z to Tucuman street. Y = 0 is the pavement on the avenue, about 23 m above sea level; the terrace on Libertad is 1.6 m higher. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:487718d89c65d0dbfe760018cbe91b5e4057f23b1d1b9c48d9f5be55a24d3d96",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:56f60bc144eb97194e4a7cf9baf80263891595d539d7ad2c79c97d1a923d9adb",
+          "camera": {
+            "eye": [
+              0,
+              823,
+              0
+            ],
+            "look": [
+              0,
+              32.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d6e7b370388018b9ddf92816d6d796fccc3c1e1bae194c0c2fc931c855bc01e7",
+          "camera": {
+            "eye": [
+              116.34264905383628,
+              142.3706,
+              249.69793482865632
+            ],
+            "look": [
+              0,
+              32.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e40398f09fdf4a6c6752d15fa7c908923bfd61ef3c78ce0c8e6831d33cbc55f6",
+          "camera": {
+            "eye": [
+              -116.34264905383628,
+              142.3706,
+              -249.69793482865632
+            ],
+            "look": [
+              0,
+              32.96,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:3075972d2d26af2213f6910adc3e844293316849eb5e66abcfde39e94057f65d",
+    "features": [
+      "way 23633911",
+      "way 265165230"
+    ],
+    "base": 23,
+    "baseR": 23,
+    "structure": 23,
+    "contacts": [
+      {
+        "maxGap": -0.6000320911407471,
+        "half": -1,
+        "probes": 22,
+        "below": 22,
+        "maxEmbed": 1.2000324726104736,
+        "minY": 21.799999237060547
+      },
+      {
+        "maxGap": -0.10003209114074707,
+        "half": 1,
+        "probes": 40,
+        "below": 40,
+        "maxEmbed": 1.2000324726104736,
+        "minY": 21.799999237060547
+      }
+    ],
+    "planetGaps": [
+      -1.2000324726104736,
+      -0.00003170967102050781,
+      -0.00003170967102050781
+    ],
+    "regionalGaps": [
+      -1.2000324726104736,
+      -0.00003170967102050781,
+      -0.00003170967102050781
+    ],
+    "grades": [
+      {
+        "name": "teatro-colon-ground",
+        "hash": "sha256:5c69024544fa55185af6afdc88ffa915b876a5de7687e696c94d8756dd61568e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-11069-19744",
+      "hash": "sha256:543a7cbb85ecffa1318335abb141fbbcd68d59eaa63b44714971bd47823e92e3"
+    },
+    {
+      "path": "world-13-2767-4936",
+      "hash": "sha256:cf33a7c4ec2a4ced192540b338a9c70533a5693641a2c41e74a9fa3663565412"
+    },
+    {
+      "path": "terrarium-14-5534-9872",
+      "hash": "sha256:459e4deda97ad43eb76a0051d65e5ae8e074e56e087b52988ede68bd0e7f0379"
+    }
+  ],
+  "notes": "The long side follows the slightly tilted block and the two entrances stay clear of the next block. Steps and lateral plinths meet the graded ground. The isolated fixture does not reproduce the full avenue frontage."
 }

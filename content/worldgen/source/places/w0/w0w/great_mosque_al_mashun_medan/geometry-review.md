@@ -1,11 +1,19 @@
-# Great Mosque of Medan exterior review
+# Great Mosque of Medan review
 
-The octagonal white hall, dark central and subsidiary domes, green entrance moldings and the freestanding minaret remain recognizable. Tower placement and proportions are photographic approximations pending geographic evidence.
+Reviewed 2026-12-26.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+Four entrance towers and a larger central dome rise above the faceted prayer hall. A detached slender minaret stands beyond the arcade. The front and side views show the arched portals, short flights of steps and repeated recessed openings. The panels summarize finer tile patterns, and the gallery is opaque.
 
-Source hash sha256:8b6a75dfb2b278e2e2ba01c390480c9d5c9e437dcfd6d92d89f179643602387b
+Herusutimbul’s daylight view shows ivory plaster and deep charcoal domes with small cool green panels. In shade the panels read a muted blue-green and the gold tips remain small. The stone base appears slightly paler than the dark stair edges in the photograph.
 
-Staged runtime hash sha256:5187eba387acc6bd8449aadd3ea8e957f8560733aadbd1560b9c56c6d458316c
+The skyline model preserves all five domes and the detached tower. District restores the arched rows and stair masses. Street and closeup use the same finer dome curves, green inserts and pale uprights.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Way 60840262 maps the domed corners of the prayer hall. Their opposing pairs give a center near local X 4.1 m and Z 4.4 m and a northeast-facing axis at 2.745 radians. The side portals now align with the HD footprint. Only the hall is suppressed. The detached minaret is an estimate about 27 m from the hall center in the northwest sector named in the Medan heritage register. The entrance steps and tower foot meet both grids within 1.3 mm after grading at 32.58 m. No other catalog anchor falls within 200 m. No mapped water was present in the sampled square.
+
+## Limits
+
+Way 60840262 gives the four door towers. The tower location and height northwest of the prayer hall are approximate. The panels simplify the tilework and the arches stand in for the open galleries.
+
+The base level is a local terrain estimate. The mapped ground and steps simplify actual access levels.
+
+See the image credits and observations in [qa.json](qa.json).

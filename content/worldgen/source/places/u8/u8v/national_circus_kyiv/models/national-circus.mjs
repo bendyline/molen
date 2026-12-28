@@ -40,93 +40,163 @@ function cylinder(out, slot, rows, n, color, z = 0) {
     color,
   );
 }
-function panel(out, x, y, w, h, z) {
-  const p = [
-    [x - w / 2, y, z],
-    [x + w / 2, y, z],
-    [x + w / 2, y + h, z],
-    [x - w / 2, y + h, z],
+function wing(out, detail, sign) {
+  const plan = [
+    [39, 13],
+    [56, -4],
+    [10, -50],
+    [0, -50],
+    [0, -26],
+    [32, 7],
   ];
-  quad(out, 'doors', p, normalFor(...p.slice(0, 3)), dark);
+  const footprint = plan.map(([x, z]) => [x * sign, z]);
+  if (sign < 0) footprint.reverse();
+  const ring = (y, scale) => footprint.map(([x, z]) => [x * scale, y, z * scale]);
+  loft(out, 'wall', [ring(-0.9, 1), ring(17.2, 1)], grey);
+  loft(out, 'stone', [ring(17.2, 1.012), ring(17.9, 1.012)], stone);
+  loft(out, 'roof', [ring(17.9, 1.02), ring(20.7, 0.9)], zinc);
+  if (!detail) return;
+  for (const [a, b, n] of [
+    [0, 1, 5],
+    [1, 2, 12],
+  ]) {
+    const p = (u, y) => [
+      (plan[a][0] * (1 - u) + plan[b][0] * u + 0.06) * sign,
+      y,
+      plan[a][1] * (1 - u) + plan[b][1] * u,
+    ];
+    for (let i = 0; i < n; i++)
+      for (const y of [5, 9.5, 14]) {
+        const u = (i + 0.3) / n,
+          v = (i + 0.7) / n;
+        const pts = [p(u, y), p(v, y), p(v, y + 2.25), p(u, y + 2.25)];
+        if (sign < 0) pts.reverse();
+        quad(out, 'doors', pts, normalFor(...pts.slice(0, 3)), dark);
+      }
+  }
 }
+
 function circus(out, detail) {
-  const n = [16, 28, 48][detail];
-  box(out, 'base', [-31.8, 0, -26.7], [31.8, 1.16, 26.5], granite);
+  const n = [12, 28, 48][detail];
+  for (const sign of [-1, 1]) wing(out, detail, sign);
+  cylinder(
+    out,
+    'base',
+    [
+      [-0.9, 31],
+      [3.45, 31],
+    ],
+    n,
+    granite,
+  );
   cylinder(
     out,
     'wall',
     [
-      [1.1, 27.1],
-      [20.7, 27.1],
-      [21.85, 26.8],
+      [3.45, 26.8],
+      [18.5, 26.8],
     ],
     n,
     grey,
-    -2.6,
   );
-  box(out, 'wall', [-30.7, 1.13, -26.55], [30.7, 17.37, -7.31], grey);
-  box(out, 'stone', [-30.87, 16.91, -27.01], [30.87, 17.58, -7.02], stone);
-  box(out, 'wall', [-23.9, 1.1, 14.48], [23.9, 18.21, 22.14], grey);
-  box(out, 'stone', [-24.99, 17.64, 17.91], [24.99, 19.23, 26.18], stone);
-  box(out, 'stone', [-25.21, 19.16, 17.65], [25.21, 19.72, 26.39], stone);
-  const dome = [
-    [21.61, 27.24],
-    [22.98, 27.39],
-    [25.66, 25.43],
-    [28.72, 22.0],
-    [31.09, 17.43],
-    [32.88, 11.02],
-    [34.09, 3.95],
-  ];
-  const profile = detail === 0 ? dome.filter((_, i) => i % 2 === 0) : dome;
-  cylinder(out, 'roof', profile, n, zinc, -2.6);
   cylinder(
     out,
     'stone',
     [
-      [33.97, 3.31],
-      [34.7, 3.42],
-      [36.26, 2.91],
-      [36.68, 3.05],
+      [18.5, 30.7],
+      [20.6, 30.8],
     ],
-    detail ? 16 : 8,
+    n,
     stone,
-    -2.6,
   );
   cylinder(
     out,
     'roof',
     [
-      [36.49, 3.12],
-      [37.29, 2.55],
-      [38.07, 0.34],
+      [20.6, 31],
+      [21.5, 31],
+      [22.2, 19],
+    ],
+    n,
+    zinc,
+  );
+  cylinder(
+    out,
+    'roof',
+    detail
+      ? [
+          [22.2, 19],
+          [24.7, 16.5],
+          [26.9, 13],
+          [28.3, 9],
+          [29.3, 3.25],
+        ]
+      : [
+          [22.2, 19],
+          [26.9, 13],
+          [29.3, 3.25],
+        ],
+    n,
+    [0.68, 0.715, 0.73],
+  );
+  cylinder(
+    out,
+    'stone',
+    [
+      [29.3, 3.2],
+      [31.7, 2.9],
+    ],
+    detail ? 16 : 8,
+    stone,
+  );
+  cylinder(
+    out,
+    'roof',
+    [
+      [31.7, 3.4],
+      [32.3, 3.4],
+      [33, 1.3],
+      [38, 0.25],
     ],
     detail ? 16 : 8,
     zinc,
-    -2.6,
   );
-  tube(out, 'roof', [0, 38.0, -2.6], [0, 40.2, -2.6], 0.12, zinc, 6);
-  for (let i = 0; i < 10; i++) {
-    const x = -22.6 + (45.2 * i) / 9;
-    if (detail)
-      tube(out, 'stone', [x, 1.15, 24.24], [x, 18.14, 24.24], 0.43, stone, detail === 2 ? 8 : 5);
-    else box(out, 'stone', [x - 0.41, 1.15, 23.82], [x + 0.41, 18.02, 24.64], stone);
-    if (detail === 2) {
-      box(out, 'stone', [x - 0.57, 1.16, 23.67], [x + 0.57, 1.55, 24.81], stone);
-      box(out, 'stone', [x - 0.55, 17.06, 23.67], [x + 0.55, 17.61, 24.81], stone);
-    }
-  }
-  const steps = detail === 2 ? 8 : 3;
+  const steps = [2, 6, 14][detail];
   for (let i = 0; i < steps; i++) {
-    const z = 26.39 + (i * 4.5) / steps;
-    box(out, 'base', [-24.2, 0, z], [24.2, (1.16 * (steps - i)) / steps, z + 4.5 / steps], granite);
+    const z = 24 + (12 * i) / steps;
+    box(out, 'base', [-21.3, -0.9, z], [21.3, 3.46 - (3 * i) / steps, z + 12 / steps], granite);
   }
-  if (detail)
-    for (let i = 0; i < 9; i++) {
-      const x = -20.18 + i * 5.04;
-      panel(out, x, 1.2, 2.54, 5.8, 22.19);
-      panel(out, x, 9.3, 1.78, 3.78, 22.19);
+  for (let i = 0; i < 10; i++) {
+    const a = (i - 4.5) * 0.144,
+      x = 29.8 * Math.sin(a),
+      z = 29.8 * Math.cos(a);
+    if (detail) {
+      tube(out, 'stone', [x, 3.44, z], [x, 18.57, z], 0.74, stone, detail === 2 ? 12 : 7);
+      tube(out, 'stone', [x, 17.79, z], [x, 18.57, z], 0.94, stone, detail === 2 ? 12 : 7);
+    } else box(out, 'stone', [x - 0.63, 3.44, z - 0.63], [x + 0.63, 18.61, z + 0.63], stone);
+  }
+  if (!detail) return;
+  for (let i = -7; i <= 7; i++) {
+    const a = i * 0.144;
+    for (const [y, h] of [
+      [3.46, 4.2],
+      [9.8, 3.7],
+      [15.7, 2.1],
+    ]) {
+      const p = (a, y) => [27 * Math.sin(a), y, 27 * Math.cos(a)];
+      const pts = [p(a - 0.037, y), p(a + 0.037, y), p(a + 0.037, y + h), p(a - 0.037, y + h)];
+      quad(out, 'doors', pts, normalFor(...pts.slice(0, 3)), y < 5 ? [0.36, 0.24, 0.17] : dark);
+      if (y < 5) tube(out, 'stone', p(a, y), p(a, y + h), 0.067, stone, 4);
     }
+  }
+  for (let i = 0; i < 12; i++) {
+    const p = (k) => [
+      1.02 * Math.cos((k * Math.PI) / 6),
+      39 + 1.02 * Math.sin((k * Math.PI) / 6),
+      0,
+    ];
+    tube(out, 'roof', p(i), p(i + 1), 0.125, zinc, 5);
+  }
 }
 export function buildMaster(out) {
   circus(out, 2);

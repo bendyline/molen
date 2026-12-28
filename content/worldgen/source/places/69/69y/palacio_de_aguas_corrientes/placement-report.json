@@ -1,0 +1,292 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palacio_de_aguas_corrientes",
+  "inputHash": "sha256:1b749794371a6130ba5a662be7d1a282f4fbfdedcc9d495f1a4639983a9b797a",
+  "sourceHash": "sha256:28044568aaaae47340de75b1b5b8a9b7c8d94c9efcf1c3681052e57e27b642e8",
+  "runtimeHash": "sha256:5acbbcee422a88e58814442e5f5ba8b41f3740ebedc921d487bf0f34aeeb2a33",
+  "placementHash": "sha256:7c5ee7e392f0b44aa0b5ebe72f4bf0ecdb4e91eb402e19b3c2cdd44351654254",
+  "entry": {
+    "id": "palacio.de.aguas.corrientes",
+    "title": "Palacio de Aguas Corrientes",
+    "asset": "molen.worldgen.structure.palacio_de_aguas_corrientes",
+    "anchor": [
+      -58.394983,
+      -34.60033
+    ],
+    "heading": -3.101799,
+    "datum": "sea-level",
+    "elevation": 41.3,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q3361112",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -56.6,
+          -57.2
+        ],
+        [
+          56.6,
+          -57.2
+        ],
+        [
+          56.6,
+          -54
+        ],
+        [
+          64.8,
+          -54
+        ],
+        [
+          64.8,
+          -40
+        ],
+        [
+          56.6,
+          -40
+        ],
+        [
+          56.6,
+          58.4
+        ],
+        [
+          -56.6,
+          58.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -58.3956723,
+      -34.6008646,
+      -58.394341,
+      -34.5997847
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/1376292",
+    "note": "Y = 0 is the pavement, graded level at 41.3 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": -3.101799,
+    "anchor": [
+      -58.394983,
+      -34.60033
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -49.35,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -38.95,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -41.15,
+          50.75,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -38.85,
+          50.75,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -41.15,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -38.85,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -45.15,
+          50.45,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          -42.35,
+          50.45,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          38.95,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          49.35,
+          50.1,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          38.85,
+          50.75,
+          -1.2,
+          -1.2,
+          -1.2
+        ],
+        [
+          41.15,
+          50.75,
+          -1.2,
+          -1.2,
+          -1.2
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.200000286102295,
+          "half": -1,
+          "probes": 212,
+          "below": 212,
+          "maxEmbed": 1.200000286102295,
+          "minY": 40.099998474121094
+        },
+        {
+          "maxGap": -1.200000286102295,
+          "half": 1,
+          "probes": 210,
+          "below": 210,
+          "maxEmbed": 1.200000286102295,
+          "minY": 40.099998474121094
+        }
+      ],
+      "base": 41.3,
+      "baseR": 41.3,
+      "structure": 41.3,
+      "modelMin": 40.099998474121094,
+      "modelMax": 79.80000305175781,
+      "planetGaps": [
+        -1.200000286102295,
+        -1.200000286102295,
+        -0.0666651725769043
+      ],
+      "regionalGaps": [
+        -1.200000286102295,
+        -1.200000286102295,
+        -0.0666651725769043
+      ],
+      "baseVertices": 1962,
+      "mappedParts": 3,
+      "nearby": 37
+    },
+    "siteGrades": [
+      "palacio-de-aguas-corrientes-block"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 11068,
+          "z": 19744
+        }
+      ],
+      "gridHash": "sha256:8b3c189a32e51ff1282a3a1c69a2b5db0286187e9ae8260dba9c0488b1aa7c8a",
+      "withinFiveCentimetresOrBelow": 254,
+      "count": 254,
+      "largestSignedDeltaMetres": -1.12
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-11068-19744",
+      "hash": "sha256:7a82fe698c855268c379be7fad492301dc7811b11671f149c8f4d2fad88a5afd"
+    },
+    {
+      "path": "world-13-2767-4936",
+      "hash": "sha256:cf33a7c4ec2a4ced192540b338a9c70533a5693641a2c41e74a9fa3663565412"
+    },
+    {
+      "path": "terrarium-14-5534-9872",
+      "hash": "sha256:459e4deda97ad43eb76a0051d65e5ae8e074e56e087b52988ede68bd0e7f0379"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:016d578f933a1717cfb7a7a31a52f67135c205b060a123551648cb2c7403d8f1",
+      "camera": {
+        "eye": [
+          0,
+          841.3,
+          0
+        ],
+        "look": [
+          0,
+          48.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:3b0d25bac7dd13d298432359d6fc1a968583cab01bcafb33a4fa794b26cee4b7",
+      "camera": {
+        "eye": [
+          -84.35513998997612,
+          127.59199999999998,
+          -180.3868922656841
+        ],
+        "look": [
+          0,
+          48.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:786670333ecb17809d79dbd784ee1373f7774a720d2e602490785e2d3abfd747",
+      "camera": {
+        "eye": [
+          84.35513998997612,
+          127.59199999999998,
+          180.3868922656841
+        ],
+        "look": [
+          0,
+          48.5,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The four long walls follow the mapped block. The openings and gate lines stay within the perimeter. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

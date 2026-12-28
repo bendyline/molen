@@ -6,13 +6,13 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 136.90972,
-    "latitude": 35.17103
+    "longitude": 136.909532,
+    "latitude": 35.171092
   },
-  "visualBrief": "An elevated oval pool with a walkable glass rim and four thin angled columns shelters an open sunken plaza.",
+  "visualBrief": "An elongated glass roof carries a pool over a sunken plaza. White tubular ribs and four blue-sleeved supports frame the lift and stair.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z is the southern end of the 106 m long roof. Local +X points east toward the Aichi Arts Center.",
+    "front": "Local +Z follows the roof toward the southeast end and +X points east-northeast.",
     "origin": "Local Y 0 is the Galaxy Plaza floor and Y 7.8 is the adjacent park grade."
   },
   "sourceFacts": {
@@ -35,37 +35,36 @@
     ],
     "galaxyPlazaDepthMeters": 7.8
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Published dimensions, OSM canopy and pool outlines and three open photographs.",
   "referencePages": [
     "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/037/726/20252midorinonenpou.s.pdf#page=42",
-    "https://www.sakaepark.co.jp/about/",
     "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/010/322/2024allmidorinonenpou.pdf#page=83",
-    "https://www.city.nagoya.jp/houdou/_res/projects/project_houdou/_page_/003/006/140/oasis21.pdf#page=1",
-    "https://www.sakaepark.co.jp/wbabyp/wp-content/themes/oasis/images/holding/regulation_20250917.pdf#page=3",
-    "https://www.obayashi.co.jp/works/detail/work_212.html",
     "https://www.dellnerglass.co.uk/references/oasis-21/",
-    "https://mapcarta.com/W230302740",
-    "https://whc.unesco.org/en/statesparties/jp/"
+    "https://www.openstreetmap.org/way/653005640",
+    "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28845/12960.png",
+    "https://commons.wikimedia.org/wiki/File:View_of_Spaceship-Aqua_of_Oasis21,_Higashisakura_Higashi_Ward_Nagoya_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oasis_21_-_Spaceship_Aqua_-_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Oasis_21_-_Spaceship_Aqua_-_02.JPG"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      136.90972,
-      35.17103
+      136.909532,
+      35.171092
     ],
-    "heading": 0,
+    "heading": 0.357,
     "groundModelY": 7.8,
     "terrainReference": {
       "anchor": [
-        136.90972,
-        35.17103
+        136.909532,
+        35.171092
       ],
       "modelHeight": 7.8,
-      "basis": "Nagoya's 2025 parks annual report records a 126 m north-south by 36 m east-west park-level opening and a Galaxy Plaza floor 7.8 m below ground. The venue puts the canopy about 22 m above the plaza and about 14 m above ground."
+      "basis": "Use the median of the GSI DEM5A samples on a meter lattice around the opening at 1.00 to 1.14 times its radii. The central half sit between 13.28 and 13.56 m. The 36 by 126 m opening and 7.8 m deep sunken plaza follow the City of Nagoya 2025 parks annual report. Blend the level apron into the existing Nagoya TV Tower grid."
     },
-    "source": "https://mapcarta.com/W230302740",
+    "source": "https://www.openstreetmap.org/way/653005640",
     "sourceDocument": "site-reference.json",
-    "note": "Mapped Oasis 21 park and bus complex W230302740 supplies a provisional site center. The municipal plan shows an elongated north-south roof with Hisaya Odori and Central Park to the west and Aichi Arts Center to the east. The surveyed canopy center and signed heading remain pending."
+    "note": "Fit the documented roof ellipse to the OSM canopy. Its long axis runs north-northwest to south-southeast. The roof pool replaces the surface water inside the plaza. The plaza is 7.8 m below the GSI median park level."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -128,10 +127,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
     "The model covers the permanent canopy and immediate Galaxy Plaza. The surrounding bus terminal, underground shops and entire park are separate site context.",
-    "The 106 by 36 m canopy, four columns and level difference follow published sources. The plaza walls, planting and water ripples are stylized. The city began temporary renovation restrictions on the roof on November 4, 2026."
+    "The profile of the tubular structure, glass panels, plaza walls and lift are estimates. The stair conveys the flights seen in the photographs and is exterior detail. The park apron tapers to about 2 m around the plaza to retain the adjacent buildings."
   ],
   "qaCameras": [
     {
@@ -195,18 +194,18 @@
     "optimize": false
   },
   "size": [
-    65,
+    40,
     22,
     129
   ],
   "actualBounds": {
     "min": [
-      -32.5,
+      -20,
       0,
       -64.5
     ],
     "max": [
-      32.5,
+      20,
       22,
       64.5
     ]
@@ -229,10 +228,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4668,
-    "vertices": 10600,
+    "triangles": 8260,
+    "vertices": 18912,
     "materials": 5,
-    "bytes": 440716,
-    "sha256": "sha256:51afeb86b596fd0aa6e19b994a801a756e0f8f4810f8608457cff9371a198919"
+    "bytes": 783048,
+    "sha256": "sha256:c913482f3a2787b5bae53574290d15c82b3887147224e047449e2ab3797fbbdf"
   }
 }

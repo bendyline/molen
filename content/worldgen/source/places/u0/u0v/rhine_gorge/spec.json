@@ -1,0 +1,257 @@
+{
+  "id": "rhine_gorge",
+  "title": "Rhine Gorge",
+  "assetId": "molen.worldgen.structure.rhine_gorge",
+  "quallaRank": 92,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.727,
+    "latitude": 50.13944
+  },
+  "visualBrief": "The Loreley bend of the Middle Rhine, with an incised channel and a high slate bluff on its right bank.",
+  "referencePages": [
+    "https://qualla.com/a/rhine-gorge-wp",
+    "https://qualla.com/rhine-gorge/",
+    "https://en.wikipedia.org/wiki/Lorelei",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4271/2772.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4272/2772.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4271/2773.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4272/2773.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8543/5546.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "slate": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "vine": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u0/u0v/rhine_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "vine": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "vine": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "vine": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The story covers a longer reach. This patch is centred near the Loreley rock.",
+    "The DEM low line controls the thalweg. Estimated bank widths, water levels and cliff profile are constrained by the story dimensions. Vegetation and vineyard patches are illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1180,
+      -19,
+      -1375
+    ],
+    "max": [
+      1180,
+      253,
+      1375
+    ]
+  },
+  "size": [
+    2360,
+    272,
+    2750
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186864,
+    "sha256": "sha256:8b779558429a5adba2f860261828dcce6e2415db9c5bb418357beaac40678138"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1652.9983614932098,
+        1657.0000000000002,
+        2696.1088010131866
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        340.4319507656841,
+        804.5,
+        3392.964203598068
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        572.0914824923693,
+        4022,
+        555.6236007043643
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -19,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        117,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

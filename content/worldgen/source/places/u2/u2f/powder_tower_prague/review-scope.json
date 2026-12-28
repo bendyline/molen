@@ -1,0 +1,54 @@
+{
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/gothic-heritage-tower-models.mjs",
+    "export": "powderSkyline",
+    "errorMeters": 1.7,
+    "authoredLevels": {
+      "closeup": {
+        "export": "powderCloseup",
+        "errorMeters": 0.18,
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "shadow",
+            "roughness": 1
+          },
+          "carvedstone": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "carvedstone",
+            "roughness": 0.94
+          }
+        }
+      }
+    },
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 0.08
+      },
+      "street": {
+        "triangles": 16000,
+        "errorMeters": 0.2
+      }
+    }
+  }
+}

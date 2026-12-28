@@ -16,19 +16,19 @@ export const surfaces = {
   field: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.94 },
   seat: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.88 },
 };
-const white = ['c0c3ba', 'c4c7be', 'babfb6', 'bec3bd'].map(rgb);
+const white = ['e4e5df', 'ddded9', 'e7e4dd', 'dcded6'].map(rgb);
 const seat = ['889a93', '7b9890', '8aa49a', '78948c', '92a69c'].map(rgb);
 const stone = rgb('aaa89b'),
   tread = rgb('9ea096'),
   steel = rgb('aeb5ae');
-const track = rgb('a87865'),
-  turf = rgb('78946c'),
+const track = rgb('b45c4a'),
+  turf = rgb('709652'),
   chalk = rgb('c3bfa8');
 function point(a, rx, rz, y) {
   const ca = Math.cos(a),
     sa = Math.sin(a),
     ratio = 1 + 0.043 * Math.pow(Math.abs(ca), 2);
-  return [rx * ratio * ca, y, rz * sa];
+  return [-rz * sa, y, rx * ratio * ca];
 }
 function ring(out, slot, n, from, to, color) {
   for (let i = 0; i < n; i++) {
@@ -38,7 +38,7 @@ function ring(out, slot, n, from, to, color) {
   }
 }
 function site(out, detail, n) {
-  abox(out, 'field', [-55.5, 0, -34], [55.5, 0.28, 34], turf);
+  abox(out, 'field', [-33, -2, -52.5], [33, 0.28, 52.5], turf);
   for (let i = 0; i < n; i++) {
     const a = (i * 2 * Math.PI) / n,
       b = ((i + 1) * 2 * Math.PI) / n;
@@ -70,7 +70,7 @@ function site(out, detail, n) {
     'ground',
     n,
     (a) => point(a, 121, 90, 1.12),
-    (a) => point(a, 126, 93, 0),
+    (a) => point(a, 126, 93, -2),
     stone,
   );
 }
@@ -94,6 +94,8 @@ function bowl(out, detail, n) {
         quad4(out, 'wall', on(a, T, -0.15), on(b, T, -0.15), r, s, stone);
     }
     quad4(out, 'wall', point(a, 121, 90, 1.1), on(a, 1), on(b, 1), point(b, 121, 90, 1.1), tread);
+    if (detail !== 'skyline')
+      quad4(out, 'wall', point(b, 121, 90, 1.1), on(b, 1), on(a, 1), point(a, 121, 90, 1.1), stone);
   }
 }
 function standRoof(out, detail, start, end, primary) {
@@ -101,10 +103,10 @@ function standRoof(out, detail, start, end, primary) {
   const rows = detail === 'master' ? 7 : detail === 'district' ? 4 : 2;
   function p(t, f, offset = 0) {
     const a = start + (end - start) * t;
-    const r = 0.76 + 0.24 * f,
+    const r = primary ? 0.65 + 0.35 * f : 0.84 + 0.16 * f,
       depth = primary ? 94 : 96;
     const high =
-      (primary ? 23.1 : 19.1) +
+      (primary ? 20 : 18.5) +
       5.7 * Math.pow(Math.sin(Math.PI * t), 1.67) +
       1.3 * Math.sin(Math.PI * f);
     return point(a, 125 * r, depth * r, high + 1.17 * f + offset);
@@ -127,6 +129,8 @@ function standRoof(out, detail, start, end, primary) {
       tri(out, 'roof', a, c, d, white[(i + k) % 4]);
       tri(out, 'steel', A, C, B, steel);
       tri(out, 'steel', A, D, C, steel);
+      if (i === 0) quad4(out, 'steel', a, d, D, A, steel);
+      if (i === n - 1) quad4(out, 'steel', c, b, B, C, steel);
       if (k === 0) quad4(out, 'steel', a, b, B, A, white[2]);
       if (k === rows - 1) quad4(out, 'steel', c, d, D, C, white[0]);
     }
@@ -135,12 +139,12 @@ function standRoof(out, detail, start, end, primary) {
     const t = 0.025 + (i * 0.95) / (frames - 1),
       a = start + (end - start) * t;
     const foot = point(a, 121, 90, 1.11),
-      crest = p(t, 0.94, -1.05);
+      crest = p(t, 0.94, -0.6);
     beam(out, 'steel', foot, crest, 0.78, 0.83, white[i % 4]);
     if (detail !== 'skyline') {
       const inside = point(a, 118, 88, 5.9),
         tangent = Math.min(0.99, t + 0.029);
-      beam(out, 'steel', inside, p(tangent, 0.73, -1.08), 0.51, 0.54, steel);
+      beam(out, 'steel', inside, p(tangent, 0.73, -0.62), 0.51, 0.54, steel);
     }
   }
 }

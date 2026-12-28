@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
@@ -1026,10 +1027,13 @@ const means = {
 export const buildKarlstejnReviewedMaster = outward((o) => buildKarlstejnRuntime(o, 'closeup'), {
   grade: -29,
 });
-export const buildKarlstejnReviewedCloseup = outward((o) => buildKarlstejnRuntime(o, 'closeup'), {
-  grade: -29,
-  maxTriangles: 64000,
-});
+export const buildKarlstejnReviewedCloseup = layered(
+  outward((o) => buildKarlstejnRuntime(o, 'closeup'), {
+    grade: -29,
+    maxTriangles: 64000,
+  }),
+  { grade: -29, over: ['slate'] },
+);
 export const buildKarlstejnReviewedStreet = outward((o) => buildKarlstejnRuntime(o, 'street'), {
   grade: -29,
   maxTriangles: 16000,

@@ -1,0 +1,476 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shanghai_museum_east",
+  "inputHash": "sha256:fccd76b93128fea383825db9ea40b0ba1fa7be8547d66511f0ddc7748ca582a3",
+  "sourceHash": "sha256:5f60b9a936488803f547d7a18533e0d40a63876655fee998158f67bfe49fc106",
+  "runtimeHash": "sha256:dce40a9eae4cb23a86c6e823bc5316bba137371989dc297fb8d9390b977a2620",
+  "placementHash": "sha256:aa966f6262202434b7ac10be20b11b9fc0203ba52700a5818a8ee08f04818c69",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shanghai.museum.east",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "shanghai.museum.east",
+    "title": "Shanghai Museum East",
+    "asset": "molen.worldgen.structure.shanghai_museum_east",
+    "anchor": [
+      121.53436,
+      31.22212
+    ],
+    "heading": 2.547,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/1034667864",
+    "note": "The occupied frontage follows the surveyed rectangle. Local +Z faces northeast toward Century Avenue and the mapped group gate. The Dingxiang Road entrance faces southeast along local −X. A common 4.8 m datum and graded entry aprons tie the recessed thresholds to the retained Mapzen terrain. The builder reports a 45 m exterior.",
+    "minLevel": 14,
+    "elevation": 4.8,
+    "bounds": [
+      121.53301444,
+      31.22107533,
+      121.5357291,
+      31.22319443
+    ],
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "featureIds": [
+        "way/1034667864"
+      ],
+      "names": [
+        "Shanghai Museum - East Campus",
+        "上海博物馆东馆"
+      ]
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -70.08376,
+          -56.31053
+        ],
+        [
+          -93.08276,
+          -56.33293
+        ],
+        [
+          -93.0969,
+          -41.50095
+        ],
+        [
+          -93.13157,
+          -10.36792
+        ],
+        [
+          -93.1644,
+          25.95105
+        ],
+        [
+          -93.20225,
+          55.05706
+        ],
+        [
+          -21.07671,
+          55.1453
+        ],
+        [
+          -10.52793,
+          55.16109
+        ],
+        [
+          69.21259,
+          55.26017
+        ],
+        [
+          93.02715,
+          55.28203
+        ],
+        [
+          93.15783,
+          -56.14239
+        ],
+        [
+          -58.63928,
+          -56.29573
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Surveyed museum building way W1034667864. The cutout follows the occupied lot outline."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1034667864",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. The occupied frontage follows the surveyed rectangle. Local +Z faces northeast toward Century Avenue and the mapped group gate. The Dingxiang Road entrance faces southeast along local −X. A common 4.8 m datum and graded entry aprons tie the recessed thresholds to the retained Mapzen terrain. The builder reports a 45 m exterior."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:db3cb64a0187724ade2a5467ff309b6a6ffab166af490064b7cc64e831b309ce",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:b2f8bf6ce4442b8cdbce22e8ca7d90f4a7221f9a85717dc6d2993a40192cca59",
+          "camera": {
+            "eye": [
+              -14.466773256071065,
+              70.2167120361328,
+              -233.2445316853919
+            ],
+            "look": [
+              0.409495698187621,
+              24.150000000000002,
+              0.38304441964269287
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2db4211f00e7cdf9acbbab00c196eea93fe5af5d0da6d7321af76a58a9aa1aff",
+          "camera": {
+            "eye": [
+              0,
+              1054.8,
+              0
+            ],
+            "look": [
+              0,
+              4.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fc1ea21c53de40925346307ef9225288cdd9ea6b59dbf9fa188427abfeca51c0",
+          "camera": {
+            "eye": [
+              -14.466773256071065,
+              70.2167120361328,
+              -233.2445316853919
+            ],
+            "look": [
+              0.409495698187621,
+              24.150000000000002,
+              0.38304441964269287
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:40e2eeee0358ed964cc9de650b702da0939556e92e96f1c1ed2fd04ef822cde0",
+          "camera": {
+            "eye": [
+              -4.43219243360376,
+              69.11114135742187,
+              252.94431218322896
+            ],
+            "look": [
+              0.409495698187621,
+              18.3,
+              0.38304441964269287
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:a91bd70a748ff97e1d7d215f67f5e985667a68873e00c8043555e48c9fdd4914",
+          "camera": {
+            "eye": [
+              78.18638514266442,
+              9.8,
+              -79.91801535525607
+            ],
+            "look": [
+              33.49147892446183,
+              15.8,
+              -31.675240164082872
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:15778c1d61c86da5c2dc4b6eaa8715220202d720e7bdeae29881fed5086df2da",
+          "camera": {
+            "eye": [
+              111.42009249807977,
+              12.8,
+              95.8674240173342
+            ],
+            "look": [
+              60.91287125680635,
+              15.8,
+              58.09149778798731
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:ae44b67a001d43f9b41837b8151bfeedddb5574dcc60068a423a750a592527ad",
+          "camera": {
+            "eye": [
+              -43.11986830717079,
+              14.8,
+              -148.66969078185457
+            ],
+            "look": [
+              -33.70208030066232,
+              21.8,
+              -62.62722876998238
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:2fbab1184c5afe6bf3a2d86366b28858a6697b0488215b7a9ef185a80bf09b88",
+          "camera": {
+            "eye": [
+              5.62223029225423,
+              10.8,
+              114.86248528802108
+            ],
+            "look": [
+              25.0075438523372,
+              12.8,
+              77.2698049076962
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185406756696,
+      35185406756696
+    ],
+    "bottomRanges": [
+      [
+        -4.249976933002472,
+        -4.052902580039699,
+        -3.669042597575185
+      ],
+      [
+        -4.249976933002472,
+        -4.249976933002472,
+        -4.249976933002472
+      ]
+    ],
+    "controls": [
+      [
+        -23.4,
+        57.152,
+        -0.001,
+        0
+      ],
+      [
+        -12,
+        57.152,
+        0,
+        0
+      ],
+      [
+        -1.17,
+        57.152,
+        0,
+        0
+      ],
+      [
+        -94.77,
+        -17.86,
+        0,
+        0
+      ],
+      [
+        -94.77,
+        -10,
+        0,
+        0
+      ],
+      [
+        -94.77,
+        -2.82,
+        0,
+        0
+      ],
+      [
+        -64.35,
+        -58.28,
+        0,
+        0
+      ],
+      [
+        -70,
+        -58.28,
+        0.002,
+        0
+      ],
+      [
+        -77.22,
+        -58.28,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -23.4,
+        57.152,
+        -0.87,
+        -0.619
+      ],
+      [
+        -12,
+        57.152,
+        -0.342,
+        -0.013
+      ],
+      [
+        -1.17,
+        57.152,
+        0.155,
+        0.521
+      ],
+      [
+        -94.77,
+        -17.86,
+        1.753,
+        1.34
+      ],
+      [
+        -94.77,
+        -10,
+        1.375,
+        1.025
+      ],
+      [
+        -94.77,
+        -2.82,
+        1.198,
+        0.892
+      ],
+      [
+        -64.35,
+        -58.28,
+        2.586,
+        1.688
+      ],
+      [
+        -70,
+        -58.28,
+        2.97,
+        2.123
+      ],
+      [
+        -77.22,
+        -58.28,
+        3.326,
+        2.693
+      ]
+    ],
+    "headingRadians": 2.547,
+    "base": 4.8,
+    "baseR": 4.8,
+    "structure": 4.800000011920929,
+    "baseVertices": 54,
+    "planetGaps": [
+      -4.249976933002472,
+      -1.0199769735336304,
+      -0.8099769353866577
+    ],
+    "regionalGaps": [
+      -4.249976933002472,
+      -1.0199769735336304,
+      -0.8099769353866577
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Shanghai Museum East entry terraces",
+        "hash": "sha256:2adc0d83c3a8afd3a38b12a34512d9e04502a7dabdc5cb85f65da706d5576ffb"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6861-3347",
+      "hash": "sha256:487dba844690b60a9801fe04753612ed9eef2d814dd0361ed4f183c9c21ae08d"
+    },
+    {
+      "path": "hd-15-27446-13389",
+      "hash": "sha256:8e477c68c89755e045522f51e6fa59bc9aa42dab84f409425aea2c9ef6a52942"
+    },
+    {
+      "path": "hd-15-27446-13390",
+      "hash": "sha256:39ba9f327d59bf1803dc2a489d82e56265ad99225b956ad92c6730972b88d755"
+    },
+    {
+      "path": "14-13723-6694.png",
+      "hash": "sha256:b55ae5ad14cc3b8713a2276bc41261254f24b4b8a7b70a3c25afe9f024d477e9"
+    },
+    {
+      "path": "14-13723-6695.png",
+      "hash": "sha256:14c03830a0c0244ba944391df31f095fd69bb5f4d0a6bedeccd6d00fda476a45"
+    },
+    {
+      "path": "prior-shanghai_museum_east-terrain.json",
+      "hash": "sha256:823c0c1c0f2bff74a45720e379fa81564ea1bd114e77e88b49babe90ff947d93"
+    },
+    {
+      "path": "vis-shanghai_museum_east-terrain.json",
+      "hash": "sha256:0f2a72f987a57b637c8c5369b7e0b6c562c4b465139beef1522f7e04d895d373"
+    },
+    {
+      "path": "vis-shanghai_museum_east.json",
+      "hash": "sha256:9445ef95256709435ae896e420e1b612e5406a6761409f6d2f90677421bd3374"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Both mapped fragments are suppressed. Century Avenue faces local +Z. Three approaches now meet a level terrace at 4.8 m. Terrain at their nine outside controls is within 2 mm of that level on both grids. At least 3.66 m of foundation remains buried. The 16 m blend kept nearby service road changes below 0.55 m with sampled peak slope 4.8 percent. The local footpaths remain steep in places, up to about 20 percent. No nearby landmark anchors or water were affected."
+}

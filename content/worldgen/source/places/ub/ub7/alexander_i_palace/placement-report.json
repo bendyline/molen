@@ -5,65 +5,206 @@
   "sourceHash": "sha256:008012b98d70c4bc2a9cec6eafcdf509b13cfc575afaee28c072d8aff2d23bbb",
   "runtimeHash": "sha256:0212f95192c566d53ddf90d76ed608503237cd1a91ecd4809dcfd7be89a65cb3",
   "placementHash": "sha256:12942b37358b7ee18817f24a092892d7205ccacc4f1f4cb6d74643cda9fcee42",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "alexander-i-palace-taganrog-russia",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "alexander-i-palace-taganrog-russia",
-    "status": "preview",
+  "entry": {
+    "id": "alexander-i-palace-taganrog-russia",
+    "title": "Alexander I Palace",
+    "asset": "molen.worldgen.structure.alexander_i_palace",
+    "anchor": [
+      38.94174388571429,
+      47.20925338571429
+    ],
+    "heading": -0.8116506724758922,
     "datum": "terrain",
-    "heading": -46.5,
-    "baseElevation": 40.75,
-    "groundAtAnchor": 40,
-    "siteGrades": [],
-    "planM2": 740,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.925,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 0.1,
-      "buildings": [
-        {
-          "osm": "way/335749889",
-          "id": 35184707838721,
-          "areaM2": 685,
-          "covered": 1
-        }
-      ]
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        38.9414250959043,
+        47.20923365546022
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed street approach outside palace front before independent field; provider-relative, not a surveyed threshold"
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "minLevel": 12,
+    "status": "preview",
+    "mapIdentity": {
+      "osmElement": "way/335749889",
+      "address": "Grecheskaya40,Taganrog"
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.69,
-      "gapP95": 1.65,
-      "gapMax": 1.84,
-      "zeroMin": -0.48,
-      "zeroP50": 0.69,
-      "zeroMax": 1.84,
-      "floatingRimShare": 0.78
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 41.18,
-      "groundAtAnchor": 39.9,
-      "gapP50": 1.19,
-      "gapMax": 2.34,
-      "zeroMin": -0.46,
-      "zeroP50": 1.19,
-      "zeroMax": 2.34,
-      "floatingRimShare": 0.81
-    }
+    "source": "https://www.openstreetmap.org/way/335749889",
+    "note": "Whole14-vertex Taganrog palace and rear returns with raised basement/13-window facade, green hip roofs/chimney box, white classical cornice/quoins/window hoods and intrinsic side pedestrian gate. Two published creator-PD originals exactly native-SHA1-bound and inspected;2010 permanent ochre/white/green repaint selected without scaffolding. Fine unseen rear details/roof pitches/gate dimensions approximate. Independent256m16641samplefield/one raw tile frozen before geometry,41.2232mprovider approach datum, not a threshold survey. Host contact unverified; no neighboring campus/landscape/street/interiors."
   },
-  "notes": "The mapped house (way 335749889, 685 m²) goes; the model covers it with the main block and both rear wings, overlap 0.925, centres 0.1 m apart. The ground is wrong. The model has a flat underside without a foundation at 40.75 m, the height of the street at its west corner, and the terrain falls away from there: 78 % of the rim hangs free, 0.7 m at the median and 1.8 m at the rear wings in the northeast (regional terrain 2.3 m). It needs a foundation about 2.5 m deep, or level ground at 40.75 m."
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped house (way 335749889, 685 m²) goes; the model covers it with the main block and both rear wings, overlap 0.925, centres 0.1 m apart. The ground is wrong. The model has a flat underside without a foundation at 40.75 m, the height of the street at its west corner, and the terrain falls away from there: 78 % of the rim hangs free, 0.7 m at the median and 1.8 m at the rear wings in the northeast (regional terrain 2.3 m). It needs a foundation about 2.5 m deep, or level ground at 40.75 m.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.925,
+        "modelOutsideMapped": 0.07,
+        "centroidOffsetM": 0.1,
+        "buildings": [
+          {
+            "osm": "way/335749889",
+            "id": 35184707838721,
+            "areaM2": 685,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
+    },
+    "siteGrade": {
+      "name": "Alexander I Palace — level ground beneath the building",
+      "anchor": [
+        38.94174388571429,
+        47.20925338571429
+      ],
+      "heading": -0.8116506724758922,
+      "bounds": [
+        -37,
+        -22,
+        22,
+        23
+      ],
+      "blend": 19,
+      "elevation": 40.75,
+      "surfaceSpacing": 4.8,
+      "reference": "Qualla World, 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, read 2026-12-26. content/worldgen/source/places/ub/ub7/alexander_i_palace/placement-report.json",
+      "basis": "Seat the palace and both rear wings at the street reference of 40.75 m, rounded from the planet height of 40.748 m. The rear wings otherwise stand clear of the ground. Estimate a level surface for 8 m outside the rounded model bounds."
+    },
+    "gridWidthMeters": 98,
+    "original": {
+      "foundationPlanet": [
+        -0.45781068173255335,
+        -0.18250092714970378,
+        1.8097472315698724
+      ],
+      "foundationRegional": [
+        -0.44103679570343957,
+        -0.23719655297418285,
+        2.3122356405037863
+      ],
+      "base": 40.747859210556044,
+      "baseR": 41.17998184722069,
+      "structure": 40.747859210556044,
+      "modelMin": 40.747859210556044,
+      "modelMax": 49.89785882908632,
+      "planetGaps": [
+        -0.45781068173255335,
+        -0.2134606049685317,
+        1.8097472315698724
+      ],
+      "regionalGaps": [
+        -0.44103679570343957,
+        -0.2647571896545742,
+        2.3122356405037863
+      ],
+      "baseVertices": 1295,
+      "mappedParts": 1,
+      "nearby": 15
+    },
+    "corrected": {
+      "foundationPlanet": [
+        0,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        0,
+        0,
+        0
+      ],
+      "base": 40.74999690055847,
+      "baseR": 40.74999690055847,
+      "structure": 40.74999690055847,
+      "modelMin": 40.74999690055847,
+      "modelMax": 49.899996519088745,
+      "planetGaps": [
+        0,
+        0,
+        0.07999999821186066
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0.07999999821186066
+      ],
+      "baseVertices": 1295,
+      "mappedParts": 1,
+      "nearby": 15
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:2d22ad242c6cd0456864976eff266f08144d3004f10c29fb9eda06c0498c12c2"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:8d2518e0d167b666c55037416c7806a2c1bd05241aa04dcc519535147f733db0"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:70fefec2355c3442597ce5147dace273c435820f97aeeb030585b57b2d143821"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:5710f1c4ab5046b031185a32f97aed97169141cd6c7c9f178d1eef77e6ee501e"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:08d97daab193d0d2157b24fb6540be857b3c53899bfb49b3604e19fb47e1cf7a"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:4eb82791517a0933ce21b9224e1d56d15beaac5a2443cffbaf4b727f9f40e450"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-19928-11497",
+        "hash": "sha256:51c9f2d583d8f8eb70b0568c6d5fef7bee0361e4d7568dff36e35045ce90c935"
+      },
+      {
+        "path": "world-13-4982-2874",
+        "hash": "sha256:f9de7052cff041bef2b3b705fe588ded83d3a9999c8af8030bd08e208037e016"
+      },
+      {
+        "path": "terrarium-14-9964-5748",
+        "hash": "sha256:3889a75c2fef93d1e0629d006cd7de2d6309b66a34b29a8dac1bf3eb01c413f7"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "Way 335749889 fixes the long diagonal street front and both returns on the northeast. The gate at the west corner is visible in isolation and the smaller building at the rear remains separate. The lower windows are still visible and the rear wings now meet ground along their full width on the graded terrain."
 }

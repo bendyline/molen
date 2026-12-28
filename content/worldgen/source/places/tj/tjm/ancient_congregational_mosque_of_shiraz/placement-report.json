@@ -1,126 +1,459 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-  "inputHash": "sha256:92c78714abbdb5dda0f7c5b041510e791c67c5917c6c699ca7cd54accab2dcbe",
-  "sourceHash": "sha256:90b835eba67334b3a2b11bafc29fa6e928d4b0d7e6c550a1d604ad1d564c698d",
-  "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+  "inputHash": "sha256:4625a32f61262c09fa015f7972823e1412118a1e9cba7e55a87338af79562e79",
+  "sourceHash": "sha256:601448aef5c293b3e08c093e6e23b71064b8ba1945738b53890d63a6e4b20c70",
+  "runtimeHash": "sha256:776689e4ee6fe91036e30a8ffea75b751a7824d9144932e345ef4102d5fe4c9c",
   "placementHash": "sha256:8aec3625d9537ac95c4c9bfd865ff7fb3bda3cf286d53eaf3097afc5b30d259d",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "ancient-congregational-mosque-of-shiraz",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "ancient-congregational-mosque-of-shiraz",
+    "title": "Atiq Jameh Mosque of Shiraz",
+    "asset": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
+    "anchor": [
+      52.544821999999996,
+      29.608145725
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        52.54483892614743,
+        29.608051373950403
+      ],
+      "modelHeight": 0,
+      "basis": "Original terrain near the central pavilion within the mosque courtyard."
+    },
+    "bounds": [
+      52.544389599560496,
+      29.60744920058535,
+      52.545598300486475,
+      29.60892240002503
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap mosque, connected range and courtyard pavilion (ODbL 1.0)",
+      "wikidata": "Q276166",
+      "featureIds": [
+        "osm/way/1202319270",
+        "osm/way/741735204",
+        "osm/way/1202319265"
+      ],
+      "identities": {
+        "name": "Atiq Jameh Mosque",
+        "wikidataId": "Q276166",
+        "heritageNumber": "72",
+        "wayIds": [
+          "1202319270",
+          "741735204",
+          "1202319265"
+        ]
+      },
+      "names": [
+        "Ancient Congregational Mosque of Shiraz",
+        "Atiq Jameh Mosque",
+        "Atiq Jameh Mosque of Shiraz"
+      ],
+      "scope": "The named mosque outline follows the prayer halls and arcades around the courtyard. Its attached north range and the pavilion inside the same site come from individual OSM ways."
+    },
+    "source": "https://www.openstreetmap.org/way/1202319270",
+    "note": "Three exact 2007 photos fix the north iwan, its roofed turrets, muqarnas ceiling and stone pavilion. The architectural record and mapped dimensions guide the other courtside walls."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. This selection includes wall crowns below the site datum. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "ancient-congregational-mosque-of-shiraz",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 1542.52,
-    "groundAtAnchor": 1541.59,
-    "siteGrades": [],
-    "planM2": 6502,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.931,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 0.3,
-      "buildings": [
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Atiq Jameh Mosque, Shiraz — courtyard ridge",
+        "elevation": 1542.52,
+        "gradeHash": "sha256:dec5c26ae06f5ae3b8b02cb2b20cb035795453cea50f2e71ad5de708e75beab7",
+        "basis": "Use the estimated 1542.52 m elevation at the pavilion to keep the western half of the paved courtyard above the crest of the terrain. Confine the flat grade to the part of the crest crossing the court and adjacent halls. Preserve the falling ground outside the mosque."
+      }
+    ],
+    "footprintWays": [
+      "way/1202319270",
+      "way/741735204",
+      "way/1202319265",
+      "way/1202319263",
+      "way/1160807205",
+      "relation/18131695",
+      "relation/18131694",
+      "way/741733560"
+    ],
+    "siteWidthMeters": 294,
+    "ungraded": {
+      "base": 1542.51759155,
+      "baseR": 1542.91544939,
+      "structure": 1542.51759155,
+      "modelMin": 1526.96350098,
+      "modelMax": 1556.06762695,
+      "planetGaps": [
+        -5.65397421,
+        -3.06109217,
+        2.14127121
+      ],
+      "regionalGaps": [
+        -3.20085919,
+        -2.82349007,
+        3.22192455
+      ],
+      "baseVertices": 243,
+      "footings": [
+        -4.13735793,
+        -4.13735793,
+        -4.13735793
+      ],
+      "highestPoint": [
+        8.45465088,
+        -3.07624817
+      ],
+      "mappedParts": 8,
+      "nearby": 136
+    },
+    "graded": {
+      "base": 1542.51986742,
+      "baseR": 1542.51986742,
+      "structure": 1542.51986742,
+      "modelMin": 1526.96569824,
+      "modelMax": 1556.06982422,
+      "planetGaps": [
+        -6.02408279,
+        -3.05877283,
+        1.33687381
+      ],
+      "regionalGaps": [
+        -5.50197482,
+        -3.21902857,
+        1.87018315
+      ],
+      "baseVertices": 243,
+      "footings": [
+        -4.13516066,
+        -4.13516066,
+        -4.13516066
+      ],
+      "highestPoint": [
+        -0.84107971,
+        -8.95750427
+      ],
+      "mappedParts": 8,
+      "nearby": 136
+    }
+  },
+  "fixtureHash": "sha256:1a4767cd02dcbf9a7c05051a1965755df0758184de6635fedd9257c7da6ffc2e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21166-13560",
+      "hash": "sha256:1a9e7256107725a456c5b9bbecc865cb23c2d81ea31d02e11f307386bb3f4eb7"
+    },
+    {
+      "path": "world-13-5291-3390",
+      "hash": "sha256:3d25359a674afe70b05633e1fa9ce809ddaa347dbfd7b3df366a0eacfa2070dd"
+    },
+    {
+      "path": "terrarium-14-10583-6780",
+      "hash": "sha256:7834ea71c5d7dcae45db10fa1c2dec6d1af7253084e0d6262a7a0e13b13796f1"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:5d2b2d521ec8d577793c9a3df962e86aeb6cc3becae359d8511cca8765b4ba96",
+      "camera": {
+        "eye": [
+          162,
+          1595.51759155,
+          79
+        ],
+        "look": [
+          0,
+          1553.98359155,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:364e1e25459bb50016258f59fa90e0fd378e763061790784ceefe1067f8db33b",
+      "camera": {
+        "eye": [
+          0,
+          2592.51986742,
+          0
+        ],
+        "look": [
+          0,
+          1542.51986742,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:40a103739bd87b0bc6c6ef58fe6736092dba8fe10f2173c57537baf650590314",
+      "camera": {
+        "eye": [
+          162,
+          1595.51986742,
+          79
+        ],
+        "look": [
+          0,
+          1553.98586742,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b273f275fb856f8bbc5b2f165ee49353bc6e38d775d294727dcc48c8a4062a84",
+      "camera": {
+        "eye": [
+          -162,
+          1595.51986742,
+          -79
+        ],
+        "look": [
+          0,
+          1553.98586742,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:181986cb05c9cd833eda40c93638a272faf86d1c4e3618354c661fd087cc080e",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
         {
-          "osm": "way/1202319270",
-          "id": 35185574408102,
-          "areaM2": 4523,
-          "covered": 1
-        },
-        {
-          "osm": "way/741735204",
-          "id": 35185113824036,
-          "areaM2": 1391,
-          "covered": 1
-        },
-        {
-          "osm": "way/1202319265",
-          "id": 35185574408097,
-          "areaM2": 137,
-          "covered": 1
-        },
-        {
-          "osm": "way/1202319263",
-          "id": 35185574408095,
-          "areaM2": 2312,
-          "covered": 0.01
-        },
-        {
-          "osm": "way/1160807205",
-          "id": 35185532896037,
-          "areaM2": 1336,
-          "covered": 0.01
-        },
-        {
-          "osm": "relation/18131695",
-          "id": 52776576264943,
-          "areaM2": 449,
-          "covered": 0.02
-        },
-        {
-          "osm": "relation/18131694",
-          "id": 52776576264942,
-          "areaM2": 375,
-          "covered": 0.02
-        },
-        {
-          "osm": "way/741733560",
-          "id": 35185113822392,
-          "areaM2": 9333,
-          "covered": 0
+          "path": "skyline.png",
+          "hash": "sha256:eeb28a6b94b463e204d41ff61cdb6d403c4741e8b7f45ea1edb4ec1fd1f00e28",
+          "camera": {
+            "eye": [
+              162,
+              1595.51986742,
+              79
+            ],
+            "look": [
+              0,
+              1553.98586742,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:a46b91bd4c14adb4ceec49f3103443a6db6d56f69a9e52e99ff9d4f5a480c4ef",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:c0de630189f39920615ab3cb2331595c879fd86b895beab6473decf69ac07a9b",
+          "camera": {
+            "eye": [
+              162,
+              1595.51986742,
+              79
+            ],
+            "look": [
+              0,
+              1553.98586742,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185113822387,
-        "osm": "way/741733555",
-        "kind": "pedestrian",
-        "level": "tunnel",
-        "insideM": 8
-      },
-      {
-        "id": 35185113822388,
-        "osm": "way/741733556",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 3
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.03,
-      "gapP95": 1.22,
-      "gapMax": 1.75,
-      "zeroMin": -2.53,
-      "zeroP50": 6.51,
-      "zeroMax": 12.16,
-      "floatingRimShare": 0.24
+    {
+      "level": "street",
+      "variantHash": "sha256:f7eb1bb5822509a1b0ed9642decded91afbdd5150dcd867008d1f23f3777fed9",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:521e571e30e44c959009ca6ffa94fbc3057b069b8ad34ffc0ee5748831a8726a",
+          "camera": {
+            "eye": [
+              162,
+              1595.51986742,
+              79
+            ],
+            "look": [
+              0,
+              1553.98586742,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1542.94,
-      "groundAtAnchor": 1541.29,
-      "gapP50": -0.7,
-      "gapMax": -0.17,
-      "zeroMin": -1.74,
-      "zeroP50": 6.21,
-      "zeroMax": 12.87,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:7376f58277cd15565d6c16c8c23bf3c0506a4e6cce33978c308b9c258d19dddb",
+      "fixtureHash": "sha256:21aaa9873456980e9045a7f288a7946cc2ac5bf3a10694d72119d71889e8c050",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:9d9c188bfe0498290c192d094ce647af2e2bd75c5ece35e934f39924917bee50",
+          "camera": {
+            "eye": [
+              162,
+              1595.51986742,
+              79
+            ],
+            "look": [
+              0,
+              1553.98586742,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:19543ea048897cb16027c8cf4538ee2e8e10331fb535ae02a681de320d38ebe0",
+    "runtimeHash": "sha256:b0474a743ba6028bb3fdc5510409990c65b05282d5030e7a2e78976ffd8f074b",
+    "fixtureHash": "sha256:f268402e635a86c743c699a65e7ec9329b7c223948531f4e93e89a4661c2a2b3",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:0e1fe3433f9c8c3aa0d4247753e46f860f603cb492febd5e5f5f82dfb57a6b4c",
+    "camera": {
+      "eye": [
+        -105.84,
+        1599.84759155,
+        223.44
+      ],
+      "look": [
+        0,
+        1553.98359155,
+        0
+      ]
     }
   },
-  "notes": "The two mapped parts of the mosque (way/1202319270 and way/741735204) and the pavilion in the court (way/1202319265) go; the model has the same outline with the open court (overlap 93 %). The large buildings on the west and north-west touch its walls on a strip of 7 to 18 m² each and stay whole, which is right. The model's wall feet follow the regional terrain and reach it everywhere. On the planet terrain the ground on the east, south-east and south is lower, and the wall feet there end 0.4 to 1.8 m above it (24 % of the rim, about 100 m of wall). The court and the west side fit. Wall feet 2 m deeper on the south-east half would close it."
+  "footingAudit": {
+    "loweredVertices": 216,
+    "edgeSamples": 782,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 2.09625857,
+        "x": 19.02765846,
+        "z": 49.3506813,
+        "drop": 2.29999971,
+        "above": 274
+      },
+      "highestTerrainInCourt": 0.00013258,
+      "after": {
+        "max": -0.20146527,
+        "x": 19.02765846,
+        "z": 49.3506813,
+        "drop": 2.29999971,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": -0.09351738,
+        "x": -31.65806842,
+        "z": -22.94577698,
+        "drop": 2.30000019,
+        "above": 0
+      },
+      "highestTerrainInCourt": 0.00013258,
+      "after": {
+        "max": -2.4801326,
+        "x": -15.41770935,
+        "z": 10.44457054,
+        "drop": 2.30000001,
+        "above": 0
+      }
+    }
+  },
+  "isolatedViews": {
+    "fixtureHash": "sha256:ca3f0ba1e73a812125e565d28d492ec2cdf775e9432dc347fc256acd94ba2880",
+    "frames": [
+      {
+        "path": "side-0.png",
+        "hash": "sha256:28d1f2b94f8ddbe90908bb7623aaf5f456a31ad79bffedf6ffae6d72a798110d",
+        "camera": {
+          "eye": [
+            40.01283315,
+            1543.81477591,
+            116.81730858
+          ],
+          "look": [
+            8.80282329,
+            1543.91986742,
+            25.69980789
+          ]
+        }
+      },
+      {
+        "path": "side-1.png",
+        "hash": "sha256:1fdb3b11d82624b09df062f3979bcd4d38de48480aaea2f1df19272a1e9363a3",
+        "camera": {
+          "eye": [
+            116.81730858,
+            1541.0911057,
+            -40.01283315
+          ],
+          "look": [
+            25.69980789,
+            1543.91986742,
+            -8.80282329
+          ]
+        }
+      },
+      {
+        "path": "side-2.png",
+        "hash": "sha256:3fa61c81e80d35f0aff1dd67192aa9afbd63b6ffd4beaf266843a3632976e2c7",
+        "camera": {
+          "eye": [
+            -3.88851634,
+            1544.51986742,
+            -11.35250812
+          ],
+          "look": [
+            -0.85547359,
+            1543.91986742,
+            -2.49755179
+          ]
+        }
+      },
+      {
+        "path": "side-3.png",
+        "hash": "sha256:89ab88ea661c3e832a565ab15b26f8a81fa6f7131f9a0ca492ee9b7b032e2452",
+        "camera": {
+          "eye": [
+            -116.81730858,
+            1545.26207947,
+            40.01283315
+          ],
+          "look": [
+            -25.69980789,
+            1543.91986742,
+            8.80282329
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "The plan aligns the mosque and connected north range with OSM ways 1202319270 and 741735204 and the Khuda Khane pavilion with way 1202319265. In both obliques the nearby western buildings remain separate. The court and arcades read at each level. A local correction to the terrain crest keeps the paving 14 cm above the highest point sampled on a half-meter courtyard grid. Paving supports beneath the continuous floor appear above the falling terrain in the broad sample. The 2.3 m extensions close exterior wall gaps up to 2.10 m and the bottom edges remain at least 20 cm below both grids. Lower views confirm contact at the corners and clear paving at the pavilion."
 }

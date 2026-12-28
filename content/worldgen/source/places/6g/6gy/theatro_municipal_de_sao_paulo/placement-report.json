@@ -1,0 +1,325 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.theatro_municipal_de_sao_paulo",
+  "inputHash": "sha256:6f5e4d85d1837de0aced8df14590c101d16648259473390e9ef5fa55a112f85c",
+  "sourceHash": "sha256:a3b8f8a1e9c115d3298b7b1cbc2710fc06230fef24045b5c74622a5a5be8a20b",
+  "runtimeHash": "sha256:0348957ded27fd790c348e060ae940ff23cf2e7ba7ab2b7853ced96b17223deb",
+  "placementHash": "sha256:66e165d789ddaf12f309f6def20ac828afa7ab26cd7939671d5fdce363eb26eb",
+  "entry": {
+    "id": "theatro.municipal.de.sao.paulo",
+    "title": "Theatro Municipal, São Paulo",
+    "asset": "molen.worldgen.structure.theatro_municipal_de_sao_paulo",
+    "anchor": [
+      -46.638634829,
+      -23.545273602
+    ],
+    "heading": 5.654867,
+    "datum": "sea-level",
+    "elevation": 768.15,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2297627",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -22.8,
+          -44.8
+        ],
+        [
+          22.8,
+          -44.8
+        ],
+        [
+          22.8,
+          32.4
+        ],
+        [
+          28,
+          32.4
+        ],
+        [
+          28,
+          41.5
+        ],
+        [
+          18,
+          41.5
+        ],
+        [
+          18,
+          45
+        ],
+        [
+          -18,
+          45
+        ],
+        [
+          -18,
+          41.5
+        ],
+        [
+          -28,
+          41.5
+        ],
+        [
+          -28,
+          32.4
+        ],
+        [
+          -22.8,
+          32.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -46.6390958,
+      -23.5457238,
+      -46.638196,
+      -23.5448269
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/46927931",
+    "note": "Y = 0 is the pavement at 768.15 m; the grade theatro-municipal-de-sao-paulo-esplanade levels the ground round the house. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 5.654867,
+    "anchor": [
+      -46.638634829,
+      -23.545273602
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -22,
+          33,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          22,
+          33,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          22,
+          18.9,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -22,
+          18.9,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -22,
+          18.87,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -17.2,
+          18.9,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          17.2,
+          18.9,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -17.2,
+          18.93,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          17.2,
+          -1.3,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -17.2,
+          -1.3,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          17.2,
+          -1.33,
+          -2,
+          -1.85,
+          -1.85
+        ],
+        [
+          -22,
+          -1.3,
+          -2,
+          -1.85,
+          -1.85
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": -1.8499524593353271,
+          "half": -1,
+          "probes": 163,
+          "below": 163,
+          "maxEmbed": 1.9099500179290771,
+          "minY": 766.0900268554688
+        },
+        {
+          "maxGap": -1.8499524593353271,
+          "half": 1,
+          "probes": 162,
+          "below": 162,
+          "maxEmbed": 1.9099500179290771,
+          "minY": 766.0900268554688
+        }
+      ],
+      "base": 768.15,
+      "baseR": 768.15,
+      "structure": 768.15,
+      "modelMin": 766.0900268554688,
+      "modelMax": 814.6500244140625,
+      "planetGaps": [
+        -1.9099500179290771,
+        -1.8499524593353271,
+        -1.8499524593353271
+      ],
+      "regionalGaps": [
+        -1.9099500179290771,
+        -1.8499524593353271,
+        -1.8499524593353271
+      ],
+      "baseVertices": 1560,
+      "mappedParts": 0,
+      "nearby": 31
+    },
+    "siteGrades": [
+      "Edifício Copan, São Paulo, streets of the centre around it",
+      "theatro-municipal-de-sao-paulo-esplanade"
+    ],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 12138,
+          "z": 18590
+        }
+      ],
+      "gridHash": "sha256:c430eea13ffc45a1ed4cd7c13581837c8ff575679613a7404a9a279c1c36e435",
+      "withinFiveCentimetresOrBelow": 116,
+      "count": 116,
+      "largestSignedDeltaMetres": -1.85
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-12138-18590",
+      "hash": "sha256:3c672c756b028e8ea6cc656f51f453442ff923989d803d29b0aacb94dd50c3bf"
+    },
+    {
+      "path": "world-13-3034-4647",
+      "hash": "sha256:873f12f9eecf97008efa3e1a26d5b3e5ec3798e4367b5bd17a246a1f3de07512"
+    },
+    {
+      "path": "terrarium-14-6069-9295",
+      "hash": "sha256:0c61600c27a1fa2d475ef82d10ddb9cb55d52f5b2e059ef20ddb94e48b0cd24c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:2d0c29f46a2c6cebe70d17cf30885271da6174649b46723a586d3b0d284f881d",
+      "camera": {
+        "eye": [
+          -42.24395864477336,
+          848.2098,
+          179.85976701268874
+        ],
+        "look": [
+          0,
+          774.8299999999999,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:1c9faac882fae667c87765919607a8b14e48ba61ec56d193d9e9940ff20853fa",
+      "camera": {
+        "eye": [
+          0,
+          1568.15,
+          0
+        ],
+        "look": [
+          0,
+          774.8299999999999,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:74a1158b34ec2d4112e62ab2570de2903179792f4fed29aa45031385796c90ed",
+      "camera": {
+        "eye": [
+          -42.24395864477336,
+          848.2098,
+          179.85976701268874
+        ],
+        "look": [
+          0,
+          774.8299999999999,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:09a9c57932be12ae3b0136f686e407e482f8308b6cd342cbd9a4cad72bfba1c0",
+      "camera": {
+        "eye": [
+          42.24395864477336,
+          848.2098,
+          -179.85976701268874
+        ],
+        "look": [
+          0,
+          774.8299999999999,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The wider Copan terrain field was pulling the ground down by the theatre. Applying the existing 768 m esplanade after the broader correction seats both wings and the lamps. The 325 sampled base points are below grade on both elevation grids. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

@@ -50,6 +50,9 @@ const surfaces = {
 const c = colors;
 const up = [0, 1, 0];
 const tau = Math.PI * 2;
+// The planet grid falls below the sampled approach and eastern curtain.
+// Extend their lowest edges without lowering stairs or the gate opening.
+const footingDepth = 4;
 const as3 = ([x, z], y) => [x, y, z];
 const blend = (a, b, t) => a + (b - a) * t;
 const mix = (a, b, t) => [blend(a[0], b[0], t), blend(a[1], b[1], t)];
@@ -200,7 +203,7 @@ function crest(i) {
 
 function gateway(out, f, groundA, groundB, y, depth, detail) {
   const center = f.l / 2;
-  const walk = Math.max(groundA, groundB) + 0.65;
+  const walk = Math.max(groundA, groundB) + footingDepth + 0.65;
   const radius = Math.min(1.03, f.l * 0.22);
   const spring = walk + 1.94;
   const align = (u, y, d) => f.p(u, y, d);
@@ -268,8 +271,8 @@ function curtain(out, detail) {
     const f = outerEdges[i];
     const y = crest(i);
     const width = plan.dimensions.wallWidth;
-    const baseA = terrainAt(f.a) - 1.15;
-    const baseB = terrainAt(f.b) - 1.15;
+    const baseA = terrainAt(f.a) - 1.15 - footingDepth;
+    const baseB = terrainAt(f.b) - 1.15 - footingDepth;
     if (i === 2) gateway(out, f, baseA, baseB, y, width, detail);
     else {
       panel(out, 'masonry', f, 0, f.l, baseA, baseB, y, y, 0, c.plaster);
@@ -293,20 +296,25 @@ function curtain(out, detail) {
     if (detail === 0) continue;
     const vx = f.b[0] - f.a[0];
     const vz = f.b[1] - f.a[1];
-    face(
-      out,
-      'masonry',
-      [f.p(0, baseA), f.p(0, baseA, -width), f.p(0, y, -width), f.p(0, y)],
-      [-vx, 0, -vz],
-      c.shade,
-    );
-    face(
-      out,
-      'masonry',
-      [f.p(f.l, baseB), f.p(f.l, baseB, -width), f.p(f.l, y, -width), f.p(f.l, y)],
-      [vx, 0, vz],
-      c.shade,
-    );
+    // At the gate and the next square turn the neighboring curtain already
+    // closes the joint. Only the higher west return projects above it.
+    if (i !== 2 && i !== 3 && i !== 5)
+      face(
+        out,
+        'masonry',
+        [f.p(0, baseA), f.p(0, baseA, -width), f.p(0, y, -width), f.p(0, y)],
+        [-vx, 0, -vz],
+        c.shade,
+      );
+    const end = i === 1 ? crest(2) : baseB;
+    if (i !== 2 && i !== 4)
+      face(
+        out,
+        'masonry',
+        [f.p(f.l, end), f.p(f.l, end, -width), f.p(f.l, y, -width), f.p(f.l, y)],
+        [vx, 0, vz],
+        c.shade,
+      );
     if (i < 12 || i === 21 || i === 22 || i === 30 || i >= 42) teeth(out, f, y, detail, -0.21);
     if (i !== 2 && f.l > 4.8) {
       const count = Math.floor(f.l / (detail === 1 ? 7.0 : 4.1));
@@ -317,10 +325,11 @@ function curtain(out, detail) {
 }
 
 function keep(out, ring, y0, y1, detail, parapet) {
+  const foot = y0 < 4 ? y0 - footingDepth : y0;
   const sign = ringSign(ring);
   for (let i = 0; i < ring.length; i++) {
     const f = edge(ring[i], ring[(i + 1) % ring.length], sign);
-    panel(out, 'masonry', f, 0, f.l, y0, y0, y1, y1, 0, i % 3 === 0 ? c.shade : c.plaster);
+    panel(out, 'masonry', f, 0, f.l, foot, foot, y1, y1, 0, i % 3 === 0 ? c.shade : c.plaster);
     if (detail === 0) continue;
     const row = Math.max(1, Math.floor(f.l / 4.4));
     for (let n = 0; n < row; n++) {
@@ -332,7 +341,7 @@ function keep(out, ring, y0, y1, detail, parapet) {
     if (parapet) teeth(out, f, y1, detail, -0.19);
   }
   cap(out, 'deck', ring, y1, up, c.deck);
-  cap(out, 'masonry', ring, y0, [0, -1, 0], c.shade);
+  cap(out, 'masonry', ring, foot, [0, -1, 0], c.shade);
 }
 
 const terraces = [
@@ -403,7 +412,7 @@ function tower(out, center, radius, base, high, detail, main = false) {
   profile(
     out,
     [
-      [base, radius * 1.028, radius * 1.028],
+      [main ? base : base - footingDepth, radius * 1.028, radius * 1.028],
       [high - 0.27, radius, radius, 'masonry', c.plaster],
       [high, radius + 0.075, radius + 0.075, 'trim', c.coping],
     ],
@@ -479,11 +488,12 @@ function tower(out, center, radius, base, high, detail, main = false) {
 function rock(out, detail) {
   // The lower profile intersects the sampled terrain. Only exposed rock directly
   // below the upper keeps is authored, with its upper crest inside their foundations.
+  // Set the inferred northwest toe inside the mapped perimeter path (OSM 754641951).
   const p = [
-    [-54, -17],
-    [-48, -24],
-    [-36, -27],
-    [-26, -26],
+    [-50, -10],
+    [-43, -17],
+    [-35, -22],
+    [-26, -23],
     [-12, -23],
     [-7, -12],
     [-2, 1],
@@ -491,7 +501,7 @@ function rock(out, detail) {
     [-30, 20],
     [-44, 17],
     [-55, 8],
-    [-58, -3],
+    [-54, -3],
   ];
   const q = [
     [-47, -10],
@@ -518,7 +528,7 @@ function rock(out, detail) {
     const sample = (h, v) => {
       const a = mix(p[i], p[j], h);
       const b = mix(q[i], q[j], h);
-      const foot = terrainAt(a) - 0.83;
+      const foot = terrainAt(a) - 0.83 - (v === 0 ? footingDepth : 0);
       const crest = blend(highs[i], highs[j], h);
       const bark =
         Math.sin(v * Math.PI) * Math.sin(h * Math.PI) * Math.cos(h * 13 + i * 6.7 + v * 7.1);
@@ -561,7 +571,7 @@ function approach(out, detail) {
     const length = 12.3 / runs;
     const depth = front - (i + 0.5) * length;
     const y = blend(level, low, (i + 1) / runs);
-    const ground = Math.min(terrainAt([x, depth]), y) - 0.22;
+    const ground = Math.min(terrainAt([x, depth]), y) - 0.22 - footingDepth;
     box(out, 'deck', x, ground, depth, 3.43, y - ground + 0.23, length + 0.018, c.dirt);
   }
   if (detail === 0) return;

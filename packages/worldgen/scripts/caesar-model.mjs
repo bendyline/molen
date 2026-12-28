@@ -50,7 +50,9 @@ function build(out, detail) {
     if (normalFor(p[0], p[1], p[2]).reduce((n, v, i) => n + v * target[i], 0) < 0)
       p = p.toReversed();
     const color =
-      detail === 0 ? palette[role].map((v, i) => v * (means[role]?.[i] ?? 1)) : palette[role];
+      detail === 0
+        ? palette[role].map((v, i) => v * (0.55 + 0.45 * (means[role]?.[i] ?? 1)))
+        : palette[role];
     for (let i = 1; i < p.length - 1; i++) {
       const t = [p[0], p[i], p[i + 1]];
       if (

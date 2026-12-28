@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sagano_bamboo_forest",
+  "kind": "static-structure",
+  "title": "Sagano Bamboo Forest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sagano_bamboo_forest",
+        "output": "assets/places/xn/xn0/sagano_bamboo_forest/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7990436621942c583d80ed297744ec3e19eab245c7eeedcd1eaad1e228f3297"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sagano_bamboo_forest",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

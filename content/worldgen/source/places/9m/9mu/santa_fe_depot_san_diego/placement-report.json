@@ -1,0 +1,291 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.santa_fe_depot_san_diego",
+  "inputHash": "sha256:a2d59c3710a32477bf401f5839d954882856f84758b53c80bbf226810d71b7cf",
+  "sourceHash": "sha256:602ecfcb641a69bea116796dd2951dca935bcf286aeb950c43a31062de4e97e5",
+  "runtimeHash": "sha256:9bec0001b22292f1fec6b07c0bb554500f5fce493b00d05e7a00a0862c845f74",
+  "placementHash": "sha256:53456a1fd3891e554af6e79ed79837d614d5adb03d0841c19a823c4966184ea7",
+  "entry": {
+    "id": "santa.fe.depot.san.diego",
+    "title": "Santa Fe Depot (San Diego)",
+    "asset": "molen.worldgen.structure.santa_fe_depot_san_diego",
+    "anchor": [
+      -117.1695573,
+      32.716996
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 5.7,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q3097668",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.4,
+          -76
+        ],
+        [
+          -7.9,
+          -76
+        ],
+        [
+          -7.9,
+          -57.8
+        ],
+        [
+          20.2,
+          -57.8
+        ],
+        [
+          20.6,
+          76.2
+        ],
+        [
+          -20.4,
+          76.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -117.1697751,
+      32.7163103,
+      -117.1693374,
+      32.7176799
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/27154273",
+    "note": "The outline takes the mapped station and its belfries out and leaves the museum's box at the north-east corner. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "status": "passed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "method": "Structure placement renderer on a local heightfield with OSM building outlines. Sample the world and regional elevation grids with site corrections, then separately evaluate the lowest mesh vertices in horizontal cells against z15 terrain with road and water grading. The scene isolates this placement. The synthetic medium-fi backdrop is for detail and lighting only.",
+  "checks": {
+    "headingRadians": 0,
+    "anchor": [
+      -117.1695573,
+      32.716996
+    ],
+    "terrain": {
+      "cut": false,
+      "highest": [
+        [
+          -18.9,
+          72.9,
+          -0.2,
+          0.2,
+          0.38
+        ],
+        [
+          -18.9,
+          71.5,
+          -0.2,
+          0.19,
+          0.39
+        ],
+        [
+          -18.59,
+          71.5,
+          -0.2,
+          0.19,
+          0.38
+        ],
+        [
+          -18.55,
+          72.9,
+          -0.2,
+          0.19,
+          0.37
+        ],
+        [
+          -18.9,
+          65.5,
+          -0.2,
+          0.18,
+          0.41
+        ],
+        [
+          -18.9,
+          66.9,
+          -0.2,
+          0.18,
+          0.4
+        ],
+        [
+          -18.59,
+          66.9,
+          -0.2,
+          0.17,
+          0.4
+        ],
+        [
+          -18.55,
+          65.5,
+          -0.2,
+          0.17,
+          0.4
+        ],
+        [
+          -18.7,
+          21.19,
+          -0.3,
+          0.08,
+          0.15
+        ],
+        [
+          -18.7,
+          24.84,
+          -0.3,
+          0.08,
+          0.16
+        ],
+        [
+          -18.7,
+          30.97,
+          -0.3,
+          0.08,
+          0.17
+        ],
+        [
+          -18.7,
+          34.63,
+          -0.3,
+          0.08,
+          0.19
+        ]
+      ],
+      "contacts": [
+        {
+          "maxGap": 0.40525291352776094,
+          "half": -1,
+          "probes": 182,
+          "below": 24,
+          "maxEmbed": 1.073259128601535,
+          "minY": 4.5
+        },
+        {
+          "maxGap": -0.10528562206650349,
+          "half": 1,
+          "probes": 39,
+          "below": 39,
+          "maxEmbed": 1.524013091577899,
+          "minY": 4.5
+        }
+      ],
+      "base": 5.7,
+      "baseR": 5.7,
+      "structure": 5.7,
+      "modelMin": 4.5,
+      "modelMax": 32.04999923706055,
+      "planetGaps": [
+        -1.524013091577899,
+        0.0634075208225795,
+        0.43209421584367647
+      ],
+      "regionalGaps": [
+        -1.5272097604645296,
+        0.19705256396150617,
+        0.6593458427788619
+      ],
+      "baseVertices": 1553,
+      "mappedParts": 8,
+      "nearby": 26
+    },
+    "siteGrades": [],
+    "nativeDeepestSamples": {
+      "tiles": [
+        {
+          "level": 15,
+          "x": 5718,
+          "z": 13229
+        },
+        {
+          "level": 15,
+          "x": 5719,
+          "z": 13229
+        }
+      ],
+      "gridHash": "sha256:8faa3c82163b9c494085b463c447aa5eba12f819166cbe229c09a5a518a51fa6",
+      "withinFiveCentimetresOrBelow": 32,
+      "count": 32,
+      "largestSignedDeltaMetres": -0.67
+    }
+  },
+  "fixtureHash": "sha256:ec7ce1083b9a6bb5cc98885adf1231b20d08ac124a3aba2db57b83c0001f58c0",
+  "sourceTiles": [
+    {
+      "path": "hd-15-5718-13229",
+      "hash": "sha256:c9e59922cc02c8ddcd9a769e2e17dd3cfe676202d61747e087147655b9abc580"
+    },
+    {
+      "path": "hd-15-5719-13229",
+      "hash": "sha256:6755326bc7fda2dd972b8cb69f8b53634042bea5cbdf9f2f88fc0e88fb5e52df"
+    },
+    {
+      "path": "world-13-1429-3307",
+      "hash": "sha256:f20144b5da39ce3559da3d35ec3ef1ecd467dbdeac29615ae3cc2b77bde4476b"
+    },
+    {
+      "path": "terrarium-14-2859-6614",
+      "hash": "sha256:bf7b7e59631c81b7e0c262aae26b3b63c224567eb4ca837138f6d1c476a8be3b"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:9ec72f1cf9f225e519b86b251eacc07e678a0a085a9a39545b59b0c7baf2f3ee",
+      "camera": {
+        "eye": [
+          0,
+          805.7,
+          0
+        ],
+        "look": [
+          0,
+          15.18,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:07d2f7bbe592e92f42f8643103f6c484cc68d9f6859d65456546d73d065a7423",
+      "camera": {
+        "eye": [
+          101.5308,
+          119.3178,
+          241.74
+        ],
+        "look": [
+          0,
+          15.18,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:fd1e172d28267334eff24e2d4723362f6694d0151cee68c8e8737a0488e6b7d2",
+      "camera": {
+        "eye": [
+          -101.5308,
+          119.3178,
+          -241.74
+        ],
+        "look": [
+          0,
+          15.18,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The domes occupy the short south end. The arcades run beside the tracks. See the plan and opposing obliques with the local OSM buildings, plus the graded z15 height samples. The position is an approximate geographic preview."
+}

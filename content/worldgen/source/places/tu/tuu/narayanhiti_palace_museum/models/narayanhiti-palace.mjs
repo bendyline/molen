@@ -68,10 +68,23 @@ function pagoda(out, y, r, d, rise, tier) {
   }
 }
 function build(out, tier) {
-  box(out, 'stone', [-54.3, 0, -20.6], [54.3, 0.71, 18.9], granite);
-  box(out, 'brick', [-53.9, 0.71, -20.2], [53.9, 14.5, 15.9], warm);
-  box(out, 'brick', [-49.0, 14.48, -18.4], [48.7, 16.41, 14.17], red);
-  box(out, 'trim', [-54.05, 14.41, -20.27], [54.03, 14.83, 16.03], ivory);
+  // Way 169444000. Centre the stairs on the projecting entry. The last third of
+  // the east range steps back behind the separate frontage of way 906707009.
+  box(out, 'stone', [-33, 0, -13], [33, 0.71, 18.9], granite);
+  box(out, 'brick', [-32.6, 0.71, -12.6], [32.6, 14.5, 15.9], warm);
+  box(out, 'brick', [-30.9, 14.48, -11.8], [31.3, 16.41, 14.17], red);
+  box(out, 'trim', [-32.85, 14.41, -12.67], [32.83, 14.83, 16.03], ivory);
+  box(out, 'stone', [32.9, 0, -12.8], [66.5, 0.69, 8.5], granite);
+  box(out, 'brick', [32.4, 0.68, -12.45], [66.1, 13.32, 8.1], warm);
+  box(out, 'trim', [32.43, 13.2, -12.53], [66.23, 13.55, 8.19], ivory);
+  if (tier) {
+    for (const y of [3.32, 7.29, 11.19]) {
+      for (let i = 0; i < 8; i++) {
+        const x = 35.1 + i * 4.07;
+        box(out, 'glass', [x - 1.03, y, 8.13], [x + 1.03, y + 1.87, 8.2], dark);
+      }
+    }
+  }
   box(out, 'plaster', [-11.3, 0.72, 15.76], [11.3, 19.56, 18.72], wheat);
   box(out, 'trim', [-11.68, 18.9, 15.45], [11.68, 19.62, 19.09], pale);
   box(out, 'plaster', [-10.44, 14.83, -10.7], [10.44, 25.41, 14.75], ivory);
@@ -105,16 +118,16 @@ function build(out, tier) {
     box(out, 'trim', [-4.12, y, 18.79], [4.12, y + 0.093, 18.9], trim);
   for (const side of [-1, 1]) {
     for (const y of [3.32, 7.29, 11.19]) {
-      const count = tier === 2 ? 10 : 6;
+      const count = tier === 2 ? 5 : 3;
       for (let i = 0; i < count; i++) {
-        const x = side * (13.58 + (36.7 * (i + 0.5)) / count);
+        const x = side * (12.1 + (19.9 * (i + 0.5)) / count);
         box(out, 'glass', [x - 1.03, y, 15.93], [x + 1.03, y + 1.87, 16.0], dark);
         if (tier === 2) box(out, 'trim', [x - 1.22, y - 0.12, 15.92], [x + 1.22, y, 16.12], ivory);
       }
     }
     for (const y of [6.31, 10.37]) {
-      const a = side < 0 ? -53.95 : 11.4,
-        b = side < 0 ? -11.4 : 53.95;
+      const a = side < 0 ? -32.65 : 11.4,
+        b = side < 0 ? -11.4 : 32.65;
       box(out, 'trim', [a, y, 15.88], [b, y + 0.145, 16.22], wheat);
     }
   }

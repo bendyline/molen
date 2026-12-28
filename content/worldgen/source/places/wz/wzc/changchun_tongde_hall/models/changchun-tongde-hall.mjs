@@ -1,7 +1,7 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
-  lathe,
+  gableRoof,
   quad4,
   rgb,
   tri,
@@ -86,7 +86,7 @@ function tileRoof(out, x, z, w, d, y, h, detail) {
   }
 }
 function windows(out, x, z, w, level, detail, flipped = false) {
-  const n = detail === 'master' ? 10 : detail === 'district' ? 7 : 5;
+  const n = Math.ceil(w / (detail === 'master' ? 3.4 : detail === 'district' ? 4.8 : 6));
   for (let i = 0; i < n; i++) {
     const mid = x - w / 2 + ((i + 0.5) * w) / n,
       gap = detail === 'skyline' ? 0.73 : 1.08;
@@ -104,53 +104,53 @@ function windows(out, x, z, w, level, detail, flipped = false) {
     beam(out, 'trim', [mid, y, Z], [mid, Y, Z], 0.11, 0.1, frame);
   }
 }
+
 function make(out, detail) {
-  abox(out, 'foundation', [-47, 0, -21.8], [47, 1.2, 24], base);
-  abox(out, 'stone', [-44, 1.2, -19], [44, 13.7, 15], walls[0]);
-  abox(out, 'stone', [-18, 1.2, -19], [18, 19.05, 18.7], walls[1]);
-  for (const i of [-1, 1]) {
-    const x = i * 31.5;
-    tileRoof(out, x, -2.1, 15.66, 19.0, 13.3, 5.7, detail);
-    for (const y of [3.0, 8.46]) {
-      windows(out, x, 15.035, 23.8, y, detail);
-      windows(out, x, -19.052, 23.6, y, detail, true);
+  for (const [x, X, z, Z, y, j] of [
+    [-44.8, -13.82, -8.69, 1.7, 10.92, 0],
+    [-14, 44.6, -5.96, 6.98, 11.41, 1],
+  ]) {
+    abox(out, 'foundation', [x - 0.2, -1.5, z - 0.19], [X + 0.18, 1.02 + j * 0.02, Z + 0.16], base);
+    abox(out, 'stone', [x, 1, z], [X, y, Z], walls[j]);
+    abox(out, 'trim', [x - 0.12, y - 0.6, z - 0.12], [X + 0.12, y - 0.24, Z + 0.12], cornice);
+    tileRoof(
+      out,
+      (x + X) / 2,
+      (z + Z) / 2,
+      (X - x) / 2 + 0.98,
+      (Z - z) / 2 + 0.87,
+      y - 0.23,
+      4 + j * 0.7,
+      detail,
+    );
+    for (const v of [2.08, 6.82]) {
+      if (j === 1) windows(out, 15.3, 7.03, 56, v, detail);
+      else for (const u of [-39.5, -19]) windows(out, u, 1.76, 8.6, v, detail);
+      windows(out, (x + X) / 2, z - 0.05, X - x - 2, v, detail, true);
     }
   }
-  tileRoof(out, 0, -0.2, 20.3, 21.7, 18.5, 8.6, detail);
-  windows(out, 0, 18.75, 31, 11.5, detail);
-  windows(out, 0, -19.06, 31, 14.9, detail, true);
-  abox(out, 'trim', [-12.0, 10.5, 17.7], [12, 11.2, 23.3], cornice);
-  abox(out, 'foundation', [-12.8, 0, 17.2], [12.8, 1.45, 24.8], base);
-  for (let i = 0; i < 7; i++) {
+  abox(out, 'foundation', [-34.6, -1.5, 1], [-23.6, 1.06, 8.61], base);
+  abox(out, 'stone', [-34.3, 1, 1.57], [-23.95, 11.81, 8.18], walls[2]);
+  abox(out, 'soffit', [-32.73, 1.04, 8.17], [-25.58, 6.42, 8.25], under);
+  abox(out, 'glass', [-31.95, 1.1, 8.24], [-26.38, 5.86, 8.33], glass[0]);
+  if (detail !== 'skyline')
+    for (let j = 0; j < 5; j++)
+      abox(out, 'trim', [-31.96 + j * 1.38, 1.03, 8.31], [-31.8 + j * 1.38, 5.99, 8.51], frame);
+  for (let j = 0; j < 6; j++)
     abox(
       out,
       'foundation',
-      [-11.7, 0, 24.0 + i * 0.42],
-      [11.7, 1.42 - i * 0.198, 24.7 + i * 0.42],
+      [-33.4, -0.29, 8.51 + j * 0.41],
+      [-24.8, 1 - j * 0.16, 9.03 + j * 0.41],
       base,
     );
-  }
-  for (const x of [-10.3, -6.2, -2.1, 2.1, 6.2, 10.3]) {
-    lathe(
-      out,
-      'trim',
-      [x, 21.7],
-      [
-        [1.45, 0.96, 0.96],
-        [2.24, 0.71, 0.71],
-        [9.82, 0.66, 0.66],
-        [10.58, 0.91, 0.91],
-      ],
-      detail === 'master' ? 10 : 6,
-      cornice,
-    );
-  }
-  abox(out, 'soffit', [-9.4, 1.44, 18.67], [9.4, 8.6, 18.8], under);
-  if (detail === 'master') {
-    for (const x of [-7, -3.5, 0, 3.5, 7]) {
-      beam(out, 'trim', [x, 1.45, 18.84], [x, 8.6, 18.84], 0.17, 0.17, frame);
-    }
-  }
+  tileRoof(out, -29.12, 7.8, 5.7, 2.04, 6.34, 1.44, detail);
+  windows(out, -29.12, 8.23, 8.36, 8.23, detail);
+  gableRoof(out, 'roof', [-29.12, -1], [-29.12, 8.5], 11.2, 11.67, 15.74, gold[3], {
+    overhang: 0.58,
+    endSlot: 'stone',
+    endColor: walls[2],
+  });
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

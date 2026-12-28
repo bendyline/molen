@@ -9,11 +9,11 @@
     "longitude": 141.35228366,
     "latitude": 43.04431732
   },
-  "visualBrief": "Low sculpted concert-hall complex with a curved glazed park facade, pale stone piers, two distinct roof masses, and an open inner courtyard.",
+  "visualBrief": "A low light stone band and piers frame blue-green glass. A shallow steel arch supports the projecting canopy. The main hall rises well behind the glass. The smaller volume has a lower, pale roof. Estimate about 3.8 m per lobby level. Allow about two storeys over the stage clearance for the main roof and one above the foyer for the chamber hall. Center the canopy on the convex arc of glazing, spanning about eight bays. Roof curvature and backstage partitions are generic.",
   "size": [
     134.8017578125,
     30.15000033378601,
-    95.17070770263672
+    95.39449310302734
   ],
   "actualBounds": {
     "min": [
@@ -24,7 +24,7 @@
     "max": [
       54.110382080078125,
       27.600000381469727,
-      63.77621078491211
+      63.999996185302734
     ]
   },
   "nativeAxes": {
@@ -61,16 +61,18 @@
     }
   ],
   "referencePages": [
-    "https://www.kitara-sapporo.or.jp/facility/entrance.html",
-    "https://www.kitara-sapporo.or.jp/rental/dl/use_guide_2507.pdf#page=16",
+    "https://www.openstreetmap.org/relation/8385417",
     "https://www.city.sapporo.jp/shimin/bunka/gaiyo/documents/r4bunkagyousei3.pdf#page=8",
     "https://www.nagata-i.com/wp-content/uploads/2019/06/Sapporo_NAGATA.pdf#page=2",
-    "https://www.iwatachizaki.jp/result/detail/51.html",
     "https://www.zenkoubun.jp/search/hall_0010060.html",
-    "https://www.openstreetmap.org/relation/8385417",
-    "https://www.sapporo.travel/spot/facility/concert_hall_kitara/",
-    "https://whc.unesco.org/en/list/1632/maps/",
-    "https://whc.unesco.org/en/list/1193/maps/"
+    "https://commons.wikimedia.org/wiki/File:Kitara.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nakajima_Park_Sapporo01n3200.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitara_Sapporo01n4272.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitara_Sapporo02n4272.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitara_Sapporo03n4272.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitara_Sapporo04s5s3200.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sapporo_Concert_Hall_Kitara_in_Nakajima_Koen_Park_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sapporo_Concert_Hall_Kitara-20091013-RM-093223.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -82,7 +84,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/relation/8385417",
     "orientationPolicy": "approximate-visualization",
-    "note": "The glazed public frontage faces the retained park plaza. The common exact mask covers R8385417 and its duplicate shell. The modeled courtyard remains open."
+    "note": "All 69 points of the outside mask fall within 0.14 m of vertices on the outer ring. The plaza faces east toward the park. The second ring supplies the courtyard."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
@@ -131,6 +133,34 @@
         20
       ],
       "fov": 50
+    },
+    {
+      "name": "plaza",
+      "position": [
+        -20,
+        3.1,
+        91
+      ],
+      "lookAt": [
+        -17,
+        5.5,
+        59
+      ],
+      "fov": 55
+    },
+    {
+      "name": "canopy",
+      "position": [
+        -35,
+        3,
+        71
+      ],
+      "lookAt": [
+        -16,
+        5,
+        61
+      ],
+      "fov": 51
     }
   ],
   "runtimeLodOverlay": {
@@ -237,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2360,
-    "vertices": 4912,
+    "triangles": 3764,
+    "vertices": 7720,
     "materials": 5,
-    "bytes": 208436,
-    "sha256": "sha256:bae4d72dd7c56f0d517dfe1bcdecb91caf574e3043dc560281372d05da6206b3"
+    "bytes": 326376,
+    "sha256": "sha256:5345fe2a4ceef7b970d4635c3b277f28bc8fc6f18d5e53b734bae4dc37f55be1"
   }
 }

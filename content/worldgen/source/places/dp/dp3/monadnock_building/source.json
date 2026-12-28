@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monadnock_building",
+  "kind": "static-structure",
+  "title": "Monadnock Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monadnock_building",
+        "output": "assets/places/dp/dp3/monadnock_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0c8ba2d86602156ef36123063a63f4192b28b9c655994a288a064bebf994f11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monadnock_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

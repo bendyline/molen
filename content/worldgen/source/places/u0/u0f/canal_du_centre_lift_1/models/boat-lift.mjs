@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.72 },
@@ -498,6 +499,8 @@ function headworks(out, level) {
     }
   }
   // The short overhead aqueduct is distinct from the lower apron and the existing canal.
+  // The mapped head of the upper reach slopes across the two channels from z -50 to -47.
+  const intake = -50.25;
   for (const center of caissons.map((tank) => tank.center)) {
     const left = center - 2.9,
       right = center + 2.9;
@@ -508,11 +511,11 @@ function headworks(out, level) {
       right,
       upperRise - 2.63,
       upperRise - 2.37,
-      -44.9,
+      intake,
       upstream + 0.34,
       'gate',
     );
-    waterSurface(out, left + 0.14, right - 0.14, upperRise, -44.9, upstream + 0.34);
+    waterSurface(out, left + 0.14, right - 0.14, upperRise, intake, upstream + 0.34);
     for (const x of [left, right]) {
       box(
         out,
@@ -521,7 +524,7 @@ function headworks(out, level) {
         x + 0.13,
         upperRise - 2.37,
         upperRise + 0.49,
-        -44.9,
+        intake,
         upstream + 0.35,
         'gate',
       );
@@ -529,15 +532,15 @@ function headworks(out, level) {
         panelTruss(
           out,
           (z, y) => [x + (x - center) * 0.043, y, z],
-          -44.9,
+          intake,
           upstream + 0.35,
           upperRise - 2.35,
           upperRise + 0.46,
-          level >= 2 ? 7 : 3,
+          level >= 3 ? 7 : level === 2 ? 6 : 3,
           level,
           0.19,
         );
-      if (level >= 2) railing(out, -44.82, upstream + 0.29, x, upperRise + 0.49, false, level);
+      if (level >= 2) railing(out, intake + 0.08, upstream + 0.29, x, upperRise + 0.49, false, level);
     }
     if (level) {
       for (const x of [left, right])
@@ -564,6 +567,15 @@ function headworks(out, level) {
         'gate',
       );
     }
+  }
+  if (level >= 2) {
+    // The inlet shed (OpenStreetMap way 1202087355) sits above the centre divider.
+    // Use a simple light cabin on a short platform over the gate.
+    box(out, 'steel', -2.2, 7.32, upperRise + 0.48, upperRise + 0.7, -49, -44.15, 'tread');
+    box(out, 'steel', 0, 4.1, upperRise + 0.7, upperRise + 3.05, -48.8, -44.35, 'cab', false);
+    box(out, 'steel', -0.12, 4.22, upperRise + 3.05, upperRise + 3.22, -48.95, -44.2, 'zinc');
+    for (const z of [-48.83, -44.36])
+      box(out, 'steel', 0.48, 3.62, upperRise + 1.74, upperRise + 2.69, z, z + 0.04, 'glazing');
   }
 }
 
@@ -902,18 +914,12 @@ export function buildBoatLift(out, level) {
   if (level >= 3) braces(out, level);
 }
 
-export const buildSkyline = layered((out) => {
-  buildBoatLift(out, 0);
-});
-export const buildDistrict = layered((out) => {
-  buildBoatLift(out, 1);
-});
-export const buildStreet = layered((out) => {
-  buildBoatLift(out, 2);
-});
-export const buildCloseup = layered((out) => {
-  buildBoatLift(out, 3);
-});
-export const buildMaster = layered((out) => {
-  buildBoatLift(out, 4);
-});
+function tier(level, maxTriangles) {
+  return layered(outward((out) => buildBoatLift(out, level), { maxTriangles }));
+}
+
+export const buildSkyline = tier(0, 1000);
+export const buildDistrict = tier(1, 4000);
+export const buildStreet = tier(2, 16000);
+export const buildCloseup = tier(3, 64000);
+export const buildMaster = tier(4, Infinity);

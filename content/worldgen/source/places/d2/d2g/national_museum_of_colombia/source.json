@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_colombia",
+  "kind": "static-structure",
+  "title": "National Museum of Colombia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_colombia",
+        "output": "assets/places/d2/d2g/national_museum_of_colombia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:272d55d284dc255a62635f1406327410e76d4fefc6f8b8e7787d1014b8240a15"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_colombia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

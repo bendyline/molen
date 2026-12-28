@@ -1,8 +1,8 @@
 {
   "fidelityTarget": "medium-fi",
   "sourceGeometry": {
-    "module": "packages/worldgen/scripts/eclaireurs-browser-model.mjs",
-    "export": "buildEclaireursMaster"
+    "module": "packages/worldgen/scripts/eclaireurs-fit-model.mjs",
+    "export": "buildEclaireursFitCloseup"
   },
   "nativeAxes": {
     "up": "+Y",
@@ -16,7 +16,7 @@
   },
   "appearance": {
     "identity": "Compact11m red-white-red taper with recessed low wooden door, open gallery, small black pedestal/lantern, domed roof and paired inclined panels.",
-    "master": "Original8320-triangle source preserved exactly in an isolated leaf. Shared parent recipe remains unchanged.",
+    "master": "The detailed 8,320-triangle tower now stands on the same bounded rock as all browser levels. The original isolated tower recipe remains available.",
     "browser": "Far levels retain the full taper, real door recess, gallery, lantern and two panel racks; regular circular subdivisions and rail pickets are reduced. Street/closeup preserve the entire master.",
     "exclusions": "Exact doorway/panel phase, entire rocky islet, birds, tide survey, individual weathering and interiors are excluded. A bounded rock footing is an approximate visualization of the base."
   },
@@ -162,6 +162,38 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0.14
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
     }
   },
   "qaCameras": [
@@ -270,13 +302,13 @@
     "heightMeters": 11,
     "baseDiameterApproxMeters": 3,
     "year": 1920,
-    "basis": "Provincial tourism publishes11m height. National Argentina tourism photograph supplies the three bands, door, gallery, lantern and small inclined panels. Base diameter and component dimensions are photograph-scaled; mapped exact-QID node8127284556 fixes position.",
+    "basis": "The provincial tourism height is for the 11 m tower above the rock. The original 3 m base diameter estimate, panel orientation and 1.1 m rise above the terrain sample remain approximate. The public CC BY-SA 2.0 photograph Faro Les Éclaireurs (5524759191) shows a rough low outcrop below red, white and red bands.",
     "originalMasterHash": "sha256:738d6fada7a6d09478850bb02aa34b5013a70907662f19fd4865b9ceceddd074",
     "originalMasterRecipe": "packages/worldgen/scripts/eclaireurs-browser-model.mjs#buildEclaireursMaster"
   },
   "limitations": [
     "Approximate current exterior/facing from the inspected picture and standard viewer PMTiles. A mapped point cannot determine exact door/panel phase; heading0 is explicitly approximate.",
-    "Original8320-triangle detailed tower master preserved. Browser derivatives retain tower details and add a bounded roughly10m rock footing because coarse PMTiles do not resolve this small islet.",
+    "The master and browser levels share a roughly 10 m wide rock footing because the host terrain does not resolve the islet.",
     "Four common lime-plaster/painted-metal/wood/weathered-limestone graphs across tiers, plus local glass color. Zero embedded images. Rock extent/base height are interpreted, not complete island reconstruction.",
     "No tide/focal-height datum, bespoke survey, interiors/collision or physical-device timing claim. Footprint replacement remains off."
   ],
@@ -305,5 +337,10 @@
       5.5,
       0
     ]
-  }
+  },
+  "size": [
+    9.22,
+    12.18,
+    9.84
+  ]
 }

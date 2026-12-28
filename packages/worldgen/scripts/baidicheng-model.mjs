@@ -1,4 +1,5 @@
 /** baidicheng: specific mapped Baidicheng core and decorated arched gateway. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -80,10 +81,11 @@ function build(out, detail) {
   };
   buildBaidichengTemple(emit, detail, r, sampleBaidichengTerrain);
 }
-export const buildBaidichengSkyline = (o) => build(o, 0),
-  buildBaidichengDistrict = (o) => build(o, 1),
-  buildBaidichengStreet = (o) => build(o, 2),
-  buildBaidichengCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['wall', 'door', 'wood', 'paint'] };
+export const buildBaidichengSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildBaidichengDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildBaidichengStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildBaidichengCloseup = layered((o) => build(o, 3), surfaceOrder);
 export const baidichengStudy = {
   id: 'baidicheng',
   key: 'baidicheng',

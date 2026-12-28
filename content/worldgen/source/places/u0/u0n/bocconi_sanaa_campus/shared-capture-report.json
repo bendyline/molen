@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.bocconi_sanaa_campus",
-  "inputHash": "sha256:c75fabf87dd6b55110f4401d70e1945724998c34fcf354b7348aefe1dffea277",
+  "inputHash": "sha256:e06c589877fe71e66325bdb35ece2817bb9d297f22f451bfbb2cfc016d1b6330",
   "sourceHash": "sha256:39753e0efcfa3651370b4803038681d11e5ec8a1a615d7ebcfee35930087369f",
   "runtimeHash": "sha256:0bc1a6b5bbe1e748400adb3bba0f42fec27eea735a2eff137098285d77a763ae",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:4f9c5074e5b2b5f29e9728509ec4f5085d04c8bba4525453a4aac68fffafbe2f",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:0c33465b62e283928361cfd810d3834e78ed718ebb86dbf51e0e941c8666194a",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -22,24 +24,36 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6518d6a23dfaf2d99e34b82eb9148e9272a0439ab4c05440a0b5ee810dba9277",
+      "hash": "sha256:ee4da451361522fd5a3cf527436e93b85f2e04f462c29ef868c277f67f328e27",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -53,14 +67,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -74,24 +105,36 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b59eb0b2a048721cfae5e6a90dc429a42d0de00c3f2653751839537e06164616",
+      "hash": "sha256:c6e3cae19cf0ad9a2dd64dc09fa0ff9a3919d5adfd945447e1201182cb3027d7",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -105,14 +148,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -126,24 +186,36 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:dd5e7381f9708bba9ac8ad6f9859838498e284bcc83189e3ca1220b87ecf8529",
+      "hash": "sha256:f2f4aa4bfd3ef29f78160ed6262134b7cc49c297fc94af23b8f8837e4035f56e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -157,14 +229,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -178,24 +267,36 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f656b70ec17d6c29bbe017b0d48be315df0928a25ac9572b292a5a2c08d333ca",
+      "hash": "sha256:e54d56999a44185992fc124cf7fac2a85fc142ce19a0d35d7c5782971241873c",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -209,14 +310,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -230,7 +348,7 @@
     },
     {
       "path": "shots/shared/canopies-and-screens-from-the-north-east.png",
-      "hash": "sha256:d4ab991f96e7824627bf88f4e1014daea6c370bc4987c69e5956860898e8496e",
+      "hash": "sha256:d65e9256c2afa7d9f9d9cc2422501e52f2aac982c6a4cf6337d76ff440e89f35",
       "camera": {
         "name": "canopies-and-screens-from-the-north-east",
         "position": [
@@ -247,17 +365,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -271,14 +401,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -292,7 +439,7 @@
     },
     {
       "path": "shots/shared/lawn-ring-toward-the-school.png",
-      "hash": "sha256:c078f0123d1c3e1226ff1188ef560838f09d536940ac9a13d54cea56480eae37",
+      "hash": "sha256:9f13ef4cdb1fe0e82e9842f012c413f923f60552ea4cb77ce69cbacb93a8fdc3",
       "camera": {
         "name": "lawn-ring-toward-the-school",
         "position": [
@@ -309,17 +456,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -333,14 +492,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -354,7 +530,7 @@
     },
     {
       "path": "shots/shared/street-fence-on-via-castiglioni.png",
-      "hash": "sha256:c4d7edb5368c9c7f3865fb1a3af34fe9860a5ec05a0bf2782a8bb35b764a02b8",
+      "hash": "sha256:69e2cfb2ada39368b00e26c4bf66b282662fcdf254ca015a850b59ae60a862cb",
       "camera": {
         "name": "street-fence-on-via-castiglioni",
         "position": [
@@ -371,17 +547,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -395,14 +583,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -416,7 +621,7 @@
     },
     {
       "path": "shots/shared/whole-campus-from-the-south-east.png",
-      "hash": "sha256:22e36a2ac9151dca461c0a900a9d5134ac009f92f906e57d3b8e29710610638f",
+      "hash": "sha256:16c7574b2957c637a48daed4a774e9966dc6b3959c71feaca0423d735695ccd8",
       "camera": {
         "name": "whole-campus-from-the-south-east",
         "position": [
@@ -433,17 +638,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -457,14 +674,31 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -478,7 +712,7 @@
     },
     {
       "path": "shots/shared/residence-screen-from-the-street.png",
-      "hash": "sha256:7058bedada5455e2b81761c67af4f11eaa2781a0971a3f31c355bb04f571314c",
+      "hash": "sha256:98c2f99810c6bde27bac391805e824b31478d5355cef7782a9c029d9f532cccb",
       "camera": {
         "name": "residence-screen-from-the-street",
         "position": [
@@ -495,17 +729,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
         "position": [
+          -139.25295265589375,
           0,
-          0,
-          0
+          -127.95220224792138
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 14687,
         "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -114.8801498413086,
             -1,
@@ -519,14 +765,112 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8622ea79-3879-4d19-b369-b364720308f7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "eb370573-7497-4f05-829a-8bc8a9a8a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
         },
         "loads": [
           "molen.worldgen.structure.bocconi_sanaa_campus"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 14689
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:b117e158b80982fa2eebed47f31d9772f21b71ad3d626b9e5f0e95fe1d609b50",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bocconi_sanaa_campus",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bocconi.sanaa.campus",
+        "position": [
+          -139.25295265589375,
+          0,
+          -127.95220224792138
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 14687,
+        "bounds": {
+          "min": [
+            -114.88014992151875,
+            -1,
+            -114.40936319762841
+          ],
+          "max": [
+            92.37424460973125,
+            33,
+            114.50694997375831
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -114.8801498413086,
+            -1,
+            -114.40936279296875
+          ],
+          "max": [
+            92.3742446899414,
+            33,
+            114.50695037841797
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "00390868-951a-4f0a-91ae-fa20c1248091",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "460a4fc9-220d-42d8-80e4-6a2c360954eb"
+        },
+        "loads": [
+          "molen.worldgen.structure.bocconi_sanaa_campus"
+        ],
+        "selectionBounds": [
+          9.186766950042054,
+          45.44591971533371,
+          9.190044875432706,
+          45.448219402478585
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "bocconi.sanaa.campus",
+            "coordinate": [
+              9.18855,
+              45.44707
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "bocconi.sanaa.campus"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,

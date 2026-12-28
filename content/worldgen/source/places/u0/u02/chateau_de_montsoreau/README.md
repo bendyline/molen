@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-39,291 triangles; 77,685 vertices; 7 material groups; 3,272,248 bytes. Native bounds: -31.600, 0.000, -27.150 to 32.490, 38.400, 27.205. Source hash: `sha256:545b3950f0000b764e16c017048f9e40e96d1164d98cc15b38c5078ab5049c2f`.
+39,387 triangles; 77,877 vertices; 7 material groups; 3,280,312 bytes. Native bounds: -31.600, -13.000, -27.150 to 32.490, 38.400, 27.205. Source hash: `sha256:61348d12a312e90931e2062be77e197aefe4bdb26a9e6a0d830afc5e303067e2`.
 
 {"up":"+Y","longitudinal":"+X east along the signed cached precinct frame","front":"-Z toward the Loire; +Z toward the courtyard","origin":"Cached precinct rectangle center at provisional road/base datum"}
 

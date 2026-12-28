@@ -1,0 +1,257 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
+  "inputHash": "sha256:b9db32d5fd924b755668b7b46255ab0d166dd6f609f20e8e0df9d331403ee79d",
+  "sourceHash": "sha256:13bc69995461adf84f78b11dfe885a6ed66882f3a6fb1ec0bef4c464041e7d4b",
+  "runtimeHash": "sha256:40d26174888d533119e82550e764e1e96df1d953f02a844594c7651bbe4a7ffe",
+  "placementHash": "sha256:3beaef780b275fd404917d996c274f175967711f3579675140148bc4ebf30d1d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "silk.road.sightseeing.tower.urumqi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "silk.road.sightseeing.tower.urumqi",
+    "title": "Silk Road Sightseeing Tower, Ürümqi",
+    "asset": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
+    "anchor": [
+      87.6151999,
+      43.7783967
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "terrain",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "node/4354976396",
+      "names": [
+        "Silk Road Sightseeing Tower",
+        "Silkroad Tower",
+        "丝绸之路观光塔",
+        "丝绸之路塔"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1408952313",
+    "note": "Position from the mapped circle of the tower (OpenStreetMap way 1408952313, 11.1 m), whose center is the anchor; the named node 4354976396 lies less than 1 m from it. The tower is round and drawn in map axes, so the heading is 0. The model replaces that circle only; market, mosque and theatre stay with the map.",
+    "terrainReference": {
+      "anchor": [
+        87.6150757,
+        43.7783967
+      ],
+      "modelHeight": 0,
+      "basis": "Open terrain on the pedestrian plaza 10 m west of the axis of the tower."
+    },
+    "bounds": [
+      87.6150752,
+      43.7783065,
+      87.6153246,
+      43.7784869
+    ],
+    "elevation": 0
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero (at Suzhou Street, up to 0.401 m above zero to include shop footings) on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:93fa8c238962915c4256c8ea980ddf13b4fc762e083615d3841d0c76873e6051",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:02549dc479ab5232a6e0cd196e7bb99e77b39d17ae17e072e7e5bf10d6e28dda",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:1ca185f88f2311c5f378bad6fb1093896ef196795459c3ce1b46fa8ef1dc9421",
+          "camera": {
+            "eye": [
+              0,
+              4398.985207080841,
+              0
+            ],
+            "look": [
+              0,
+              907.385207080841,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:0e544267a9bf0257bad40efa33a027e59242d00071b7a5836776d3b5e89dba2f",
+          "camera": {
+            "eye": [
+              89.964,
+              999.659207080841,
+              214.20000000000002
+            ],
+            "look": [
+              0,
+              907.385207080841,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:880d73587f2c89f03c530c3cacce74737f55b658a44f24b523b22c4d83637a7a",
+          "camera": {
+            "eye": [
+              -89.964,
+              999.659207080841,
+              -214.20000000000002
+            ],
+            "look": [
+              0,
+              907.385207080841,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:fe4555b4d5787edee87879fcc3c85dea73ec3e2a1bd988a7efb9f91fa0f74ab1",
+          "camera": {
+            "eye": [
+              -57,
+              902.9852070808411,
+              5
+            ],
+            "look": [
+              0,
+              925.9852070808411,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:229713218b6a87b55301ba61c4d131b90f0ed5e59dba92a48d8ad6b8a6d02bdf",
+          "camera": {
+            "eye": [
+              -24,
+              936.9852070808411,
+              14
+            ],
+            "look": [
+              0,
+              947.4852070808411,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4792a167fb288bc5eb6b2e2bc49b658c375fd18d6a58c8eedd5a95aa6a2a21cc",
+          "camera": {
+            "eye": [
+              14,
+              902.9852070808411,
+              -19
+            ],
+            "look": [
+              0,
+              920.9852070808411,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b3f213bc0173805b9912990fa5b528158161fe81b7514b791683aaba22b35b4b",
+          "camera": {
+            "eye": [
+              -22,
+              906.9852070808411,
+              16
+            ],
+            "look": [
+              0,
+              910.9852070808411,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/1408952313 v1",
+      "node/4354976396 v8"
+    ],
+    "base": 898.9852070808411,
+    "baseR": 898.999959230423,
+    "structure": 898.9852070808411,
+    "contacts": [
+      {
+        "maxGap": -1.9999775886535645,
+        "half": -1,
+        "probes": 32,
+        "below": 32,
+        "maxEmbed": 2.014545114289149,
+        "minY": 896.9852294921875
+      },
+      {
+        "maxGap": -1.9999775886535645,
+        "half": 1,
+        "probes": 32,
+        "below": 32,
+        "maxEmbed": 2.0231911611786018,
+        "minY": 896.9852294921875
+      }
+    ],
+    "planetGaps": [
+      -2.3452650197168623,
+      -2.016173902120727,
+      -1.9999775886535645
+    ],
+    "regionalGaps": [
+      -2.035607838336091,
+      -2.002376152380066,
+      -1.9999775886535645
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-24358-11942",
+      "hash": "sha256:5f0c12af8d1cf12034e1c29bfbaac67f28c7d5994471bb5c1cba0302d40e0384"
+    },
+    {
+      "path": "hd-15-24358-11943",
+      "hash": "sha256:e673e4ffb893ead4c922970d313227360b4f3f12080ad9106807bfdd799c40a7"
+    },
+    {
+      "path": "hd-15-24359-11942",
+      "hash": "sha256:72ad267d370937df803dcaf638765da217192a3ac20e99dd72fc14dd05ef7f88"
+    },
+    {
+      "path": "hd-15-24359-11943",
+      "hash": "sha256:de829800e91c92eb9ef1acc4f4e9a462443d5373b858678f334a7328a1f793e6"
+    },
+    {
+      "path": "world-13-6089-2985",
+      "hash": "sha256:e15dc54fa2ae2374ee93c32e0e1a4861496d202d4035b94e189f5bb277aa7a05"
+    },
+    {
+      "path": "terrarium-14-12179-5971",
+      "hash": "sha256:33fcf20dbc3c3ab67ea1547a1af36defb096f6e7db864594cf7f4d2f2b02bbc7"
+    }
+  ],
+  "notes": "Use the mapped circular tower and nearby named point. Retain the independently mapped market, theatre and mosque. The rotationally symmetric shaft requires no directional adjustment. The ground supports all 64 footing samples. The neighboring kiosk masks the lower tower in one ground-level view but remains outside the circular base."
+}

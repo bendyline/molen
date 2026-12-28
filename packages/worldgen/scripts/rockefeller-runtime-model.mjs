@@ -295,8 +295,31 @@ function facade(out, { a, b, n, bottom: lo, top: hi }, level, ground = false) {
         [count, (hi - 10) / 3.5052],
         [0, (hi - 10) / 3.5052],
       ],
-      average.map((v, i) => Math.min(1, v / scope.sourceFacts.surfaceMeans.window_punched[i])),
+      // The graphic supplies glass and spandrel rhythm. Use those two tones
+      // here since the limestone strips retain their own material at this distance.
+      silver.map((v, i) =>
+        Math.min(
+          1,
+          (v * (openingRatio - glassRatio) + glass[i] * glassRatio) /
+            (openingRatio * (0.6 + 0.4 * scope.sourceFacts.surfaceMeans.window_punched[i])),
+        ),
+      ),
     );
+    const gap = (bw * (1 - openingRatio)) / 2;
+    for (let col = 0; col <= count; col++) {
+      const center = col * bw;
+      panel(
+        out,
+        at,
+        Math.max(0, center - gap),
+        Math.min(len, center + gap),
+        lo,
+        hi,
+        'limestone',
+        stone,
+        0.09,
+      );
+    }
     return;
   }
   const cuts = [

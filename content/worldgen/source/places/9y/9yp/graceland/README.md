@@ -34,3 +34,7 @@ Graceland in Memphis, Tennessee: a two-storey Colonial Revival house of 1939 in 
 - The racquetball building, the barn and the mobile homes stay plain mapped buildings.
 - Hedges, flower beds, drives and white curbs, benches and the writing on the wall are left out.
 - The depth of the pergola and the height of its brick wall are estimated; the board fronts under the trees are simplified.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying graceland-house and graceland-garden. The grid follows the model axes and measures metres relative to 88 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.

@@ -19,7 +19,7 @@ const pale = rgb('bfb4a4');
 const darkPale = rgb('978e7e');
 const beige = rgb('ccc0ad');
 const base = rgb('8e8575');
-const bronze = rgb('665749');
+const bronze = rgb('48534b');
 const gold = rgb('ad9259');
 const center = [0, 0];
 
@@ -35,12 +35,12 @@ function solid(out, slot, where, bands, sides, color, top = true) {
   );
 }
 function colonnade(out, detail) {
-  const n = detail === 'skyline' ? 8 : 20;
-  const segments = detail === 'master' ? 40 : detail === 'district' ? 20 : 8;
-  const r = 12.75;
-  const angleStart = Math.PI * 0.04;
-  const angleSpan = Math.PI * 0.92;
-  const p = (a, r, y) => [r * Math.cos(a), y, -r * Math.sin(a) - 0.35];
+  const n = detail === 'skyline' ? 10 : 20;
+  const segments = detail === 'master' ? 40 : detail === 'district' ? 20 : 10;
+  const r = 35.23;
+  const angleStart = -Math.PI * 0.025;
+  const angleSpan = Math.PI * 1.05;
+  const p = (a, r, y) => [r * Math.cos(a) - 3, y, -r * Math.sin(a) - 4.1];
   const arc = (inner, outer, low, high, slot, color) => {
     for (let i = 0; i < segments; i++) {
       const a = angleStart + (angleSpan * i) / segments;
@@ -74,12 +74,12 @@ function colonnade(out, detail) {
       );
     }
   };
-  arc(r - 0.76, r + 0.85, 0, 0.38, 'base', base);
+  arc(r - 0.76, r + 0.85, -1.5, 0.38, 'base', base);
   arc(r - 0.57, r + 0.57, 6.15, 6.77, 'shaft', beige);
   arc(r - 0.63, r + 0.63, 6.77, 7, 'coping', darkPale);
   for (let i = 0; i < n; i++) {
     const t = angleStart + (angleSpan * i) / (n - 1);
-    const pos = [r * Math.cos(t), -r * Math.sin(t) - 0.35];
+    const pos = [r * Math.cos(t) - 3, -r * Math.sin(t) - 4.1];
     solid(
       out,
       'shaft',
@@ -148,7 +148,7 @@ function shaft(out, detail) {
     'base',
     center,
     [
-      [0, 6.05],
+      [-1.5, 6.05],
       [0.18, 6.05],
       [0.37, 5.76],
       [0.71, 5.76],

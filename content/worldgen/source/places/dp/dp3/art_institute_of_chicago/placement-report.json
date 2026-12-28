@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.art_institute_of_chicago",
-  "inputHash": "sha256:33345998c7aaf56ecb64b154e382f75be08c62911e169e69bde4bddd2f07fa81",
+  "inputHash": "sha256:9b51f6a1b1685c3e6a82c471c8e0e173feb00d6e58f4e894ebb834d3f8f9e35c",
+  "sourceHash": "sha256:c8eb00b62c11e6163fe5cbd1063510d80582ccade33bca3c7ae8a1555844874f",
+  "runtimeHash": "sha256:27857afc645e59fbb0a67eac967a66e8dcb6b2f37241fb8d63bf36fe447fdc6a",
   "placementHash": "sha256:e08285902d2008eca565d5adb8dd0d39f5408bb30d6bb6fcec6e2aa152df5c00",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "art.institute.of.chicago",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "art.institute.of.chicago",
     "title": "Art Institute of Chicago",
@@ -197,5 +205,227 @@
     "source": "https://www.openstreetmap.org/",
     "note": "-X looks to Michigan Avenue, -Z north to Monroe Street. Y = 0 is the sidewalk of Michigan Avenue; the walls go down 5 m to the railway, which stays open under Gunsaulus Hall. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a4dd0afa9cfb33b114e336c05684dc40483f3f43b34fa4f98373f5919131f8c5",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:c1ebf929a1795154b417769085851a9969dacb031459b316aff9268ccc2cc2c1",
+          "camera": {
+            "eye": [
+              0,
+              981.5,
+              0
+            ],
+            "look": [
+              0,
+              209.14,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6b718fd89e7e3546899e597598be2ad61d170b8606f6812d480ef53a3cd24f22",
+          "camera": {
+            "eye": [
+              306.4474476659589,
+              512.7654,
+              700.3510831107349
+            ],
+            "look": [
+              0,
+              209.14,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d3610cf416ef1fbc949015805f4cb3c967ae60c10740c81a4fe3b9c7c946bc53",
+          "camera": {
+            "eye": [
+              -306.4474476659589,
+              512.7654,
+              -700.3510831107349
+            ],
+            "look": [
+              0,
+              209.14,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7350c4048051713972128a6836db18c82db84b29bb411497ddb11270d147ba56",
+          "camera": {
+            "eye": [
+              100.30051991372282,
+              182.5,
+              19.514243645012044
+            ],
+            "look": [
+              102.70681156933756,
+              182.5,
+              -20.525858258805815
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:637feeaa5653664777fc972078e6108e7bc1741648b58e992c695a2e4251b6b4",
+          "camera": {
+            "eye": [
+              160.62625716753524,
+              181.5,
+              -26.38570651600649
+            ],
+            "look": [
+              158.81932516696975,
+              180.5,
+              -13.357468080004008
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2d8da46ebcda5f9f4cdfa5b4595dcc7d9bbfb17bbf939a9152cb295a9d08cb52",
+          "camera": {
+            "eye": [
+              -54.96427907557614,
+              183.5,
+              2.81567499938882
+            ],
+            "look": [
+              0.029668911730097614,
+              184.5,
+              1.9997799268111358
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:c23c2809222098ea2fcd4a26a0c61cac06a04b52ccd69724c3281494d87a1394",
+    "features": [
+      "relation 1870546",
+      "way 765296570",
+      "way 765296575",
+      "way 765296571",
+      "way 765296578",
+      "way 765296577",
+      "way 1425661250",
+      "way 943374848",
+      "way 943374852",
+      "way 1425669058",
+      "way 765245584",
+      "way 765257247",
+      "way 199560762",
+      "tile 5716537677311385",
+      "tile 7015471496931304",
+      "way 283892909"
+    ],
+    "base": 181.5,
+    "baseR": 181.5,
+    "structure": 181.5,
+    "contacts": [
+      {
+        "maxGap": -0.997466598238816,
+        "half": -1,
+        "probes": 56,
+        "below": 56,
+        "maxEmbed": 5.000032544136047,
+        "minY": 176.5
+      },
+      {
+        "maxGap": 0.700034499168396,
+        "half": 1,
+        "probes": 780,
+        "below": 503,
+        "maxEmbed": 7.4090038433612335,
+        "minY": 176.5
+      }
+    ],
+    "planetGaps": [
+      -7.750178957406433,
+      -1.2512296249512929,
+      0.950034499168396
+    ],
+    "regionalGaps": [
+      -7.4090038433612335,
+      -1.5326346882195594,
+      0.950034499168396
+    ],
+    "grades": [
+      {
+        "name": "art-institute-of-chicago-front",
+        "hash": "sha256:ef8ba84824c534349ab4a9f573369a6511ef345b613a0bb8ced53c84ea182671"
+      },
+      {
+        "name": "art-institute-of-chicago-modern-wing",
+        "hash": "sha256:31d9d19c3ecd7292359ec954aa7ff74db7d8c544d63d70739ab4ed6abf44a5d2"
+      },
+      {
+        "name": "art-institute-of-chicago-court",
+        "hash": "sha256:9338f57738c6b1b7c304261f34f2403e736dbe14cd98d9ac98fc8df15ca99f3e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8407-12178",
+      "hash": "sha256:b6720f350faeaab2ad52e5d46f27f85474321f2f1b730b427b7724d739efb5b8"
+    },
+    {
+      "path": "hd-15-8407-12179",
+      "hash": "sha256:7c047cb48825c0d3dcdc4c9e5d36284613767576a39762bcd6a3a2756850afe8"
+    },
+    {
+      "path": "hd-15-8408-12178",
+      "hash": "sha256:e903daea1eb2b0f6dde47563771a1533f09f1d4fc59d26cf7007c78737dd6d8e"
+    },
+    {
+      "path": "hd-15-8408-12179",
+      "hash": "sha256:45a2eb83d1f0600109859af0d99eb1496249b84d70f828d6e37cb569a25bad15"
+    },
+    {
+      "path": "world-13-2101-3044",
+      "hash": "sha256:3f828c6de355d63b14747135319c4fef1cade22ebd5241a72f648dd1dc527be6"
+    },
+    {
+      "path": "world-13-2102-3044",
+      "hash": "sha256:32503c92462c0dd4bc7b6a66f517c74f2f9c3e9535986b62022fdb160d86fcd3"
+    },
+    {
+      "path": "terrarium-14-4203-6089",
+      "hash": "sha256:f1f17f993ecd33ad3012d1c2e77b72741eedd1ee8adc2b389810b0cf841c2503"
+    },
+    {
+      "path": "terrarium-14-4204-6089",
+      "hash": "sha256:091a69a884a4e9b7d9d994b8d3a6f8f412cd2dc34691a41a8b2cf99f77a08155"
+    }
+  ],
+  "notes": "The west approach meets Michigan Avenue. Gallery supports leave the trench open and the rear wings enclose the courtyard pool. The deep base has at least 1.21 m of overlap on both grids. Some positive samples are from the internal courtyard trim."
 }

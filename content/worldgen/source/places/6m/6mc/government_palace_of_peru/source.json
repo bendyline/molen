@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.government_palace_of_peru",
+  "kind": "static-structure",
+  "title": "Government Palace, Peru",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.government_palace_of_peru",
+        "output": "assets/places/6m/6mc/government_palace_of_peru/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e4f66e74afe48d82b1a15c02e8cf9bd4aad4d37ee76d7645c72c02bba5d7bc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "government_palace_of_peru",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

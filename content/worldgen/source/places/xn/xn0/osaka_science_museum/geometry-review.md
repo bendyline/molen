@@ -1,14 +1,5 @@
-# Osaka Science Museum geometry review
+# Osaka Science Museum geometry, 26 December 2026
 
-Reviewed the deterministic model from three exterior views and at each detail level. The ellipse is matched to the retained building outline and preserves the pale projecting orbital band, recessed blue ribbon glazing and transparent entrance. The underground planetarium and the neighboring art museums remain separate. The stair treads and side retaining shoulders meet the lower plaza.
+The long axis follows the mapped straight wall. The upper ellipse extends to the curved OSM perimeter at the eastern tip. The rectangular west core follows the straight end of that outline. The projecting gallery starts near the fourth floor. The recessed band and horizontal courses are estimated from the open views. The lower drum and screen widths are approximate. Roof tower tiers use round plans close to the published floor areas. The underground planetarium is omitted. The steel sculpture in front belongs to the neighbouring art museum.
 
-| Detail level | Triangles |
-| --- | ---: |
-| skyline | 960 |
-| district | 2538 |
-| street | 4980 |
-| closeup | 4980 |
-
-Source sha256:4ef7e17b7bbaae17a47531b9df060e3c930b63e469eabb73465a0275908b3620. Runtime sha256:e95cbfa304489b56c9715d29425548964d2a1850cca8b99f7e4f19a52dad5fe1. The regenerated master and all four runtime levels matched the reviewed files.
-
-The live aerial and northeast approach views were visually inspected in World Explorer. The placed model clears neighboring buildings and the retained map roof is replaced. The four tested stair and forecourt contact clearances are 0.034–0.170 m. Review hashes, footprint, centroid, heading and driver settings are in native-placement-review.json.
+Window divisions run along the same chords as the panels below and above. The dark recess sits below the top rim, with a second shadow band between the two projecting volumes. See [sources and observations](reference-rights/sources.json).

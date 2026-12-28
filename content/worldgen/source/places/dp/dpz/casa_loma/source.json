@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_loma",
+  "kind": "static-structure",
+  "title": "Casa Loma",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_loma",
+        "output": "assets/places/dp/dpz/casa_loma/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:930bc439003e667d20de7c894d50f32784a28c5fbef4becce7cff295fea14659"
+      }
+    ],
+    "generators": [
+      {
+        "id": "casa_loma",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

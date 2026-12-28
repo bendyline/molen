@@ -9,7 +9,7 @@
     "longitude": 126.8670477,
     "latitude": 37.4981957
   },
-  "visualBrief": "Offset pale raised membrane and low silver outer courses, glazed concourse, rounded base and the immediate north entrance stairs.",
+  "visualBrief": "The raised membrane reads white in all three Copernicus views, with a cool blue-grey outer rim on the shadow side. Open photos show the structural steel during construction and inside the finished hall. The exposed glazing color is an estimate.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the northern public plaza",
@@ -19,21 +19,21 @@
     "architecturalHeightMeters": 67.59,
     "opened": 2015
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Use the two mapped contours, a horizontal entrance band one eighth of the height and equally spaced mullions. Divide the upper skin into courses and darken the thinner metal joints. The closed roof conceals the playing field.",
   "referencePages": [
-    "https://sisul.or.kr/open_content/skydome/introduce/intro.jsp",
-    "https://culture.seoul.go.kr/night/sub/viewSpot/view.do?viewId=55",
-    "https://anytimekit.com/en/guides/gocheok-sky-dome-guide",
-    "https://clik.nanet.go.kr/clikr-collection/policyinfo/77/313/2023/CLIKC7640442298022511_attach_1.pdf#page=4",
-    "https://mapcarta.com/W258637347",
-    "https://whc.unesco.org/en/statesparties/kr/",
     "https://www.openstreetmap.org/way/258637347",
     "https://www.openstreetmap.org/way/842076947",
-    "https://www.aurum.re.kr/Bits/BuildingDoc.aspx?mm=4&num=6896&ss=1",
-    "https://go.seoul.co.kr/news/newsView.php?id=20250221500100"
+    "https://sisul.or.kr/open_content/skydome/introduce/intro.jsp",
+    "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EA%B8%B0%EC%9E%A5_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gocheok_Sky_Dome_(36530170325).jpg",
+    "https://commons.wikimedia.org/wiki/File:Gocheok_Skydome_Inside.JPG",
+    "https://commons.wikimedia.org/wiki/File:Gocheok_Sky_Dome_inside_WBSC_Premier_12_2019.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/S/CG/2026/10/S2B_52SCG_20261008_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/S/CG/2026/5/S2B_52SCG_20260531_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/S/CG/2026/6/S2C_52SCG_20260615_0_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "preview",
+    "status": "draft",
     "anchor": [
       126.8670477,
       37.4981957
@@ -93,7 +93,7 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "pending",
   "limitations": [
     "Exterior medium-fi reconstruction based on the outline and publicly documented roof envelope. The roof course heights and concourse cladding are visual estimates.",
     "The trial models the main stadium and local entrance steps. The independent surrounding plazas, park and bridge remain native."
@@ -117,8 +117,8 @@
       "name": "glazed-approach",
       "position": [
         22,
-        5,
-        151
+        12,
+        159
       ],
       "lookAt": [
         0,
@@ -140,24 +140,38 @@
         0
       ],
       "fov": 48
+    },
+    {
+      "name": "north-stair",
+      "position": [
+        -8,
+        9,
+        135
+      ],
+      "lookAt": [
+        -7,
+        11,
+        100
+      ],
+      "fov": 57
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    149.00484466552734,
+    149.04656219482422,
     68.38999634981155,
-    226.57760620117188
+    226.6084976196289
   ],
   "actualBounds": {
     "min": [
-      -76.6941146850586,
+      -76.71558380126953,
       -0.800000011920929,
-      -110.32760620117188
+      -110.3584976196289
     ],
     "max": [
-      72.31072998046875,
+      72.33097839355469,
       67.58999633789062,
       116.25
     ]
@@ -180,10 +194,13 @@
     }
   ],
   "mesh": {
-    "triangles": 3894,
-    "vertices": 7896,
+    "triangles": 4326,
+    "vertices": 8760,
     "materials": 5,
-    "bytes": 334132,
-    "sha256": "sha256:849264ea000b1dd5037586d2c2deacfba808be955d453ffdccd35e4ffdf80c90"
+    "bytes": 370420,
+    "sha256": "sha256:1aacb94c60ef5b1cdaae3f4d5b8387029a071c1ba29ac57437aa7478eed770a3"
+  },
+  "mediumFiContext": {
+    "scale": 1.85
   }
 }

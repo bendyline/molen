@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clonmacnoise",
+  "kind": "static-structure",
+  "title": "Clonmacnoise",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clonmacnoise",
+        "output": "assets/places/gc/gc6/clonmacnoise/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6a9d931075c77c9fd0395123037469211bbff04b40cfddb28de57e281b8c3f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clonmacnoise",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

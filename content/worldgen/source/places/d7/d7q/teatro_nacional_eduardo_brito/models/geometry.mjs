@@ -116,7 +116,8 @@ const pillars = [
   [-25.592, -24.355, 23.588, 28.259, 12],
   [-25.582, -24.347, 18.918, 19.812, 12],
 ];
-const foot = -3.6;
+// Cover the lowest terrain sample at the apron on both elevation sources.
+const foot = -4.85;
 const landing = 0.55;
 export const stairProfile = {
   edge: 51.83,
@@ -249,6 +250,32 @@ function foyerGlass(out, detail) {
   }
 }
 
+// The tourism ministry identifies travertine arches. Carbonell's biography
+// describes galleries on both tiers. Use the mapped piers as spring points
+// and estimate a segmental rise of one quarter of each clear opening.
+function arcade(out, detail, tall) {
+  const row = pillars
+    .filter(([, , z, end, height]) => tall ? height === 20 : height === 12 && end > 45)
+    .sort((a,b)=>a[0]-b[0]);
+  const top = tall ? 18 : under;
+  const front = tall ? 41.21 : 45.82;
+  const back = tall ? 40.52 : 45.33;
+  const n = detail === 2 ? 10 : 5;
+  for (let j=1;j<row.length;j++) {
+    const left=row[j-1][1], right=row[j][0];
+    const rise=(right-left)/4;
+    function section(i) {
+      const t=i/n, x=left+(right-left)*t;
+      const y=top-0.19-rise*(2*t-1)**2;
+      return [[x,top,front],[x,y,front],[x,y,back],[x,top,back]];
+    }
+    for(let i=0;i<n;i++) {
+      const a=section(i),b=section(i+1);
+      for (let k=0;k<3;k++) quad4(out,'marble',a[k],a[k+1],b[k+1],b[k],pale);
+    }
+  }
+}
+
 function theatre(out, detail) {
   slab(out, 'apron', theatreOutline, foot, landing, ground);
   box(
@@ -276,6 +303,7 @@ function theatre(out, detail) {
   }
   box(out, 'glass', [-10.3, 12.24, 40.363], [15.6, 17.7, 40.42], dark);
   foyerGlass(out, detail);
+  if(detail){arcade(out, detail, false); arcade(out, detail, true);}
   if (detail) {
     for (const x of [-8.6, -4.8, -1, 2.8, 6.6, 10.4, 14]) {
       box(out, 'trim', [x - 0.07, 12.3, 40.4], [x + 0.07, 17.6, 40.5], metal);

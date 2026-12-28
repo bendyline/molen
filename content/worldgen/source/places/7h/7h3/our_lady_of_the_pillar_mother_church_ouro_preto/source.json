@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.our_lady_of_the_pillar_mother_church_ouro_preto",
+  "kind": "static-structure",
+  "title": "Our Lady of the Pillar Mother Church (Ouro Preto)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.our_lady_of_the_pillar_mother_church_ouro_preto",
+        "output": "assets/places/7h/7h3/our_lady_of_the_pillar_mother_church_ouro_preto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8ea18989852e0e557879cffa62ad4f5ee58a23eb1fa7210afb736fd3dcd4e44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "our_lady_of_the_pillar_mother_church_ouro_preto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
+  }
+}

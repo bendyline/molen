@@ -19,38 +19,21 @@ export const surfaces = {
     roughness: 0.27,
   },
 };
-const pearl = [0.78, 0.8, 0.79];
-const shade = [0.49, 0.55, 0.55];
+const pearl = [0.8, 0.8, 0.79];
+const shade = [0.59, 0.57, 0.52];
 const concrete = [0.64, 0.63, 0.57];
 const paving = [0.6, 0.59, 0.55];
-const glazing = [0.18, 0.29, 0.34];
+const glazing = [0.09, 0.16, 0.24];
 const mullion = [0.48, 0.52, 0.51];
 const dark = [0.27, 0.3, 0.3];
-const accent = [0.53, 0.18, 0.14];
+const accent = [0.62, 0.06, 0.04];
 const asphalt = [0.22, 0.22, 0.205];
 const roadPaint = [0.63, 0.62, 0.56];
 export const groundDatum = 22.9;
 export const departureLevel = 17.2;
 export const platformLevel = 11.25;
 export const dropOffLevel = departureLevel - 0.18;
-export const dropOffFrontages = [
-  {
-    side: -1,
-    points: [
-      [-56, -159.5122],
-      [35.49, -158.715],
-      [56, -158.5237],
-    ],
-  },
-  {
-    side: 1,
-    points: [
-      [-56, 136.9601],
-      [-16.95, 136.94],
-      [56, 136.8456],
-    ],
-  },
-];
+export const dropOffFrontages = [{"side":-1,"points":[[-56,-169.559],[2.585,-170.672],[56,-167.954]]},{"side":1,"points":[[-56,147.978],[3.023,151.157],[56,146.849]]}];
 const tint = (rgb, f) => rgb.map((x) => x * f);
 
 function surface(out, key, vertices, direction, color) {
@@ -64,7 +47,7 @@ const drop = ([x, y, z], by) => [x, y - by, z];
 const arch = (u, v) => {
   const west = 155.1 - 10.5 * u * u;
   const east = -152.0 + 2.2 * u * u;
-  return [58 * u, 58 - 33.0 * u * u - 2.35 * (2 * v - 1) * (2 * v - 1), east + (west - east) * v];
+  return [58 * u, 58 - 27 * Math.sin(u*Math.PI/2) * Math.sin(u*Math.PI/2) - 2 * (2*v-1) * (2*v-1), east + (west - east) * v];
 };
 
 function roof(out, at, nx, nz, tintAt, underside) {
@@ -94,21 +77,22 @@ function roof(out, at, nx, nz, tintAt, underside) {
 }
 
 function hall(out, detail) {
-  const panels = [10, 18, 34][detail];
-  const rows = [5, 11, 26][detail];
+  const panels = [10, 16, 32][detail];
+  const rows = [4, 10, 24][detail];
   roof(
     out,
     (u, v) => arch(2 * u - 1, v),
     panels,
     rows,
-    (i, j) => tint(pearl, 0.9 + 0.024 * ((i + 2 * j) % 5)),
+    // The central dark strip takes half the 116 m span on the three Sentinel views.
+    (i,j) => tint(Math.abs((i+0.5)/panels-0.5)<0.25 ? [0.2,0.22,0.24] : pearl, 0.93 + 0.025 * ((i + 2 * j) % 5)),
     detail > 0,
   );
   for (const sign of [-1, 1]) {
     const v = sign > 0 ? 1 : 0;
     const slide = (u) => {
       const [x, y, z] = arch(u, v);
-      return [x, y - 1.16, z - (sign > 0 ? 23.7 : 6.8) * sign];
+      return [x, y - 0.08, z - (sign > 0 ? 24 : 7) * sign];
     };
     for (let i = 0; i < panels; i++) {
       const a = -1 + (2 * i) / panels;
@@ -140,7 +124,10 @@ function hall(out, detail) {
         if (h >= top - 0.28) break;
         face('trim', h, h + 0.13, mullion);
       }
-      if (Math.abs((p[0] + q[0]) / 2) < 20 && top > 25.4) face('trim', 25.2, 25.85, accent);
+      if(detail===2){
+          const tip=(u,inset)=>{const [x,y,z]=arch(u,v);return [x,y-1.03,z-inset*sign]};
+          surface(out,'trim',[tip(a,0),tip(a+.004,0),tip(a+.004,sign>0?24:7),tip(a,sign>0?24:7)],[0,-1,0],pearl);
+        }
       if (detail === 2 && Math.abs((p[0] + q[0]) / 2) < 20) {
         const door = (x, y) =>
           pane(x, y, p[2] + ((q[2] - p[2]) * (x - p[0])) / (q[0] - p[0]) + 0.12 * sign);
@@ -165,29 +152,44 @@ function hall(out, detail) {
   }
 }
 
-const bandEdges = [55.3, 100.8, 146.1, 183.7, 237.2];
+// An original stroke grid spells the mapped name 武汉站 on the west glazing.
+function lettering(out) {
+  const strokes=[
+   [[[1,8],[4,8]],[[0,6],[9,6]],[[6,9],[6.5,5],[7.2,2],[8.7,0],[9,2]],[[7.8,9],[8.9,8]],[[0,0],[6,1.5]],[[1,4],[1,0.3]],[[3.3,6],[3.3,1]],[[3.3,3.4],[5.3,3.4]]],
+   [[[0.4,9],[2.4,7.7]],[[0,6],[2,4.6]],[[0.4,0],[2.3,3.4]],[[3,8],[8.7,8],[8,5],[6,2],[3,0]],[[3.6,7.5],[4.4,5],[6.2,2.3],[9,0]]],
+   [[[1.5,9],[2.5,7.7]],[[0,7],[4.1,7]],[[0.6,5.8],[1.4,2]],[[3.6,5.8],[2.7,1.7]],[[0,1.2],[4.2,2.1]],[[6.4,9],[6.4,4]],[[6.4,6.6],[9,6.6]],[[4.7,0],[4.7,4],[8.6,4],[8.6,0]],[[4.7,.5],[8.6,.5]]]
+  ];
+  for(const [i,glyph] of strokes.entries())for(const line of glyph)for(let j=1;j<line.length;j++){
+    const [a,b]=line[j-1],[c,d]=line[j],w=.21/Math.hypot(c-a,d-b);
+    const at=(x,y,side)=>[(i-1)*7.5+(x-4.5)*.65+(d-b)*w*side,32+y*.65-(c-a)*w*side,131.55];
+    surface(out,'trim',[at(a,b,-1),at(a,b,1),at(c,d,1),at(c,d,-1)],[0,0,1],accent);
+  }
+}
+// Divide the mapped half-width outside the central arch into four folded wings.
+const bandEdges = [58, 103, 148, 193, 237.2];
 const westLimits = [145.1, 140.1, 134.8, 129.8];
 function wing(out, sign, index, detail) {
   const begin = bandEdges[index];
   const end = bandEdges[index + 1] + (index === 3 ? 0 : 1.1);
-  const high = [40.8, 35.1, 30.0, 25.6][index];
+  const high = [32, 30, 28, 26][index];
   const west = westLimits[index];
   const east = [-150.5, -149.8, -148.8, -147.2][index];
   const at = (u, v) => {
     const curl = 2 * v - 1;
-    const trim = index === 3 ? 18.2 : 2.9 + 2.2 * index;
+    const trim = index === 3 ? 18 : 1;
     const x = sign * (begin + (end - begin) * u - trim * u * curl * curl);
+    if(index===0 && u===0)return arch(sign,v);
     const z = east + (west - east) * v;
-    const y = 16.8 + (high - 16.8) * Math.sin(Math.PI * (0.25 + 0.7 * u)) + 3.6 * curl * curl;
+    const y = index===0 ? 31+Math.sin(u*Math.PI)*1.2-6*u*u-2*curl*curl : 18+(high-18)*Math.sin(Math.PI*(0.2+0.7*u))+2*curl*curl;
     return [x, y, z];
   };
   const nx = [3, 5, 10][detail];
-  const nz = [4, 9, 23][detail];
+  const nz = [4, 8, 21][detail];
   roof(out, at, nx, nz, (i, j) => tint(pearl, 0.9 + 0.026 * ((i + j + index) % 5)), detail === 2);
   for (let j = 0; j < nz; j++) {
     const v = j / nz;
     const w = (j + 1) / nz;
-    for (const edge of [0, 1]) {
+    for (const edge of index===0?[1]:[0,1]) {
       const a = at(edge, v);
       const b = at(edge, w);
       surface(
@@ -202,7 +204,8 @@ function wing(out, sign, index, detail) {
   if (detail === 0) return;
   for (const v of detail === 2 ? [0.13, 0.29, 0.48, 0.67, 0.84] : [0.19, 0.51, 0.82]) {
     const p = at(0.18, v);
-    beam(out, 'trim', [p[0] - 2.2 * sign, platformLevel, p[2]], drop(p, 0.9), 1.15, 0.94, shade);
+    beam(out, 'trim', [p[0] - 2.2 * sign, platformLevel, p[2]], drop(p, 0.38), 1.15, 0.94, shade);
+    if(detail===2)beam(out,'trim',[p[0]-2.2*sign,platformLevel+1.4,p[2]],drop(at(0.68,v),0.38),.73,.73,shade);
   }
 }
 
@@ -236,7 +239,7 @@ function entrance(out, sign, detail) {
     [30, 54],
   ]) {
     const wall = (sign > 0 ? 127 : 140) * sign;
-    box(out, 'wall', [x0, -1.0, wall - 5.2], [x1, 5.85, wall + 5.2], concrete);
+    box(out, 'wall', [x0, -3.5, wall - 5.2], [x1, 5.85, wall + 5.2], concrete);
     const face = wall + 5.23 * sign;
     surface(
       out,
@@ -256,7 +259,7 @@ function entrance(out, sign, detail) {
     box(
       out,
       'wall',
-      [x - 2.35, -1.05, liftZ - 2.16],
+      [x - 2.35, -3.5, liftZ - 2.16],
       [x + 2.35, departureLevel - 0.3, liftZ + 2.16],
       shade,
     );
@@ -410,6 +413,7 @@ function stationDeck(out, detail) {
 function build(out, detail) {
   stationDeck(out, detail);
   hall(out, detail);
+  if(detail===2)lettering(out);
   for (const sign of [-1, 1])
     for (let index = 0; index < 4; index++) wing(out, sign, index, detail);
 }

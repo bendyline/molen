@@ -12,8 +12,7 @@ const root = new URL(
 const read = (name) => JSON.parse(readFileSync(new URL(name, root)));
 const frame = read('map-frame.json'),
   relief = read('relief-grid.json'),
-  _references = read('reference-metadata.json'),
-  _means = read('surface-means.json');
+  _references = read('reference-metadata.json');
 export const rumeliPalette = {
   wall: '#d8c8a8',
   brick: '#b78268',
@@ -631,12 +630,6 @@ function build(o, d) {
 export const buildRumeliRuntime = (o, level = 'closeup') =>
   build(o, { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3);
 
-const MEANS = {
-  rubble: [0.6477386511264271, 0.6303290420978949, 0.5582142312416606],
-  brick: [0.6203447773399442, 0.5498229265059562, 0.5049628982589958],
-  aggregate: [0.6893546167686782, 0.6750929657086415, 0.6305210116163465],
-  tile: [0.5592671977481501, 0.5524651935698748, 0.5295030481008905],
-};
 export function rumeliGround(x, z) {
   const g = grade.grid,
     u = Math.max(0, Math.min(g.width - 1.000001, (x - g.origin[0]) / g.stepMeters)),
@@ -655,13 +648,12 @@ function reviewed(o, level) {
   function emit(s, r, p, n, _uv, c) {
     if (far && n[1] < -0.98) return;
     const ps = p.map(([x, y, z]) => [
-        x,
-        y === 0 && n[1] < 0.98
-          ? Math.min(-23.641156683453, rumeliGround(x, z) - 1.5)
-          : y + -23.641156683453,
-        z,
-      ]),
-      col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
+      x,
+      y === 0 && n[1] < 0.98
+        ? Math.min(-23.641156683453, rumeliGround(x, z) - 1.5)
+        : y + -23.641156683453,
+      z,
+    ]);
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       o.addTriangle(
@@ -674,7 +666,7 @@ function reviewed(o, level) {
           [1, 0],
           [0, 1],
         ],
-        col,
+        c,
       );
     }
   }

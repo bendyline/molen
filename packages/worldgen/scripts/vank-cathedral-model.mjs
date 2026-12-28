@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -1056,10 +1057,23 @@ function build(out, d) {
   pavilion(stable, face, d);
   ranges(stable, face, d);
 }
-export const buildVankSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
-  buildVankDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
-  buildVankStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
-  buildVankCloseup = outward((o) => build(o, 3), { grade: -3 });
+const LAYERS = { grade: -3, over: ['court', 'roof', 'trim', 'door', 'glass', 'blue', 'metal'] };
+export const buildVankSkyline = layered(
+    outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+    LAYERS,
+  ),
+  buildVankDistrict = layered(
+    outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+    LAYERS,
+  ),
+  buildVankStreet = layered(
+    outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+    LAYERS,
+  ),
+  buildVankCloseup = layered(
+    outward((o) => build(o, 3), { grade: -3 }),
+    LAYERS,
+  );
 const cam = (name, p, look, fov = 48) => ({
   name,
   position: [p[0], floor + p[1], p[2]],

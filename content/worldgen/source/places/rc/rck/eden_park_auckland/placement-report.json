@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eden_park_auckland",
   "inputHash": "sha256:5f0c12977c4846cb2160b4d611c3cc4688d9129a664e661f04bd8fe07208fd3b",
+  "sourceHash": "sha256:35bb7c81f0d7e13ea4ad685d7cec9f8d39f76006aba1db9d59aeb6a96081f8d8",
+  "runtimeHash": "sha256:6bd5c36c7c07457ed769c2c7b507e92a7ab7d8210327ea1f562fb098a55e8507",
   "placementHash": "sha256:8a296e78709dbf506143650ae49c3018dae50bc55440c88b0e0e7132343bacd3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "eden.park.auckland",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "eden.park.auckland",
     "title": "Eden Park",
@@ -225,5 +233,253 @@
     "source": "https://www.openstreetmap.org/way/96906574",
     "note": "The four stands with the field between them and the podium to Cricket Avenue. Y = 0 is the field, 0.4 m above the levelled ground; the forecourt before the entrance front is levelled at Y = 4.6. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "eden.park.auckland",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -14.536,
+    "siteGrades": [
+      {
+        "name": "eden-park-auckland-field",
+        "elevation": 40.05,
+        "gradeHash": "sha256:3197dbf19359651df4a5dd4f81544aea7c518cb183bb9f7b91a11be048628d7d",
+        "basis": "The field and the foot of the stands are level; the elevation tiles read 39.9 to 40.6 m there."
+      },
+      {
+        "name": "eden-park-auckland-forecourt",
+        "elevation": 45.05,
+        "gradeHash": "sha256:370ef63c60e105cb4a03baec0fcca17408d6de8adaf04cf557b89e52acc07440",
+        "basis": "The forecourt on Walters Road lies about 9 m above the field, which the elevation tiles (41 to 42.5 m) miss; raised half the way so that it still meets the road."
+      }
+    ],
+    "footprintWays": [
+      "way/339478152",
+      "way/339478163",
+      "way/339478147",
+      "way/339478164",
+      "way/954130116",
+      "way/954130114"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/96906574/history/19",
+      "way/339478147/history/5",
+      "way/339478152/history/4",
+      "way/339478163/history/5",
+      "way/339478164/history/2",
+      "way/24726075/history/11",
+      "way/954130107/history/1"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 391,
+    "graded": {
+      "supports": {
+        "stands": {
+          "modelHeight": -1.5,
+          "count": 1659,
+          "planet": [
+            -6.100024223327637,
+            -0.9523572500686441
+          ],
+          "regional": [
+            -6.100024223327637,
+            -0.9992147360553645
+          ]
+        }
+      },
+      "base": 40.45,
+      "baseR": 40.45,
+      "structure": 40.45,
+      "modelMin": 38.95000076293945,
+      "modelMax": 74.29692840576172,
+      "planetGaps": [
+        -6.100024223327637,
+        -1.100014090538025,
+        0.4199887861145726
+      ],
+      "regionalGaps": [
+        -6.100024223327637,
+        -1.100014090538025,
+        0.4202254910167085
+      ],
+      "baseVertices": 2616,
+      "footings": [
+        -6.100024223327637,
+        -1.100014090538025,
+        -0.9523572500686441
+      ],
+      "highestPoint": [
+        -107.19741821289062,
+        26.957626342773438
+      ],
+      "mappedParts": 4,
+      "nearby": 152
+    }
+  },
+  "fixtureHash": "sha256:fb07350b5e40776af4cf86b47f5b8b61a5eb397219f5717cf5ac1b15e7365c46",
+  "sourceTiles": [
+    {
+      "path": "hd-15-32289-19999",
+      "hash": "sha256:7ce325ae6cf8192e60af5bdf6d9c248b9243bd3d240761796eb3eead30e451a9"
+    },
+    {
+      "path": "world-13-8072-4999",
+      "hash": "sha256:fda57607575dbc7593ae3f94a425982f901fa1c4f3c3722010898d9a661ccb3a"
+    },
+    {
+      "path": "terrarium-14-16144-9999",
+      "hash": "sha256:f3f901fb450fa6db0e18a21c0cd4d307d252e7670d98494ddca2e598ba12a5d0"
+    },
+    {
+      "path": "eden_park_auckland-bbox.json",
+      "hash": "sha256:6486c7a18ae35cf7ad1ba1127c22b5c39492e9c2a5b878f5a1413cb3cdbf9995"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:8fe1b82a64f183a6e9b64eba10ff13d2e7b47c9f781bf533bb5fbc61b5bbb5f9",
+      "camera": {
+        "eye": [
+          0,
+          1090.45,
+          0
+        ],
+        "look": [
+          0,
+          40.45,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:56660b06807b41ac029370f87322fad16a644ff5da86c677b48704ab99fa5d5b",
+      "camera": {
+        "eye": [
+          -223,
+          195.45,
+          301
+        ],
+        "look": [
+          0,
+          50.45,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ae2887a52f02a08a7e1e33de571c1e2fc0551a8835969a086dc513ab5a0926eb",
+      "camera": {
+        "eye": [
+          223,
+          195.45,
+          -301
+        ],
+        "look": [
+          0,
+          50.45,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:bbda91f7f028636bfdf8c057694922ca162d3b5418cdcbe17f15202864739a88",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:4bdfd3e0788a1e3eeaa3f79a3a8a492e0d376931103bfcf734131807725ebabc",
+          "camera": {
+            "eye": [
+              -223,
+              195.45,
+              301
+            ],
+            "look": [
+              0,
+              50.45,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:e31e89bfb18acaf8672328310da197b11698454bd091f74553cc09ed2c462978",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4361c3ca68deeb4a68cc11b8a0bf8b7363664d003acd7c109dc7dad9da9923d5",
+          "camera": {
+            "eye": [
+              -223,
+              195.45,
+              301
+            ],
+            "look": [
+              0,
+              50.45,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:6018cc1f772ae6e99120b321ff62a2eef51e03bf589b4f5d14dfeda1386107bf",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:e9de6524e9370126b10d2a79cedade3f51128844488adb23f3a719ddb328de97",
+          "camera": {
+            "eye": [
+              -223,
+              195.45,
+              301
+            ],
+            "look": [
+              0,
+              50.45,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:2f5e6ca28ec3b4b6f3761d90fb000212378d49a179c04aed0c3aee2a48dc4d23",
+      "fixtureHash": "sha256:3d90ce287ae1642f693847eab77f1a24f07160eac18a731cf2d9c2982cea4370",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:2ece75099834d32e4a6069464c6e2acb431c618c4980b542d9d1bba9b9228a3c",
+          "camera": {
+            "eye": [
+              -223,
+              195.45,
+              301
+            ],
+            "look": [
+              0,
+              50.45,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OSM ways 339478147, 339478152, 339478163 and 339478164 fix the four sides. The pitch sits about 0.4 m above the lower grade while Walters Road faces the raised entry. The lowest stand supports reach both terrain grids. The separate ground to the west and the surrounding houses remain clear."
 }

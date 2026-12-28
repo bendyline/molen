@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { layered } from './layered-faces.mjs';
 import { buildLuxorTemple, luxorCandidateId } from './luxor-temple-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/ss/ssx/luxor_temple/',
@@ -74,10 +75,12 @@ function build(out, d) {
   const f = writer(out, d, false);
   for (const p of d === 0 ? r.farGroundPanels : r.groundPanels) f('flat', p.points, p.normal);
 }
-export const buildLuxorSkyline = layered((o) => build(o, 0)),
+export const buildLuxorSkyline = layered(
+    outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  ),
   buildLuxorDistrict = layered((o) => build(o, 1)),
-  buildLuxorStreet = layered((o) => build(o, 2)),
-  buildLuxorCloseup = layered((o) => build(o, 3));
+  buildLuxorStreet = layered(outward((o) => build(o, 2), { grade: -4, maxTriangles: 16000 })),
+  buildLuxorCloseup = layered(outward((o) => build(o, 3), { grade: -4, maxTriangles: 64000 }));
 export const luxorStudy = {
   id: 'luxor_temple',
   key: 'luxor_temple',

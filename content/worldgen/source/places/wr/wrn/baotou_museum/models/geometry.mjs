@@ -14,7 +14,8 @@ export const surfaces = {
 };
 const cladding = rgb('c2b39a');
 const claddingShadow = rgb('b5a58c');
-const roof = rgb('a7a091');
+const roof = rgb('797874');
+const blueRoof = rgb('788dc2');
 const stair = rgb('a89f90');
 const pale = rgb('c9bda7');
 const shadow = rgb('bbb096');
@@ -49,7 +50,18 @@ function wallFace(out, slot, a, b, loA, loB, hiA, hiB, n, color) {
 function roofHeight(volume, [x, z]) {
   return volume.height + volume.slopeX * x + volume.slopeZ * z;
 }
-function roofFace(out, volume, polygon) {
+// Divide the main east roof where the repeated blue end patches give way
+// to gray. Keep its existing pitch and share the exact cut edge.
+function cutAt(ring, x, sign) {
+  const next=[];
+  for(let i=1;i<ring.length;i++){
+    const a=ring[i-1],b=ring[i],inside=(p)=>sign*(p[0]-x)>0;
+    if(inside(a))next.push(a);
+    if(inside(a)!==inside(b))next.push([x,lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))]);
+  }
+  return [...next,next[0]];
+}
+function roofFace(out, volume, polygon, color) {
   const rings = polygon.map((ring) => ring.slice(0, -1));
   const points = rings.flat();
   const holes = [];
@@ -77,37 +89,18 @@ function roofFace(out, volume, polygon) {
           [1, 0],
           [0, 1],
         ],
-        roof,
+        color,
       );
   }
 }
-function waveBands(out, a, b, n, yA, yB, tier, minimum = 0) {
-  if (n[2] < 0.45 || tier < 1) return;
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  if (length < 10) return;
-  const samples = [0, 7, 14, 24][tier];
-  for (const [index, base] of [7.1, 10.3, 13.4].entries()) {
-    if (base < minimum || base + 0.52 >= Math.min(yA, yB)) continue;
-    for (let j = 0; j < samples; j++) {
-      const t0 = j / samples,
-        t1 = (j + 1) / samples;
-      const y = (t) => base + 0.48 * Math.sin(3.4 * t + index * 0.53) + 0.18 * Math.sin(8.1 * t);
-      const shift = 0.07;
-      const p = [lerp(a[0], b[0], t0) + n[0] * shift, lerp(a[1], b[1], t0) + n[2] * shift];
-      const q = [lerp(a[0], b[0], t1) + n[0] * shift, lerp(a[1], b[1], t1) + n[2] * shift];
-      wallFace(
-        out,
-        'paleWave',
-        p,
-        q,
-        y(t0),
-        y(t1),
-        y(t0) + 0.28,
-        y(t1) + 0.28,
-        n,
-        index === 1 ? shadow : pale,
-      );
-    }
+// Two broad course joints on each level, following the roof slope.
+function courseBands(out,a,b,n,yA,yB,tier,minimum=0){
+  if(n[2]<.45||tier<1||Math.hypot(b[0]-a[0],b[1]-a[1])<10)return;
+  const lift=([x,z])=>[x+n[0]*.07,z+n[2]*.07];
+  for(let i=1;i<6;i++){
+    const start=yA*i/6,end=yB*i/6;
+    if(Math.min(start,end)<Math.max(4.1,minimum))continue;
+    wallFace(out,'paleWave',lift(a),lift(b),start,end,start+.19,end+.19,n,i%2?shadow:pale);
   }
 }
 function mainWall(out, volume, a, b, n, tier) {
@@ -127,9 +120,9 @@ function mainWall(out, volume, a, b, n, tier) {
     n,
     n[2] < -0.5 ? claddingShadow : cladding,
   );
-  waveBands(out, a, b, n, yA, yB, tier);
+  courseBands(out, a, b, n, yA, yB, tier);
 }
-// The museum's public name on its photographed west entrance.
+// The public name from OpenStreetMap, centered on the estimated west entrance.
 const nameStrokes = [
   [
     [
@@ -326,7 +319,9 @@ function entranceWall(out, volume, a, b, n, tier) {
   const z = entrance.wall;
   const left = Math.min(a[0], b[0]),
     right = Math.max(a[0], b[0]);
-  const door = [centerX - 6.7, centerX + 6.7];
+  // Center the doors on the middle half of the mapped projecting bay.
+  const half=(right-left)/4;
+  const door = [centerX-half, centerX+half];
   const head = 8.58;
   const y = (x) => roofHeight(volume, [x, z]);
   const side = (from, to, low, highA, highB, slot = 'limestone') =>
@@ -349,7 +344,7 @@ function entranceWall(out, volume, a, b, n, tier) {
   ])
     side(x0, x1, entrance.yTop, y(x0), y(x1));
   side(door[0], door[1], head, y(door[0]), y(door[1]));
-  waveBands(out, [left, z], [right, z], n, y(left), y(right), tier, head);
+  courseBands(out, [left, z], [right, z], n, y(left), y(right), tier, head);
   box(
     out,
     'foundation',
@@ -403,7 +398,13 @@ function entranceWall(out, volume, a, b, n, tier) {
 }
 function mass(out, volume, tier) {
   for (const polygon of volume.shape) {
-    roofFace(out, volume, polygon);
+    if(volume.id==='main'){
+      const [ring]=polygon;
+      const rest=cutAt(ring,-10,1);
+      roofFace(out,volume,[cutAt(ring,-10,-1)],blueRoof);
+      roofFace(out,volume,[cutAt(rest,20,-1)],roof);
+      roofFace(out,volume,[cutAt(rest,20,1)],blueRoof);
+    }else roofFace(out,volume,polygon,volume.id==='entrance'?blueRoof:roof);
     for (const [index, ring] of polygon.entries()) {
       const signed = ring
         .slice(1)

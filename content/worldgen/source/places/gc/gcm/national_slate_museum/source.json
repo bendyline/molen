@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_slate_museum",
+  "kind": "static-structure",
+  "title": "National Slate Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_slate_museum",
+        "output": "assets/places/gc/gcm/national_slate_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f795065b98e1790a4be3f22fca0d4201245c16c754171c6ec13884081921a896"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_slate_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

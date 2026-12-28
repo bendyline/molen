@@ -1,4 +1,5 @@
 /** Original complete Upper and Lower Belvedere exteriors; actual mapped footprints. */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
@@ -864,7 +865,8 @@ export function buildBelvedereLevel(output, level = 'master') {
   thresholds(o, c);
   crowns(o, c);
 }
-export const buildBelvedereSkyline = (o) => buildBelvedereLevel(o, 'skyline'),
-  buildBelvedereDistrict = (o) => buildBelvedereLevel(o, 'district'),
-  buildBelvedereStreet = (o) => buildBelvedereLevel(o, 'street'),
-  buildBelvedereCloseup = (o) => buildBelvedereLevel(o, 'closeup');
+const surfaceOrder = { over: ['metal', 'stone', 'roof'] };
+export const buildBelvedereSkyline = layered((o) => buildBelvedereLevel(o, 'skyline'), surfaceOrder),
+  buildBelvedereDistrict = layered((o) => buildBelvedereLevel(o, 'district'), surfaceOrder),
+  buildBelvedereStreet = layered((o) => buildBelvedereLevel(o, 'street'), surfaceOrder),
+  buildBelvedereCloseup = layered((o) => buildBelvedereLevel(o, 'closeup'), surfaceOrder);

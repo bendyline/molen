@@ -112,10 +112,9 @@
   ],
   "limitations": [
     "The source follows the 2023 ochre roof/dome appearance, replacing the outdated white-wall/green-dome color combination. Small handmade plaster variations are reconstructed geometrically from photographs.",
-    "The observing shutter is represented in its closed weather state. The photographed earth bank and its sloping daylight windows are included because they define the exterior silhouette; underground telescope/laboratory apparatus is outside this asset.",
-    "Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending."
+    "The observing shutter is represented in its closed weather state. The photographed earth bank and its sloping daylight windows are included because they define the exterior silhouette; underground telescope/laboratory apparatus is outside this asset."
   ],
-  "reviewStatus": "source-geometry; visual verification required",
+  "reviewStatus": "medium-fi; current hash-bound visual acceptance recorded in qa.json",
   "importOptions": {
     "optimize": false
   },
@@ -185,5 +184,107 @@
         0
       ]
     }
-  ]
+  ],
+  "fidelityTarget": "medium-fi",
+  "mesh": {
+    "triangles": 39918,
+    "vertices": 80294,
+    "groups": 6,
+    "bytes": 3373220,
+    "sha256": "sha256:3089e0e83d379f62b2ac6f554315edbfa9db12e633607dfa873860484385fe15",
+    "min": [
+      -5.300000190734863,
+      0,
+      -12.100000381469727
+    ],
+    "max": [
+      5.300000190734863,
+      17.72496795654297,
+      13.140000343322754
+    ]
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/next-heritage-tower-more-models.mjs",
+    "export": "einsteinSkyline",
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "einsteinDistrict",
+        "errorMeters": 1.35,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "shadow",
+            "roughness": 1
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "turf",
+            "roughness": 1
+          }
+        }
+      },
+      "street": {
+        "export": "einsteinStreet",
+        "errorMeters": 0.14,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "shadow",
+            "roughness": 1
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "turf",
+            "roughness": 1
+          }
+        }
+      }
+    }
+  }
 }

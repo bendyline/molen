@@ -1,0 +1,266 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.markthal_rotterdam",
+  "inputHash": "sha256:9c478a77b792c4bc51d421b9142763aa65b10cc19389a688e797625afc661aec",
+  "sourceHash": "sha256:4629c8377bebc7a13370f303a41778054a9c40614ef5a370646297024761d68d",
+  "runtimeHash": "sha256:621a75fa8009d7b330dff2706ca698a3096ad22c3cc71f7fc4ea530a718fd859",
+  "placementHash": "sha256:a683d8a86e17b94faa0de01e26b5809b6cc6e6b8ed2fefdf336c02f0bd1a15c2",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rotterdam.markthal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "rotterdam.markthal",
+    "title": "Markthal",
+    "asset": "molen.worldgen.structure.markthal_rotterdam",
+    "anchor": [
+      4.4869568672,
+      51.9201079184
+    ],
+    "heading": 1.8658152823717462,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/437982193",
+    "note": "Way 437982193 gives the rectangle of 118.3 by 70.3 m: its centre is the anchor and its long axis the heading, with +Z to the glass end facing Binnenrotte and Blaak station.",
+    "mapIdentity": {
+      "wikidata": "Q3327230",
+      "names": [
+        "Markthal Rotterdam",
+        "Markthal"
+      ],
+      "maxDistance": 40
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -35.75,
+          -58.5
+        ],
+        [
+          -37.5,
+          -58.5
+        ],
+        [
+          -37.5,
+          -73.8
+        ],
+        [
+          55,
+          -73.5
+        ],
+        [
+          64,
+          -70.7
+        ],
+        [
+          64,
+          -54.8
+        ],
+        [
+          54.2,
+          -54.7
+        ],
+        [
+          54.8,
+          54
+        ],
+        [
+          35.75,
+          59.75
+        ],
+        [
+          -35.75,
+          59.75
+        ]
+      ],
+      "basis": "Way 437982193 for the hall, shops and stalls, extended along the west and north edges to cover the archived Qualla HD z15 outline of OSM way 437982191. Version 9 of that way describes a basement from level −2 to level 0. It was deleted on 2026-11-01. The 90% threshold retains adjoining buildings.",
+      "minimumCoverage": 0.9
+    },
+    "bounds": [
+      4.48579,
+      51.91956,
+      4.48796,
+      51.92074
+    ],
+    "terrainReference": {
+      "anchor": [
+        4.4869568672,
+        51.9201079184
+      ],
+      "modelHeight": 0,
+      "basis": "Street level at the centre of the mapped outline, read from open terrain."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f8ab636d3e0d3e09eac370b8fbdcdcdcae6fc091ae0b5b7e269bc6f17e8c39f2",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:58bfe85cf19383045bf517f82ce249ab91960153bfc3cb4546f0d4b1eff6ded3",
+          "camera": {
+            "eye": [
+              199.2210110465263,
+              117.06429004631042,
+              -165.3127686446508
+            ],
+            "look": [
+              0,
+              14.244690046310424,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:10e3d33e5c950c57e27508bb8f5c150b607b4eb1357ceeb835e972c8838384d0",
+          "camera": {
+            "eye": [
+              0,
+              805.299985408783,
+              0
+            ],
+            "look": [
+              0,
+              14.659985408782958,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:8e1c3de5122cf0fc9ab31daf875d9a94b8250ab695d835ec82846aacbfaef3ad",
+          "camera": {
+            "eye": [
+              199.2210110465263,
+              117.47958540878295,
+              -165.3127686446508
+            ],
+            "look": [
+              0,
+              14.659985408782958,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:da110e87af38861beb21e9f6df41d81bcd089aafd583f046daaac087f857b705",
+          "camera": {
+            "eye": [
+              -199.2210110465263,
+              117.47958540878295,
+              165.3127686446508
+            ],
+            "look": [
+              0,
+              14.659985408782958,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:0457dae839dbc9e1bf3ee0fde77a62955941cf5f669d386aeba7e13fd9ed4c7c",
+    "base": 5.299985408782959,
+    "baseR": 5.299985408782959,
+    "structure": 5.299985408782959,
+    "contacts": [
+      {
+        "maxGap": 0.0011835098266601562,
+        "half": -1,
+        "probes": 111,
+        "below": 6,
+        "maxEmbed": 1.4027657508850098,
+        "minY": 3.897219657897949
+      },
+      {
+        "maxGap": 0.0011835098266601562,
+        "half": 1,
+        "probes": 111,
+        "below": 6,
+        "maxEmbed": 1.4027657508850098,
+        "minY": 3.897219657897949
+      }
+    ],
+    "planetGaps": [
+      -1.4027657508850098,
+      0.0011835098266601562,
+      0.05968141555786133
+    ],
+    "regionalGaps": [
+      -1.4027657508850098,
+      0.0011835098266601562,
+      0.05968141555786133
+    ],
+    "grades": [
+      {
+        "name": "Markthal",
+        "hash": "sha256:90d6520fa36330b4b7252904888e0753262a8621f2cc7f1e452dd3962cd34b9b"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16792-10835",
+      "hash": "sha256:4ce1e389cc254dbae9bbf01d79550b936a6e8b2135d7ce596ce919ee9efe5cc5"
+    },
+    {
+      "path": "world-13-4198-2708",
+      "hash": "sha256:5ad407ea694081689e422f6d3f9428805d17b52c6bd64aa1bbf124d51ac35747"
+    },
+    {
+      "path": "terrarium-14-8396-5417",
+      "hash": "sha256:5b76c1dcb7f7bc7601ffc6dc168a4bf11fd400cb9ad6c48498756db3692925c9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Markthal. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/437982191/history",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Version 9 identifies an underground part from level −2 to level 0. Version 10 deletes it.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The long axis and footprint follow way 437982193. The level grade seats the portal and both sides. Extending the cutout around former underground way 437982191 clears the north wall and west entrance. The neighbouring office remains separate."
+}

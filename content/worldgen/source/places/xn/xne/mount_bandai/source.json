@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_bandai",
+  "kind": "static-structure",
+  "title": "Mount Bandai",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_bandai",
+        "output": "assets/places/xn/xne/mount_bandai/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39f258bfef23873034ec4e3a477a4981347ba2b87ae951c4a697f528229a1723"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_bandai",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

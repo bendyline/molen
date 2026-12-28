@@ -1,0 +1,391 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guiyang_international_financial_center",
+  "inputHash": "sha256:08cbd47db3b7601b08019d8537b0eec4108799489c79fed8b62b96585f0ab075",
+  "sourceHash": "sha256:b4ba1d99f4e23ea4ddf9a8e78969b5e93a1b812a95076cd93ddecb9bd98ac64b",
+  "runtimeHash": "sha256:6012f85b0c95653a7d674f68d311f86637cb226fd2c2fb9ff1541205789a832f",
+  "placementHash": "sha256:634e1cf4195d5b8debb3b940db46c29e702ebf2cdfdd4fe5f4b107d2783d296b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "guiyang.international.financial.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "guiyang.international.financial.center",
+    "title": "Guiyang International Financial Center Tower 1",
+    "asset": "molen.worldgen.structure.guiyang_international_financial_center",
+    "anchor": [
+      106.64453565,
+      26.65110395
+    ],
+    "heading": 0.0212,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Guiyang International Financial Center Tower 1",
+        "Guiyang International Financial Center T1",
+        "贵阳国际金融中心1号楼",
+        "贵阳国际金融中心"
+      ],
+      "osmFeature": "way/671094566"
+    },
+    "source": "https://www.openstreetmap.org/way/671094566",
+    "note": "Estimate T1 as the larger eastern member of the two adjacent commercial rectangles, nearest the published location and consistent with the wider tower in open photographs. Follow the long south edge of OSM way 671094566. Preserve the western companion on way 671094567.",
+    "elevation": 1259.5,
+    "buildingCutout": {
+      "outline": [
+        [
+          -26,
+          -24
+        ],
+        [
+          26,
+          -24
+        ],
+        [
+          26,
+          24
+        ],
+        [
+          -26,
+          24
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Match only the archived building footprint for OSM way/671094566 with a small allowance for tile rounding."
+    },
+    "bounds": [
+      106.644249166,
+      26.650865485,
+      106.644822134,
+      26.651342415
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/671094566",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. Estimate T1 as the larger eastern member of the two adjacent commercial rectangles, nearest the published location and consistent with the wider tower in open photographs. Follow the long south edge of OSM way 671094566. Preserve the western companion on way 671094567."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b16204a809148146290f835ec3bcda22efcaad4aa2e44338a394c7546bbff72d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:f80f97e9e27df539342e49d16dea78ad6d362576c0c943837d17c59b41b3caee",
+          "camera": {
+            "eye": [
+              463.4058637893114,
+              1644.5632917499543,
+              574.4171363194358
+            ],
+            "look": [
+              0.013917320634933837,
+              1432.0332917499543,
+              0.6563790364275286
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:33d79c10c62be9b794ee6e730e0c270c169e7911e333c7c27e7721519ebf9004",
+          "camera": {
+            "eye": [
+              0,
+              2309.5,
+              0
+            ],
+            "look": [
+              0,
+              1259.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5d79bcfad6622e2e3b7c47d3c2d8698ce1ab2db9f09f46c352353a6821ca9da2",
+          "camera": {
+            "eye": [
+              463.4058637893114,
+              1644.46,
+              574.4171363194358
+            ],
+            "look": [
+              0.013917320634933837,
+              1431.93,
+              0.6563790364275286
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:a45a305becc6e16c9f6240c6a02373d94fc1268fb8f5d9f4f86d30301ee45843",
+          "camera": {
+            "eye": [
+              -447.1222023442964,
+              1700.6,
+              -657.6779806289238
+            ],
+            "look": [
+              0.013917320634933837,
+              1379.8,
+              0.6563790364275286
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:aa256aa3444c274ddc6e2f5a202c7276addad99ab391302c8638b5c226760811",
+          "camera": {
+            "eye": [
+              8.67310156804854,
+              1262.5,
+              78.8338589007941
+            ],
+            "look": [
+              0.5087618883444552,
+              1273.5,
+              23.994606921993288
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:02f2a47d80853db156bc05aeba48164e1695afac5e468d862dce4b74f92a4f80",
+          "camera": {
+            "eye": [
+              -83.35947043107663,
+              1276.5,
+              -63.247123961888256
+            ],
+            "look": [
+              -5.316852622297219,
+              1284.5,
+              -14.890637266174043
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:2bbbb9b5d553e14f28a1051cb2f064873aac598f37b85442aaef0e2ccb76ca11",
+          "camera": {
+            "eye": [
+              56.333490591030966,
+              1687.5,
+              -79.21198039331061
+            ],
+            "look": [
+              0,
+              1638.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:3f0e0ce7e1dcfc4c3d31228a4e9483a43ead124e89ee4d5d9a3a09352a9a7275",
+          "camera": {
+            "eye": [
+              55.29871719563291,
+              1471.5,
+              107.8519906006255
+            ],
+            "look": [
+              0,
+              1488.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      35185043183398,
+      35185043183398
+    ],
+    "bottomRanges": [
+      [
+        -1.500208867490528,
+        -1.5000267028808594,
+        -1.5000267028808594
+      ],
+      [
+        -1.5000267028808594,
+        -1.5000267028808594,
+        -1.5000267028808594
+      ]
+    ],
+    "controls": [
+      [
+        -24,
+        -21,
+        0,
+        0
+      ],
+      [
+        24,
+        -21,
+        0,
+        0
+      ],
+      [
+        -24,
+        21,
+        0,
+        0
+      ],
+      [
+        24,
+        21,
+        0,
+        0
+      ],
+      [
+        0,
+        23,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -24,
+        -21,
+        -0.674,
+        -1.371
+      ],
+      [
+        24,
+        -21,
+        -2.623,
+        -2.761
+      ],
+      [
+        -24,
+        21,
+        5.227,
+        5.007
+      ],
+      [
+        24,
+        21,
+        0.433,
+        -0.217
+      ],
+      [
+        0,
+        23,
+        2.671,
+        2.553
+      ]
+    ],
+    "headingRadians": 0.0212,
+    "base": 1259.5,
+    "baseR": 1259.5,
+    "structure": 1259.5,
+    "baseVertices": 18,
+    "planetGaps": [
+      -1.500208867490528,
+      -1.5000267028808594,
+      -1.5000267028808594
+    ],
+    "regionalGaps": [
+      -1.5000267028808594,
+      -1.5000267028808594,
+      -1.5000267028808594
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Guiyang International Financial Center Tower 1 entrance grade",
+        "hash": "sha256:3450fa89860b42358345c7499b0926613b7080e6ae8aedce7920f87f0f59f7cf"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6522-3466",
+      "hash": "sha256:bb23683d2c69980221175071693581267ed1831ba7c17880f021d4b8770fb3d3"
+    },
+    {
+      "path": "hd-15-26090-13865",
+      "hash": "sha256:36035513cc3b64609a70ea99e457d93db9094ca75235f6fb8a31b4fd0ef153b7"
+    },
+    {
+      "path": "hd-15-26091-13865",
+      "hash": "sha256:9e6cfa95b9dd067c311fb73f930cd3db4a3717183b4b5250bc061399db4fffd8"
+    },
+    {
+      "path": "14-13045-6932.png",
+      "hash": "sha256:98423a453b140af8dd0fc15ae563e3c9753783e814973d4bb2736d67c76e7919"
+    },
+    {
+      "path": "prior-guiyang_international_financial_center-terrain.json",
+      "hash": "sha256:078620b49e9c61c3bc6f3dd19201a0a7182ca52aa3f53601bd461839d20c479e"
+    },
+    {
+      "path": "vis-guiyang_international_financial_center-terrain.json",
+      "hash": "sha256:e3f43ed04c5365d2c4670a3596afd2eb568e5d5db3e519ee7056bc1d69bef302"
+    },
+    {
+      "path": "vis-guiyang_international_financial_center.json",
+      "hash": "sha256:003dab8fe1a8a75c2b3be6d745e5fdd6e197478291c52ad96c48408edb0cfdce"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "T1 is estimated as the larger, eastern commercial footprint on OSM way 671094566. The two clipped parts are replaced and the western companion remains. All five footing controls match the podium in both grids. A 28 m blend eases the steep southwest bank before the next building. No road or water change measured."
+}

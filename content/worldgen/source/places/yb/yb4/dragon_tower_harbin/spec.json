@@ -22,27 +22,39 @@
     "observationDeckMeters": 181,
     "upperHallMeters": 206
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/340062164",
+    "https://www.openstreetmap.org/way/340061646",
+    "https://www.openstreetmap.org/way/705653038",
+    "https://www.openstreetmap.org/way/340061647",
+    "https://commons.wikimedia.org/wiki/File:Dragon_Tower_-_panoramio.jpg",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2B_52TCR_20260911_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2B_52TCR_20260924_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/52/T/CR/2026/9/S2A_52TCR_20260918_0_L2A/TCI.tif",
     "https://www.szfetsc.com.cn/ChinaFair/FairIndContent.aspx?FairID=8d5b0002-3802-49c9-b6df-4a975e3e66d2&menuId=fb6dba89-8723-464a-967f-cfaf77e69383&sysClassId=70f0bc9d-7257-4bb9-9033-54c669d4e6d9",
-    "https://worldradiomap.com/cn/harbin",
-    "https://www.icefestivalharbin.com/photo-p15-4649-a-close-up-of-the-harbin-dragon-tower.html",
-    "https://mapcarta.com/W340062164",
-    "https://whc.unesco.org/en/statesparties/cn/",
     "https://www.shtetlinks.jewishgen.org/harbin/Jewish_Footprints_in_Harbin.pdf#page=142",
     "https://www.cntv.cn/dengta/20101025/103838.shtml"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       126.67424,
       45.74617
     ],
-    "heading": 0,
+    "heading": 0.11,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/340062164",
     "sourceDocument": "site-reference.json",
-    "note": "Named 336 m OSM tower way. Neighboring OSM ways describe adjacent base structures; this model is centered on the mapped main tower and the draft requests no automatic footprint replacement."
+    "note": "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate. Discard the peak in the elevation data at the tower. The south, east and west approaches at about 100 m from the anchor read 142 to 147 m on both grids. Estimate 144 m and blend back over 54 m.",
+    "elevation": 144,
+    "datum": "sea-level",
+    "bounds": [
+      126.67318443,
+      45.74533013,
+      126.67529557,
+      45.74700987
+    ]
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,8 +96,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Place the 336 m tower at the center of the inner circular way, about 7 m south of the larger way center. Use a 34 m podium radius, taper eight steel legs toward the observation decks and keep the mast on axis. The outer apron is schematic. The wrapping block to the south is separate.",
+    "The view up the tower shows pale cool metal struts, dark blue grey core and a broad viewing disc. Use a subdued steel grey mast with sparse warm warning bands. The satellite views show a pale circular base surrounded by paving.",
+    "Exterior only. Interiors and fine decoration are schematic."
   ],
   "qaCameras": [
     {
@@ -135,20 +148,20 @@
     "optimize": false
   },
   "size": [
-    62,
-    336,
-    62
+    68,
+    337.5,
+    68
   ],
   "actualBounds": {
     "min": [
-      -31,
-      0,
-      -31
+      -35,
+      -1.5,
+      -27
     ],
     "max": [
-      31,
+      33,
       336,
-      31
+      41
     ]
   },
   "sharedSurfaces": [
@@ -172,7 +185,17 @@
     "triangles": 8312,
     "vertices": 16512,
     "materials": 4,
-    "bytes": 696916,
-    "sha256": "sha256:c0874a3736d4063fc1647313ef6116737512647acdc88e7889c2e3082ca039fe"
+    "bytes": 696920,
+    "sha256": "sha256:aed1bef583d1138b15f36b9c35c8591e2acf26d24f86a4153b3d86d0adbf6066"
+  },
+  "mediumFiContext": {
+    "scale": 4.4,
+    "focus": {
+      "center": [
+        0,
+        155,
+        7
+      ]
+    }
   }
 }

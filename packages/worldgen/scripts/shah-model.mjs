@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -932,10 +933,20 @@ function build(target, d) {
   }
   cap(face, inner, 0.05, 'glass');
 }
+const LAYERS = { grade: -10, over: ['roof', 'dome', 'trim', 'tile', 'door', 'glass'] };
 export const buildShahSkyline = outward((o) => build(o, 0), { grade: -10, maxTriangles: 1000 }),
-  buildShahDistrict = outward((o) => build(o, 1), { grade: -10, maxTriangles: 4000 }),
-  buildShahStreet = outward((o) => build(o, 2), { grade: -10 }),
-  buildShahCloseup = outward((o) => build(o, 3), { grade: -10 });
+  buildShahDistrict = layered(
+    outward((o) => build(o, 1), { grade: -10, maxTriangles: 4000 }),
+    LAYERS,
+  ),
+  buildShahStreet = layered(
+    outward((o) => build(o, 2), { grade: -10 }),
+    LAYERS,
+  ),
+  buildShahCloseup = layered(
+    outward((o) => build(o, 3), { grade: -10 }),
+    LAYERS,
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const shahStudy = {
   id: 'shah_mosque',

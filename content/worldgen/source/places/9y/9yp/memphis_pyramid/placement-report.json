@@ -1,0 +1,277 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.memphis_pyramid",
+  "inputHash": "sha256:fb5ce227fd298f2b8bd98edaedbbadea60800e14c9184d944762c0a0709e7c96",
+  "sourceHash": "sha256:08ba7c524897c7c92d9d8177a4e70b8ef925e71e301cb8b79d3490864bb83983",
+  "runtimeHash": "sha256:1e642066486436ca26cfd4602248b6bdfb0b6928b39b61f628ca43abbfdb90da",
+  "placementHash": "sha256:82503f4e0e1a69db9717b5b20164ce6f344bf362c0565a6583bcd8957a37933a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "memphis.pyramid",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "memphis.pyramid",
+    "title": "Memphis Pyramid",
+    "asset": "molen.worldgen.structure.memphis_pyramid",
+    "anchor": [
+      -90.0519033,
+      35.1559779
+    ],
+    "heading": -0.315381,
+    "datum": "sea-level",
+    "elevation": 70.2,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q2226897",
+      "maxDistance": 80
+    },
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -88.5,
+          -89
+        ],
+        [
+          87.5,
+          -89
+        ],
+        [
+          87.5,
+          89
+        ],
+        [
+          30,
+          89
+        ],
+        [
+          30,
+          83.5
+        ],
+        [
+          10.8,
+          83.5
+        ],
+        [
+          10.8,
+          105.4
+        ],
+        [
+          -14.6,
+          105.4
+        ],
+        [
+          -14.6,
+          95
+        ],
+        [
+          -14.6,
+          83.5
+        ],
+        [
+          -31,
+          83.5
+        ],
+        [
+          -31,
+          89
+        ],
+        [
+          -88.5,
+          89
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "bounds": [
+      -90.053131,
+      35.1549723,
+      -90.050686,
+      35.1569863
+    ],
+    "surfacePassageIds": [
+      35184975593720,
+      35185051344204
+    ],
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/ (buildings 35184490735933, 35185051344206 and 35185051344205 in the zoom-15 tiles)",
+    "note": "The peak stands at the anchor; +Z is the south front. The site is graded level at the entrance court; the base stands across the edge of two terrain cells, 9yp and 9yr. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+  },
+  "method": "Compared the north-up plan and approach views with the signed footprint, nearby map outlines and site grades. The first grid includes water and road grading from the level 15 viewer package. The second grid uses Terrarium heights with site grades. The oblique views isolate the structure. Neighbors, paving, roads and water geometry are omitted. Bottom ranges give the minimum, median and maximum height above each grid among the lowest vertices in one-metre cells within 12 cm of the deepest base. Elevated spans and projections need separate visual inspection.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/ (buildings 35184490735933, 35185051344206 and 35185051344205 in the zoom-15 tiles)",
+      "use": "Mapped identity and orientation. See reference-observations.json and footprint.json for attribution.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "zoom": 15,
+      "use": "Buildings and nearby outlines",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Qualla World, open sources as credited in the terrain package",
+      "zoom": 13,
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, public domain and regional open sources per https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "zoom": 14,
+      "readOn": "2026-12-26"
+    }
+  ],
+  "footprintHash": "sha256:402d7fe8476635b913542ca9c213d70cea6daba0e7c4e654a6b57d495f37c438",
+  "fixtureHash": "sha256:97c12f4c3ec03cffc75e46409aa5aaea9620eb5320c490a2d5aaac3ca0d86d4a",
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:bb69bafbdbcb0e6b2db94c9dcd24e2503602f8b9e0d75666d258bdf8bad220b8",
+      "camera": {
+        "eye": [
+          0,
+          1120.2,
+          0
+        ],
+        "look": [
+          0,
+          70.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:96e73470f097446fe35bd4642a171931fba31d3a89b17c5141bda377ab72b802",
+      "camera": {
+        "eye": [
+          77.64678165538055,
+          172.48002777099606,
+          229.46341921364277
+        ],
+        "look": [
+          -2.028201009084493,
+          112.25400131225587,
+          6.216308898087171
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7b6ed71ab8bca558968ec1891e4b0fa34fffc49fd4d5c63a15ac24493312de9a",
+      "camera": {
+        "eye": [
+          -67.79453530489702,
+          183.37468658447267,
+          -240.9620989923369
+        ],
+        "look": [
+          -2.028201009084493,
+          99.54000091552734,
+          6.216308898087171
+        ]
+      }
+    },
+    {
+      "path": "entry.png",
+      "hash": "sha256:16b362c3f88e64e35b093a0e65e9ac17b2a061143f3275d5055d05416f536fb6",
+      "camera": {
+        "eye": [
+          -4.7936226068446075,
+          125.2,
+          240.36851121206195
+        ],
+        "look": [
+          0,
+          108.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "exit.png",
+      "hash": "sha256:2ee6162f3623c28d00e2907170201c0bdbcee0a3b1a97312d0faec4a8fd401f2",
+      "camera": {
+        "eye": [
+          -68.76301072129954,
+          74.2,
+          126.93166806019073
+        ],
+        "look": [
+          -18.610722129154247,
+          88.2,
+          57.04069618992573
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sizeMeters": 310,
+    "resolution": 225,
+    "buildingPieces": 10,
+    "removedBuildingIds": [
+      35184490735933,
+      8818335966226025,
+      6531816211241663,
+      35185051344205,
+      35185051344206,
+      7418696023034972
+    ],
+    "identifiedFeatures": [
+      35184490735933,
+      35185051344206,
+      35185051344205
+    ],
+    "bottomRanges": [
+      [
+        -3.9675743673110446,
+        -3.499984383583069,
+        -3.0181445002474447
+      ],
+      [
+        -3.5284306340147396,
+        -3.499984383583069,
+        -3.477130040196471
+      ]
+    ],
+    "baseVertices": 848,
+    "modelMin": 66.69999694824219,
+    "modelMax": 168,
+    "grades": [
+      {
+        "name": "memphis-pyramid-site",
+        "hash": "sha256:ebe5aadae32a1a4d640dd8fa557f87dcbb7ecb61846e658bf56d276e2b17e2d6"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-2046-3240",
+      "hash": "sha256:fcb735bd50cfee779f6408c4c56df8e14f57cbc53ef8bcb000c5c92325d4c711"
+    },
+    {
+      "path": "hd-15-8187-12961",
+      "hash": "sha256:c63bdec84fe5b57c49843bfcd99075976f8429aca8b9191d4d53915e61cde5d4"
+    },
+    {
+      "path": "hd-15-8187-12962",
+      "hash": "sha256:07b0d375ed56c06dc96281376fbf937d1e8ebe9c21c52e648fc833d96a54d976"
+    },
+    {
+      "path": "14-4093-6480.png",
+      "hash": "sha256:3b9e9092e3cb2c8f65f4aa102390249c5751ed36bac072bcede4407f81f2e103"
+    },
+    {
+      "path": "14-4093-6481.png",
+      "hash": "sha256:b1c0db7b135e96dc33c42abd26f31b20b8f6a7c6f38b023e690e0f4494dcafb4"
+    }
+  ],
+  "notes": "The peak lies over the mapped centre with the entrance facing south. The diagonally placed pyramid covers the main and ancillary footprint pieces. The entry pad and perimeter walls sit on the grade across the tile boundary."
+}

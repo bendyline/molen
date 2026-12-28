@@ -1,0 +1,358 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.parkroyal_collection_pickering",
+  "inputHash": "sha256:8aca838ce63abcadedb7c499a893ac5a0cbe0c6c8b968cccea0217d5154d50b5",
+  "sourceHash": "sha256:c284e55f42b2a27c142f2bf2d9b331025ab807e3789ce2aaad73e75811ab9390",
+  "runtimeHash": "sha256:5c5c0003dfe0d40ca5d49237385c9d8acf2ab46499308adb3339e6795f786eea",
+  "placementHash": "sha256:5d75b465378545f0ca85a71989eb238744bf94c188b52644c831a56146ee344e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "parkroyal.collection.pickering",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "parkroyal.collection.pickering",
+    "title": "PARKROYAL COLLECTION Pickering",
+    "asset": "molen.worldgen.structure.parkroyal_collection_pickering",
+    "anchor": [
+      103.84626,
+      1.28565
+    ],
+    "heading": 2.639898159,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/172271707",
+    "note": "The long northeast edge of way 172271707 faces the park. Mapped parts 393410561 to 393410565 supply the three room wings and the connecting floors. Set the ground level from the adjacent arrival side of the hotel.",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q30535579",
+      "featureIds": [
+        "way/172271707"
+      ],
+      "names": [
+        "PARKROYAL COLLECTION Pickering"
+      ],
+      "scope": "Only the hotel podium and its three connected hotel wings, retaining the office tower to the northwest."
+    },
+    "elevation": 6.85,
+    "minLevel": 15,
+    "buildingCutout": {
+      "outline": [
+        [
+          -77.77,
+          -16.34
+        ],
+        [
+          78.27,
+          -16.13
+        ],
+        [
+          78.21,
+          17.27
+        ],
+        [
+          -78.1,
+          17.21
+        ],
+        [
+          -79.63,
+          15.66
+        ],
+        [
+          -80.13,
+          6.06
+        ],
+        [
+          -78.61,
+          3.87
+        ],
+        [
+          -79.05,
+          -0.66
+        ],
+        [
+          -80.58,
+          -2.2
+        ],
+        [
+          -80.75,
+          -13.69
+        ],
+        [
+          -77.77,
+          -16.34
+        ]
+      ],
+      "minimumCoverage": 0.65,
+      "basis": "Use the OSM hotel outline (way 172271707) and require most of a part to be within it so the adjacent office and its roof equipment at the northwest end remain separate."
+    },
+    "bounds": [
+      103.84551,
+      1.28514,
+      103.84706,
+      1.28616
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:1980c82c1cd54ece9a10a6c0b973cbb00e0d5becbe8859ca2331ead6ea0fa0ba",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3aa7e36a09c90305b3a25e0fd93d7d47884d96b0408c1e9ce1fa1593471cb3bf",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:2f1de01db1aa4e90e65fda2e4cc7f3c38b8a8c64e35db5c181c5013b9d248ca9",
+          "camera": {
+            "eye": [
+              154,
+              86,
+              -209
+            ],
+            "look": [
+              0,
+              49,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:700c409ae988b28d4b47d7d04d19770889baeebdfe0d54bd200c00c0c6312f45",
+          "camera": {
+            "eye": [
+              0,
+              1056.85,
+              0
+            ],
+            "look": [
+              0,
+              6.85,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:4c25e5d056d17c3e71ef21b95e48ee3967dcd3c175532fbee553895ebbafecef",
+          "camera": {
+            "eye": [
+              154,
+              86,
+              -209
+            ],
+            "look": [
+              0,
+              49,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:3660b832bb4354be2384c435f7f9f04bf7ff5b4b64560f1a883e4249cb972d03",
+          "camera": {
+            "eye": [
+              -197,
+              103,
+              133
+            ],
+            "look": [
+              0,
+              49,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:20e0f14734f77275b4a3bb26da827e874f19dec73b0d279181146d09038aefd8",
+          "camera": {
+            "eye": [
+              34,
+              12,
+              -53
+            ],
+            "look": [
+              6,
+              16,
+              -9
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9f3b717eb57c48c3173fa50141deafd0c944161fdbf2d37e3abd2e95083ea5c9",
+          "camera": {
+            "eye": [
+              -107,
+              12,
+              8
+            ],
+            "look": [
+              -60,
+              13,
+              -22
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:a2c3ac1275a912aba4c6459a1554aee006835e5d533742d9f582478d2030b299",
+          "camera": {
+            "eye": [
+              45,
+              145,
+              -100
+            ],
+            "look": [
+              0,
+              50,
+              4
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:9e743f8b3a0f49fb03023cc291911e65a5c9607793c3c62dfd24413c69df9c44",
+          "camera": {
+            "eye": [
+              2,
+              43,
+              -56
+            ],
+            "look": [
+              -15,
+              35,
+              -20
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184544360539,
+      35184765499393,
+      35184765499394,
+      35184765499395,
+      35184765499396,
+      35184765499397,
+      35185600549278,
+      35185600549279,
+      52776574913311,
+      52776574913312,
+      52776574913313,
+      52776574913314
+    ],
+    "headingRadians": 2.639898159,
+    "base": 6.85,
+    "baseR": 6.85,
+    "structure": 6.849999904632568,
+    "baseVertices": 60,
+    "planetGaps": [
+      -0.000004291534423828125,
+      -0.000004291534423828125,
+      -0.000004291534423828125
+    ],
+    "regionalGaps": [
+      -0.000004291534423828125,
+      -0.000004291534423828125,
+      -0.000004291534423828125
+    ],
+    "waterSamples": [
+      10.879734327353049,
+      13.099346456711828,
+      17.538508363310143
+    ],
+    "grades": [
+      {
+        "name": "st-andrews-cathedral-singapore-ground",
+        "hash": "sha256:563a71825ff632f8bb209b4d80819aa3c85eebc768eab7c1b8b9165c4de64d54"
+      },
+      {
+        "name": "asian-civilisations-museum-ground",
+        "hash": "sha256:9fb776e5dede3ce4bb03a4b1228409bf43a6a142144fbdbb9a8c9ec6087a5800"
+      },
+      {
+        "name": "PARKROYAL Pickering, entrance court",
+        "hash": "sha256:c9e172b1e36b5e015fa2df21f93b6879ddeec8d14eb6cd6e877d07c3803cc008"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6459-4066",
+      "hash": "sha256:6e75fdc10dc1dcf5179114f73fd203e00192df4a424deee64f48a931903ae5b1"
+    },
+    {
+      "path": "hd-15-25836-16266",
+      "hash": "sha256:b79207e0a3b29a7edb7323bab2bf5c7e684ea814a8c08fd90f52f0e1c8db52c0"
+    },
+    {
+      "path": "hd-15-25836-16267",
+      "hash": "sha256:e509e3e11c43c3856ea972fad836c99c2ba53267645a0d99e17b4e3b5b9eb7fc"
+    },
+    {
+      "path": "14-12918-8133.png",
+      "hash": "sha256:0b76d53d9debb1d9e84246f59a6bf5f0aae884c018adff92edd4ae7c4328867d"
+    },
+    {
+      "path": "prior-park-terrain.json",
+      "hash": "sha256:7849a3e3a4b74ef782330033294390c6c4dce00794d4d7d697d437c3bce02265"
+    },
+    {
+      "path": "vis-parkroyal_collection_pickering-terrain.json",
+      "hash": "sha256:b386860c9cf8fd8890f82d3de02b3be23934fc1f81d030b3b6d1534be71282b0"
+    },
+    {
+      "path": "vis-parkroyal_collection_pickering.json",
+      "hash": "sha256:8273ef93eaeafe2feb6dbcf9a23a9499c08523ecc0c9102b53762dc08ecee43e"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The mapped 156 m podium and its planted E-plan wings follow the park edge. The mask with 65 percent minimum coverage removes twelve distinct building and roof features, including fragments across two tiles. It retains the neighboring office, its roof equipment and the detached kiosk. The broad default mask also removed the office equipment. On ungraded viewer terrain, the ends cut in by up to 11.86 m and the lobby floated by up to 1.85 m. The 6.85 m estimate from the two entrance strips seats the sampled base within 0.01 mm in both trials. The water samples were unchanged. Exact curb, step and service grades remain approximate."
+}

@@ -1,4 +1,5 @@
 /** Imam Ali Shrine: gold dome, twin minarets, gilded iwan and mapped historic court. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -1058,10 +1059,11 @@ function build(target, d) {
     }
   for (const p of plans.shades) shade(face, p, d);
 }
-export const buildAliSkyline = (o) => build(o, 0),
-  buildAliDistrict = (o) => build(o, 1),
-  buildAliStreet = (o) => build(o, 2),
-  buildAliCloseup = (o) => build(o, 3);
+const surfaceOrder = { over: ['tile'] };
+export const buildAliSkyline = layered((o) => build(o, 0), surfaceOrder),
+  buildAliDistrict = layered((o) => build(o, 1), surfaceOrder),
+  buildAliStreet = layered((o) => build(o, 2), surfaceOrder),
+  buildAliCloseup = layered((o) => build(o, 3), surfaceOrder);
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const aliStudy = {
   id: 'imam_ali_mosque',

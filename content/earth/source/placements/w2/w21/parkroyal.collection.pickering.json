@@ -6,14 +6,80 @@
     103.84626,
     1.28565
   ],
-  "heading": 3.05,
-  "datum": "terrain",
+  "heading": 2.639898159,
+  "datum": "sea-level",
   "orientation": "fixed",
-  "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://mapcarta.com/32576704",
-  "note": "Named hotel and park-facing projected north approach. Raw standard terrain tile is retained. Exact hotel podium geometry and ground datum remain pending native scene review.",
+  "replaceFootprint": true,
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/way/172271707",
+  "note": "The long northeast edge of way 172271707 faces the park. Mapped parts 393410561 to 393410565 supply the three room wings and the connecting floors. Set the ground level from the adjacent arrival side of the hotel.",
   "mapIdentity": {
-    "wikidata": "Q30535579"
-  }
+    "provider": "OpenStreetMap",
+    "wikidata": "Q30535579",
+    "featureIds": [
+      "way/172271707"
+    ],
+    "names": [
+      "PARKROYAL COLLECTION Pickering"
+    ],
+    "scope": "Only the hotel podium and its three connected hotel wings, retaining the office tower to the northwest."
+  },
+  "elevation": 6.85,
+  "minLevel": 15,
+  "buildingCutout": {
+    "outline": [
+      [
+        -77.77,
+        -16.34
+      ],
+      [
+        78.27,
+        -16.13
+      ],
+      [
+        78.21,
+        17.27
+      ],
+      [
+        -78.1,
+        17.21
+      ],
+      [
+        -79.63,
+        15.66
+      ],
+      [
+        -80.13,
+        6.06
+      ],
+      [
+        -78.61,
+        3.87
+      ],
+      [
+        -79.05,
+        -0.66
+      ],
+      [
+        -80.58,
+        -2.2
+      ],
+      [
+        -80.75,
+        -13.69
+      ],
+      [
+        -77.77,
+        -16.34
+      ]
+    ],
+    "minimumCoverage": 0.65,
+    "basis": "Use the OSM hotel outline (way 172271707) and require most of a part to be within it so the adjacent office and its roof equipment at the northwest end remain separate."
+  },
+  "bounds": [
+    103.84551,
+    1.28514,
+    103.84706,
+    1.28616
+  ]
 }

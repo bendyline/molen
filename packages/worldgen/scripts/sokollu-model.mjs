@@ -1,4 +1,5 @@
 /** Sokollu at Kadirga: retained courtyard,domed medrese ranges,three-bay porch and one minaret. */
+import { layered } from './layered-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
@@ -778,10 +779,10 @@ function build(target, d) {
   minaret(face, d);
   fountain(face, d);
 }
-export const buildSokolluSkyline = (o) => build(o, 0),
-  buildSokolluDistrict = (o) => build(o, 1),
-  buildSokolluStreet = (o) => build(o, 2),
-  buildSokolluCloseup = (o) => build(o, 3);
+export const buildSokolluSkyline = layered((o) => build(o, 0)),
+  buildSokolluDistrict = layered((o) => build(o, 1)),
+  buildSokolluStreet = layered((o) => build(o, 2)),
+  buildSokolluCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const sokolluStudy = {
   id: 'sokollu_mehmed_pasha_i_mosque',

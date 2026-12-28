@@ -1,23 +1,18 @@
 /** Picture-based Swallow's Nest exterior fit to standard viewer PMTiles. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildSwallowsNestRuntime } from './swallows-nest-model.mjs';
 
 const grade = JSON.parse(
-    readFileSync(
-      new URL(
-        '../../../content/worldgen/source/places/sz/szb/swallows_nest/pmtiles-fit.json',
-        import.meta.url,
-      ),
+  readFileSync(
+    new URL(
+      '../../../content/worldgen/source/places/sz/szb/swallows_nest/pmtiles-fit.json',
+      import.meta.url,
     ),
   ),
-  MEANS = {
-    concrete: [0.44849861649919487, 0.44906994842942866, 0.37575318374011624],
-    limestone: [0.753900431769648, 0.7102426360381505, 0.6162437456625109],
-    metal: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
-    wood: [0.8251277774132705, 0.8251277774132705, 0.8251277774132705],
-  };
+);
 export function swallowsNestGround(x, z) {
   const g = grade.grid,
     u = Math.max(0, Math.min(g.width - 1.000001, (x - g.origin[0]) / g.stepMeters)),
@@ -76,7 +71,7 @@ function rockApron(o, level, far) {
         return [X, 6.05 + (bottom - 6.05) * t, Z];
       }),
     ),
-    color = [0.48, 0.47, 0.42].map((v, i) => (far ? v * (MEANS.concrete?.[i] ?? 1) : v));
+    color = [0.48, 0.47, 0.42];
   for (let row = 0; row < rows; row++)
     for (let i = 0; i < edge.length; i++) {
       const j = (i + 1) % edge.length,
@@ -107,7 +102,7 @@ function reviewed(o, level) {
   function emit(s, r, p, n, _uv, c) {
     if (far && n[1] < -0.98) return;
     const ps = p.map(([x, y, z]) => [x, y === 0 ? 6.05 : y + 6, z]),
-      col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
+      col = c;
     for (let i = 1; i < ps.length - 1; i++) {
       const t = [ps[0], ps[i], ps[i + 1]];
       o.addTriangle(
@@ -130,7 +125,13 @@ function reviewed(o, level) {
   );
 }
 export const buildSwallowsNestReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildSwallowsNestReviewedSkyline = (o) => reviewed(o, 'skyline');
+export const buildSwallowsNestReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  maxTriangles: 1000,
+});
 export const buildSwallowsNestReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildSwallowsNestReviewedStreet = (o) => reviewed(o, 'street');
-export const buildSwallowsNestReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildSwallowsNestReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  maxTriangles: 16000,
+});
+export const buildSwallowsNestReviewedCloseup = outward((o) => reviewed(o, 'closeup'), {
+  maxTriangles: 64000,
+});

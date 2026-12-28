@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cobar_post_office",
-  "inputHash": "sha256:b469df2665dd942ab9b82edf8c8f6f90e3556fe9e8bfb02371d8bb4be7adda4e",
-  "placementHash": "sha256:56acbf70b6133cbfa3fe88567c43b8f352aa744f4b155b4f9dd1b196d8ec90c3",
+  "inputHash": "sha256:be5b06ab5ecc24b470c676cfbf5fa3102acd1d657deb2bc9f51b7543affb0bd0",
+  "sourceHash": "sha256:a31fee609fdd1cf266aa4d2fbb11f55b1f93043880ad3c899dd80cf871cc4615",
+  "runtimeHash": "sha256:423338733ae79fb1ecc10dab26cf60f8dc613ecb2112862304bdcc32ad0a814e",
+  "placementHash": "sha256:92620908dedab3c718f8928701b81cd81591da355319e779b0c08bf69ad4d217",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "cobar.post.office",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "cobar.post.office",
     "title": "Cobar Post Office",
@@ -54,12 +62,337 @@
       145.8377198,
       -31.4997236,
       145.8380611,
-      -31.4995236
+      -31.4994952
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/node/4292090395",
-    "note": "Origin at the story's point. The front (+z) looks east to Linsley Street, along the sides of the mapped outline. The front corners were set on the mapped outline (18 m apart); the photographs then put the projecting room 0.4 m further out than mapped and the hall's far end wall 0.8 m inside the mapped line, which follows the eaves. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin at the story's point. The front (+z) looks east to Linsley Street, along the sides of the mapped outline. The front corners were set on the mapped outline (18 m apart); the photographs then put the projecting room 0.4 m further out than mapped and the hall's far end wall 0.8 m inside the mapped line, which follows the eaves. The selection bounds include the projecting gate beside the public porch. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines. The terrain comparison uses Qualla world zoom 13 (zoom 11 at Cobar where the finer tile is absent) and Mapzen Terrarium zoom 14. The ocean at Smoky Cape is drawn at sea level. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. These offsets are measured against the graded surface before any placement cutout, so inner decks over a cutout can be clear of or under that surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "cobar.post.office",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 84.40001,
+    "siteGrades": [
+      {
+        "name": "cobar-post-office-ground",
+        "elevation": 237.99,
+        "gradeHash": "sha256:e0dd63ce4ede69f34f75d857cfa69bddb2814ca87902fd34268cb58823bf0793",
+        "basis": "The post office opens onto the pavement on Linsley Street. The planetary grid lies at 238 m across the hall and front. The regional elevation grid rises to 240 m over the east frontage and would cover the porch and lower windows. Set the main block and the pavement including the north gate to the street datum. Keep the detached rear shed clear."
+      },
+      {
+        "name": "cobar-post-office-shared-frontage",
+        "elevation": 237.99,
+        "gradeHash": "sha256:93ccaff7e6df6adb4d7229e3981092ac53bad6741b02389762af7461ccbf6fdd",
+        "basis": "The gate at the north end of the hall is 0.15 m from the next building. The two adjoining buildings along Linsley Street reach the same pavement. The terrain grids are both near 238 m at the north end of this frontage. Carry the correction through the pair to avoid a step along the side passage. The rear buildings outside the frontage stay independent."
+      }
+    ],
+    "footprintWays": [
+      "way/629509880",
+      "way/628896803",
+      "way/628896804",
+      "way/628896048",
+      "way/629509878",
+      "way/628896786"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/629509880/history/1"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 135,
+    "ungraded": {
+      "supports": {
+        "wall": {
+          "modelHeight": -1.4,
+          "count": 315,
+          "planet": [
+            -1.4826530882198767,
+            -1.374637133401393
+          ],
+          "regional": [
+            -3.579980950168192,
+            -0.989759704597418
+          ]
+        },
+        "porch": {
+          "modelHeight": 0.03,
+          "count": 78,
+          "planet": [
+            -0.005840780226208153,
+            0.054477136132391024
+          ],
+          "regional": [
+            -2.0898907482185223,
+            -1.8090053870919292
+          ]
+        }
+      },
+      "base": 237.99,
+      "baseR": 237.99,
+      "structure": 237.99,
+      "modelMin": 236.58999633789062,
+      "modelMax": 247.1999969482422,
+      "planetGaps": [
+        -1.4826530882198767,
+        -1.3859405738296573,
+        0.08474432682828592
+      ],
+      "regionalGaps": [
+        -3.579980950168192,
+        -2.8233389087006344,
+        -0.989759704597418
+      ],
+      "baseVertices": 507,
+      "footings": [
+        -1.4826530882198767,
+        -1.4109258642474742,
+        -1.374637133401393
+      ],
+      "highestPoint": [
+        15.256103515625,
+        14.005577087402344
+      ],
+      "mappedParts": 1,
+      "nearby": 20
+    },
+    "graded": {
+      "supports": {
+        "wall": {
+          "modelHeight": -1.4,
+          "count": 315,
+          "planet": [
+            -1.4514212233709713,
+            -1.390984097955652
+          ],
+          "regional": [
+            -1.5342851616237567,
+            -1.1537784178476613
+          ]
+        },
+        "porch": {
+          "modelHeight": 0.03,
+          "count": 78,
+          "planet": [
+            0.019957900047302246,
+            0.029967665672302246
+          ],
+          "regional": [
+            0.019957900047302246,
+            0.029967665672302246
+          ]
+        }
+      },
+      "base": 237.99,
+      "baseR": 237.99,
+      "structure": 237.99,
+      "modelMin": 236.58999633789062,
+      "modelMax": 247.1999969482422,
+      "planetGaps": [
+        -1.4514212233709713,
+        -1.4000402688980103,
+        0.06996095180511475
+      ],
+      "regionalGaps": [
+        -1.5342851616237567,
+        -1.4000402688980103,
+        0.06996095180511475
+      ],
+      "baseVertices": 507,
+      "footings": [
+        -1.4514212233709713,
+        -1.4000402688980103,
+        -1.390984097955652
+      ],
+      "highestPoint": [
+        19.68486785888672,
+        14.4398193359375
+      ],
+      "mappedParts": 1,
+      "nearby": 20
+    }
+  },
+  "fixtureHash": "sha256:fb07350b5e40776af4cf86b47f5b8b61a5eb397219f5717cf5ac1b15e7365c46",
+  "sourceTiles": [
+    {
+      "path": "hd-15-29658-19407",
+      "hash": "sha256:7faadff14ae4b86a97cd37a05e12ea37506f6437b8a9f35314922906f46052e1"
+    },
+    {
+      "path": "world-11-1853-1212",
+      "hash": "sha256:4378d96b92987b897f4b2762486aefe6cde0d49933d3f218013c9128dc1f72a3"
+    },
+    {
+      "path": "terrarium-14-14829-9703",
+      "hash": "sha256:f150f1213a416fdb44226f83ffe2e4c48cf6afad5a64085c1179d4489dcef51f"
+    },
+    {
+      "path": "cobar_post_office-bbox.json",
+      "hash": "sha256:ff48a7d44932b51e39b0630b9c291e4ec725cfe9fcbfb86f287eb4b8f77cbd17"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:05984408414307db69d3462a64823b3764e77c6430ea514a904134b085c06f5c",
+      "camera": {
+        "eye": [
+          45,
+          254.99,
+          5
+        ],
+        "look": [
+          3,
+          241.99,
+          2
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:16997c23f02a3229524addc8ed521bc799c15cfe9d11c215b27183d4b0191f4e",
+      "camera": {
+        "eye": [
+          0,
+          1287.99,
+          0
+        ],
+        "look": [
+          0,
+          237.99,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:efd2add8447ff681187102747e873bf72bfa94f92791062b88723a95b3ca43c0",
+      "camera": {
+        "eye": [
+          45,
+          254.99,
+          5
+        ],
+        "look": [
+          3,
+          241.99,
+          2
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b789649179da2934abd797393fc812631c746887c65ba2a0b7b4c3fb0f6255d9",
+      "camera": {
+        "eye": [
+          -39,
+          254.99,
+          -1
+        ],
+        "look": [
+          3,
+          241.99,
+          2
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:d00e9ad650f61bfa9e3276592d88efda0f9432f638e8b46bea6f5136b7dc4b9f",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:560f576063ee296a05082ab0ec772c92659ffe5af02f850c4a0a8fed9d08cb58",
+          "camera": {
+            "eye": [
+              45,
+              254.99,
+              5
+            ],
+            "look": [
+              3,
+              241.99,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:8dff1d57f092e291d526d1886bf3af8b1a45bf5267a9bfcbf08c076c1699e52c",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:783a78c090f5872f9a4a9d865d0741d05b76a34d5e3677045361aa22a046a4f2",
+          "camera": {
+            "eye": [
+              45,
+              254.99,
+              5
+            ],
+            "look": [
+              3,
+              241.99,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:71f96e0435f8c4378503d497df513cb251e1c310c9e7590a2ad6264dd3b0e80d",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:7a58ccb8111c99a28c0463d8dd6dc55803e3e063c89b284c6db061e879ae6055",
+          "camera": {
+            "eye": [
+              45,
+              254.99,
+              5
+            ],
+            "look": [
+              3,
+              241.99,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:e2f23ed05a7dc79e3a90ddbb711410ac4763eb127f0e0c347a70ead004cb9ce7",
+      "fixtureHash": "sha256:cf73312d7c6d6953dd6def26526faa4e7aecf285cb44bc947cd09b9a08e6490e",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:134642db026715c32a2de56131bc2828e757f19784ddaf9d286f7784ac72b491",
+          "camera": {
+            "eye": [
+              45,
+              254.99,
+              5
+            ],
+            "look": [
+              3,
+              241.99,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OSM node 4292090395 v6 and way 629509880 v1 put the public doors east toward Linsley Street. The regional grid had covered the porch. The shared 237.99 m pavement now clears the sill by 2 to 3 cm on both grids and carries through the two contiguous northern buildings without touching the rear shed. The revised bounds include the north gate."
 }

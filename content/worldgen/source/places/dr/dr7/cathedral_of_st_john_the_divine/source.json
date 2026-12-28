@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_st_john_the_divine",
+  "kind": "static-structure",
+  "title": "Cathedral of St. John the Divine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_st_john_the_divine",
+        "output": "assets/places/dr/dr7/cathedral_of_st_john_the_divine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6c5308ff648eaf4a72e066c6058730a567e3e0c7e1b27d8000a0318ed35c35a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_st_john_the_divine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

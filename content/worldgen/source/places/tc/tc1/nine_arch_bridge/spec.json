@@ -1,0 +1,255 @@
+{
+  "id": "nine_arch_bridge",
+  "title": "Nine Arch Bridge",
+  "assetId": "molen.worldgen.structure.nine_arch_bridge",
+  "quallaRank": 2,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 81.060835,
+    "latitude": 6.876744
+  },
+  "visualBrief": "Curved single-track Demodara viaduct with nine open masonry vaults, battered piers, moulded imposts and refuge bays.",
+  "referencePages": [
+    "https://qualla.com/a/nine-arch-bridge-wp",
+    "https://qualla.com/nine-arch-bridge/",
+    "https://en.wikipedia.org/?curid=46995800",
+    "https://www.openstreetmap.org/way/345071599",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11881/7878.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "track": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.22
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tc/tc1/nine_arch_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "track": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "track": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "track": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 121 m mapped bridge line includes approaches. Fit a circular arc of radius 98 m through the mapped bend, tangent 25° south of east at its midpoint. Center nine 10.1 m bays on it and continue the track over filled abutments at the ends.",
+    "Generic semicircular intrados with 4.02 m radius, piers taper by 0.45 m, a 4.8 m deck and 1.68 m track gauge. Grade is estimated at 1 in 70 uphill to the east. Colors are generic sunlit sand cement with dark weathering.",
+    "Datum is the low valley floor with 24 m to rail level. Pier and abutment toes extend below datum for terrain embed. Verify actual crossing grade at both track connections.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -45.893856048583984,
+      -2.6738572120666504,
+      -40.961212158203125
+    ],
+    "max": [
+      59.057945251464844,
+      25.567142486572266,
+      12.399796485900879
+    ]
+  },
+  "size": [
+    104.95180130004883,
+    28.240999698638916,
+    53.361008644104004
+  ],
+  "mesh": {
+    "triangles": 14318,
+    "vertices": 28636,
+    "materials": 4,
+    "bytes": 1205620,
+    "sha256": "sha256:53f43f0b0d49e84d2ecfcc780fe0a52a1a407dc75c4a0565e8b24346b93c3330"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        81.09782352447509,
+        60.773989248275754,
+        94.86916551589967
+      ],
+      "lookAt": [
+        6.58204460144043,
+        11.446642637252808,
+        -14.280707836151123
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -25.953013801574706,
+        27.189412832260132,
+        75.97784128189087
+      ],
+      "lookAt": [
+        6.58204460144043,
+        11.446642637252808,
+        -14.280707836151123
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -45.893856048583984,
+        126.89362406730653,
+        -69.905162525177
+      ],
+      "lookAt": [
+        6.58204460144043,
+        11.446642637252808,
+        -14.280707836151123
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2.6738572120666504,
+    "scale": 1,
+    "focus": {
+      "center": [
+        6.58204460144043,
+        11.446642637252808,
+        -14.280707836151123
+      ]
+    }
+  }
+}

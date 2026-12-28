@@ -15,7 +15,7 @@ export const surfaces = {
   apron: { slot: 'foundation', graph: 'stone_granite', roughness: 0.94 },
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.81 },
 };
-const brick = ['aba595', 'afa797', 'aa9e8c', 'ada795'].map(rgb);
+const brick = ['a6a29a', 'a7a7a3', 'aaa8a4', 'a9a598'].map(rgb);
 const screen = ['c7cac2', 'c7c7be', 'bcc4bd', 'c3c6be'].map(rgb);
 const glass = ['667574', '6b7b77', '687773', '6e7d7a', '65746e'].map(rgb);
 const trim = rgb('989b92'),
@@ -71,40 +71,41 @@ function extension(out, lo, hi, detail) {
     if (detail === 'master') beam(out, 'line', p, s, 0.13, 0.15, trim);
   }
 }
-function passage(out, x, X, z, Z, detail) {
-  const y = 1.17,
-    Y = 8.13;
-  abox(out, 'apron', [x, 0, z], [X, y, Z], plaza);
-  abox(out, 'wall', [x, Y, z], [X, Y + 0.36, Z], bone);
-  abox(out, 'roof', [x, Y + 0.36, z], [X, Y + 0.53, Z], roof);
-  const n = detail === 'master' ? 20 : detail === 'district' ? 12 : 6;
-  for (let i = 0; i < n; i++) {
-    const from = x + (i * (X - x)) / n,
-      to = x + ((i + 1) * (X - x)) / n;
-    const a = [from, y, Z],
-      b = [to, y, Z],
-      c = [to, Y, Z],
-      d = [from, Y, Z];
-    quad4(out, 'glass', a, b, c, d, glass[i % 5]);
-    quad4(out, 'glass', [to, y, z], [from, y, z], [from, Y, z], [to, Y, z], glass[(i + 1) % 5]);
-    if (detail !== 'skyline') beam(out, 'line', a, d, 0.21, 0.22, trim);
-  }
-}
+
 function make(out, detail) {
-  abox(out, 'apron', [-107, 0, -62], [106, 1.17, 36], plaza);
-  olderWing(out, -49, -23, 19.6, 23.7, 15.47, 0, detail);
-  olderWing(out, 0, -26.3, 19.6, 25.7, 17.4, 1, detail);
-  olderWing(out, 50, -22.2, 19.1, 21.7, 15.1, 2, detail);
-  passage(out, -77, 81, -24.9, -9.84, detail);
-  extension(out, [-103, 1.17, -38.1], [-67, 17.2, 27.1], detail);
-  extension(out, [68, 1.17, -42.8], [102, 17.8, 22.9], detail);
-  for (const x of [-83.2, 84.1])
-    abox(out, 'apron', [x - 15.2, 0, 25.9], [x + 15.2, 0.94, 33.54], plaza);
-  if (detail !== 'skyline') {
-    for (const x of [-47, -29, 29, 47]) {
-      abox(out, 'apron', [x - 3.41, 1.17, 11.6], [x + 3.41, 1.74, 13.56], bone);
+  // Local X points north. The two long galleries frame an open court to the east.
+  abox(out, 'apron', [-103, -1.65, -66], [102, 1.17, 68], plaza);
+  olderWing(out, 0, -49.5, 49, 11, 14, 1, detail);
+  for (const side of [-1, 1]) {
+    const x = side * 73;
+    olderWing(out, x, 21, 23, side > 0 ? 45 : 40, 15.1, side > 0 ? 2 : 3, detail);
+    extension(out, [x - 23, 1.16, -62], [x + 23, 13.5, side > 0 ? -24 : -19], detail);
+    abox(out, 'wall', [x - 24, 9, -41], [x + 24, 9.55, -31], bone);
+    // Shallow stone porch on the courtyard side.
+    const X = side * 49.98;
+    abox(out, 'line', [X - 2.3, 12.2, 7], [X + 2.3, 13.15, 31], trim);
+    abox(out, 'glass', [X - 0.1, 1.18, 9], [X + 0.1, 11.8, 29], glass[0]);
+    for (let j = 0; j < 6; j++) {
+      let z = 8 + j * 4.4;
+      abox(
+        out,
+        'wall',
+        [X - side * 1.62 - 0.5, 1.15, z - 0.55],
+        [X - side * 1.62 + 0.5, 12.22, z + 0.55],
+        bone,
+      );
     }
+    for (const z of [4, 34])
+      abox(out, 'line', [X - 0.2, 5, z - 1.1], [X + 0.2, 11.7, z + 1.1], rgb('713d35'));
   }
+  for (let j = 0; j < 9; j++)
+    abox(
+      out,
+      'apron',
+      [-24 + j * 0.04, -0.65, 68 + j * 0.8],
+      [24 - j * 0.04, 1.16 - 0.13 * j, 68.81 + j * 0.8],
+      plaza,
+    );
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

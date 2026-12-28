@@ -3,22 +3,52 @@
   "title": "Nanning International Convention Center Hibiscus Hall",
   "asset": "molen.worldgen.structure.nanning_hibiscus_hall",
   "anchor": [
-    108.378614,
-    22.808414
+    108.37594302,
+    22.81214072
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "names": [
       "Nanning International Convention and Exhibition Center",
       "Chinese Hibiscus Hall",
       "南宁国际会展中心",
       "朱槿花厅"
-    ]
+    ],
+    "osmFeature": "way/993728167"
   },
-  "source": "https://www.tradefairdates.com/Exhibition-Centre-Nanning-International-Convention-Exhibition-Center-Nanning-ZS8859.html",
-  "note": "Independent WGS84 listings corroborate the convention compound. Current anchor is approximate and requires extraction of the original Hibiscus Hall roof and entry. Later exhibition halls, hotel and tower are outside scope."
+  "source": "https://www.openstreetmap.org/way/993728167",
+  "note": "Use the named Hibiscus Hall on OSM way 993728167 and the ring of twelve petals in relation 13334926, centered in the hole of the main exhibition building. Preserve the rest of that building. Match the roof to the entrance structure in the open Copernicus scene.",
+  "elevation": 97,
+  "buildingCutout": {
+    "outline": [
+      [
+        -39,
+        -39
+      ],
+      [
+        39,
+        -39
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        -39,
+        39
+      ]
+    ],
+    "minimumCoverage": 0.985,
+    "basis": "Match only the archived building footprint for OSM way/993728167 with a small allowance for tile rounding."
+  },
+  "bounds": [
+    108.375543457,
+    22.811772411,
+    108.376342583,
+    22.812509029
+  ]
 }

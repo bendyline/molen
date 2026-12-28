@@ -1,0 +1,402 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kunming_golden_horse_jade_rooster_archways",
+  "inputHash": "sha256:e624c43351029971f1fe06b6bd5f842b2ac0a4216e8993b1b8deeb139e6d97bd",
+  "sourceHash": "sha256:5114d84cc1783154428ccf415c0e5c3f50081c33dae1907e93cffcbd00adea82",
+  "runtimeHash": "sha256:32c5edc5748c37a8f07c78a0f4c475878310018d67fab113393606a1bd2897e9",
+  "placementHash": "sha256:d5261edf6ecbf05767dda0b81974ce1c33e69601c1555f0c742f9688b21bf385",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kunming.golden.horse.jade.rooster.archways",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "kunming.golden.horse.jade.rooster.archways",
+    "title": "Golden Horse and Jade Rooster Archways",
+    "asset": "molen.worldgen.structure.kunming_golden_horse_jade_rooster_archways",
+    "anchor": [
+      102.708643,
+      25.036264
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "osmFeature": "way/1259609778",
+      "names": [
+        "Golden Horse and Jade Rooster Archways",
+        "Golden Horse Archway",
+        "Jade Rooster Archway",
+        "金马碧鸡坊",
+        "金马坊",
+        "碧鸡坊"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/1259609778",
+    "note": "The midpoint of OSM ways 1259609778 and 1259609779 fixes the plaza center. Golden Horse stands east of Jade Rooster. Their long lintels run north to south across the east to west plaza axis.",
+    "elevation": 1892.4
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/1259609778",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Placement identity and site basis. The midpoint of OSM ways 1259609778 and 1259609779 fixes the plaza center. Golden Horse stands east of Jade Rooster. Their long lintels run north to south across the east to west plaza axis."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:1ea266b5d2533f037dee46002afe68b02ac037d8b950264e8ba95d7b8140ddac",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:231456ced10b9e415594a22da8b98609f72a59bb6164dbbf6f1462f4bc622461",
+          "camera": {
+            "eye": [
+              51.62999725341797,
+              1913.946519870758,
+              66.7747964477539
+            ],
+            "look": [
+              0,
+              1898.4353205299378,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:35bb135e60a375a1866f1346cea6bae6d416415664d8e94a4aa73a4c904a9aac",
+          "camera": {
+            "eye": [
+              0,
+              2942.4,
+              0
+            ],
+            "look": [
+              0,
+              1892.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e1970c703232e5dcf454f181f4bdc3c42697013dd11f76d6365d0811224be06a",
+          "camera": {
+            "eye": [
+              51.62999725341797,
+              1913.0711993408204,
+              66.7747964477539
+            ],
+            "look": [
+              0,
+              1897.5600000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:059ad03ba1f7102a17e1e9a0588e0c14c958e3f2674e0cb597cddf5449018704",
+          "camera": {
+            "eye": [
+              -49.56479736328125,
+              1911.700799560547,
+              -76.4123959350586
+            ],
+            "look": [
+              0,
+              1896,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:d67cd841f06682b1289b44c0edf3f1e374c09ca8801b6d80dd4aad35eb563cfd",
+          "camera": {
+            "eye": [
+              14,
+              1895.4,
+              2
+            ],
+            "look": [
+              32,
+              1898.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:45bd70e3a9aae71b6ee286273d6a84f760817aabb828d3b1639209ceb145ca3a",
+          "camera": {
+            "eye": [
+              -49,
+              1895.4,
+              6
+            ],
+            "look": [
+              -32,
+              1898.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:1debc07da30f9c7e6a597bf1b7d336b5599e8912c021e067869e2378dbe934d8",
+          "camera": {
+            "eye": [
+              21,
+              1918.4,
+              32
+            ],
+            "look": [
+              8,
+              1897.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:3e241b8c7cfabe55226ccc1dac9a7ea26b3d726efe649147fdfc259d99b4b011",
+          "camera": {
+            "eye": [
+              55,
+              1894.4,
+              1
+            ],
+            "look": [
+              0,
+              1896.4,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [],
+    "bottomRanges": [
+      [
+        -0.6219695463796597,
+        -0.6000263452528998,
+        -0.5993836336447202
+      ],
+      [
+        -0.6000263452528998,
+        -0.6000263452528998,
+        -0.6000263452528998
+      ]
+    ],
+    "controls": [
+      [
+        -32.1,
+        -7.4,
+        0.013,
+        0
+      ],
+      [
+        -32.1,
+        -3.46,
+        0,
+        0
+      ],
+      [
+        -32.1,
+        3.46,
+        0,
+        0
+      ],
+      [
+        -32.1,
+        7.4,
+        0,
+        0
+      ],
+      [
+        32.1,
+        -7.4,
+        0,
+        0
+      ],
+      [
+        32.1,
+        -3.46,
+        0,
+        0
+      ],
+      [
+        32.1,
+        3.46,
+        0,
+        0
+      ],
+      [
+        32.1,
+        7.4,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -32.1,
+        -7.4,
+        -0.304,
+        -0.998
+      ],
+      [
+        -32.1,
+        -3.46,
+        -0.593,
+        -1.239
+      ],
+      [
+        -32.1,
+        3.46,
+        -1.02,
+        -1.636
+      ],
+      [
+        -32.1,
+        7.4,
+        -1.263,
+        -1.849
+      ],
+      [
+        32.1,
+        -7.4,
+        -0.143,
+        0.384
+      ],
+      [
+        32.1,
+        -3.46,
+        -0.448,
+        0.156
+      ],
+      [
+        32.1,
+        3.46,
+        -1.239,
+        -0.353
+      ],
+      [
+        32.1,
+        7.4,
+        -1.69,
+        -0.696
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 1892.4,
+    "baseR": 1892.4,
+    "structure": 1892.4,
+    "baseVertices": 384,
+    "planetGaps": [
+      -0.6219695463796597,
+      -0.6000263452528998,
+      -0.5993836336447202
+    ],
+    "regionalGaps": [
+      -0.6000263452528998,
+      -0.6000263452528998,
+      -0.6000263452528998
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Jade Rooster Archway threshold",
+        "hash": "sha256:7144d61f37ee5c45f55581196767e9fdee2924f9c20c49b06771c61927c8bcd0"
+      },
+      {
+        "name": "Golden Horse Archway threshold",
+        "hash": "sha256:39bade1351c6c426ebaa252f67508dc9ac1dd922ff23b76111bf663069f196e5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6433-3507",
+      "hash": "sha256:8dc04dfc358e1678290095d01bc42cfb58ed9106922745cee3115eb15dba4c3f"
+    },
+    {
+      "path": "hd-15-25732-14028",
+      "hash": "sha256:99330d9082081f3b9e8ae9a38bce68fd365b2c995c571ada273b8bf9119612ad"
+    },
+    {
+      "path": "hd-15-25732-14029",
+      "hash": "sha256:9a9f6e4e41e62c828af85e761e2fa108361baed6154b41aa6c513fc9a2849934"
+    },
+    {
+      "path": "14-12866-7014.png",
+      "hash": "sha256:044f36c5e4c9e84210b7598fe951fa998e96aa70226af1a2965e9c0b387808ac"
+    },
+    {
+      "path": "prior-kunming_golden_horse_jade_rooster_archways-terrain.json",
+      "hash": "sha256:554550f6d132dbe777da80c6daabb466ac9f9f69b4d4afa3da11e5c028534013"
+    },
+    {
+      "path": "vis-kunming_golden_horse_jade_rooster_archways-terrain.json",
+      "hash": "sha256:80dc9278b03dbb25cf4bb8b119d981fc48bfab73e890457e142af9944dff4be8"
+    },
+    {
+      "path": "vis-kunming_golden_horse_jade_rooster_archways.json",
+      "hash": "sha256:c89942d2cb4285081b15a8d37980916fd4a797241a32bf6013bb20c78268198e"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Aligned the facing gateways with OSM ways 1259609778 and 1259609779, 64.2 m apart. Each narrow grade stops short of the other gate. The eight supports sit within 14 mm of the threshold in both grids and the sightline passes through the openings. No building removal, water change or nearby landmark displacement."
+}

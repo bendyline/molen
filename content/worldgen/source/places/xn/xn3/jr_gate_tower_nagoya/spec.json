@@ -9,11 +9,11 @@
     "longitude": 136.88283,
     "latitude": 35.17211
   },
-  "visualBrief": "A tall western curtain-wall tower rises behind the eastern retail wing, with layered glass frontage and an elevated connector to the station complex.",
+  "visualBrief": "A silver-finned office and hotel tower rises behind a striped retail block. Stepped glazing and a slatted projecting canopy mark the street side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces east toward Meieki-dori, approximately toward Dai-Nagoya Building. The station platforms and taller shaft are on local −Z.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces east-northeast toward Meieki-dori. Local +X runs north-northwest along the frontage. The station platforms lie on local −Z.",
+    "origin": "Approximate center of OSM way 51080885 at the common podium level"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 220,
@@ -31,23 +31,22 @@
     "https://www.city.nagoya.jp/kankyo/cmsfiles/contents/0000107/107564/53Mkeikakusyo.pdf#page=6",
     "https://www.jstage.jst.go.jp/article/shasec/22/0/22_119/_pdf#page=1",
     "https://www.skyscrapercenter.com/nagoya/jr-gate-tower/15221/",
-    "https://skyscrapers-and-urbandevelopment.com/page-258/page-1013/page-1015/page-3527/",
-    "https://www.lighting.co.jp/en/projects/jr-gate-tower/",
-    "https://mapcarta.com/W51080885",
-    "https://dainagoyabuilding.com/about/",
-    "https://whc.unesco.org/en/statesparties/jp/"
+    "https://www.openstreetmap.org/way/51080885",
+    "https://commons.wikimedia.org/wiki/File:JR_Gate_Tower_201701.jpg",
+    "https://commons.wikimedia.org/wiki/File:JR_Gate_Tower_and_JP_Tower_Nagoya.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagoya_Station_JR_Central_Towers_and_JR_Gate_Tower.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       136.88283,
       35.17211
     ],
-    "heading": 1.48,
+    "heading": 1.968,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W51080885",
+    "source": "https://www.openstreetmap.org/way/51080885",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap W51080885 identifies the individual JR Gate Tower north of JR Central Towers. The published street views place the 90 m retail wing on Meieki-dori to the east and the tall shaft behind it to the west. The draft takes a nominal eastward orientation using the Dai-Nagoya Building frontage across Meieki-dori. Check the exact footprint angle, elevated south Link and ground grade."
+    "note": "Fit the retail wing and tower to OSM way 51080885. The straight southern edge runs east-northeast along local +Z. Match the 8.05 m podium level of adjoining Nagoya Station. The bus terminal roof, station hall, west parking and JP Tower remain separate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -88,10 +87,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
     "The model includes the 2017 JR Gate Tower and its retail and station-side podium. JR Central Towers to the south and JP Tower to the north remain site context.",
-    "The roof reaches the design team’s maximum site height of 220 m. The primary crown ends at the CTBUH architectural height of 211.1 m. Floor lines, bridges, and plan dimensions are interpreted."
+    "The equipment reaches 220 m above grade and the main crown reaches 211.1 m. Fin spacing, facing materials, roof equipment and the relative depths of the west shaft and east wing are estimates. The neighboring bus terminal roof and inter-building connections beyond this footprint are outside the model."
   ],
   "qaCameras": [
     {
@@ -155,20 +154,20 @@
     "optimize": false
   },
   "size": [
-    101.29999923706055,
+    94.5999984741211,
     220,
-    107.70000076293945
+    59.19999885559082
   ],
   "actualBounds": {
     "min": [
-      -52.20000076293945,
+      -45.79999923706055,
       0,
-      -59.20000076293945
+      -32.099998474121094
     ],
     "max": [
-      49.099998474121094,
+      48.79999923706055,
       220,
-      48.5
+      27.100000381469727
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +188,10 @@
     }
   ],
   "mesh": {
-    "triangles": 11326,
-    "vertices": 22652,
+    "triangles": 11414,
+    "vertices": 22828,
     "materials": 4,
-    "bytes": 954140,
-    "sha256": "sha256:fa3b55d7716a3ad1d9379a70abcdc3aa8eb522e74b9f1aa040f1df28655290ea"
+    "bytes": 961544,
+    "sha256": "sha256:1f8cb763884a92d9484d5786711568766e894853065698ac47d421f01d30bad5"
   }
 }

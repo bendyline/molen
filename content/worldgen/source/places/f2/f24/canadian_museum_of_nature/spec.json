@@ -1,0 +1,377 @@
+{
+  "id": "canadian_museum_of_nature",
+  "planId": "canadian_museum_of_nature",
+  "title": "Canadian Museum of Nature",
+  "assetId": "molen.worldgen.structure.canadian_museum_of_nature",
+  "wikidataId": "Q1032232",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.688632,
+    "latitude": 45.41273
+  },
+  "visualBrief": "The Victoria Memorial Museum Building in Ottawa, David Ewart's battlemented castle of rough buff sandstone built from 1905 to 1911: two end pavilions with eight-sided corner turrets, wings of four storeys with buttresses between their windows, and an entrance of three arched doors whose stump of a tower, taken down in 1915, carries a tall glass lantern since 2010. At the back the auditorium stands out as a half drum over a grass roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f2/f24/canadian_museum_of_nature/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/copyright",
+    "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m-dsm.tif",
+    "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:CanadianMuseumofNature2010-05-19.JPG",
+    "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_-_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_-_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_-_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_-_12.jpg",
+    "https://www.openstreetmap.org/#map=19/45.41273/-75.68863",
+    "https://en.wikipedia.org/wiki/Victoria_Memorial_Museum_Building"
+  ],
+  "dimensions": [
+    {
+      "fact": "Pavilion roofs 28.9 m with parapets to 31.5 m, turrets 33.4 m, chimneys 34.7 m; wings 29 to 30.5 m with a metal attic to 33.8 m; drum 30.7 m; lantern 36.6 m; grass roof at the back 2.2 m",
+      "source": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m-dsm.tif"
+    },
+    {
+      "fact": "129 m long and 56 m deep; plan of pavilions, turrets, porches, drum and entrance",
+      "source": "https://www.openstreetmap.org/#map=19/45.41273/-75.68863"
+    },
+    {
+      "fact": "Entrance stump 16.3 m, window rows and doors measured in a photograph of the front from its perspective",
+      "source": "https://commons.wikimedia.org/wiki/File:Canadian_Museum_of_Nature_2.JPG"
+    },
+    {
+      "fact": "Built 1905 to 1911 by David Ewart; tower taken down in 1915; glass lantern of the renovation finished in 2010",
+      "source": "https://en.wikipedia.org/wiki/Victoria_Memorial_Museum_Building"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 71,
+    "anchor": [
+      -75.688632,
+      45.41273
+    ],
+    "heading": -2.600541,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 71.0 m, the World's level round the building (71.06 m before the doors in the survey). The World's ground rises 0.9 m at the north-west corner, where the survey shows it level, so the block is graded level; walls go down to -1.4 m.",
+    "bounds": [
+      -75.6896248,
+      45.4121401,
+      -75.6876085,
+      45.413314
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.6,
+          60.8
+        ],
+        [
+          -9.6,
+          36.6
+        ],
+        [
+          -67.6,
+          35.1
+        ],
+        [
+          -71.1,
+          32.8
+        ],
+        [
+          -72.2,
+          29
+        ],
+        [
+          -72.1,
+          -35.3
+        ],
+        [
+          -35.4,
+          -35.3
+        ],
+        [
+          -35.4,
+          -48.6
+        ],
+        [
+          37,
+          -48.6
+        ],
+        [
+          37,
+          -43.8
+        ],
+        [
+          54.4,
+          -43.8
+        ],
+        [
+          54.4,
+          -33.3
+        ],
+        [
+          69,
+          -33.3
+        ],
+        [
+          69,
+          35.8
+        ],
+        [
+          8.2,
+          36.4
+        ],
+        [
+          8.2,
+          60.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/45.41273/-75.68863",
+    "notes": "Origin in the middle of the mapped building, +Z the entrance front to McLeod Street (north, 31 degrees to the east), +X west along it (heading 211 degrees, along the mapped front)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f2/f24/canadian_museum_of_nature/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "entrance",
+      "position": [
+        24,
+        2,
+        92
+      ],
+      "lookAt": [
+        2,
+        14,
+        20
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-pavilion",
+      "position": [
+        128,
+        4,
+        62
+      ],
+      "lookAt": [
+        34,
+        14,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "back",
+      "position": [
+        62,
+        8,
+        -92
+      ],
+      "lookAt": [
+        6,
+        11,
+        -8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -95,
+        75,
+        115
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The inner sides of the pavilions are hidden in every photograph; one row of windows on each is an estimate.",
+    "The lantern is drawn as pale solid glass: its columns are hinted on the front, the space inside is not modelled.",
+    "Carved panels under the windows are plain blocks, the moose heads and shields simplified.",
+    "Lawns, beds, trees and the Iceberg sculpture in the garden to the west are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -71.80000305175781,
+      -1.399999976158142,
+      -48.25
+    ],
+    "max": [
+      68.5999984741211,
+      37.099998474121094,
+      60.400001525878906
+    ]
+  },
+  "size": [
+    140.4000015258789,
+    38.499998450279236,
+    108.6500015258789
+  ],
+  "mesh": {
+    "triangles": 31278,
+    "vertices": 63440,
+    "materials": 5,
+    "bytes": 2662372,
+    "sha256": "sha256:9186a7405d7a3fecbffc226d0ac03aa6ea78f006091e735668d2c40483e9fc4d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -28,3 +28,7 @@ Royal Opera House, Covent Garden, London: E. M. Barry's cream theatre of 1858 wi
 - The arcade is drawn with a flat ceiling where the real one is vaulted; the shops behind it are plain fronts.
 - The block is one level model on ground that falls about 2 m from Floral Street to Russell Street: doors at the high corner sit up to half a metre low.
 - Trees, bollards, telephone boxes, banners other than two, roof plant and the interior are left out. Colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 22.6 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

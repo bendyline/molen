@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.curacao_synagogue",
+  "kind": "static-structure",
+  "title": "Mikvé Israel-Emanuel Synagogue, Willemstad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.curacao_synagogue",
+        "output": "assets/places/d6/d6n/curacao_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91cf4ddc374c1ddd9c5f9258e32e9c34384b98c1918729c648f9ba8492c9e8b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "curacao_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json"
+    ]
+  }
+}

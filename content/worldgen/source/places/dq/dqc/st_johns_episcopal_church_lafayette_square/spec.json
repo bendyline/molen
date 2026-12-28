@@ -1,0 +1,339 @@
+{
+  "id": "st_johns_episcopal_church_lafayette_square",
+  "planId": "st_johns_episcopal_church_lafayette_square",
+  "title": "St. John's Episcopal Church, Lafayette Square",
+  "assetId": "molen.worldgen.structure.st_johns_episcopal_church_lafayette_square",
+  "wikidataId": "Q7588667",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.036086,
+    "latitude": 38.900392
+  },
+  "visualBrief": "The Church of the Presidents at 16th and H Streets: Benjamin Latrobe's small yellow and white Greek cross of 1816 with a long arm to the west, a six-column Doric portico, a square tower with two octagonal louvred belfries under a gilded cap and arrow vane, and a glass lantern with a gilded dome and cross over the crossing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/st_johns_episcopal_church_lafayette_square/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/St._John's_Episcopal_Church,_Lafayette_Square",
+    "https://commons.wikimedia.org/wiki/File:Church_of_the_Presidents.JPG",
+    "https://commons.wikimedia.org/wiki/File:J10_2021_1915.jpg",
+    "https://commons.wikimedia.org/wiki/File:16th_and_H_Streets,_N.W..JPG",
+    "https://commons.wikimedia.org/wiki/File:St._John%27s_Church_DC.JPG"
+  ],
+  "dimensions": [
+    {
+      "fact": "Long arm 34 m from portico to chancel, cross arms 18 m, arms 11 m wide",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the ground at 19.4 m: eaves 8.2 m, ridges 10.45 m, crossing 11-12.2 m, tower base 14.3 m, belfry cornices 19.1 and 23.2 m, top of the cap 24.4 m and of the vane 26.3 m, lantern dome 15.8 m, vestry wings 5.6 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Six columns 2.1 m apart, 6.6 m high and 0.8 m thick; belfries 3.95 and 3.05 m across",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Presidents.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 19.4,
+    "anchor": [
+      -77.036086,
+      38.900392
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0363342,
+      38.9003146,
+      -77.0358898,
+      38.900554
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.5,
+          -15.5
+        ],
+        [
+          6,
+          -18
+        ],
+        [
+          17,
+          -18
+        ],
+        [
+          17,
+          6.5
+        ],
+        [
+          13.5,
+          8.6
+        ],
+        [
+          -17.5,
+          8
+        ],
+        [
+          -21.5,
+          4.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south toward H Street; the anchor is inside the church. Y = 0 is the pavement of 16th Street at the portico, 19.4 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/st_johns_episcopal_church_lafayette_square/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -58,
+        3,
+        -3
+      ],
+      "lookAt": [
+        -10,
+        11,
+        -4.7
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest",
+      "position": [
+        -42,
+        6,
+        -42
+      ],
+      "lookAt": [
+        -4,
+        10,
+        -5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southwest-corner",
+      "position": [
+        -40,
+        5,
+        30
+      ],
+      "lookAt": [
+        -4,
+        9,
+        -3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        24,
+        34,
+        34
+      ],
+      "lookAt": [
+        -2,
+        6,
+        -4
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The south, north and east walls are hidden by trees in every open picture read: their windows are placed after the inside view of the chancel window and common sense, and may differ.",
+    "The low rooms round the chancel are known from the laser survey only.",
+    "The parish house (Ashburton House) next door is a separate building and is left to the map.",
+    "Railings, signs, lamps in the garden and planting are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.899999618530273,
+      -1.2999999523162842,
+      -15.300000190734863
+    ],
+    "max": [
+      15.699999809265137,
+      26.299999237060547,
+      6.8006205558776855
+    ]
+  },
+  "size": [
+    35.59999942779541,
+    27.59999918937683,
+    22.10062074661255
+  ],
+  "mesh": {
+    "triangles": 7292,
+    "vertices": 14484,
+    "materials": 5,
+    "bytes": 612184,
+    "sha256": "sha256:e841512e664089742c95a13885098e6435266206891e265b5745495f11592824"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

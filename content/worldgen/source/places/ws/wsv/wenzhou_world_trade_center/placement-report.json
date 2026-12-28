@@ -1,0 +1,349 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.wenzhou_world_trade_center",
+  "inputHash": "sha256:fcb2d53b2f9799220cd644a56fccb6c52482548711705d217ef841684a75321a",
+  "sourceHash": "sha256:082595f95c4904f27f5abb1d6940847f06473a1a0b24047c88b302026e1faae2",
+  "runtimeHash": "sha256:1ad166a99cfb493bc7d471f644dd25f694e876822fbe1c369035217763c70cc2",
+  "placementHash": "sha256:8a4aff399629940ed1cd4d2044d9ea9825ad8f33cd5842589ada52276392ca52",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "wenzhou.world.trade.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "wenzhou.world.trade.center",
+    "title": "Wenzhou World Trade Center",
+    "asset": "molen.worldgen.structure.wenzhou_world_trade_center",
+    "anchor": [
+      120.665,
+      28.0069
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Wenzhou World Trade Center",
+        "Wenzhou Trade Center",
+        "温州世界贸易中心",
+        "温州世贸中心"
+      ]
+    },
+    "source": "https://www.wikidata.org/wiki/Q713832",
+    "note": "Anchor at the Wikidata point. The current open map has no named tower shell, so use an estimated north to south podium between the service lane and the canal.",
+    "elevation": 12,
+    "buildingCutout": {
+      "outline": [
+        [
+          -26,
+          -36
+        ],
+        [
+          33,
+          -36
+        ],
+        [
+          33,
+          0
+        ],
+        [
+          37,
+          16
+        ],
+        [
+          37,
+          35
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          -12,
+          41
+        ],
+        [
+          -26,
+          41
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Remove the six generic archived buildings that intersect the estimated podium footprint. Keep the canal and service lane on either side."
+    },
+    "bounds": [
+      120.664603187,
+      28.006513724,
+      120.665396813,
+      28.007286276
+    ]
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.wikidata.org/wiki/Q713832",
+      "license": "Wikidata, CC0 1.0",
+      "use": "Placement identity and site basis. Anchor at the Wikidata point. The current open map has no named tower shell, so use an estimated north to south podium between the service lane and the canal."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:68ab94e63009f6cad8fa5585e867e9bc71da1498fc25bebefde7a13ae27d436e",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:055b9719162a0a9d32e0faf9f50a756e8292b6c6c8470e0926b388d59a29221d",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4e278f0035b76e0489ea470f69613fcd83e66854e0a0841d9f42abd57983315c",
+          "camera": {
+            "eye": [
+              0,
+              1062,
+              0
+            ],
+            "look": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:39659e7b34b5d30471522b786e95b0e257ce750de22bd4c8cfd60fb390b4ad52",
+          "camera": {
+            "eye": [
+              364.1374931335449,
+              321.02399414062495,
+              468.36449111938475
+            ],
+            "look": [
+              2,
+              150.41699737548828,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b32413846ed5e7321d483e648f722898ffc0995d81863ba22f511079df153f5c",
+          "camera": {
+            "eye": [
+              -345.6519934082031,
+              366.0899932861328,
+              -535.9634898376465
+            ],
+            "look": [
+              2,
+              108.5699981689453,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:6febb4f37f5aa61e80a5cb69510d5e295c1cd93f975c3632b7e919def3671ed3",
+          "camera": {
+            "eye": [
+              10.6425,
+              19,
+              70.95
+            ],
+            "look": [
+              0,
+              27,
+              19
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:0c405f7ccdeb8734c348ba5ac37da56cbeec488c645dac9756f5c63ffd662d01",
+          "camera": {
+            "eye": [
+              -70.95,
+              19,
+              -42.57
+            ],
+            "look": [
+              -19.35,
+              27,
+              -9.5
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:7d6f38422141f753e5a9b8feb8a7b8828dfaf3eeb780b4c4567ef9c71d58c7b6",
+          "camera": {
+            "eye": [
+              17.7375,
+              130.25,
+              -35.475
+            ],
+            "look": [
+              0,
+              17,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:54d3118797424778d437b2c1fe97439b7b2510d4438d37c6a3baef6ca60e7b26",
+          "camera": {
+            "eye": [
+              70.95,
+              19,
+              28.380000000000003
+            ],
+            "look": [
+              21.5,
+              27,
+              9.5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "deckJoins": [],
+    "features": [
+      6335249483265334,
+      7394512124592801,
+      6750722691303630,
+      5439914504874094,
+      8432444630253485,
+      8872587720090357
+    ],
+    "bottomRanges": [
+      [
+        -4.444015264511108,
+        -3.2650224156931245,
+        -2.010953664779663
+      ],
+      [
+        -11.396324379644057,
+        -3.880417889478281,
+        -2.785756773689286
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        -1.84,
+        0.913
+      ],
+      [
+        -24,
+        24,
+        -2.241,
+        3.247
+      ],
+      [
+        24,
+        24,
+        -2.272,
+        -1.729
+      ],
+      [
+        -24,
+        -24,
+        -1.537,
+        4.958
+      ],
+      [
+        24,
+        -24,
+        -3.84,
+        -2.766
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 12,
+    "baseR": 12,
+    "structure": 12,
+    "baseVertices": 18,
+    "planetGaps": [
+      -4.444015264511108,
+      -3.2650224156931245,
+      -2.010953664779663
+    ],
+    "regionalGaps": [
+      -11.396324379644057,
+      -3.880417889478281,
+      -2.785756773689286
+    ],
+    "waterSamples": [
+      7.4435522381962755,
+      8.608401944196657,
+      10.234999429856089
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6841-3431",
+      "hash": "sha256:230213ff8965b1e4bc273468bbfb6db3f288b17f211bc12b90a1f52156a1fb43"
+    },
+    {
+      "path": "hd-15-27367-13726",
+      "hash": "sha256:6281e0b6298a25d693044449b4b4b5aae0e42973ae3c810346cf80efe861e792"
+    },
+    {
+      "path": "14-13683-6863.png",
+      "hash": "sha256:9d452217cf445095c8a900106f4a667cfb9eb783c3f5ac560d529cdd575ce02d"
+    },
+    {
+      "path": "vis-wenzhou_world_trade_center-terrain.json",
+      "hash": "sha256:a3e37a4f17faabec530a343e9e4ea83f3a59ea25f5ff10e4c13ca8bb38935520"
+    },
+    {
+      "path": "vis-wenzhou_world_trade_center.json",
+      "hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Wikidata Q713832 supplies the position. A named OSM shell was unavailable, so lot extent and orientation are estimates. The revised cutout covers only six small generic buildings intersecting the podium. Its stepped foundation stays embedded at least 2 m on both native grids and clears the service lane and eastern water."
+}

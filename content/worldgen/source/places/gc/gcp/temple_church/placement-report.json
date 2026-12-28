@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.temple_church",
-  "inputHash": "sha256:ae2611ed97709ab376fcf10fe993a8435c87ba9ed79ebbb54aa6eadd9971d6f3",
-  "placementHash": "sha256:0c98b9c5b11bcfb926c014ccbbda263c002e045e3ea03e1f3946f52ed710075a",
+  "inputHash": "sha256:8b2c009c611c88059b14588bb36a485f39b2ef89154ab181975127a89cb36dc3",
+  "sourceHash": "sha256:4673ac6dda33bb631394c0d8c5227a437933e224f4e503d9d49e302bc8d6237a",
+  "runtimeHash": "sha256:9c520c00461bdea2cceb06c9a0988ee54dfd0997faf1d4673f2af1b5f221bd2a",
+  "placementHash": "sha256:5d5b5f1c682c63f3082c089442b7c9f327b5b9919b31186ffc4525dfa51d8d6c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "temple.church",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "temple.church",
     "title": "Temple Church, London",
@@ -159,15 +167,258 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -0.1106825,
-      51.5130993,
-      -0.1098412,
-      51.5134189
+      -0.110696325,
+      51.51309182,
+      -0.109810039,
+      51.5134297
     ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/128454313",
-    "note": "+Z is the south side with the entrance porch; -X is the west porch, +X the east gables. The model stands for the church with its building parts, vestry and turret. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "+Z is the south side with the entrance porch; -X is the west porch, +X the east gables. The model stands for the church with its building parts, vestry and turret. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Selection bounds include the outermost vertices at all four detail levels with a 2 m margin. The building mask is unchanged."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c7a8231262b9197b7d78c69c5bf899c9a4d6962d9c7cf2dae96fca72c25fbdf5",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:cc9d826fe8e0415a0b770adfdcf89e00fbf07339fd7a3ef8c9ee8bfc77ca6fcc",
+          "camera": {
+            "eye": [
+              0,
+              3510.5,
+              0
+            ],
+            "look": [
+              0,
+              16.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2cab8d630112962fb802044d8b05d49f4ae24fd525847852a02b6ba94a869958",
+          "camera": {
+            "eye": [
+              88.37758585868755,
+              87.204,
+              153.36858300770174
+            ],
+            "look": [
+              0,
+              16.9,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1c47e5b379ef53847d3638cb5c3014adb223250789ea3dc764478078329ef42b",
+          "camera": {
+            "eye": [
+              -88.37758585868755,
+              87.204,
+              -153.36858300770174
+            ],
+            "look": [
+              0,
+              16.9,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:6c7734f1e4b8ec6e1e0c52c9ac1be9c019eca2391a6df4973ab73e88b2407c4a",
+          "camera": {
+            "eye": [
+              -22.05227608403134,
+              16.5,
+              33.01056072704097
+            ],
+            "look": [
+              5.95308121825905,
+              18.5,
+              -0.7488818390182419
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:2884c8cfae23029dd7cc30f0d90a62874d713e2ca01cfb16257f2ec3347100f9",
+          "camera": {
+            "eye": [
+              28.055988627472903,
+              13.5,
+              30.738599547394983
+            ],
+            "look": [
+              15.8748832486908,
+              18.5,
+              -1.9970182373819783
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:d9feae0e70c085ae13927100c2671ab16a1da9d5f6bfcbe022275893fd433d9d",
+          "camera": {
+            "eye": [
+              61.52783041997248,
+              17.5,
+              8.386064858508382
+            ],
+            "look": [
+              29.76540609129525,
+              18.5,
+              -3.744409195091209
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:d57d31bf800b82e242a3266b48a85a61cbdce9337ab4dfc0315b0a5dc2c9b96c",
+          "camera": {
+            "eye": [
+              -35.506833523768435,
+              50.5,
+              -41.89588014489484
+            ],
+            "look": [
+              9.92180203043175,
+              16.5,
+              -1.2481363983637364
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:1da7483de88ad828332cf658831d6241d7557ec230ee2b4b23fd6252ea0cc9ca",
+    "features": [
+      "way 60393486",
+      "way 60393497",
+      "way 60393508",
+      "way 60856562",
+      "way 128454313",
+      "way 128460984",
+      "way 161420156",
+      "way 161420160",
+      "way 161420175",
+      "way 161420176",
+      "way 161420178",
+      "way 161420183",
+      "way 161420185",
+      "way 161420186",
+      "way 161420190",
+      "way 161420192",
+      "way 161420195",
+      "way 161420196",
+      "way 161420199",
+      "way 161420200",
+      "way 161420205",
+      "way 161420206",
+      "way 161420208",
+      "way 161420212",
+      "way 161420225",
+      "way 161420227",
+      "way 161420228",
+      "way 226054068",
+      "way 226054069",
+      "way 226054070",
+      "way 1078305949",
+      "way 1374681352",
+      "way 1374689561",
+      "way 1374689562",
+      "way 1374689563",
+      "way 1374689564",
+      "way 1374689566",
+      "way 1374689567",
+      "way 1374689569",
+      "way 1375842876",
+      "way 1375842882"
+    ],
+    "base": 10.5,
+    "baseR": 10.5,
+    "structure": 10.5,
+    "contacts": [
+      {
+        "maxGap": -0.49996912479400635,
+        "half": -1,
+        "probes": 99,
+        "below": 99,
+        "maxEmbed": 1.7015552759080492,
+        "minY": 8.800000190734863
+      },
+      {
+        "maxGap": -0.3999687433242798,
+        "half": 1,
+        "probes": 225,
+        "below": 225,
+        "maxEmbed": 1.7138932400964677,
+        "minY": 8.800000190734863
+      }
+    ],
+    "planetGaps": [
+      -1.7138932400964677,
+      -1.699968934059143,
+      0.020031332969665527
+    ],
+    "regionalGaps": [
+      -1.7244146111021337,
+      -1.699968934059143,
+      0.020031332969665527
+    ],
+    "grades": [
+      {
+        "name": "temple-church",
+        "hash": "sha256:6801b784692f23c5ed6663aca1f22cf2284102a5d9aadb55504f81d815a95f00"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16373-10895",
+      "hash": "sha256:176be1faac756c84749312ea0d83867bde5c7fc6069fa2e27889909cd83b5174"
+    },
+    {
+      "path": "hd-15-16374-10895",
+      "hash": "sha256:c8af7ed586e16d45cbda0e0ac7f0449f33186bf61ccfed98afa527f8ce365e59"
+    },
+    {
+      "path": "world-13-4093-2723",
+      "hash": "sha256:f9f75a5eb415dcfb2d4ec04ae904684721af570b078dac8855526aa7766995eb"
+    },
+    {
+      "path": "terrarium-14-8186-5447",
+      "hash": "sha256:476699b28b004c929befec460c3f671a0424ddfdb6a427bdd81707159c2e86cf"
+    },
+    {
+      "path": "terrarium-14-8187-5447",
+      "hash": "sha256:93a22f1ca041116d06c92616e2d59ac9cfd5b3e96758eba47dac6781b12d979c"
+    }
+  ],
+  "notes": "The round church sits west of the rectangular hall. Nearby buildings mask portions of the east gables and the rotunda in two detail views. The entrance porch and buttresses remain clear on the south. All 324 low samples meet both surfaces."
 }

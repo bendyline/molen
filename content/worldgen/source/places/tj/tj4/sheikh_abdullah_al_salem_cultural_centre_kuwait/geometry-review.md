@@ -1,11 +1,5 @@
-# Sheikh Abdullah Al Salem Cultural Centre exterior review
+# Museum campus
 
-The linked museum masses and repeating shade trusses mark the covered promenade. Limestone, glass and bronze screens keep each pavilion legible. Heights and connecting paths are approximate.
+Keep six main gallery envelopes inside the three bands of light roofs between the mapped paths, with a pair of smaller supporting volumes on the shorter flanking patches. Allow one pixel of uncertainty at roof edges. Use about 20 m exposed gallery height, pale masonry, bright metal roofs and cool dark glazing. Use a covered walk 200 m long, estimating the curve and support spacing from the available width between the ranges. Three generic raised bridges connect paired halls. No commercial image, photograph or plan informed this reconstruction.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:5c817dc3367e96cdaf795f8558409552aead90657eda16c91dd7217fadcfb72f
-
-Staged runtime hash sha256:87d2c3f514db367a46ade273d6c01284bd7ed4cc2c67400ca2666846e2aab437
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The museum precinct is mapped as one oversize OSM building on way 923824637 including the car park. The attraction node sits at the south arrival loop, outside the main halls. +Z points toward that loop. Use the long east side and footpaths to orient the six main halls, two smaller blocks and covered walk within the bright roof bands seen on Sentinel-2. Hall use, detailed shapes and roof heights are estimates. Leave the car park, lane, paths, fountain and neighboring buildings intact. Use the approximate central walkway elevation of 9 to 10 m shared by the world and regional terrain grids. Grade the canopy bearings and gallery thresholds only. Keep the southern vehicle loop, eastern fountain and perimeter at native grade. The gallery foundations extend downhill to 3.4 m. The foundation reaches 6.16 m below the approach. The closest western path limits the northwestern gallery. The eastern fountain is outside the grade.

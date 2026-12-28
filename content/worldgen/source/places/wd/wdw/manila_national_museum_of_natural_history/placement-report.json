@@ -5,26 +5,88 @@
   "sourceHash": "sha256:b830732159a88400dd3b5a0934875acf8f9e9b0ca59b0a72e4d7b8d6410741ee",
   "runtimeHash": "sha256:e2ff359c902bc0025edc4918795308753dd8ba952065ef3bf1b0de489b91227e",
   "placementHash": "sha256:e799e9cfd4c6450c8526757610c43ede061dc1cf4f49fd20d97c0c35f580ab06",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "manila.national.museum.natural.history",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "manila.national.museum.natural.history",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -143.1,
-    "baseElevation": 11.2,
-    "groundAtAnchor": 11.1,
+    "headingRadians": -2.4971891472193097,
     "siteGrades": [
+      "National Museum of Natural History, Manila — level ground beneath the building",
       "Manila National Museum of Natural History Agrifina stair apron",
       "Manila National Museum of Natural History enclosed courtyard"
     ],
-    "planM2": 5640,
-    "footprint": {
+    "siteGradeHash": "sha256:597db9979e42edca1fa9b179a39387789b98b1ce71dd11fd0d616e086616423a",
+    "sizeMeters": 216,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 11.2,
+      "regionalBaseMeters": 11.2,
+      "vertices": 347,
+      "planetGapMeters": [
+        -10.808,
+        -6.295,
+        0.241
+      ],
+      "regionalGapMeters": [
+        -10.256,
+        -6.295,
+        0.241
+      ]
+    },
+    "after": {
+      "baseMeters": 11.2,
+      "regionalBaseMeters": 11.2,
+      "vertices": 347,
+      "planetGapMeters": [
+        -6.319,
+        -6.3,
+        0.241
+      ],
+      "regionalGapMeters": [
+        -6.319,
+        -6.3,
+        0.241
+      ]
+    },
+    "apronGapMeters": [
+      0.227,
+      0.24,
+      0.241
+    ],
+    "otherGapMeters": [
+      -6.319,
+      -6.308,
+      0.05
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.873,
       "modelOutsideMapped": 0.13,
@@ -55,58 +117,70 @@
           "covered": 0.04
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185440178301,
-        "osm": "way/1068089469",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 13
-      },
-      {
-        "id": 35184691013580,
-        "osm": "way/318924748",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 13
-      },
-      {
-        "id": 35184400877262,
-        "osm": "way/28788430",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 13
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -6.29,
-      "gapP95": 0.22,
-      "gapMax": 0.24,
-      "zeroMin": -4.52,
-      "zeroP50": 0.01,
-      "zeroMax": 3.72,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 11.2,
-      "groundAtAnchor": 11.1,
-      "gapP50": -6.28,
-      "gapMax": 0.24,
-      "zeroMin": -3.98,
-      "zeroP50": 0.02,
-      "zeroMax": 3.96,
-      "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade at the level of the front paving, 11.2 m. The model covers relation 4654295 and the canopy way 795990980 completely, no generic building stays inside, and nothing floats. The two mapped step ways run up the real stairs, and service way 28788430 ends in the Kalaw entrance block. The open terrain is wrong beside the graded forecourt: it rises 3 m at the Kalaw side, up to 4.5 m at the rear, and falls up to 3.7 m along the southeast wall, while photographs show level ground at the front and at the Kalaw entrance, whose arch of 3.45 m is now mostly buried."
+  "capture": {
+    "fixtureHash": "sha256:ab047d2fe756f68d661113590ab25834fd1d8dd9f6abe0bbfe9eea6307d04dfc",
+    "sourceTiles": [
+      {
+        "path": "world-13-6849-3760",
+        "hash": "sha256:5f04efe7f6f1680e72026d747cb4851744cd76120dc2e31071f226475c4ba9cc"
+      },
+      {
+        "path": "world-13-6848-3760",
+        "hash": "sha256:31949e7539d109b2200055dbe2396f623e3dd36de3973fb1e2ea0ad93b83bc2b"
+      },
+      {
+        "path": "hd-15-27395-15041",
+        "hash": "sha256:5a007b5ffdf3af52d1f143968fe80d8fec9ca465bbb2de42aa10cb0ea7e56832"
+      },
+      {
+        "path": "hd-15-27395-15042",
+        "hash": "sha256:8948f64c6c5af2254e144f17363536f3cfd7e19cc661eb50d89adff9c00aff8c"
+      },
+      {
+        "path": "hd-15-27396-15041",
+        "hash": "sha256:462c5b3319b4e719d90644aaba9d564e9b5ccf4777ac06b1a97a648b9eb0789c"
+      },
+      {
+        "path": "hd-15-27396-15042",
+        "hash": "sha256:1cfb3e518f693a4a9e0b4b16ebc87c66a5b3edf32f5b35017162c094add258da"
+      },
+      {
+        "path": "14-13697-7520.png",
+        "hash": "sha256:3b0d40e8c5b2c9f8d316ae9ac7c308705bec784a0b8c1e233a0eddb2516f838d"
+      },
+      {
+        "path": "14-13698-7520.png",
+        "hash": "sha256:444a45d43b1833b1be4d620b567f5c9babe69f61102ade9391fd6b43c9b22983"
+      },
+      {
+        "path": "14-13697-7521.png",
+        "hash": "sha256:b24d066fc876ef5a3435a91df0aac3d17040a5681c68cf789d8046aafd254cc5"
+      },
+      {
+        "path": "14-13698-7521.png",
+        "hash": "sha256:d170b0dd808e405e4d473551a8129cd250e264458dd62e0c84a9c062e4f1519e"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:6df1a37e2a0d48047eabc948939651ebfbdeaf996839c3fe4b11c7fb91c4d022"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:33e9202083801c798cd68bf18e77496e0acf7f99ae86bcdad9175b255c192e6f"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:493fcce8c923e404bfbeaf20233612fdd135852caaced3cc7203f5c97e8c1990"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:08b0fa4adb32f5e9fa5fa832a5c06547e2e6868e409572cd459bcb2d5f64db15"
+      }
+    ]
+  },
+  "notes": "The dome sits within relation 4654295 and the front stairs face Agrifina Circle. The corrected surface exposes the Kalaw entrance arch and keeps the stair approach intact. The thin paving in apron() is deliberately lifted 0.24 m to clear the 0.18 m land cover. Both existing finishing grades remain in place."
 }

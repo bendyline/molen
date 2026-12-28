@@ -292,7 +292,8 @@ function gradeWall(out, ring, y, color, outerOnly, lod) {
     if (outerOnly && i < 5) continue;
     const edge = line(b, a),
       { p, normal, uv, length } = edge;
-    const base = ([u, v]) => Math.min(floor - 0.32, field(u, v) - 0.52);
+    // The planet terrain falls up to 1.8 m below the original foot on the southeast.
+    const base = ([u, v]) => Math.min(floor - 0.32, field(u, v) - 0.52) - 2.3;
     face(
       out,
       lod === 0 ? 'brick' : 'foundation',

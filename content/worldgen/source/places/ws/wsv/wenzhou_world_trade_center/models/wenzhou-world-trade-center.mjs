@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
@@ -19,27 +20,26 @@ const stone = rgb('bab6a9'),
   ground = rgb('a4a49a'),
   edge = rgb('9ba6a3');
 const outline = [
-  [-0.72, 0.96],
-  [0.61, 0.96],
-  [0.93, 0.72],
-  [1, 0.29],
-  [0.88, -0.69],
-  [0.53, -0.95],
-  [-0.66, -0.94],
-  [-0.91, -0.66],
-  [-1, 0.55],
+  [-0.8, 1],
+  [0.8, 1],
+  [1, 0.8],
+  [1, -0.8],
+  [0.8, -1],
+  [-0.8, -1],
+  [-1, -0.8],
+  [-1, 0.8],
 ];
 const floors = [
-  [31.51, 30.0, 25.8, 0, -0.6],
-  [79, 29.8, 25.8, 0.6, -0.1],
-  [142, 28.6, 24.83, 1.3, -0.6],
-  [194, 27.88, 24.22, 2.16, -0.7],
-  [229, 26.92, 23.7, 2.75, -0.85],
-  [244, 25.7, 23.2, 3.3, -0.9],
-  [259, 22.92, 20.19, 4.7, -0.72],
-  [277, 14.7, 15.2, 6.3, 0.15],
-  [291.6, 8.9, 10.69, 8.2, 1.4],
-];
+  [31.5, 24, 24],
+  [88, 24, 24],
+  [145, 24, 24],
+  [202, 24, 24],
+  [250, 23.8, 23.8],
+  [267, 23, 23],
+  [280, 20, 20],
+  [292, 15.8, 15.8],
+  [305, 8, 8],
+].map((v) => [...v, 0, 0]);
 function panelPoint(i, stage, u) {
   const [y, w, d, cx, cz] = stage;
   const a = outline[i],
@@ -50,7 +50,7 @@ function mass(out, detail) {
   const nx = detail === 'master' ? 11 : detail === 'district' ? 6 : 2;
   const ny = detail === 'master' ? 8 : detail === 'district' ? 2 : 1;
   for (let i = 0; i < outline.length; i++) {
-    const narrow = i === 1 || i === 2 || i === 4 || i === 6 || i === 8;
+    const narrow = i % 2 === 1;
     const n = narrow ? Math.max(1, Math.floor(nx / 2)) : nx;
     for (let row = 0; row + 1 < floors.length; row++) {
       const a = floors[row],
@@ -69,12 +69,10 @@ function mass(out, detail) {
           const color = glass[(i + Math.floor(k / 3) + (row >= 6 ? 1 : 0)) % 5];
           tri(out, 'glass', p, q, r, color);
           tri(out, 'glass', p, r, v, color);
-          if (detail === 'master' && !narrow && k % 5 === 0 && j % 4 === 0)
-            beam(out, 'rail', p, q, 0.15, 0.12, edge);
         }
       }
       if (detail !== 'skyline') {
-        const part = detail === 'master' ? [0, 0.5, 0.99] : [0, 0.99];
+        const part = detail === 'master' ? [0, 0.25, 0.75] : [0];
         const color = spines[(i + 1) % 4];
         for (const u of part)
           beam(
@@ -92,8 +90,8 @@ function mass(out, detail) {
 }
 function crown(out, detail) {
   const low = floors.at(-1);
-  const high = [303.8, 4.2, 6.1, 9.8, 2.3],
-    tip = [12.733, 321.9, 4.36];
+  const high = [313, 4, 4, 0, 0],
+    tip = [0, 321.9, 0];
   for (let i = 0; i < outline.length; i++) {
     const a = panelPoint(i, low, 0),
       b = panelPoint(i, low, 1),
@@ -115,41 +113,40 @@ function crown(out, detail) {
       );
     }
   }
-  const spine = [
-    [-17.8, 31.5, 25.08],
-    [-17.76, 144, 24.07],
-    [-17.43, 239.8, 23.15],
-    [-15.05, 261, 20.28],
-    [-8.3, 284, 14.8],
-  ];
-  for (let i = 0; i + 1 < spine.length; i++)
-    beam(out, 'rail', spine[i], spine[i + 1], detail === 'skyline' ? 0.77 : 1.32, 1.41, spines[0]);
+  for (let i = 0; i < outline.length; i += 2)
+    for (let j = 1; j < floors.length; j++)
+      beam(
+        out,
+        'rail',
+        panelPoint(i, floors[j - 1], 0.5),
+        panelPoint(i, floors[j], 0.5),
+        1.32,
+        1.46,
+        spines[0],
+      );
 }
 function base(out, detail) {
-  abox(out, 'base', [-42.6, 0, -36.7], [42.6, 1.16, 37.8], ground);
-  abox(out, 'wall', [-41.7, 1.16, -35.1], [40.8, 27.8, 35.21], stone);
-  abox(out, 'wall', [-36.1, 27.79, -30.71], [36.3, 32, 29.76], stone);
-  abox(out, 'roof', [-41.69, 27.78, -34.95], [40.51, 28.1, 35.06], edge);
-  const n = detail === 'master' ? 23 : detail === 'district' ? 13 : 7;
-  for (let i = 0; i < n; i++) {
-    const x = -39 + (i * 78) / n,
-      X = x + 78 / n;
-    for (const [y, Y] of [
-      [1.16, 9.68],
-      [11.84, 18.69],
-      [20.62, 24.57],
-    ]) {
-      quad4(out, 'glass', [x, y, 35.27], [X, y, 35.27], [X, Y, 35.27], [x, Y, 35.27], glass[i % 5]);
-      if (detail !== 'skyline') beam(out, 'rail', [x, y, 35.31], [x, Y, 35.31], 0.17, 0.21, edge);
+  abox(out, 'base', [-25, -6, -34], [29, 6, 34], ground);
+  abox(out, 'wall', [-24.8, 6, -33.8], [28.8, 31, 33.8], stone);
+  abox(out, 'roof', [-25, 31, -34], [29, 31.5, 34], edge);
+  const n = detail === 'master' ? 18 : detail === 'district' ? 8 : 1;
+  for (const [y, Y] of [
+    [6, 13],
+    [15, 21],
+    [23, 29],
+  ])
+    for (let i = 0; i < n; i++) {
+      const x = -24 + (52 * i) / n,
+        X = -24 + (52 * (i + 1)) / n;
+      quad4(out, 'glass', [x, y, 33.85], [X, y, 33.85], [X, Y, 33.85], [x, Y, 33.85], glass[i % 5]);
+      if (detail !== 'skyline') beam(out, 'rail', [x, y, 33.85], [x, Y, 33.85], 0.18, 0.2, edge);
     }
-  }
-  abox(out, 'wall', [-24, 10.02, 34.97], [24, 11.23, 38.53], stone);
 }
 function make(out, detail) {
   base(out, detail);
   mass(out, detail);
   crown(out, detail);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

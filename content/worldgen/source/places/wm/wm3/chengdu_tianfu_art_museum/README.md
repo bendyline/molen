@@ -1,5 +1,5 @@
 # Chengdu Tianfu Art Museum
 
-Original medium-fi model of the Yinggui Lake gallery. The pale petal roof descends over a blue glazed exhibition range. A planted rear volume and open central court reflect the architect's relationship between the galleries and garden.
+A low white metal roof undulates over dark gallery walls, opening into broad petals at the edge of Yinggui Lake.
 
-The proposed lake-facing heading uses a cross-lake geotag. Native shoreline, foundations and grading remain pending.
+See [geometry](geometry-review.md), [authoring details](authoring.json) and [open sources](reference-rights/sources.json).

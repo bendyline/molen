@@ -6,48 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.94101718286436,
-    "latitude": 18.51682459599253
+    "longitude": 73.94054350302522,
+    "latitude": 18.517660029206763
   },
   "visualBrief": [
-    "Pair of residential high-rises with 43 and 45 floors and light projecting balcony bands",
-    "Slim bridge between the towers on floor 23",
-    "Shared podium below the pair"
+    "A tall northern crest above the cascading southern terraces of the Gateway Tower 100 wing in Pune.",
+    "Bevelled light concrete balcony bands frame recessed cool glass and a low screened crown."
   ],
   "sourceFacts": {
     "heightMeters": 148,
-    "secondTowerHeightMeters": 145,
-    "floors": [
-      43,
-      45
+    "registration": "P52100000380",
+    "developerStoreys": 45,
+    "osmLevelRange": [
+      1,
+      35
     ],
-    "bridgeFloor": 23,
-    "towers": 2,
-    "registration": "P52100000321"
+    "towerNumber": 100
   },
   "actualBounds": {
     "min": [
-      -51,
-      0,
-      -16.700000762939453
+      -59,
+      -2,
+      -11
     ],
     "max": [
-      51,
+      66,
       148,
-      16.899999618530273
+      13
     ]
   },
   "size": [
-    102,
-    148,
-    33.60000038146973
+    125,
+    150,
+    24
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces west-southwest across the western access drive",
+    "origin": "Terrain at the anchor, 2 m above the bottom of the plinth"
   },
-  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior based on the stepped OSM envelope, published dimensions and public Copernicus data.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -73,18 +71,26 @@
   ],
   "referencePages": [
     "https://awards-api.skyscrapercenter.com/complex/2519",
-    "https://amanora.com/blog/7-things-you-should-know-about-amanora-gateway-towers/"
+    "https://amanora.com/blog/7-things-you-should-know-about-amanora-gateway-towers/",
+    "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000380",
+    "https://amanora.com/blog/make-way-for-gateway-s-new-towers/",
+    "https://www.openstreetmap.org/way/675214085",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2018/4/S2A_43QCA_20180405_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2020/2/S2A_43QCA_20200224_1_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2024/6/S2A_43QCA_20240602_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2026/3/S2B_43QCA_20260319_0_L2A/TCI.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/CA/2026/12/S2B_43QCA_20261224_1_L2A/TCI.tif"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.94101718286436,
-      18.51682459599253
+      73.94054350302522,
+      18.517660029206763
     ],
-    "heading": 0,
+    "heading": -1.419,
     "groundModelY": 0,
-    "source": "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000321",
-    "note": "The original pair plan places Tower 99 west of Tower 98 and shows the open pool side along the pair. The model faces the provisional south courtyard, approximately ±30 degrees."
+    "source": "https://www.openstreetmap.org/way/675214085",
+    "note": "The published registration point of Tower 100 (P52100000380) falls within the stepped wing mapped as OSM way 675214085. Use its long axis and approximate centre. Represent this wing only. The separate registration for 98 and 99 is south of here. The southern end recedes as the building rises, with heights estimated from the published 45 storeys and the OSM level sequence."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -237,76 +243,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Heights, floors and the bridge floor are published. The outline, the balcony bands and the stepped tops are estimates without an open picture.",
-    "The developer writes that the towers have different shapes and form an arch; the model shows two similar slabs.",
-    "No open map names the towers, so the position is the registered point of the project and the record stays a draft."
+    "The model covers the registered Tower 100 wing of Amanora Gateway Towers. The lower buildings, including 98 and 99, retain their ordinary map geometry. No open control locates the far end of the developer’s advertised sky bridge.",
+    "The 26 mapped parts end at 35 levels, the developer describes 45 storeys, and the filing lists 46 floors. Normalize the stepped profile to 45 above-ground floors including a broad base. Treat 148 m as an approximate height from the published complex range of 145 to 150 m.",
+    "Muted concrete, blue-grey glazing, painted rails and regular bays are generic estimates. The tower is bright compared to the shaded strip in Sentinel-2 data. No open close-up resolves the balcony pattern, colours, upper setbacks or roof equipment."
   ],
   "qaCameras": [
     {
-      "name": "south-pair",
+      "name": "terrace-profile",
       "position": [
-        185,
-        72,
-        215
+        145,
+        95,
+        227
       ],
       "lookAt": [
-        0,
-        70,
+        -8,
+        61,
         0
       ],
-      "fov": 46
+      "fov": 47
     },
     {
-      "name": "north-crowns",
+      "name": "north-crown",
       "position": [
-        -150,
-        185,
-        -185
+        -114,
+        162,
+        -119
       ],
       "lookAt": [
-        0,
-        78,
+        -43,
+        107,
         0
       ],
       "fov": 48
     },
     {
-      "name": "balcony-and-link",
+      "name": "terrace-bays",
       "position": [
-        42,
-        80,
-        72
+        28,
+        72,
+        47
       ],
       "lookAt": [
-        0,
-        74,
-        0
+        -8,
+        60,
+        10
       ],
-      "fov": 53
+      "fov": 47
     },
     {
       "name": "podium",
       "position": [
-        34,
-        14,
-        66
+        80,
+        8,
+        68
       ],
       "lookAt": [
-        4,
-        16,
+        39,
+        17,
         0
       ],
-      "fov": 56
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 19492,
-    "vertices": 38248,
+    "triangles": 16988,
+    "vertices": 33256,
     "materials": 5,
-    "bytes": 1614048,
-    "sha256": "sha256:d602761015e6bd1db053b6437915f57fd9d15340f8e768923dcafedcd1d1b2a0"
+    "bytes": 1404256,
+    "sha256": "sha256:33069773ccfe14445363916c57ff1b7449d045fd0d8103762a71b51cbe4107af"
   }
 }

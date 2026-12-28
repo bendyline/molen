@@ -1,0 +1,299 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.miyahara_eye_hospital_taichung",
+  "inputHash": "sha256:f29497e92a93f2954858e5da6e3c5f98b12956cb45db3f03e426cd14a95c0b15",
+  "sourceHash": "sha256:7c41ba29c23add8df616b6a6cdc23dc187675276e3ac4298646e589509107ee1",
+  "runtimeHash": "sha256:07d86c7601f35ef5356a91dbfe0ded1984ab20126acbf7577b27abd6f337d1dd",
+  "placementHash": "sha256:7712a02b98f1825c83ca21c14dc7a0e6c95aa510dae913d5df740e8c05cfc6c8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "miyahara.eye.hospital.taichung",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "miyahara.eye.hospital.taichung",
+    "title": "Miyahara former eye hospital",
+    "asset": "molen.worldgen.structure.miyahara_eye_hospital_taichung",
+    "anchor": [
+      120.68356990814209,
+      24.137851663465256
+    ],
+    "heading": -0.7392770475637669,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "elevation": 75.25,
+    "minLevel": 15,
+    "bounds": [
+      120.68342,
+      24.137735,
+      120.68388,
+      24.13816
+    ],
+    "mapIdentity": {
+      "osmFeature": "way/654378518",
+      "names": [
+        "宮原眼科",
+        "Miyahara",
+        "Miyahara Eye Hospital"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/654378518",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.8229,
+          2.3392
+        ],
+        [
+          -7.74,
+          -28.7098
+        ],
+        [
+          4.2105,
+          -28.5439
+        ],
+        [
+          4.323,
+          -14.266
+        ],
+        [
+          -2.807,
+          -14.4023
+        ],
+        [
+          -2.8307,
+          -5.5311
+        ],
+        [
+          4.7021,
+          -5.7621
+        ],
+        [
+          4.7139,
+          2.3392
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "The outline of OpenStreetMap way 654378518, which carries the name 宮原眼科 and stands at Zhongshan Road no. 20."
+    },
+    "note": "The long brick wall follows the mapped outline on Luchuan East Street. The chamfered entrance corner and the low walls on Zhongshan Road stand beyond the mapped outline, which leaves them out. Laser heights give the street at 75.2 to 75.3 m; the terrain of the map is about 13 m higher here."
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. For a bridge the road test runs the Earth replacement function on decoded Protomaps roads and lists the clipped approach heights and coordinates. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See reference-rights/sources.json or reference-observations.json for this structure. The Qualla, Protomaps and Mapzen Terrarium data credits are in the introduction to worldgen/source/placement-reviews/reference-rights/japan-2026-12-26.md.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d3a79bcdad3ce3fb11de8efbab95459e53840511e1ccfd571118308c0920b18d",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bc17f50b3e90ab49f4b30114877e91c333a1482acee0b0a6557e325d367167bf",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:ec489cbe8b6bd9a5696a5be9e9e47ea38097c76f93d4e9e181cfdfad759c4a51",
+          "camera": {
+            "eye": [
+              0,
+              3575.25,
+              0
+            ],
+            "look": [
+              0,
+              80.97,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:1dc5251abc228c92a37ae30baecf30ce2b7c286251e70f2c01b2e4b92cb8033b",
+          "camera": {
+            "eye": [
+              -53.004415963844735,
+              143.8042,
+              149.05906921006758
+            ],
+            "look": [
+              0,
+              80.97,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cfcc4fe66f9aa4b5fbdd4b27cf0305b2a678d40ae018be0df1153f66a129d5cd",
+          "camera": {
+            "eye": [
+              53.004415963844735,
+              143.8042,
+              -149.05906921006758
+            ],
+            "look": [
+              0,
+              80.97,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b9e3277c2086a11dba2167dbfca8277f8030a37b518b4d67bfd2312a421a3004",
+          "camera": {
+            "eye": [
+              -32.42712115107627,
+              76.95,
+              2.912355378971096
+            ],
+            "look": [
+              -0.49988189384012083,
+              81.65,
+              -3.162296332131259
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:154496e3bb49f05d74c8c70f6ab17ab0c4b16ce573e2c478848f9b3ca7e07960",
+          "camera": {
+            "eye": [
+              -16.08315660359376,
+              76.95,
+              4.2815970927071545
+            ],
+            "look": [
+              -5.611717614859897,
+              78.25,
+              1.1084337648552283
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4f9130bdfddfd4909bd6604ccb7511e7f293e6206439be84ea23d24f5519c3d9",
+          "camera": {
+            "eye": [
+              -3.0427593509154676,
+              80.25,
+              -35.25254055429787
+            ],
+            "look": [
+              3.042759359235605,
+              81.25,
+              -10.758327727011485
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b1c27823cf2172424ccd44bf261a611e1253980404cec48f9129d7a9b752acea",
+          "camera": {
+            "eye": [
+              -4.346799086999477,
+              77.25,
+              28.515001976104795
+            ],
+            "look": [
+              2.9558233751659784,
+              82.25,
+              2.6950154312772314
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:9a757dc9f09d9162806a26d220cb118d97dc2768215d16861660f29ba04bd46c",
+          "camera": {
+            "eye": [
+              50.59674131410014,
+              99.25,
+              -7.998110301441933
+            ],
+            "look": [
+              8.82400213762319,
+              81.25,
+              -8.193716267678626
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      "way/654378518 v5"
+    ],
+    "base": 75.25,
+    "baseR": 75.25,
+    "structure": 75.25,
+    "contacts": [
+      {
+        "maxGap": -2.7999879121780396,
+        "half": -1,
+        "probes": 48,
+        "below": 48,
+        "maxEmbed": 2.7999879121780396,
+        "minY": 72.44999694824219
+      },
+      {
+        "maxGap": -2.7999879121780396,
+        "half": 1,
+        "probes": 15,
+        "below": 15,
+        "maxEmbed": 2.7999879121780396,
+        "minY": 72.44999694824219
+      }
+    ],
+    "planetGaps": [
+      -2.7999879121780396,
+      0.000015139579772949219,
+      0.06001269817352295
+    ],
+    "regionalGaps": [
+      -2.7999879121780396,
+      0.000015139579772949219,
+      0.06001269817352295
+    ],
+    "grades": [
+      {
+        "name": "Former Taichung railway station — level ground beneath the building",
+        "hash": "sha256:64aa9aa920742940e5a82735ee7d0b3852585b82fed3baa9f8e278e888415a3a"
+      },
+      {
+        "name": "Miyahara arcade at Zhongshan Road",
+        "hash": "sha256:59a09a50e2d222ea3b428a0fb36f8a9cbd2c80e1c2b7e90aa1398e34c3f54e3f"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-27368-14118",
+      "hash": "sha256:cb9f15ec96c6e9f3bf4dedcd90f550e9eac976fc74163acbefdd3e30962fa113"
+    },
+    {
+      "path": "world-13-6842-3529",
+      "hash": "sha256:eb79a4cf0e10ff32a8db89789b71afb2d664e14e8554cfe530c5e561f0fe0d05"
+    },
+    {
+      "path": "terrarium-14-13684-7059",
+      "hash": "sha256:9931094bdeb6e41116fd88001889bdcfb643652d3936bf5cb5eac13fad4027ec"
+    }
+  ],
+  "notes": "The long face along Luchuan East Street terminates in the chamfer on the Zhongshan Road crossing. Its recessed doorway and pale lintel extend past the mapped wall. NASA ATL03 places the street at 75.2 to 75.3 m. The local correction to 75.25 m reveals the arcade and the pale doorway. All 63 low probes now reach both grids with 2.8 m of foundation cover. The neighboring buildings remain separate."
+}

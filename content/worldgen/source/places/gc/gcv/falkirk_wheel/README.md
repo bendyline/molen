@@ -24,3 +24,11 @@ The rotating boat lift that joins the Forth and Clyde Canal to the Union Canal: 
 - Heights of the piers and shapes of the arms are read from photographs, not surveyed.
 - Pipes, bolts, stairs and the machinery behind the gates are left out; lettering on the sign is three plain bars.
 - The World's elevation is much smoother than the real hillside, so the ground is levelled at both basins and the upper basin is drawn by the model.
+
+The standalone scene lowers the heightmap to 6.8 m below the water datum inside the authored dock outline to clear the turning arms. This allows 0.2 m below the model base. The placed and medium-fi views use the original terrain with the model opening applied directly.
+
+## Review terrain
+
+The 513 by 513 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Falkirk Wheel lower basin and Falkirk Wheel upper basin. The grid follows the model axes and measures metres relative to 45 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.

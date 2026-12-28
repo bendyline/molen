@@ -6,14 +6,14 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 91.82659,
-    "latitude": 22.334992
+    "longitude": 91.82651133482733,
+    "latitude": 22.33502703429633
   },
   "visualBrief": "The old Battali terminal presents a long two-storey red-brick façade, low ground arches, narrow upper windows, roof turret and end blocks.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the inferred Station Road frontage. The long dimension follows the broad east-west rail corridor.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces north-northeast toward Station Road. +X follows the rear wall westward.",
+    "origin": "Local grade at the placement anchor."
   },
   "sourceFacts": {
     "publishedLengthMeters": 56.24,
@@ -22,26 +22,86 @@
     "drawingDate": "1896-11-07",
     "inventoryId": "BD-B-10-102"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry fitted to OpenStreetMap outlines and the open photographs recorded in reference-rights/sources.json.",
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File:Chittagong_Battali_Railway_Station.jpg",
-    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_Chittagong.jpg",
     "https://wikipedia.cthon.io/content/wikipedia_en_all_nopic_2024-06/A/Chattogram_railway_station",
-    "https://mapcarta.com/N4634173176",
-    "https://www.wikidata.org/wiki/Q101218681",
-    "https://whc.unesco.org/en/statesparties/bd/"
+    "https://www.openstreetmap.org/way/156279926/history/5",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_Chittagong.jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_(02).jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_(03).jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_(04).jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_(05).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      91.82659,
-      22.334992
+      91.82651133482733,
+      22.33502703429633
     ],
-    "heading": 2.98,
+    "heading": 2.9265033470775075,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/4634173176",
+    "source": "https://www.openstreetmap.org/way/156279926",
     "sourceDocument": "site-reference.json",
-    "note": "The old Battali terminal is independently identified by OSM node 4634173176, Wikidata Q101218681 and a geotagged heritage photo. The map node and heritage geographic point are 28 m apart along the old building corridor. The draft uses an intermediate point and a provisional northerly frontage inferred from the roadside photo. The modern terminal locator is about 340 m east and distinct."
+    "note": "The centre of the long hall on OpenStreetMap way 156279926 is the anchor. The straight platform wall sets the axis and the projecting central tower faces north-northeast, away from the tracks. The modern station and platform sheds are separate. The base is level with the 15 m platform grade.",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15,
+    "bounds": [
+      91.82613836,
+      22.33490152,
+      91.8269009,
+      22.33522276
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          37.115,
+          4.399
+        ],
+        [
+          37.016,
+          -4.98
+        ],
+        [
+          -36.908,
+          -4.976
+        ],
+        [
+          -36.8,
+          5.358
+        ],
+        [
+          -6.01,
+          5.81
+        ],
+        [
+          -4.996,
+          11.08
+        ],
+        [
+          -1.879,
+          10.388
+        ],
+        [
+          0.226,
+          12.982
+        ],
+        [
+          3.249,
+          11.091
+        ],
+        [
+          7.471,
+          10.784
+        ],
+        [
+          7.144,
+          4.509
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Only the historic station outline on OSM way 156279926 is replaced. The platforms, sheds and the modern terminal are retained."
+    }
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -86,7 +146,7 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The asset represents the original two-storey Battali street terminal. Later platform sheds, modern station halls, rail furniture and nearby commercial structures are separate.",
-    "Published body length and breadth anchor the model. Frontages, relief, and roof profile are approximate. The exact building perimeter, center, direction and street contact need native review."
+    "The published 56.24 by 10.37 m dimensions describe a shorter body than the present mapped building. The model takes the mapped length of about 74 m including the ends, with an approximately ten metre depth. Repeated arched openings, vertical relief, central passages and octagonal turret follow the open photographs. Bay spacing, the rear elevation and roof heights remain estimates."
   ],
   "qaCameras": [
     {
@@ -150,20 +210,20 @@
     "optimize": false
   },
   "size": [
-    57.08000183105469,
-    14.920000076293945,
-    11.744999885559082
+    74.23999786376953,
+    15.100000381469727,
+    18.235000133514404
   ],
   "actualBounds": {
     "min": [
-      -28.540000915527344,
+      -37.119998931884766,
       0,
       -5.394999980926514
     ],
     "max": [
-      28.540000915527344,
-      14.920000076293945,
-      6.349999904632568
+      37.119998931884766,
+      15.100000381469727,
+      12.84000015258789
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +249,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3671,
-    "vertices": 7333,
+    "triangles": 5252,
+    "vertices": 10496,
     "materials": 5,
-    "bytes": 311292,
-    "sha256": "sha256:ef3d24970f5dacd41f54bd36cbbfe6d0eb338944b12d4dc683e30d46dbdeff47"
+    "bytes": 444140,
+    "sha256": "sha256:4e4a31d15b656c5725684404887fea08760ff3c753f07388b4cae7fdc3776d52"
   }
 }

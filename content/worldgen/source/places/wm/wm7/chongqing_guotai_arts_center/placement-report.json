@@ -1,0 +1,583 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chongqing_guotai_arts_center",
+  "inputHash": "sha256:844ab83924392855b1a9f4734f70d1199eab032ca5ae1e917b82bf0d5468cdd4",
+  "sourceHash": "sha256:a0e3d0f2f9a440d6a24b376b37ee7131e31407226e408594445e08f226a7ad93",
+  "runtimeHash": "sha256:f10da840f3e93fc1a82c00d3ebafb89dae0ab86d1517e7d01e6dddb75a69d182",
+  "placementHash": "sha256:f28a05cf5c1e90b2a831800f62852abe3baba2518cc4cc16147e720dd70ef726",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chongqing.guotai.arts.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "chongqing.guotai.arts.center",
+    "title": "Chongqing Guotai Arts Center",
+    "asset": "molen.worldgen.structure.chongqing_guotai_arts_center",
+    "anchor": [
+      106.57349,
+      29.56285
+    ],
+    "heading": 1.941024814307748,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "mapIdentity": {
+      "osmFeature": "way/412612156",
+      "names": [
+        "Cathay Arts Centre",
+        "Guotai Artistic Center",
+        "重庆国泰艺术中心"
+      ]
+    },
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/412612156",
+    "note": "Local +Z follows the red beams to the nose of the lattice over the street crossing. The theatre is entered from the lower east side, the art museum from its red portal above the stair on the plaza side. The building stands at its present place in OpenStreetMap, to which it was moved on 2 March 2026; the map tiles still show it and the shopping center beside it about 27 metres farther northeast.",
+    "elevation": 268.5,
+    "minLevel": 15,
+    "bounds": [
+      106.57263,
+      29.562278,
+      106.574289,
+      29.563384
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          48.111,
+          -24.848
+        ],
+        [
+          48.26,
+          32.052
+        ],
+        [
+          11.277,
+          68.648
+        ],
+        [
+          -50.382,
+          7.686
+        ],
+        [
+          -50.497,
+          -26.2
+        ],
+        [
+          -34.494,
+          -26.12
+        ],
+        [
+          -34.581,
+          -52.033
+        ],
+        [
+          31.994,
+          -51.911
+        ],
+        [
+          32.118,
+          -24.928
+        ]
+      ],
+      "minimumCoverage": 0.995,
+      "basis": "Removes only the mapped Guotai Arts Center (way 412612156). The first outline is its present place in OpenStreetMap, the second the place it still has in the map tiles, about 27 metres to the northeast. The shopping center beside it, the streets, the tunnels and the towers around stay on the map.",
+      "outlines": [
+        [
+          [
+            48.111,
+            -24.848
+          ],
+          [
+            48.26,
+            32.052
+          ],
+          [
+            11.277,
+            68.648
+          ],
+          [
+            -50.382,
+            7.686
+          ],
+          [
+            -50.497,
+            -26.2
+          ],
+          [
+            -34.494,
+            -26.12
+          ],
+          [
+            -34.581,
+            -52.033
+          ],
+          [
+            31.994,
+            -51.911
+          ],
+          [
+            32.118,
+            -24.928
+          ]
+        ],
+        [
+          [
+            36.9,
+            0.6
+          ],
+          [
+            54.6,
+            0.8
+          ],
+          [
+            54.8,
+            57.3
+          ],
+          [
+            17.8,
+            94.1
+          ],
+          [
+            -43.6,
+            33
+          ],
+          [
+            -43.7,
+            -0.6
+          ],
+          [
+            -27.8,
+            -0.6
+          ],
+          [
+            -27.8,
+            -26.5
+          ],
+          [
+            38.4,
+            -26.4
+          ]
+        ]
+      ]
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/412612156",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. Local +Z follows the red beams to the nose of the lattice over the street crossing. The theatre is entered from the lower east side, the art museum from its red portal above the stair on the plaza side. The building stands at its present place in OpenStreetMap, to which it was moved on 2 March 2026; the map tiles still show it and the shopping center beside it about 27 metres farther northeast."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:211bb9a661632c599c13e7f04a449e806951d2ecaf92636276a03bb3f108559f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:d7156d3078569f6e2daf1f152e723e98ad0ff8aa99a4a9e0697159e710d76e3a",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:02c6a9da1031db22b008fb2866794770ec8f0894425a5e379c501ab30be056a5",
+          "camera": {
+            "eye": [
+              87.1577910773074,
+              329.6622001647949,
+              -148.83824969195314
+            ],
+            "look": [
+              -4.164219127853028,
+              290.43,
+              2.688921644514381
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:089c5fc3562ba92f2c785b90056f36ecedc4e45d3ad65b70aec58bc80620c240",
+          "camera": {
+            "eye": [
+              0,
+              1318.5,
+              0
+            ],
+            "look": [
+              0,
+              268.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:a1976c406aab0bd4747d23aea9b718df35c1b22f6be5ff592aecf3fce93802be",
+          "camera": {
+            "eye": [
+              87.1577910773074,
+              329.6622001647949,
+              -148.83824969195314
+            ],
+            "look": [
+              -4.164219127853028,
+              290.43,
+              2.688921644514381
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:7c09312bac477c22aa1262bb5ff6457bb2d8b8450e5510789b66e0ad5b807ba7",
+          "camera": {
+            "eye": [
+              -115.88437848324959,
+              332.7348001098633,
+              157.48983712353197
+            ],
+            "look": [
+              -4.164219127853028,
+              283.8,
+              2.688921644514381
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:33f64927113091ef1b2ada356a081d94f012affa8ab328ae2d59f94a71909b0b",
+          "camera": {
+            "eye": [
+              20.513527207931066,
+              274.5,
+              63.90770846689366
+            ],
+            "look": [
+              8.002772185507814,
+              272.5,
+              34.43770662147615
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:6cdbb9247df81f2c79108a91f730576bb8e0e4c04b2eb7930210cf9a37cd20c6",
+          "camera": {
+            "eye": [
+              -102.5894629690682,
+              275.5,
+              25.872805949842043
+            ],
+            "look": [
+              -55.71329317988612,
+              280.5,
+              0.17018534618039638
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:11674b0f21dfb353b7e204f4631297fe583be13b332bed8aaa199f4456927696",
+          "camera": {
+            "eye": [
+              60.251021534973766,
+              288.5,
+              28.103636846360775
+            ],
+            "look": [
+              44.98607875911772,
+              286.5,
+              13.647443638955163
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:b6da92172d6e8189ab8b56f3f103de0ba1d9b38477ce57b596acfa25d2e436d4",
+          "camera": {
+            "eye": [
+              -36.62562200735622,
+              258.5,
+              -50.145426636676085
+            ],
+            "look": [
+              -28.456808357094452,
+              256.5,
+              -31.862361151170187
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184784700988
+    ],
+    "bottomRanges": [
+      [
+        -34.90138357081423,
+        -17.121977599666025,
+        -1.6764521326495014
+      ],
+      [
+        -33.98955267502606,
+        -17.780407237009285,
+        -1.909965191453466
+      ]
+    ],
+    "controls": [
+      [
+        -44,
+        -14,
+        -0.002,
+        0
+      ],
+      [
+        -44,
+        -5,
+        0,
+        0
+      ],
+      [
+        -44,
+        5,
+        0,
+        0
+      ],
+      [
+        -42,
+        9,
+        0.017,
+        0
+      ],
+      [
+        10,
+        -76,
+        0.995,
+        1
+      ],
+      [
+        20,
+        -76,
+        0.993,
+        1
+      ],
+      [
+        29,
+        -76,
+        0.988,
+        1
+      ],
+      [
+        44,
+        -22,
+        -16.626,
+        -16.4
+      ],
+      [
+        44,
+        -16,
+        -16.396,
+        -16.4
+      ],
+      [
+        44,
+        -10,
+        -16.184,
+        -16.4
+      ],
+      [
+        -35,
+        35,
+        14.654,
+        13.976
+      ],
+      [
+        -35,
+        38,
+        14.766,
+        13.986
+      ]
+    ],
+    "priorControls": [
+      [
+        -44,
+        -14,
+        0.373,
+        -8.396
+      ],
+      [
+        -44,
+        -5,
+        0.457,
+        -5.357
+      ],
+      [
+        -44,
+        5,
+        0.688,
+        -0.811
+      ],
+      [
+        -42,
+        9,
+        0.703,
+        0.391
+      ],
+      [
+        10,
+        -76,
+        3.22,
+        -4.461
+      ],
+      [
+        20,
+        -76,
+        3.238,
+        -4.941
+      ],
+      [
+        29,
+        -76,
+        3.336,
+        -5.953
+      ],
+      [
+        44,
+        -22,
+        -6.444,
+        -17.192
+      ],
+      [
+        44,
+        -16,
+        -6.426,
+        -16.667
+      ],
+      [
+        44,
+        -10,
+        -6.854,
+        -16.192
+      ],
+      [
+        -35,
+        35,
+        14.522,
+        6.915
+      ],
+      [
+        -35,
+        38,
+        14.749,
+        7.952
+      ]
+    ],
+    "headingRadians": 1.941024814307748,
+    "base": 268.5,
+    "baseR": 268.5,
+    "structure": 268.50000190734863,
+    "baseVertices": 2376,
+    "planetGaps": [
+      -34.90138357081423,
+      -6.269069138239047,
+      17.291854732309957
+    ],
+    "regionalGaps": [
+      -33.98955267502606,
+      -7.348273104794771,
+      17.15260956238467
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Guotai Arts Center east performance entrance",
+        "hash": "sha256:ca97193105ee9325a2105f75f706836d4738e9428b0f69acb577ef5b476726de"
+      },
+      {
+        "name": "Guotai Arts Center roof plaza and museum stair landing",
+        "hash": "sha256:c18257656bfb9f02a767c7f242715ec2d1304354e0b466d0f7f2749fe3d43367"
+      },
+      {
+        "name": "Guotai Arts Center sunken northwest forecourt",
+        "hash": "sha256:5f46169d98468cf21a63dcc1471f1fcc1b7567a3cc95192621238cf79fac290e"
+      },
+      {
+        "name": "Guotai Arts Center east public lift landing",
+        "hash": "sha256:341045e258aef6764a3a89eb982f371926f7ce05dc52274d661fdb81792c70fe"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6521-3391",
+      "hash": "sha256:6e1409ca0fd6ecc57b2d949aff3c150633cf251df45c2ed9d147117d34372220"
+    },
+    {
+      "path": "hd-15-26084-13564",
+      "hash": "sha256:6a1facdc5c4cc2730d46fee9484e9f4db096b8278b9bf84d470b63f6d220c160"
+    },
+    {
+      "path": "hd-15-26084-13565",
+      "hash": "sha256:fce26c6d3554c4fc814acfe257e8265ef7b57ad59c98c67bb18e737be63cad8f"
+    },
+    {
+      "path": "14-13042-6782.png",
+      "hash": "sha256:02fadd3f180e76b7ae42a8df5a326648e79959abd41ff9f09e0a207b3c5d224e"
+    },
+    {
+      "path": "prior-chongqing_guotai_arts_center-terrain.json",
+      "hash": "sha256:c0e12e7209db0b1881723d7849173f19388acbcc82e1f1fcd1f3d97c5184f57c"
+    },
+    {
+      "path": "vis-chongqing_guotai_arts_center-terrain.json",
+      "hash": "sha256:37d1aad376d294793926cd6ee09a1faf6d12f9c5cdb6f022e3c4cfc88359db23"
+    },
+    {
+      "path": "vis-chongqing_guotai_arts_center.json",
+      "hash": "sha256:13411ca136183bcf94bb54d3ad50a0375c7c9191efd915d825ee5cc0413526d8"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The roof follows the updated OSM nose. The archived footprint is offset about 27 m, consistent with the subsequent OSM edit, and is suppressed. Four replacement profiles use the viewer and regional heights. Stairs rise from local +1 m to the estimated fifth-floor museum at +14 m. The east approach meets local zero to 2 cm, the lower court rests within 0.51 m of its sloping pavement and the upper lift threshold has a roughly 0.1 m lip on the viewer grid. The latter sits about 0.9 m above the coarser regional surface without road adjustment. All deep footings remain buried. The nearby street cut is steep but gentler than before. Motor roads moved by at most 0.17 m in the samples. No water or neighboring structure anchors intersect the grades."
+}

@@ -1,0 +1,989 @@
+{
+  "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
+  "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+    "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5"
+  },
+  "sourceHash": "sha256:07ddd0edeca2ba3439eac71fe99c3612a950b7e008fb44f833a3b711521d2154",
+  "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 4556,
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+      "bytes": 90296,
+      "gzipBytes": 11934,
+      "triangles": 920,
+      "cpuBytes": 88932,
+      "gpuBytes": 88932,
+      "errorMeters": 10,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+      "bytes": 256320,
+      "gzipBytes": 51766,
+      "triangles": 3200,
+      "cpuBytes": 251472,
+      "gpuBytes": 251472,
+      "errorMeters": 5,
+      "drawCalls": 4
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:b70720f7c20abdfbad11844d6331a037dbe7d2e0c5b8d12b280143d85a485b74",
+      "bytes": 1253904,
+      "gzipBytes": 283824,
+      "triangles": 13668,
+      "cpuBytes": 1247904,
+      "gpuBytes": 1247904,
+      "errorMeters": 2,
+      "drawCalls": 5
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+      "bytes": 4636084,
+      "gzipBytes": 1001708,
+      "triangles": 51996,
+      "cpuBytes": 4630056,
+      "gpuBytes": 4630056,
+      "errorMeters": 0.7,
+      "drawCalls": 5
+    }
+  ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-water.terrain.json",
+      "hash": "sha256:ff4ca8a1a30a15fd12378aee5f88abdb6fe0400c808f3c7b80eb2bbb18d82a9c"
+    },
+    "heightmap": {
+      "path": "terrain-water.height.png",
+      "hash": "sha256:a64477d21912c25eb825b64ba3501984e9fcb07eb564d01613b3dc06e1b7eda9"
+    }
+  },
+  "fixtureEntities": [
+    {
+      "id": "review-bay",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0.3,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            2800,
+            0.06,
+            2800
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#608b94",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    }
+  ],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
+  "frames": [
+    {
+      "path": "medium-fi/street-noon-economy.png",
+      "hash": "sha256:0893f549139bda20b7479f3b8213c462d770e611b937089dd744aa06893a2efd",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 96886,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          731.25,
+          526.35,
+          1245
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:685db4983f74552e3af7d4f79726acaa97e8a64d96626967221df392a038098d",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 96886,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          731.25,
+          526.35,
+          1245
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:41e06f9319ca593ff0477263d184aa554bd9e98bad4d5e85eaec84abd88b5ff9",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 96886,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          731.25,
+          526.35,
+          1245
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:1b3fafef37eb8828d8fe1df94994dcc1415f8c0e978ab7990391c58074fd0685",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 96886,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          731.25,
+          526.35,
+          1245
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:bbe86c2b93b0e6095449e67ba369ea4e4578468916363717fd44ab02e21ff4f8",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 48090,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:e20c4b84da786e44ccbf1719dd27d4bedd7fae6c51a041224174d703c7fa8c78",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 48090,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:ebdd6653183f2986a4729d7d32af313c5b501a62ccc01dec57b904fa87169c68",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 48090,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:09a20e403d7321966f95bfc53383089f38b01a84665ead1aa6f68d0712491891",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 48090,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:9019069e27614e631dfab347a3fac739b4dce1df61ba8582aca4504e2ab2911d",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 45810,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          2921.25,
+          1636.35,
+          5040
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:50a2ff5539860e724051697d030d18ff542a5aad35a341b2c9f75b33fc90c2eb",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 45810,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          2921.25,
+          1636.35,
+          5040
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:ce48c100cb99f2f4d0bb719fb4446cc84ecf6748a54dac3859f69af7d6d59a72",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 45810,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          2921.25,
+          1636.35,
+          5040
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:989a09af93819c5e36be4af4b80876ff90b6c000b65b542c9a47927d8eb586de",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 45810,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          2921.25,
+          1636.35,
+          5040
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:6ef666293610bf26eb5698de477f7998e88b722f1484b27d335672ce9e355b13",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 41254,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          2921.25,
+          1636.35,
+          5040
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:2fe37dc0e195ce630295ce41c461c914c3b92434b7c17f9d67e0a4804ff5ce7d",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:3d8634b892724300b7bbbb64cd12565b8cf243290c91706f765302863c5fe838",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 45810,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:e20c4b84da786e44ccbf1719dd27d4bedd7fae6c51a041224174d703c7fa8c78",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:07dd63d06c0233e2a7de88a8f2988432a5ff437d52f99bd84b225c25c253bfa0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 48090,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:9bf161d3a50b0afe5b3de3e1af741ae1a6af78aaedc0fcfa261e9a20bbdf106b",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:b70720f7c20abdfbad11844d6331a037dbe7d2e0c5b8d12b280143d85a485b74",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 58558,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:1b23c7d3af0b99d3924d3ec756b448f1025acfdf2066542b31412633bc3e2524",
+      "state": {
+        "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
+        "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+        "lodHash": "sha256:444c2978cc5ee465b5b0251901f594e222c55cd80ffb43eba22b376c0572f549",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 96886,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.terrain.json",
+          "heightmap": "content/worldgen/source/places/wy/wy4/yi_sun_sin_bridge/terrain-water.height.png"
+        },
+        "position": [
+          1466.25,
+          1066.35,
+          2520
+        ],
+        "lookAt": [
+          11.25,
+          301.35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.english_terrace",
+        "contextScale": 15,
+        "reviewCenter": [
+          11.25,
+          136.35,
+          0
+        ],
+        "cameraFar": 9000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    }
+  ],
+  "errors": []
+}

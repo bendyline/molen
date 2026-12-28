@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tuntex_sky_tower",
-  "inputHash": "sha256:503d6c31d519f7dd5427053e85709f3dd43366f4ed1706eb701a4f2be22433bc",
+  "inputHash": "sha256:19c1921ad1cd9d90f35946b626372a15f7632f05d9ba9f49746a177ba8e4e171",
   "sourceHash": "sha256:63e7ec338f969e02744abdc139774b3a92d9d3be88a8da290896755a4b483d65",
   "runtimeHash": "sha256:91382efc79b4f66dee449e8888a48ebf5563a948be5a815db8efd6e89367ea94",
   "placementHash": "sha256:c39b7e0a8f900d72a8fb1479cfaebf4a75b20ef01279a7c7a352d5dd2aa1efde",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tuntex.sky.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tuntex.sky.tower",
     "title": "85 Sky Tower (Tuntex)",
@@ -27,23 +33,70 @@
     "source": "https://www.openstreetmap.org/way/34170948",
     "note": "Fresh OSM API on 2026-10-10 confirms exact Q337631 podium 34170948 and six unchanged separately retained parts: north/south prongs, central sill, elevated shaft, hip roof and antenna. Heading -1.245554419864 retained: native +X south-southeast along prong separation, +Z west-southwest toward the harbor. Native +X follows the long podium axis. Independent antenna 345038767 and asymmetric mapped prongs corroborate signed frame; architect harbor and aerial photos establish both open aperture and raised podium. Ground Y=0 is street entry; 13.1 m ground passage and 70–145 m upper aperture are photo/map reconstructions. Accept 2 m footprint / 1 degree reconstruction allowance. Surrounding towers, street canopy stalls and local grade are separate context. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "tuntex.sky.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "tuntex.sky.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": -71.4,
-    "baseElevation": 29.95,
-    "groundAtAnchor": 29.95,
-    "siteGrades": [],
-    "planM2": 10062,
-    "footprint": {
+    "headingRadians": -1.245554419864,
+    "siteGrades": [
+      "85 Sky Tower (Tuntex) — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:bf7f4f2e5d9b9663950d192ddf4f1918dbcbb288b36b29a4b632b30e030eebfb",
+    "sizeMeters": 270,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 29.955,
+      "regionalBaseMeters": 26.754,
+      "vertices": 56,
+      "planetGapMeters": [
+        -6.742,
+        14.645,
+        17.506
+      ],
+      "regionalGapMeters": [
+        -5.841,
+        7.072,
+        9.475
+      ]
+    },
+    "after": {
+      "baseMeters": 3,
+      "regionalBaseMeters": 3,
+      "vertices": 56,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.966,
       "modelOutsideMapped": 0.03,
@@ -92,51 +145,50 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184482130219,
-        "osm": "way/110041387",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 66
-      },
-      {
-        "id": 35184482130219,
-        "osm": "way/110041387",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 138
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 4.63,
-      "gapP95": 17.56,
-      "gapMax": 18.15,
-      "zeroMin": -11.02,
-      "zeroP50": 4.63,
-      "zeroMax": 18.15,
-      "floatingRimShare": 0.61
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 26.75,
-      "groundAtAnchor": 26.75,
-      "gapP50": 1,
-      "gapMax": 12.01,
-      "zeroMin": -13.23,
-      "zeroP50": 1,
-      "zeroMax": 12.01,
-      "floatingRimShare": 0.51
     }
   },
-  "notes": "The setting takes away the mapped tower: the podium (way 34170948, 9,692 m2), the two prongs, the raised shaft of 330 m, the roof and the mast. The model has them all in the same places, overlap 0.966 without a centre offset. The city blocks around stay, and the sidewalks through the plan pass along the podium. Pending because the terrain contains the tower and its neighbours: the base starts at 30.0 m, the ground covers the eastern side of the podium by 7 to 11 m and lies up to 18 m under the southern end and 14 m under the northwest corner, so most of the harbour front hangs in the air. The open Taiwan 20 m bare-ground model shows the whole block level at 2 to 3 m."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-6833-3567",
+        "hash": "sha256:cf5370d29e423fb2143bbd209698a006f2c4debfee84bb226b50134722de8e09"
+      },
+      {
+        "path": "hd-15-27333-14270",
+        "hash": "sha256:7af15a2803450e3a3b50ce2d8b1a8853246a81a5d2ec9b08667a8c76d2c9867d"
+      },
+      {
+        "path": "hd-15-27334-14270",
+        "hash": "sha256:17972814ad1aaa90be3f6222f0d7645094c3da16ced6ccce1340d001210a6995"
+      },
+      {
+        "path": "14-13666-7135.png",
+        "hash": "sha256:60086c21d32d06cfa13784ff6214ae45c1136a3c957f894439d4469c466efcc5"
+      },
+      {
+        "path": "14-13667-7135.png",
+        "hash": "sha256:67403c02049eabb3e887e8116e4e0add64a45c73602438755c63941ff1795662"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:d6ff85d744649b1dfd7cb9223b01ff4dab014e38180fa6f3cf980053506a646a"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:f70fd0c2a09bf6c9df805f2703e62dafde94647eb2145b18ed59e1357def0e29"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:62a0853264ba0ba12e327603a4b824bee39d54a19c9397f87aeda6024880e114"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:07ebe5117baaf6b25c7667ffced8e9b4a1e37c6c5e3d8aafd6fa0cb75cd70723"
+      }
+    ]
+  },
+  "notes": "The long podium and central shaft follow OSM way 34170948 and the mapped tower parts. In the original south view a mound covered the podium entrance. The new grade reaches the same base line on the south and north, including both ends of the arcade. Adjacent blocks remain in the plan. The low buildings west of the tower now stand clear of the original mound."
 }

@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.edificio_copan",
-  "inputHash": "sha256:ceca9246605df3ee2b0eae77eb1e7d73343855802d6a1028459183d1696ab947",
+  "inputHash": "sha256:7b563b772e35ca0ad37077794a45eef809c65a1f8626b0ae010abfb8dcab0b73",
   "sourceHash": "sha256:b345b57de6d4558582ef470ff6f65128e546bdae4ec7a7d868aaddcb5b381cff",
   "runtimeHash": "sha256:3ae3446c4fbd1ffc17afd68d5d07804d0064e0026b829e0e2bfa25485591ec19",
-  "placementHash": "sha256:2b2ec32dbff69a48df646284404ecbf64499de3f602b659d0c65b649b748fdce",
+  "placementHash": "sha256:f728710d6e22d850e8a3fbc27f37c58660359d40e08e4ab8f312ff3d37b6a8e9",
+  "reviewedBy": "Codex",
+  "reviewedOn": "2026-12-26",
+  "status": "passed",
+  "placementId": "edificio.copan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "edificio.copan",
     "title": "Edifício Copan",
@@ -14,8 +20,8 @@
       -23.546584452
     ],
     "heading": 0.390775195386,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 755,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q632566",
@@ -25,95 +31,229 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-46.6462,-23.5480,-46.6425,-23.5450",
-    "note": "Fresh raw Q632566 way 8100248 independently matches the preserved 200-point ground ring within 0.002 m rounding. Anchor [-46.644483918,-23.546584452] and heading 0.390775195386 remain fixed; native +X points ENE at 67.61 degrees and +Z SSE at 157.61 degrees. The municipal restoration record independently calls the perforated cobogo facade the south facade. Raw coordinates place rear lift and stair projections on that side, opposite the principal northern brise curve (outline indices 0–64). The conservation plan and contractor photographs confirm the separate glazed rear block, screened rear blocks, one capsule lift tower and three open stair projections. Named southwest/northwest ends in the redrawn conservation plan are not used as compass controls: their reproduced page compass has not been reconciled with the raw site. Base Y0 is approximate local grade; actual street slope remains unsurveyed. Retain 115 m and 32 residential floors from the published IBGE record as the reconstruction basis; mapped 118.44 m and 37 total levels remain separately reported, without a surveyed datum reconciliation. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh raw Q632566 way 8100248 independently matches the preserved 200-point ground ring within 0.002 m rounding. Anchor [-46.644483918,-23.546584452] and heading 0.390775195386 remain fixed; native +X points ENE at 67.61 degrees and +Z SSE at 157.61 degrees. The municipal restoration record independently calls the perforated cobogo facade the south facade. Raw coordinates place rear lift and stair projections on that side, opposite the principal northern brise curve (outline indices 0–64). The conservation plan confirms the separate rear block, the outside lift tower and the round rear stairs. Named southwest/northwest ends in the redrawn conservation plan are not used as compass controls: their reproduced page compass has not been reconciled with the raw site. Retain 115 m and 32 residential floors from the published IBGE record as the reconstruction basis; mapped 118.44 m and 37 total levels remain separately reported, without a surveyed datum reconciliation. Height fixed on 25 December 2026 at 755.0 m: the site grade \"Edifício Copan, São Paulo, streets of the centre around it\" gives the streets their surveyed heights back, 752 m at the northeast end and 758 m at the southwest corner, where both elevation data sets follow the roofs of the high-rise centre. Model zero is the floor of the shops, set 0.7 m above the street in the middle of the front; the one level floor stands in for a gallery that follows the slope."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "edificio.copan",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "edificio.copan",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 22.4,
-    "baseElevation": 787.35,
-    "groundAtAnchor": 787.35,
-    "siteGrades": [],
-    "planM2": 2747,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.942,
-      "modelOutsideMapped": 0.04,
-      "centroidOffsetM": 0.1,
-      "buildings": [
+  "method": "Checked the heading and anchor against map-frame.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. Water is omitted. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/oakland-copan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/8100248",
-          "id": 35184380189080,
-          "areaM2": 2680,
-          "covered": 0.98
-        },
-        {
-          "osm": "way/421215413",
-          "id": 35184793304245,
-          "areaM2": 2898,
-          "covered": 0.02
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9151f8761de4ddbc9c06514522c0cf22f4cd7225587f8e566fb92aa7ac0bc858",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "terrain": {
+      "fixtureHash": "sha256:bf0db6ee32b601e47b95e217726899b170aa9576db8b1b43c1a62ef252fcbbc3",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:bb1340100bc61430104c8e276aa173debcf885178599c9f51a3cdbf32617e3a9",
+          "camera": {
+            "eye": [
+              0,
+              1555,
+              0
+            ],
+            "look": [
+              0,
+              769.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:569dc439dc30c0376fc35ad2f5e3bde7d75d3b82bf43fbf8232a5384e59fe273",
+          "camera": {
+            "eye": [
+              284.81998425497534,
+              929.0222,
+              283.1133261675183
+            ],
+            "look": [
+              0,
+              769.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e7ee8f84f40f43480900c212350667c8328bec25d595f4cd58172d1cacc60648",
+          "camera": {
+            "eye": [
+              -284.81998425497534,
+              929.0222,
+              -283.1133261675183
+            ],
+            "look": [
+              0,
+              769.52,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185212097854,
-        "osm": "way/840009022",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 137
-      },
-      {
-        "id": 35185212097855,
-        "osm": "way/840009023",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 18
-      },
-      {
-        "id": 35185459738721,
-        "osm": "way/1087649889",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 9
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -11.85,
-      "gapP95": -5.5,
-      "gapMax": -4.79,
-      "zeroMin": -15.74,
-      "zeroP50": -1.25,
-      "zeroMax": 5.81,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 787.29,
-      "groundAtAnchor": 787.29,
-      "gapP50": -11.19,
-      "gapMax": -0.37,
-      "zeroMin": -21.04,
-      "zeroP50": -0.59,
-      "zeroMax": 10.23,
-      "floatingRimShare": 0
+    "detail": {
+      "fixtureHash": "sha256:e5eaf3e3f798ea97e1046e349469c811caffa959ea479d0b9f8eea14370f7636",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ba6cecc7143f2abbf26a414cf57a8d46636e2b163efd69bcf2cc7143a5bae4d4",
+          "camera": {
+            "eye": [
+              30.346369114700703,
+              759,
+              -28.724517081307724
+            ],
+            "look": [
+              16.206849517271436,
+              756,
+              -13.16579009116121
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:15386431854e757bcc2e0d34f8c357d4b3edb52577ec627124f826242bec4d11",
+          "camera": {
+            "eye": [
+              -37.42694892248011,
+              758,
+              -27.84283560189345
+            ],
+            "look": [
+              -32.96359067249128,
+              756,
+              -9.132452571814754
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2b278ec740972c9b9b9fc8c94c21ef7d92d4c244faa6b9d3b0dd08fe501079eb",
+          "camera": {
+            "eye": [
+              68.42144056430573,
+              758,
+              -28.186991168004756
+            ],
+            "look": [
+              61.297928174260804,
+              755,
+              -16.600120527970997
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f804374a5152d25afe27394efb40c6fc3abeee993b9af4b57f65f28a8e1d02cd",
+          "camera": {
+            "eye": [
+              -55.34186309166911,
+              891,
+              -144.8388007045866
+            ],
+            "look": [
+              -3.428147574487065,
+              810,
+              -8.321526555118265
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:7aeb673e6d418df994b6aacce72dff0d9b7a2fa4c3b908796d9b25650a69108e",
+          "camera": {
+            "eye": [
+              16.759832586381208,
+              779,
+              40.683018713911515
+            ],
+            "look": [
+              4.134659839684324,
+              772,
+              4.7858737979706065
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The model takes the place of the mapped block (way 8100248); the outlines overlap by 0.94 and the middles lie 0.1 m apart. The mapped base of shops beside it (way 421215413) stays and touches the model only along the edge. More than a third of the rim had hung in the air, up to 5.8 m on the published terrain and 10.2 m on the regional one. The foundation now reaches 10.6 m below the shop floor, and its lowest edge stands at least 4.8 m and 0.4 m in the ground. In the explorer the north side meets the sloping street without a gap, with up to about 6 m of plain wall under the shops. The place stays open because the ground itself is wrong: the elevation data holds the roofs of the district, 765 to 820 m, while the city's height map puts the streets here at 752 to 757 m. The northeast end therefore stands 16 m deep in the ground, 21 m on the regional terrain, with its shop floors covered. Only new ground for the whole district would mend this. Mapped neighbours hid the south and east sides from the street."
+  "checks": {
+    "frameHash": "sha256:c4e9e1382ab51d20a2d16fcb27a314dcd900f0de9f43138aa3b5db1c37a866ec",
+    "mappedBuildingIntersections": [
+      {
+        "id": 35184380189080,
+        "intersectionM2": 2669.1,
+        "coverage": 0.996,
+        "iou": 0.989
+      },
+      {
+        "id": 35184793304245,
+        "intersectionM2": 8.6,
+        "coverage": 0.003,
+        "iou": 0.002
+      }
+    ],
+    "base": 755,
+    "baseR": 755,
+    "structure": 755,
+    "contacts": [
+      {
+        "maxGap": -0.08727230189333568,
+        "half": -1,
+        "probes": 79,
+        "below": 79,
+        "maxEmbed": 12.966046470053698,
+        "minY": 744.3999996185303
+      },
+      {
+        "maxGap": -0.0366893501488903,
+        "half": 1,
+        "probes": 80,
+        "below": 80,
+        "maxEmbed": 11.79274176084732,
+        "minY": 744.3999996185303
+      }
+    ],
+    "planetGaps": [
+      -12.966046470053698,
+      -0.41172627964169806,
+      2.861613580960693
+    ],
+    "regionalGaps": [
+      -12.966046470053698,
+      -0.41172627964169806,
+      2.861613580960693
+    ],
+    "grades": [
+      {
+        "name": "Edifício Copan, São Paulo, streets of the centre around it",
+        "hash": "sha256:4df5469542af1f4247ec582b2f3d96dfd47ee19a9c93036335204fb1d0be765e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-12138-18590",
+      "hash": "sha256:3c672c756b028e8ea6cc656f51f453442ff923989d803d29b0aacb94dd50c3bf"
+    },
+    {
+      "path": "world-13-3034-4647",
+      "hash": "sha256:873f12f9eecf97008efa3e1a26d5b3e5ec3798e4367b5bd17a246a1f3de07512"
+    },
+    {
+      "path": "terrarium-14-6069-9295",
+      "hash": "sha256:0c61600c27a1fa2d475ef82d10ddb9cb55d52f5b2e059ef20ddb94e48b0cd24c"
+    }
+  ],
+  "notes": "The registered outline agrees with OSM way 8100248 at 0.989 intersection over union. Way 421215413 touches just 8.6 square metres and stays. The surveyed district grade replaces the roof-height terrain. All 159 low plan cells reach both surfaces. Low views along the curved gallery show a varying concrete sill and sloping approach, with parts of the uniform shop floor below grade. Two close views meet neighbouring facades and give no evidence for those sections. The former deep burial of whole storeys is gone."
 }
