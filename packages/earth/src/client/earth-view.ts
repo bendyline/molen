@@ -9282,10 +9282,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       bakingFor = undefined;
       tierSteps.length = 0;
     });
+    /** When the view last stopped, on the frames' clock. */
+    let pausedAt = 0;
+    /**
+     * Nothing streams while the view is stopped (another tab, another window, a host's pause), so
+     * the time away does not count against what waits for ground, roads, water or a model. Counted,
+     * a viewer who looked elsewhere while a flight or a drive loaded came back to one that gave up
+     * on its first frame ("The ground here has not loaded yet") and stood in orbit.
+     */
+    const skipPausedTime = (): void => {
+      const away = Math.max(0, performance.now() - pausedAt);
+      if (pending !== undefined) pending.since += away;
+      for (const entry of owned.values()) if (!entry.placed) entry.since += away;
+      if (settleSince !== undefined) settleSince += away;
+      if (rebuildSince !== undefined) rebuildSince += away;
+    };
     const updatePaused = (): void => {
       const next = manuallyPaused || inactive;
       if (next === paused || disposed) return;
       paused = next;
+      if (paused) pausedAt = performance.now();
+      else skipPausedTime();
       audio?.layer.setSuspended(paused);
       stack?.prefetcher?.setPaused(paused);
       renderer.admission.setPaused(paused);

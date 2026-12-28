@@ -42,40 +42,43 @@ async function reuseArchive({ outDir, maxBytes, cached }, described) {
       !entry.file.startsWith(`${described.id}-`)
     )
       continue;
+    const archive = join(directory, entry.file);
     let pack;
+    let matches = false;
     try {
-      const archive = join(directory, entry.file);
       if ((await stat(archive)).size !== entry.size) continue;
       pack = await openFilePack(archive, { expect: { contentHash: described.contentHash } });
-      if (
-        ['id', 'version', 'title', 'license', 'notice'].every(
-          (field) => pack.manifest[field] === described[field],
-        )
-      ) {
-        if (resolve(directory) !== resolve(outDir))
-          await copyFile(archive, join(outDir, entry.file));
-        return entry;
-      }
+      matches = ['id', 'version', 'title', 'license', 'notice'].every(
+        (field) => pack.manifest[field] === described[field],
+      );
     } catch {
       /* A missing or invalid cached archive is rebuilt. */
     } finally {
       pack?.close();
     }
+    if (!matches) continue;
+    // Outside the `try`: a copy that fails (a full disk) is an error, not an invalid cache. Taken
+    // for one, the archive was built again, minutes of work, to fail on writing that instead.
+    if (resolve(directory) !== resolve(outDir)) await copyFile(archive, join(outDir, entry.file));
+    return entry;
   }
 }
 
 /**
  * Build, or reuse, the archive a task describes: `{ sourceDir, outDir, paths, options, maxBytes,
- * cached, size }`. Tasks and results are plain data, so they cross to a worker unchanged.
+ * cached, size }`. With `describeOnly` nothing is written, and the entry has only what the files
+ * themselves give: `version` and `contentHash`. Tasks and results are plain data, so they cross to
+ * a worker unchanged.
  */
 export async function buildArchive(task) {
   const files = [];
   for (const path of task.paths)
     files.push({ path, bytes: new Uint8Array(await readFile(join(task.sourceDir, path))) });
   const described = await describePack(files, task.options);
-  const entry =
-    (await reuseArchive(task, described)) ??
-    (await writeArchive(task.outDir, await createPack(files, task.options), task.maxBytes));
+  const entry = task.describeOnly
+    ? { version: described.version, contentHash: described.contentHash }
+    : ((await reuseArchive(task, described)) ??
+      (await writeArchive(task.outDir, await createPack(files, task.options), task.maxBytes)));
   const hashes = Object.entries(described.entries).map(([path, { sha256: hash }]) => [path, hash]);
   return { entry, hashes };
 }

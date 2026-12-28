@@ -1526,6 +1526,58 @@ describe('mountEarthView', () => {
     await pump(2);
     expect(viewerState.frames).toBe(frames + 2);
   });
+
+  it('does not count time spent paused against a flight waiting for its ground', async () => {
+    // Nothing streams: no tile ever answers.
+    const never = { getHeader: archive.getHeader, getZxy: () => new Promise<never>(() => {}) };
+    const view = await mountEarthView({
+      canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+      terrain: earth,
+      archives: { elevation: never },
+      content: {
+        packs: {
+          readBytes: async () => {
+            throw new Error('no models in unit tests');
+          },
+        },
+        types: ENTITY_TYPES,
+        parkedVehicles: [],
+        assets: { load: async () => new Uint8Array(), loadText: async () => '' },
+        stars: async () => [],
+      } as unknown as EarthContent,
+      audio: false,
+      ambient: false,
+      camera: { latitude: 47.6, longitude: -122.33, range: 2_000, heading: 0 },
+      style: { sky: false },
+      onError: () => {},
+    });
+    const messages: string[] = [];
+    view.on('message', ({ text }) => messages.push(text));
+    // The page's clock stands still but for the time away, which the frames' (16 ms a pump) counts too.
+    const start = performance.now();
+    let away = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => start + away);
+    const PATIENCE_FRAMES = Math.ceil(20_000 / 16) + 60;
+    try {
+      await pump(3);
+      expect(view.setMode('fly')).toBe(true);
+      await pump(3);
+      window.dispatchEvent(new Event('blur'));
+      await pump(PATIENCE_FRAMES);
+      away += PATIENCE_FRAMES * 16;
+      window.dispatchEvent(new Event('focus'));
+      await pump(5);
+      expect(view.mode).toBe('fly');
+      expect(messages).toEqual([]);
+      // Looked at for as long, it gives up as ever.
+      await pump(PATIENCE_FRAMES);
+      expect(view.mode).toBe('orbit');
+      expect(messages).toEqual(['The ground here has not loaded yet']);
+    } finally {
+      clock.mockRestore();
+      view.dispose();
+    }
+  }, 30_000);
 });
 
 // The hooks a game host builds on: the frame event, geographic helpers, walker placement, owned

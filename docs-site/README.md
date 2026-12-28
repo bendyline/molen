@@ -19,6 +19,8 @@ warnings while you work, a failure under `docs:site:check`.
 Each of those needs built packages first: the generators read their `dist/`, per the repo's build
 invariant. `docs:site:build` also stages the examples' `dist/` output, so it first builds the
 packages, the content packs and the examples, each once (`scripts/build-site-inputs.mjs`).
+The packs are gigabytes and are on disk once: the examples that serve them hard-link them into
+their `dist/` (`examples/shared/link-public.mjs`), and staging writes the core packs alone.
 
 Generation, checks, builds and staging share a lock in `.artifacts/docs-site.lock`. A concurrent
 command waits until the current command finishes, so regeneration cannot delete API pages while
@@ -42,7 +44,9 @@ releases it after generation so subsequent edits can still regenerate its watche
 `scripts/stage-hosted.mjs`, which copies every example's `dist/` into `.vitepress/dist/play/` (the
 gallery at `/play/`, each sample at `/play/<id>/`) and builds every `content/` pack into
 `.vitepress/dist/packs/`, so a user who installed from npm can play the samples and run
-`molen pack fetch https://molen.dev/packs/index.json` without cloning the repository. The script
+`molen pack fetch https://molen.dev/packs/index.json` without cloning the repository. GitHub Pages
+publishes at most 1 GB, so terrain is staged once: the Earth view reads the World Explorer's copy
+(the page's `molen-terrain` meta tag). The script
 builds nothing itself: each example is a devDependency of this package, which makes
 `pnpm -r build` build them first. The step fails, and nothing is published, if an example under
 `examples/` is not listed there, if its `dist/` is missing, if its HTML uses root-absolute asset
@@ -55,10 +59,12 @@ the client router does not treat them as its own routes.
 
 Worldgen uses the same regional builder as the world-explorer sample. Its core keeps styles,
 materials and model metadata; geohash2 archives hold the model bytes, normally bounded to
-256MiB. A larger individual model gets its own archive with a hard512MiB limit. The site
-staging step validates and reuses unchanged archives from the sample's
-`public/packs` cache, including after VitePress clears its output. Changed models are rebuilt,
-and the core's routes preserve existing asset IDs and style references. Hosts must support
+256MiB. A larger individual model gets its own archive with a hard512MiB limit. The site stages
+the core without the archives, which GitHub Pages has no room for: it hashes the models for the
+core's routes and writes no archive, and the core is the same file as the sample's, so it opens
+the archives published with the `packs` release. Changed models are rebuilt in the sample's
+`public/packs`, unchanged archives are reused there, and the core's routes preserve existing
+asset IDs and style references. Hosts must support
 HTTP Range requests for selective retrieval; a server returning200 causes whole-archive
 fallback. The viewer opens only archives containing requested nearby models.
 

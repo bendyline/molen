@@ -2560,7 +2560,10 @@ These regional forms are visual priors, not surveyed attributes of individual bu
 - Window blur and hidden tabs automatically pause simulation, rendering, queued GPU preparation,
   audio and prefetching. Returning to a visible, focused page resumes without simulation catch-up.
   `setPaused(true)` keeps the view paused even after focus returns; `setPaused(false)` releases
-  that manual pause. Pass `pauseWhenInactive: false` for a host that manages activity itself.
+  that manual pause. Pass `pauseWhenInactive: false` for a host that manages activity itself
+  (one that goes on loading in a window without focus, say). Time spent paused does not count
+  against a vehicle still waiting for its ground, roads or model: a flight or a drive left while it
+  loads boards after the return.
   Resources stay loaded for quick resume; GPU memory is retained. `dispose()` releases the GPU
   context, workers and listeners. Mounting is abortable through `signal`.
 - A disposed view's handle is an empty shell. A host often goes on holding one without meaning

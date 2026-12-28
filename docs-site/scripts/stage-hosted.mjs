@@ -18,6 +18,10 @@
 // larger ones unzipped; see `hostPacks` in @bendyline/molen-pack/node). The archives are gigabytes;
 // GitHub Pages publishes at most 1 GB. Publish `_a` for a release before deploying its site.
 //
+// For the same limit, terrain is published once: a sample that serves regions of the World
+// Explorer's (the Earth view) is staged without them, and its pages get
+// `<meta name="molen-terrain" content="../world-explorer/terrain/">`.
+//
 // Every build it stages carries THIRD-PARTY-NOTICES.txt, the licence texts of the packages its
 // scripts bundle (examples/shared/third-party-notices.mjs): the site's own at the root, and each
 // sample's beside its index.html. A build without one is not staged.
@@ -46,6 +50,8 @@ const modelsDir = join(outDir, 'models');
 const examplesDir = join(repoRoot, 'examples');
 const contentDir = join(repoRoot, 'content');
 const GALLERY = 'home';
+/** The sample whose public directory holds the terrain regions the others serve too. */
+const TERRAIN_SAMPLE = 'world-explorer';
 /** The pack index the hosted samples read; MOLEN_SITE_ASSETS overrides it. */
 const ASSETS_INDEX = process.env.MOLEN_SITE_ASSETS || 'https://qualla.com/_a/index.json';
 
@@ -213,16 +219,28 @@ async function main() {
       await cp(dist, target, { recursive: true });
       continue;
     }
+    const leftOut = [ownPacks];
+    const metas = [`<meta name="molen-packs" content="${ASSETS_INDEX}" />`];
+    const ownTerrain = join(dist, 'terrain');
+    if (id !== TERRAIN_SAMPLE && (await exists(ownTerrain))) {
+      const shared = join(examplesDir, TERRAIN_SAMPLE, 'dist', 'terrain');
+      for (const region of await readdir(ownTerrain)) {
+        if (!(await exists(join(shared, region, 'terrain-package.json')))) {
+          throw new Error(`/play/${id}/ serves terrain/${region}, which ${rel(shared)} lacks`);
+        }
+      }
+      leftOut.push(ownTerrain);
+      metas.push(`<meta name="molen-terrain" content="../${TERRAIN_SAMPLE}/terrain/" />`);
+    }
     await cp(dist, target, {
       recursive: true,
-      filter: (source) => source !== ownPacks && !source.startsWith(ownPacks + sep),
+      filter: (source) => !leftOut.some((path) => source === path || source.startsWith(path + sep)),
     });
-    const meta = `<meta name="molen-packs" content="${ASSETS_INDEX}" />`;
     for (const page of (await readdir(target)).filter((file) => file.endsWith('.html'))) {
       const path = join(target, page);
       const html = await readFile(path, 'utf8');
       if (!html.includes('</head>')) throw new Error(`/play/${id}/${page} has no </head>`);
-      await writeFile(path, html.replace('</head>', `  ${meta}\n  </head>`));
+      await writeFile(path, html.replace('</head>', `  ${metas.join('\n    ')}\n  </head>`));
     }
     hosted.push(id);
   }
